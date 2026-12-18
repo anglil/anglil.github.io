@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bay Area Sunshine Map — Angli Liu</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  html,body{margin:0;height:100%;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#222}
+  #app{display:flex;height:100%}
+  #side{width:230px;flex-shrink:0;padding:18px 16px;box-sizing:border-box;border-right:1px solid #e5e0d8;overflow-y:auto;background:#fffdf8}
+  #side h1{font-family:Georgia,serif;font-weight:normal;font-size:1.35em;margin:.1em 0 .3em}
+  #side p{font-size:12.5px;line-height:1.5;color:#555}
+  #side a{color:#c4820e;text-decoration:none}
+  #side a:hover{text-decoration:underline}
+  .lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#999;margin:16px 0 6px}
+  .btns{display:flex;flex-wrap:wrap;gap:4px}
+  button{border:1px solid #ddd;background:#fff;border-radius:4px;padding:4px 8px;font-size:12px;cursor:pointer;color:#444}
+  button.on{background:#c4820e;border-color:#c4820e;color:#fff}
+  #map{flex:1}
+  #readout{font-size:12.5px;line-height:1.55;background:#faf6ec;border:1px solid #eee3cb;border-radius:6px;padding:9px 11px;min-height:64px}
+  #legend{margin-top:6px}
+  #bar{height:10px;border-radius:3px;background:linear-gradient(90deg,#313695,#4575b4,#74add1,#abd9e9,#e0f3f8,#ffffbf,#fee090,#fdae61,#f46d43,#d73027,#a50026)}
+  #ticks{display:flex;justify-content:space-between;font-size:10.5px;color:#888;margin-top:3px}
+  @media(max-width:700px){#app{flex-direction:column}#side{width:auto;border-right:none;border-bottom:1px solid #e5e0d8}#map{min-height:60vh}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="side">
+    <p style="margin:0"><a href="/">← Angli Liu</a></p>
+    <h1>Bay Area Sunshine</h1>
+    <p>Pixel-level sunshine across the nine Bay Area counties, from
+       satellite-derived solar irradiance (NREL NSRDB, 2&nbsp;km pixels,
+       5-minute data, 2019–2025). Hover or tap a pixel.</p>
+    <div class="lbl">Metric</div>
+    <div class="btns" id="metric">
+      <button data-m="sun" class="on">Sunshine hours</button>
+      <button data-m="ghi">Solar energy (GHI)</button>
+    </div>
+    <div class="lbl">Period</div>
+    <div class="btns" id="period"></div>
+    <div class="lbl">Pixel</div>
+    <div id="readout">Hover the map…</div>
+    <div class="lbl" id="legendTitle">Sunshine hours / year</div>
+    <div id="legend"><div id="bar"></div><div id="ticks"></div></div>
+    <p style="margin-top:18px">Sunshine hour = direct normal irradiance
+       &gt; 120 W/m² (WMO definition), sampled every 30 minutes from 5-minute satellite
+       observations, averaged over 2019–2025. GHI = global horizontal
+       irradiance, mean kWh/m²/day. Source:
+       <a href="https://nsrdb.nlr.gov/" target="_blank">NREL NSRDB</a>
+       PSM v4 (GOES). County outlines for reference; pixels are 2 km
+       satellite grid cells, so coastlines are approximate.</p>
+  </div>
+  <div id="map"></div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const MONTHS=['Annual','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+let metric='sun', period=0, DATA=null, layer=null;
+const map=L.map('map').setView([37.85,-122.35],9);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+  {attribution:'© OpenStreetMap contributors © CARTO',maxZoom:15}).addTo(map);
+const periodDiv=document.getElementById('period');
+MONTHS.forEach((m,i)=>{
+  const b=document.createElement('button');b.textContent=m;
+  if(i===0)b.className='on';
+  b.onclick=()=>{period=i;[...periodDiv.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');draw();};
+  periodDiv.appendChild(b);
+});
+document.querySelectorAll('#metric button').forEach(b=>{
+  b.onclick=()=>{metric=b.dataset.m;
+    document.querySelectorAll('#metric button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');draw();};
+});
+// Spectral-like ramp
+const STOPS=[[49,54,149],[69,117,180],[116,173,209],[171,217,233],[224,243,248],
+ [255,255,191],[254,224,144],[253,174,97],[244,109,67],[215,48,39],[165,0,38]];
+function color(t){
+  t=Math.max(0,Math.min(1,t))*(STOPS.length-1);
+  const i=Math.floor(t),f=t-i,a=STOPS[i],b=STOPS[Math.min(i+1,STOPS.length-1)];
+  return `rgb(${a.map((v,k)=>Math.round(v+(b[k]-v)*f)).join(',')})`;
+}
+function scale(){
+  if(metric==='sun') return period===0?[2400,3650]:[140,430];
+  return period===0?[3.2,5.8]:[1.2,8.2];
+}
+function draw(){
+  if(!DATA)return;
+  if(layer)map.removeLayer(layer);
+  const [lo,hi]=scale(), vals=DATA[metric], dLat=0.01, dLon=0.0125;
+  const renderer=L.canvas({padding:0.5});
+  layer=L.layerGroup();
+  for(let i=0;i<DATA.lat.length;i++){
+    const r=L.rectangle([[DATA.lat[i]-dLat,DATA.lon[i]-dLon],[DATA.lat[i]+dLat,DATA.lon[i]+dLon]],
+      {renderer,stroke:false,fillColor:color((vals[i][period]-lo)/(hi-lo)),fillOpacity:0.78});
+    r.on('mouseover click',()=>show(i));
+    layer.addLayer(r);
+  }
+  layer.addTo(map);
+  document.getElementById('legendTitle').textContent =
+    metric==='sun' ? (period===0?'Sunshine hours / year':'Sunshine hours / month')
+                   : 'Mean daily GHI (kWh/m²/day)';
+  document.getElementById('ticks').innerHTML=[0,.25,.5,.75,1].map(t=>{
+    const v=lo+(hi-lo)*t; return `<span>${metric==='sun'?Math.round(v):v.toFixed(1)}</span>`}).join('');
+}
+function show(i){
+  const c=DATA.counties[DATA.county[i]];
+  document.getElementById('readout').innerHTML=
+    `<b>${c} County</b> · ${DATA.lat[i].toFixed(3)}, ${DATA.lon[i].toFixed(3)}<br>`+
+    `Sunshine: <b>${DATA.sun[i][0].toLocaleString()} h/yr</b>`+
+    (period?` · ${MONTHS[period]} ${DATA.sun[i][period]} h`:'')+`<br>`+
+    `GHI: <b>${DATA.ghi[i][0]} kWh/m²/day</b>`+
+    (period?` · ${MONTHS[period]} ${DATA.ghi[i][period]}`:'');
+}
+Promise.all([fetch('data.json').then(r=>r.json()),
+             fetch('counties.geojson').then(r=>r.json())]).then(([d,gj])=>{
+  DATA=d; draw();
+  L.geoJSON(gj,{style:{color:'#555',weight:1.2,fill:false}}).addTo(map);
+}).catch(e=>{document.getElementById('readout').textContent='Failed to load data: '+e;});
+</script>
+</body>
+</html>
