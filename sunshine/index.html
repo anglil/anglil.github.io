@@ -20,6 +20,9 @@
   #map{flex:1}
   #readout{font-size:12.5px;line-height:1.55;background:#faf6ec;border:1px solid #eee3cb;border-radius:6px;padding:9px 11px;min-height:64px}
   #legend{margin-top:6px}
+  #liveStatus{font-size:12px;color:#555;margin-top:6px;line-height:1.45}
+  #liveNotice{font-size:12px;color:#a33;margin-top:4px;display:none}
+  input[type=range]{width:100%;accent-color:#c4820e}
   #bar{height:10px;border-radius:3px;background:linear-gradient(90deg,#313695,#4575b4,#74add1,#abd9e9,#e0f3f8,#ffffbf,#fee090,#fdae61,#f46d43,#d73027,#a50026)}
   #ticks{display:flex;justify-content:space-between;font-size:10.5px;color:#888;margin-top:3px}
   @media(max-width:700px){#app{flex-direction:column}#side{width:auto;border-right:none;border-bottom:1px solid #e5e0d8}#map{min-height:60vh}}
@@ -40,6 +43,18 @@
     </div>
     <div class="lbl">Period</div>
     <div class="btns" id="period"></div>
+    <div class="lbl">Live now (GOES / radar)</div>
+    <div class="btns" id="live">
+      <button data-live="auto" class="on">Auto fog/cloud</button>
+      <button data-live="vis">Visible</button>
+      <button data-live="fog">Fog IR</button>
+      <button data-live="radar">Radar</button>
+      <button data-live="off">Off</button>
+    </div>
+    <div class="lbl">Live layer opacity</div>
+    <input type="range" id="liveOpacity" min="0" max="100" value="65">
+    <div id="liveStatus">Loading live imagery…</div>
+    <div id="liveNotice"></div>
     <div class="lbl">Pixel</div>
     <div id="readout">Hover the map…</div>
     <div class="lbl" id="legendTitle">Sunshine hours / year</div>
@@ -51,6 +66,12 @@
        <a href="https://nsrdb.nlr.gov/" target="_blank">NREL NSRDB</a>
        PSM v4 (GOES). County outlines for reference; pixels are 2 km
        satellite grid cells, so coastlines are approximate.</p>
+    <p>Live layer: NOAA <a href="https://nowcoast.noaa.gov/" target="_blank">nowCOAST</a>
+       GOES satellite imagery (visible band by day; shortwave-IR fog
+       product at night in Auto mode) and MRMS base-reflectivity radar,
+       refreshed every 5 minutes. Visible imagery is dark at night;
+       fog IR highlights low cloud/fog best after dark. Imagery is
+       typically a few minutes old.</p>
   </div>
   <div id="map"></div>
 </div>
@@ -113,10 +134,71 @@ function show(i){
     `GHI: <b>${DATA.ghi[i][0]} kWh/m²/day</b>`+
     (period?` · ${MONTHS[period]} ${DATA.ghi[i][period]}`:'');
 }
+// ---- Live overlay: NOAA nowCOAST WMS (keyless, CORS *) ----
+map.createPane('livePane'); map.getPane('livePane').style.zIndex=450;
+map.createPane('countyPane'); map.getPane('countyPane').style.zIndex=460;
+const LIVE={
+ vis:{url:'https://nowcoast.noaa.gov/geoserver/observations/satellite/wms',layer:'goes_visible_imagery',label:'GOES visible'},
+ fog:{url:'https://nowcoast.noaa.gov/geoserver/observations/satellite/wms',layer:'goes_shortwave_imagery',label:'GOES shortwave-IR (fog)'},
+ radar:{url:'https://nowcoast.noaa.gov/geoserver/observations/weather_radar/wms',layer:'conus_base_reflectivity_mosaic',label:'MRMS radar'}};
+let liveMode='auto', liveLayer=null, liveTime=null, liveKind=null;
+function autoKind(){const h=parseInt(new Intl.DateTimeFormat('en-US',{hour:'numeric',hour12:false,timeZone:'America/Los_Angeles'}).format(new Date()));return (h>=7&&h<18)?'vis':'fog';}
+async function latestTime(kind){
+  const cfg=LIVE[kind];
+  const caps=await (await fetch(cfg.url+'?service=WMS&version=1.1.1&request=GetCapabilities')).text();
+  const doc=new DOMParser().parseFromString(caps,'text/xml');
+  for(const L of doc.getElementsByTagName('Layer')){
+    const n=L.querySelector(':scope > Name');
+    if(n&&n.textContent===cfg.layer){
+      const ex=L.querySelector('Extent[name="time"]');
+      if(ex)return ex.getAttribute('default');
+    }
+  }
+  return null;
+}
+function fmtAge(t){
+  const d=new Date(t), mins=Math.max(0,Math.round((Date.now()-d)/60000));
+  const hhmm=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+  return `updated ${hhmm} · ${mins} min ago`;
+}
+async function refreshLive(){
+  const st=document.getElementById('liveStatus'), nt=document.getElementById('liveNotice');
+  if(liveMode==='off'){if(liveLayer){map.removeLayer(liveLayer);liveLayer=null;}st.textContent='Live layer off.';nt.style.display='none';return;}
+  const kind=liveMode==='auto'?autoKind():liveMode, cfg=LIVE[kind];
+  try{
+    const t=await latestTime(kind);
+    if(!liveLayer||liveKind!==kind){
+      if(liveLayer)map.removeLayer(liveLayer);
+      liveLayer=L.tileLayer.wms(cfg.url,{layers:cfg.layer,format:'image/png',transparent:true,
+        opacity:document.getElementById('liveOpacity').value/100,pane:'livePane',
+        attribution:'NOAA nowCOAST / NESDIS GOES · MRMS'});
+      liveLayer.on('tileerror',()=>{nt.textContent='Some live tiles failed to load; climatology unaffected.';nt.style.display='block';});
+      liveLayer.on('tileload',()=>{nt.style.display='none';});
+      liveLayer.addTo(map); liveKind=kind;
+    }
+    if(t&&t!==liveTime){liveTime=t;liveLayer.setParams({time:t});}
+    st.textContent=cfg.label+(liveMode==='auto'?' (auto)':'')+(t?' · '+fmtAge(t):' · latest available');
+  }catch(e){
+    st.textContent='Live imagery unavailable right now.';
+    nt.textContent='Could not reach NOAA nowCOAST; climatology unaffected. Retrying in 5 min.';
+    nt.style.display='block';
+  }
+}
+document.querySelectorAll('#live button').forEach(b=>{
+  b.onclick=()=>{liveMode=b.dataset.live;
+    document.querySelectorAll('#live button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');refreshLive();};
+});
+document.getElementById('liveOpacity').oninput=e=>{if(liveLayer)liveLayer.setOpacity(e.target.value/100);};
+refreshLive();
+setInterval(refreshLive,5*60*1000);
+setInterval(()=>{if(liveTime&&liveMode!=='off'&&liveKind)
+  document.getElementById('liveStatus').textContent=
+    LIVE[liveKind].label+(liveMode==='auto'?' (auto)':'')+' · '+fmtAge(liveTime);},60*1000);
 Promise.all([fetch('data.json').then(r=>r.json()),
              fetch('counties.geojson').then(r=>r.json())]).then(([d,gj])=>{
   DATA=d; draw();
-  L.geoJSON(gj,{style:{color:'#555',weight:1.2,fill:false}}).addTo(map);
+  L.geoJSON(gj,{pane:'countyPane',style:{color:'#555',weight:1.2,fill:false}}).addTo(map);
 }).catch(e=>{document.getElementById('readout').textContent='Failed to load data: '+e;});
 </script>
 </body>
