@@ -140,3 +140,22 @@ Two Point Reyes pixels (38.00,-123.01 and 38.00,-122.99; raw strict
 88% of Aug 2021 daytime) and contaminates even irradiance, so no honest
 estimate exists from this dataset alone. Remaining large neighbor gradients
 are coastal fog transitions where WMO/GHI drop together — real, untouched.
+
+## City labels + high-resolution shoreline (2026-12-19)
+
+- **City labels:** 143 places from U.S. Census Bureau TIGER/Line 2024
+  place internal points (`cities.json`, built by `build_boundaries.py`;
+  San Francisco's internal point is overridden to the city proper because
+  the place polygon includes the Farallon Islands). Tiered by prominence
+  (21 tier-1 major cities visible from zoom 8, 46 tier-2 from zoom 10,
+  76 tier-3 towns from zoom 11), font size scales with zoom, and labels
+  are decluttered in screen space on every zoom/pan so they never
+  overlap; label pane is pointer-events:none so pixel hover is unaffected.
+  Toggle in the sidebar (default on).
+- **Shoreline/counties:** `counties.geojson` rebuilt from TIGER/Line 2024
+  county polygons (simplified ~5 m) plus a shoreline MultiLineString
+  extracted from area-water polygons (bay/estuary + ocean/sea boundary
+  within ~33 m of land, simplified ~11 m), coordinates rounded to 5
+  decimals. Before: 8.1 KB / 357 points. After: ~573 KB / ~26,200 points
+  (13,033 county + 13,184 shoreline). Shoreline drawn darker blue,
+  county lines grey, both weights scale with zoom. Pixel data unchanged.

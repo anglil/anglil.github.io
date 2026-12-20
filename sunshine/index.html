@@ -23,6 +23,13 @@
   #liveStatus{font-size:12px;color:#555;margin-top:6px;line-height:1.45}
   #liveNotice{font-size:12px;color:#a33;margin-top:4px;display:none}
   input[type=range]{width:100%;accent-color:#c4820e}
+  .city-label-wrap{background:none;border:none;pointer-events:none}
+  .city-label{transform:translate(-50%,-50%);white-space:nowrap;text-align:center;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#3a3a3a;
+    text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 6px #fff,1px 1px 2px #fff,-1px -1px 2px #fff;
+    pointer-events:none}
+  .city-label.tier1{font-weight:600;color:#222}
+  .city-label.tier3{color:#555}
   #bar{height:10px;border-radius:3px;background:linear-gradient(90deg,#313695,#4575b4,#74add1,#abd9e9,#e0f3f8,#ffffbf,#fee090,#fdae61,#f46d43,#d73027,#a50026)}
   #ticks{display:flex;justify-content:space-between;font-size:10.5px;color:#888;margin-top:3px}
   @media(max-width:700px){#app{flex-direction:column}#side{width:auto;border-right:none;border-bottom:1px solid #e5e0d8}#map{min-height:60vh}}
@@ -57,6 +64,11 @@
     <input type="range" id="liveOpacity" min="0" max="100" value="65">
     <div id="liveStatus">Loading live imagery…</div>
     <div id="liveNotice"></div>
+    <div class="lbl">Labels</div>
+    <div class="btns" id="labels">
+      <button data-labels="on" class="on">City names</button>
+      <button data-labels="off">Off</button>
+    </div>
     <div class="lbl">Pixel</div>
     <div id="readout">Hover the map…</div>
     <div class="lbl" id="legendTitle">Strict clear-sky hours / year</div>
@@ -78,8 +90,11 @@
        point, closest to the WMO/clear+probably-clear definitions here.
        Strict clear-sky is deliberately harsher — any cloud anywhere in a
        2 km pixel disqualifies the sample — so it runs well below station
-       sunshine, especially on the foggy coast. County outlines for
-       reference; coastlines are approximate.</p>
+       sunshine, especially on the foggy coast. County outlines, the
+       detailed shoreline, and city label positions are from U.S. Census
+       Bureau TIGER/Line 2024 (county and area-water polygons; place
+       internal points). City names appear by prominence as you zoom in
+       and are decluttered so they don't overlap.</p>
     <p>Artifact correction (Dec 2026): isolated low patches over South Bay
        salt ponds/bay shore were a cloud-classification artifact — NSRDB
        cloud_type misread bright water/salt surfaces as fog in some years
@@ -178,6 +193,66 @@ function show(i){
 // ---- Live overlay: NOAA nowCOAST WMS (keyless, CORS *) ----
 map.createPane('livePane'); map.getPane('livePane').style.zIndex=450;
 map.createPane('countyPane'); map.getPane('countyPane').style.zIndex=460;
+map.createPane('labelPane'); map.getPane('labelPane').style.zIndex=650;
+map.getPane('labelPane').style.pointerEvents='none';
+// ---- City labels: tiered by prominence, decluttered in screen space ----
+let labelsOn=true, cityMarkers=[], cityLayer=L.layerGroup();
+const TIER_MINZOOM={1:8,2:10,3:11,4:12};
+// Pixel offsets for the tight SF/Oakland pair so both survive decluttering.
+const LABEL_OFFSETS={'San Francisco':[-30,0],'Oakland':[24,2]};
+function labelFont(tier,z){
+  let f={1:13,2:12,3:11,4:10.5}[tier];
+  if(z<=8)f-=1; if(z>=12)f+=1; if(z>=14)f+=1;
+  return f;
+}
+function updateLabels(){
+  if(!labelsOn||!cityMarkers.length)return;
+  const z=map.getZoom(), size=map.getSize(), kept=[];
+  const PRIO=['San Francisco','San Jose','Oakland','Santa Rosa','Fremont',
+    'Concord','Vallejo','Fairfield','Richmond','Berkeley','San Mateo',
+    'Hayward','Palo Alto','Antioch','Livermore','San Rafael','Petaluma',
+    'Napa','Vacaville','Half Moon Bay','Gilroy'];
+  const rank=n=>{const i=PRIO.indexOf(n);return i<0?99:i;};
+  const sorted=[...cityMarkers].sort((a,b)=>
+    a.options.tier-b.options.tier ||
+    rank(a.options.cityName)-rank(b.options.cityName) ||
+    a.options.cityName.localeCompare(b.options.cityName));
+  for(const m of sorted){
+    const el=m.getElement(); if(!el)continue;
+    const inner=el.firstChild, tier=m.options.tier, font=labelFont(tier,z);
+    inner.style.fontSize=font+'px';
+    if(z<TIER_MINZOOM[tier]){el.style.display='none';continue;}
+    const off=LABEL_OFFSETS[m.options.cityName]||[0,0];
+    const pt=map.latLngToContainerPoint(m.getLatLng());
+    const cx=pt.x+off[0], cy=pt.y+off[1];
+    inner.style.transform=`translate(calc(-50% + ${off[0]}px),calc(-50% + ${off[1]}px))`;
+    const w=m.options.cityName.length*font*0.58+10, h=font+7;
+    const rect={x1:cx-w/2,y1:cy-h/2,x2:cx+w/2,y2:cy+h/2};
+    if(rect.x2<-20||rect.y2<-10||rect.x1>size.x+20||rect.y1>size.y+10){
+      el.style.display='none';continue;}
+    const clash=kept.some(r=>rect.x1<r.x2+3&&rect.x2>r.x1-3&&
+                             rect.y1<r.y2+2&&rect.y2>r.y1-2);
+    el.style.display=clash?'none':'block';
+    if(!clash)kept.push(rect);
+  }
+}
+fetch('cities.json').then(r=>r.json()).then(cities=>{
+  cityMarkers=cities.map(c=>L.marker([c.lat,c.lon],{
+    pane:'labelPane',interactive:false,keyboard:false,
+    cityName:c.name,tier:c.tier,
+    icon:L.divIcon({className:'city-label-wrap',iconSize:[0,0],iconAnchor:[0,0],
+      html:`<div class="city-label tier${c.tier}">${c.name}</div>`})}));
+  cityMarkers.forEach(m=>cityLayer.addLayer(m));
+  if(labelsOn){cityLayer.addTo(map);requestAnimationFrame(updateLabels);}
+}).catch(()=>{/* labels are decorative; map works without them */});
+map.on('zoomend moveend',updateLabels);
+document.querySelectorAll('#labels button').forEach(b=>{
+  b.onclick=()=>{labelsOn=b.dataset.labels==='on';
+    document.querySelectorAll('#labels button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    if(labelsOn){cityLayer.addTo(map);requestAnimationFrame(updateLabels);}
+    else map.removeLayer(cityLayer);};
+});
 const LIVE={
  vis:{url:'https://nowcoast.noaa.gov/geoserver/observations/satellite/wms',layer:'goes_visible_imagery',label:'GOES visible'},
  fog:{url:'https://nowcoast.noaa.gov/geoserver/observations/satellite/wms',layer:'goes_shortwave_imagery',label:'GOES shortwave-IR (fog)'},
@@ -236,10 +311,19 @@ setInterval(refreshLive,5*60*1000);
 setInterval(()=>{if(liveTime&&liveMode!=='off'&&liveKind)
   document.getElementById('liveStatus').textContent=
     LIVE[liveKind].label+(liveMode==='auto'?' (auto)':'')+' · '+fmtAge(liveTime);},60*1000);
+let countyLayer=null;
+function boundaryStyle(f){
+  const z=map.getZoom();
+  if(f.properties.kind==='shoreline')
+    return {color:'#2f5d7a',weight:z<=9?1.1:(z<=11?1.4:1.8),opacity:.9,fill:false};
+  return {color:'#666',weight:z<=9?0.9:(z<=11?1.1:1.4),opacity:.75,fill:false};
+}
+map.on('zoomend',()=>{if(countyLayer)countyLayer.setStyle(boundaryStyle);});
 Promise.all([fetch('data.json').then(r=>r.json()),
              fetch('counties.geojson').then(r=>r.json())]).then(([d,gj])=>{
   DATA=d; draw();
-  L.geoJSON(gj,{pane:'countyPane',style:{color:'#555',weight:1.2,fill:false}}).addTo(map);
+  countyLayer=L.geoJSON(gj,{pane:'countyPane',interactive:false,
+    style:boundaryStyle}).addTo(map);
 }).catch(e=>{document.getElementById('readout').textContent='Failed to load data: '+e;});
 </script>
 </body>
