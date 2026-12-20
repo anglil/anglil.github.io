@@ -149,10 +149,25 @@ function scale(){
 }
 const MLABEL={strict:'Strict clear-sky hours',clearish:'Clear + probably clear hours',
   sun:'WMO sunshine hours',ghi:'Mean daily GHI (kWh/m²/day)'};
+// Half the grid spacing, derived from the data itself so each cell's
+// rectangle exactly tiles with its neighbours (shared edges, no overlap).
+// The NSRDB grid here is 0.02° in BOTH lat and lon; an earlier version
+// drew cells 0.025° wide in longitude, overlapping neighbours by 25%.
+function gridHalf(values){
+  const u=[...new Set(values)].sort((a,b)=>a-b);
+  let min=Infinity;
+  for(let i=1;i<u.length;i++) min=Math.min(min,u[i]-u[i-1]);
+  return min/2;
+}
 function draw(){
   if(!DATA)return;
   if(layer)map.removeLayer(layer);
-  const [lo,hi]=scale(), vals=DATA[metric], dLat=0.01, dLon=0.0125;
+  const [lo,hi]=scale(), vals=DATA[metric];
+  if(DATA._halfLat===undefined){
+    DATA._halfLat=gridHalf(DATA.lat);
+    DATA._halfLon=gridHalf(DATA.lon);
+  }
+  const dLat=DATA._halfLat, dLon=DATA._halfLon;
   const renderer=L.canvas({padding:0.5});
   layer=L.layerGroup();
   for(let i=0;i<DATA.lat.length;i++){
