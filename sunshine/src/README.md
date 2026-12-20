@@ -159,3 +159,86 @@ are coastal fog transitions where WMO/GHI drop together — real, untouched.
   decimals. Before: 8.1 KB / 357 points. After: ~573 KB / ~26,200 points
   (13,033 county + 13,184 shoreline). Shoreline drawn darker blue,
   county lines grey, both weights scale with zoom. Pixel data unchanged.
+
+## Global expansion (2026-12-20)
+
+Angli asked to expand the map to the whole world without other changes,
+maintaining aesthetics and rigor. Reality check on sources: NSRDB PSM v4
+geostationary domains exist beyond CONUS — GOES full-disc (Americas,
+2 km/10 min, 2018-2025, 9.46M pixels), MSG/Meteosat (Europe/Africa,
+15 min, to 2022, 2.69M pixels), Himawari-8 (Asia-Pacific, 10 min, to
+2020, 8.68M pixels), plus a polar product (hourly, 3.88M pixels) — all
+with cloud_type/DNI/GHI, but they share no common multi-year period
+(Himawari ends 2020, MSG ends 2022), leave polar gaps, and native
+global aggregation is ~20M+ pixels, far beyond static hosting.
+
+Staged solution shipped: a global ERA5 layer underneath, Bay Area
+NSRDB layer unchanged on top at zoom >= 8.
+
+- **Global source:** ERA5 reanalysis (Copernicus/ECMWF) via the public
+  ARCO-ERA5 zarr archive on Google Cloud Storage, 0.25-degree hourly,
+  variables total_cloud_cover, surface_solar_radiation_downwards,
+  total_sky_direct_solar_radiation_at_surface.
+- **Years/sampling:** 2020-2022, sampled every 12 hours with the UTC
+  offset rotating +1 h/day (12-day cycle covers every local hour
+  equally), each sample weighted 12 h. Sampling was reduced from
+  6-hourly after sustained download bandwidth measured ~3 MB/s
+  (full 6-hourly/5-year pull would have been ~42 GB / ~3 h).
+  Monthly cell values rest on ~180 samples; expect sampling noise of
+  order 10-20 h/month in cloudy regions, less in deserts.
+- **Definitions (calibrated proxies, labeled on the page):** first
+  version used ERA5 total_cloud_cover thresholds (strict <= 1%) and
+  DNI derived from direct radiation; validation rejected it — ERA5
+  grid-box cloud fraction is far harsher than a satellite pixel mask
+  (SF strict 1,046 h vs NSRDB 2,377 h, Singapore 0 h) and grid-mean
+  direct flux overstates station sunshine (London 2,678 h vs 1,675 h).
+  Thresholds were recalibrated (`calibrate_global.py`, 242 samples of
+  2021, sweep vs NSRDB SF/Walnut Creek and station sunshine):
+  strict = clear-sky index (ssrd/ssrd_clear_sky) > 0.90, clear+probably
+  = CSI > 0.82, WMO sunshine proxy = direct radiation > 50% of
+  clear-sky direct, all with sun up and clear-sky flux > 20 W/m2;
+  GHI = mean daily kWh/m2/day. Calibration: SF strict 2,389 vs NSRDB
+  2,377, Walnut Creek 3,077 vs 3,065; London sunshine proxy 1,919 vs
+  station 1,675, Singapore 2,136 vs ~2,050, Yuma 3,692 vs ~4,015.
+  Still a modeled-radiation proxy, not a per-pixel cloud mask; the
+  readout names the layer for every value.
+- **Grid shipped:** 0.5-degree cells (360x720), area-weighted mean
+  aggregation from 0.25-degree, quantized uint8 (monthly hours / 3,
+  GHI / 0.04), gzip+base64 text (`global_data.b64`) because the GitHub
+  connector snapshot push is UTF-8-only and capped at 16 MiB.
+  Rendering is a canvas tile pyramid: 4/2/1-degree means at low zooms
+  (means, never interpolation), 0.5-degree at zoom >= 5, exact cell
+  footprints with shared edges (no overlap). Hover always reports the
+  underlying 0.5-degree cell.
+- **Labels/coastline:** Natural Earth populated places (6,025 cities,
+  tiered by scalerank/population, viewport-rendered, decluttered,
+  max ~110 labels) and Natural Earth 50m coastline simplified to
+  ~0.02 degrees. Bay Area TIGER labels/shoreline unchanged at high
+  zoom. Basemap switched to CARTO light_nolabels to avoid duplicate
+  labels. Sidebar tab renamed "World Sunshine"; World/Bay Area view
+  buttons added; initial view is the world.
+- **Live overlay:** unchanged NOAA nowCOAST GOES/MRMS, now labeled
+  Americas-only; Auto day/night choice uses local solar time at map
+  center instead of Pacific time.
+- **Color scale:** fixed absolute global ranges (strict annual
+  0-4200 h, clear+probably 0-4300, WMO 0-4300, GHI 0-8; monthly
+  0-720/750/750 h, GHI 0-11 (data maxima 4,109/4,171/4,198 h/yr)) so desert strict values above 3,200 h/yr
+  do not saturate. Palette is 33 stops (3x the original 11)
+  interpolated in CIE Lab space between multi-hue anchors
+  (deep blue -> teal -> green -> yellow -> orange -> red -> magenta);
+  adjacent-stop delta-E 5.7-16.3, and 3,200 vs 3,600 vs 4,000 h map to
+  clearly distinct colors. Same palette/scale on global and Bay Area
+  layers, never renormalized per view; legend has 9 ticks. Bay Area
+  values are unchanged, only their colors sit on the wider scale.
+- **Limits:** 0.5-degree cells smooth coasts/mountains/fog gradients;
+  polar cells beyond ~85 degrees latitude are outside the web
+  projection; radiation variables are preceding-hour accumulations; month assigned by UTC date.
+- **Next step for full fidelity:** aggregate NSRDB GOES full-disc +
+  MSG + Himawari at native resolution for their overlapping year
+  (2020) or per-domain latest years, tile the result, and replace the
+  ERA5 proxy region by region with definition labels per domain.
+  That is a multi-GB HSDS pull and a tile-hosting change, not a
+  static-file update.
+
+Scripts: `aggregate_global.py`, `calibrate_global.py`, `finalize_global.py`,
+`build_global_labels.py`; stats in `global_stats.json`.
