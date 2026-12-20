@@ -13,7 +13,7 @@ title: Angli Liu
       <li><a href="https://github.com/anglil" target="_blank">GitHub</a></li>
       <li><a href="/notes/"><i>Notes</i></a></li>
       <li><a href="/readings/"><i>Readings</i></a></li>
-      <li><a href="/sunshine/"><i>Bay Area Sunshine</i></a></li>
+      <li><a href="/sunshine/"><i>World Sunshine</i></a></li>
     </ul>
   </div>
 
