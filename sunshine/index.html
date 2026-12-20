@@ -33,12 +33,14 @@
   <div id="side">
     <p style="margin:0"><a href="/">← Angli Liu</a></p>
     <h1>Bay Area Sunshine</h1>
-    <p>Pixel-level sunshine across the nine Bay Area counties, from
-       satellite-derived solar irradiance (NREL NSRDB, 2&nbsp;km pixels,
-       5-minute data, 2019–2025). Hover or tap a pixel.</p>
+    <p>Pixel-level clear-sky sunshine across the nine Bay Area counties,
+       from satellite cloud classification (NREL NSRDB, 2&nbsp;km pixels,
+       2019–2025). Hover or tap a pixel.</p>
     <div class="lbl">Metric</div>
     <div class="btns" id="metric">
-      <button data-m="sun" class="on">Sunshine hours</button>
+      <button data-m="strict" class="on">Strict clear-sky</button>
+      <button data-m="clearish">Clear + probably clear</button>
+      <button data-m="sun">WMO sunshine</button>
       <button data-m="ghi">Solar energy (GHI)</button>
     </div>
     <div class="lbl">Period</div>
@@ -57,15 +59,27 @@
     <div id="liveNotice"></div>
     <div class="lbl">Pixel</div>
     <div id="readout">Hover the map…</div>
-    <div class="lbl" id="legendTitle">Sunshine hours / year</div>
+    <div class="lbl" id="legendTitle">Strict clear-sky hours / year</div>
     <div id="legend"><div id="bar"></div><div id="ticks"></div></div>
-    <p style="margin-top:18px">Sunshine hour = direct normal irradiance
-       &gt; 120 W/m² (WMO definition), sampled every 30 minutes from 5-minute satellite
-       observations, averaged over 2019–2025. GHI = global horizontal
-       irradiance, mean kWh/m²/day. Source:
+    <p style="margin-top:18px"><b>Strict clear-sky</b> (default): a 30-minute
+       sample counts only if the satellite cloud classification for the whole
+       2 km pixel is <i>Clear</i> (NSRDB cloud_type = 0) with the sun up —
+       the slightest detected cloud, fog, cirrus or haze disqualifies it.
+       <b>Clear + probably clear</b> also counts cloud_type = 1.
+       <b>WMO sunshine</b>: direct normal irradiance &gt; 120 W/m², which
+       counts bright sun through thin cloud. GHI = global horizontal
+       irradiance, mean kWh/m²/day. All sampled every 30 minutes from
+       5-minute data, averaged over 2019–2025. Source:
        <a href="https://nsrdb.nlr.gov/" target="_blank">NREL NSRDB</a>
-       PSM v4 (GOES). County outlines for reference; pixels are 2 km
-       satellite grid cells, so coastlines are approximate.</p>
+       PSM v4 (GOES).</p>
+    <p>Why these differ from Wikipedia city climate tables: those sunshine
+       rows are old ground-station records (e.g. San Francisco downtown:
+       NOAA sun data 1961–1974, 3,062 h/yr) measuring bright sun at one
+       point, closest to the WMO/clear+probably-clear definitions here.
+       Strict clear-sky is deliberately harsher — any cloud anywhere in a
+       2 km pixel disqualifies the sample — so it runs well below station
+       sunshine, especially on the foggy coast. County outlines for
+       reference; coastlines are approximate.</p>
     <p>Live layer: NOAA <a href="https://nowcoast.noaa.gov/" target="_blank">nowCOAST</a>
        GOES satellite imagery (visible band by day; shortwave-IR fog
        product at night in Auto mode) and MRMS base-reflectivity radar,
@@ -78,7 +92,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const MONTHS=['Annual','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-let metric='sun', period=0, DATA=null, layer=null;
+let metric='strict', period=0, DATA=null, layer=null;
 const map=L.map('map').setView([37.85,-122.35],9);
 L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
   {attribution:'© OpenStreetMap contributors © CARTO',maxZoom:15}).addTo(map);
@@ -103,9 +117,13 @@ function color(t){
   return `rgb(${a.map((v,k)=>Math.round(v+(b[k]-v)*f)).join(',')})`;
 }
 function scale(){
+  if(metric==='strict') return period===0?[1700,3200]:[70,420];
+  if(metric==='clearish') return period===0?[2500,3350]:[110,430];
   if(metric==='sun') return period===0?[2400,3650]:[140,430];
   return period===0?[3.2,5.8]:[1.2,8.2];
 }
+const MLABEL={strict:'Strict clear-sky hours',clearish:'Clear + probably clear hours',
+  sun:'WMO sunshine hours',ghi:'Mean daily GHI (kWh/m²/day)'};
 function draw(){
   if(!DATA)return;
   if(layer)map.removeLayer(layer);
@@ -120,17 +138,21 @@ function draw(){
   }
   layer.addTo(map);
   document.getElementById('legendTitle').textContent =
-    metric==='sun' ? (period===0?'Sunshine hours / year':'Sunshine hours / month')
-                   : 'Mean daily GHI (kWh/m²/day)';
+    metric==='ghi' ? MLABEL.ghi : MLABEL[metric]+(period===0?' / year':' / month');
   document.getElementById('ticks').innerHTML=[0,.25,.5,.75,1].map(t=>{
-    const v=lo+(hi-lo)*t; return `<span>${metric==='sun'?Math.round(v):v.toFixed(1)}</span>`}).join('');
+    const v=lo+(hi-lo)*t; return `<span>${metric==='ghi'?v.toFixed(1):Math.round(v)}</span>`}).join('');
 }
+const MDAYS=[365.25,31,28.25,31,30,31,30,31,31,30,31,30,31];
 function show(i){
   const c=DATA.counties[DATA.county[i]];
+  const perDay=(v,p)=>(v/MDAYS[p]).toFixed(1);
+  let line=(label,key)=>`${label}: <b>${DATA[key][i][0].toLocaleString()} h/yr</b> (${perDay(DATA[key][i][0],0)} h/day)`+
+    (period?` · ${MONTHS[period]} ${DATA[key][i][period]} h (${perDay(DATA[key][i][period],period)} h/day)`:'');
   document.getElementById('readout').innerHTML=
     `<b>${c} County</b> · ${DATA.lat[i].toFixed(3)}, ${DATA.lon[i].toFixed(3)}<br>`+
-    `Sunshine: <b>${DATA.sun[i][0].toLocaleString()} h/yr</b>`+
-    (period?` · ${MONTHS[period]} ${DATA.sun[i][period]} h`:'')+`<br>`+
+    line('Strict clear-sky','strict')+`<br>`+
+    line('Clear+prob. clear','clearish')+`<br>`+
+    line('WMO sunshine','sun')+`<br>`+
     `GHI: <b>${DATA.ghi[i][0]} kWh/m²/day</b>`+
     (period?` · ${MONTHS[period]} ${DATA.ghi[i][period]}`:'');
 }
