@@ -40,10 +40,10 @@
   <div id="side">
     <p style="margin:0"><a href="/">← Angli Liu</a></p>
     <h1>World Sunshine</h1>
-    <p>Clear-sky sunshine for the whole world, with the original
-       2&nbsp;km Bay Area map preserved at high zoom. Hover or tap
-       anywhere. Two data layers, labeled honestly below — they are
-       <i>not</i> the same instrument.</p>
+    <p>Clear-sky sunshine for the whole world, variable patch resolution
+       by region, with the original 2&nbsp;km Bay Area map preserved
+       at high zoom. Hover or tap anywhere — the readout names the
+       layer and resolution; they are <i>not</i> the same instrument.</p>
     <div class="lbl">View</div>
     <div class="btns" id="view">
       <button data-view="world" class="on">World</button>
@@ -143,15 +143,30 @@
        GOES imagery and MRMS radar. Auto mode picks visible vs
        shortwave-IR fog product by local solar time at the map
        center. Refreshed every 5 minutes.</p>
-    <p>Granularity: the Bay Area layer is 2 km satellite pixels. The
-       global layer is now ERA5's native 0.25° grid (1,036,800 cells).
-       True global 2 km would be ~30M+ land pixels &times; 12 months
-       &times; 4 metrics &mdash; gigabytes as static files, beyond what
-       GitHub Pages can ship in one dataset; it needs on-demand map
-       tiles (e.g. PMTiles/range-request hosting) fed by the NSRDB
-       geostationary domains, whose year ranges differ by satellite.
-       That is the documented next step; this page does not fake
-       2 km detail by interpolating coarser data.</p>
+    <p><b>Variable resolution</b> (zoom in): patch size now varies by
+       region, finest where a satellite domain exists, never faked.
+       <b>North America:</b> NSRDB GOES native pixels sampled on a
+       0.06° grid (~6.7 km patches), 2020, strict = satellite
+       cloud_type Clear. <b>Europe/Africa/Middle East:</b> NSRDB
+       MSG/Meteosat native pixels on a 0.12° grid (~13 km) — pull in
+       progress; until it lands those regions use the downscaled
+       layer below.
+       <b>Elsewhere on land</b> (Asia-Pacific, South America, Central
+       Asia incl. Turkmenistan, Russia): ERA5 downscaled from 0.25°
+       to 0.1° (~11 km) by a covariate ratio method — each fine cell
+       gets the coarse ERA5 value times a TerraClimate radiation-ratio
+       texture (mean 1 within each coarse cell, so coarse means are
+       conserved; elasticity exponents fitted on Bay Area fine truth).
+       That layer is <i>modeled</i>, labeled as such in the readout,
+       and its texture is deliberately weak where the covariate is
+       smooth — flat desert stays smooth. Oceans/poles keep ERA5
+       0.25°. Native layers are sampled 2×/day with rotating hour
+       (sampling uncertainty ~±79 h/yr strict annual, documented
+       in the repo README); full 2 km native aggregation is a
+       multi-billion-value pull throttled by the data service and is
+       the documented next step, with Himawari (Asia-Pacific) and
+       GOES full-disc (South America) domains. Hover always names the
+       layer, resolution, and native-vs-modeled status.</p>
   </div>
   <div id="map"></div>
 </div>
@@ -168,6 +183,8 @@ const map=L.map('map',{worldCopyJump:true,minZoom:2,maxZoom:15}).setView([22,8],
 L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png',
   {attribution:'© OpenStreetMap contributors © CARTO',maxZoom:15}).addTo(map);
 map.createPane('globalPane'); map.getPane('globalPane').style.zIndex=420;
+map.createPane('varresPane'); map.getPane('varresPane').style.zIndex=425;
+map.getPane('varresPane').style.pointerEvents='none';
 map.createPane('bayPane');    map.getPane('bayPane').style.zIndex=430;
 map.createPane('livePane');   map.getPane('livePane').style.zIndex=450;
 map.createPane('coastPane');  map.getPane('coastPane').style.zIndex=455;
@@ -386,6 +403,7 @@ function drawBay(){
 function redraw(){
   legend();
   if(G){buildPyramid();if(globalLayer)globalLayer.redraw();}
+  scheduleVarres();
   drawBay();
 }
 function showBay(i){
@@ -410,6 +428,180 @@ function showBay(i){
     `GHI: <b>${DATA.ghi[i][0]} kWh/m²/day</b>`+
     (period?` · ${MONTHS[period]} ${DATA.ghi[i][period]}`:'')+
     `<br><i>Bay Area NSRDB 2 km layer, 2019–2025.</i>`;
+}
+// ---------- Variable-resolution fine layers ----------
+// Native satellite tiles where a geostationary domain exists
+// (NSRDB GOES CONUS 0.02deg ~2km; NSRDB MSG/Meteosat Europe/Africa
+// 0.04deg ~4km; both 2020-2022, strict=cloud_type==0), covariate-
+// downscaled ERA5 elsewhere on land (0.1deg, TerraClimate radiation
+// ratio texture, modeled — labeled as such), ERA5 0.25deg backbone
+// underneath everywhere (oceans, poles, while fine tiles load).
+// Tiles are 2deg, fetched by viewport, cached; exact cell footprints.
+let VARRES=null;               // index json
+const tileCache=new Map();     // key -> Uint8Array|null (null=loading/failed)
+const BETA={strict:0.8,clearish:0.8,sun:0.8,ghi:1.0}; // replaced from index if present
+function varresDomains(){return VARRES?VARRES.domains:[];}
+async function loadVarresIndex(){
+  try{
+    VARRES=await (await fetch('varres_index.json')).json();
+    if(VARRES.beta)Object.assign(BETA,VARRES.beta);
+    for(const d of VARRES.domains)d.tileSet=new Set(d.tiles.map(t=>t[0]+'_'+t[1]));
+    scheduleVarres();
+  }catch(e){VARRES=null;}
+}
+function tileKey(d,tx,ty){return d.id+'/'+tx+'_'+ty;}
+async function fetchTile(d,tx,ty){
+  const key=tileKey(d,tx,ty);
+  if(tileCache.has(key))return;
+  tileCache.set(key,null);
+  try{
+    const txt=await (await fetch(d.dir+'/'+tx+'_'+ty+'.b64')).text();
+    const bin=atob(txt.replace(/\s/g,''));
+    const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    const buf=new Uint8Array(await new Response(stream).arrayBuffer());
+    // undo west-delta per row per plane
+    const n=d.cells, planes=d.planes;
+    for(let p=0;p<planes;p++)for(let r=0;r<n;r++){
+      let acc=0;const base=(p*n+r)*n;
+      for(let c=0;c<n;c++){acc=(acc+buf[base+c])&255;buf[base+c]=acc;}
+    }
+    tileCache.set(key,buf);
+  }catch(e){tileCache.set(key,false);}
+  scheduleVarres();
+}
+// value of fine cell: returns {strict,clearish,sun,ghi} annual+monthly fn or null
+function fineCell(d,buf,tx,ty,r,c){
+  const n=d.cells, idx=r*n+c;
+  if(d.kind==='ratio'){
+    // planes=12 monthly ratio q: R=q/100, 255=no-data; value=ERA5*R^beta
+    if(buf[idx]===255)return null;
+    if(!G)return null;
+    const lat=ty*d.tileDeg+d.tileDeg-(r+0.5)*d.res, lon=tx*d.tileDeg+(c+0.5)*d.res;
+    const i=Math.min(GLAT-1,Math.max(0,Math.floor((90-lat)/0.25)));
+    const j=Math.min(GLON-1,Math.max(0,Math.floor((lon+180)/0.25)));
+    const out={};
+    METRICS.forEach((m,mi)=>{
+      const beta=BETA[m]; let ann=0; const mon=[];
+      for(let mo=0;mo<12;mo++){
+        const R=buf[mo*n*n+idx]/100;
+        const v=gMonthly(mi,mo,i,j)*Math.pow(R,beta);
+        mon.push(v); ann+= mi===3? v*MDAYS[mo+1] : v;
+      }
+      out[m]={annual:mi===3?ann/365.25:ann,monthly:mon};
+    });
+    return out;
+  }
+  // native: planes=48 metric-major; q255 sentinel; hours q*2, ghi q*0.04
+  if(buf[idx]===255)return null;
+  const out={};
+  METRICS.forEach((m,mi)=>{
+    let ann=0; const mon=[];
+    for(let mo=0;mo<12;mo++){
+      const q=buf[(mi*12+mo)*n*n+idx];
+      const v=mi===3?q*0.04:q*2;
+      mon.push(v); ann+= mi===3? v*MDAYS[mo+1] : v;
+    }
+    out[m]={annual:mi===3?ann/365.25:ann,monthly:mon};
+  });
+  return out;
+}
+function fineAt(lat,lon){ // highest-precedence loaded fine cell, or null
+  lon=((lon+540)%360)-180;
+  for(const d of varresDomains()){
+    if(map.getZoom()<d.minZoom)continue;
+    const tx=Math.floor(lon/d.tileDeg), ty=Math.floor(lat/d.tileDeg);
+    if(!d.tileSet.has(tx+'_'+ty))continue;
+    const buf=tileCache.get(tileKey(d,tx,ty));
+    if(!buf){fetchTile(d,tx,ty);continue;}
+    const c=Math.floor((lon-tx*d.tileDeg)/d.res), r=Math.floor((ty*d.tileDeg+d.tileDeg-lat)/d.res);
+    if(r<0||r>=d.cells||c<0||c>=d.cells)continue;
+    const v=fineCell(d,buf,tx,ty,r,c);
+    if(v)return {d,v,lat:ty*d.tileDeg+d.tileDeg-(r+0.5)*d.res,lon:tx*d.tileDeg+(c+0.5)*d.res};
+  }
+  return null;
+}
+const VarresLayer=L.Layer.extend({
+  onAdd(m){
+    this._map=m;
+    this._canvas=L.DomUtil.create('canvas','',m.getPane('varresPane'));
+    this._canvas.style.position='absolute';
+    this._raf=0;
+    this._reset=()=>this._schedule();
+    m.on('move zoom resize',this._reset);
+    this._schedule();
+  },
+  onRemove(m){m.off('move zoom resize',this._reset);L.DomUtil.remove(this._canvas);},
+  _schedule(){if(this._raf)return;
+    this._raf=requestAnimationFrame(()=>{this._raf=0;this._draw();});},
+  _draw(){
+    const m=this._map,size=m.getSize(),dpr=window.devicePixelRatio||1,cv=this._canvas;
+    if(cv.width!==size.x*dpr||cv.height!==size.y*dpr){
+      cv.width=size.x*dpr;cv.height=size.y*dpr;
+      cv.style.width=size.x+'px';cv.style.height=size.y+'px';}
+    const p=m.containerPointToLayerPoint([0,0]);
+    L.DomUtil.setPosition(cv,p);
+    const ctx=cv.getContext('2d');
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,size.x,size.y);
+    if(!VARRES)return;
+    const z=m.getZoom(),b=m.getBounds(),[lo,hi]=scale();
+    // draw lowest precedence first so native overwrites downscaled
+    const domains=[...varresDomains()].reverse();
+    for(const d of domains){
+      if(z<d.minZoom)continue;
+      const tx0=Math.floor(b.getWest()/d.tileDeg),tx1=Math.floor(b.getEast()/d.tileDeg);
+      const ty0=Math.floor(Math.max(b.getSouth(),-86)/d.tileDeg),ty1=Math.floor(Math.min(b.getNorth(),86)/d.tileDeg);
+      for(let tx=tx0;tx<=tx1;tx++)for(let ty=ty0;ty<=ty1;ty++){
+        const wrap=Math.round(360/d.tileDeg); const txn=((tx+wrap/2)%wrap+wrap)%wrap-wrap/2;
+        if(!d.tileSet.has(txn+'_'+ty))continue;
+        const buf=tileCache.get(tileKey(d,txn,ty));
+        if(!buf){fetchTile(d,txn,ty);continue;}
+        const shift=(tx-txn)*d.tileDeg;
+        // cell range intersecting viewport
+        const c0=Math.max(0,Math.floor((b.getWest()-shift-txn*d.tileDeg)/d.res));
+        const c1=Math.min(d.cells-1,Math.floor((b.getEast()-shift-txn*d.tileDeg)/d.res));
+        const r0=Math.max(0,Math.floor((ty*d.tileDeg+d.tileDeg-b.getNorth())/d.res));
+        const r1=Math.min(d.cells-1,Math.floor((ty*d.tileDeg+d.tileDeg-b.getSouth())/d.res));
+        for(let r=r0;r<=r1;r++){
+          const latTop=ty*d.tileDeg+d.tileDeg-r*d.res,latBot=latTop-d.res;
+          const yT=m.latLngToContainerPoint([Math.min(latTop,85.0511),0]).y;
+          const yB=m.latLngToContainerPoint([Math.max(latBot,-85.0511),0]).y;
+          for(let c=c0;c<=c1;c++){
+            const cell=fineCell(d,buf,txn,ty,r,c);
+            if(!cell)continue;
+            const v=period===0?cell[metric].annual:cell[metric].monthly[period-1];
+            const lonL=txn*d.tileDeg+c*d.res+shift;
+            const xL=m.latLngToContainerPoint([0,lonL]).x;
+            const xR=m.latLngToContainerPoint([0,lonL+d.res]).x;
+            const col=colorRGB((v-lo)/(hi-lo));
+            ctx.fillStyle=`rgba(${col[0]},${col[1]},${col[2]},0.78)`;
+            ctx.fillRect(xL,yT,xR-xL+0.5,yB-yT+0.5);
+          }
+        }
+      }
+    }
+  }
+});
+let varresLayer=null;
+function scheduleVarres(){
+  if(!varresLayer){varresLayer=new VarresLayer().addTo(map);}
+  varresLayer._schedule();
+}
+function showFine(f){
+  const near=nearestCity(f.lat,f.lon);
+  const line=(label,m)=>`${label}: <b>${Math.round(f.v[m].annual).toLocaleString()} h/yr</b> (${(f.v[m].annual/365.25).toFixed(1)} h/day)`+
+    (period?` · ${MONTHS[period]} ${Math.round(f.v[m].monthly[period-1])} h`:'');
+  document.getElementById('readout').innerHTML=
+    (near?`<b>Near ${near.name}, ${near.country}</b> · `:'')+
+    `${f.lat.toFixed(3)}, ${f.lon.toFixed(3)}<br>`+
+    line('Strict clear-sky','strict')+`<br>`+
+    line('Clear+prob. clear','clearish')+`<br>`+
+    line('WMO sunshine','sun')+`<br>`+
+    `GHI: <b>${f.v.ghi.annual.toFixed(2)} kWh/m²/day</b>`+
+    (period?` · ${MONTHS[period]} ${f.v.ghi.monthly[period-1].toFixed(2)}`:'')+
+    `<br><i>${f.d.label}</i>`;
 }
 // ---------- Global hover readout ----------
 let worldCities=[];
@@ -456,7 +648,8 @@ map.on('mousemove click',e=>{
     return; // Bay Area rectangles handle it
   }
   const now=Date.now(); if(now-hoverTick<60)return; hoverTick=now;
-  showGlobal(e.latlng.lat,e.latlng.lng);
+  const f=fineAt(e.latlng.lat,e.latlng.lng);
+  if(f)showFine(f); else showGlobal(e.latlng.lat,e.latlng.lng);
 });
 // ---------- Labels: Bay Area (original) + global viewport labels ----------
 let labelsOn=true, cityMarkers=[], cityLayer=L.layerGroup();
@@ -762,6 +955,7 @@ map.on('zoomend moveend',()=>{
   drawBay(); updateLabels();
 });
 legend();
+loadVarresIndex();
 loadGlobal().then(()=>{redraw();}).catch(e=>{
   document.getElementById('readout').textContent='Failed to load global data: '+e;
 });
