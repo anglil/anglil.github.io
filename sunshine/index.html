@@ -58,7 +58,8 @@
     </div>
     <div class="lbl">Period</div>
     <div class="btns" id="period"></div>
-    <div class="lbl">Live now (GOES / radar, Americas)</div>
+    <div id="liveControls" style="display:none">
+    <div class="lbl">Live now (Bay Area view only)</div>
     <div class="btns" id="live">
       <button data-live="auto" class="on">Auto fog/cloud</button>
       <button data-live="vis">Visible</button>
@@ -70,6 +71,7 @@
     <input type="range" id="liveOpacity" min="0" max="100" value="65">
     <div id="liveStatus">Loading live imagery…</div>
     <div id="liveNotice"></div>
+    </div>
     <div class="lbl">Labels</div>
     <div class="btns" id="labels">
       <button data-labels="on" class="on">City names</button>
@@ -82,8 +84,10 @@
     <p style="margin-top:18px"><b>Global layer</b> (zoomed out, and
        everywhere outside the Bay Area): ERA5 reanalysis
        (<a href="https://cds.climate.copernicus.eu/" target="_blank">Copernicus/ECMWF</a>,
-       via the public ARCO-ERA5 archive), 0.25° hourly data aggregated to
-       0.5° cells, 2020–2022, sampled every 12 hours with a rotating UTC
+       via the public ARCO-ERA5 archive), 0.25° hourly data at its
+       native 0.25° cells (~28 km N–S, ~28 km E–W at the equator,
+       ~19 km E–W at 45° latitude; four times as many cells as the
+       previous 0.5° aggregation), 2020–2022, sampled every 12 hours with a rotating UTC
        offset so all local hours are covered equally.
        <b>Strict clear-sky</b> here is a calibrated proxy: surface solar
        radiation within 10% of its clear-sky value (clear-sky index
@@ -96,16 +100,16 @@
        and station sunshine; SF/Walnut Creek strict then match within
        ~1%, London sunshine ~1,920 h vs station 1,675 h.)
        GHI = mean daily global horizontal irradiance, kWh/m²/day.
-       Color scale is fixed and absolute (strict annual 0–4,200 h, so desert values above 3,200 h/yr still differentiate) with a 33-stop Lab-interpolated palette — three times the original stops — applied identically to both layers. Coarse zooms average cells into 1°/2°/4° blocks — means, never
-       interpolation — and the readout always reports the underlying
-       0.5° cell.</p>
+       Color scale is fixed and absolute (strict annual 0–4,200 h, so desert values above 3,200 h/yr still differentiate) with a 33-stop Lab-interpolated palette — three times the original stops — applied identically to both layers. Coarse zooms average cells into 0.5°/1°/2°/4° blocks — means,
+       never interpolation — and the readout always reports the
+       underlying 0.25° cell. Native 0.25° cells appear from zoom 6.</p>
     <p><b>Bay Area layer</b> (zoom ≥ 8 over the nine counties): the
        original map, unchanged — NREL
        <a href="https://nsrdb.nlr.gov/" target="_blank">NSRDB</a> PSM v4
        satellite data at 2 km, 2019–2025, where strict clear-sky means
        the satellite cloud classification for the whole pixel is
        <i>Clear</i> (cloud_type = 0), the slightest detected cloud
-       disqualifying the sample. ERA5's 0.5° proxy will not match the
+       disqualifying the sample. ERA5's 0.25° proxy will not match the
        2 km NSRDB values cell-for-cell; the readout says which layer
        you are looking at.</p>
     <p>Why no single satellite dataset covers the world at 2 km: NSRDB's
@@ -113,7 +117,7 @@
        Himawari Asia-Pacific) end in different years (2025 / 2022 /
        2020) and leave polar gaps, so a consistent global climatology
        needs a reanalysis backbone. ERA5 radiation is modeled, not a
-       per-pixel cloud mask, and 0.5° cells smooth coasts and mountains
+       per-pixel cloud mask, and 0.25° cells still smooth coasts and mountains
        — treat global values as regional climate, Bay Area values as
        local. Polar cells (|lat| &gt; ~85°) are beyond the web map's
        projection. City labels and coastline: Natural Earth (public
@@ -128,11 +132,20 @@
        with a neighbor-median estimate; two Point Reyes pixels where
        every metric is contaminated are masked grey as no-data. Real
        coastal fog gradients are untouched.</p>
-    <p>Live layer: NOAA <a href="https://nowcoast.noaa.gov/" target="_blank">nowCOAST</a>
-       GOES imagery and MRMS radar — <b>Americas coverage only</b>;
-       elsewhere the layer is empty and the climatology is unaffected.
-       Auto mode picks visible vs shortwave-IR fog product by local
-       solar time at the map center. Refreshed every 5 minutes.</p>
+    <p>Live layer (Bay Area view only; never shown in World view):
+       NOAA <a href="https://nowcoast.noaa.gov/" target="_blank">nowCOAST</a>
+       GOES imagery and MRMS radar. Auto mode picks visible vs
+       shortwave-IR fog product by local solar time at the map
+       center. Refreshed every 5 minutes.</p>
+    <p>Granularity: the Bay Area layer is 2 km satellite pixels. The
+       global layer is now ERA5's native 0.25° grid (1,036,800 cells).
+       True global 2 km would be ~30M+ land pixels &times; 12 months
+       &times; 4 metrics &mdash; gigabytes as static files, beyond what
+       GitHub Pages can ship in one dataset; it needs on-demand map
+       tiles (e.g. PMTiles/range-request hosting) fed by the NSRDB
+       geostationary domains, whose year ranges differ by satellite.
+       That is the documented next step; this page does not fake
+       2 km detail by interpolating coarser data.</p>
   </div>
   <div id="map"></div>
 </div>
@@ -143,7 +156,8 @@ const MDAYS=[365.25,31,28.25,31,30,31,30,31,31,30,31,30,31];
 const METRICS=['strict','clearish','sun','ghi'];
 let metric='strict', period=0;
 let DATA=null, bayLayer=null;          // Bay Area NSRDB 2km
-let G=null, globalLayer=null;          // global ERA5 0.5deg quantized uint8
+let G=null, globalLayer=null;          // global ERA5 0.25deg quantized uint8
+let viewMode='world';
 const map=L.map('map',{worldCopyJump:true,minZoom:2,maxZoom:15}).setView([22,8],2);
 L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png',
   {attribution:'© OpenStreetMap contributors © CARTO',maxZoom:15}).addTo(map);
@@ -170,8 +184,13 @@ document.querySelectorAll('#view button').forEach(b=>{
   b.onclick=()=>{
     document.querySelectorAll('#view button').forEach(x=>x.classList.remove('on'));
     b.classList.add('on');
-    if(b.dataset.view==='world')map.setView([22,8],2);
-    else map.setView([37.85,-122.35],9);
+    viewMode=b.dataset.view;
+    document.getElementById('liveControls').style.display=
+      viewMode==='bayarea'?'block':'none';
+    if(viewMode==='world'){
+      if(liveLayer){map.removeLayer(liveLayer);liveLayer=null;liveKind=null;}
+      map.setView([22,8],2);
+    }else{map.setView([37.85,-122.35],9);refreshLive();}
   };
 });
 // 3x richer palette: 33 stops interpolated in CIE Lab space between
@@ -219,8 +238,8 @@ function color(t){return `rgb(${colorRGB(t).join(',')})`;}
 function scale(){
   // Fixed absolute global scales: desert strict clear-sky can exceed
   // 3,200 h/yr, so the top end must not saturate there.
-  // (data maxima: strict 4,109 h/yr, clearish 4,171, sun 4,198;
-  // monthly maxima 705/740/722 h in polar summer, GHI 7.47/10.94)
+  // (data maxima at 0.25deg: strict 4,120 h/yr, clearish 4,184, sun 4,220;
+  // monthly maxima 708/740/724 h in polar summer, GHI 7.49/10.95)
   if(metric==='strict') return period===0?[0,4200]:[0,720];
   if(metric==='clearish') return period===0?[0,4300]:[0,750];
   if(metric==='sun') return period===0?[0,4300]:[0,750];
@@ -239,10 +258,11 @@ function legend(){
     const v=lo+(hi-lo)*t; return `<span>${metric==='ghi'?v.toFixed(1):Math.round(v)}</span>`}).join('');
 }
 
-// ---------- Global ERA5 layer: quantized 0.5deg, canvas tile pyramid ----------
-// G layout: [metric][month][360 lat bands N->S][720 lon bands W->E] uint8
+// ---------- Global ERA5 layer: quantized 0.25deg, canvas tile pyramid ----------
+// G layout: [metric][month][720 lat bands N->S][1440 lon bands W->E] uint8
+// shipped west-delta encoded; loadGlobal reconstructs by cumulative sum
 // hours metrics: value = q*3 (monthly hours); ghi: value = q*0.04
-const GLAT=360, GLON=720;
+const GLAT=720, GLON=1440;
 function gMonthly(mi,mo,i,j){
   const q=G[((mi*12+mo)*GLAT+i)*GLON+j];
   return mi===3 ? q*0.04 : q*3;
@@ -252,14 +272,14 @@ function gValue(mi,i,j){ // current period
   if(mi===3){let s=0;for(let mo=0;mo<12;mo++)s+=gMonthly(mi,mo,i,j)*MDAYS[mo+1];return s/365.25;}
   let s=0;for(let mo=0;mo<12;mo++)s+=gMonthly(mi,mo,i,j);return s;
 }
-// Pyramid of means for current metric/period: factor 1,2,4,8 (0.5,1,2,4 deg)
+// Pyramid of means for current metric/period: factor 1,2,4,8,16 (0.25,0.5,1,2,4 deg)
 let pyr=null;
 function buildPyramid(){
   const mi=METRICS.indexOf(metric);
   const base=new Float32Array(GLAT*GLON);
   for(let i=0;i<GLAT;i++)for(let j=0;j<GLON;j++)base[i*GLON+j]=gValue(mi,i,j);
   pyr=[{f:1,w:GLON,h:GLAT,data:base}];
-  for(const f of [2,4,8]){
+  for(const f of [2,4,8,16]){
     const prev=pyr[pyr.length-1], w=prev.w/2, h=prev.h/2;
     const d=new Float32Array(w*h);
     for(let i=0;i<h;i++)for(let j=0;j<w;j++){
@@ -275,8 +295,8 @@ const GlobalLayer=L.GridLayer.extend({
     tile.width=tile.height=256;
     if(!pyr)return tile;
     const z=coords.z;
-    const level=pyr[z<=2?3:(z===3?2:(z===4?1:0))];
-    const cellDeg=0.5*level.f;
+    const level=pyr[z<=2?4:(z===3?3:(z===4?2:(z===5?1:0)))];
+    const cellDeg=0.25*level.f;
     const ctx=tile.getContext('2d');
     const origin=coords.scaleBy(this.getTileSize());
     const nw=map.unproject(origin,z), se=map.unproject(origin.add([256,256]),z);
@@ -305,13 +325,19 @@ const GlobalLayer=L.GridLayer.extend({
   }
 });
 async function loadGlobal(){
-  const parts=await Promise.all([0,1,2,3,4,5].map(async i=>(await fetch('global_data.b64.part'+i)).text()));
+  const parts=await Promise.all([...Array(17).keys()].map(async i=>(await fetch('global_data.b64.part'+i)).text()));
   const txt=parts.join('');
   const bin=atob(txt.replace(/\s/g,''));
   const bytes=new Uint8Array(bin.length);
   for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
   G=new Uint8Array(await new Response(stream).arrayBuffer());
+  // undo west-neighbour delta encoding (cumulative sum per row)
+  {const plane=GLAT*GLON;
+   for(let p=0;p<48;p++)for(let i=0;i<GLAT;i++){
+     let acc=0;const base=p*plane+i*GLON;
+     for(let j=0;j<GLON;j++){acc=(acc+G[base+j])&255;G[base+j]=acc;}
+   }}
   buildPyramid();
   globalLayer=new GlobalLayer({pane:'globalPane',opacity:1,maxZoom:15});
   globalLayer.addTo(map);
@@ -392,9 +418,9 @@ function nearestCity(lat,lon){
 function showGlobal(lat,lon){
   if(!G)return;
   lon=((lon+540)%360)-180;
-  const i=Math.min(GLAT-1,Math.max(0,Math.floor((90-lat)/0.5)));
-  const j=Math.min(GLON-1,Math.max(0,Math.floor((lon+180)/0.5)));
-  const cLat=89.75-0.5*i, cLon=-179.75+0.5*j;
+  const i=Math.min(GLAT-1,Math.max(0,Math.floor((90-lat)/0.25)));
+  const j=Math.min(GLON-1,Math.max(0,Math.floor((lon+180)/0.25)));
+  const cLat=89.875-0.25*i, cLon=-179.875+0.25*j;
   const near=nearestCity(lat,lon);
   const line=(label,mi)=>{
     const ann=gValue(mi,i,j);
@@ -413,7 +439,7 @@ function showGlobal(lat,lon){
     line('WMO sunshine',2)+`<br>`+
     `GHI: <b>${ghiA.toFixed(2)} kWh/m²/day</b>`+
     (period?` · ${MONTHS[period]} ${gMonthly(3,period-1,i,j).toFixed(2)}`:'')+
-    `<br><i>Global ERA5 0.5° layer, 2020–2022.</i>`;
+    `<br><i>Global ERA5 0.25° layer, 2020–2022.</i>`;
 }
 let hoverTick=0;
 map.on('mousemove click',e=>{
@@ -555,6 +581,9 @@ function fmtAge(t){
 }
 async function refreshLive(){
   const st=document.getElementById('liveStatus'), nt=document.getElementById('liveNotice');
+  if(viewMode!=='bayarea'){ // no live overlay in World view, ever
+    if(liveLayer){map.removeLayer(liveLayer);liveLayer=null;liveKind=null;}
+    return;}
   if(liveMode==='off'){if(liveLayer){map.removeLayer(liveLayer);liveLayer=null;}st.textContent='Live layer off.';nt.style.display='none';return;}
   const kind=liveMode==='auto'?autoKind():liveMode, cfg=LIVE[kind];
   try{
@@ -584,7 +613,7 @@ document.querySelectorAll('#live button').forEach(b=>{
 document.getElementById('liveOpacity').oninput=e=>{if(liveLayer)liveLayer.setOpacity(e.target.value/100);};
 refreshLive();
 setInterval(refreshLive,5*60*1000);
-setInterval(()=>{if(liveTime&&liveMode!=='off'&&liveKind)
+setInterval(()=>{if(viewMode==='bayarea'&&liveTime&&liveMode!=='off'&&liveKind)
   document.getElementById('liveStatus').textContent=
     LIVE[liveKind].label+' (Americas)'+(liveMode==='auto'?' (auto)':'')+' · '+fmtAge(liveTime);},60*1000);
 // ---------- Boundaries ----------
