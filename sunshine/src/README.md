@@ -101,3 +101,42 @@ Caveat: two Point Reyes-area pixels have implausibly low strict values
 (340/618 h/yr; WMO ~2,450) - likely persistent coastal cloud-classification
 artifact; they saturate at the low end of the color scale.
 HSDS note: endpoint moved to developer.nlr.gov; developer.nrel.gov hung.
+
+## Cloud-mask artifact correction (2026-12-19)
+
+Isolated low patches in the South Bay (salt ponds / bay shore, e.g.
+37.42,-122.05, 37.42,-121.99, 37.50,-122.01) and elsewhere (Grizzly Bay
+38.10,-122.07/-122.05, San Pablo Bay shore, SF bay shore) were **not** a
+pipeline/math bug and not real microclimate: they are an NSRDB cloud_type
+classification artifact over bright water/salt surfaces. Evidence (raw
+HSDS re-read, Aug 2019, 37.42,-122.05 vs pixel 2 km west): cloud_type Clear
+37% of daytime samples (Fog 23%, Probably Clear 30%) vs 87% Clear at the
+neighbor, yet DNI>120 fraction 0.906 vs 0.904 and mean daytime GHI 542 vs
+550 W/m2 — irradiance identical, only the cloud mask disagrees. The same
+pixel classifies normally from 2021 on; Grizzly Bay pixels were classified
+Fog 67% of Aug 2019 daytime vs 0.2% at a neighbor, normal from 2021.
+Strict annual values at such pixels were 200-550 h/yr below neighbors while
+WMO/GHI were within ~10-60 h/yr / ~0.1 kWh/m2/day. Pixel index/lat-lon
+mapping, month assignment, zenith filter and sampling weights were checked
+and are not the cause; fresh HSDS reads reproduce the stored aggregates.
+
+Fix (`finalize_corrected.py`): per pixel x year x month, flag strict and
+clear+probably values >40 h/month below the 12-neighbor median while WMO
+deficit >-20 h/month and GHI deficit >-0.25 kWh/m2/day, or deficit
+<-80 h/month and >4x the WMO deficit with GHI deficit >-0.7 (extreme
+Grizzly Bay case). Replace flagged values with neighbor median (excluding
+flagged cells, two iterations) scaled by pixel/neighbor WMO ratio clipped
+to 0.9-1.1. Result: 1,899 strict pixel-month-years corrected across 465
+pixels (253 clear+probably pixel-month-years, 45 pixels); annual strict
+changed >50 h at 89 pixels, >100 h at 36; worst South Bay pixel
+37.50,-122.01: 2,478 -> 2,702 h/yr; 37.42,-122.05: 2,509 -> 2,720;
+Grizzly Bay pair 2,185 -> ~2,730. County strict means move only +1 to
++21 h/yr (SF +21, San Mateo +10, others <=+7). Raw values retained in
+pixels.csv (`*_raw` columns, `flag`, `corrected_pixel_months`).
+
+Two Point Reyes pixels (38.00,-123.01 and 38.00,-122.99; raw strict
+618/340 h/yr, WMO also ~650 h/yr below neighbors) are masked as no-data
+(grey, flag=2): cloud classification there collapsed from 2021 (Water-cloud
+88% of Aug 2021 daytime) and contaminates even irradiance, so no honest
+estimate exists from this dataset alone. Remaining large neighbor gradients
+are coastal fog transitions where WMO/GHI drop together — real, untouched.

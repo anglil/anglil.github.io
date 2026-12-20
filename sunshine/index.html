@@ -80,6 +80,16 @@
        2 km pixel disqualifies the sample — so it runs well below station
        sunshine, especially on the foggy coast. County outlines for
        reference; coastlines are approximate.</p>
+    <p>Artifact correction (Dec 2026): isolated low patches over South Bay
+       salt ponds/bay shore were a cloud-classification artifact — NSRDB
+       cloud_type misread bright water/salt surfaces as fog in some years
+       (esp. 2019–2020) while measured irradiance stayed normal. Pixel-months
+       failing that physical-consistency check (cloud metric &gt;40 h/month
+       below neighbors, WMO/GHI normal) were replaced with a neighbor-median
+       estimate; raw values are kept in the source CSV with flags. Two
+       Point Reyes pixels where every metric is contaminated are masked
+       grey as no-data. Real coastal fog gradients, where irradiance drops
+       too, are untouched.</p>
     <p>Live layer: NOAA <a href="https://nowcoast.noaa.gov/" target="_blank">nowCOAST</a>
        GOES satellite imagery (visible band by day; shortwave-IR fog
        product at night in Auto mode) and MRMS base-reflectivity radar,
@@ -131,8 +141,9 @@ function draw(){
   const renderer=L.canvas({padding:0.5});
   layer=L.layerGroup();
   for(let i=0;i<DATA.lat.length;i++){
+    const v=vals[i][period];
     const r=L.rectangle([[DATA.lat[i]-dLat,DATA.lon[i]-dLon],[DATA.lat[i]+dLat,DATA.lon[i]+dLon]],
-      {renderer,stroke:false,fillColor:color((vals[i][period]-lo)/(hi-lo)),fillOpacity:0.78});
+      {renderer,stroke:false,fillColor:v==null?'#bbbbbb':color((v-lo)/(hi-lo)),fillOpacity:v==null?0.55:0.78});
     r.on('mouseover click',()=>show(i));
     layer.addLayer(r);
   }
@@ -148,8 +159,16 @@ function show(i){
   const perDay=(v,p)=>(v/MDAYS[p]).toFixed(1);
   let line=(label,key)=>`${label}: <b>${DATA[key][i][0].toLocaleString()} h/yr</b> (${perDay(DATA[key][i][0],0)} h/day)`+
     (period?` · ${MONTHS[period]} ${DATA[key][i][period]} h (${perDay(DATA[key][i][period],period)} h/day)`:'');
+  if(DATA.flag&&DATA.flag[i]===2){
+    document.getElementById('readout').innerHTML=
+      `<b>${c} County</b> · ${DATA.lat[i].toFixed(3)}, ${DATA.lon[i].toFixed(3)}<br>`+
+      `Masked: satellite cloud classification at this pixel is persistently `+
+      `contaminated (all metrics implausibly low vs neighbors); shown as no-data.`;
+    return;
+  }
   document.getElementById('readout').innerHTML=
     `<b>${c} County</b> · ${DATA.lat[i].toFixed(3)}, ${DATA.lon[i].toFixed(3)}<br>`+
+    (DATA.flag&&DATA.flag[i]===1?`<i>Artifact-corrected pixel (see note below).</i><br>`:'')+
     line('Strict clear-sky','strict')+`<br>`+
     line('Clear+prob. clear','clearish')+`<br>`+
     line('WMO sunshine','sun')+`<br>`+
