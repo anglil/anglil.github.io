@@ -242,3 +242,183 @@ NSRDB layer unchanged on top at zoom >= 8.
 
 Scripts: `aggregate_global.py`, `calibrate_global.py`, `finalize_global.py`,
 `build_global_labels.py`; stats in `global_stats.json`.
+
+## Cross-region validation (2026-12-20)
+
+Question: can Bay Area (NSRDB 2 km, 2019-2025) and global/European
+(ERA5 0.5 deg, 2020-2022 proxy) numbers be compared apple-to-apple on
+the same absolute color scale?
+
+## Approach 1 — Wikipedia station sunshine, 80 cities
+
+`collect_wiki_sunshine.py` -> `wiki_sunshine.csv` (80/80 cities, annual +
+12 monthly; Europe 29, North America 14, Asia 13, Oceania 7,
+Africa/Middle East 9, South America 8; see `wiki_notes.md` for station,
+period and source heterogeneity — table period is usually 1991-2020 but
+sunshine-specific periods are often 1961-1990/1981-2010, SF 1961-1974).
+`analyze_validation.py` -> `validation_merged.csv`,
+`validation_stats.json`, `monthly_comparison_wiki.csv`.
+
+Map / Wikipedia annual ratio (median; mean bias % in brackets):
+
+| region | n | strict | clear+probably | sun (WMO proxy) |
+|---|---|---|---|---|
+| Europe | 29 | 0.74 (-27%) | 0.99 (-3%) | 1.18 (+16%) |
+| North America | 14 | 0.73 (-26%) | 0.93 (-10%) | 1.04 (+3%) |
+| Asia | 13 | 0.79 (-30%) | 1.03 (0%) | 1.20 (+25%) |
+| Oceania | 7 | 0.52 (-45%) | 0.82 (-23%) | 0.99 (+1%) |
+| Africa/ME | 9 | 0.85 (-21%) | 1.00 (-5%) | 1.09 (+12%) |
+| South America | 8 | 0.62 (-36%) | 0.88 (-7%) | 1.22 (+27%) |
+| ALL | 80 | 0.74 (-29%) | 0.97 (-6%) | 1.12 (+14%) |
+
+Overall sun: MAE 373 h, RMSE 461 h, r=0.84 (Europe r=0.93, MAE 345 h;
+North America r=0.94, MAE 202 h). Bay Area anchors: NSRDB sun / wiki =
+1.09 (SF Downtown 3,347/3,062), 1.14 (San Jose 3,515/3,097); ERA5 sun /
+wiki there = 1.06 / 1.12. Strict is a different quantity from station
+bright sunshine (whole-pixel clear vs solar disc unobscured), so
+strict/wiki ~0.74 in both Europe and North America is the relevant
+comparability signal: the strict scale does not break between Europe
+and North America. Oceania/tropics strict ratios (~0.5) reflect
+convective/broken-cumulus regimes where CSI>0.90 hours are rare
+relative to bright-sunshine duration.
+
+Monthly: Europe sun/wiki median ratio is highest in late winter/spring
+(Feb 1.32, Mar 1.39) and ~1.10-1.14 in summer; North America ~0.95-1.07
+most months. No latitude/climate predictor of the annual sun ratio
+generalized in leave-one-region-out validation (log-ratio RMSE 0.137
+intercept-only vs >=0.138 for broken-cloud/latitude/GHI models,
+excluding Lima/Quito outliers), so a fitted regime correction would be
+overfitting to wiki period/source heterogeneity.
+
+## Approach 2 — independent satellite radiation (NASA POWER/CERES + PVGIS-SARAH3)
+
+See `../validation2/notes.md` (54 locations, period-matched 2020-2022;
+PVGIS-ERA5 points flagged circular and excluded).
+
+- GHI: Europe ERA5 bias +0.2% vs NASA/CERES and +0.5% vs SARAH3
+  (MAE ~0.10-0.13 kWh/m2/day, r=0.993); Bay Area ERA5-NSRDB GHI in
+  matched cells -0.003 (MAE 0.041). Double difference Europe vs Bay
+  Area cells ~-0.09. No GHI correction warranted; regional
+  comparability ~+/-0.1 kWh/m2/day.
+- Strict: Europe residual conditional on NASA monthly clear-sky index
+  ~0.000 of daylight (California +0.02..+0.05); hourly ERA5-NASA
+  CSI-strict +207 h Europe vs +101 h California sensitivity. Tropics/
+  Africa strict is the outlier regime (-0.09 of daylight conditional
+  residual), i.e. likely understated there, not in Europe.
+- Sun: ERA5 sun is 185 h below SARAH3 hourly DNI>120 in Europe and
+  208 h above NASA ratio-threshold hours; the two satellite DNI>120
+  products disagree by 316 h in Europe, and satellite DNI>120 exceeds
+  NSRDB WMO in the Bay Area by 71-554 h. ERA5 sun already sits between
+  station sunshine and satellite DNI>120. Definition/product spread
+  ~+/-150-250 h dominates any Europe-specific signal.
+
+## Correction decision: no numeric regional correction
+
+Applying e.g. a Europe sun factor of ~0.94 (to force the wiki ratio
+from 1.18 to the Bay Area NSRDB ratio ~1.11) would move ERA5 sun
+further from SARAH3 DNI>120, create continent-boundary discontinuities,
+and fit wiki period/instrument heterogeneity rather than a demonstrated
+ERA5 bias. GHI and strict need no Europe correction on either
+approach. Coverage, values and the fixed absolute color scale are
+therefore preserved unchanged; instead the page/README now state the
+validated comparability and uncertainties:
+
+- GHI Europe<->Bay Area: ~+/-0.1 kWh/m2/day regionally.
+- Strict Europe<->North America: same wiki ratio (~0.74) and ~0
+  conditional residual vs NASA CSI; absolute strict carries
+  +/-100-200 h product/definition spread; convective tropics/Oceania
+  strict likely understated relative to bright-sunshine yardsticks.
+- Sun: satellite/proxy sunshine runs ~+14% vs Wikipedia station
+  normals globally (+16% Europe, +3% North America, Bay Area NSRDB
+  +9..+14%); cross-region sun uncertainty ~+/-150-250 h. Compare sun
+  values as satellite-definition sunshine, not station normals.
+
+Examples (wiki / map sun / map strict): London 1,675 / 1,735 / 992;
+Paris 1,717 / 2,052 / 1,330; Berlin 1,759 / 1,863 / 1,121;
+Madrid 2,744 / 2,966 / 2,263; Rome 2,724 / 3,207 / 2,354;
+SF 3,062 / 3,251 global (3,347 NSRDB) / 2,574 global (2,390 NSRDB
+downtown); Tokyo 1,927 / 2,150 / 1,250; Sydney 2,639 / 2,358 / 1,373;
+Cairo 3,451 / 3,712 / 3,142.
+
+## Global granularity 0.25° + live overlay scope (2026-12-20)
+
+- Live nowCOAST overlay is Bay Area view only: controls hidden and layer
+  removed in World view; switching back to Bay Area restores it.
+- Global layer upgraded from 0.5° aggregation to ERA5 native 0.25°
+  (720x1440 = 1,036,800 cells, ~28 km N-S, ~28 km E-W at equator,
+  ~19 km E-W at 45°), same 2020-2022 samples/definitions/quantization.
+  Value = nearest ERA5 grid point to cell centre. Shipped as
+  `global025_data.b64.part0-16` (24.4 MB base64, west-delta + gzip;
+  raw 49.8 MB). Pyramid means 0.5/1/2/4° at coarse zooms, native
+  0.25° from zoom 6. Spot checks vs 0.5°: SF strict 2574->2504,
+  London 992->1136, Madrid 2263->2304, Tokyo 1250->1260 (finer cells
+  move coastal/urban values; definitions unchanged).
+- True global 2 km (Bay Area grade): ~30M+ land pixels x 12 months x
+  4 metrics. At 1 byte/value that is ~1.4 GB raw land-only (~7 GB
+  including oceans at 0.02°), before tiles/pyramid overhead; even
+  gzip+delta at the ratio achieved here (~0.37 of raw) implies
+  ~0.5 GB+ shipped, versus GitHub Pages practical limits (~1 GB repo,
+  100 MB/file, bandwidth soft cap) and multi-minute page loads.
+  It needs on-demand tiling: PMTiles or per-region tiles on
+  range-request/object hosting (e.g. Cloudflare R2 / S3+CloudFront),
+  fetched by viewport/zoom, generated from NSRDB geostationary
+  domains (GOES Americas 2 km 2018-2025, Meteosat Europe/Africa
+  ~4 km to 2022, Himawari Asia-Pacific to 2020) with ERA5 filling
+  polar/ocean gaps, plus harmonization of disjoint year ranges and
+  cloud_type definitions across satellites, validated per domain
+  against station/wiki values as done for ERA5. Estimated tile
+  count at zoom 8-10 land coverage: tens of thousands of tiles;
+  generation is a batch HPC/cloud job (HSDS throttling observed),
+  not a static-file push. Not faked by interpolation here.
+
+## Variable resolution (2026-12-20)
+
+Angli: world-map patches should be as fine as data sources allow,
+not uniform worldwide (US finer than Turkmenistan if possible).
+Algorithm: multi-source fusion with honest per-patch provenance.
+
+| Region | Patch | Source | Years | Strict definition | Status |
+|---|---|---|---|---|---|
+| Bay Area | 0.02° (~2 km) | NSRDB GOES CONUS native, full aggregation | 2019-2025 | cloud_type==0 | observed |
+| North America (CONUS domain) | 0.06° (~6.7 km) | NSRDB GOES native pixel sampled on 0.06° lattice (290,878 land pixels) | 2020, 2 samples/day rotating hour (732 samples/pixel) | cloud_type==0 | observed, sampled |
+| Europe/Africa/Middle East (MSG domain, to ~64°E, ~60°N) | 0.12° (~13 km) | NSRDB MSG native pixel sampled on 0.12° lattice (299,250 pixels, 926 tiles) | 2020-2022, 2/day rotating (2,192 samples/pixel) | cloud_type==0 | observed, sampled |
+| Other land (Asia-Pacific, S. America, Central Asia, Russia) | 0.1° (~11 km) | ERA5 0.25° downscaled by TerraClimate srad ratio texture | ERA5 2020-2022, covariate 2020-2021 | CSI>0.90 proxy x R^beta | modeled |
+| Oceans/poles | 0.25° (~28 km) | ERA5 | 2020-2022 | CSI proxy | modeled |
+
+Why lattice sampling instead of full native aggregation: full CONUS
+native pull is 2.84M pixels x 2,192 samples x 3 vars = 18.7B values;
+measured HSDS throughput under demo-key throttling was ~0.23M
+values/s single-request (503s under parallel load), i.e. ~23 h.
+S3 bulk files are ~TB uncompressed chunk-allocated HDF5; sampled
+range reads need millions of small requests / ~300 GB transfer per
+variable-year. Lattice sampling keeps the exact native definition
+at a coarser patch grid. Sampling uncertainty: CONUS (2/day, 2020, n=732) strict annual
+RMSE ~79 h/yr vs hourly truth; MSG (2/day, 2020-2022, n=2,192)
+binomial SE ~78 h/yr plus interannual SE ~68 h/yr;
+monthly ~+/-25 h (day-to-day weather dominates); spatial texture
+below that scale is noise, documented, not smoothed away silently.
+GHI in native tiles is ERA5-downscaled (cloud+dni pulled natively;
+strict/clearish/sun are native), labeled in page readout.
+
+Downscaling (ratio method): R = TerraClimate srad (1/30°, 2020-2021
+monthly) aggregated to 0.1° / cos-lat mean over containing ERA5
+0.25° cell, capped [0.4,2.5] (cap fraction <0.7% of land cells).
+fine = coarse x R^beta, beta fitted by within-coarse-cell regression
+on Bay Area 2 km truth aggregated to 0.1° vs ERA5: strict 0.20,
+clearish 0.13, sun 0.14, ghi 0.11 (logR-only; within-R2 small —
+TerraClimate texture is smooth: R IQR 0.994-1.007 in Jan, 1-99pct
+0.87-1.14). Elevation/coast-distance explained more within-cell
+variance in the Bay Area (R2 0.12-0.21) but coefficients are
+regime-specific (coastal fog) and were NOT applied globally;
+refit on CONUS+MSG native across climates is the next step.
+Mean R ~1 per coarse cell: downscaling redistributes, conserves
+coarse means, never presents modeled texture as observed.
+
+Tiles: 2°/1.8°/2.4° viewport-fetched tile files (delta+gzip+base64),
+exact cell footprints, ERA5 backbone underneath while loading/on
+failure, hover names source/resolution/native-vs-modeled.
+Next steps to Bay-Area-grade everywhere: full native aggregation
+per domain (needs non-demo HSDS key or batch HPC + tile hosting
+beyond GitHub Pages), Himawari Asia-Pacific (ends 2020), GOES
+full-disc South America, polar >60N, covariate model refit with
+elevation/coast interactions validated by held-out regions.
