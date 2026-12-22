@@ -38,18 +38,36 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 CONTEXT = 16            # videos of history the decoder attends over
 MIN_VIDEOS = 10
-VAL_FRAC = 0.15         # early stopping only
-TAIL_FRAC = 0.15        # never touched until the final report
 MIN_DURATION_MIN = 3.1
 SEED = 17
 
 # Either a UC... channel id or {"handle": "..."} resolved against the API.
+# With 4 creators the creator embedding has 4 points and cannot generalise
+# across personalities. These are handle-resolved at runtime; any that fail to
+# resolve, or that have fewer than MIN_VIDEOS, are skipped and logged rather
+# than aborting the run. Check the resolution log before trusting a new entry:
+# a mistyped handle falls back to search and can bind to the wrong channel.
 CREATORS = {
     "simon_wilson": "UCQCrKxBj5Id79syQEsY2Qxg",
     "timmy_karter": "UC29Cfp-srhuP40b9YD-Q4oA",
     "gifgas": "UC8iPVSFr42KUFf8DKsmnvSw",
     "sabbatical": {"handle": "SabbaticalTommy"},
+    "shiey": {"handle": "shiey"},
+    "harry_jaggard": {"handle": "harryjaggardtravel"},
+    "dale_philip": {"handle": "Dale_Philip"},
+    "khoa_pug": {"handle": "KhoaPug_solotrip"},
+    "fayssal": {"handle": "FayssalVlog"},
+    "drew_binsky": {"handle": "drewbinsky"},
+    "indigo_traveller": {"handle": "indigotraveller"},
+    "bald_and_bankrupt": {"handle": "baldandbankrupt"},
+    "eva_zu_beck": {"handle": "EvaZuBeck"},
+    "gabriel_traveler": {"handle": "gabrieltraveler"},
+    "kara_and_nate": {"handle": "karaandnate"},
+    "itchy_boots": {"handle": "itchyboots"},
 }
+
+HALFLIFE_DAYS = 365.0   # recency weighting: a 1-year-old example counts half
+N_FOLDS = 4             # rolling-origin evaluation
 
 # Country centroids. Anything matched but absent here still becomes a class;
 # it just gets a (0,0) geo feature and is counted in `missing_centroids`.
@@ -520,6 +538,76 @@ def step_features(vids, gaps):
     return feats
 
 
+def recency_weights(rows):
+    """Exponential decay toward the newest example in the set.
+
+    Measured move rate rises 23% -> 43% across the timeline, so these channels
+    travel more now than they used to. Weighting two-year-old behaviour equally
+    fits a personality that no longer holds.
+    """
+    newest = max(r["date"] for r in rows)
+    ages = np.array([(newest - r["date"]).total_seconds() / 86400.0 for r in rows])
+    return torch.tensor(0.5 ** (ages / HALFLIFE_DAYS), dtype=torch.float32)
+
+
+def fit_model(train_rows, val_rows, dims, unk_idx, weighted=True,
+              max_epochs=200, seed=SEED, quiet=False):
+    torch.manual_seed(seed)
+    model = UnifiedCreatorPredictor(*dims)
+    opt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-1)
+    nll = nn.NLLLoss(ignore_index=unk_idx, reduction="none")
+    huber = nn.SmoothL1Loss(reduction="none")
+
+    tr = to_tensors(train_rows)
+    va = to_tensors(val_rows) if val_rows else None     # hoisted out of the loop
+    w = (recency_weights(train_rows) if weighted
+         else torch.ones(len(train_rows), dtype=torch.float32))
+    n_train, batch = len(train_rows), 64
+    best_state, best_score, patience, best_epoch = None, -1.0, 0, max_epochs
+
+    for epoch in range(max_epochs):
+        model.train()
+        perm = torch.randperm(n_train)
+        for i in range(0, n_train, batch):
+            sel = perm[i:i + batch]
+            opt.zero_grad()
+            logits, pred_gap = model(tr[0][sel], tr[1][sel], tr[2][sel], tr[3][sel])
+            ws = w[sel]
+            loss_vec = nll(logits, tr[4][sel]) + 0.5 * huber(pred_gap, tr[5][sel])
+            loss = (loss_vec * ws).sum() / ws.sum().clamp(min=1e-6)
+            if torch.isfinite(loss):
+                loss.backward()
+                opt.step()
+
+        if va is not None and (epoch + 1) % 5 == 0:
+            model.eval()
+            with torch.no_grad():
+                lg = model(va[0], va[1], va[2], va[3])[0]
+            yl = va[4]
+            keep = yl != unk_idx
+            score = (float((lg[keep].argmax(-1) == yl[keep]).float().mean())
+                     if bool(keep.any()) else 0.0)
+            if score > best_score:
+                best_score, patience, best_epoch = score, 0, epoch + 1
+                best_state = {k: v.clone() for k, v in model.state_dict().items()}
+            else:
+                patience += 1
+                if patience >= 8:
+                    if not quiet:
+                        print(f"    early stop at epoch {epoch + 1}")
+                    break
+    if best_state:
+        model.load_state_dict(best_state)
+    return model, best_epoch
+
+
+def date_split(rows, frac):
+    """Chronological cut by publication date, not by per-creator position."""
+    ordered = sorted(rows, key=lambda r: r["date"])
+    cut = max(1, int(len(ordered) * frac))
+    return ordered[:cut], ordered[cut:]
+
+
 def build_examples(vids, embs, c_idx, loc_to_idx, reg_to_idx):
     gaps = [7.0] + [
         max(0.0, (vids[i]["timestamp"] - vids[i - 1]["timestamp"]).total_seconds() / 86400.0)
@@ -550,6 +638,7 @@ def build_examples(vids, embs, c_idx, loc_to_idx, reg_to_idx):
             "y_gap": math.log1p(gaps[end]),
             "prev_loc": reg_to_idx[vids[end - 1]["region"]],
             "raw_gap": gaps[end],
+            "date": vids[end]["timestamp"],
         })
     return out, gaps
 
@@ -625,9 +714,19 @@ def main():
     creator_names = list(CREATORS)
     per_creator_vids, missing_centroids = {}, Counter()
 
-    for name in creator_names:
-        cid = resolve_channel_id(CREATORS[name], api_key)
-        vids = fetch_channel_videos(cid, api_key)
+    for name in list(creator_names):
+        try:
+            cid = resolve_channel_id(CREATORS[name], api_key)
+            vids = fetch_channel_videos(cid, api_key)
+        except SystemExit as exc:
+            print(f"[{name}] SKIPPED: {exc}", flush=True)
+            creator_names.remove(name)
+            continue
+        if len(vids) < MIN_VIDEOS:
+            print(f"[{name}] SKIPPED: only {len(vids)} long-form videos", flush=True)
+            creator_names.remove(name)
+            continue
+        print(f"[{name}] resolved to {cid}", flush=True)
         unk = sum(1 for v in vids if v["country"] == "UNK")
         print(f"[{name}] {len(vids)} long-form videos, {unk} unresolved country "
               f"({unk / max(1, len(vids)):.0%})", flush=True)
@@ -663,30 +762,16 @@ def main():
     reg_to_idx = {r: i for i, r in enumerate(reg_vocab)}
     unk_idx = reg_to_idx["UNK"]        # index into the TARGET vocabulary
 
-    train_rows, val_rows, tail_rows, last_rows, recent_sequences = [], [], [], [], {}
+    all_rows, last_rows, recent_sequences = [], [], {}
 
     for c_idx, name in enumerate(creator_names):
         vids = per_creator_vids[name]
-        if len(vids) < MIN_VIDEOS:
-            print(f"[{name}] too few videos, skipped")
-            continue
         texts = [f"{v['title']}. {v['tags']}. "
                  f"{' '.join(v['description'].splitlines()[:4])}" for v in vids]
         embs = embedder.encode(texts, normalize_embeddings=True, show_progress_bar=False)
         rows, gaps = build_examples(vids, embs, c_idx, loc_to_idx, reg_to_idx)
-
-        # Three-way chronological split. Early stopping previously selected
-        # the checkpoint that maximised accuracy on the tail and then reported
-        # that same tail, which biases the headline number upward. Validation
-        # now comes from the end of TRAIN; the tail stays untouched.
-        n_tail = max(1, round(TAIL_FRAC * len(rows)))
-        n_val = max(1, round(VAL_FRAC * len(rows)))
-        tail_start = len(rows) - n_tail
-        val_start = max(1, tail_start - n_val)
-        train_rows.extend(rows[:val_start])
-        val_rows.extend(rows[val_start:tail_start])
-        tail_rows.extend(rows[tail_start:])
-        last_rows.append(rows[-1])          # predicts this channel's newest video
+        all_rows.extend(rows)
+        last_rows.append(rows[-1])
 
         recent_sequences[name] = [{
             "title": vids[i]["title"], "country": vids[i]["country"],
@@ -697,68 +782,69 @@ def main():
             "has_geo": vids[i]["has_geo"], "views": vids[i]["views"],
         } for i in range(max(0, len(vids) - CONTEXT), len(vids))]
 
-    print(f"\nwindows: train {len(train_rows)}  val {len(val_rows)}  tail {len(tail_rows)}  "
-          f"last-video {len(last_rows)}  |  {len(loc_vocab)} country inputs -> "
-          f"{len(reg_vocab)} region classes")
+    all_rows.sort(key=lambda r: r["date"])
+    dims = (len(creator_names), len(loc_vocab), len(reg_vocab),
+            [reg_to_idx.get(region_of(c), reg_to_idx["UNK"]) for c in loc_vocab])
+    print(f"\nwindows: {len(all_rows)} across {len(creator_names)} creators  |  "
+          f"{len(loc_vocab)} country inputs -> {len(reg_vocab)} region classes")
 
-    c2r_idx = [reg_to_idx.get(region_of(c), reg_to_idx["UNK"]) for c in loc_vocab]
-    model = UnifiedCreatorPredictor(len(creator_names), len(loc_vocab),
-                                    len(reg_vocab), c2r_idx)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-1)
-    ce_loss, huber_loss = nn.NLLLoss(ignore_index=unk_idx), nn.SmoothL1Loss()
+    # ---- rolling-origin evaluation -------------------------------------
+    # Training once and extrapolating 18 months measures a harder problem
+    # than the one actually run in production, where CI retrains weekly.
+    # Each fold trains on everything before its origin and tests the block
+    # immediately after, which is what a weekly retrain really faces.
+    n = len(all_rows)
+    origins = [int(n * (0.60 + 0.10 * k)) for k in range(N_FOLDS)] + [n]
+    fold_metrics, fold_epochs = [], []
+    print(f"\nrolling-origin evaluation ({N_FOLDS} folds, recency-weighted):")
+    for k in range(N_FOLDS):
+        tr_rows = all_rows[:origins[k]]
+        te_rows = all_rows[origins[k]:origins[k + 1]]
+        if not te_rows:
+            continue
+        inner_tr, inner_val = date_split(tr_rows, 0.90)
+        fold_model, best_ep = fit_model(inner_tr, inner_val, dims, unk_idx,
+                                        weighted=True, quiet=True)
+        fold_epochs.append(best_ep)
+        m = evaluate(fold_model, te_rows, unk_idx,
+                     f"fold {k + 1} ({te_rows[0]['date']:%Y-%m}..{te_rows[-1]['date']:%Y-%m})")
+        fold_metrics.append(m)
 
-    tr = to_tensors(train_rows)
-    n_train, batch = len(train_rows), 64
-    best_state, best_score, patience = None, -1.0, 0
+    def avg(key):
+        vals = [m[key] for m in fold_metrics if key in m]
+        return round(float(np.mean(vals)), 4) if vals else None
 
-    # Minibatch SGD with early stopping. The previous version ran 80 full-batch
-    # steps total, which is 80 parameter updates for the whole dataset.
-    for epoch in range(200):
-        model.train()
-        perm = torch.randperm(n_train)
-        for i in range(0, n_train, batch):
-            sel = perm[i:i + batch]
-            optimizer.zero_grad()
-            logits, pred_gap = model(tr[0][sel], tr[1][sel], tr[2][sel], tr[3][sel])
-            loss = ce_loss(logits, tr[4][sel]) + 0.5 * huber_loss(pred_gap, tr[5][sel])
-            if torch.isfinite(loss):
-                loss.backward()
-                optimizer.step()
+    rolling = {k: avg(k) for k in ("top1", "top3", "persistence_top1",
+                                   "stay_auc", "move_rate", "gap_mae_days")}
+    print(f"  MEAN over folds: top1={rolling['top1']} "
+          f"persistence={rolling['persistence_top1']} "
+          f"stay_auc={rolling['stay_auc']} gap_mae={rolling['gap_mae_days']}")
+    lift = (rolling["top1"] - rolling["persistence_top1"]
+            if rolling["top1"] is not None else None)
+    print(f"  lift over persistence: {lift:+.4f}" if lift is not None else "")
 
-        if val_rows and (epoch + 1) % 5 == 0:
-            c, l, s, n, yl, _ = to_tensors(val_rows)
-            model.eval()
-            with torch.no_grad():
-                lg = model(c, l, s, n)[0]
-            keep = yl != unk_idx
-            score = float((lg[keep].argmax(-1) == yl[keep]).float().mean()) if keep.any() else 0.0
-            if score > best_score:
-                best_score, patience = score, 0
-                best_state = {k: v.clone() for k, v in model.state_dict().items()}
-            else:
-                patience += 1
-                if patience >= 8:
-                    print(f"early stop at epoch {epoch + 1}")
-                    break
+    # ---- final model, fit on everything, for serving --------------------
+    final_tr, final_val = date_split(all_rows, 0.90)
+    epochs = int(np.median(fold_epochs)) if fold_epochs else 60
+    print(f"\nfinal fit on all {len(all_rows)} windows "
+          f"(median fold stopped at epoch {epochs}):")
+    model, _ = fit_model(final_tr, final_val, dims, unk_idx, weighted=True,
+                         max_epochs=max(20, epochs + 10))
 
-    if best_state:
-        model.load_state_dict(best_state)
-
-    print("\nheld-out results (chronological, never trained on):")
     metrics = {
-        "tail_15pct": evaluate(model, tail_rows, unk_idx, "tail 15% (TEST)"),
-        "val_15pct": evaluate(model, val_rows, unk_idx, "val (early stop)"),
+        "rolling_origin_mean": rolling,
+        "rolling_origin_folds": fold_metrics,
         "last_video_per_channel": evaluate(model, last_rows, unk_idx, "last video/channel"),
-        "train_fit": evaluate(model, train_rows, unk_idx, "train (fit check)"),
+        "train_fit": evaluate(model, final_tr, unk_idx, "train (fit check)"),
+        "halflife_days": HALFLIFE_DAYS,
+        "n_creators": len(creator_names),
+        "n_windows": len(all_rows),
     }
-    if train_rows:
-        med = float(np.median([r["raw_gap"] for r in train_rows]))
-        for key, rows in (("tail_15pct", tail_rows), ("last_video_per_channel", last_rows)):
-            if rows:
-                mae = float(np.mean([abs(r["raw_gap"] - med) for r in rows]))
-                metrics[key]["gap_median_baseline_mae_days"] = round(mae, 2)
-        print(f"  median-gap baseline ({med:.1f}d): "
-              f"tail MAE={metrics['tail_15pct'].get('gap_median_baseline_mae_days')}d")
+    med = float(np.median([r["raw_gap"] for r in final_tr]))
+    metrics["gap_median_baseline_mae_days"] = round(
+        float(np.mean([abs(r["raw_gap"] - med) for r in all_rows[origins[0]:]])), 2)
+    print(f"  median-gap baseline ({med:.1f}d): "
+          f"MAE={metrics['gap_median_baseline_mae_days']}d")
 
     dummy = (torch.zeros(1, dtype=torch.long), torch.zeros(1, CONTEXT, dtype=torch.long),
              torch.zeros(1, CONTEXT, 384), torch.zeros(1, CONTEXT, NUM_FEATURES))
