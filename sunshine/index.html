@@ -99,8 +99,9 @@
     <div class="lbl">Period</div>
     <div class="btns" id="period"></div>
     </div>
-    <p id="tempNote" style="display:none;margin:6px 0 0">1991–2020
-       climatology — temperature layers have no monthly period.</p>
+    <p id="tempNote" style="display:none;margin:6px 0 0">Temperature
+       layers have no monthly period (ERA5 1991–2020; coldest-month
+       land cap from WorldClim 1970–2000).</p>
     <div id="liveControls" style="display:none">
     <div class="lbl">Live now (Bay Area view only)</div>
     <div class="btns" id="live">
@@ -259,7 +260,7 @@
        layer, resolution, and native-vs-modeled status.</p>
     <p><b>Coconut temperature layers</b> (loaded only when first
        selected; identical data and values in World and Bay Area views
-       at the same zoom). Four layers, three survival constraints.
+       at the same zoom). Four layers, four survival constraints.
        <b>Rare-freeze min</b> is the 1-in-10-year coldest night
        (10th percentile of annual daily-Tmin minima, 1991–2020):
        UF/IFAS HS40 (Broschat &amp; Crane) notes injury and possible
@@ -272,7 +273,14 @@
        after hours below 4.4&nbsp;°C). <b>Coldest-month mean</b> captures
        the second failure mode — chronic cool winters that never quite
        freeze (San Diego, Auckland) yet exclude natural long-term
-       coconuts. <b>Winter warmth + light</b> (coldest-quarter mean
+       coconuts; on land cells this layer is <i>land-capped</i> —
+       never warmer than the WorldClim&nbsp;2.1 (1970–2000) land-only
+       coldest-month maximum in/near the cell +0.4&nbsp;°C — because
+       ocean-mixed grid cells inflate narrow coastal/delta land
+       (Venice, Louisiana: grid 14.5&nbsp;°C vs land ≈12.5&nbsp;°C);
+       ocean cells are unchanged, and the cap is modelled and
+       period-mismatched, like the winter-light proxy.
+       <b>Winter warmth + light</b> (coldest-quarter mean
        temperature + 2× coldest-quarter sunshine hours/day, threshold
        ≥&nbsp;23) is the third constraint, added after Taipei exposed
        the gap: no purely thermal factor excludes Taipei — it is warmer
@@ -283,32 +291,41 @@
        (1 h/day of winter sun ≈ 2&nbsp;°C effective: crown/soil solar
        heating and photosynthesis through the chilling season), with
        sunshine from the ERA5 2020–2022 proxy on this page.
-       <b>Annual mean</b> is fruiting/heat-sum context only,
-       <i>not</i> a survival constraint: Bermuda survives with poor,
-       erratic fruiting, and reliable fruiting needs roughly
-       20–22&nbsp;°C annual mean. Survival ≠ fruiting.</p>
+       <b>Annual mean</b> is the fourth constraint (≥&nbsp;18&nbsp;°C),
+       added after the Channel Islands and Tijuana exposed the gap:
+       ocean moderation gives them mild winters (coldest month
+       13.4–14.1&nbsp;°C, essentially no freeze) but cool years
+       (annual mean 15.3–16.7&nbsp;°C, far below marginal-survival
+       Madeira 18.1, Perth 18.4, Malta 19.4) — a heat-sum /
+       chronic-chilling floor. It is calibrated, not derived, and
+       steep-island cells read cool (Tenerife in-band). Reliable
+       fruiting still needs roughly 20–22&nbsp;°C annual mean.
+       Survival ≠ fruiting.</p>
     <p><b>Boundary.</b> Hypothetical survival limit,
        water/rainfall excluded — not a planting recommendation.
-       S&nbsp;=&nbsp;min((L1+3.75)/2, L2−13, (L4−23)/2); the dark-green line is
+       S&nbsp;=&nbsp;min((L1+3.75)/2, L2cap−13, (L4−23)/2, L3−18); the dark-green line is
        S&nbsp;=&nbsp;0 (rare-freeze min &gt;&nbsp;−3.75&nbsp;°C <i>and</i>
-       coldest-month mean ≥&nbsp;13&nbsp;°C <i>and</i> winter
-       warmth+light ≥&nbsp;23), the pale ribbon is the
+       land-capped coldest-month mean ≥&nbsp;13&nbsp;°C <i>and</i> winter
+       warmth+light ≥&nbsp;23 <i>and</i> annual mean ≥&nbsp;18&nbsp;°C), the pale ribbon is the
        uncertainty band −1&nbsp;≤&nbsp;S&nbsp;≤&nbsp;1, with faint
        S&nbsp;=&nbsp;±1 edges. The −3.75&nbsp;°C is recalibrated for
        this coarse (~0.7°) freeze field — the physiological central
        value is −3&nbsp;°C with a −5…−1&nbsp;°C band, so on this grid
-       the ribbon spans L1 −5.75…−1.75&nbsp;°C / L2 12…14&nbsp;°C /
-       L4 21…25 combinations; do not transfer these numbers to another dataset
-       without recalibration. On 33 sanity sites (including Taipei/Sydney out and
-       Kaohsiung/Tainan/Malta in) the rule is 30/33 with zero decisive
-       (|S|&nbsp;&gt;&nbsp;1) errors; San Diego, Cape Town and Galveston
-       are the in-band misses, as they should be. Microclimate, cultivar and nutrition live in
+       the ribbon spans L1 −5.75…−1.75&nbsp;°C / L2cap 12…14&nbsp;°C /
+       L4 21…25 / L3 17…19&nbsp;°C combinations; do not transfer these numbers to another dataset
+       without recalibration. On 38 sanity sites (including Taipei/Sydney,
+       the Channel Islands and Tijuana out and Kaohsiung/Tainan/Malta in)
+       the rule is 36/38 with zero decisive
+       (|S|&nbsp;&gt;&nbsp;1) errors; Galveston (S&nbsp;=&nbsp;−0.80) and
+       Venice, Louisiana (S&nbsp;≈&nbsp;0.00, on the line) are the
+       in-band misses, as they should be. Microclimate, cultivar and nutrition live in
        the band. S was Gaussian-smoothed (σ&nbsp;=&nbsp;1.25 native
        cells) before contouring; the line continues over ocean.</p>
     <p><b>Temperature sources/resolution.</b> ERA5 1991–2020 via the
-       public WeatherBench2 aggregates: coldest-month and annual means
-       native 0.25° (weekly-mean reconstruction, climatology error
-       ≈0.02&nbsp;°C); rare-freeze min native ~0.70° (daily-Tmin),
+       public WeatherBench2 aggregates: annual mean native 0.25° and
+       coldest-month mean native 0.25° land-capped as above
+       (weekly-mean reconstruction, climatology error
+       ≈0.02&nbsp;°C before the cap); rare-freeze min native ~0.70° (daily-Tmin),
        bilinearly placed on the 0.25° grid and labelled as such — it
        is <i>not</i> 0.25° detail. Coarse zooms average cells into
        0.5°/1°/2°/4° blocks (means, in-code decimation of the same
@@ -316,28 +333,31 @@
        at zoom&nbsp;≥&nbsp;9, in <i>both</i> views, coldest-month and
        annual means switch to a <i>modelled</i> 2.5′ (~4.6&nbsp;km)
        downscale — ERA5 native plus the WorldClim&nbsp;2.1 (1970–2000)
-       spatial delta; ocean cells replicate native, and the freeze
+       spatial delta (this deep coldest-month value is the modelled
+       land downscale, not the capped native plane); ocean cells replicate native, and the freeze
        layer is replicated, never downscaled, so no frost-pocket detail
        is fabricated. Everywhere else at high zoom stays native.</p>
     <p><b>Geography sanity, and flagged consequences.</b> The line
        crosses central Florida (Tampa in, Jacksonville out), the Gulf
-       coast at Galveston (on the line; Houston/New Orleans out), runs
-       offshore of California (San Diego in-band, Los Angeles out; San
-       Francisco/San Jose decisively out on coldest-month mean),
+       coast near Galveston (in-band, just outside; Houston/New Orleans
+       out; Venice in the Mississippi delta on the line, S&nbsp;≈&nbsp;0,
+       with the delta tip in-band), runs well offshore of California
+       (Channel Islands, Tijuana/San Diego and Los Angeles decisively
+       out on annual mean; San Francisco/San Jose decisively out),
        passes between Okinawa (in) and Kagoshima (out), notches through
        northern Taiwan (Taipei out on winter light, Taichung/Kaohsiung
        in), Malta in-band with Sicily out, Brisbane in / Sydney out, Durban in / Cape Town
-       in-band, Florianópolis in / Buenos Aires out. Four consequences
+       decisively out on annual mean, Florianópolis in / Buenos Aires out. Four consequences
        of this definition are flagged rather than
-       hidden: the <b>Azores fall inside</b> decisively (ocean-island
-       coldest-month mean 14.7&nbsp;°C); <b>Fuzhou falls outside</b>
-       decisively (10.3&nbsp;°C, winter monsoon); <b>Nairobi falls
+       hidden: the <b>Azores fall in-band</b> (annual mean
+       17.7&nbsp;°C; Tenerife likewise in-band on a steep-island cell);
+       <b>Fuzhou falls outside</b>
+       decisively (coldest month 10.3&nbsp;°C, winter monsoon); <b>Nairobi falls
        inside</b> decisively (coldest month 17.4&nbsp;°C, freeze min
-       9.6&nbsp;°C — equatorial highlands punch no hole under these
-       constraints; its ~19&nbsp;°C annual mean is the only signal,
-       hence the fruiting layer); and in <b>New Zealand the line runs
-       through Northland</b> (Kaitaia in-band, Auckland out) instead of
-       passing wholly north of the country.</p>
+       9.6&nbsp;°C, annual mean 19.4&nbsp;°C — equatorial highlands
+       punch no hole under these constraints); and <b>New Zealand
+       falls wholly outside</b> (Kaitaia and Auckland decisively out
+       on annual mean), so the line passes north of the country.</p>
   </div>
   <div id="map"></div>
 </div>
@@ -1225,13 +1245,16 @@ map.on('mousemove click',e=>{
 });
 
 // ---------- Coconut temperature layers (lazy, one dataset both views) ----------
-// Assets fetch only on first temperature selection (~1.1 MB total):
-//  coconut_temp_025_v2.b64    whole-globe L1/L2/L3/L4 on the 0.25deg grid
-//    (720x1440x3 int16 degC*10, predictor-residual zigzag-varint,
-//     gzip+base64; L2/L3 native 0.25deg, L1 native ~0.70deg on-grid)
+// Assets fetch only on first temperature selection (~1.9 MB total):
+//  coconut_temp_025_v3.b64    whole-globe [L1,L2cap,L3,L4] on the 0.25deg grid
+//    (720x1440x4 int16 degC*10, predictor-residual zigzag-varint,
+//     gzip+base64; L3 native 0.25deg, L2cap = L2 land-capped at the
+//     WorldClim land coldest-month max +0.4C on land cells, ocean
+//     unchanged, L1 native ~0.70deg on-grid)
 //  coconut_deep_bay_v1.b64    Bay-only modelled 2.5' L2/L3 subset
 //    (51x93, latTop 38.95833, lonLeft -125.0) + land bitmask
-//  coconut_boundary_v2.geojson.gz.b64  S=0 / S=+-1 lines + ribbon
+//  coconut_boundary_v3.geojson.gz.b64  S=0 / S=+-1 lines + ribbon,
+//    S=min((L1+3.75)/2,L2cap-13,(L4-23)/2,L3-18) smoothed sigma1.25
 // Overview zooms decimate the same native grid in code (block means),
 // no separate overview file. Bay and World sample the identical arrays
 // through tempAt()/the same draw code; viewMode is never consulted, so
@@ -1244,10 +1267,14 @@ const TEMP={
       note:'Survival needs &gt; <b>−3.75 °C</b> on this coarse (~0.7° native) '+
            'freeze field — recalibrated from the physiological −3 °C; pale band '+
            '−5.75…−1.75 °C. Dark-green line = combined boundary S=0.'},
- tL2:{idx:1,title:'Coconut: coldest-month mean °C · 1991–2020',
+ tL2:{idx:1,title:'Coconut: coldest-month mean °C · 1991–2020 (land-capped)',
       lo:0,hi:26,thr:13,band:[12,14],
       ticks:[0,5,10,13,18,26],
       note:'Survival needs ≥ <b>13 °C</b>; pale band 12–14 °C. '+
+           'Land cells are capped at the WorldClim 2.1 (1970–2000) '+
+           'land-only coldest-month maximum in/near the cell +0.4 °C '+
+           '(modelled, period-mismatched), removing ocean-mixing warm '+
+           'bias in narrow coastal/delta cells; ocean cells unchanged. '+
            'Dark-green line = combined boundary S=0.'},
  tL4:{idx:3,title:'Coconut: winter warmth + light index · coldest-quarter mean °C + 2×sunshine h/day',
       lo:0,hi:42,thr:23,band:[21,25],
@@ -1258,12 +1285,15 @@ const TEMP={
            'but its monsoon winter is too dark (≈2.4 h/day); sunny-winter '+
            'Malta/Brisbane pass. Empirical calibrated index, water excluded. '+
            'Dark-green line = combined boundary S=0.'},
- tL3:{idx:2,title:'Coconut: annual mean °C · 1991–2020 (fruiting context)',
-      lo:0,hi:30,thr:21,band:[20,22],
-      ticks:[0,10,15,21,30],
-      note:'<b>Not</b> a survival constraint: reliable fruiting needs roughly '+
-           '<b>20–22 °C</b> annual mean (pale band). Boundary line is still '+
-           'the L1+L2+L4 survival limit.'}
+ tL3:{idx:2,title:'Coconut: annual mean °C · 1991–2020',
+      lo:0,hi:30,thr:18,band:[17,19],
+      ticks:[0,10,15,18,22,30],
+      note:'Survival needs ≥ <b>18 °C</b>; pale band 17–19 °C. '+
+           'Annual-warmth/heat-sum floor: ocean-moderated coasts with '+
+           'mild winters but cool years (Channel Islands, Tijuana/San '+
+           'Diego, Cape Town) fail here. Reliable fruiting still needs '+
+           'roughly 20–22 °C — survival ≠ fruiting. '+
+           'Dark-green line = combined boundary S=0.'}
 };
 const TEMP_ROWS=720,TEMP_COLS=1440;
 const DEEP={rows:51,cols:93,r0:1225,c0:1320,latTop:90-1225/24,lonLeft:-125.0,res:1/24};
@@ -1337,9 +1367,9 @@ async function ensureTempLoaded(){
   document.getElementById('readout').textContent='Loading temperature layers…';
   tempLoading=(async()=>{
     const [natBuf,deepBuf,bndBuf]=await Promise.all([
-      fetchGzB64('coconut_temp_025_v2.b64'),
+      fetchGzB64('coconut_temp_025_v3.b64'),
       fetchGzB64('coconut_deep_bay_v1.b64'),
-      fetchGzB64('coconut_boundary_v2.geojson.gz.b64')]);
+      fetchGzB64('coconut_boundary_v3.geojson.gz.b64')]);
     const planes=new Int16Array(4*TEMP_ROWS*TEMP_COLS);
     let pos=0;
     for(let p=0;p<4;p++)
@@ -1533,7 +1563,7 @@ function showTemp(lat,lon){
     return;
   }
   const s=tempAt(lat,lon),[l1,l2,l3,l4]=s.vals;
-  const S=Math.min((l1+3.75)/2,l2-13,(l4-23)/2),pass=l1>-3.75&&l2>=13&&l4>=23;
+  const S=Math.min((l1+3.75)/2,l2-13,(l4-23)/2,l3-18),pass=l1>-3.75&&l2>=13&&l4>=23&&l3>=18;
   const near=nearestCity(lat,lon);
   const mark=t=>tempLayer===t?'▶ ':'';
   const fruit=l3>=22?'reliable-fruiting range':(l3>=20?'marginal-fruiting range':'below reliable-fruiting range');
@@ -1545,22 +1575,25 @@ function showTemp(lat,lon){
     ?'Bay deep zoom, ocean cell: coldest-month/annual means native 0.25° '+
      'replicated (no land delta); rare-freeze min native ~0.70° replicated. '+
      'ERA5 1991–2020.'
-    :'ERA5 1991–2020 native grid: coldest-month/annual means 0.25°, '+
-     'rare-freeze min ~0.70° native on the 0.25° grid'+
+    :'ERA5 1991–2020 native grid: annual mean 0.25°, coldest month '+
+     '0.25° land-capped (WorldClim land max +0.4 °C) on land cells, '+
+     'ocean unchanged; rare-freeze min ~0.70° native on the 0.25° grid'+
      (map.getZoom()>=9?' (deep modelled detail exists only over the Bay Area)':'')+'.';
   document.getElementById('readout').innerHTML=
     (near?`<b>Near ${near.name}, ${near.country}</b> · `:'')+
     `${s.lat.toFixed(3)}, ${s.lon.toFixed(3)}<br>`+
     `${mark('tL1')}Freeze minimum: <b>${l1.toFixed(1)} °C</b> `+
       `(${l1>-3.75?'✓':'✗'} &gt; −3.75 °C)<br>`+
-    `${mark('tL2')}Coldest month: <b>${l2.toFixed(1)} °C</b> `+
+    `${mark('tL2')}Coldest month${s.source==='native'?' (land-capped)':''}: <b>${l2.toFixed(1)} °C</b> `+
       `(${l2>=13?'✓':'✗'} ≥ 13 °C)<br>`+
     `${mark('tL4')}Winter warmth + light: <b>${l4.toFixed(1)}</b> `+
       `(${l4>=23?'✓':'✗'} ≥ 23; coldest-quarter °C + 2×sun h/day)<br>`+
-    `${mark('tL3')}Annual mean: <b>${l3.toFixed(1)} °C</b> (${fruit}; not survival)<br>`+
+    `${mark('tL3')}Annual mean: <b>${l3.toFixed(1)} °C</b> `+
+      `(${l3>=18?'✓':'✗'} ≥ 18 °C survival; ${fruit})<br>`+
     `<b>Coconut survival: ${pass?'PASS':'FAIL'}</b> · S=${S.toFixed(2)}`+
     (Math.abs(S)<=1?' · inside uncertainty band |S|≤1':' · decisive, outside band')+
-    `<br><i>${prov} Hypothetical survival limit, water excluded; winter-light term from ERA5 sunshine proxy 2020–2022.</i>`;
+    `<br><i>${prov} S=min((L1+3.75)/2, L2cap−13, (L4−23)/2, L3−18). `+
+    `Hypothetical survival limit, water excluded; winter-light term from ERA5 sunshine proxy 2020–2022.</i>`;
 }
 
 // ---------- Labels: Bay Area (original) + global viewport labels ----------
