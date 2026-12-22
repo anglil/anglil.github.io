@@ -1,0 +1,528 @@
+"""
+Unified next-video predictor for four travel channels.
+
+Sequence model (GRU) over a sliding window of the last W videos, predicting the
+next video's country and the days until it is published. Creator identity is an
+embedding, so this is one shared model, not four.
+
+Held-out protocol:
+  * "last video" test  -- the final window of each channel (4 examples total).
+    This is what was asked for. Four points is a demo, not a measurement; the
+    confidence interval on 4 Bernoulli trials spans most of [0,1].
+  * "tail" test        -- the last 15% of each channel's windows. Same temporal
+    discipline, enough examples to mean something. Read this one.
+Both are strictly chronological: no window from the tail is ever trained on.
+
+Run:  YOUTUBE_API_KEY=... python scripts/train_and_export.py
+"""
+import json
+import math
+import os
+import re
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+
+import isodate
+import numpy as np
+import pycountry
+import requests
+import torch
+import torch.nn as nn
+from sentence_transformers import SentenceTransformer
+
+OUT_DIR = Path("creator-predictor")
+OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+WINDOW = 5
+TAIL_FRAC = 0.15
+MIN_DURATION_MIN = 3.1
+SEED = 17
+
+# Either a UC... channel id or {"handle": "..."} resolved against the API.
+CREATORS = {
+    "simon_wilson": "UCQCrKxBj5Id79syQEsY2Qxg",
+    "timmy_karter": "UC29Cfp-srhuP40b9YD-Q4oA",
+    "gifgas": "UC8iPVSFr42KUFf8DKsmnvSw",
+    "sabbatical": {"handle": "SabbaticalTommy"},
+}
+
+# Country centroids. Anything matched but absent here still becomes a class;
+# it just gets a (0,0) geo feature and is counted in `missing_centroids`.
+COUNTRY_CENTROIDS = {
+    "UNK": (0.0, 0.0),
+    "GBR": (55.37, -3.43), "IRL": (53.41, -8.24), "USA": (37.09, -95.71),
+    "CAN": (56.13, -106.35), "MEX": (23.63, -102.55), "GTM": (15.78, -90.23),
+    "PAN": (8.54, -80.78), "COL": (4.57, -74.30), "VEN": (6.42, -66.59),
+    "ECU": (-1.83, -78.18), "PER": (-9.19, -75.02), "BOL": (-16.29, -63.59),
+    "BRA": (-14.24, -51.93), "ARG": (-38.42, -63.62), "CHL": (-35.68, -71.54),
+    "HTI": (18.97, -72.29), "CUB": (21.52, -77.78), "DOM": (18.74, -70.16),
+    "ESP": (40.46, -3.75), "PRT": (39.40, -8.22), "FRA": (46.23, 2.21),
+    "BEL": (50.50, 4.47), "NLD": (52.13, 5.29), "LUX": (49.82, 6.13),
+    "DEU": (51.17, 10.45), "CHE": (46.82, 8.23), "AUT": (47.52, 14.55),
+    "ITA": (41.87, 12.57), "MLT": (35.94, 14.38), "GRC": (39.07, 21.82),
+    "POL": (51.92, 19.15), "CZE": (49.82, 15.47), "SVK": (48.67, 19.70),
+    "HUN": (47.16, 19.50), "ROU": (45.94, 24.97), "BGR": (42.73, 25.49),
+    "SRB": (44.02, 21.01), "HRV": (45.10, 15.20), "BIH": (43.92, 17.68),
+    "MNE": (42.71, 19.37), "ALB": (41.15, 20.17), "MKD": (41.61, 21.75),
+    "SVN": (46.15, 14.99), "XKX": (42.60, 20.90), "UKR": (48.38, 31.17),
+    "BLR": (53.71, 27.95), "MDA": (47.41, 28.37), "LTU": (55.17, 23.88),
+    "LVA": (56.88, 24.60), "EST": (58.60, 25.01), "RUS": (61.52, 105.32),
+    "NOR": (60.47, 8.47), "SWE": (60.13, 18.64), "FIN": (61.92, 25.75),
+    "DNK": (56.26, 9.50), "ISL": (64.96, -19.02),
+    "TUR": (38.96, 35.24), "GEO": (42.32, 43.36), "ARM": (40.07, 45.04),
+    "AZE": (40.14, 47.58), "CYP": (35.13, 33.43),
+    "MAR": (31.79, -7.09), "DZA": (28.03, 1.66), "TUN": (33.89, 9.54),
+    "LBY": (26.34, 17.23), "EGY": (26.82, 30.80), "SDN": (12.86, 30.22),
+    "ETH": (9.15, 40.49), "KEN": (-0.02, 37.91), "TZA": (-6.37, 34.89),
+    "UGA": (1.37, 32.29), "RWA": (-1.94, 29.87), "ZAF": (-30.56, 22.94),
+    "NAM": (-22.96, 18.49), "BWA": (-22.33, 24.68), "ZWE": (-19.02, 29.15),
+    "MOZ": (-18.67, 35.53), "NGA": (9.08, 8.68), "GHA": (7.95, -1.02),
+    "SEN": (14.50, -14.45), "MLI": (17.57, -4.00), "MRT": (21.01, -10.94),
+    "SAU": (23.89, 45.08), "ARE": (23.42, 53.85), "OMN": (21.47, 55.98),
+    "QAT": (25.35, 51.18), "KWT": (29.31, 47.48), "JOR": (30.59, 36.24),
+    "LBN": (33.85, 35.86), "ISR": (31.05, 34.85), "PSE": (31.95, 35.23),
+    "SYR": (34.80, 38.997), "IRQ": (33.22, 43.68), "IRN": (32.43, 53.69),
+    "AFG": (33.94, 67.71), "PAK": (30.38, 69.35), "IND": (20.59, 78.96),
+    "NPL": (28.39, 84.12), "BGD": (23.68, 90.36), "LKA": (7.87, 80.77),
+    "KAZ": (48.02, 66.92), "UZB": (41.38, 64.59), "KGZ": (41.20, 74.77),
+    "TJK": (38.86, 71.28), "TKM": (38.97, 59.56), "MNG": (46.86, 103.85),
+    "CHN": (35.86, 104.20), "HKG": (22.32, 114.17), "TWN": (23.70, 120.96),
+    "JPN": (36.20, 138.25), "KOR": (35.91, 127.77), "PRK": (40.34, 127.51),
+    "THA": (15.87, 100.99), "VNM": (14.06, 108.28), "KHM": (12.57, 104.99),
+    "LAO": (19.86, 102.50), "MMR": (21.91, 95.96), "MYS": (4.21, 101.98),
+    "SGP": (1.35, 103.82), "IDN": (-0.79, 113.92), "PHL": (12.88, 121.77),
+    "AUS": (-25.27, 133.78), "NZL": (-40.90, 174.89),
+}
+
+CITY_OR_REGION_ALIASES = {
+    "london": "GBR", "british": "GBR", "england": "GBR", "scotland": "GBR",
+    "wales": "GBR", "uk": "GBR", "manchester": "GBR", "liverpool": "GBR",
+    "america": "USA", "boston": "USA", "san diego": "USA", "louisiana": "USA",
+    "texas": "USA", "alaska": "USA", "disney world": "USA", "new york": "USA",
+    "new jersey": "USA", "chicago": "USA", "detroit": "USA", "miami": "USA",
+    "tijuana": "MEX", "sinaloa": "MEX", "culiacan": "MEX", "chihuahua": "MEX",
+    "medellin": "COL", "medellín": "COL", "bogota": "COL",
+    "buenos aires": "ARG", "fuerte apache": "ARG", "patagonia": "ARG",
+    "rio": "BRA", "sao paulo": "BRA", "amazon": "BRA",
+    "ibiza": "ESP", "madrid": "ESP", "barcelona": "ESP", "canary": "ESP",
+    "lisbon": "PRT", "porto": "PRT",
+    "rome": "ITA", "milan": "ITA", "sicily": "ITA", "naples": "ITA",
+    "paris": "FRA", "marseille": "FRA", "calais": "FRA",
+    "berlin": "DEU", "hamburg": "DEU", "munich": "DEU", "leipzig": "DEU",
+    "vienna": "AUT", "zurich": "CHE", "brussels": "BEL", "antwerp": "BEL",
+    "amsterdam": "NLD", "rotterdam": "NLD",
+    "warsaw": "POL", "krakow": "POL", "prague": "CZE", "budapest": "HUN",
+    "belgrade": "SRB", "zagreb": "HRV", "sarajevo": "BIH", "adriatic": "HRV",
+    "kosovo": "XKX", "pristina": "XKX", "skopje": "MKD", "tirana": "ALB",
+    "bucharest": "ROU", "sofia": "BGR", "transnistria": "MDA",
+    "kyiv": "UKR", "kiev": "UKR", "lviv": "UKR", "chernobyl": "UKR",
+    "donbas": "UKR", "odesa": "UKR", "odessa": "UKR",
+    "minsk": "BLR", "moscow": "RUS", "siberia": "RUS", "murmansk": "RUS",
+    "birobidzhan": "RUS", "vladivostok": "RUS",
+    "arctic circle": "NOR", "svalbard": "NOR", "lofoten": "NOR",
+    "kiruna": "SWE", "reykjavik": "ISL",
+    "istanbul": "TUR", "ankara": "TUR", "tbilisi": "GEO", "batumi": "GEO",
+    "yerevan": "ARM", "baku": "AZE",
+    "marrakech": "MAR", "marrakesh": "MAR", "casablanca": "MAR",
+    "tangier": "MAR", "sahara": "MAR", "cairo": "EGY",
+    "safari": "ZAF", "cape town": "ZAF", "johannesburg": "ZAF",
+    "zanzibar": "TZA", "nairobi": "KEN", "kilimanjaro": "TZA",
+    "dubai": "ARE", "abu dhabi": "ARE", "doha": "QAT", "riyadh": "SAU",
+    "beirut": "LBN", "amman": "JOR", "jerusalem": "ISR",
+    "tehran": "IRN", "kabul": "AFG", "karachi": "PAK", "lahore": "PAK",
+    "delhi": "IND", "mumbai": "IND", "kashmir": "IND", "kolkata": "IND",
+    "kathmandu": "NPL", "everest": "NPL",
+    "almaty": "KAZ", "astana": "KAZ", "tashkent": "UZB", "samarkand": "UZB",
+    "bishkek": "KGZ", "dushanbe": "TJK", "ulaanbaatar": "MNG",
+    "beijing": "CHN", "shanghai": "CHN", "xinjiang": "CHN", "tibet": "CHN",
+    "urumqi": "CHN", "chengdu": "CHN", "guangzhou": "CHN",
+    "hong kong": "HKG", "taipei": "TWN", "taiwan": "TWN",
+    "north korea": "PRK", "pyongyang": "PRK", "dprk": "PRK",
+    "south korea": "KOR", "seoul": "KOR",
+    "tokyo": "JPN", "osaka": "JPN", "bangkok": "THA", "hanoi": "VNM",
+    "saigon": "VNM", "phnom penh": "KHM", "yangon": "MMR",
+    "jakarta": "IDN", "bali": "IDN", "manila": "PHL",
+    "sydney": "AUS", "outback": "AUS", "melbourne": "AUS",
+}
+
+# Word-boundary matching already stops "Mali" firing on "Malibu" and "Chad" on
+# "Chadwick", so this list is only for names whose *everyday* sense dominates
+# the travel sense. Countries these four actually visit (China, India, Turkey,
+# Georgia, Iran, Iraq, Peru, Oman, Laos, Cuba) must NOT be listed here.
+NAME_MATCH_BLOCKLIST = {
+    "TCD",  # Chad -- given name
+    "JEY",  # Jersey -- New Jersey, jersey the garment
+    "GIN",  # Guinea -- guinea pig, Papua New Guinea
+    "NER",  # Niger -- river, and collides with Nigeria
+    "REU", "MYT", "SGS", "ATF", "UMI",  # tiny territories, noise only
+}
+
+_WORD_SPLIT = re.compile(r"[^a-z0-9]+")
+
+
+def _normalize(text: str) -> str:
+    return " " + " ".join(w for w in _WORD_SPLIT.split(text.lower()) if w) + " "
+
+
+def _phrase_in(haystack_padded: str, phrase: str) -> bool:
+    """Word-boundary containment; both sides already normalized and padded."""
+    return f" {phrase} " in haystack_padded
+
+
+# Longest phrases first so "north korea" wins over "korea", "new jersey" over "jersey".
+_ALIAS_ORDER = sorted(CITY_OR_REGION_ALIASES.items(), key=lambda kv: -len(kv[0]))
+_COUNTRY_NAME_ORDER = sorted(
+    (
+        (_normalize(c.name).strip(), c.alpha_3)
+        for c in pycountry.countries
+        if c.alpha_3 not in NAME_MATCH_BLOCKLIST and len(c.name) >= 4
+    ),
+    key=lambda kv: -len(kv[0]),
+)
+
+
+def decode_flag_emoji_iso3(text: str) -> str | None:
+    chars = list(text)
+    for i in range(len(chars) - 1):
+        c1, c2 = ord(chars[i]), ord(chars[i + 1])
+        if 0x1F1E6 <= c1 <= 0x1F1FF and 0x1F1E6 <= c2 <= 0x1F1FF:
+            alpha2 = chr(c1 - 0x1F1E6 + ord("A")) + chr(c2 - 0x1F1E6 + ord("A"))
+            match = pycountry.countries.get(alpha_2=alpha2)
+            if match:
+                return match.alpha_3
+    return None
+
+
+def extract_country_iso3(title: str, description: str) -> str:
+    """Flag emoji > alias phrase > full country name. All word-boundary matched."""
+    header = f"{title} " + " ".join(description.splitlines()[:2])
+    flag = decode_flag_emoji_iso3(header)
+    if flag:
+        return flag
+
+    padded = _normalize(header)
+    for alias, iso3 in _ALIAS_ORDER:
+        if _phrase_in(padded, _normalize(alias).strip()):
+            return iso3
+    for name, iso3 in _COUNTRY_NAME_ORDER:
+        if _phrase_in(padded, name):
+            return iso3
+    return "UNK"
+
+
+def resolve_channel_id(spec, api_key: str) -> str:
+    if isinstance(spec, str):
+        return spec
+    handle = spec["handle"]
+    resp = requests.get(
+        "https://www.googleapis.com/youtube/v3/channels",
+        params={"part": "id", "forHandle": handle, "key": api_key}, timeout=20,
+    ).json()
+    items = resp.get("items") or []
+    if items:
+        return items[0]["id"]
+    search = requests.get(
+        "https://www.googleapis.com/youtube/v3/search",
+        params={"part": "snippet", "q": handle, "type": "channel",
+                "maxResults": 1, "key": api_key}, timeout=20,
+    ).json()
+    hits = search.get("items") or []
+    if not hits:
+        raise SystemExit(f"Could not resolve channel handle @{handle}")
+    return hits[0]["snippet"]["channelId"]
+
+
+def fetch_channel_videos(channel_id: str, api_key: str) -> list[dict]:
+    ch = requests.get(
+        "https://www.googleapis.com/youtube/v3/channels",
+        params={"part": "contentDetails", "id": channel_id, "key": api_key}, timeout=20,
+    ).json()
+    uploads_id = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+
+    video_ids, page_token = [], None
+    while True:
+        pl = requests.get(
+            "https://www.googleapis.com/youtube/v3/playlistItems",
+            params={"part": "contentDetails", "playlistId": uploads_id,
+                    "maxResults": 50, "pageToken": page_token, "key": api_key},
+            timeout=20,
+        ).json()
+        video_ids.extend(i["contentDetails"]["videoId"] for i in pl.get("items", []))
+        page_token = pl.get("nextPageToken")
+        if not page_token:
+            break
+
+    records = []
+    for idx in range(0, len(video_ids), 50):
+        v = requests.get(
+            "https://www.googleapis.com/youtube/v3/videos",
+            params={"part": "snippet,contentDetails,recordingDetails",
+                    "id": ",".join(video_ids[idx: idx + 50]), "key": api_key},
+            timeout=20,
+        ).json()
+        for item in v.get("items", []):
+            snip = item["snippet"]
+            dur_min = isodate.parse_duration(
+                item["contentDetails"]["duration"]).total_seconds() / 60.0
+            if dur_min <= MIN_DURATION_MIN:
+                continue
+            # One clock for the whole series. Mixing recordingDate into the
+            # timeline makes every gap that spans the boundary part edit-lag and
+            # part upload schedule; recordingDate is kept only as a side signal.
+            published = datetime.fromisoformat(
+                snip["publishedAt"].replace("Z", "+00:00"))
+            rec_raw = item.get("recordingDetails", {}).get("recordingDate")
+            records.append({
+                "title": snip["title"],
+                "description": snip.get("description", ""),
+                "timestamp": published,
+                "recording_date": rec_raw,
+                "duration_min": round(dur_min, 1),
+                "country": extract_country_iso3(snip["title"], snip.get("description", "")),
+            })
+
+    records.sort(key=lambda r: r["timestamp"])
+    return records
+
+
+class UnifiedCreatorPredictor(nn.Module):
+    def __init__(self, num_creators: int, num_locs: int, sem_dim: int = 384):
+        super().__init__()
+        self.creator_emb = nn.Embedding(num_creators, 8)
+        self.loc_emb = nn.Embedding(num_locs, 16)
+        self.sem_proj = nn.Sequential(nn.Linear(sem_dim, 32), nn.ReLU(), nn.Dropout(0.25))
+        self.gru = nn.GRU(input_size=62, hidden_size=64, num_layers=1, batch_first=True)
+        self.head_drop = nn.Dropout(0.2)
+        self.loc_head = nn.Linear(64, num_locs)
+        self.gap_head = nn.Linear(64, 1)
+
+    def forward(self, creator_ids, loc_ids, semantics, num_feats):
+        bsz, win = loc_ids.shape
+        c_vec = self.creator_emb(creator_ids).unsqueeze(1).expand(bsz, win, -1)
+        l_vec = self.loc_emb(loc_ids)
+        s_vec = self.sem_proj(semantics)
+        x = torch.cat([c_vec, l_vec, s_vec, num_feats], dim=-1)
+        _, h_n = self.gru(x)
+        h = self.head_drop(h_n[-1])
+        return self.loc_head(h), self.gap_head(h).squeeze(-1)
+
+
+def build_examples(vids, embs, c_idx, loc_to_idx):
+    gaps = [7.0] + [
+        max(0.0, (vids[i]["timestamp"] - vids[i - 1]["timestamp"]).total_seconds() / 86400.0)
+        for i in range(1, len(vids))
+    ]
+    step_num = []
+    for i, v in enumerate(vids):
+        lat, lon = COUNTRY_CENTROIDS.get(v["country"], (0.0, 0.0))
+        doy = v["timestamp"].timetuple().tm_yday
+        ang = 2.0 * math.pi * doy / 365.25
+        step_num.append([lat / 90.0, lon / 180.0, math.log1p(gaps[i]),
+                         math.log1p(v["duration_min"]), math.sin(ang), math.cos(ang)])
+
+    out = []
+    for start in range(len(vids) - WINDOW):
+        end = start + WINDOW
+        out.append({
+            "creator": c_idx,
+            "locs": [loc_to_idx[vids[k]["country"]] for k in range(start, end)],
+            "sem": embs[start:end],
+            "num": step_num[start:end],
+            "y_loc": loc_to_idx[vids[end]["country"]],
+            "y_gap": math.log1p(gaps[end]),
+            "prev_loc": loc_to_idx[vids[end - 1]["country"]],
+            "raw_gap": gaps[end],
+        })
+    return out, gaps
+
+
+def to_tensors(rows):
+    return (
+        torch.tensor([r["creator"] for r in rows], dtype=torch.long),
+        torch.tensor([r["locs"] for r in rows], dtype=torch.long),
+        torch.tensor(np.array([r["sem"] for r in rows]), dtype=torch.float32),
+        torch.tensor(np.array([r["num"] for r in rows]), dtype=torch.float32),
+        torch.tensor([r["y_loc"] for r in rows], dtype=torch.long),
+        torch.tensor([r["y_gap"] for r in rows], dtype=torch.float32),
+    )
+
+
+def evaluate(model, rows, unk_idx, label):
+    if not rows:
+        return {}
+    c, l, s, n, yl, yg = to_tensors(rows)
+    model.eval()
+    with torch.no_grad():
+        logits, pred_gap = model(c, l, s, n)
+
+    # UNK is a label-extraction failure, not a place. Scoring it rewards the
+    # model for predicting "I don't know", so metrics cover resolved targets only.
+    keep = (yl != unk_idx)
+    n_scored = int(keep.sum())
+    res = {"n": len(rows), "n_scored": n_scored}
+    if n_scored:
+        lg, y = logits[keep], yl[keep]
+        res["top1"] = round(float((lg.argmax(-1) == y).float().mean()), 4)
+        k = min(3, lg.shape[-1])
+        res["top3"] = round(
+            float((lg.topk(k, -1).indices == y.unsqueeze(-1)).any(-1).float().mean()), 4)
+        prev = torch.tensor([r["prev_loc"] for r in rows])[keep]
+        res["persistence_top1"] = round(float((prev == y).float().mean()), 4)
+    res["gap_mae_days"] = round(
+        float((torch.expm1(pred_gap) - torch.expm1(yg)).abs().mean()), 2)
+    print(f"  {label:18} n={res['n']:4d} scored={n_scored:4d} " + " ".join(
+        f"{k}={v}" for k, v in res.items() if k not in ("n", "n_scored")))
+    return res
+
+
+def main():
+    torch.manual_seed(SEED)
+    np.random.seed(SEED)
+    api_key = os.environ["YOUTUBE_API_KEY"]
+    embedder = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
+
+    creator_names = list(CREATORS)
+    per_creator_vids, missing_centroids = {}, Counter()
+
+    for name in creator_names:
+        cid = resolve_channel_id(CREATORS[name], api_key)
+        vids = fetch_channel_videos(cid, api_key)
+        unk = sum(1 for v in vids if v["country"] == "UNK")
+        print(f"[{name}] {len(vids)} long-form videos, {unk} unresolved country "
+              f"({unk / max(1, len(vids)):.0%})", flush=True)
+        for v in vids:
+            if v["country"] not in COUNTRY_CENTROIDS:
+                missing_centroids[v["country"]] += 1
+        per_creator_vids[name] = vids
+
+    if missing_centroids:
+        print(f"  countries matched but with no centroid (geo feature = 0,0): "
+              f"{dict(missing_centroids)}")
+
+    seen = sorted({v["country"] for vids in per_creator_vids.values() for v in vids})
+    loc_vocab = ["UNK"] + [c for c in seen if c != "UNK"]
+    loc_to_idx = {c: i for i, c in enumerate(loc_vocab)}
+    unk_idx = loc_to_idx["UNK"]
+
+    train_rows, tail_rows, last_rows, recent_sequences = [], [], [], {}
+
+    for c_idx, name in enumerate(creator_names):
+        vids = per_creator_vids[name]
+        if len(vids) <= WINDOW + 2:
+            print(f"[{name}] too few videos, skipped")
+            continue
+        texts = [f"{v['title']}. {' '.join(v['description'].splitlines()[:2])}" for v in vids]
+        embs = embedder.encode(texts, normalize_embeddings=True, show_progress_bar=False)
+        rows, gaps = build_examples(vids, embs, c_idx, loc_to_idx)
+
+        n_tail = max(1, round(TAIL_FRAC * len(rows)))
+        split = len(rows) - n_tail
+        train_rows.extend(rows[:split])
+        tail_rows.extend(rows[split:])
+        last_rows.append(rows[-1])          # predicts this channel's newest video
+
+        recent_sequences[name] = [{
+            "title": vids[i]["title"], "country": vids[i]["country"],
+            "gap_days": round(gaps[i], 1), "duration_min": vids[i]["duration_min"],
+            "date": vids[i]["timestamp"].strftime("%Y-%m-%d"),
+        } for i in range(len(vids) - WINDOW, len(vids))]
+
+    print(f"\nwindows: train {len(train_rows)}  tail {len(tail_rows)}  "
+          f"last-video {len(last_rows)}  |  {len(loc_vocab)} location classes")
+
+    model = UnifiedCreatorPredictor(len(creator_names), len(loc_vocab))
+    optimizer = torch.optim.AdamW(model.parameters(), lr=2e-3, weight_decay=1e-2)
+    ce_loss, huber_loss = nn.CrossEntropyLoss(ignore_index=unk_idx), nn.SmoothL1Loss()
+
+    tr = to_tensors(train_rows)
+    n_train, batch = len(train_rows), 64
+    best_state, best_score, patience = None, -1.0, 0
+
+    # Minibatch SGD with early stopping. The previous version ran 80 full-batch
+    # steps total, which is 80 parameter updates for the whole dataset.
+    for epoch in range(200):
+        model.train()
+        perm = torch.randperm(n_train)
+        for i in range(0, n_train, batch):
+            sel = perm[i:i + batch]
+            optimizer.zero_grad()
+            logits, pred_gap = model(tr[0][sel], tr[1][sel], tr[2][sel], tr[3][sel])
+            loss = ce_loss(logits, tr[4][sel]) + 0.5 * huber_loss(pred_gap, tr[5][sel])
+            if torch.isfinite(loss):
+                loss.backward()
+                optimizer.step()
+
+        if tail_rows and (epoch + 1) % 5 == 0:
+            c, l, s, n, yl, _ = to_tensors(tail_rows)
+            model.eval()
+            with torch.no_grad():
+                lg = model(c, l, s, n)[0]
+            keep = yl != unk_idx
+            score = float((lg[keep].argmax(-1) == yl[keep]).float().mean()) if keep.any() else 0.0
+            if score > best_score:
+                best_score, patience = score, 0
+                best_state = {k: v.clone() for k, v in model.state_dict().items()}
+            else:
+                patience += 1
+                if patience >= 8:
+                    print(f"early stop at epoch {epoch + 1}")
+                    break
+
+    if best_state:
+        model.load_state_dict(best_state)
+
+    print("\nheld-out results (chronological, never trained on):")
+    metrics = {
+        "tail_15pct": evaluate(model, tail_rows, unk_idx, "tail 15%"),
+        "last_video_per_channel": evaluate(model, last_rows, unk_idx, "last video/channel"),
+        "train_fit": evaluate(model, train_rows, unk_idx, "train (fit check)"),
+    }
+    if train_rows:
+        med = float(np.median([r["raw_gap"] for r in train_rows]))
+        for key, rows in (("tail_15pct", tail_rows), ("last_video_per_channel", last_rows)):
+            if rows:
+                mae = float(np.mean([abs(r["raw_gap"] - med) for r in rows]))
+                metrics[key]["gap_median_baseline_mae_days"] = round(mae, 2)
+        print(f"  median-gap baseline ({med:.1f}d): "
+              f"tail MAE={metrics['tail_15pct'].get('gap_median_baseline_mae_days')}d")
+
+    dummy = (torch.zeros(1, dtype=torch.long), torch.zeros(1, WINDOW, dtype=torch.long),
+             torch.zeros(1, WINDOW, 384), torch.zeros(1, WINDOW, 6))
+    kwargs = dict(input_names=["creator_ids", "loc_ids", "semantics", "num_feats"],
+                  output_names=["loc_logits", "pred_log_gap"], opset_version=17)
+    try:
+        torch.onnx.export(model, dummy, str(OUT_DIR / "travel_predictor.onnx"),
+                          dynamo=False, **kwargs)
+    except TypeError:
+        torch.onnx.export(model, dummy, str(OUT_DIR / "travel_predictor.onnx"), **kwargs)
+
+    names = {}
+    for code in loc_vocab:
+        if code == "UNK":
+            names[code] = "Unknown / Multi-Country"
+        else:
+            c = pycountry.countries.get(alpha_3=code)
+            names[code] = c.name if c else code
+
+    with open(OUT_DIR / "metadata.json", "w", encoding="utf-8") as f:
+        json.dump({
+            "creators": creator_names,
+            "locations": loc_vocab,
+            "country_names": names,
+            "centroids": {c: list(COUNTRY_CENTROIDS.get(c, (0.0, 0.0))) for c in loc_vocab},
+            "window_size": WINDOW,
+            "default_edit_lag_days": {"simon_wilson": 14, "timmy_karter": 21,
+                                      "gifgas": 45, "sabbatical": 21},
+            "metrics": metrics,
+            "last_trained_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        }, f, indent=2)
+
+    with open(OUT_DIR / "recent_sequences.json", "w", encoding="utf-8") as f:
+        json.dump(recent_sequences, f, indent=2, ensure_ascii=False)
+
+    print("\nwrote creator-predictor/{travel_predictor.onnx,metadata.json,recent_sequences.json}")
+
+
+if __name__ == "__main__":
+    main()

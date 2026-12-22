@@ -1,0 +1,46 @@
+name: Train & Update Creator Predictor
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 7 * * 1"   # Retrains every Monday at 07:00 UTC with latest uploads
+  push:
+    paths:
+      - "scripts/train_and_export.py"
+
+permissions:
+  contents: write
+
+jobs:
+  train-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install CPU PyTorch & training dependencies
+        run: |
+          pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install onnx sentence-transformers isodate pycountry requests numpy
+
+      - name: Train unified model & export ONNX artifacts
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python scripts/train_and_export.py
+
+      - name: Commit updated model & recent sequences to GitHub Pages branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add creator-predictor/travel_predictor.onnx creator-predictor/metadata.json creator-predictor/recent_sequences.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: retrain creator predictor ONNX model [skip ci]"
+            git push
+          fi
