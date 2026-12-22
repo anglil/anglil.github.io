@@ -85,6 +85,7 @@
     <div class="btns" id="tempMetric">
       <button data-t="tL1">Coconut: freeze minimum</button>
       <button data-t="tL2">Coconut: coldest month</button>
+      <button data-t="tL4">Coconut: winter warmth + light</button>
       <button data-t="tL3">Coconut: annual mean</button>
     </div>
     <div id="boundaryWrap"><label><input type="checkbox" id="boundaryToggle" checked>
@@ -258,7 +259,7 @@
        layer, resolution, and native-vs-modeled status.</p>
     <p><b>Coconut temperature layers</b> (loaded only when first
        selected; identical data and values in World and Bay Area views
-       at the same zoom). Three layers, two survival constraints.
+       at the same zoom). Four layers, three survival constraints.
        <b>Rare-freeze min</b> is the 1-in-10-year coldest night
        (10th percentile of annual daily-Tmin minima, 1991–2020):
        UF/IFAS HS40 (Broschat &amp; Crane) notes injury and possible
@@ -271,25 +272,37 @@
        after hours below 4.4&nbsp;°C). <b>Coldest-month mean</b> captures
        the second failure mode — chronic cool winters that never quite
        freeze (San Diego, Auckland) yet exclude natural long-term
-       coconuts. <b>Annual mean</b> is fruiting/heat-sum context only,
+       coconuts. <b>Winter warmth + light</b> (coldest-quarter mean
+       temperature + 2× coldest-quarter sunshine hours/day, threshold
+       ≥&nbsp;23) is the third constraint, added after Taipei exposed
+       the gap: no purely thermal factor excludes Taipei — it is warmer
+       and less chilled than Malta, Madeira, Brisbane and Perth — but
+       its north-east-monsoon winter averages only ≈2.4 sunshine
+       h/day, versus ≥4.9 h/day at every known-survival site; Sydney
+       remains out on coldest-month mean. The index is empirical
+       (1 h/day of winter sun ≈ 2&nbsp;°C effective: crown/soil solar
+       heating and photosynthesis through the chilling season), with
+       sunshine from the ERA5 2020–2022 proxy on this page.
+       <b>Annual mean</b> is fruiting/heat-sum context only,
        <i>not</i> a survival constraint: Bermuda survives with poor,
        erratic fruiting, and reliable fruiting needs roughly
        20–22&nbsp;°C annual mean. Survival ≠ fruiting.</p>
-    <p><b>Boundary.</b> Hypothetical <i>thermal</i> survival limit,
+    <p><b>Boundary.</b> Hypothetical survival limit,
        water/rainfall excluded — not a planting recommendation.
-       S&nbsp;=&nbsp;min((L1+3.75)/2, L2−13); the dark-green line is
+       S&nbsp;=&nbsp;min((L1+3.75)/2, L2−13, (L4−23)/2); the dark-green line is
        S&nbsp;=&nbsp;0 (rare-freeze min &gt;&nbsp;−3.75&nbsp;°C <i>and</i>
-       coldest-month mean ≥&nbsp;13&nbsp;°C), the pale ribbon is the
+       coldest-month mean ≥&nbsp;13&nbsp;°C <i>and</i> winter
+       warmth+light ≥&nbsp;23), the pale ribbon is the
        uncertainty band −1&nbsp;≤&nbsp;S&nbsp;≤&nbsp;1, with faint
        S&nbsp;=&nbsp;±1 edges. The −3.75&nbsp;°C is recalibrated for
        this coarse (~0.7°) freeze field — the physiological central
        value is −3&nbsp;°C with a −5…−1&nbsp;°C band, so on this grid
-       the ribbon spans L1 −5.75…−1.75&nbsp;°C / L2 12…14&nbsp;°C
-       combinations; do not transfer these numbers to another dataset
-       without recalibration. On 25 sanity sites the rule is 22/25
-       with all 18 decisive (|S|&nbsp;&gt;&nbsp;1) cases correct;
-       San Diego, Cape Town, Perth, Galveston sit inside the ribbon,
-       as they should. Microclimate, cultivar and nutrition live in
+       the ribbon spans L1 −5.75…−1.75&nbsp;°C / L2 12…14&nbsp;°C /
+       L4 21…25 combinations; do not transfer these numbers to another dataset
+       without recalibration. On 33 sanity sites (including Taipei/Sydney out and
+       Kaohsiung/Tainan/Malta in) the rule is 30/33 with zero decisive
+       (|S|&nbsp;&gt;&nbsp;1) errors; San Diego, Cape Town and Galveston
+       are the in-band misses, as they should be. Microclimate, cultivar and nutrition live in
        the band. S was Gaussian-smoothed (σ&nbsp;=&nbsp;1.25 native
        cells) before contouring; the line continues over ocean.</p>
     <p><b>Temperature sources/resolution.</b> ERA5 1991–2020 via the
@@ -311,10 +324,11 @@
        coast at Galveston (on the line; Houston/New Orleans out), runs
        offshore of California (San Diego in-band, Los Angeles out; San
        Francisco/San Jose decisively out on coldest-month mean),
-       passes between Okinawa (in) and Kagoshima (out), Malta in-band
-       with Sicily out, Brisbane in / Sydney out, Durban in / Cape Town
+       passes between Okinawa (in) and Kagoshima (out), notches through
+       northern Taiwan (Taipei out on winter light, Taichung/Kaohsiung
+       in), Malta in-band with Sicily out, Brisbane in / Sydney out, Durban in / Cape Town
        in-band, Florianópolis in / Buenos Aires out. Four consequences
-       of the two-constraint thermal definition are flagged rather than
+       of this definition are flagged rather than
        hidden: the <b>Azores fall inside</b> decisively (ocean-island
        coldest-month mean 14.7&nbsp;°C); <b>Fuzhou falls outside</b>
        decisively (10.3&nbsp;°C, winter monsoon); <b>Nairobi falls
@@ -333,7 +347,7 @@ const MONTHS=['Annual','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oc
 const MDAYS=[365.25,31,28.25,31,30,31,30,31,31,30,31,30,31];
 const METRICS=['strict','clearish','sun','ghi'];
 let metric='strict', period=0;
-let tempLayer=null; // null=sunshine; 'tL1'|'tL2'|'tL3' (coconut temperature)
+let tempLayer=null; // null=sunshine; 'tL1'..'tL4' (coconut layers)
 let DATA=null, bayLayer=null;          // Bay Area NSRDB 2km
 let G=null, globalLayer=null;          // global ERA5 0.25deg quantized uint8
 let viewMode='world';
@@ -1212,12 +1226,12 @@ map.on('mousemove click',e=>{
 
 // ---------- Coconut temperature layers (lazy, one dataset both views) ----------
 // Assets fetch only on first temperature selection (~1.1 MB total):
-//  coconut_temp_025_v1.b64    whole-globe L1/L2/L3 on the 0.25deg grid
+//  coconut_temp_025_v2.b64    whole-globe L1/L2/L3/L4 on the 0.25deg grid
 //    (720x1440x3 int16 degC*10, predictor-residual zigzag-varint,
 //     gzip+base64; L2/L3 native 0.25deg, L1 native ~0.70deg on-grid)
 //  coconut_deep_bay_v1.b64    Bay-only modelled 2.5' L2/L3 subset
 //    (51x93, latTop 38.95833, lonLeft -125.0) + land bitmask
-//  coconut_boundary_v1.geojson.gz.b64  S=0 / S=+-1 lines + ribbon
+//  coconut_boundary_v2.geojson.gz.b64  S=0 / S=+-1 lines + ribbon
 // Overview zooms decimate the same native grid in code (block means),
 // no separate overview file. Bay and World sample the identical arrays
 // through tempAt()/the same draw code; viewMode is never consulted, so
@@ -1235,12 +1249,21 @@ const TEMP={
       ticks:[0,5,10,13,18,26],
       note:'Survival needs ≥ <b>13 °C</b>; pale band 12–14 °C. '+
            'Dark-green line = combined boundary S=0.'},
+ tL4:{idx:3,title:'Coconut: winter warmth + light index · coldest-quarter mean °C + 2×sunshine h/day',
+      lo:0,hi:42,thr:23,band:[21,25],
+      ticks:[0,10,21,23,25,35,42],
+      note:'Survival needs ≥ <b>23</b> (pale band 21–25): coldest-quarter '+
+           'mean temperature + 2× coldest-quarter sunshine (h/day). '+
+           'Winter light is the missing factor — Taipei is warm enough '+
+           'but its monsoon winter is too dark (≈2.4 h/day); sunny-winter '+
+           'Malta/Brisbane pass. Empirical calibrated index, water excluded. '+
+           'Dark-green line = combined boundary S=0.'},
  tL3:{idx:2,title:'Coconut: annual mean °C · 1991–2020 (fruiting context)',
       lo:0,hi:30,thr:21,band:[20,22],
       ticks:[0,10,15,21,30],
       note:'<b>Not</b> a survival constraint: reliable fruiting needs roughly '+
            '<b>20–22 °C</b> annual mean (pale band). Boundary line is still '+
-           'the L1+L2 survival limit.'}
+           'the L1+L2+L4 survival limit.'}
 };
 const TEMP_ROWS=720,TEMP_COLS=1440;
 const DEEP={rows:51,cols:93,r0:1225,c0:1320,latTop:90-1225/24,lonLeft:-125.0,res:1/24};
@@ -1314,12 +1337,12 @@ async function ensureTempLoaded(){
   document.getElementById('readout').textContent='Loading temperature layers…';
   tempLoading=(async()=>{
     const [natBuf,deepBuf,bndBuf]=await Promise.all([
-      fetchGzB64('coconut_temp_025_v1.b64'),
+      fetchGzB64('coconut_temp_025_v2.b64'),
       fetchGzB64('coconut_deep_bay_v1.b64'),
-      fetchGzB64('coconut_boundary_v1.geojson.gz.b64')]);
-    const planes=new Int16Array(3*TEMP_ROWS*TEMP_COLS);
+      fetchGzB64('coconut_boundary_v2.geojson.gz.b64')]);
+    const planes=new Int16Array(4*TEMP_ROWS*TEMP_COLS);
     let pos=0;
-    for(let p=0;p<3;p++)
+    for(let p=0;p<4;p++)
       pos=decodeTempPlane(natBuf,pos,TEMP_ROWS,TEMP_COLS,planes,p*TEMP_ROWS*TEMP_COLS);
     const deep=new Int16Array(2*DEEP.rows*DEEP.cols);
     pos=0;
@@ -1416,7 +1439,7 @@ const TempLayer=makeOverlayLayer('tempPane',(m,ctx,size)=>{
   }
   // Bay deep modelled L2/L3 at zoom>=9 (both views; L1 deep is native
   // replicated, so the native draw above is already identical for tL1)
-  if(z>=9&&tempLayer!=='tL1'){
+  if(z>=9&&(tempLayer==='tL2'||tempLayer==='tL3')){
     const p=d.idx-1,plane=DEEP.rows*DEEP.cols;
     const r0=Math.max(0,Math.floor((DEEP.latTop-b.getNorth())/DEEP.res));
     const r1=Math.min(DEEP.rows-1,Math.floor((DEEP.latTop-b.getSouth())/DEEP.res));
@@ -1487,7 +1510,7 @@ function tempAt(lat,lon){
   const plane=TEMP_ROWS*TEMP_COLS;
   const i=Math.min(TEMP_ROWS-1,Math.max(0,Math.floor((90-lat)/0.25)));
   const j=Math.min(TEMP_COLS-1,Math.max(0,Math.floor((lon+180)/0.25)));
-  const vals=[0,1,2].map(p=>TEMP_DATA.planes[p*plane+i*TEMP_COLS+j]/10);
+  const vals=[0,1,2,3].map(p=>TEMP_DATA.planes[p*plane+i*TEMP_COLS+j]/10);
   const out={vals,source:'native',lat:89.875-0.25*i,lon:-179.875+0.25*j};
   if(map.getZoom()>=9){
     const r=Math.floor((90-lat)*24)-DEEP.r0,c=Math.floor((lon+180)*24)-DEEP.c0;
@@ -1509,8 +1532,8 @@ function showTemp(lat,lon){
       tempLoading?'Loading temperature layers…':'Temperature layers not loaded yet.';
     return;
   }
-  const s=tempAt(lat,lon),[l1,l2,l3]=s.vals;
-  const S=Math.min((l1+3.75)/2,l2-13),pass=l1>-3.75&&l2>=13;
+  const s=tempAt(lat,lon),[l1,l2,l3,l4]=s.vals;
+  const S=Math.min((l1+3.75)/2,l2-13,(l4-23)/2),pass=l1>-3.75&&l2>=13&&l4>=23;
   const near=nearestCity(lat,lon);
   const mark=t=>tempLayer===t?'▶ ':'';
   const fruit=l3>=22?'reliable-fruiting range':(l3>=20?'marginal-fruiting range':'below reliable-fruiting range');
@@ -1532,10 +1555,12 @@ function showTemp(lat,lon){
       `(${l1>-3.75?'✓':'✗'} &gt; −3.75 °C)<br>`+
     `${mark('tL2')}Coldest month: <b>${l2.toFixed(1)} °C</b> `+
       `(${l2>=13?'✓':'✗'} ≥ 13 °C)<br>`+
+    `${mark('tL4')}Winter warmth + light: <b>${l4.toFixed(1)}</b> `+
+      `(${l4>=23?'✓':'✗'} ≥ 23; coldest-quarter °C + 2×sun h/day)<br>`+
     `${mark('tL3')}Annual mean: <b>${l3.toFixed(1)} °C</b> (${fruit}; not survival)<br>`+
-    `<b>Thermal survival: ${pass?'PASS':'FAIL'}</b> · S=${S.toFixed(2)}`+
+    `<b>Coconut survival: ${pass?'PASS':'FAIL'}</b> · S=${S.toFixed(2)}`+
     (Math.abs(S)<=1?' · inside uncertainty band |S|≤1':' · decisive, outside band')+
-    `<br><i>${prov} Hypothetical thermal limit, water excluded.</i>`;
+    `<br><i>${prov} Hypothetical survival limit, water excluded; winter-light term from ERA5 sunshine proxy 2020–2022.</i>`;
 }
 
 // ---------- Labels: Bay Area (original) + global viewport labels ----------
