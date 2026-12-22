@@ -586,6 +586,23 @@ def evaluate(model, rows, unk_idx, label):
             float((lg.topk(k, -1).indices == y.unsqueeze(-1)).any(-1).float().mean()), 4)
         prev = torch.tensor([r["prev_loc"] for r in rows])[keep]
         res["persistence_top1"] = round(float((prev == y).float().mean()), 4)
+
+        # Top-1 accuracy cannot tell "learned nothing" from "learned something
+        # that never wins the argmax". P(stay) is the model's own probability
+        # on the current region; its AUC against whether the creator actually
+        # stayed says whether the move signal exists at all.
+        p_stay = logits[keep].gather(1, prev.unsqueeze(1)).squeeze(1).exp()
+        stayed = (prev == y).float()
+        n_pos, n_neg = float(stayed.sum()), float((1 - stayed).sum())
+        if n_pos > 0 and n_neg > 0:
+            order = torch.argsort(p_stay)
+            ranks = torch.empty_like(order, dtype=torch.float)
+            ranks[order] = torch.arange(1, len(p_stay) + 1, dtype=torch.float)
+            auc = (ranks[stayed.bool()].sum() - n_pos * (n_pos + 1) / 2) / (n_pos * n_neg)
+            res["stay_auc"] = round(float(auc), 4)
+            res["move_rate"] = round(float(n_neg / (n_pos + n_neg)), 4)
+            res["p_stay_mean"] = round(float(p_stay.mean()), 4)
+            res["p_stay_min"] = round(float(p_stay.min()), 4)
     res["gap_mae_days"] = round(
         float((torch.expm1(pred_gap) - torch.expm1(yg)).abs().mean()), 2)
     print(f"  {label:18} n={res['n']:4d} scored={n_scored:4d} " + " ".join(
