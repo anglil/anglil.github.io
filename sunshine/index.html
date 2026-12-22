@@ -17,7 +17,9 @@
   .btns{display:flex;flex-wrap:wrap;gap:4px}
   button{border:1px solid #ddd;background:#fff;border-radius:4px;padding:4px 8px;font-size:12px;cursor:pointer;color:#444}
   button.on{background:#c4820e;border-color:#c4820e;color:#fff}
-  #map{flex:1;background:#eef3f6}
+  /* no raster basemap: pale ocean/ice colour shows only where no
+     sunshine cell exists (poles beyond the projection, pre-load) */
+  #map{flex:1;background:#dfe9ee}
   #readout{font-size:12.5px;line-height:1.55;background:#faf6ec;border:1px solid #eee3cb;border-radius:6px;padding:9px 11px;min-height:64px}
   #legend{margin-top:6px}
   #liveStatus{font-size:12px;color:#555;margin-top:6px;line-height:1.45}
@@ -42,7 +44,9 @@
     <h1>World Sunshine</h1>
     <p>Clear-sky sunshine for the whole world, variable patch resolution
        by region, with the original 2&nbsp;km Bay Area map preserved
-       at high zoom. Hover or tap anywhere — the readout names the
+       at high zoom and Bay Area aggregates of the same pixels at
+       zooms 3–7, over an OpenStreetMap water/coast/road basemap in
+       the Bay Area. Hover or tap anywhere — the readout names the
        layer and resolution; they are <i>not</i> the same instrument.</p>
     <div class="lbl">View</div>
     <div class="btns" id="view">
@@ -103,13 +107,23 @@
        Color scale is fixed and absolute (strict annual 0–4,200 h, so desert values above 3,200 h/yr still differentiate) with a 33-stop Lab-interpolated palette — three times the original stops — applied identically to both layers. Coarse zooms average cells into 0.5°/1°/2°/4° blocks — means,
        never interpolation — and the readout always reports the
        underlying 0.25° cell. Native 0.25° cells appear from zoom 6.</p>
-    <p><b>Bay Area layer</b> (zoom ≥ 8 over the nine counties): the
+    <p><b>Bay Area layer</b> (zoom ≥ 8 wherever Bay pixels are in
+       view, in either view and regardless of where the map centre
+       is; zooms 3–7 show means of the same pixels in blocks sized
+       to the zoom (0.48° at zoom 3 down to 0.04° at zoom 7),
+       painted only where Bay pixels cover at least half the block,
+       so the coarser world layers never replace Bay values inside
+       the Bay footprint; at zoom 2 the ERA5 4° mean takes over,
+       as everywhere): the
        original map, unchanged — NREL
        <a href="https://nsrdb.nlr.gov/" target="_blank">NSRDB</a> PSM v4
        satellite data at 2 km, 2019–2025, where strict clear-sky means
        the satellite cloud classification for the whole pixel is
        <i>Clear</i> (cloud_type = 0), the slightest detected cloud
-       disqualifying the sample. ERA5's 0.25° proxy will not match the
+       disqualifying the sample. Nearshore ocean pixels in the NSRDB
+       CONUS domain are likewise <i>observed</i> (flag=5 in the
+       readout); modeled offshore pixels beyond them are flagged as
+       such. ERA5's 0.25° proxy will not match the
        2 km NSRDB values cell-for-cell; the readout says which layer
        you are looking at.</p>
     <p>Why no single satellite dataset covers the world at 2 km: NSRDB's
@@ -126,14 +140,26 @@
        drawn on canvas with viewport culling and screen-pixel
        decimation at low zoom, so fjords, deltas and island detail
        keep emerging as you zoom in — this is coastline geometry only;
-       the sunshine data above it is unchanged. Where the finer
-       Bay Area TIGER shoreline exists, the Natural Earth line is
-       suppressed near it (within ~0.7 km, inside the nine counties)
-       so only one shoreline is drawn; Natural Earth resumes outside
-       the counties and along Delta channels east of the TIGER
-       shoreline. Bay Area shoreline/counties/labels: U.S. Census
-       TIGER/Line 2024. Labels appear by prominence as you zoom and are
-       decluttered so they don't overlap.</p>
+       the sunshine data above it is unchanged. Inside the Bay Area
+       basemap extent the finer OpenStreetMap coastline/water layer
+       (below) replaces both the Natural Earth line and the TIGER
+       shoreline, so only one coastline system is drawn there;
+       Natural Earth resumes outside it. County borders/labels:
+       U.S. Census TIGER/Line 2024, with border pieces over water
+       faded and dashed once the basemap loads. Labels appear by
+       prominence as you zoom and are decluttered so they don't
+       overlap.</p>
+    <p><b>Bay Area basemap</b> (loaded on first entry to the Bay Area
+       at zoom ≥ 7): OpenStreetMap water (sea, bays, lagoons,
+       sloughs, salt ponds, lakes), wetlands, coastline, major
+       waterways and major roads (roads from zoom 10), simplified to
+       ~5 m, drawn as a translucent tint over the sunshine cells so
+       values stay visible and narrow water the 2 km cells cannot
+       resolve — Foster City/Redwood Shores lagoons included — reads
+       correctly. © OpenStreetMap contributors, ODbL; extract
+       processed by Geofabrik GmbH, 2026-12-21. There is no raster
+       tile basemap: outside the Bay Area the opaque sunshine layers,
+       Natural Earth coastline and labels carry the map.</p>
     <p>Artifact correction (Bay Area layer, Dec 2026): isolated low
        patches over South Bay salt ponds/bay shore were a
        cloud-classification artifact — NSRDB cloud_type misread bright
@@ -148,11 +174,14 @@
        strict-outlier-vs-irradiance correction are applied to the
        CONUS and MSG native lattices worldwide (estuaries, bays,
        salt flats), so coarse proxy cells no longer show through
-       holes in the fine layers. Open-ocean water next to a fine coast is
-       filled the same way in reverse: modeled from coastal pixels only,
-       capped at the adjacent coast so offshore never exceeds it at the
-       shoreline, and released gradually to the ERA5 backbone over
-       60 km (Bay Area flag=4 pixels; CONUS/MSG offshore fill cells). Data layers are drawn opaque so
+       holes in the fine layers. Open-ocean water next to a fine coast:
+       where the satellite domain includes a nearshore ocean strip those
+       pixels are observed (Bay Area flag=5, 2019–2025 — offshore is
+       in fact <i>less</i> sunny than the foggy coast); beyond it, fill
+       is modeled from a smooth soft-min coastal reference capped at
+       the adjacent coast, releasing to the bilinear ERA5 backbone over
+       200 km (Bay Area flag=4 pixels to 130 km offshore; CONUS/MSG
+       offshore fill cells likewise). Data layers are drawn opaque so
        lower layers cannot tint the top value.</p>
     <p>Live layer (Bay Area view only; never shown in World view):
        NOAA <a href="https://nowcoast.noaa.gov/" target="_blank">nowCOAST</a>
@@ -206,9 +235,13 @@ let viewMode='world';
 const CANVAS_DPR=Math.min(window.devicePixelRatio||1,2);
 const KEEP_BUFFER=window.matchMedia('(max-width:700px)').matches?1:2;
 const map=L.map('map',{worldCopyJump:true,minZoom:2,maxZoom:15}).setView([22,8],2);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png',
-  {attribution:'© OpenStreetMap contributors © CARTO',maxZoom:15,
-   keepBuffer:KEEP_BUFFER}).addTo(map);
+// No CARTO raster basemap: keyless tiles now serve "API KEY REQUIRED"
+// watermark images, and under the opaque sunshine panes they were
+// mostly invisible anyway. World view = opaque ERA5/varres cells +
+// Natural Earth coastline + labels; Bay Area gets the self-hosted
+// OpenStreetMap vector basemap below (lazy-loaded).
+map.attributionControl.addAttribution(
+  '© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors');
 // If iOS Safari kills/reloads the tab under memory pressure, come back
 // to the Bay Area view the user was in instead of the World default.
 // sessionStorage only: a fresh tab/session still starts on World.
@@ -240,6 +273,8 @@ map.createPane('bayPane');    map.getPane('bayPane').style.zIndex=430;
 map.createPane('livePane');   map.getPane('livePane').style.zIndex=450;
 map.createPane('coastPane');  map.getPane('coastPane').style.zIndex=455;
 map.getPane('coastPane').style.pointerEvents='none';
+map.createPane('osmPane');    map.getPane('osmPane').style.zIndex=457;
+map.getPane('osmPane').style.pointerEvents='none';
 map.createPane('countyPane'); map.getPane('countyPane').style.zIndex=460;
 map.createPane('labelPane');  map.getPane('labelPane').style.zIndex=650;
 map.getPane('labelPane').style.pointerEvents='none';
@@ -445,14 +480,169 @@ function gridHalf(values){
   for(let i=1;i<u.length;i++) min=Math.min(min,u[i]-u[i-1]);
   return min/2;
 }
+// === BAY CONSISTENCY BEGIN (needs DATA + map; no DOM) ===
+// Precedence over the Bay footprint is geographic, not view- or
+// centre-based: Bay native pixels (zoom >= 8) and Bay aggregate
+// block means (zooms 3-7) sit in bayPane above varres/ERA5 and are
+// opaque, so the world layers can never replace or tint Bay values
+// where Bay pixels exist -- in World view zoomed into the Bay, in
+// Bay Area view panned so the centre leaves the old bbox, alike.
+// (Before: bayActive() required zoom>=8 AND centre in BAY_BBOX, so
+// at zooms 5-7 and whenever the centre was outside the bbox the
+// CONUS 2020 lattice (+154 h/yr median strict vs Bay at original
+// pixels) or the ERA5-ratio layer showed over the Bay instead.)
 const BAY_BBOX={latMin:36.9,latMax:38.9,lonMin:-123.6,lonMax:-121.2};
-function bayActive(){
+// Rect extent of all Bay pixels incl. flag5 observed ocean and
+// flag4 modeled offshore to 130 km (centres lat 36.90-38.90,
+// lon -124.95..-121.23, half-cell 0.01). Aggregates/hover below are
+// recomputed from data_fix5 at runtime, so flag5 is included by
+// construction; majority-coverage blocks now extend over the
+// observed/modeled ocean strip as well.
+const BAY_FOOT={latMin:36.89,latMax:38.91,lonMin:-124.96,lonMax:-121.22};
+const BAY_CELL=0.02, BAY_AGG_K={3:24,4:12,5:6,6:3,7:2}; // subcells/side: 0.48..0.04deg
+function bayInView(){
+  if(map.getZoom()<3)return false; // z2: agg coverage fails, ERA5 mean (measured)
+  const b=map.getBounds();
+  return b.getEast()>BAY_FOOT.lonMin&&b.getWest()<BAY_FOOT.lonMax&&
+         b.getNorth()>BAY_FOOT.latMin&&b.getSouth()<BAY_FOOT.latMax;
+}
+function bayNativeInView(){return map.getZoom()>=8&&bayInView();}
+// Label-system choice only: keep the old centre rule so panning to
+// Sacramento at zoom 8 does not suppress global city labels just
+// because the Bay is visible at the viewport edge.
+function bayLabelMode(){
   if(map.getZoom()<8)return false;
   const c=map.getCenter();
   return c.lat>BAY_BBOX.latMin&&c.lat<BAY_BBOX.latMax&&
          c.lng>BAY_BBOX.lonMin&&c.lng<BAY_BBOX.lonMax;
 }
-// Build the 5,028 Bay rectangles ONCE and reuse one canvas renderer.
+// Bay pixel grid: lat rect edges are odd hundredths, lon edges even
+// hundredths (centres lat even / lon odd hundredths, 0.02 spacing).
+function bayGridIdx(lat,lon){
+  return [Math.floor((lat+0.01)/BAY_CELL+1e-9),
+          Math.floor(lon/BAY_CELL+1e-9)];
+}
+let bayIndex=null, bayAgg=null;
+function buildBayIndex(){
+  bayIndex=new Map(); bayAgg=new Map();
+  const blocks=new Map();
+  for(let i=0;i<DATA.lat.length;i++){
+    const [a,b]=bayGridIdx(DATA.lat[i],DATA.lon[i]);
+    bayIndex.set(a+','+b,i);
+    if(DATA.flag&&DATA.flag[i]===2)continue; // masked no-data: no value to mean
+    for(const k of [2,3,6,12,24]){
+      const key=k+','+Math.floor(a/k)+','+Math.floor(b/k);
+      let blk=blocks.get(key);
+      if(!blk){blk={k,bi:Math.floor(a/k),bj:Math.floor(b/k),idxs:[]};
+               blocks.set(key,blk);}
+      blk.idxs.push(i);
+    }
+  }
+  for(const [key,blk] of blocks){
+    // Majority-coverage only: a block mostly outside the Bay
+    // footprint must not paint a Bay mean over non-Bay land/water;
+    // it falls through to the world layers (labelled as such).
+    if(blk.idxs.length<0.5*blk.k*blk.k)continue;
+    const vals={};
+    for(const m of METRICS){
+      vals[m]=new Array(13).fill(0);
+      for(const i of blk.idxs)
+        for(let p=0;p<13;p++)vals[m][p]+=DATA[m][i][p]/blk.idxs.length;
+    }
+    bayAgg.set(key,{k:blk.k,bi:blk.bi,bj:blk.bj,n:blk.idxs.length,
+      // modeled fill = flag3 enclosed + flag4 offshore taper;
+      // flag5 is observed ocean, counted separately for the readout
+      nFill:blk.idxs.filter(i=>DATA.flag&&(DATA.flag[i]===3||DATA.flag[i]===4)).length,
+      nObs:blk.idxs.filter(i=>DATA.flag&&DATA.flag[i]===5).length,vals});
+  }
+}
+function bayPixelAt(lat,lon){
+  if(!bayIndex)return -1;
+  const [a,b]=bayGridIdx(lat,lon);
+  const i=bayIndex.get(a+','+b);
+  return i===undefined?-1:i;
+}
+function bayAggAt(lat,lon){
+  const k=BAY_AGG_K[map.getZoom()];
+  if(!k||!bayAgg)return null;
+  const [a,b]=bayGridIdx(lat,lon);
+  return bayAgg.get(k+','+Math.floor(a/k)+','+Math.floor(b/k))||null;
+}
+function bayAggExtent(a){ // [lat0,lon0,deg] of aggregate block a
+  const deg=a.k*BAY_CELL;
+  return [a.bi*deg-0.01,a.bj*deg,deg];
+}
+// === BAY CONSISTENCY END ===
+// Aggregate canvas (zooms 3-7), same pattern as VarresLayer, in
+// bayPane above varresPane. One canvas; draws nothing outside
+// zooms 3-7 or when the Bay footprint is out of view.
+const BayAggLayer=L.Layer.extend({
+  onAdd(m){
+    this._map=m;
+    this._canvas=L.DomUtil.create('canvas','',m.getPane('bayPane'));
+    this._canvas.style.position='absolute';
+    this._raf=0;
+    this._reset=()=>this._schedule();
+    m.on('move zoom resize',this._reset);
+    this._schedule();
+  },
+  onRemove(m){m.off('move zoom resize',this._reset);L.DomUtil.remove(this._canvas);},
+  _schedule(){if(this._raf)return;
+    this._raf=requestAnimationFrame(()=>{this._raf=0;this._draw();});},
+  _draw(){
+    const m=this._map,size=m.getSize(),dpr=CANVAS_DPR,cv=this._canvas;
+    if(cv.width!==size.x*dpr||cv.height!==size.y*dpr){
+      cv.width=size.x*dpr;cv.height=size.y*dpr;
+      cv.style.width=size.x+'px';cv.style.height=size.y+'px';}
+    const p=m.containerPointToLayerPoint([0,0]);
+    L.DomUtil.setPosition(cv,p);
+    const ctx=cv.getContext('2d');
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,size.x,size.y);
+    const k=BAY_AGG_K[m.getZoom()];
+    if(!k||!bayAgg||!bayInView())return;
+    const b=m.getBounds(),[lo,hi]=scale();
+    for(const a of bayAgg.values()){
+      if(a.k!==k)continue;
+      const [lat0,lon0,deg]=bayAggExtent(a);
+      if(lon0+deg<b.getWest()||lon0>b.getEast()||
+         lat0+deg<b.getSouth()||lat0>b.getNorth())continue;
+      const v=a.vals[metric][period];
+      const col=colorRGB((v-lo)/(hi-lo));
+      const xL=m.latLngToContainerPoint([0,lon0]).x;
+      const xR=m.latLngToContainerPoint([0,lon0+deg]).x;
+      const yT=m.latLngToContainerPoint([lat0+deg,0]).y;
+      const yB=m.latLngToContainerPoint([lat0,0]).y;
+      ctx.fillStyle=`rgba(${col[0]},${col[1]},${col[2]},1)`;
+      ctx.fillRect(xL,yT,xR-xL+0.5,yB-yT+0.5); // opaque; +0.5 as varres
+    }
+  }
+});
+let bayAggLayer=null;
+function scheduleBayAgg(){
+  if(!bayAggLayer)bayAggLayer=new BayAggLayer().addTo(map);
+  bayAggLayer._schedule();
+}
+function showBayAgg(a){
+  const [lat0,lon0,deg]=bayAggExtent(a);
+  const line=(label,m)=>`${label}: <b>${Math.round(a.vals[m][0]).toLocaleString()} h/yr</b> (${(a.vals[m][0]/365.25).toFixed(1)} h/day)`+
+    (period?` · ${MONTHS[period]} ${Math.round(a.vals[m][period])} h`:'');
+  document.getElementById('readout').innerHTML=
+    `<b>Bay Area aggregate</b> · ${(lat0+deg/2).toFixed(3)}, ${(lon0+deg/2).toFixed(3)}<br>`+
+    line('Strict clear-sky','strict')+`<br>`+
+    line('Clear+prob. clear','clearish')+`<br>`+
+    line('WMO sunshine','sun')+`<br>`+
+    `GHI: <b>${a.vals.ghi[0].toFixed(2)} kWh/m²/day</b>`+
+    (period?` · ${MONTHS[period]} ${a.vals.ghi[period].toFixed(2)}`:'')+
+    `<br><i>Bay Area NSRDB 2 km pixels, 2019–2025, mean of ${a.n} pixels `+
+    `in this ${deg.toFixed(2)}° block`+
+    ((a.nFill||a.nObs)?` (incl.`+
+      (a.nFill?` ${a.nFill} modeled water-fill`:'')+
+      (a.nFill&&a.nObs?',':'')+
+      (a.nObs?` ${a.nObs} observed ocean`:'')+`)`:'')+
+    `; zoom in for 2 km pixels.</i>`;
+}
+// Build the Bay rectangles (13,862 in data_fix5) ONCE, one renderer.
 // Previously drawBay() ran on every zoomend/moveend and created a new
 // L.canvas renderer each time; Leaflet adds a path's renderer to the
 // map (getRenderer) and nothing ever removed the old ones, so every
@@ -461,7 +651,8 @@ function bayActive(){
 let bayRenderer=null, bayRects=null, bayStyleKey=null;
 function drawBay(){
   if(!DATA)return;
-  if(!bayLayer&&!bayActive())return; // build lazily on first Bay entry
+  scheduleBayAgg();
+  if(!bayLayer&&!bayNativeInView())return; // build lazily on first Bay entry
   if(!bayLayer){
     if(DATA._halfLat===undefined){
       DATA._halfLat=gridHalf(DATA.lat); DATA._halfLon=gridHalf(DATA.lon);
@@ -473,8 +664,8 @@ function drawBay(){
       const r=L.rectangle(
         [[DATA.lat[i]-dLat,DATA.lon[i]-dLon],
          [DATA.lat[i]+dLat,DATA.lon[i]+dLon]],
-        {renderer:bayRenderer,stroke:false,fillColor:'#bbbbbb',fillOpacity:1});
-      r.on('mouseover click',()=>showBay(i));
+        {renderer:bayRenderer,stroke:false,fillColor:'#bbbbbb',fillOpacity:1,
+         interactive:false}); // hover via bayPixelAt lookup, not rect events
       bayRects.push(r); bayLayer.addLayer(r);
     }
     bayStyleKey=null;
@@ -485,11 +676,13 @@ function drawBay(){
     const [lo,hi]=scale(), vals=DATA[metric];
     for(let i=0;i<bayRects.length;i++){
       const v=vals[i][period];
+      // opaque even for masked no-data (flag2): 0.55 grey let the
+      // CONUS/ERA5 underlayer tint the two Point Reyes pixels
       bayRects[i].setStyle({fillColor:v==null?'#bbbbbb':color((v-lo)/(hi-lo)),
-                            fillOpacity:v==null?0.55:1});
+                            fillOpacity:1});
     }
   }
-  if(bayActive()){
+  if(bayNativeInView()){
     if(!map.hasLayer(bayLayer))bayLayer.addTo(map); // re-adds renderer too
   }else{
     if(map.hasLayer(bayLayer))map.removeLayer(bayLayer);
@@ -523,10 +716,12 @@ function showBay(i){
     return;
   }
   document.getElementById('readout').innerHTML=
-    `<b>${DATA.flag&&DATA.flag[i]>=3?'Water (modeled fill)':c+' County'}</b> · ${DATA.lat[i].toFixed(3)}, ${DATA.lon[i].toFixed(3)}<br>`+
+    `<b>${DATA.flag&&DATA.flag[i]===5?'Ocean (observed)':
+          DATA.flag&&DATA.flag[i]>=3?'Water (modeled fill)':c+' County'}</b> · ${DATA.lat[i].toFixed(3)}, ${DATA.lon[i].toFixed(3)}<br>`+
     (DATA.flag&&DATA.flag[i]===1?`<i>Artifact-corrected pixel (see note below).</i><br>`:'')+
     (DATA.flag&&DATA.flag[i]===3?`<i>Enclosed-water fill pixel, modeled from surrounding Bay pixels (see note below).</i><br>`:'')+
-    (DATA.flag&&DATA.flag[i]===4?`<i>Offshore modeled taper pixel: coastal Bay values capped at the adjacent coast, releasing to the ERA5 backbone over 60 km (see note below).</i><br>`:'')+
+    (DATA.flag&&DATA.flag[i]===4?`<i>Offshore modeled taper pixel: smooth coastal reference capped at the adjacent coast, releasing to the ERA5 backbone over 200 km (see note below).</i><br>`:'')+
+    (DATA.flag&&DATA.flag[i]===5?`<i>Observed NSRDB ocean pixel, 2019–2025 (nearshore strip of the CONUS domain).</i><br>`:'')+
     line('Strict clear-sky','strict')+`<br>`+
     line('Clear+prob. clear','clearish')+`<br>`+
     line('WMO sunshine','sun')+`<br>`+
@@ -548,7 +743,14 @@ const BETA={strict:0.8,clearish:0.8,sun:0.8,ghi:1.0}; // replaced from index if 
 function varresDomains(){return VARRES?VARRES.domains:[];}
 async function loadVarresIndex(){
   try{
-    VARRES=await (await fetch('varres_index3.json')).json();
+    VARRES=await (await fetch('varres_index4.json')).json();
+    // Honesty suffix the index labels lack (consistency audit): the
+    // fix5 native domains' GHI is ERA5-downscaled, and their modeled
+    // water-fill cells are indistinguishable from native in hover.
+    for(const d of VARRES.domains)
+      if(/^(conus|msg)_fix/.test(d.id)&&!/water-fill cells modeled/.test(d.label))
+        d.label+=(/GHI ERA5-downscaled/.test(d.label)?'':'; GHI ERA5-downscaled (modeled)')+
+                 '; water-fill cells modeled, not distinguished in hover';
     if(VARRES.beta)Object.assign(BETA,VARRES.beta);
     for(const d of VARRES.domains)d.tileSet=new Set(d.tiles.map(t=>t[0]+'_'+t[1]));
     scheduleVarres();
@@ -793,13 +995,24 @@ function showGlobal(lat,lon){
 }
 let hoverTick=0;
 map.on('mousemove click',e=>{
-  if(bayActive()&&e.latlng.lat>BAY_BBOX.latMin&&e.latlng.lat<BAY_BBOX.latMax&&
-     e.latlng.lng>BAY_BBOX.lonMin&&e.latlng.lng<BAY_BBOX.lonMax){
-    return; // Bay Area rectangles handle it
+  // Bay first, by exact pixel/block at the point -- wherever it is.
+  // Before: points inside BAY_BBOX with no Bay rect (3,810 of 12,120
+  // grid points: non-county land, delta channels, water beyond the
+  // fills) returned early and left a stale readout, while flag4
+  // pixels west of -123.6 (1,014 px) fell through and had their Bay
+  // readout overwritten by CONUS/ERA5. Gaps now fall through to the
+  // layer actually coloured there; Bay pixels/blocks always win.
+  const lat=e.latlng.lat, lon=((e.latlng.lng+540)%360)-180;
+  if(map.getZoom()>=8){
+    const i=bayPixelAt(lat,lon);
+    if(i>=0){showBay(i);return;}
+  }else{
+    const a=bayAggAt(lat,lon);
+    if(a){showBayAgg(a);return;}
   }
   const now=Date.now(); if(now-hoverTick<60)return; hoverTick=now;
-  const f=fineAt(e.latlng.lat,e.latlng.lng);
-  if(f)showFine(f); else showGlobal(e.latlng.lat,e.latlng.lng);
+  const f=fineAt(lat,lon);
+  if(f)showFine(f); else showGlobal(lat,lon);
 });
 // ---------- Labels: Bay Area (original) + global viewport labels ----------
 let labelsOn=true, cityMarkers=[], cityLayer=L.layerGroup();
@@ -845,7 +1058,7 @@ function updateBayLabels(){
 const GTIER_MINZOOM={1:2,2:4,3:6,4:8};
 function updateGlobalLabels(){
   globalLabelLayer.clearLayers();
-  if(!labelsOn||bayActive()||!worldCities.length)return;
+  if(!labelsOn||bayLabelMode()||!worldCities.length)return;
   const z=map.getZoom(), b=map.getBounds(), size=map.getSize(), kept=[];
   const cand=worldCities.filter(c=>z>=GTIER_MINZOOM[c.tier]&&
     c.lat>b.getSouth()&&c.lat<b.getNorth()&&
@@ -872,7 +1085,7 @@ function updateGlobalLabels(){
   }
 }
 function updateLabels(){
-  if(bayActive()){
+  if(bayLabelMode()){
     globalLabelLayer.clearLayers();
     if(labelsOn&&!map.hasLayer(cityLayer))cityLayer.addTo(map);
     requestAnimationFrame(updateBayLabels);
@@ -978,7 +1191,17 @@ let countyLayer=null;
 function boundaryStyle(f){
   const z=map.getZoom();
   if(f.properties.kind==='shoreline')
-    return {color:'#2f5d7a',weight:z<=9?1.1:(z<=11?1.4:1.8),opacity:.9,fill:false};
+    // TIGER shoreline lies entirely inside the OSM basemap extent;
+    // once that loads it is the single coastline system there and
+    // this line is suppressed (before load / on fetch failure it
+    // stays, so there is never a coastline gap).
+    return {color:'#2f5d7a',weight:z<=9?1.1:(z<=11?1.4:1.8),
+            opacity:osmLoaded?0:.9,fill:false};
+  if(f.properties.kind==='countyWater')
+    // county border over OSM water: keep, but faded + dashed so it
+    // cannot be mistaken for shoreline (508 km of it is over water)
+    return {color:'#666',weight:z<=9?0.8:(z<=11?1.0:1.2),opacity:.28,
+            dashArray:'3 4',fill:false};
   return {color:'#666',weight:z<=9?0.9:(z<=11?1.1:1.4),opacity:.75,fill:false};
 }
 // ---------- Coastline precedence: TIGER over Natural Earth ----------
@@ -1003,6 +1226,10 @@ function boundaryStyle(f){
 // no masking: Natural Earth stays, still single.
 // === COAST MASK BEGIN (pure geometry, no DOM) ===
 const MASK_BBOX={lonMin:-123.75,lonMax:-121.05,latMin:36.75,latMax:39.0};
+// OSM basemap extent (bay_osm.b64 clip); inside it, once loaded, the
+// OSM coastline/water is the only coastline system: NE 10m/50m and
+// the TIGER shoreline are suppressed there (see boundaryStyle).
+const OSM_BBOX={lonMin:-123.65,lonMax:-121.15,latMin:36.85,latMax:38.95};
 const MASK_DIST=0.0065;  // deg, lat-equivalent (~0.72 km)
 const MASK_SUB=0.0025;   // max sub-segment length, deg (~250 m)
 const MASK_COS=Math.cos(37.85*Math.PI/180); // local lon scaling
@@ -1136,7 +1363,10 @@ function pointInCounties(mask,lon,lat){
 }
 // Kept parameter intervals of segment a-b under the precedence
 // rule. mode 'fine' = NE 10m, 'coarse' = NE 50m, 'county' =
-// county-border segment vs shoreline (drop coincident pieces).
+// county-border segment vs shoreline (drop coincident pieces),
+// 'osmFine'/'osmCoarse' = same but everything inside OSM_BBOX is
+// suppressed (OSM basemap loaded), 'osmOnly' = only that rule
+// (re-masking an already TIGER-masked NE 50m copy).
 function keptIntervals(mask,a,b,mode,stats){
   if(Math.max(a[0],b[0])<MASK_BBOX.lonMin||Math.min(a[0],b[0])>MASK_BBOX.lonMax||
      Math.max(a[1],b[1])<MASK_BBOX.latMin||Math.min(a[1],b[1])>MASK_BBOX.latMax)
@@ -1150,8 +1380,13 @@ function keptIntervals(mask,a,b,mode,stats){
     const p1=[a[0]+(b[0]-a[0])*t1,a[1]+(b[1]-a[1])*t1];
     const mid=[(p0[0]+p1[0])/2,(p0[1]+p1[1])/2];
     let suppress;
+    const inOsm=mid[0]>OSM_BBOX.lonMin&&mid[0]<OSM_BBOX.lonMax&&
+                mid[1]>OSM_BBOX.latMin&&mid[1]<OSM_BBOX.latMax;
     if(mode==='county')
       suppress=ptDistToShoreBelow(mask,mid,0.0003); // ~33 m: coincident
+    else if(mode==='osmOnly'||mode==='osmFine'||mode==='osmCoarse')
+      suppress=inOsm||(mode!=='osmOnly'&&pointInCounties(mask,mid[0],mid[1])&&
+        (mode==='osmCoarse'||distToShoreBelow(mask,p0,p1,MASK_DIST)));
     else if(pointInCounties(mask,mid[0],mid[1]))
       suppress=mode==='coarse'||distToShoreBelow(mask,p0,p1,MASK_DIST);
     else suppress=false;
@@ -1185,13 +1420,13 @@ function applyCoastMask(){
        Math.max(a[1],b[1])<MASK_BBOX.latMin||
        Math.min(a[1],b[1])>MASK_BBOX.latMax)continue;
     stats.segments++;
-    const iv=keptIntervals(tigerMask,a,b,'fine',stats);
+    const iv=keptIntervals(tigerMask,a,b,osmLoaded?'osmFine':'fine',stats);
     if(iv.length===1&&iv[0][0]===0&&iv[0][1]===1)continue;
     mask.set(i,iv);
     if(iv.length)stats.partial++;else stats.full++;
   }
   COAST.mask=mask;COAST.maskStats=stats;
-  console.info('NE 10m segments masked by TIGER shoreline',stats);
+  console.info('NE 10m segments masked ('+(osmLoaded?'OSM bbox':'TIGER')+')',stats);
   if(coastLayer)coastLayer._schedule();
 }
 // County borders as lines, not filled polygons (fill was off):
@@ -1199,6 +1434,25 @@ function applyCoastMask(){
 // twice (darker), and ~44 km of county edge coincides with the
 // shoreline (grey fringe under the blue line). Emit each unique
 // border segment once, minus pieces coincident with the shore.
+let countyBaseLines=null; // deduped county lines, pre water-split
+function countyFeatures(lines,shoreline){
+  // Once the OSM basemap is loaded, county pieces over water get
+  // their own faded/dashed feature and the TIGER shoreline feature
+  // is dropped (OSM coastline replaces it inside OSM_BBOX, which
+  // contains the whole TIGER shoreline). Before that: as before.
+  if(osmLoaded&&osmWaterRaster){
+    const {land,water}=splitCountyLines(lines,osmWaterRaster);
+    return {type:'FeatureCollection',features:[
+      {type:'Feature',properties:{kind:'county'},
+       geometry:{type:'MultiLineString',coordinates:land}},
+      {type:'Feature',properties:{kind:'countyWater'},
+       geometry:{type:'MultiLineString',coordinates:water}}]};
+  }
+  return {type:'FeatureCollection',features:[
+    {type:'Feature',properties:{kind:'county'},
+     geometry:{type:'MultiLineString',coordinates:lines}},
+    shoreline]};
+}
 function buildCountyData(gj){
   const stats={segments:0,duplicates:0,subsegs:0,suppressed:0,
                suppressedLen:0};
@@ -1220,15 +1474,21 @@ function buildCountyData(gj){
       }
   }
   console.info('County borders deduped vs shoreline',stats);
-  return {type:'FeatureCollection',features:[
-    {type:'Feature',properties:{kind:'county'},
-     geometry:{type:'MultiLineString',coordinates:lines}},
-    shoreline]};
+  countyBaseLines=lines;
+  return countyFeatures(lines,shoreline);
+}
+// Rebuild the county layer after the OSM basemap loads (water split
+// + shoreline dropped). One layer out, one in; nothing accumulates.
+function rebuildCountyOsm(){
+  if(!countyLayer||!countyBaseLines)return;
+  map.removeLayer(countyLayer);
+  countyLayer=L.geoJSON(countyFeatures(countyBaseLines,null),
+    {pane:'countyPane',interactive:false,style:boundaryStyle}).addTo(map);
 }
 // NE 50m GeoJSON with the in-county pieces removed (see rule
 // above); features outside the Bay Area pass through untouched.
-function maskedCoast50(cj){
-  if(!tigerMask)return cj;
+function maskedCoast50(cj,mode){
+  if(!tigerMask&&mode!=='osmOnly')return cj;
   const stats={subsegs:0,suppressed:0,suppressedLen:0};
   const features=cj.features.map(f=>{
     const g=f.geometry;
@@ -1244,7 +1504,7 @@ function maskedCoast50(cj){
       const flush=()=>{if(run&&run.length>1)lines.push(run);run=null;};
       for(let i=0;i+1<part.length;i++){
         const a=part[i],b=part[i+1];
-        const ivs=keptIntervals(tigerMask,a,b,'coarse',stats);
+        const ivs=keptIntervals(tigerMask,a,b,mode||(osmLoaded?'osmCoarse':'coarse'),stats);
         if(!ivs.length){flush();continue;} // suppressed: break run
         for(const [t0,t1] of ivs){
           if(run&&t0===0)run.push(lerpPt(a,b,t1));
@@ -1257,7 +1517,7 @@ function maskedCoast50(cj){
     return {type:'Feature',properties:f.properties,
             geometry:{type:'MultiLineString',coordinates:lines}};
   });
-  console.info('NE 50m sub-segments masked by TIGER counties',stats);
+  console.info('NE 50m sub-segments masked ('+(mode||(osmLoaded?'osmCoarse':'coarse'))+')',stats);
   return {type:'FeatureCollection',features};
 }
 
@@ -1392,6 +1652,377 @@ async function loadCoast(){
   coastLayer=new CoastLayer().addTo(map);
   applyCoastMask();
 }
+
+// ---------- Bay Area OSM basemap (self-hosted, lazy) ----------
+// bay_osm.b64: base64(gzip(delta/zigzag-varint)), coords quantized
+// 1e-5 deg, ~5 m simplification, bbox lon -123.65..-121.15,
+// lat 36.85..38.95. Layers: water_all (sea polygon from directed
+// OSM coastline + all inland water: lagoons, sloughs, salt ponds,
+// lakes), wetland, coastline, waterway1 (river/canal/tidal channel),
+// road1 (motorway/trunk/primary + links). Drawn ABOVE the opaque
+// sunshine cells (osmPane 457, below county 460/labels) as a
+// translucent tint + crisp shoreline, so values stay visible and
+// narrow water reads correctly. One bounded canvas ever: created
+// with the layer on first load, zeroed when the basemap extent
+// leaves the viewport, redrawn on moveend/zoomend/resize (rAF
+// throttled) with 0.25deg bucket culling + screen-pixel decimation.
+// Lazy-load trigger: first Bay entry = zoom >= 7 with the OSM bbox
+// in the viewport (either view, geographic like the Bay data
+// precedence). Until it loads (or if the fetch fails) the TIGER
+// shoreline + NE mask remain, so there is never a coastline gap;
+// once loaded, NE 10m/50m are suppressed inside OSM_BBOX and the
+// TIGER shoreline feature is dropped: one coastline system in the
+// Bay, in both views, at every zoom (water/coast draw at all zooms
+// once loaded; waterways from z8, roads from z10).
+let osmLoaded=false, osmLoading=false, osmData=null, osmLayer=null;
+let osmWaterRaster=null, osmLoadFailedAt=0;
+// === BAY OSM BEGIN (pure geometry/decode/draw, no DOM) ===
+function decodeBayOsmBuf(buf){
+  let pos=0;
+  const uvar=()=>{let v=0,s=0;while(true){const b=buf[pos++];
+    v|=(b&0x7f)<<s; if(!(b&0x80))return v>>>0; s+=7;}};
+  const svar=()=>{const v=uvar();return (v>>>1)^-(v&1);};
+  const version=uvar();
+  if(version!==1)throw new Error('bay_osm version '+version);
+  const nLayers=uvar(), layers={}, order=[];
+  let totalVertices=0;
+  for(let li=0;li<nLayers;li++){
+    const nl=uvar();
+    const name=new TextDecoder().decode(buf.subarray(pos,pos+nl));
+    pos+=nl;
+    const nFeats=uvar(), lon=[], lat=[], ringStart=[], ringKind=[];
+    for(let fi=0;fi<nFeats;fi++){
+      const kind=uvar(), nRings=uvar(); // 0=polygon 1=line
+      for(let ri=0;ri<nRings;ri++){
+        const n=uvar(); ringStart.push(lon.length); ringKind.push(kind);
+        let x=svar(), y=svar(); lon.push(x); lat.push(y);
+        for(let k=1;k<n;k++){x+=svar(); y+=svar(); lon.push(x); lat.push(y);}
+      }
+    }
+    ringStart.push(lon.length);
+    totalVertices+=lon.length;
+    // ring bboxes (quantized) for viewport culling / small-ring skip
+    const nRings=ringStart.length-1;
+    const ringBBox=new Int32Array(nRings*4);
+    const buckets=new Map(); // 0.25deg buckets over ring bboxes
+    for(let ri=0;ri<nRings;ri++){
+      let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+      for(let i=ringStart[ri];i<ringStart[ri+1];i++){
+        if(lon[i]<x0)x0=lon[i]; if(lon[i]>x1)x1=lon[i];
+        if(lat[i]<y0)y0=lat[i]; if(lat[i]>y1)y1=lat[i];
+      }
+      ringBBox.set([x0,y0,x1,y1],ri*4);
+      const bx0=Math.floor(x0/25000), bx1=Math.floor(x1/25000);
+      const by0=Math.floor(y0/25000), by1=Math.floor(y1/25000);
+      for(let bx=bx0;bx<=bx1;bx++)for(let by=by0;by<=by1;by++){
+        const key=bx*1000+by;
+        let arr=buckets.get(key);
+        if(!arr){arr=[];buckets.set(key,arr);}
+        arr.push(ri);
+      }
+    }
+    layers[name]={name,lon:Int32Array.from(lon),lat:Int32Array.from(lat),
+      ringStart:Int32Array.from(ringStart),
+      ringKind:Uint8Array.from(ringKind),ringBBox,buckets};
+    order.push(name);
+  }
+  return {layers,order,totalVertices};
+}
+// Scanline water mask over OSM_BBOX at 0.002deg (~180 m), for
+// classifying county-border pieces as land vs over-water. water_all
+// is a union, so even-odd scanline fill across all its rings is the
+// water area (holes = islands). Edge-row bucketing keeps it fast:
+// most edges span 1-2 rows; the bbox-frame edges span all rows.
+function buildWaterRaster(water){
+  const cell=0.002, x0=OSM_BBOX.lonMin, y0=OSM_BBOX.latMin;
+  const w=Math.round((OSM_BBOX.lonMax-x0)/cell);
+  const h=Math.round((OSM_BBOX.latMax-y0)/cell);
+  const rows=Array.from({length:h},()=>[]);
+  const {lon,lat,ringStart}=water;
+  for(let ri=0;ri+1<ringStart.length;ri++){
+    const s=ringStart[ri], e=ringStart[ri+1];
+    for(let i=s;i<e;i++){
+      const j=i+1<e?i+1:s;
+      const xa=lon[i]/1e5, ya=lat[i]/1e5, xb=lon[j]/1e5, yb=lat[j]/1e5;
+      if(ya===yb)continue;
+      const ymin=Math.min(ya,yb), ymax=Math.max(ya,yb);
+      let r0=Math.ceil((ymin-y0)/cell-0.5), r1=Math.ceil((ymax-y0)/cell-0.5)-1;
+      r0=Math.max(0,r0); r1=Math.min(h-1,r1);
+      for(let r=r0;r<=r1;r++){
+        const y=y0+(r+0.5)*cell;
+        rows[r].push(xa+(xb-xa)*(y-ya)/(yb-ya));
+      }
+    }
+  }
+  const grid=new Uint8Array(w*h);
+  for(let r=0;r<h;r++){
+    const xs=rows[r].sort((a,b)=>a-b);
+    for(let k=0;k+1<xs.length;k+=2){
+      let c0=Math.ceil((xs[k]-x0)/cell-0.5), c1=Math.ceil((xs[k+1]-x0)/cell-0.5)-1;
+      c0=Math.max(0,c0); c1=Math.min(w-1,c1);
+      for(let c=c0;c<=c1;c++)grid[r*w+c]=1;
+    }
+  }
+  return {cell,x0,y0,w,h,grid};
+}
+function waterAt(raster,lon,lat){
+  const c=Math.floor((lon-raster.x0)/raster.cell);
+  const r=Math.floor((lat-raster.y0)/raster.cell);
+  if(c<0||r<0||c>=raster.w||r>=raster.h)return false;
+  return raster.grid[r*raster.w+c]===1;
+}
+// Split county line pieces into land / over-water runs, subdividing
+// to <=~0.004deg so a long border crossing the Bay changes class at
+// the shoreline, not at its endpoints.
+function splitCountyLines(lines,raster){
+  const land=[], water=[];
+  for(const line of lines){
+    for(let i=0;i+1<line.length;i++){
+      const a=line[i], b=line[i+1];
+      const n=Math.max(1,Math.ceil(
+        Math.max(Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]))/0.004));
+      let run=null, runWater=null;
+      const flush=()=>{if(run&&run.length>1)
+        (runWater?water:land).push(run); run=null;};
+      for(let k=0;k<n;k++){
+        const t0=k/n, t1=(k+1)/n;
+        const p0=[a[0]+(b[0]-a[0])*t0, a[1]+(b[1]-a[1])*t0];
+        const p1=[a[0]+(b[0]-a[0])*t1, a[1]+(b[1]-a[1])*t1];
+        const isW=waterAt(raster,(p0[0]+p1[0])/2,(p0[1]+p1[1])/2);
+        if(run&&isW===runWater)run.push(p1);
+        else{flush(); run=[p0,p1]; runWater=isW;}
+      }
+      flush();
+    }
+  }
+  return {land,water};
+}
+// Draw the basemap into ctx (DPR-scaled container coords).
+// project(lonDeg,latDeg,shiftDeg)->[x,y]. view={west,east,south,north}.
+// stats (optional) collects per-layer ring/vertex/segment counts.
+function osmDraw(ctx,data,view,zoom,project,stats){
+  const L=data.layers;
+  const pxPerDeg=256*Math.pow(2,zoom)/360;
+  const minStep=zoom<8?1.2:(zoom<=10?0.9:0.7); // decimation, px
+  const drawLayer=(layer,style)=>{
+    if(!layer)return;
+    const seen=new Set();
+    const bx0=Math.floor(view.west*4), bx1=Math.floor(view.east*4);
+    const by0=Math.floor(view.south*4), by1=Math.floor(view.north*4);
+    const rings=[];
+    for(let bx=bx0;bx<=bx1;bx++)for(let by=by0;by<=by1;by++){
+      const arr=layer.buckets.get(bx*1000+by);
+      if(!arr)continue;
+      for(const ri of arr){
+        if(seen.has(ri))continue; seen.add(ri);
+        const bb=layer.ringBBox, o=ri*4;
+        // viewport cull by ring bbox (quantized -> deg)
+        if(bb[o+2]/1e5<view.west||bb[o]/1e5>view.east||
+           bb[o+3]/1e5<view.south||bb[o+1]/1e5>view.north)continue;
+        // skip sub-pixel rings at low zoom (ponds at z<10)
+        if(zoom<10&&style.skipSmall&&
+           (bb[o+2]-bb[o]+bb[o+3]-bb[o+1])/1e5*pxPerDeg<2)continue;
+        rings.push(ri);
+      }
+    }
+    if(stats){stats[layer.name]={rings:rings.length,vertices:0,segments:0};}
+    // Viewport rect in projected px. Big rings (the sea polygon,
+    // coastline) intersect every Bay viewport bucket; tracing them
+    // whole emitted ~88k segments for a Foster City z13 view, so
+    // fills are Sutherland-Hodgman clipped to the viewport and
+    // strokes are segment-culled against it.
+    const vp0=project(view.west,view.north), vp1=project(view.east,view.south);
+    const vx0=Math.min(vp0[0],vp1[0]), vx1=Math.max(vp0[0],vp1[0]);
+    const vy0=Math.min(vp0[1],vp1[1]), vy1=Math.max(vp0[1],vp1[1]);
+    const decimatedPts=(ri)=>{
+      const s=layer.ringStart[ri], e=layer.ringStart[ri+1];
+      if(stats)stats[layer.name].vertices+=e-s;
+      const pts=[]; let lastX=null,lastY=null;
+      for(let i=s;i<e;i++){
+        const lo=layer.lon[i]/1e5, la=layer.lat[i]/1e5;
+        const pt=project(lo,la), x=pt[0], y=pt[1];
+        if(lastX!==null&&i<e-1&&Math.abs(x-lastX)<minStep&&
+           Math.abs(y-lastY)<minStep)continue;
+        pts.push([x,y,lo,la]); lastX=x; lastY=y;
+      }
+      return pts;
+    };
+    const clipToView=(pts)=>{
+      // Sutherland-Hodgman against the viewport rect (px space)
+      const planes=[[0,vx0,1],[0,vx1,-1],[1,vy0,1],[1,vy1,-1]];
+      let out=pts;
+      for(const [axis,edge,sign] of planes){
+        if(!out.length)break;
+        const inp=out; out=[];
+        for(let i=0;i<inp.length;i++){
+          const cur=inp[i], prev=inp[(i+inp.length-1)%inp.length];
+          const curIn=sign*(cur[axis]-edge)>=0;
+          const prevIn=sign*(prev[axis]-edge)>=0;
+          if(curIn!==prevIn){
+            const t=(edge-prev[axis])/(cur[axis]-prev[axis]);
+            out.push([prev[0]+(cur[0]-prev[0])*t,
+                      prev[1]+(cur[1]-prev[1])*t,
+                      prev[2]+(cur[2]-prev[2])*t,
+                      prev[3]+(cur[3]-prev[3])*t]);
+          }
+          if(curIn)out.push(cur);
+        }
+      }
+      return out;
+    };
+    const traceFill=()=>{
+      ctx.beginPath();
+      for(const ri of rings){
+        let pts=decimatedPts(ri);
+        const bb=layer.ringBBox, o=ri*4;
+        const inside=bb[o]/1e5>=view.west&&bb[o+2]/1e5<=view.east&&
+                     bb[o+1]/1e5>=view.south&&bb[o+3]/1e5<=view.north;
+        if(!inside)pts=clipToView(pts);
+        if(pts.length<3)continue;
+        ctx.moveTo(pts[0][0],pts[0][1]);
+        for(let i=1;i<pts.length;i++){ctx.lineTo(pts[i][0],pts[i][1]);
+          if(stats)stats[layer.name].segments++;}
+        ctx.closePath();
+      }
+    };
+    const traceStroke=(insetOnly)=>{
+      ctx.beginPath();
+      for(const ri of rings){
+        const pts=decimatedPts(ri);
+        let pen=false;
+        for(let i=1;i<pts.length;i++){
+          const a=pts[i-1], b=pts[i];
+          // segment-culled against viewport (+2 px margin)
+          if(Math.max(a[0],b[0])<vx0-2||Math.min(a[0],b[0])>vx1+2||
+             Math.max(a[1],b[1])<vy0-2||Math.min(a[1],b[1])>vy1+2){
+            pen=false; continue;
+          }
+          if(insetOnly){
+            // water-ring stroke only inside the clip bbox: the sea
+            // polygon's bbox-frame edges must not draw a rectangle,
+            // and its coast edges are re-stroked by coastline below.
+            const mlon=(a[2]+b[2])/2, mlat=(a[3]+b[3])/2;
+            if(!(mlon>OSM_BBOX.lonMin+0.001&&mlon<OSM_BBOX.lonMax-0.001&&
+                 mlat>OSM_BBOX.latMin+0.001&&mlat<OSM_BBOX.latMax-0.001)){
+              pen=false; continue;
+            }
+          }
+          if(!pen)ctx.moveTo(a[0],a[1]);
+          ctx.lineTo(b[0],b[1]); pen=true;
+          if(stats)stats[layer.name].segments++;
+        }
+      }
+    };
+    if(style.fill){traceFill();ctx.fillStyle=style.fill;ctx.fill('evenodd');}
+    if(style.stroke){
+      traceStroke(!!style.strokeInsetOnly);
+      ctx.strokeStyle=style.stroke; ctx.lineWidth=style.width||1;
+      ctx.lineJoin='round'; ctx.lineCap='round'; ctx.stroke();
+    }
+  };
+  drawLayer(L.wetland,{skipSmall:true,
+    fill:zoom>=8?'rgba(105,140,105,0.20)':'rgba(105,140,105,0.14)',
+    stroke:'rgba(85,115,90,0.45)',width:zoom>=12?1.0:0.7,
+    strokeInsetOnly:true});
+  drawLayer(L.water_all,{skipSmall:true,
+    fill:zoom>=8?'rgba(75,135,185,0.24)':(zoom>=6?'rgba(75,135,185,0.19)':'rgba(75,135,185,0.15)'),
+    stroke:'rgba(47,93,122,0.55)',width:zoom<=8?0.8:(zoom<=11?1.0:1.2),
+    strokeInsetOnly:true});
+  if(zoom>=8)drawLayer(L.waterway1,{
+    stroke:'rgba(47,93,122,0.65)',width:zoom>=12?1.1:0.8});
+  if(zoom>=10)drawLayer(L.road1,{
+    stroke:`rgba(122,106,90,${zoom===10?0.35:(zoom===11?0.45:0.55)})`,
+    width:zoom>=13?1.1:(zoom>=11?0.9:0.7)});
+  drawLayer(L.coastline,{
+    stroke:'rgba(47,93,122,0.95)',
+    width:zoom<=6?1.0:(zoom<=8?1.3:(zoom<=11?1.6:2.0))});
+}
+// === BAY OSM END ===
+function osmInView(){
+  const b=map.getBounds();
+  return b.getEast()>OSM_BBOX.lonMin&&b.getWest()<OSM_BBOX.lonMax&&
+         b.getNorth()>OSM_BBOX.latMin&&b.getSouth()<OSM_BBOX.latMax;
+}
+const OsmLayer=L.Layer.extend({
+  onAdd(m){
+    this._map=m;
+    this._canvas=L.DomUtil.create('canvas','',m.getPane('osmPane'));
+    this._canvas.style.position='absolute';
+    this._raf=0;
+    this._reset=()=>this._schedule();
+    m.on('moveend zoomend resize',this._reset);
+    this._schedule();
+  },
+  onRemove(m){m.off('moveend zoomend resize',this._reset);
+    L.DomUtil.remove(this._canvas);},
+  _schedule(){if(this._raf)return;
+    this._raf=requestAnimationFrame(()=>{this._raf=0;this._draw();});},
+  _draw(){
+    const m=this._map,size=m.getSize(),dpr=CANVAS_DPR,cv=this._canvas;
+    if(!osmData||!osmInView()){
+      // leaving the Bay footprint: release the backing store, keep
+      // the single canvas element for the next entry
+      if(cv.width||cv.height){cv.width=0;cv.height=0;}
+      cv.style.display='none';
+      return;
+    }
+    cv.style.display='';
+    if(cv.width!==size.x*dpr||cv.height!==size.y*dpr){
+      cv.width=size.x*dpr;cv.height=size.y*dpr;
+      cv.style.width=size.x+'px';cv.style.height=size.y+'px';}
+    const p=m.containerPointToLayerPoint([0,0]);
+    L.DomUtil.setPosition(cv,p);
+    const ctx=cv.getContext('2d');
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,size.x,size.y);
+    const z=m.getZoom(),b=m.getBounds().pad(0.05);
+    const scale=256*Math.pow(2,z),origin=m.getPixelOrigin();
+    const project=(lon,lat)=>{
+      const la=Math.max(-85.0511,Math.min(85.0511,lat));
+      const s=Math.sin(la*Math.PI/180);
+      return [(lon+180)/360*scale-origin.x-p.x,
+              (0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*scale-origin.y-p.y];
+    };
+    osmDraw(ctx,osmData,
+      {west:b.getWest(),east:b.getEast(),south:b.getSouth(),north:b.getNorth()},
+      z,project,null);
+  }
+});
+async function loadBayOsm(){
+  if(osmLoaded||osmLoading)return;
+  osmLoading=true;
+  try{
+    const txt=await (await fetch('bay_osm.b64')).text();
+    const bytes=b64PartsToBytes([txt]);
+    const stream=new Blob([bytes]).stream()
+      .pipeThrough(new DecompressionStream('gzip'));
+    const buf=new Uint8Array(await new Response(stream).arrayBuffer());
+    osmData=decodeBayOsmBuf(buf);
+    osmWaterRaster=buildWaterRaster(osmData.layers.water_all);
+    osmLoaded=true;
+    // single coastline system inside OSM_BBOX from here on
+    applyCoastMask();       // NE 10m suppressed inside bbox
+    refreshCoastOldOsm();   // NE 50m likewise
+    rebuildCountyOsm();     // TIGER shoreline dropped, borders split
+    if(countyLayer)countyLayer.setStyle(boundaryStyle);
+    if(!osmLayer)osmLayer=new OsmLayer().addTo(map);
+    else osmLayer._schedule();
+    console.info('Bay OSM basemap loaded',osmData.order,
+                 osmData.totalVertices,'vertices');
+  }catch(e){
+    // keep TIGER/NE coastline; retry on a later Bay entry
+    osmLoadFailedAt=Date.now();
+    console.warn('Bay OSM basemap failed to load; keeping TIGER/NE coast',e);
+  }finally{osmLoading=false;}
+}
+function maybeLoadBayOsm(){
+  if(osmLoaded){if(osmLayer)osmLayer._schedule();return;}
+  if(map.getZoom()<7||!osmInView())return; // first Bay entry
+  if(Date.now()-osmLoadFailedAt<10000)return;
+  loadBayOsm();
+}
+map.on('moveend zoomend',maybeLoadBayOsm);
+
 map.on('zoomend moveend',()=>{
   if(countyLayer)countyLayer.setStyle(boundaryStyle);
   drawBay(); updateLabels();
@@ -1403,15 +2034,29 @@ loadGlobal().then(()=>{redraw();}).catch(e=>{
 });
 // Zoom-tiered coastline: 50m GeoJSON below zoom 6, fine 10m canvas
 // at zoom >= 6 (also the fallback if the 10m fetch fails).
-let coastOld=null, coastFineOK=false, coastOldRaw=null;
+let coastOld=null, coastFineOK=false, coastOldRaw=null, coastOldBase=null;
 function refreshCoastOld(){
   if(!coastOldRaw)return;
   if(coastOld&&map.hasLayer(coastOld))map.removeLayer(coastOld);
-  coastOld=L.geoJSON(maskedCoast50(coastOldRaw),{pane:'coastPane',
+  coastOldBase=maskedCoast50(coastOldRaw); // osmCoarse if OSM already in
+  coastOld=L.geoJSON(coastOldBase,{pane:'coastPane',
     interactive:false,
     style:f=>({color:'#2f5d7a',opacity:.75,fill:false,
       weight:map.getZoom()<=3?0.8:(map.getZoom()<=6?1.0:1.3)})});
-  if(tigerMask)coastOldRaw=null; // masked copy built; free the raw GeoJSON
+  if(tigerMask)coastOldRaw=null; // masked copy kept in coastOldBase
+  updateCoastTier();
+}
+// OSM loaded after the NE 50m copy was TIGER-masked: suppress the
+// remaining in-bbox pieces of that copy (osmOnly re-mask).
+function refreshCoastOldOsm(){
+  if(coastOldRaw){refreshCoastOld();return;} // masks osmCoarse directly
+  if(!coastOldBase)return;
+  coastOldBase=maskedCoast50(coastOldBase,'osmOnly');
+  if(coastOld&&map.hasLayer(coastOld))map.removeLayer(coastOld);
+  coastOld=L.geoJSON(coastOldBase,{pane:'coastPane',
+    interactive:false,
+    style:f=>({color:'#2f5d7a',opacity:.75,fill:false,
+      weight:map.getZoom()<=3?0.8:(map.getZoom()<=6?1.0:1.3)})});
   updateCoastTier();
 }
 function updateCoastTier(){
@@ -1427,15 +2072,27 @@ fetch('coastline_global.geojson').then(r=>r.json()).then(cj=>{
 loadCoast().then(()=>{coastFineOK=true;updateCoastTier();})
   .catch(()=>{coastFineOK=false;updateCoastTier();});
 map.on('zoomend',updateCoastTier);
-Promise.all([fetch('data_fix4.json').then(r=>r.json()),
+// Bay data ships as data_fix5.json.gz.b64 (~731 KB; raw JSON is
+// 3.43 MB) decoded via the same DecompressionStream pattern as the
+// global/coast/OSM assets. 13,862 px: 4,733 original + 295 flag3 +
+// 1,849 flag5 observed ocean + 6,985 flag4 modeled offshore.
+async function loadBayData(){
+  const txt=await (await fetch('data_fix5.json.gz.b64')).text();
+  const bytes=b64PartsToBytes([txt]);
+  const stream=new Blob([bytes]).stream()
+    .pipeThrough(new DecompressionStream('gzip'));
+  return JSON.parse(await new Response(stream).text());
+}
+Promise.all([loadBayData(),
              fetch('counties.geojson').then(r=>r.json())]).then(([d,gj])=>{
-  DATA=d; drawBay();
+  DATA=d; buildBayIndex(); drawBay();
   tigerMask=buildTigerMask(gj);
   countyLayer=L.geoJSON(buildCountyData(gj),{pane:'countyPane',
     interactive:false,style:boundaryStyle}).addTo(map);
   applyCoastMask();   // NE 10m may already be drawn unmasked
   refreshCoastOld();  // NE 50m likewise
 }).catch(e=>{document.getElementById('readout').textContent='Failed to load data: '+e;});
+maybeLoadBayOsm(); // restored Bay view starts already in the Bay
 </script>
 </body>
 </html>
