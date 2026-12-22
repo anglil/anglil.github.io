@@ -36,7 +36,8 @@ from sentence_transformers import SentenceTransformer
 OUT_DIR = Path("creator-predictor")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-WINDOW = 5
+CONTEXT = 16            # videos of history the decoder attends over
+MIN_VIDEOS = 10
 TAIL_FRAC = 0.15
 MIN_DURATION_MIN = 3.1
 SEED = 17
@@ -150,6 +151,14 @@ def region_of(iso3: str) -> str:
     if iso3 == "UNK":
         return "UNK"
     return COUNTRY_TO_REGION.get(iso3, "OTHER")
+
+
+def haversine(lat1, lon1, lat2, lon2):
+    """Great-circle km. Mirrored in index.html; keep the two in step."""
+    p = math.pi / 180.0
+    h = (0.5 - math.cos((lat2 - lat1) * p) / 2
+         + math.cos(lat1 * p) * math.cos(lat2 * p) * (1 - math.cos((lon2 - lon1) * p)) / 2)
+    return 12742.0 * math.asin(math.sqrt(max(0.0, min(1.0, h))))
 
 CITY_OR_REGION_ALIASES = {
     "london": "GBR", "british": "GBR", "england": "GBR", "scotland": "GBR",
@@ -378,6 +387,12 @@ def fetch_channel_videos(channel_id: str, api_key: str) -> list[dict]:
                     FIELD_COVERAGE[field] += 1
             tags = " ".join(snip.get("tags", []) or [])
             country = extract_country_iso3(snip["title"], snip.get("description", ""), tags)
+            # Uploader-declared coordinates, present on ~50% of these videos.
+            # Real geography beats a country centroid guessed from the title.
+            geo = rec.get("location") or {}
+            has_geo = "latitude" in geo and "longitude" in geo
+            lat, lon = (COUNTRY_CENTROIDS.get(country, (0.0, 0.0))
+                        if not has_geo else (geo["latitude"], geo["longitude"]))
             records.append({
                 "title": snip["title"],
                 "description": snip.get("description", ""),
@@ -387,6 +402,9 @@ def fetch_channel_videos(channel_id: str, api_key: str) -> list[dict]:
                 "duration_min": round(dur_min, 1),
                 "country": country,
                 "region": region_of(country),
+                "lat": float(lat), "lon": float(lon),
+                "has_geo": 1.0 if has_geo else 0.0,
+                "views": int(st.get("viewCount", 0) or 0),
             })
 
     records.sort(key=lambda r: r["timestamp"])
@@ -394,60 +412,111 @@ def fetch_channel_videos(channel_id: str, api_key: str) -> list[dict]:
 
 
 class UnifiedCreatorPredictor(nn.Module):
-    """Stay/move decomposition.
+    """Decoder-only transformer over a creator's trajectory.
 
-    A single softmax over regions had to rediscover "they usually stay put"
-    from scratch and failed: it scored 49.6% against a 56.7% persistence
-    baseline, i.e. worse than always predicting the current region. Here the
-    model emits P(stay) explicitly and a destination distribution that cannot
-    choose the current region, so persistence is the behaviour it falls back
-    to rather than something it has to learn.
+    Next-region prediction framed the way a decoder LM does next-token
+    prediction: region ids are the tokens, causal self-attention reads the
+    whole trajectory so far, and the creator embedding is added at every
+    position so one model carries four different travel personalities.
 
-    Outputs log-probabilities. softmax(log p) == p, so the page's existing
-    softmax call still yields correct probabilities and needs no change.
+    This replaces a GRU over a 5-video window. That window truncated the
+    signal that most plainly predicts a move -- how many consecutive videos
+    the creator has already published from the current region -- so the model
+    could never learn "this one is due to end".
+
+    The output head keeps the stay/move decomposition: P(stay) is explicit and
+    the destination distribution cannot select the current region, which makes
+    persistence the floor rather than something to rediscover.
+
+    Emits log-probabilities. softmax(log p) == p, so the page's softmax is
+    still correct.
     """
 
     def __init__(self, num_creators: int, num_locs: int, num_regions: int,
-                 country_to_region_idx, sem_dim: int = 384):
+                 country_to_region_idx, sem_dim: int = 384, d_model: int = 96,
+                 n_heads: int = 4, n_layers: int = 3, dropout: float = 0.25):
         super().__init__()
         self.num_regions = num_regions
-        self.creator_emb = nn.Embedding(num_creators, 8)
-        self.loc_emb = nn.Embedding(num_locs, 16)
-        self.sem_proj = nn.Sequential(nn.Linear(sem_dim, 32), nn.ReLU(), nn.Dropout(0.25))
-        self.gru = nn.GRU(input_size=62, hidden_size=64, num_layers=1, batch_first=True)
-        self.head_drop = nn.Dropout(0.2)
-        self.stay_head = nn.Linear(64, 1)
-        self.move_head = nn.Linear(64, num_regions)
-        self.gap_head = nn.Linear(64, 1)
-        # Lets the model map the window's last country to its region without a
-        # new ONNX input, so the served signature is unchanged.
+        self.loc_emb = nn.Embedding(num_locs, d_model)
+        self.creator_emb = nn.Embedding(num_creators, d_model)
+        self.pos_emb = nn.Embedding(CONTEXT, d_model)
+        self.sem_proj = nn.Linear(sem_dim, d_model)
+        self.num_proj = nn.Linear(NUM_FEATURES, d_model)
+        self.in_drop = nn.Dropout(dropout)
+        block = nn.TransformerEncoderLayer(
+            d_model=d_model, nhead=n_heads, dim_feedforward=4 * d_model,
+            dropout=dropout, batch_first=True, norm_first=True, activation="gelu")
+        self.blocks = nn.TransformerEncoder(block, num_layers=n_layers,
+                                            enable_nested_tensor=False)
+        self.norm = nn.LayerNorm(d_model)
+        self.stay_head = nn.Linear(d_model, 1)
+        self.move_head = nn.Linear(d_model, num_regions)
+        self.gap_head = nn.Linear(d_model, 1)
+        # Finite rather than -inf: ONNX softmax handles a large negative
+        # cleanly, and the causal diagonal is always unmasked so no row is
+        # fully suppressed.
+        causal = torch.triu(torch.full((CONTEXT, CONTEXT), -1.0e4), diagonal=1)
+        self.register_buffer("causal", causal)
         self.register_buffer("c2r", torch.as_tensor(country_to_region_idx,
                                                     dtype=torch.long))
 
     def forward(self, creator_ids, loc_ids, semantics, num_feats):
         bsz, win = loc_ids.shape
-        c_vec = self.creator_emb(creator_ids).unsqueeze(1).expand(bsz, win, -1)
-        l_vec = self.loc_emb(loc_ids)
-        s_vec = self.sem_proj(semantics)
-        x = torch.cat([c_vec, l_vec, s_vec, num_feats], dim=-1)
-        _, h_n = self.gru(x)
-        h = self.head_drop(h_n[-1])
+        pos = torch.arange(win, device=loc_ids.device).unsqueeze(0)
+        x = (self.loc_emb(loc_ids)
+             + self.creator_emb(creator_ids).unsqueeze(1)
+             + self.pos_emb(pos)
+             + self.sem_proj(semantics)
+             + self.num_proj(num_feats))
+        x = self.blocks(self.in_drop(x), mask=self.causal)
+        h = self.norm(x[:, -1])
 
-        cur_region = self.c2r[loc_ids[:, -1]]                       # (B,)
+        cur_region = self.c2r[loc_ids[:, -1]]
         ar = torch.arange(self.num_regions, device=loc_ids.device)
-        is_cur = ar.unsqueeze(0) == cur_region.unsqueeze(1)         # (B,R) bool
+        is_cur = ar.unsqueeze(0) == cur_region.unsqueeze(1)
 
-        stay_logit = self.stay_head(h)                              # (B,1)
+        stay_logit = self.stay_head(h)
         log_p_stay = nn.functional.logsigmoid(stay_logit)
         log_p_move = nn.functional.logsigmoid(-stay_logit)
-
-        # The destination head may not choose the current region; that mass
-        # belongs to the stay branch.
         move_logits = self.move_head(h).masked_fill(is_cur, -1.0e4)
         log_move = log_p_move + nn.functional.log_softmax(move_logits, dim=-1)
-
         log_probs = torch.where(is_cur, log_p_stay.expand_as(log_move), log_move)
         return log_probs, self.gap_head(h).squeeze(-1)
+
+
+NUM_FEATURES = 11
+
+
+def step_features(vids, gaps):
+    """Per-video numeric vector. Must stay byte-identical to the browser's
+    construction in creator-predictor/index.html -- NUM_FEATURES is published
+    in metadata.json so the two cannot silently drift apart."""
+    feats, dwell = [], 0
+    for i, v in enumerate(vids):
+        if i > 0 and vids[i]["region"] == vids[i - 1]["region"]:
+            dwell += 1
+        else:
+            dwell = 0
+        moved = (haversine(vids[i - 1]["lat"], vids[i - 1]["lon"], v["lat"], v["lon"])
+                 if i > 0 else 0.0)
+        doy = v["timestamp"].timetuple().tm_yday
+        ang = 2.0 * math.pi * doy / 365.25
+        feats.append([
+            v["lat"] / 90.0,
+            v["lon"] / 180.0,
+            math.log1p(gaps[i]),
+            math.log1p(v["duration_min"]),
+            math.sin(ang),
+            math.cos(ang),
+            # How many consecutive videos in this region. A move becomes due
+            # as this grows -- a 5-step window truncated exactly this signal.
+            math.log1p(dwell),
+            math.log1p(moved) / 10.0,
+            v["has_geo"],
+            math.log1p(v["views"]) / 20.0,
+            0.0,                      # is_pad, set to 1.0 on left-padding
+        ])
+    return feats
 
 
 def build_examples(vids, embs, c_idx, loc_to_idx, reg_to_idx):
@@ -455,22 +524,25 @@ def build_examples(vids, embs, c_idx, loc_to_idx, reg_to_idx):
         max(0.0, (vids[i]["timestamp"] - vids[i - 1]["timestamp"]).total_seconds() / 86400.0)
         for i in range(1, len(vids))
     ]
-    step_num = []
-    for i, v in enumerate(vids):
-        lat, lon = COUNTRY_CENTROIDS.get(v["country"], (0.0, 0.0))
-        doy = v["timestamp"].timetuple().tm_yday
-        ang = 2.0 * math.pi * doy / 365.25
-        step_num.append([lat / 90.0, lon / 180.0, math.log1p(gaps[i]),
-                         math.log1p(v["duration_min"]), math.sin(ang), math.cos(ang)])
+    step_num = step_features(vids, gaps)
+    pad_num = [0.0] * (NUM_FEATURES - 1) + [1.0]
+    pad_loc = loc_to_idx["UNK"]
+    pad_sem = np.zeros_like(embs[0])
 
     out = []
-    for start in range(len(vids) - WINDOW):
-        end = start + WINDOW
+    # Every video with a predecessor is a target, left-padded to CONTEXT so
+    # short channels (gifgas has 37 videos) still contribute.
+    for end in range(1, len(vids)):
+        start = max(0, end - CONTEXT)
+        n_pad = CONTEXT - (end - start)
+        locs = [pad_loc] * n_pad + [loc_to_idx[vids[k]["country"]] for k in range(start, end)]
+        nums = [pad_num] * n_pad + step_num[start:end]
+        sems = ([pad_sem] * n_pad) + [embs[k] for k in range(start, end)]
         out.append({
             "creator": c_idx,
-            "locs": [loc_to_idx[vids[k]["country"]] for k in range(start, end)],
-            "sem": embs[start:end],
-            "num": step_num[start:end],
+            "locs": locs,
+            "sem": np.asarray(sems),
+            "num": nums,
             # Input keeps country resolution (France->Belgium differs from
             # France->Spain); the target is the coarser region.
             "y_loc": reg_to_idx[vids[end]["region"]],
@@ -577,7 +649,7 @@ def main():
 
     for c_idx, name in enumerate(creator_names):
         vids = per_creator_vids[name]
-        if len(vids) <= WINDOW + 2:
+        if len(vids) < MIN_VIDEOS:
             print(f"[{name}] too few videos, skipped")
             continue
         texts = [f"{v['title']}. {v['tags']}. "
@@ -596,7 +668,9 @@ def main():
             "region": vids[i]["region"],
             "gap_days": round(gaps[i], 1), "duration_min": vids[i]["duration_min"],
             "date": vids[i]["timestamp"].strftime("%Y-%m-%d"),
-        } for i in range(len(vids) - WINDOW, len(vids))]
+            "lat": round(vids[i]["lat"], 4), "lon": round(vids[i]["lon"], 4),
+            "has_geo": vids[i]["has_geo"], "views": vids[i]["views"],
+        } for i in range(max(0, len(vids) - CONTEXT), len(vids))]
 
     print(f"\nwindows: train {len(train_rows)}  tail {len(tail_rows)}  "
           f"last-video {len(last_rows)}  |  {len(loc_vocab)} country inputs -> "
@@ -660,8 +734,8 @@ def main():
         print(f"  median-gap baseline ({med:.1f}d): "
               f"tail MAE={metrics['tail_15pct'].get('gap_median_baseline_mae_days')}d")
 
-    dummy = (torch.zeros(1, dtype=torch.long), torch.zeros(1, WINDOW, dtype=torch.long),
-             torch.zeros(1, WINDOW, 384), torch.zeros(1, WINDOW, 6))
+    dummy = (torch.zeros(1, dtype=torch.long), torch.zeros(1, CONTEXT, dtype=torch.long),
+             torch.zeros(1, CONTEXT, 384), torch.zeros(1, CONTEXT, NUM_FEATURES))
     kwargs = dict(input_names=["creator_ids", "loc_ids", "semantics", "num_feats"],
                   output_names=["loc_logits", "pred_log_gap"], opset_version=17)
     try:
@@ -687,7 +761,8 @@ def main():
             "country_to_region": {c: region_of(c) for c in loc_vocab},
             "country_names": names,
             "centroids": {c: list(COUNTRY_CENTROIDS.get(c, (0.0, 0.0))) for c in loc_vocab},
-            "window_size": WINDOW,
+            "window_size": CONTEXT,
+            "num_features": NUM_FEATURES,
             "default_edit_lag_days": {"simon_wilson": 14, "timmy_karter": 21,
                                       "gifgas": 45, "sabbatical": 21},
             "metrics": metrics,

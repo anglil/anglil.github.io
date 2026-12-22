@@ -66,6 +66,13 @@ title: Creator Predictor
 
   let session, embedder, meta, recentData;
 
+  function haversineKm(a, b) {
+    const p = Math.PI / 180;
+    const h = 0.5 - Math.cos((b[0] - a[0]) * p) / 2 +
+      Math.cos(a[0] * p) * Math.cos(b[0] * p) * (1 - Math.cos((b[1] - a[1]) * p)) / 2;
+    return 12742 * Math.asin(Math.sqrt(Math.max(0, Math.min(1, h))));
+  }
+
   function dayOfYear(dateStr) {
     const d = new Date(dateStr);
     return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000);
@@ -122,19 +129,37 @@ title: Creator Predictor
     const windowVids = JSON.parse(document.getElementById("sequenceInput").value);
     const W = meta.window_size;
 
+    const F = meta.num_features || 11;
     const locIds = new BigInt64Array(W);
     const semFlat = new Float32Array(W * 384);
-    const numFlat = new Float32Array(W * 6);
+    const numFlat = new Float32Array(W * F);
 
+    // Left-pad to the model's context length, exactly as training does.
+    const padCount = Math.max(0, W - windowVids.length);
+    const recent = windowVids.slice(-W);
+
+    const coordsOf = v => (v.has_geo ? [Number(v.lat), Number(v.lon)]
+                                     : (meta.centroids[v.country] || [0, 0]));
+
+    let dwell = 0;
     for (let i = 0; i < W; i++) {
-      const v = windowVids[i];
-      const locIdx = Math.max(0, meta.locations.indexOf(v.country));
-      locIds[i] = BigInt(locIdx);
+      const j = i - padCount;
+      if (j < 0) {                       // padding slot
+        locIds[i] = BigInt(Math.max(0, meta.locations.indexOf("UNK")));
+        const pad = new Array(F).fill(0); pad[F - 1] = 1.0;
+        numFlat.set(pad, i * F);
+        continue;
+      }
+      const v = recent[j];
+      const prev = j > 0 ? recent[j - 1] : null;
+      locIds[i] = BigInt(Math.max(0, meta.locations.indexOf(v.country)));
 
       const emb = await embedder(v.title, { pooling: "mean", normalize: true });
       semFlat.set(emb.data, i * 384);
 
-      const [lat, lon] = meta.centroids[v.country] || [0, 0];
+      if (prev && prev.region === v.region) { dwell += 1; } else { dwell = 0; }
+      const [lat, lon] = coordsOf(v);
+      const moved = prev ? haversineKm(coordsOf(prev), [lat, lon]) : 0;
       const ang = (2 * Math.PI * dayOfYear(v.date)) / 365.25;
       numFlat.set([
         lat / 90.0,
@@ -142,15 +167,20 @@ title: Creator Predictor
         Math.log1p(Number(v.gap_days)),
         Math.log1p(Number(v.duration_min)),
         Math.sin(ang),
-        Math.cos(ang)
-      ], i * 6);
+        Math.cos(ang),
+        Math.log1p(dwell),
+        Math.log1p(moved) / 10.0,
+        v.has_geo ? 1.0 : 0.0,
+        Math.log1p(Number(v.views || 0)) / 20.0,
+        0.0
+      ], i * F);
     }
 
     const res = await session.run({
       creator_ids: new ort.Tensor("int64", BigInt64Array.from([BigInt(creatorIdx)]), [1]),
       loc_ids: new ort.Tensor("int64", locIds, [1, W]),
       semantics: new ort.Tensor("float32", semFlat, [1, W, 384]),
-      num_feats: new ort.Tensor("float32", numFlat, [1, W, 6])
+      num_feats: new ort.Tensor("float32", numFlat, [1, W, F])
     });
 
     const probs = softmax(Array.from(res.loc_logits.data));
@@ -165,7 +195,7 @@ title: Creator Predictor
       .slice(0, 3);
 
     const predGapDays = Math.max(1, Math.expm1(res.pred_log_gap.data[0]));
-    const lastDate = new Date(windowVids[W - 1].date);
+    const lastDate = new Date(recent[recent.length - 1].date);
     const estUpload = new Date(lastDate.getTime() + predGapDays * 86400000);
     const lagDays = Number(document.getElementById("editLag").value || 0);
     const estFilming = new Date(estUpload.getTime() - lagDays * 86400000);
