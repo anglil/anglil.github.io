@@ -95,11 +95,11 @@ title: Angli Liu
   }
 
   h2 {
-    font-family: Georgia, "Times New Roman", Times, serif;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-weight: normal;
-    font-size: 1.3em;
-    margin: 0 0 0.7em 0;
-    color: #000;
+    font-size: 13.5px;
+    margin: 0 0 1.1em 0;
+    color: #222;
   }
 
   p {
@@ -115,9 +115,9 @@ title: Angli Liu
   }
 
   .experiments li {
-    font-family: Georgia, "Times New Roman", Times, serif;
-    margin: 0.75em 0;
-    color: #444;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 13.5px;
+    margin: 1.1em 0;
   }
 
   a {
