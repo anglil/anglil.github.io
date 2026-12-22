@@ -38,7 +38,8 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 CONTEXT = 16            # videos of history the decoder attends over
 MIN_VIDEOS = 10
-TAIL_FRAC = 0.15
+VAL_FRAC = 0.15         # early stopping only
+TAIL_FRAC = 0.15        # never touched until the final report
 MIN_DURATION_MIN = 3.1
 SEED = 17
 
@@ -433,8 +434,8 @@ class UnifiedCreatorPredictor(nn.Module):
     """
 
     def __init__(self, num_creators: int, num_locs: int, num_regions: int,
-                 country_to_region_idx, sem_dim: int = 384, d_model: int = 96,
-                 n_heads: int = 4, n_layers: int = 3, dropout: float = 0.25):
+                 country_to_region_idx, sem_dim: int = 384, d_model: int = 48,
+                 n_heads: int = 4, n_layers: int = 2, dropout: float = 0.4):
         super().__init__()
         self.num_regions = num_regions
         self.loc_emb = nn.Embedding(num_locs, d_model)
@@ -645,7 +646,7 @@ def main():
     reg_to_idx = {r: i for i, r in enumerate(reg_vocab)}
     unk_idx = reg_to_idx["UNK"]        # index into the TARGET vocabulary
 
-    train_rows, tail_rows, last_rows, recent_sequences = [], [], [], {}
+    train_rows, val_rows, tail_rows, last_rows, recent_sequences = [], [], [], [], {}
 
     for c_idx, name in enumerate(creator_names):
         vids = per_creator_vids[name]
@@ -657,10 +658,17 @@ def main():
         embs = embedder.encode(texts, normalize_embeddings=True, show_progress_bar=False)
         rows, gaps = build_examples(vids, embs, c_idx, loc_to_idx, reg_to_idx)
 
+        # Three-way chronological split. Early stopping previously selected
+        # the checkpoint that maximised accuracy on the tail and then reported
+        # that same tail, which biases the headline number upward. Validation
+        # now comes from the end of TRAIN; the tail stays untouched.
         n_tail = max(1, round(TAIL_FRAC * len(rows)))
-        split = len(rows) - n_tail
-        train_rows.extend(rows[:split])
-        tail_rows.extend(rows[split:])
+        n_val = max(1, round(VAL_FRAC * len(rows)))
+        tail_start = len(rows) - n_tail
+        val_start = max(1, tail_start - n_val)
+        train_rows.extend(rows[:val_start])
+        val_rows.extend(rows[val_start:tail_start])
+        tail_rows.extend(rows[tail_start:])
         last_rows.append(rows[-1])          # predicts this channel's newest video
 
         recent_sequences[name] = [{
@@ -672,14 +680,14 @@ def main():
             "has_geo": vids[i]["has_geo"], "views": vids[i]["views"],
         } for i in range(max(0, len(vids) - CONTEXT), len(vids))]
 
-    print(f"\nwindows: train {len(train_rows)}  tail {len(tail_rows)}  "
+    print(f"\nwindows: train {len(train_rows)}  val {len(val_rows)}  tail {len(tail_rows)}  "
           f"last-video {len(last_rows)}  |  {len(loc_vocab)} country inputs -> "
           f"{len(reg_vocab)} region classes")
 
     c2r_idx = [reg_to_idx.get(region_of(c), reg_to_idx["UNK"]) for c in loc_vocab]
     model = UnifiedCreatorPredictor(len(creator_names), len(loc_vocab),
                                     len(reg_vocab), c2r_idx)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=2e-3, weight_decay=1e-2)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-1)
     ce_loss, huber_loss = nn.NLLLoss(ignore_index=unk_idx), nn.SmoothL1Loss()
 
     tr = to_tensors(train_rows)
@@ -700,8 +708,8 @@ def main():
                 loss.backward()
                 optimizer.step()
 
-        if tail_rows and (epoch + 1) % 5 == 0:
-            c, l, s, n, yl, _ = to_tensors(tail_rows)
+        if val_rows and (epoch + 1) % 5 == 0:
+            c, l, s, n, yl, _ = to_tensors(val_rows)
             model.eval()
             with torch.no_grad():
                 lg = model(c, l, s, n)[0]
@@ -721,7 +729,8 @@ def main():
 
     print("\nheld-out results (chronological, never trained on):")
     metrics = {
-        "tail_15pct": evaluate(model, tail_rows, unk_idx, "tail 15%"),
+        "tail_15pct": evaluate(model, tail_rows, unk_idx, "tail 15% (TEST)"),
+        "val_15pct": evaluate(model, val_rows, unk_idx, "val (early stop)"),
         "last_video_per_channel": evaluate(model, last_rows, unk_idx, "last video/channel"),
         "train_fit": evaluate(model, train_rows, unk_idx, "train (fit check)"),
     }
