@@ -17,6 +17,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # Full history: the commit step rebases before pushing, which a
+          # depth-1 checkout cannot do.
+          fetch-depth: 0
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
@@ -40,7 +44,23 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add creator-predictor/travel_predictor.onnx creator-predictor/metadata.json creator-predictor/recent_sequences.json
-          if ! git diff --staged --quiet; then
-            git commit -m "chore: retrain creator predictor ONNX model [skip ci]"
-            git push
+          if git diff --staged --quiet; then
+            echo "Model artifacts unchanged; nothing to commit."
+            exit 0
           fi
+          git commit -m "chore: retrain creator predictor ONNX model [skip ci]"
+          # Training takes minutes, and master moves during that window, so a
+          # bare push loses the race and throws away a completed run. Rebase
+          # and retry instead.
+          for attempt in 1 2 3; do
+            if git pull --rebase origin "$GITHUB_REF_NAME" \
+               && git push origin "HEAD:$GITHUB_REF_NAME"; then
+              echo "pushed on attempt $attempt"
+              exit 0
+            fi
+            echo "push attempt $attempt lost the race, retrying"
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 5))
+          done
+          echo "::error::could not push retrained model after 3 attempts"
+          exit 1
