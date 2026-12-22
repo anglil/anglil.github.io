@@ -211,22 +211,36 @@ def extract_country_iso3(title: str, description: str) -> str:
     return "UNK"
 
 
+def api_get(path: str, api_key: str, **params):
+    """YouTube API call that fails with the API's own message, not a KeyError."""
+    params["key"] = api_key
+    resp = requests.get(f"https://www.googleapis.com/youtube/v3/{path}",
+                        params=params, timeout=20)
+    try:
+        body = resp.json()
+    except ValueError:
+        raise SystemExit(f"YouTube API {path}: non-JSON reply (HTTP {resp.status_code})")
+    if "error" in body:
+        err = body["error"]
+        reasons = ", ".join(d.get("reason", "?") for d in err.get("errors", []))
+        raise SystemExit(
+            f"YouTube API {path} failed: HTTP {err.get('code')} {err.get('message')} "
+            f"[{reasons}]\nCheck the YOUTUBE_API_KEY repository secret and that "
+            f"YouTube Data API v3 is enabled for that key's project."
+        )
+    return body
+
+
 def resolve_channel_id(spec, api_key: str) -> str:
     if isinstance(spec, str):
         return spec
     handle = spec["handle"]
-    resp = requests.get(
-        "https://www.googleapis.com/youtube/v3/channels",
-        params={"part": "id", "forHandle": handle, "key": api_key}, timeout=20,
-    ).json()
+    resp = api_get("channels", api_key, part="id", forHandle=handle)
     items = resp.get("items") or []
     if items:
         return items[0]["id"]
-    search = requests.get(
-        "https://www.googleapis.com/youtube/v3/search",
-        params={"part": "snippet", "q": handle, "type": "channel",
-                "maxResults": 1, "key": api_key}, timeout=20,
-    ).json()
+    search = api_get("search", api_key, part="snippet", q=handle,
+                     type="channel", maxResults=1)
     hits = search.get("items") or []
     if not hits:
         raise SystemExit(f"Could not resolve channel handle @{handle}")
@@ -234,20 +248,17 @@ def resolve_channel_id(spec, api_key: str) -> str:
 
 
 def fetch_channel_videos(channel_id: str, api_key: str) -> list[dict]:
-    ch = requests.get(
-        "https://www.googleapis.com/youtube/v3/channels",
-        params={"part": "contentDetails", "id": channel_id, "key": api_key}, timeout=20,
-    ).json()
+    ch = api_get("channels", api_key, part="contentDetails", id=channel_id)
+    if not ch.get("items"):
+        raise SystemExit(f"Channel {channel_id} returned no items -- wrong id, or "
+                         f"the channel is unavailable.")
     uploads_id = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
 
     video_ids, page_token = [], None
     while True:
-        pl = requests.get(
-            "https://www.googleapis.com/youtube/v3/playlistItems",
-            params={"part": "contentDetails", "playlistId": uploads_id,
-                    "maxResults": 50, "pageToken": page_token, "key": api_key},
-            timeout=20,
-        ).json()
+        pl = api_get("playlistItems", api_key, part="contentDetails",
+                     playlistId=uploads_id, maxResults=50,
+                     **({"pageToken": page_token} if page_token else {}))
         video_ids.extend(i["contentDetails"]["videoId"] for i in pl.get("items", []))
         page_token = pl.get("nextPageToken")
         if not page_token:
@@ -255,12 +266,8 @@ def fetch_channel_videos(channel_id: str, api_key: str) -> list[dict]:
 
     records = []
     for idx in range(0, len(video_ids), 50):
-        v = requests.get(
-            "https://www.googleapis.com/youtube/v3/videos",
-            params={"part": "snippet,contentDetails,recordingDetails",
-                    "id": ",".join(video_ids[idx: idx + 50]), "key": api_key},
-            timeout=20,
-        ).json()
+        v = api_get("videos", api_key, part="snippet,contentDetails,recordingDetails",
+                    id=",".join(video_ids[idx: idx + 50]))
         for item in v.get("items", []):
             snip = item["snippet"]
             dur_min = isodate.parse_duration(
@@ -379,7 +386,13 @@ def evaluate(model, rows, unk_idx, label):
 def main():
     torch.manual_seed(SEED)
     np.random.seed(SEED)
-    api_key = os.environ["YOUTUBE_API_KEY"]
+    api_key = os.environ.get("YOUTUBE_API_KEY", "").strip()
+    if not api_key:
+        raise SystemExit(
+            "YOUTUBE_API_KEY is empty or unset.\n"
+            "Add it at: Settings > Secrets and variables > Actions > New repository secret\n"
+            "Name it exactly YOUTUBE_API_KEY, with a YouTube Data API v3 key."
+        )
     embedder = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
 
     creator_names = list(CREATORS)
