@@ -41,8 +41,16 @@
   #threshMark{position:absolute;top:-3px;width:2px;height:16px;background:#0b3d24;
     box-shadow:0 0 0 1px #fff;display:none;pointer-events:none}
   #legendNote{font-size:11.5px;line-height:1.45;color:#555;margin-top:6px;display:none}
-  #boundaryWrap{font-size:12px;color:#444;margin-top:8px;display:none}
-  #boundaryWrap input{accent-color:#0b3d24}
+  #boundaryWrap{font-size:12.5px;color:#23402c;margin-top:9px}
+  #boundaryWrap input{accent-color:#0b3d24;width:16px;height:16px;vertical-align:-3px}
+  /* Coconut controls: boxed + plainly labelled so they cannot be
+     missed under the sunshine buttons (discoverability fix). */
+  .coconutBox{background:#f2f7ee;border:1px solid #cfdfc2;border-radius:6px;
+    padding:9px 10px 10px;margin-top:16px}
+  .coconutBox .lbl{margin-top:0;color:#4a6b4f}
+  .coconutBox button{padding:6px 9px;font-size:12.5px;border-color:#c4d6b8}
+  .coconutBox button.on{background:#0b3d24;border-color:#0b3d24;color:#fff}
+  .coconutHint{font-size:11.5px;line-height:1.45;color:#4a6b4f;margin:7px 0 0}
   @media(max-width:700px){#app{flex-direction:column}#side{width:auto;border-right:none;border-bottom:1px solid #e5e0d8}#map{min-height:60vh}}
 </style>
 </head>
@@ -72,11 +80,19 @@
       <button data-m="sun">WMO sunshine</button>
       <button data-m="ghi">Solar energy (GHI)</button>
     </div>
-    <div class="lbl">Temperature — coconut climate</div>
+    <div class="coconutBox">
+    <div class="lbl">Coconut palm survival</div>
     <div class="btns" id="tempMetric">
-      <button data-t="tL1">Rare-freeze min</button>
-      <button data-t="tL2">Coldest-month mean</button>
-      <button data-t="tL3">Annual mean</button>
+      <button data-t="tL1">Coconut: freeze minimum</button>
+      <button data-t="tL2">Coconut: coldest month</button>
+      <button data-t="tL3">Coconut: annual mean</button>
+    </div>
+    <div id="boundaryWrap"><label><input type="checkbox" id="boundaryToggle" checked>
+      Coconut: survival boundary line</label></div>
+    <p class="coconutHint">Pick a coconut layer to replace the sunshine
+       colours; the dark-green line is the hypothetical long-term
+       survival boundary (pale ribbon = uncertainty). Pick any
+       Sunshine layer above to go back.</p>
     </div>
     <div id="periodWrap">
     <div class="lbl">Period</div>
@@ -108,8 +124,6 @@
     <div class="lbl" id="legendTitle">Strict clear-sky hours / year</div>
     <div id="legend"><div id="barWrap"><div id="bar"></div><div id="bandShade"></div><div id="threshMark"></div></div><div id="ticks"></div></div>
     <div id="legendNote"></div>
-    <div id="boundaryWrap"><label><input type="checkbox" id="boundaryToggle" checked>
-      Coconut survival boundary + uncertainty ribbon</label></div>
     <p style="margin-top:18px"><b>Global layer</b> (zoomed out, and
        everywhere outside the Bay Area): ERA5 reanalysis
        (<a href="https://cds.climate.copernicus.eu/" target="_blank">Copernicus/ECMWF</a>,
@@ -323,6 +337,18 @@ let tempLayer=null; // null=sunshine; 'tL1'|'tL2'|'tL3' (coconut temperature)
 let DATA=null, bayLayer=null;          // Bay Area NSRDB 2km
 let G=null, globalLayer=null;          // global ERA5 0.25deg quantized uint8
 let viewMode='world';
+// Bay Area view is Bay-only: panning/zooming is constrained to this
+// extent (Bay counties + observed/modeled offshore strip incl. the
+// Farallones; east/north/south edges = OSM basemap bbox) and no
+// world layer (ERA5 grid, varres tiles, NE coastline, global labels,
+// coconut global field/boundary) renders there. World view is
+// unconstrained and keeps geographic Bay precedence at native zoom.
+const BAY_VIEW_BOUNDS=[[36.85,-124.96],[38.95,-121.15]];
+const BAY_VIEW_MINZOOM=8;
+function inBayViewBounds(lat,lon){
+  return lat>=BAY_VIEW_BOUNDS[0][0]&&lat<=BAY_VIEW_BOUNDS[1][0]&&
+         lon>=BAY_VIEW_BOUNDS[0][1]&&lon<=BAY_VIEW_BOUNDS[1][1];
+}
 // Stability (fix4): cap canvas backing store at DPR 2 (Leaflet's own
 // retina factor) instead of iPhone DPR 3 (2.25x the pixels), and keep
 // fewer off-screen tiles buffered on small screens.
@@ -352,8 +378,16 @@ try{
   const saved=JSON.parse(sessionStorage.getItem('sunshineView')||'null');
   if(saved&&isFinite(saved.lat)&&isFinite(saved.lng)){
     viewMode='bayarea';
-    map.setView([saved.lat,saved.lng],
-      Math.max(2,Math.min(15,saved.z||9)));
+    // clamp any pre-scoping saved state into the Bay extent
+    map.setMinZoom(BAY_VIEW_MINZOOM);
+    map.setMaxBounds(BAY_VIEW_BOUNDS);
+    map.options.maxBoundsViscosity=1.0;
+    map.options.worldCopyJump=false;
+    map.setView([Math.max(BAY_VIEW_BOUNDS[0][0],
+                   Math.min(BAY_VIEW_BOUNDS[1][0],saved.lat)),
+                 Math.max(BAY_VIEW_BOUNDS[0][1],
+                   Math.min(BAY_VIEW_BOUNDS[1][1],saved.lng))],
+      Math.max(BAY_VIEW_MINZOOM,Math.min(15,saved.z||9)));
     document.querySelectorAll('#view button').forEach(b=>
       b.classList.toggle('on',b.dataset.view==='bayarea'));
     document.getElementById('liveControls').style.display='block';
@@ -396,6 +430,33 @@ document.querySelectorAll('#tempMetric button').forEach(b=>{
     document.querySelectorAll('#tempMetric button').forEach(x=>x.classList.remove('on'));
     b.classList.add('on');syncTempUI();ensureTempLoaded();redraw();};
 });
+// Apply view scoping: Bay view = Bay layers only, constrained
+// extent; World view = everything, unconstrained. Layer objects are
+// reused (removed/re-added, never rebuilt), so no canvas/renderer
+// leak on switching. Draw-level guards below also enforce this for
+// layers created after the switch (async loads).
+function applyViewScope(){
+  if(viewMode==='bayarea'){
+    map.setMinZoom(BAY_VIEW_MINZOOM);
+    map.setMaxBounds(BAY_VIEW_BOUNDS);
+    map.options.maxBoundsViscosity=1.0;
+    map.options.worldCopyJump=false;
+    if(globalLayer&&map.hasLayer(globalLayer))map.removeLayer(globalLayer);
+    if(varresLayer&&map.hasLayer(varresLayer))map.removeLayer(varresLayer);
+    if(coastLayer&&map.hasLayer(coastLayer))map.removeLayer(coastLayer);
+    if(coastOld&&map.hasLayer(coastOld))map.removeLayer(coastOld);
+    if(map.hasLayer(globalLabelLayer))map.removeLayer(globalLabelLayer);
+  }else{
+    map.setMaxBounds(null);
+    map.setMinZoom(2);
+    map.options.worldCopyJump=true;
+    if(globalLayer&&!map.hasLayer(globalLayer))globalLayer.addTo(map);
+    if(varresLayer&&!map.hasLayer(varresLayer))varresLayer.addTo(map);
+    if(coastLayer&&!map.hasLayer(coastLayer))coastLayer.addTo(map);
+    updateCoastTier();
+  }
+  updateLabels(); drawBay(); scheduleTemp(); scheduleBoundary();
+}
 document.querySelectorAll('#view button').forEach(b=>{
   b.onclick=()=>{
     document.querySelectorAll('#view button').forEach(x=>x.classList.remove('on'));
@@ -403,11 +464,12 @@ document.querySelectorAll('#view button').forEach(b=>{
     viewMode=b.dataset.view;
     document.getElementById('liveControls').style.display=
       viewMode==='bayarea'?'block':'none';
+    applyViewScope();
     if(viewMode==='world'){
       if(liveLayer){map.removeLayer(liveLayer);liveLayer=null;liveKind=null;}
       map.setView([22,8],2);
     }else{map.setView([37.85,-122.35],9);refreshLive();}
-    saveViewState();
+    redraw(); saveViewState();
   };
 });
 // 3x richer palette: 33 stops interpolated in CIE Lab space between
@@ -580,7 +642,7 @@ async function loadGlobal(){
    }}
   buildPyramid();
   globalLayer=new GlobalLayer({pane:'globalPane',opacity:1,maxZoom:15,keepBuffer:KEEP_BUFFER});
-  globalLayer.addTo(map);
+  if(viewMode!=='bayarea')globalLayer.addTo(map); // Bay view: no world grid
 }
 // ---------- Bay Area NSRDB layer (original, unchanged values) ----------
 function gridHalf(values){
@@ -810,8 +872,10 @@ function redraw(){
   scheduleTemp();scheduleBoundary();
   if(tempLayer)return; // opaque temp canvas covers sunshine panes;
   // sunshine state (metric/period) is preserved and redrawn on return
-  if(G){buildPyramid();if(globalLayer)globalLayer.redraw();}
-  scheduleVarres();
+  if(viewMode!=='bayarea'){ // Bay view: Bay layer only, no world redraw/fetch
+    if(G){buildPyramid();if(globalLayer)globalLayer.redraw();}
+    scheduleVarres();
+  }
   drawBay();
 }
 function showBay(i){
@@ -973,6 +1037,7 @@ function fineValue(d,buf,tx,ty,r,c){
   return mi===3?ann/365.25:ann;
 }
 function fineAt(lat,lon){ // highest-precedence loaded fine cell, or null
+  if(viewMode==='bayarea')return null; // Bay view hover: Bay data only
   lon=((lon+540)%360)-180;
   for(const d of varresDomains()){
     if(map.getZoom()<d.minZoom)continue;
@@ -1010,6 +1075,7 @@ const VarresLayer=L.Layer.extend({
     const ctx=cv.getContext('2d');
     ctx.setTransform(dpr,0,0,dpr,0,0);
     ctx.clearRect(0,0,size.x,size.y);
+    if(viewMode==='bayarea')return; // Bay view: no world tiles
     if(!VARRES)return;
     const z=m.getZoom(),b=m.getBounds(),[lo,hi]=scale();
     // draw lowest precedence first so native overwrites downscaled
@@ -1050,6 +1116,7 @@ const VarresLayer=L.Layer.extend({
 });
 let varresLayer=null;
 function scheduleVarres(){
+  if(viewMode==='bayarea')return; // never fetch world tiles in Bay view
   if(!varresLayer){varresLayer=new VarresLayer().addTo(map);}
   varresLayer._schedule();
 }
@@ -1115,6 +1182,12 @@ map.on('mousemove click',e=>{
   // readout overwritten by CONUS/ERA5. Gaps now fall through to the
   // layer actually coloured there; Bay pixels/blocks always win.
   const lat=e.latlng.lat, lon=((e.latlng.lng+540)%360)-180;
+  if(viewMode==='bayarea'&&!inBayViewBounds(lat,lon)){
+    document.getElementById('readout').innerHTML=
+      '<b>Outside the Bay Area</b> — Bay Area view shows Bay data only; '+
+      'switch to World view for everywhere else.';
+    return;
+  }
   if(tempLayer){
     const nowT=Date.now(); if(nowT-hoverTick<40)return; hoverTick=nowT;
     showTemp(lat,lon);return;
@@ -1127,6 +1200,12 @@ map.on('mousemove click',e=>{
     if(a){showBayAgg(a);return;}
   }
   const now=Date.now(); if(now-hoverTick<60)return; hoverTick=now;
+  if(viewMode==='bayarea'){ // gap in Bay pixels: no world fallthrough
+    document.getElementById('readout').innerHTML=
+      '<b>Bay Area</b> · '+lat.toFixed(3)+', '+lon.toFixed(3)+
+      '<br>No Bay Area pixel at this point.';
+    return;
+  }
   const f=fineAt(lat,lon);
   if(f)showFine(f); else showGlobal(lat,lon);
 });
@@ -1145,18 +1224,18 @@ map.on('mousemove click',e=>{
 // values at a given zoom are identical in both views by construction.
 // Deep Bay L2/L3 apply at zoom>=9 in both views; native elsewhere.
 const TEMP={
- tL1:{idx:0,title:'Rare-freeze min (1-in-10-yr coldest night) °C · 1991–2020',
+ tL1:{idx:0,title:'Coconut: freeze minimum (1-in-10-yr coldest night) °C · 1991–2020',
       lo:-20,hi:12.5,thr:-3.75,band:[-5.75,-1.75],
       ticks:[-20,-15,-10,-3.75,5,12.5],
       note:'Survival needs &gt; <b>−3.75 °C</b> on this coarse (~0.7° native) '+
            'freeze field — recalibrated from the physiological −3 °C; pale band '+
            '−5.75…−1.75 °C. Dark-green line = combined boundary S=0.'},
- tL2:{idx:1,title:'Coldest-month mean °C · 1991–2020',
+ tL2:{idx:1,title:'Coconut: coldest-month mean °C · 1991–2020',
       lo:0,hi:26,thr:13,band:[12,14],
       ticks:[0,5,10,13,18,26],
       note:'Survival needs ≥ <b>13 °C</b>; pale band 12–14 °C. '+
            'Dark-green line = combined boundary S=0.'},
- tL3:{idx:2,title:'Annual mean °C · 1991–2020 (fruiting context)',
+ tL3:{idx:2,title:'Coconut: annual mean °C · 1991–2020 (fruiting context)',
       lo:0,hi:30,thr:21,band:[20,22],
       ticks:[0,10,15,21,30],
       note:'<b>Not</b> a survival constraint: reliable fruiting needs roughly '+
@@ -1170,10 +1249,13 @@ let tempCanvasLayer=null,boundaryCanvasLayer=null,boundaryOn=true;
 function syncTempUI(){
   document.getElementById('periodWrap').style.display=tempLayer?'none':'block';
   document.getElementById('tempNote').style.display=tempLayer?'block':'none';
-  document.getElementById('boundaryWrap').style.display=tempLayer?'block':'none';
+  // boundary toggle always visible in the coconut box (was hidden
+  // until a temperature layer was picked, so it could not be found)
 }
 document.getElementById('boundaryToggle').onchange=e=>{
-  boundaryOn=e.target.checked;scheduleBoundary();
+  boundaryOn=e.target.checked;
+  if(boundaryOn)ensureTempLoaded(); // boundary can overlay sunshine too
+  scheduleBoundary();
 };
 function tempLegend(){
   const d=TEMP[tempLayer];
@@ -1278,7 +1360,7 @@ function buildTempPyramid(){
 }
 // Single reused canvas per overlay (created once, backing store zeroed
 // while inactive) — canvas count is stable across pan/zoom/layer flips.
-function makeOverlayLayer(pane,draw){
+function makeOverlayLayer(pane,draw,active){
   return L.Layer.extend({
     onAdd(m){
       this._map=m;
@@ -1292,7 +1374,7 @@ function makeOverlayLayer(pane,draw){
       this._raf=requestAnimationFrame(()=>{this._raf=0;this._draw();});},
     _draw(){
       const m=this._map,size=m.getSize(),dpr=CANVAS_DPR,cv=this._canvas;
-      if(!tempLayer||!TEMP_DATA){if(cv.width){cv.width=0;cv.height=0;}return;}
+      if(!TEMP_DATA||!active()){if(cv.width){cv.width=0;cv.height=0;}return;}
       if(cv.width!==size.x*dpr||cv.height!==size.y*dpr){
         cv.width=size.x*dpr;cv.height=size.y*dpr;
         cv.style.width=size.x+'px';cv.style.height=size.y+'px';}
@@ -1309,6 +1391,12 @@ const TempLayer=makeOverlayLayer('tempPane',(m,ctx,size)=>{
   const z=m.getZoom(),d=TEMP[tempLayer];
   const level=tempPyr[z<=2?4:(z===3?3:(z===4?2:(z===5?1:0)))];
   const cellDeg=0.25*level.f,b=m.getBounds();
+  if(viewMode==='bayarea'){ // Bay view: temperature only inside Bay extent
+    const nw=m.latLngToContainerPoint([BAY_VIEW_BOUNDS[1][0],BAY_VIEW_BOUNDS[0][1]]);
+    const se=m.latLngToContainerPoint([BAY_VIEW_BOUNDS[0][0],BAY_VIEW_BOUNDS[1][1]]);
+    ctx.save();ctx.beginPath();
+    ctx.rect(nw.x,nw.y,se.x-nw.x,se.y-nw.y);ctx.clip();
+  }
   const i0=Math.max(0,Math.floor((90-Math.min(b.getNorth(),85.1))/cellDeg));
   const i1=Math.min(level.h-1,Math.floor((90-Math.max(b.getSouth(),-85.1))/cellDeg));
   const j0=Math.floor((b.getWest()+180)/cellDeg),j1=Math.floor((b.getEast()+180)/cellDeg);
@@ -1349,14 +1437,15 @@ const TempLayer=makeOverlayLayer('tempPane',(m,ctx,size)=>{
       }
     }
   }
-});
+  if(viewMode==='bayarea')ctx.restore();
+},()=>!!tempLayer);
 function scheduleTemp(){
   if(!tempLayer&&!tempCanvasLayer)return; // create on first temp selection
   if(!tempCanvasLayer)tempCanvasLayer=new TempLayer().addTo(map);
   tempCanvasLayer._schedule();
 }
 const BoundaryLayer=makeOverlayLayer('boundaryPane',(m,ctx,size)=>{
-  if(!boundaryOn)return;
+  if(!boundaryOn||viewMode==='bayarea')return; // no boundary in Bay view
   const b=m.getBounds().pad(0.05),B=TEMP_DATA.boundary;
   const trace=(parts,fill)=>{
     ctx.beginPath();
@@ -1386,9 +1475,9 @@ const BoundaryLayer=makeOverlayLayer('boundaryPane',(m,ctx,size)=>{
   ctx.strokeStyle='rgba(255,255,255,0.85)';ctx.lineWidth=3.5;ctx.stroke();
   trace(B.s0,false);
   ctx.strokeStyle='#0b3d24';ctx.lineWidth=1.8;ctx.stroke();
-});
+},()=>boundaryOn&&viewMode!=='bayarea');
 function scheduleBoundary(){
-  if(!tempLayer&&!boundaryCanvasLayer)return;
+  if(!boundaryOn&&!boundaryCanvasLayer)return;
   if(!boundaryCanvasLayer)boundaryCanvasLayer=new BoundaryLayer().addTo(map);
   boundaryCanvasLayer._schedule();
 }
@@ -1439,9 +1528,9 @@ function showTemp(lat,lon){
   document.getElementById('readout').innerHTML=
     (near?`<b>Near ${near.name}, ${near.country}</b> · `:'')+
     `${s.lat.toFixed(3)}, ${s.lon.toFixed(3)}<br>`+
-    `${mark('tL1')}Rare-freeze min: <b>${l1.toFixed(1)} °C</b> `+
+    `${mark('tL1')}Freeze minimum: <b>${l1.toFixed(1)} °C</b> `+
       `(${l1>-3.75?'✓':'✗'} &gt; −3.75 °C)<br>`+
-    `${mark('tL2')}Coldest-month mean: <b>${l2.toFixed(1)} °C</b> `+
+    `${mark('tL2')}Coldest month: <b>${l2.toFixed(1)} °C</b> `+
       `(${l2>=13?'✓':'✗'} ≥ 13 °C)<br>`+
     `${mark('tL3')}Annual mean: <b>${l3.toFixed(1)} °C</b> (${fruit}; not survival)<br>`+
     `<b>Thermal survival: ${pass?'PASS':'FAIL'}</b> · S=${S.toFixed(2)}`+
@@ -1493,7 +1582,7 @@ function updateBayLabels(){
 const GTIER_MINZOOM={1:2,2:4,3:6,4:8};
 function updateGlobalLabels(){
   globalLabelLayer.clearLayers();
-  if(!labelsOn||bayLabelMode()||!worldCities.length)return;
+  if(!labelsOn||viewMode==='bayarea'||bayLabelMode()||!worldCities.length)return;
   const z=map.getZoom(), b=map.getBounds(), size=map.getSize(), kept=[];
   const cand=worldCities.filter(c=>z>=GTIER_MINZOOM[c.tier]&&
     c.lat>b.getSouth()&&c.lat<b.getNorth()&&
@@ -1520,7 +1609,7 @@ function updateGlobalLabels(){
   }
 }
 function updateLabels(){
-  if(bayLabelMode()){
+  if(viewMode==='bayarea'||bayLabelMode()){
     globalLabelLayer.clearLayers();
     if(labelsOn&&!map.hasLayer(cityLayer))cityLayer.addTo(map);
     requestAnimationFrame(updateBayLabels);
@@ -1986,6 +2075,7 @@ const CoastLayer=L.Layer.extend({
     const ctx=cv.getContext('2d');
     ctx.setTransform(dpr,0,0,dpr,0,0);
     ctx.clearRect(0,0,size.x,size.y);
+    if(viewMode==='bayarea')return; // Bay view: OSM coastline only
     if(!COAST)return;
     const z=m.getZoom();
     if(z<6)return; // low zoom: 50m tier below (proven look/perf)
@@ -2084,7 +2174,8 @@ async function loadCoast(){
   }
   COAST={lon:Int32Array.from(lon),lat:Int32Array.from(lat),
          lineOf:Int32Array.from(lineOf),buckets};
-  coastLayer=new CoastLayer().addTo(map);
+  coastLayer=new CoastLayer();
+  if(viewMode!=='bayarea')coastLayer.addTo(map);
   applyCoastMask();
 }
 
@@ -2495,6 +2586,11 @@ function refreshCoastOldOsm(){
   updateCoastTier();
 }
 function updateCoastTier(){
+  if(viewMode==='bayarea'){ // Bay view: OSM/TIGER coastline only, no NE
+    if(coastOld&&map.hasLayer(coastOld))map.removeLayer(coastOld);
+    if(coastLayer&&map.hasLayer(coastLayer))map.removeLayer(coastLayer);
+    return;
+  }
   if(!coastOld)return;
   const fine=coastFineOK&&map.getZoom()>=6;
   if(fine&&map.hasLayer(coastOld))map.removeLayer(coastOld);
@@ -2528,6 +2624,7 @@ Promise.all([loadBayData(),
   refreshCoastOld();  // NE 50m likewise
 }).catch(e=>{document.getElementById('readout').textContent='Failed to load data: '+e;});
 maybeLoadBayOsm(); // restored Bay view starts already in the Bay
+if(viewMode==='bayarea')applyViewScope();
 </script>
 </body>
 </html>
