@@ -13,8 +13,6 @@ title: Angli Liu
       <li><a href="https://github.com/anglil" target="_blank">GitHub</a></li>
       <li><a href="/notes/"><i>Notes</i></a></li>
       <li><a href="/readings/"><i>Readings</i></a></li>
-      <li><a href="/sunshine/"><i>World Sunshine</i></a></li>
-      <li><a href="/creator-predictor/"><i>Creator Predictor</i></a></li>
     </ul>
   </div>
 
@@ -34,6 +32,13 @@ title: Angli Liu
     <p>San Mateo, California</p>
 
     <hr>
+
+    <h2>Experiments</h2>
+
+    <ul class="experiments">
+      <li><a href="/sunshine/">World Sunshine</a></li>
+      <li><a href="/creator-predictor/">Creator Predictor</a></li>
+    </ul>
 
   </div>
 </div>
@@ -89,9 +94,29 @@ title: Angli Liu
     color: #000;
   }
 
+  h2 {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-weight: normal;
+    font-size: 1.3em;
+    margin: 0 0 0.7em 0;
+    color: #000;
+  }
+
   p {
     font-family: Georgia, "Times New Roman", Times, serif;
     margin: 0.95em 0;
+    color: #444;
+  }
+
+  .experiments {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .experiments li {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    margin: 0.75em 0;
     color: #444;
   }
 
