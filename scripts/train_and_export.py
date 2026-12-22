@@ -93,7 +93,61 @@ COUNTRY_CENTROIDS = {
     "LAO": (19.86, 102.50), "MMR": (21.91, 95.96), "MYS": (4.21, 101.98),
     "SGP": (1.35, 103.82), "IDN": (-0.79, 113.92), "PHL": (12.88, 121.77),
     "AUS": (-25.27, 133.78), "NZL": (-40.90, 174.89),
+    # Matched in the first real run but previously missing, so their geo feature
+    # was (0,0) -- a real point in the Gulf of Guinea, not a null.
+    "MCO": (43.74, 7.42), "SLV": (13.79, -88.90), "HND": (15.20, -86.24),
+    "NIC": (12.87, -85.21), "CRI": (9.75, -83.75), "PAN": (8.54, -80.78),
+    "JAM": (18.11, -77.30), "TTO": (10.69, -61.22), "PRI": (18.22, -66.59),
+    "GUY": (4.86, -58.93), "SUR": (3.92, -56.03), "BHR": (26.07, 50.56),
+    "GNQ": (1.65, 10.27), "COD": (-4.04, 21.76), "SOM": (5.15, 46.20),
+    "ERI": (15.18, 39.78), "TLS": (-8.87, 125.73), "FJI": (-17.71, 178.07),
+    "ASM": (-14.27, -170.13), "ATA": (-75.25, -0.07),
 }
+
+# Country -> macro region. The target is this, not the country: 88 country
+# classes over 738 training windows is ~8 examples each, and the model lost to
+# a persistence baseline on every one of them.
+_REGION_MEMBERS = {
+    "west_europe": "GBR IRL FRA BEL NLD LUX DEU CHE AUT MCO",
+    "south_europe": "ESP PRT ITA GRC MLT CYP",
+    "balkans": "HRV SVN SRB BIH MNE ALB MKD BGR ROU XKX",
+    "east_europe": "POL CZE SVK HUN UKR BLR MDA LTU LVA EST RUS",
+    "nordic": "NOR SWE FIN DNK ISL",
+    "caucasus_turkey": "TUR GEO ARM AZE",
+    "central_asia": "KAZ UZB KGZ TJK TKM MNG AFG",
+    "middle_east": "SAU ARE OMN QAT KWT BHR JOR LBN ISR PSE SYR IRQ IRN",
+    "north_africa": "MAR DZA TUN LBY EGY SDN MRT",
+    "subsaharan_africa": "ETH KEN TZA UGA RWA ZAF NAM BWA ZWE MOZ NGA GHA SEN "
+                         "MLI GNQ COD SOM ERI",
+    "south_asia": "IND PAK NPL BGD LKA",
+    "east_asia": "CHN HKG TWN JPN KOR PRK",
+    "southeast_asia": "THA VNM KHM LAO MMR MYS SGP IDN PHL TLS",
+    "north_america": "USA CAN",
+    "latin_america": "MEX GTM PAN COL VEN ECU PER BOL BRA ARG CHL HTI CUB DOM "
+                     "SLV HND NIC CRI JAM TTO PRI GUY SUR",
+    "oceania": "AUS NZL FJI ASM",
+    "polar": "ATA",
+}
+COUNTRY_TO_REGION = {
+    iso: region for region, codes in _REGION_MEMBERS.items() for iso in codes.split()
+}
+REGION_NAMES = {
+    "west_europe": "Western Europe", "south_europe": "Southern Europe",
+    "balkans": "Balkans", "east_europe": "Eastern Europe", "nordic": "Nordics",
+    "caucasus_turkey": "Caucasus & Turkey", "central_asia": "Central Asia",
+    "middle_east": "Middle East", "north_africa": "North Africa",
+    "subsaharan_africa": "Sub-Saharan Africa", "south_asia": "South Asia",
+    "east_asia": "East Asia", "southeast_asia": "Southeast Asia",
+    "north_america": "North America", "latin_america": "Latin America",
+    "oceania": "Oceania", "polar": "Polar", "UNK": "Unknown / Multi-Region",
+    "OTHER": "Other",
+}
+
+
+def region_of(iso3: str) -> str:
+    if iso3 == "UNK":
+        return "UNK"
+    return COUNTRY_TO_REGION.get(iso3, "OTHER")
 
 CITY_OR_REGION_ALIASES = {
     "london": "GBR", "british": "GBR", "england": "GBR", "scotland": "GBR",
@@ -194,20 +248,35 @@ def decode_flag_emoji_iso3(text: str) -> str | None:
     return None
 
 
-def extract_country_iso3(title: str, description: str) -> str:
+def _scan_field(text: str) -> str | None:
     """Flag emoji > alias phrase > full country name. All word-boundary matched."""
-    header = f"{title} " + " ".join(description.splitlines()[:2])
-    flag = decode_flag_emoji_iso3(header)
+    if not text:
+        return None
+    flag = decode_flag_emoji_iso3(text)
     if flag:
         return flag
-
-    padded = _normalize(header)
+    padded = _normalize(text)
     for alias, iso3 in _ALIAS_ORDER:
         if _phrase_in(padded, _normalize(alias).strip()):
             return iso3
     for name, iso3 in _COUNTRY_NAME_ORDER:
         if _phrase_in(padded, name):
             return iso3
+    return None
+
+
+def extract_country_iso3(title: str, description: str = "", tags: str = "") -> str:
+    """Title first, then tags, then the whole description.
+
+    The previous version read the title plus only the first two description
+    lines and ignored tags completely, which left 23% of all videos and 42% of
+    one channel unresolved. Travel channels routinely put the place in the tag
+    list or further down the description, below the socials boilerplate.
+    """
+    for field in (title, tags, (description or "")[:2000]):
+        hit = _scan_field(field)
+        if hit:
+            return hit
     return "UNK"
 
 
@@ -280,13 +349,17 @@ def fetch_channel_videos(channel_id: str, api_key: str) -> list[dict]:
             published = datetime.fromisoformat(
                 snip["publishedAt"].replace("Z", "+00:00"))
             rec_raw = item.get("recordingDetails", {}).get("recordingDate")
+            tags = " ".join(snip.get("tags", []) or [])
+            country = extract_country_iso3(snip["title"], snip.get("description", ""), tags)
             records.append({
                 "title": snip["title"],
                 "description": snip.get("description", ""),
+                "tags": tags,
                 "timestamp": published,
                 "recording_date": rec_raw,
                 "duration_min": round(dur_min, 1),
-                "country": extract_country_iso3(snip["title"], snip.get("description", "")),
+                "country": country,
+                "region": region_of(country),
             })
 
     records.sort(key=lambda r: r["timestamp"])
@@ -294,14 +367,15 @@ def fetch_channel_videos(channel_id: str, api_key: str) -> list[dict]:
 
 
 class UnifiedCreatorPredictor(nn.Module):
-    def __init__(self, num_creators: int, num_locs: int, sem_dim: int = 384):
+    def __init__(self, num_creators: int, num_locs: int, num_regions: int,
+                 sem_dim: int = 384):
         super().__init__()
         self.creator_emb = nn.Embedding(num_creators, 8)
         self.loc_emb = nn.Embedding(num_locs, 16)
         self.sem_proj = nn.Sequential(nn.Linear(sem_dim, 32), nn.ReLU(), nn.Dropout(0.25))
         self.gru = nn.GRU(input_size=62, hidden_size=64, num_layers=1, batch_first=True)
         self.head_drop = nn.Dropout(0.2)
-        self.loc_head = nn.Linear(64, num_locs)
+        self.loc_head = nn.Linear(64, num_regions)
         self.gap_head = nn.Linear(64, 1)
 
     def forward(self, creator_ids, loc_ids, semantics, num_feats):
@@ -315,7 +389,7 @@ class UnifiedCreatorPredictor(nn.Module):
         return self.loc_head(h), self.gap_head(h).squeeze(-1)
 
 
-def build_examples(vids, embs, c_idx, loc_to_idx):
+def build_examples(vids, embs, c_idx, loc_to_idx, reg_to_idx):
     gaps = [7.0] + [
         max(0.0, (vids[i]["timestamp"] - vids[i - 1]["timestamp"]).total_seconds() / 86400.0)
         for i in range(1, len(vids))
@@ -336,9 +410,11 @@ def build_examples(vids, embs, c_idx, loc_to_idx):
             "locs": [loc_to_idx[vids[k]["country"]] for k in range(start, end)],
             "sem": embs[start:end],
             "num": step_num[start:end],
-            "y_loc": loc_to_idx[vids[end]["country"]],
+            # Input keeps country resolution (France->Belgium differs from
+            # France->Spain); the target is the coarser region.
+            "y_loc": reg_to_idx[vids[end]["region"]],
             "y_gap": math.log1p(gaps[end]),
-            "prev_loc": loc_to_idx[vids[end - 1]["country"]],
+            "prev_loc": reg_to_idx[vids[end - 1]["region"]],
             "raw_gap": gaps[end],
         })
     return out, gaps
@@ -409,6 +485,13 @@ def main():
                 missing_centroids[v["country"]] += 1
         per_creator_vids[name] = vids
 
+    unresolved_samples = [v["title"][:70] for vids in per_creator_vids.values()
+                          for v in vids if v["country"] == "UNK"][:12]
+    if unresolved_samples:
+        print("  sample titles still unresolved (next lever for the gazetteer):")
+        for t in unresolved_samples:
+            print(f"    - {t}")
+
     if missing_centroids:
         print(f"  countries matched but with no centroid (geo feature = 0,0): "
               f"{dict(missing_centroids)}")
@@ -416,7 +499,11 @@ def main():
     seen = sorted({v["country"] for vids in per_creator_vids.values() for v in vids})
     loc_vocab = ["UNK"] + [c for c in seen if c != "UNK"]
     loc_to_idx = {c: i for i, c in enumerate(loc_vocab)}
-    unk_idx = loc_to_idx["UNK"]
+
+    seen_reg = sorted({v["region"] for vids in per_creator_vids.values() for v in vids})
+    reg_vocab = ["UNK"] + [r for r in seen_reg if r != "UNK"]
+    reg_to_idx = {r: i for i, r in enumerate(reg_vocab)}
+    unk_idx = reg_to_idx["UNK"]        # index into the TARGET vocabulary
 
     train_rows, tail_rows, last_rows, recent_sequences = [], [], [], {}
 
@@ -425,9 +512,10 @@ def main():
         if len(vids) <= WINDOW + 2:
             print(f"[{name}] too few videos, skipped")
             continue
-        texts = [f"{v['title']}. {' '.join(v['description'].splitlines()[:2])}" for v in vids]
+        texts = [f"{v['title']}. {v['tags']}. "
+                 f"{' '.join(v['description'].splitlines()[:4])}" for v in vids]
         embs = embedder.encode(texts, normalize_embeddings=True, show_progress_bar=False)
-        rows, gaps = build_examples(vids, embs, c_idx, loc_to_idx)
+        rows, gaps = build_examples(vids, embs, c_idx, loc_to_idx, reg_to_idx)
 
         n_tail = max(1, round(TAIL_FRAC * len(rows)))
         split = len(rows) - n_tail
@@ -437,14 +525,16 @@ def main():
 
         recent_sequences[name] = [{
             "title": vids[i]["title"], "country": vids[i]["country"],
+            "region": vids[i]["region"],
             "gap_days": round(gaps[i], 1), "duration_min": vids[i]["duration_min"],
             "date": vids[i]["timestamp"].strftime("%Y-%m-%d"),
         } for i in range(len(vids) - WINDOW, len(vids))]
 
     print(f"\nwindows: train {len(train_rows)}  tail {len(tail_rows)}  "
-          f"last-video {len(last_rows)}  |  {len(loc_vocab)} location classes")
+          f"last-video {len(last_rows)}  |  {len(loc_vocab)} country inputs -> "
+          f"{len(reg_vocab)} region classes")
 
-    model = UnifiedCreatorPredictor(len(creator_names), len(loc_vocab))
+    model = UnifiedCreatorPredictor(len(creator_names), len(loc_vocab), len(reg_vocab))
     optimizer = torch.optim.AdamW(model.parameters(), lr=2e-3, weight_decay=1e-2)
     ce_loss, huber_loss = nn.CrossEntropyLoss(ignore_index=unk_idx), nn.SmoothL1Loss()
 
@@ -522,6 +612,9 @@ def main():
         json.dump({
             "creators": creator_names,
             "locations": loc_vocab,
+            "regions": reg_vocab,
+            "region_names": {r: REGION_NAMES.get(r, r) for r in reg_vocab},
+            "country_to_region": {c: region_of(c) for c in loc_vocab},
             "country_names": names,
             "centroids": {c: list(COUNTRY_CENTROIDS.get(c, (0.0, 0.0))) for c in loc_vocab},
             "window_size": WINDOW,

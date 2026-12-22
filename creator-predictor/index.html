@@ -156,8 +156,8 @@ title: Creator Predictor
     const probs = softmax(Array.from(res.loc_logits.data));
     const top3 = probs
       .map((p, idx) => ({
-        code: meta.locations[idx],
-        name: (meta.country_names && meta.country_names[meta.locations[idx]]) || meta.locations[idx],
+        code: meta.regions[idx],
+        name: (meta.region_names && meta.region_names[meta.regions[idx]]) || meta.regions[idx],
         prob: p
       }))
       .filter(r => r.code !== "UNK")
