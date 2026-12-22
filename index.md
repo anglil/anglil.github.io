@@ -95,11 +95,11 @@ title: Angli Liu
   }
 
   h2 {
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: Georgia, "Times New Roman", Times, serif;
     font-weight: normal;
-    font-size: 13.5px;
-    margin: 0 0 1.1em 0;
-    color: #222;
+    font-size: 14px;
+    margin: 0 0 1em 0;
+    color: #444;
   }
 
   p {
