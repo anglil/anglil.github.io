@@ -14,6 +14,7 @@ title: Angli Liu
       <li><a href="/notes/"><i>Notes</i></a></li>
       <li><a href="/readings/"><i>Readings</i></a></li>
       <li><a href="/sunshine/"><i>World Sunshine</i></a></li>
+      <li><a href="/creator-predictor/"><i>Creator Predictor</i></a></li>
     </ul>
   </div>
 

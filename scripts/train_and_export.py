@@ -26,6 +26,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import isodate
+import datetime as _dt
 import numpy as np
 import pycountry
 import requests
@@ -538,6 +539,10 @@ def step_features(vids, gaps):
     return feats
 
 
+def pd_timedelta_days(days):
+    return _dt.timedelta(days=max(1.0, days))
+
+
 def recency_weights(rows):
     """Exponential decay toward the newest example in the set.
 
@@ -606,6 +611,23 @@ def date_split(rows, frac):
     ordered = sorted(rows, key=lambda r: r["date"])
     cut = max(1, int(len(ordered) * frac))
     return ordered[:cut], ordered[cut:]
+
+
+def build_forecast_input(vids, embs, c_idx, loc_to_idx, gaps):
+    """The window ending at the newest video, predicting the one not yet posted."""
+    step_num = step_features(vids, gaps)
+    pad_num = [0.0] * (NUM_FEATURES - 1) + [1.0]
+    end = len(vids)
+    start = max(0, end - CONTEXT)
+    n_pad = CONTEXT - (end - start)
+    locs = [loc_to_idx["UNK"]] * n_pad + [loc_to_idx[vids[k]["country"]]
+                                          for k in range(start, end)]
+    nums = [pad_num] * n_pad + step_num[start:end]
+    sems = [np.zeros_like(embs[0])] * n_pad + [embs[k] for k in range(start, end)]
+    return (torch.tensor([c_idx], dtype=torch.long),
+            torch.tensor([locs], dtype=torch.long),
+            torch.tensor(np.asarray([sems]), dtype=torch.float32),
+            torch.tensor([nums], dtype=torch.float32))
 
 
 def build_examples(vids, embs, c_idx, loc_to_idx, reg_to_idx):
@@ -762,7 +784,7 @@ def main():
     reg_to_idx = {r: i for i, r in enumerate(reg_vocab)}
     unk_idx = reg_to_idx["UNK"]        # index into the TARGET vocabulary
 
-    all_rows, last_rows, recent_sequences = [], [], {}
+    all_rows, last_rows, recent_sequences, forecast_inputs = [], [], {}, {}
 
     for c_idx, name in enumerate(creator_names):
         vids = per_creator_vids[name]
@@ -772,6 +794,8 @@ def main():
         rows, gaps = build_examples(vids, embs, c_idx, loc_to_idx, reg_to_idx)
         all_rows.extend(rows)
         last_rows.append(rows[-1])
+        forecast_inputs[name] = (build_forecast_input(vids, embs, c_idx, loc_to_idx, gaps),
+                                 vids[-1])
 
         recent_sequences[name] = [{
             "title": vids[i]["title"], "country": vids[i]["country"],
@@ -840,6 +864,42 @@ def main():
         "n_creators": len(creator_names),
         "n_windows": len(all_rows),
     }
+    print("\nforecast: next video for each creator")
+    forecasts = {}
+    model.eval()
+    for name in creator_names:
+        if name not in forecast_inputs:
+            continue
+        (ci, li, si, ni), last = forecast_inputs[name]
+        with torch.no_grad():
+            log_p, log_gap = model(ci, li, si, ni)
+        probs = log_p[0].exp()
+        cur_reg = region_of(last["country"])
+        cur_idx = reg_to_idx.get(cur_reg, unk_idx)
+        p_stay = float(probs[cur_idx])
+        order = torch.argsort(probs, descending=True)[:4].tolist()
+        top = [(reg_vocab[i], round(float(probs[i]), 4)) for i in order
+               if reg_vocab[i] != "UNK"][:3]
+        days = float(np.expm1(float(log_gap[0])))
+        eta = last["timestamp"] + pd_timedelta_days(days)
+        forecasts[name] = {
+            "last_video": last["title"][:80],
+            "last_published": last["timestamp"].strftime("%Y-%m-%d"),
+            "current_region": cur_reg,
+            "p_stay": round(p_stay, 4),
+            "top_regions": [{"region": r, "name": REGION_NAMES.get(r, r),
+                             "prob": p} for r, p in top],
+            "days_until_next": round(days, 1),
+            "expected_next_upload": eta.strftime("%Y-%m-%d"),
+        }
+        shown = "  ".join(f"{REGION_NAMES.get(r, r)} {p:.0%}" for r, p in top)
+        print(f"  {name:20} now={REGION_NAMES.get(cur_reg, cur_reg):20} "
+              f"P(stay)={p_stay:.2f}  next: {shown}  "
+              f"in ~{days:.0f}d ({eta:%Y-%m-%d})")
+
+    with open(OUT_DIR / "forecasts.json", "w", encoding="utf-8") as f:
+        json.dump(forecasts, f, indent=2, ensure_ascii=False)
+
     med = float(np.median([r["raw_gap"] for r in final_tr]))
     metrics["gap_median_baseline_mae_days"] = round(
         float(np.mean([abs(r["raw_gap"] - med) for r in all_rows[origins[0]:]])), 2)
