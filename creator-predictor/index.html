@@ -39,8 +39,16 @@ title: Creator Predictor
 </div>
 
 <script type="module">
-  import * as ort from "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.mjs";
-  import { pipeline } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.1.2";
+  // Loaded lazily rather than as top-level imports. A static import that
+  // fails -- CDN blocked, offline, content blocker -- aborts the whole module
+  // before any of it runs, leaving the channel list stuck on "Loading..."
+  // with nothing on screen to say why.
+  let ort = null, pipeline = null;
+
+  async function loadLibs() {
+    ort = await import("https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.mjs");
+    ({ pipeline } = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.1.2"));
+  }
 
   const LABELS = {
     simon_wilson: "Simon Wilson", timmy_karter: "Timmy Karter",
@@ -210,16 +218,23 @@ title: Creator Predictor
   }
 
   async function init() {
+    // Stage 1 -- local JSON only. The channel list must appear even if the
+    // CDN never answers, so this runs before anything touches the network
+    // beyond this origin.
+    const sel = $("creatorSelect");
     try {
       meta = await fetch("./metadata.json").then(r => {
-        if (!r.ok) throw new Error("Model not built yet \u2014 run the training workflow.");
+        if (!r.ok) throw new Error("metadata.json missing \u2014 run the training workflow.");
         return r.json();
       });
-      recentData = await fetch("./recent_sequences.json").then(r => r.json());
+      recentData = await fetch("./recent_sequences.json").then(r => {
+        if (!r.ok) throw new Error("recent_sequences.json missing.");
+        return r.json();
+      });
 
-      const sel = $("creatorSelect");
-      sel.innerHTML = meta.creators
-        .filter(c => recentData[c] && recentData[c].length)
+      const usable = meta.creators.filter(c => recentData[c] && recentData[c].length);
+      if (!usable.length) throw new Error("No channels have recent uploads on file.");
+      sel.innerHTML = usable
         .map(c => `<option value="${c}">${pretty(c)}</option>`).join("");
       $("ctxLen").textContent = meta.window_size;
       if (meta.last_trained_utc) {
@@ -227,16 +242,26 @@ title: Creator Predictor
       }
       const auc = meta.metrics?.rolling_origin_mean?.stay_auc;
       if (auc) $("aucStamp").textContent = auc.toFixed(3);
+    } catch (err) {
+      sel.innerHTML = `<option>Unavailable</option>`;
+      setStatus(`Could not load channel data: ${err.message}`);
+      return;
+    }
 
+    // Stage 2 -- the heavy cross-origin bits. A failure here leaves the
+    // channel list intact and says so, instead of failing silently.
+    try {
       setStatus("Loading model\u2026");
+      await loadLibs();
       session = await ort.InferenceSession.create("./travel_predictor.onnx",
                                                   { executionProviders: ["wasm"] });
       embedder = await pipeline("feature-extraction", "Xenova/all-MiniLM-L6-v2", { dtype: "q8" });
-
       sel.addEventListener("change", predict);
       await predict();
     } catch (err) {
-      setStatus(err.message);
+      setStatus(`Model failed to load: ${err.message}. The prediction engine `
+                + `fetches onnxruntime-web and Transformers.js from jsDelivr \u2014 `
+                + `a content blocker or offline session will stop it.`);
     }
   }
 
