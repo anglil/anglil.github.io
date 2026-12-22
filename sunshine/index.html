@@ -148,7 +148,11 @@
        strict-outlier-vs-irradiance correction are applied to the
        CONUS and MSG native lattices worldwide (estuaries, bays,
        salt flats), so coarse proxy cells no longer show through
-       holes in the fine layers. Data layers are drawn opaque so
+       holes in the fine layers. Open-ocean water next to a fine coast is
+       filled the same way in reverse: modeled from coastal pixels only,
+       capped at the adjacent coast so offshore never exceeds it at the
+       shoreline, and released gradually to the ERA5 backbone over
+       60 km (Bay Area flag=4 pixels; CONUS/MSG offshore fill cells). Data layers are drawn opaque so
        lower layers cannot tint the top value.</p>
     <p>Live layer (Bay Area view only; never shown in World view):
        NOAA <a href="https://nowcoast.noaa.gov/" target="_blank">nowCOAST</a>
@@ -196,9 +200,39 @@ let metric='strict', period=0;
 let DATA=null, bayLayer=null;          // Bay Area NSRDB 2km
 let G=null, globalLayer=null;          // global ERA5 0.25deg quantized uint8
 let viewMode='world';
+// Stability (fix4): cap canvas backing store at DPR 2 (Leaflet's own
+// retina factor) instead of iPhone DPR 3 (2.25x the pixels), and keep
+// fewer off-screen tiles buffered on small screens.
+const CANVAS_DPR=Math.min(window.devicePixelRatio||1,2);
+const KEEP_BUFFER=window.matchMedia('(max-width:700px)').matches?1:2;
 const map=L.map('map',{worldCopyJump:true,minZoom:2,maxZoom:15}).setView([22,8],2);
 L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png',
-  {attribution:'© OpenStreetMap contributors © CARTO',maxZoom:15}).addTo(map);
+  {attribution:'© OpenStreetMap contributors © CARTO',maxZoom:15,
+   keepBuffer:KEEP_BUFFER}).addTo(map);
+// If iOS Safari kills/reloads the tab under memory pressure, come back
+// to the Bay Area view the user was in instead of the World default.
+// sessionStorage only: a fresh tab/session still starts on World.
+function saveViewState(){
+  try{
+    if(viewMode==='bayarea'){
+      const c=map.getCenter();
+      sessionStorage.setItem('sunshineView',
+        JSON.stringify({lat:c.lat,lng:c.lng,z:map.getZoom()}));
+    }else sessionStorage.removeItem('sunshineView');
+  }catch(e){}
+}
+try{
+  const saved=JSON.parse(sessionStorage.getItem('sunshineView')||'null');
+  if(saved&&isFinite(saved.lat)&&isFinite(saved.lng)){
+    viewMode='bayarea';
+    map.setView([saved.lat,saved.lng],
+      Math.max(2,Math.min(15,saved.z||9)));
+    document.querySelectorAll('#view button').forEach(b=>
+      b.classList.toggle('on',b.dataset.view==='bayarea'));
+    document.getElementById('liveControls').style.display='block';
+  }
+}catch(e){}
+map.on('moveend',saveViewState);
 map.createPane('globalPane'); map.getPane('globalPane').style.zIndex=420;
 map.createPane('varresPane'); map.getPane('varresPane').style.zIndex=425;
 map.getPane('varresPane').style.pointerEvents='none';
@@ -233,6 +267,7 @@ document.querySelectorAll('#view button').forEach(b=>{
       if(liveLayer){map.removeLayer(liveLayer);liveLayer=null;liveKind=null;}
       map.setView([22,8],2);
     }else{map.setView([37.85,-122.35],9);refreshLive();}
+    saveViewState();
   };
 });
 // 3x richer palette: 33 stops interpolated in CIE Lab space between
@@ -366,12 +401,31 @@ const GlobalLayer=L.GridLayer.extend({
     return tile;
   }
 });
+// Decode base64 parts without holding the joined text (24 MB), the
+// binary string (18 MB) and the byte array at once: parts are split
+// on 4-char boundaries, so each decodes independently into a
+// preallocated buffer. Falls back to join+atob if that ever changes.
+function b64PartsToBytes(parts){
+  const clean=parts.map(t=>t.replace(/\s/g,''));
+  if(clean.slice(0,-1).some(t=>t.length%4)){
+    const bin=atob(clean.join(''));
+    const out=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);
+    return out;
+  }
+  let total=0;
+  for(const t of clean)
+    total+=Math.floor(t.length/4)*3-(t.endsWith('==')?2:(t.endsWith('=')?1:0));
+  const out=new Uint8Array(total); let o=0;
+  for(const t of clean){
+    const bin=atob(t);
+    for(let i=0;i<bin.length;i++)out[o++]=bin.charCodeAt(i);
+  }
+  return out;
+}
 async function loadGlobal(){
   const parts=await Promise.all([...Array(17).keys()].map(async i=>(await fetch('global_data.b64.part'+i)).text()));
-  const txt=parts.join('');
-  const bin=atob(txt.replace(/\s/g,''));
-  const bytes=new Uint8Array(bin.length);
-  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  const bytes=b64PartsToBytes(parts);
   const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
   G=new Uint8Array(await new Response(stream).arrayBuffer());
   // undo west-neighbour delta encoding (cumulative sum per row)
@@ -381,7 +435,7 @@ async function loadGlobal(){
      for(let j=0;j<GLON;j++){acc=(acc+G[base+j])&255;G[base+j]=acc;}
    }}
   buildPyramid();
-  globalLayer=new GlobalLayer({pane:'globalPane',opacity:1,maxZoom:15});
+  globalLayer=new GlobalLayer({pane:'globalPane',opacity:1,maxZoom:15,keepBuffer:KEEP_BUFFER});
   globalLayer.addTo(map);
 }
 // ---------- Bay Area NSRDB layer (original, unchanged values) ----------
@@ -398,24 +452,56 @@ function bayActive(){
   return c.lat>BAY_BBOX.latMin&&c.lat<BAY_BBOX.latMax&&
          c.lng>BAY_BBOX.lonMin&&c.lng<BAY_BBOX.lonMax;
 }
+// Build the 5,028 Bay rectangles ONCE and reuse one canvas renderer.
+// Previously drawBay() ran on every zoomend/moveend and created a new
+// L.canvas renderer each time; Leaflet adds a path's renderer to the
+// map (getRenderer) and nothing ever removed the old ones, so every
+// pan/zoom leaked a padded retina canvas (~12 MiB on iPhone) plus its
+// moveend handler, until iOS killed the tab and it reloaded to World.
+let bayRenderer=null, bayRects=null, bayStyleKey=null;
 function drawBay(){
-  if(bayLayer){map.removeLayer(bayLayer);bayLayer=null;}
-  if(!DATA||!bayActive())return;
-  const [lo,hi]=scale(), vals=DATA[metric];
-  if(DATA._halfLat===undefined){
-    DATA._halfLat=gridHalf(DATA.lat); DATA._halfLon=gridHalf(DATA.lon);
+  if(!DATA)return;
+  if(!bayLayer&&!bayActive())return; // build lazily on first Bay entry
+  if(!bayLayer){
+    if(DATA._halfLat===undefined){
+      DATA._halfLat=gridHalf(DATA.lat); DATA._halfLon=gridHalf(DATA.lon);
+    }
+    const dLat=DATA._halfLat, dLon=DATA._halfLon;
+    bayRenderer=L.canvas({padding:0.5,pane:'bayPane'});
+    bayLayer=L.layerGroup(); bayRects=[];
+    for(let i=0;i<DATA.lat.length;i++){
+      const r=L.rectangle(
+        [[DATA.lat[i]-dLat,DATA.lon[i]-dLon],
+         [DATA.lat[i]+dLat,DATA.lon[i]+dLon]],
+        {renderer:bayRenderer,stroke:false,fillColor:'#bbbbbb',fillOpacity:1});
+      r.on('mouseover click',()=>showBay(i));
+      bayRects.push(r); bayLayer.addLayer(r);
+    }
+    bayStyleKey=null;
   }
-  const dLat=DATA._halfLat, dLon=DATA._halfLon;
-  const renderer=L.canvas({padding:0.5,pane:'bayPane'});
-  bayLayer=L.layerGroup();
-  for(let i=0;i<DATA.lat.length;i++){
-    const v=vals[i][period];
-    const r=L.rectangle([[DATA.lat[i]-dLat,DATA.lon[i]-dLon],[DATA.lat[i]+dLat,DATA.lon[i]+dLon]],
-      {renderer,stroke:false,fillColor:v==null?'#bbbbbb':color((v-lo)/(hi-lo)),fillOpacity:v==null?0.55:1});
-    r.on('mouseover click',()=>showBay(i));
-    bayLayer.addLayer(r);
+  const key=metric+'/'+period;
+  if(key!==bayStyleKey){           // restyle only when the data shown changes
+    bayStyleKey=key;
+    const [lo,hi]=scale(), vals=DATA[metric];
+    for(let i=0;i<bayRects.length;i++){
+      const v=vals[i][period];
+      bayRects[i].setStyle({fillColor:v==null?'#bbbbbb':color((v-lo)/(hi-lo)),
+                            fillOpacity:v==null?0.55:1});
+    }
   }
-  bayLayer.addTo(map);
+  if(bayActive()){
+    if(!map.hasLayer(bayLayer))bayLayer.addTo(map); // re-adds renderer too
+  }else{
+    if(map.hasLayer(bayLayer))map.removeLayer(bayLayer);
+    if(bayRenderer&&map.hasLayer(bayRenderer)){
+      map.removeLayer(bayRenderer);
+      // release the detached canvas backing store while in World view;
+      // Leaflet resets width/height on re-add (_update)
+      if(bayRenderer._container){
+        bayRenderer._container.width=0; bayRenderer._container.height=0;
+      }
+    }
+  }
 }
 function redraw(){
   legend();
@@ -437,9 +523,10 @@ function showBay(i){
     return;
   }
   document.getElementById('readout').innerHTML=
-    `<b>${c} County</b> · ${DATA.lat[i].toFixed(3)}, ${DATA.lon[i].toFixed(3)}<br>`+
+    `<b>${DATA.flag&&DATA.flag[i]>=3?'Water (modeled fill)':c+' County'}</b> · ${DATA.lat[i].toFixed(3)}, ${DATA.lon[i].toFixed(3)}<br>`+
     (DATA.flag&&DATA.flag[i]===1?`<i>Artifact-corrected pixel (see note below).</i><br>`:'')+
     (DATA.flag&&DATA.flag[i]===3?`<i>Enclosed-water fill pixel, modeled from surrounding Bay pixels (see note below).</i><br>`:'')+
+    (DATA.flag&&DATA.flag[i]===4?`<i>Offshore modeled taper pixel: coastal Bay values capped at the adjacent coast, releasing to the ERA5 backbone over 60 km (see note below).</i><br>`:'')+
     line('Strict clear-sky','strict')+`<br>`+
     line('Clear+prob. clear','clearish')+`<br>`+
     line('WMO sunshine','sun')+`<br>`+
@@ -461,7 +548,7 @@ const BETA={strict:0.8,clearish:0.8,sun:0.8,ghi:1.0}; // replaced from index if 
 function varresDomains(){return VARRES?VARRES.domains:[];}
 async function loadVarresIndex(){
   try{
-    VARRES=await (await fetch('varres_index2.json')).json();
+    VARRES=await (await fetch('varres_index3.json')).json();
     if(VARRES.beta)Object.assign(BETA,VARRES.beta);
     for(const d of VARRES.domains)d.tileSet=new Set(d.tiles.map(t=>t[0]+'_'+t[1]));
     scheduleVarres();
@@ -486,6 +573,15 @@ async function fetchTile(d,tx,ty){
       for(let c=0;c<n;c++){acc=(acc+buf[base+c])&255;buf[base+c]=acc;}
     }
     tileCache.set(key,buf);
+    // Bound the cache (was unbounded): ~43 KB/tile native, so 320
+    // tiles is ~14 MB worst case; a viewport needs far fewer.
+    while(tileCache.size>320){
+      let evicted=false;
+      for(const k of tileCache.keys()){
+        if(k!==key&&tileCache.get(k)!==null){tileCache.delete(k);evicted=true;break;}
+      }
+      if(!evicted)break;
+    }
   }catch(e){tileCache.set(key,false);}
   scheduleVarres();
 }
@@ -525,6 +621,43 @@ function fineCell(d,buf,tx,ty,r,c){
   });
   return out;
 }
+// Current metric/period value only, for the per-frame canvas draw.
+// fineCell() computes all 4 metrics x 12 months and allocates objects
+// per cell; the draw needs one number. Must agree with
+// fineCell(d,buf,tx,ty,r,c)[metric] (annual or monthly[period-1]).
+function fineValue(d,buf,tx,ty,r,c){
+  const n=d.cells, idx=r*n+c, mi=METRICS.indexOf(metric);
+  if(d.kind==='ratio'){
+    if(buf[idx]===255||!G)return null;
+    const lat=ty*d.tileDeg+d.tileDeg-(r+0.5)*d.res, lon=tx*d.tileDeg+(c+0.5)*d.res;
+    const i=Math.min(GLAT-1,Math.max(0,Math.floor((90-lat)/0.25)));
+    const j=Math.min(GLON-1,Math.max(0,Math.floor((lon+180)/0.25)));
+    const beta=BETA[metric];
+    if(period>0){
+      const R=buf[(period-1)*n*n+idx]/100;
+      return gMonthly(mi,period-1,i,j)*Math.pow(R,beta);
+    }
+    let ann=0;
+    for(let mo=0;mo<12;mo++){
+      const R=buf[mo*n*n+idx]/100;
+      const v=gMonthly(mi,mo,i,j)*Math.pow(R,beta);
+      ann+= mi===3? v*MDAYS[mo+1] : v;
+    }
+    return mi===3?ann/365.25:ann;
+  }
+  if(buf[idx]===255)return null;
+  if(period>0){
+    const q=buf[(mi*12+period-1)*n*n+idx];
+    return mi===3?q*0.04:q*2;
+  }
+  let ann=0;
+  for(let mo=0;mo<12;mo++){
+    const q=buf[(mi*12+mo)*n*n+idx];
+    const v=mi===3?q*0.04:q*2;
+    ann+= mi===3? v*MDAYS[mo+1] : v;
+  }
+  return mi===3?ann/365.25:ann;
+}
 function fineAt(lat,lon){ // highest-precedence loaded fine cell, or null
   lon=((lon+540)%360)-180;
   for(const d of varresDomains()){
@@ -554,7 +687,7 @@ const VarresLayer=L.Layer.extend({
   _schedule(){if(this._raf)return;
     this._raf=requestAnimationFrame(()=>{this._raf=0;this._draw();});},
   _draw(){
-    const m=this._map,size=m.getSize(),dpr=window.devicePixelRatio||1,cv=this._canvas;
+    const m=this._map,size=m.getSize(),dpr=CANVAS_DPR,cv=this._canvas;
     if(cv.width!==size.x*dpr||cv.height!==size.y*dpr){
       cv.width=size.x*dpr;cv.height=size.y*dpr;
       cv.style.width=size.x+'px';cv.style.height=size.y+'px';}
@@ -587,9 +720,8 @@ const VarresLayer=L.Layer.extend({
           const yT=m.latLngToContainerPoint([Math.min(latTop,85.0511),0]).y;
           const yB=m.latLngToContainerPoint([Math.max(latBot,-85.0511),0]).y;
           for(let c=c0;c<=c1;c++){
-            const cell=fineCell(d,buf,txn,ty,r,c);
-            if(!cell)continue;
-            const v=period===0?cell[metric].annual:cell[metric].monthly[period-1];
+            const v=fineValue(d,buf,txn,ty,r,c);
+            if(v==null)continue;
             const lonL=txn*d.tileDeg+c*d.res+shift;
             const xL=m.latLngToContainerPoint([0,lonL]).x;
             const xR=m.latLngToContainerPoint([0,lonL+d.res]).x;
@@ -811,6 +943,7 @@ async function refreshLive(){
       if(liveLayer)map.removeLayer(liveLayer);
       liveLayer=L.tileLayer.wms(cfg.url,{layers:cfg.layer,format:'image/png',transparent:true,
         opacity:document.getElementById('liveOpacity').value/100,pane:'livePane',
+        keepBuffer:KEEP_BUFFER,
         attribution:'NOAA nowCOAST / NESDIS GOES · MRMS'});
       liveLayer.on('tileerror',()=>{nt.textContent='Some live tiles failed to load; climatology unaffected.';nt.style.display='block';});
       liveLayer.on('tileload',()=>{nt.style.display='none';});
@@ -831,8 +964,8 @@ document.querySelectorAll('#live button').forEach(b=>{
 });
 document.getElementById('liveOpacity').oninput=e=>{if(liveLayer)liveLayer.setOpacity(e.target.value/100);};
 refreshLive();
-setInterval(refreshLive,5*60*1000);
-setInterval(()=>{if(viewMode==='bayarea'&&liveTime&&liveMode!=='off'&&liveKind)
+setInterval(()=>{if(!document.hidden)refreshLive();},5*60*1000);
+setInterval(()=>{if(!document.hidden&&viewMode==='bayarea'&&liveTime&&liveMode!=='off'&&liveKind)
   document.getElementById('liveStatus').textContent=
     LIVE[liveKind].label+' (Americas)'+(liveMode==='auto'?' (auto)':'')+' · '+fmtAge(liveTime);},60*1000);
 // ---------- Boundaries ----------
@@ -1147,7 +1280,7 @@ const CoastLayer=L.Layer.extend({
     this._raf=requestAnimationFrame(()=>{this._raf=0;this._draw();});
   },
   _draw(){
-    const m=this._map, size=m.getSize(), dpr=window.devicePixelRatio||1;
+    const m=this._map, size=m.getSize(), dpr=CANVAS_DPR;
     const cv=this._canvas;
     if(cv.width!==size.x*dpr||cv.height!==size.y*dpr){
       cv.width=size.x*dpr; cv.height=size.y*dpr;
@@ -1166,13 +1299,11 @@ const CoastLayer=L.Layer.extend({
     const bx0=Math.floor((b.getWest()+180)/2), bx1=Math.floor((b.getEast()+180)/2);
     const by0=Math.max(0,Math.floor((Math.max(b.getSouth(),-90)+90)/2));
     const by1=Math.min(89,Math.floor((Math.min(b.getNorth(),90)+90)/2));
-    const proj=(lonQ,latQ,shift)=>{
-      const lon=lonQ/100000+shift;
-      let lat=latQ/100000;
-      lat=Math.max(-85.0511,Math.min(85.0511,lat));
+    const projX=(lonQ,shift)=>(lonQ/100000+shift+180)/360*scale-origin.x;
+    const projY=latQ=>{
+      const lat=Math.max(-85.0511,Math.min(85.0511,latQ/100000));
       const s=Math.sin(lat*Math.PI/180);
-      return [(lon+180)/360*scale-origin.x,
-              (0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*scale-origin.y];
+      return (0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*scale-origin.y;
     };
     // container coords: layerPoint - p ; pixelOrigin already accounts,
     // so subtract p via transform below instead.
@@ -1186,19 +1317,19 @@ const CoastLayer=L.Layer.extend({
         if(!segs)continue;
         for(let s=0;s<segs.length;s++){
           const i=segs[s]; // segment from point i to i+1
-          const a=proj(COAST.lon[i],COAST.lat[i],shift);
-          const c=proj(COAST.lon[i+1],COAST.lat[i+1],shift);
+          const ax=projX(COAST.lon[i],shift), ay=projY(COAST.lat[i]);
+          const cx=projX(COAST.lon[i+1],shift), cy=projY(COAST.lat[i+1]);
           const key=COAST.lineOf[i]*1000+shift;
           const iv=COAST.mask?COAST.mask.get(i):null;
           if(iv){ // suppressed/partial vs TIGER shoreline (above)
             if(!iv.length){last.delete(key);continue;}
             for(const [t0,t1] of iv){
-              const pa=proj(COAST.lon[i]+(COAST.lon[i+1]-COAST.lon[i])*t0,
-                            COAST.lat[i]+(COAST.lat[i+1]-COAST.lat[i])*t0,shift);
-              const pb=proj(COAST.lon[i]+(COAST.lon[i+1]-COAST.lon[i])*t1,
-                            COAST.lat[i]+(COAST.lat[i+1]-COAST.lat[i])*t1,shift);
-              ctx.moveTo(pa[0],pa[1]);ctx.lineTo(pb[0],pb[1]);
-              if(t1===1)last.set(key,[pb[0],pb[1],i]);
+              const pax=projX(COAST.lon[i]+(COAST.lon[i+1]-COAST.lon[i])*t0,shift);
+              const pay=projY(COAST.lat[i]+(COAST.lat[i+1]-COAST.lat[i])*t0);
+              const pbx=projX(COAST.lon[i]+(COAST.lon[i+1]-COAST.lon[i])*t1,shift);
+              const pby=projY(COAST.lat[i]+(COAST.lat[i+1]-COAST.lat[i])*t1);
+              ctx.moveTo(pax,pay);ctx.lineTo(pbx,pby);
+              if(t1===1)last.set(key,[pbx,pby,i]);
               else last.delete(key);
             }
             continue;
@@ -1207,13 +1338,13 @@ const CoastLayer=L.Layer.extend({
           if(!prev||prev[2]!==i-1){
             // new run (bucket order is geographic, not line order):
             // draw this segment alone, never chord to a distant run
-            ctx.moveTo(a[0],a[1]); ctx.lineTo(c[0],c[1]);
-            last.set(key,[c[0],c[1],i]);
-          }else if(Math.abs(c[0]-prev[0])>=0.8||Math.abs(c[1]-prev[1])>=0.8){
+            ctx.moveTo(ax,ay); ctx.lineTo(cx,cy);
+            last.set(key,[cx,cy,i]);
+          }else if(Math.abs(cx-prev[0])>=0.8||Math.abs(cy-prev[1])>=0.8){
             // decimation: only emit once moved ~1 screen pixel;
             // at high zoom every vertex passes, full detail shown
-            ctx.moveTo(prev[0],prev[1]); ctx.lineTo(c[0],c[1]);
-            last.set(key,[c[0],c[1],i]);
+            ctx.moveTo(prev[0],prev[1]); ctx.lineTo(cx,cy);
+            last.set(key,[cx,cy,i]);
           }else{
             prev[2]=i; // sub-pixel: extend run without emitting
           }
@@ -1230,9 +1361,7 @@ let COAST=null, coastLayer=null;
 async function loadCoast(){
   const parts=await Promise.all([0,1].map(async i=>
     (await fetch('coastline10.b64.part'+i)).text()));
-  const bin=atob(parts.join('').replace(/\s/g,''));
-  const bytes=new Uint8Array(bin.length);
-  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  const bytes=b64PartsToBytes(parts);
   const stream=new Blob([bytes]).stream()
     .pipeThrough(new DecompressionStream('gzip'));
   const buf=new Uint8Array(await new Response(stream).arrayBuffer());
@@ -1282,6 +1411,7 @@ function refreshCoastOld(){
     interactive:false,
     style:f=>({color:'#2f5d7a',opacity:.75,fill:false,
       weight:map.getZoom()<=3?0.8:(map.getZoom()<=6?1.0:1.3)})});
+  if(tigerMask)coastOldRaw=null; // masked copy built; free the raw GeoJSON
   updateCoastTier();
 }
 function updateCoastTier(){
@@ -1297,7 +1427,7 @@ fetch('coastline_global.geojson').then(r=>r.json()).then(cj=>{
 loadCoast().then(()=>{coastFineOK=true;updateCoastTier();})
   .catch(()=>{coastFineOK=false;updateCoastTier();});
 map.on('zoomend',updateCoastTier);
-Promise.all([fetch('data_fix3.json').then(r=>r.json()),
+Promise.all([fetch('data_fix4.json').then(r=>r.json()),
              fetch('counties.geojson').then(r=>r.json())]).then(([d,gj])=>{
   DATA=d; drawBay();
   tigerMask=buildTigerMask(gj);
