@@ -20,6 +20,8 @@ import math
 import os
 import re
 from collections import Counter
+
+FIELD_COVERAGE = Counter()
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -335,7 +337,9 @@ def fetch_channel_videos(channel_id: str, api_key: str) -> list[dict]:
 
     records = []
     for idx in range(0, len(video_ids), 50):
-        v = api_get("videos", api_key, part="snippet,contentDetails,recordingDetails",
+        v = api_get("videos", api_key,
+                    part="snippet,contentDetails,recordingDetails,statistics,"
+                         "topicDetails,status,liveStreamingDetails",
                     id=",".join(video_ids[idx: idx + 50]))
         for item in v.get("items", []):
             snip = item["snippet"]
@@ -348,7 +352,30 @@ def fetch_channel_videos(channel_id: str, api_key: str) -> list[dict]:
             # part upload schedule; recordingDate is kept only as a side signal.
             published = datetime.fromisoformat(
                 snip["publishedAt"].replace("Z", "+00:00"))
-            rec_raw = item.get("recordingDetails", {}).get("recordingDate")
+            rec = item.get("recordingDetails", {}) or {}
+            rec_raw = rec.get("recordingDate")
+            # Which fields YouTube actually populates for other people's
+            # videos, counted over the real corpus rather than assumed.
+            cd_all, st = item["contentDetails"], item.get("statistics", {}) or {}
+            for field, present in (
+                ("snippet.tags", bool(snip.get("tags"))),
+                ("snippet.defaultAudioLanguage", bool(snip.get("defaultAudioLanguage"))),
+                ("snippet.defaultLanguage", bool(snip.get("defaultLanguage"))),
+                ("snippet.thumbnails.high", bool((snip.get("thumbnails") or {}).get("high"))),
+                ("snippet.categoryId", bool(snip.get("categoryId"))),
+                ("contentDetails.caption==true", cd_all.get("caption") == "true"),
+                ("contentDetails.regionRestriction", bool(cd_all.get("regionRestriction"))),
+                ("recordingDetails.recordingDate", bool(rec.get("recordingDate"))),
+                ("recordingDetails.location", bool(rec.get("location"))),
+                ("recordingDetails.locationDescription", bool(rec.get("locationDescription"))),
+                ("topicDetails.topicCategories", bool((item.get("topicDetails") or {}).get("topicCategories"))),
+                ("statistics.viewCount", "viewCount" in st),
+                ("statistics.commentCount", "commentCount" in st),
+                ("liveStreamingDetails", bool(item.get("liveStreamingDetails"))),
+            ):
+                FIELD_COVERAGE["_total"] += 1 if field == "snippet.tags" else 0
+                if present:
+                    FIELD_COVERAGE[field] += 1
             tags = " ".join(snip.get("tags", []) or [])
             country = extract_country_iso3(snip["title"], snip.get("description", ""), tags)
             records.append({
@@ -367,16 +394,35 @@ def fetch_channel_videos(channel_id: str, api_key: str) -> list[dict]:
 
 
 class UnifiedCreatorPredictor(nn.Module):
+    """Stay/move decomposition.
+
+    A single softmax over regions had to rediscover "they usually stay put"
+    from scratch and failed: it scored 49.6% against a 56.7% persistence
+    baseline, i.e. worse than always predicting the current region. Here the
+    model emits P(stay) explicitly and a destination distribution that cannot
+    choose the current region, so persistence is the behaviour it falls back
+    to rather than something it has to learn.
+
+    Outputs log-probabilities. softmax(log p) == p, so the page's existing
+    softmax call still yields correct probabilities and needs no change.
+    """
+
     def __init__(self, num_creators: int, num_locs: int, num_regions: int,
-                 sem_dim: int = 384):
+                 country_to_region_idx, sem_dim: int = 384):
         super().__init__()
+        self.num_regions = num_regions
         self.creator_emb = nn.Embedding(num_creators, 8)
         self.loc_emb = nn.Embedding(num_locs, 16)
         self.sem_proj = nn.Sequential(nn.Linear(sem_dim, 32), nn.ReLU(), nn.Dropout(0.25))
         self.gru = nn.GRU(input_size=62, hidden_size=64, num_layers=1, batch_first=True)
         self.head_drop = nn.Dropout(0.2)
-        self.loc_head = nn.Linear(64, num_regions)
+        self.stay_head = nn.Linear(64, 1)
+        self.move_head = nn.Linear(64, num_regions)
         self.gap_head = nn.Linear(64, 1)
+        # Lets the model map the window's last country to its region without a
+        # new ONNX input, so the served signature is unchanged.
+        self.register_buffer("c2r", torch.as_tensor(country_to_region_idx,
+                                                    dtype=torch.long))
 
     def forward(self, creator_ids, loc_ids, semantics, num_feats):
         bsz, win = loc_ids.shape
@@ -386,7 +432,22 @@ class UnifiedCreatorPredictor(nn.Module):
         x = torch.cat([c_vec, l_vec, s_vec, num_feats], dim=-1)
         _, h_n = self.gru(x)
         h = self.head_drop(h_n[-1])
-        return self.loc_head(h), self.gap_head(h).squeeze(-1)
+
+        cur_region = self.c2r[loc_ids[:, -1]]                       # (B,)
+        ar = torch.arange(self.num_regions, device=loc_ids.device)
+        is_cur = ar.unsqueeze(0) == cur_region.unsqueeze(1)         # (B,R) bool
+
+        stay_logit = self.stay_head(h)                              # (B,1)
+        log_p_stay = nn.functional.logsigmoid(stay_logit)
+        log_p_move = nn.functional.logsigmoid(-stay_logit)
+
+        # The destination head may not choose the current region; that mass
+        # belongs to the stay branch.
+        move_logits = self.move_head(h).masked_fill(is_cur, -1.0e4)
+        log_move = log_p_move + nn.functional.log_softmax(move_logits, dim=-1)
+
+        log_probs = torch.where(is_cur, log_p_stay.expand_as(log_move), log_move)
+        return log_probs, self.gap_head(h).squeeze(-1)
 
 
 def build_examples(vids, embs, c_idx, loc_to_idx, reg_to_idx):
@@ -492,6 +553,13 @@ def main():
         for t in unresolved_samples:
             print(f"    - {t}")
 
+    total_vids = FIELD_COVERAGE.pop("_total", 0) or 1
+    print(f"\n  YouTube Data API field coverage over {total_vids} videos "
+          f"(what is actually populated for other people's uploads):")
+    for field, n in sorted(FIELD_COVERAGE.items(), key=lambda kv: -kv[1]):
+        print(f"    {n / total_vids:5.1%}  {field}")
+    print()
+
     if missing_centroids:
         print(f"  countries matched but with no centroid (geo feature = 0,0): "
               f"{dict(missing_centroids)}")
@@ -534,9 +602,11 @@ def main():
           f"last-video {len(last_rows)}  |  {len(loc_vocab)} country inputs -> "
           f"{len(reg_vocab)} region classes")
 
-    model = UnifiedCreatorPredictor(len(creator_names), len(loc_vocab), len(reg_vocab))
+    c2r_idx = [reg_to_idx.get(region_of(c), reg_to_idx["UNK"]) for c in loc_vocab]
+    model = UnifiedCreatorPredictor(len(creator_names), len(loc_vocab),
+                                    len(reg_vocab), c2r_idx)
     optimizer = torch.optim.AdamW(model.parameters(), lr=2e-3, weight_decay=1e-2)
-    ce_loss, huber_loss = nn.CrossEntropyLoss(ignore_index=unk_idx), nn.SmoothL1Loss()
+    ce_loss, huber_loss = nn.NLLLoss(ignore_index=unk_idx), nn.SmoothL1Loss()
 
     tr = to_tensors(train_rows)
     n_train, batch = len(train_rows), 64
