@@ -454,19 +454,34 @@
        +5.3&nbsp;°C at Zhanjiang. A monthly mean cannot see an Arctic
        outbreak; the freeze layer can.</p>
     <p><b>Score against field reports.</b> On 86 sites with explicit
-       palmtalk.org reports the rule is 83/86 — 51 of 53 coconut sites kept,
+       palmtalk.org reports the rule is 83/87 — 51 of 54 coconut sites kept,
        32 of 33 non-coconut sites excluded. The list and the scoring live in
        <code>src/check_sites.py</code>, which recomputes the tally from the
        shipped planes rather than quoting it, because this sentence went
        stale once already: when the freeze floor moved from 3.5 to 1.2,
        Tampa and Brisbane changed hands and the prose did not follow.
-       All three remaining misses are the same artifact — a 0.25° cell
-       averaging its terrain. Cali shares a cell with the Western Cordillera
-       and fails the night minimum at 14.0 while the Cauca valley cell beside
-       it passes at 17.4; Tenerife is pulled to an annual mean of 17.9 by
-       Teide, 0.1 short, while Gran Canaria, Lanzarote, Fuerteventura and
-       La&nbsp;Palma all pass; Baguio is wrongly admitted because its 1500 m
-       massif is averaged with the coconut lowlands around it. Do not
+       All four remaining misses are the same artifact — a 0.25° cell
+       averaging its terrain — and the elevation plane says so independently.
+       Cali sits at 1,018 m but its cell averages 1,699 m, and Medellín sits
+       at 1,495 m in the Aburrá valley against a cell mean of 1,952 m. At a
+       6.5&nbsp;°C/km lapse rate those excesses are worth 4.4 and
+       3.0&nbsp;°C of spurious cooling, against night-minimum shortfalls of
+       only 2.2&nbsp;°C each: the terrain more than accounts for both, and
+       the valley cell beside Cali passes at 17.4. Tenerife is pulled to an
+       annual mean of 17.9 by Teide, 0.1 short, while Gran Canaria,
+       Lanzarote, Fuerteventura and La&nbsp;Palma all pass. Baguio fails the
+       other way: its cell averages 1,024 m against the city's 1,540 m, so
+       the lowlands around it lend about 3.4&nbsp;°C of spurious warmth and
+       it is wrongly admitted by 2.6. The contrast with the genuinely cold
+       highlands is sharp — Bogotá's cell is only 73 m above the city and
+       Mexico City's 170 m, worth half a degree and one degree, against
+       shortfalls of 7.8 and 6.4 — so the rule is excluding those for the
+       right reason. No threshold fixes the four: admitting Medellín needs
+       the night floor at 14.0, which also lets in Dalat, Nairobi, Walvis
+       Bay and Swakopmund. It is a grid problem, not a criteria problem.
+       The source is WorldClim at 10 arc-minutes, about 18&nbsp;km, so a
+       10&nbsp;km-wide valley like the Aburrá is unresolved before the
+       0.25° step is taken; only finer data end to end would fix it. Do not
        transfer these numbers to another dataset without recalibration.</p>
     <p><b>The same cell size mixes land with sea.</b> A shoreline cell is
        part water, so its reanalysis temperature is partly sea surface, and
