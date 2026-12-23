@@ -9,8 +9,9 @@ Input   sunshine/coconut_temp_025_v3.b64   gzip+base64, 4 varint planes
          L3 annual mean, L4 winter warmth+light], Int16 tenths of degC,
         720x1440 on a 0.25 deg grid, row 0 = 90N, col 0 = 180W.
 
-Output  sunshine/coconut_boundary_v8.geojson.gz.b64
-        a single MultiLineString feature named boundary_S0.
+Output  sunshine/coconut_boundary_v9.geojson.gz.b64
+        two MultiLineString features: boundary_S0, and boundary_S0_pockets
+        for closed rings whose interior fails a criterion.
 
 The v3 line carried an uncertainty ribbon drawn at S = +-1, which made
 marginal places read as "maybe". This version emits one decisive line.
@@ -40,17 +41,41 @@ nor humidity is a criterion.
                     excluded equable oceanic climates where coconuts do grow
                     -- the Canaries, Madeira, Bermuda and coastal Peru, all of
                     which have a tiny annual swing and never freeze.
-  L4 >= 27.0        coldest-quarter mean degC + 2 x sunshine h/day. Sunshine
-                    of about 2000 h/yr is a stated prerequisite; this guards
-                    warm-but-dark winters (Taipei 20.9 fails on light alone)
-                    and removes Nairobi (25.7).
-  WQ >= 20.0 degC   warmest-quarter mean (WorldClim bio10), a growing-season
-                    floor, applied only where that dataset has land data.
-                    Binds at Funchal (20.5). Its whole job is tropical
-                    highlands that clear every other floor but have summers
-                    too cool for a coconut: Dalat reads 19.9.
+  WQn >= 17.5 degC  warmest-quarter mean daily MINIMUM, same land masking.
+                    How cold it gets at night in the growing season. This is
+                    what separates an equable coast from a tropical highland:
+                    Funchal 17.7, Lima 18.9, La Paz 21.6, Hualien 23.7,
+                    Yonaguni 25.6 against Dalat 15.2, Kunming 15.0, Nairobi
+                    14.4, Bogota 8.4. The gap between the lowest coconut site
+                    and the highest non-coconut one is 2.5 degC. Applied
+                    only where WorldClim has land data.
+
+                    A warmest-quarter MEAN floor of 20.0 degC was carried
+                    alongside this for one revision and has been dropped: it
+                    is uniquely decisive on 0 cells globally, and removing it
+                    changes the classification of 0 of 1,036,800 cells. Night
+                    minimum subsumes it, since a cell cool enough to fail the
+                    mean floor fails the night floor first unless its diurnal
+                    range is under 5 degC.
 
 What was removed, and why.
+
+  L4, coldest-quarter mean degC + 2 x sunshine h/day, is gone. It bundled a
+  LIGHT term, and the ~2000 h/yr sunshine figure in the literature is a
+  requirement for good cropping, not for survival -- the same class of error
+  as the two below. It was the sole reason Hualien (-7.0 margin), Taipei
+  (-6.1), Taitung (-3.5) and Yonaguni (-1.5) were excluded, all warm and
+  frost-free with warmest quarters of 25.6-28.1 degC and merely cloudy
+  winters, and all carrying coconut palms. What it was genuinely needed for
+  was tropical highlands, and the night-minimum criterion above does that job
+  on a pure temperature axis: with L4 replaced, all 54 known coconut sites
+  are kept and all 35 non-coconut sites, Nairobi included, stay out.
+
+  Dropping it also removed a map artifact. Over the open South Atlantic L4
+  sat within 0.1 degC of its own 27.0 threshold over a wide area, and its
+  sunshine term is noisy, so isolated single cells rose above it and the
+  smoothing turned them into tiny closed loops -- a speckle of false exclaves
+  off southwestern Africa.
 
   Elevation was a crude stand-in for something else and is gone: altitude is
   not what a palm responds to.
@@ -101,7 +126,7 @@ ROWS, COLS = 720, 1440
 RES = 0.25
 SMOOTH_SIGMA = 1.0          # cartographic only; does not widen into a band
 
-THRESHOLDS = {"L1": 3.5, "L2": 15.0, "L3": 18.0, "L4": 27.0, "WQ": 20.0}
+THRESHOLDS = {"L1": 3.5, "L2": 15.0, "L3": 18.0, "WQN": 17.5}
 NO_CONSTRAINT = 99.0   # margin used where a land-only criterion does not apply
 
 
@@ -138,16 +163,15 @@ def margin_field(planes, bio):
     how the smoothed contour is drawn.
     """
     l1, l2, l3, l4 = planes
-    wq, onland = bio
-    # WorldClim is land-only; off its land the criterion simply does not
+    wq, onland, wqn = bio
+    # WorldClim is land-only; off its land these criteria simply do not
     # apply, rather than binding on a value copied from the nearest coast.
-    wq_margin = np.where(onland > 0.5, wq - THRESHOLDS["WQ"], NO_CONSTRAINT)
+    land = onland > 0.5
     return np.minimum.reduce([
         l1 - THRESHOLDS["L1"],
         l2 - THRESHOLDS["L2"],
         l3 - THRESHOLDS["L3"],
-        l4 - THRESHOLDS["L4"],
-        wq_margin,
+        np.where(land, wqn - THRESHOLDS["WQN"], NO_CONSTRAINT),
     ])
 
 
@@ -178,36 +202,94 @@ def contours_lonlat(field, level=0.0, pad=16):
     return lines
 
 
+def split_rings(lines, S):
+    """Split the contour into the outer line and closed excluded pockets.
+
+    A bare line cannot say which side of it is viable. Most closed rings on
+    this map are not islands of viability at all -- they are pockets that
+    fail a criterion inside an otherwise viable surround, and a reader has no
+    way to tell the two apart. Sao Miguel and Santa Maria in the Azores are
+    exactly that: the sea around them clears every criterion, the islands
+    themselves miss the coldest-month floor, so the line wraps around them
+    and reads as though it were enclosing them as suitable.
+
+    Classify each closed ring by the sign of S strictly inside it, using the
+    field itself rather than the ring's centroid, which for a crescent can
+    fall outside the ring.
+    """
+    outer, pockets = [], []
+    for ln in lines:
+        a = np.array(ln)
+        closed = len(a) > 4 and float(np.hypot(*(a[0] - a[-1]))) < RES * 2
+        if not closed:
+            outer.append(ln)
+            continue
+        lon, lat = a[:, 0], a[:, 1]
+        j = np.clip(((lon + 180.0) / RES).astype(int), 0, COLS - 1)
+        i = np.clip(((90.0 - lat) / RES).astype(int), 0, ROWS - 1)
+        i0, i1, j0, j1 = i.min(), i.max(), j.min(), j.max()
+        if i1 <= i0 or j1 <= j0:
+            outer.append(ln)
+            continue
+        # ray casting over the ring's bounding box, on cell centres
+        gy, gx = np.mgrid[i0:i1 + 1, j0:j1 + 1]
+        py = 90.0 - (gy + 0.5) * RES
+        px = -180.0 + (gx + 0.5) * RES
+        inside = np.zeros(px.shape, bool)
+        for k in range(len(a) - 1):
+            x1, y1 = a[k]; x2, y2 = a[k + 1]
+            if (y1 > py) is not (y2 > py):
+                pass
+            cond = ((y1 > py) != (y2 > py))
+            with np.errstate(divide="ignore", invalid="ignore"):
+                xint = (x2 - x1) * (py - y1) / (y2 - y1 + 1e-12) + x1
+            inside ^= cond & (px < xint)
+        if not inside.any():
+            outer.append(ln)
+            continue
+        vals = S[i0:i1 + 1, j0:j1 + 1][inside]
+        (pockets if np.median(vals) < 0 else outer).append(ln)
+    return outer, pockets
+
+
 def main():
     src = os.path.join(SUNSHINE, "coconut_temp_025_v3.b64")
     planes = load_planes(src)
-    # plane 0 is tenths of degC, plane 1 is a 0/1 mask, so they scale apart
-    bio = load_scaled(os.path.join(SUNSHINE, "coconut_bio_025_v2.b64"), 2, 1.0)
-    bio = np.stack([bio[0] / 10.0, bio[1]])
+    # planes 0 and 2 are tenths of degC, plane 1 is a 0/1 mask
+    bio = load_scaled(os.path.join(SUNSHINE, "coconut_bio_025_v3.b64"), 3, 1.0)
+    bio = np.stack([bio[0] / 10.0, bio[1], bio[2] / 10.0])
     S = margin_field(planes, bio)
     viable = S >= 0
     print(f"viable cells: {viable.sum():,} / {viable.size:,} ({viable.mean():.2%})")
 
     lines = contours_lonlat(gaussian_filter(S, SMOOTH_SIGMA))
+    outer, pockets = split_rings(lines, S)
     pts = sum(len(line) for line in lines)
-    print(f"boundary: {len(lines)} polylines, {pts:,} vertices")
+    print(f"boundary: {len(lines)} polylines, {pts:,} vertices "
+          f"({len(outer)} outer, {len(pockets)} excluded pockets)")
 
     gj = {
         "type": "FeatureCollection",
         "properties": {
             "criteria": THRESHOLDS,
-            "rule": "S = min(L1-3.5, L2-15.0, L3-18.0, L4-27.0, WQ-20.0 on land only); viable where S >= 0",
+            "rule": "S = min(L1-3.5, L2-15.0, L3-18.0, WQn-17.5; the last on land only); viable where S >= 0",
             "smoothing_sigma_cells": SMOOTH_SIGMA,
             "note": "Single decisive line. No uncertainty band.",
         },
         "features": [{
             "type": "Feature",
             "properties": {"name": "boundary_S0"},
-            "geometry": {"type": "MultiLineString", "coordinates": lines},
+            "geometry": {"type": "MultiLineString", "coordinates": outer},
+        }, {
+            # closed rings whose interior FAILS a criterion: drawn dashed so a
+            # loop around an island reads as excluded rather than suitable
+            "type": "Feature",
+            "properties": {"name": "boundary_S0_pockets"},
+            "geometry": {"type": "MultiLineString", "coordinates": pockets},
         }],
     }
     blob = gzip.compress(json.dumps(gj, separators=(",", ":")).encode(), 9)
-    out = os.path.join(SUNSHINE, "coconut_boundary_v8.geojson.gz.b64")
+    out = os.path.join(SUNSHINE, "coconut_boundary_v9.geojson.gz.b64")
     with open(out, "w") as f:
         f.write(base64.b64encode(blob).decode())
     print(f"wrote {out} ({os.path.getsize(out)/1e3:.0f} kB base64)")

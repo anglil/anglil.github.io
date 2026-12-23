@@ -85,9 +85,8 @@
     <div class="btns" id="tempMetric">
       <button data-t="tL1">Coconut: freeze minimum</button>
       <button data-t="tL2">Coconut: coldest month</button>
-      <button data-t="tL4">Coconut: winter warmth + light</button>
       <button data-t="tL3">Coconut: annual mean</button>
-      <button data-t="tL5">Coconut: warmest quarter</button>
+      <button data-t="tL6">Coconut: night minimum</button>
     </div>
     <div id="boundaryWrap"><label><input type="checkbox" id="boundaryToggle" checked>
       Coconut: survival boundary line</label></div>
@@ -311,22 +310,24 @@
        This is a thermal and light envelope: adequate water is
        <i>assumed</i>, whether from rainfall, groundwater or irrigation.
        One decisive line, no uncertainty band:
-       a point is viable when <i>all five</i> hold —
+       a point is viable when <i>all four</i> hold —
        rare-freeze minimum ≥&nbsp;+3.5&nbsp;°C <i>and</i>
        land-capped coldest-month mean ≥&nbsp;15&nbsp;°C <i>and</i>
-       annual mean ≥&nbsp;18&nbsp;°C <i>and</i> winter warmth+light
-       ≥&nbsp;27 <i>and</i> warmest-quarter mean ≥&nbsp;20&nbsp;°C.
+       annual mean ≥&nbsp;18&nbsp;°C <i>and</i> warmest-quarter mean daily
+       <i>minimum</i> ≥&nbsp;17.5&nbsp;°C.
        Equivalently S&nbsp;=&nbsp;min(L1−3.5, L2cap−15, L3−18,
-       L4−27, WQ−20) with the line at S&nbsp;=&nbsp;0, so the readout's margin is
+       WQn−17.5) with the line at S&nbsp;=&nbsp;0, so the readout's margin is
        the tightest criterion's slack in its own units. Every criterion is a
        temperature statistic: neither water nor humidity enters, by
        assumption.</p>
-    <p><b>Why these five, and why these numbers.</b> All five are
+    <p><b>Why these four, and why these numbers.</b> All four are
        non-redundant on the global grid: removing any one changes the
        classification of real cells. Measured over 1&nbsp;036&nbsp;800 cells,
-       winter warmth+light is uniquely decisive on 18&nbsp;942 cells,
-       rare-freeze minimum on 7&nbsp;273, coldest month on 3&nbsp;940,
-       annual mean on 1&nbsp;595 and warmest quarter on 349.</p>
+       coldest month is uniquely decisive on 8&nbsp;366 cells, rare-freeze
+       minimum on 6&nbsp;978, night minimum on 5&nbsp;346 and annual mean on
+       4&nbsp;464. A warmest-quarter <i>mean</i> floor of 20&nbsp;°C rode
+       along for one revision and was dropped: it decided 0 cells on its own,
+       and removing it changed 0 of 1&nbsp;036&nbsp;800 classifications.</p>
     <p><b>Why equable oceanic climates needed two more layers.</b> The
        Canaries, Madeira, Bermuda and coastal Peru all grow coconuts, and an
        annual-mean floor of 22&nbsp;°C excluded every one of them. They share
@@ -339,7 +340,7 @@
        but then nothing separated equable maritime from equable tropical
        <i>highland</i>: Funchal and Dalat have the same 1-in-10-year coldest
        night, 11.6&nbsp;°C.</p>
-    <p>Two attempts to supply that discriminator were wrong and have been
+    <p>Three attempts to supply that discriminator were wrong and have been
        removed. <b>Elevation</b> went first: altitude is not what a palm
        responds to. <b>Mean diurnal range</b> replaced it and looked right —
        Funchal swings 5.2&nbsp;°C a day, Dalat 9.8 — but a large day–night
@@ -349,21 +350,45 @@
        inland Yucatán (14.8) and Toliara (14.2) were cut, and all four grow
        coconuts under irrigation — every one of them clears every temperature
        floor comfortably. Dropping it costs nothing: the remaining five
-       criteria keep all 48 known coconut sites and still exclude all 35
-       non-coconut sites, because desert interiors fail on the freeze
-       minimum or the coldest month instead. What actually separates equable
-       maritime from equable tropical highland is simply a
-       <b>warmest-quarter floor</b> of 20&nbsp;°C — the requirement for a
-       real summer — binding at Funchal (20.5) and removing Dalat (19.9).</p>
-    <p><b>Why the summer floor stops at the coastline.</b> WorldClim is a
+       criteria keep every known coconut site and still exclude every
+       non-coconut one, because desert interiors fail on the freeze minimum
+       or the coldest month instead.</p>
+    <p><b>Winter warmth + light</b> went third, and for the same reason in a
+       different guise: it bundled a sunshine term, and the ~2000&nbsp;h/yr
+       figure in the literature is a requirement for good <i>cropping</i>,
+       not for survival. It was the only criterion excluding Hualien (−7.0
+       margin), Taipei (−6.1), Taitung (−3.5) and Yonaguni (−1.5) — all warm
+       and frost-free, with warmest quarters of 25.6–28.1&nbsp;°C and merely
+       <i>cloudy</i> winters, and all carrying coconut palms. Dropping it
+       also removed a map artifact: over the open South Atlantic it sat
+       within 0.1&nbsp;°C of its own threshold across a wide area, and its
+       sunshine term is noisy, so isolated cells rose above it and the
+       smoothing turned them into a speckle of false exclaves off
+       southwestern Africa.</p>
+    <p>What it was genuinely needed for was tropical highlands, and the axis
+       that does that job honestly is how cold it gets <b>at night</b> in the
+       growing season — the warmest quarter's mean daily minimum. Funchal
+       17.7&nbsp;°C, Lima 18.9, La&nbsp;Paz 21.6, Hualien 23.7, Yonaguni 25.6
+       against Dalat 15.2, Kunming 15.0, Nairobi 14.4, Bogotá 8.4, a
+       2.5&nbsp;°C gap between the lowest coconut site and the highest
+       non-coconut one. It is the same thing diurnal range was reaching for,
+       done correctly: combining the swing with the mean, so a hot dry place
+       still has warm nights while a cool highland does not.</p>
+    <p><b>Why the night floor stops at the coastline.</b> WorldClim is a
        land dataset. Filling its ocean cells from the nearest land turned
        open water into blocky patches — a constant 21.4&nbsp;°C for several
        degrees of longitude west of Madeira, then a hard step to 19.2; flat
        blocks of 21.1 off Baja California; 26.3 and 24.6 off Western
        Australia — and the contour inherited those straight edges as false
        southward indents. The criterion is now applied only where WorldClim
-       actually has land data; over open water the four ERA5 planes decide,
-       and those are genuinely defined there.</p>
+       actually has land data; over open water the ERA5 planes decide, and
+       those are genuinely defined there. One consequence is worth knowing
+       when reading the line: open sea is held to three criteria and land to
+       four, so a cool island can sit <i>outside</i> the line while the sea
+       around it is inside. The Azores are exactly that — Ponta Delgada
+       misses the coldest-month floor at 14.0&nbsp;°C and Vila do Porto at
+       14.8 — which is why the viable side is tinted rather than left for the
+       reader to infer from a bare line.</p>
     <p><b>Water is assumed, not tested.</b> Precipitation is deliberately
        not a criterion. A coconut needs roughly 1500&nbsp;mm a year, but
        water is the one requirement that can be supplied locally, so the
@@ -458,7 +483,7 @@ const MONTHS=['Annual','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oc
 const MDAYS=[365.25,31,28.25,31,30,31,30,31,31,30,31,30,31];
 const METRICS=['strict','clearish','sun','ghi'];
 let metric='strict', period=0;
-let tempLayer=null; // null=sunshine; 'tL1'..'tL4' (coconut layers)
+let tempLayer=null; // null=sunshine; 'tL1','tL2','tL3','tL6' (coconut layers)
 let DATA=null, bayLayer=null;          // Bay Area NSRDB 2km
 let G=null, globalLayer=null;          // global ERA5 0.25deg quantized uint8
 let viewMode='world';
@@ -1377,11 +1402,13 @@ map.on('mousemove click',e=>{
 //     unchanged, L1 native ~0.70deg on-grid)
 //  coconut_deep_bay_v1.b64    Bay-only modelled 2.5' L2/L3 subset
 //    (51x93, latTop 38.95833, lonLeft -125.0) + land bitmask
-//  coconut_boundary_v8.geojson.gz.b64  one decisive line, no band:
-//    S=min(L1-3.5,L2cap-15,L3-18,L4-27,WQ-20 where land) smoothed sigma1.0
-//  coconut_bio_025_v2.b64  two planes, same grid/format:
-//    0 = warmest-quarter mean (bio10), tenths degC
+//  coconut_boundary_v9.geojson.gz.b64  decisive line, no band; two features,
+//    boundary_S0 and boundary_S0_pockets (closed rings whose interior fails):
+//    S=min(L1-3.5,L2cap-15,L3-18,WQn-17.5; the last where land) sigma1.0
+//  coconut_bio_025_v3.b64  three planes, same grid/format:
+//    0 = warmest-quarter mean, tenths degC
 //    1 = 1 where WorldClim had land data for the cell, else 0
+//    2 = warmest-quarter mean daily minimum, tenths degC
 // Overview zooms decimate the same native grid in code (block means),
 // no separate overview file. Bay and World sample the identical arrays
 // through tempAt()/the same draw code; viewMode is never consulted, so
@@ -1397,7 +1424,7 @@ const TEMP={
            'with margin. <b>This is the criterion that matters most</b> — it '+
            'alone separates Zhanjiang (+5.3 °C, never freezes) from '+
            'Brownsville (−0.4) and Tampa (+1.6), whose coldest-month means '+
-           'are within 0.5 °C of Zhanjiang\'s. Dark-green line = combined boundary (all five criteria met).'},
+           'are within 0.5 °C of Zhanjiang\'s. Dark-green line = combined boundary (all four criteria met).'},
  tL2:{idx:1,title:'Coconut: coldest-month mean °C · 1991–2020 (land-capped)',
       lo:0,hi:26,thr:15,band:null,
       ticks:[0,5,10,15,20,26],
@@ -1410,29 +1437,19 @@ const TEMP={
            'land-only coldest-month maximum in/near the cell +0.4 °C '+
            '(modelled, period-mismatched), removing ocean-mixing warm '+
            'bias in narrow coastal/delta cells; ocean cells unchanged. '+
-           'Dark-green line = combined boundary (all five criteria met).'},
- tL4:{idx:3,title:'Coconut: winter warmth + light index · coldest-quarter mean °C + 2×sunshine h/day',
-      lo:0,hi:42,thr:27,band:null,
-      ticks:[0,10,20,27,35,42],
-      note:'Needs ≥ <b>27</b>: coldest-quarter '+
-           'mean temperature + 2× coldest-quarter sunshine (h/day). '+
-           'Winter light is the missing factor — Taipei is warm enough '+
-           'but its monsoon winter is too dark (≈2.4 h/day); sunny-winter '+
-           'Malta pass on light alone. About 2000 h/yr sunshine is a stated '+
-           'prerequisite; Taipei (20.9) fails here on winter darkness. '+
-           'Dark-green line = combined boundary (all five criteria met).'},
- tL5:{bio:0,title:'Coconut: warmest-quarter mean (°C) · WorldClim 2.1 bio10, 10′ aggregated to 0.25°',
-      lo:12,hi:34,thr:20,band:null,
-      ticks:[12,16,20,24,29,34],
-      note:'Needs ≥ <b>20 °C</b>, a growing-season floor. Once the annual-mean '+
-           'floor drops to 18 °C to admit equable oceanic climates, this is '+
-           'what still requires a real summer. Its whole job is tropical '+
-           'highlands that clear every other floor but have summers too cool '+
-           'for a coconut: Dalat reads 19.9. Binds at Funchal (20.5). '+
-           'WorldClim is a land dataset, so this criterion is applied only '+
-           'where it has land data; over open water the four ERA5 planes '+
-           'decide, and those are genuinely defined there. '+
-           'Dark-green line = combined boundary (all five criteria met).'},
+           'Dark-green line = combined boundary (all four criteria met).'},
+ tL6:{bio:2,title:'Coconut: warmest-quarter mean daily minimum (°C) · WorldClim 2.1, 10′ aggregated to 0.25°',
+      lo:0,hi:28,thr:17.5,band:null,
+      ticks:[0,6,12,17.5,22,28],
+      note:'Needs ≥ <b>17.5 °C</b>: how cold it gets at <b>night</b> during '+
+           'the growing season. This is what separates an equable coast from '+
+           'a tropical highland — Funchal 17.7, Lima 18.9, La Paz 21.6, '+
+           'Hualien 23.7, Yonaguni 25.6 against Dalat 15.2, Kunming 15.0, '+
+           'Nairobi 14.4, Bogotá 8.4. It replaced winter warmth+light, which '+
+           'bundled a sunshine term that is a <i>yield</i> requirement rather '+
+           'than a survival one and wrongly cut Hualien, Taipei, Taitung and '+
+           'Yonaguni for having cloudy — not cold — winters. Land only. '+
+           'Dark-green line = combined boundary (all four criteria met).'},
  tL3:{idx:2,title:'Coconut: annual mean °C · 1991–2020',
       lo:0,hi:30,thr:18,band:null,
       ticks:[0,10,15,18,22,26,30],
@@ -1445,7 +1462,7 @@ const TEMP={
            'mean) and never freeze. Ocean-moderated '+
            'coasts with mild winters but cool years (Channel Islands, '+
            'Tijuana/San Diego, Cape Town) fail here. '+
-           'Dark-green line = combined boundary (all five criteria met).'}
+           'Dark-green line = combined boundary (all four criteria met).'}
 };
 const TEMP_ROWS=720,TEMP_COLS=1440;
 const DEEP={rows:51,cols:93,r0:1225,c0:1320,latTop:90-1225/24,lonLeft:-125.0,res:1/24};
@@ -1461,6 +1478,33 @@ for(const b of document.querySelectorAll('#tempMetric button'))
 const rampPos=(d,v)=>{const x=(v-d.lo)/(d.hi-d.lo);return d.invert?1-x:x;};
 let TEMP_DATA=null,tempLoading=null,tempPyr=null,tempPyrLayer=null;
 let tempCanvasLayer=null,boundaryCanvasLayer=null,boundaryOn=true;
+// A bare line cannot say which of its sides is the viable one, and most of
+// the closed rings on this map are excluded pockets rather than islands of
+// suitability — the Azores sit in a notch where the sea clears every
+// criterion and the islands miss the coldest-month floor, which reads as
+// though the line were enclosing them as suitable. So the viable side is
+// tinted. Built from the same planes the readout uses, so the two can never
+// disagree.
+let viabPyr=null;
+function buildViabPyramid(){
+  const plane=TEMP_ROWS*TEMP_COLS,P=TEMP_DATA.planes,B=TEMP_DATA.bio;
+  const base=new Float32Array(plane);
+  for(let k=0;k<plane;k++){
+    const l1=P[k]/10,l2=P[plane+k]/10,l3=P[2*plane+k]/10;
+    let S=Math.min(l1-3.5,l2-15,l3-18);
+    if(B[plane+k]>0)S=Math.min(S,B[2*plane+k]/10-17.5);
+    base[k]=S>=0?1:0;
+  }
+  viabPyr=[{f:1,w:TEMP_COLS,h:TEMP_ROWS,data:base}];
+  for(const f of [2,4,8,16]){
+    const prev=viabPyr[viabPyr.length-1],w=prev.w/2,h=prev.h/2;
+    const d=new Float32Array(w*h);
+    for(let i=0;i<h;i++)for(let j=0;j<w;j++)
+      d[i*w+j]=(prev.data[2*i*prev.w+2*j]+prev.data[2*i*prev.w+2*j+1]
+               +prev.data[(2*i+1)*prev.w+2*j]+prev.data[(2*i+1)*prev.w+2*j+1])/4;
+    viabPyr.push({f,w,h,data:d});
+  }
+}
 function syncTempUI(){
   document.getElementById('periodWrap').style.display=tempLayer?'none':'block';
   document.getElementById('tempNote').style.display=tempLayer?'block':'none';
@@ -1533,8 +1577,8 @@ async function ensureTempLoaded(){
     const [natBuf,deepBuf,bndBuf,bioBuf]=await Promise.all([
       fetchGzB64('coconut_temp_025_v3.b64'),
       fetchGzB64('coconut_deep_bay_v1.b64'),
-      fetchGzB64('coconut_boundary_v8.geojson.gz.b64'),
-      fetchGzB64('coconut_bio_025_v2.b64')]);
+      fetchGzB64('coconut_boundary_v9.geojson.gz.b64'),
+      fetchGzB64('coconut_bio_025_v3.b64')]);
     const planes=new Int16Array(4*TEMP_ROWS*TEMP_COLS);
     let pos=0;
     for(let p=0;p<4;p++)
@@ -1547,13 +1591,17 @@ async function ensureTempLoaded(){
     const gj=JSON.parse(new TextDecoder().decode(bndBuf));
     const byName={};
     for(const f of gj.features)byName[f.properties.name]=boundaryParts(f.geometry);
-    // plane 0 = warmest-quarter mean in tenths of degC; plane 1 = 1 where
-    // WorldClim had land data for that cell, else 0
-    const bio=new Int16Array(2*TEMP_ROWS*TEMP_COLS);
+    // plane 0 = warmest-quarter mean, tenths of degC; plane 1 = 1 where
+    // WorldClim had land data for that cell, else 0; plane 2 = warmest-quarter
+    // mean daily minimum, tenths of degC
+    const bio=new Int16Array(3*TEMP_ROWS*TEMP_COLS);
     let bpos=0;
-    for(let p=0;p<2;p++)
+    for(let p=0;p<3;p++)
       bpos=decodeTempPlane(bioBuf,bpos,TEMP_ROWS,TEMP_COLS,bio,p*TEMP_ROWS*TEMP_COLS);
-    TEMP_DATA={planes,bio,deep,landBits,boundary:{s0:byName.boundary_S0||[]}};
+    TEMP_DATA={planes,bio,deep,landBits,
+               boundary:{s0:byName.boundary_S0||[],
+                         pockets:byName.boundary_S0_pockets||[]}};
+    viabPyr=null;
     tempPyr=null;tempPyrLayer=null;
     scheduleTemp();scheduleBoundary();
     document.getElementById('readout').textContent='Hover the map…';
@@ -1693,11 +1741,41 @@ const BoundaryLayer=makeOverlayLayer('boundaryPane',(m,ctx,size)=>{
       }
     }
   };
+  // tint the viable side first, under the line
+  if(!viabPyr)buildViabPyramid();
+  const z=m.getZoom();
+  const lv=viabPyr[z<=2?4:(z===3?3:(z===4?2:(z===5?1:0)))];
+  const cell=0.25*lv.f;
+  const i0=Math.max(0,Math.floor((90-Math.min(b.getNorth(),85.1))/cell));
+  const i1=Math.min(lv.h-1,Math.floor((90-Math.max(b.getSouth(),-85.1))/cell));
+  const j0=Math.floor((b.getWest()+180)/cell),j1=Math.floor((b.getEast()+180)/cell);
+  const xs=[];for(let jj=j0;jj<=j1+1;jj++)xs.push(m.latLngToContainerPoint([0,-180+jj*cell]).x);
+  for(let i=i0;i<=i1;i++){
+    const latTop=90-i*cell;
+    const yT=m.latLngToContainerPoint([Math.min(latTop,85.0511),0]).y;
+    const yB=m.latLngToContainerPoint([Math.max(latTop-cell,-85.0511),0]).y;
+    for(let jj=j0;jj<=j1;jj++){
+      const j=((jj%lv.w)+lv.w)%lv.w, v=lv.data[i*lv.w+j];
+      if(v<=0.02)continue;
+      ctx.fillStyle='rgba(11,61,36,'+(0.16*v).toFixed(3)+')';
+      ctx.fillRect(xs[jj-j0],yT,xs[jj-j0+1]-xs[jj-j0]+0.5,yB-yT+0.5);
+    }
+  }
   ctx.lineJoin='round';ctx.lineCap='round';
   trace(B.s0,false);
   ctx.strokeStyle='rgba(255,255,255,0.85)';ctx.lineWidth=3.5;ctx.stroke();
   trace(B.s0,false);
   ctx.strokeStyle='#0b3d24';ctx.lineWidth=1.8;ctx.stroke();
+  // closed rings whose interior fails a criterion: dashed, so a loop around
+  // an island reads as excluded rather than as suitable
+  if(B.pockets&&B.pockets.length){
+    ctx.setLineDash([5,4]);
+    trace(B.pockets,false);
+    ctx.strokeStyle='rgba(255,255,255,0.8)';ctx.lineWidth=3;ctx.stroke();
+    trace(B.pockets,false);
+    ctx.strokeStyle='#0b3d24';ctx.lineWidth=1.4;ctx.stroke();
+    ctx.setLineDash([]);
+  }
 },()=>boundaryOn&&viewMode!=='bayarea');
 function scheduleBoundary(){
   if(!boundaryOn&&!boundaryCanvasLayer)return;
@@ -1713,6 +1791,7 @@ function tempAt(lat,lon){
   const vals=[0,1,2,3].map(p=>TEMP_DATA.planes[p*plane+i*TEMP_COLS+j]/10);
   vals.push(TEMP_DATA.bio[i*TEMP_COLS+j]/10);                       // warmest quarter
   vals.push(TEMP_DATA.bio[plane+i*TEMP_COLS+j]);                    // 1 = WorldClim land
+  vals.push(TEMP_DATA.bio[2*plane+i*TEMP_COLS+j]/10);               // night minimum
   const out={vals,source:'native',lat:89.875-0.25*i,lon:-179.875+0.25*j};
   if(map.getZoom()>=9){
     const r=Math.floor((90-lat)*24)-DEEP.r0,c=Math.floor((lon+180)*24)-DEEP.c0;
@@ -1734,12 +1813,12 @@ function showTemp(lat,lon){
       tempLoading?'Loading temperature layers…':'Temperature layers not loaded yet.';
     return;
   }
-  const s=tempAt(lat,lon),[l1,l2,l3,l4,wq,onland]=s.vals;
-  // WorldClim is land-only, so off its land the warmest-quarter criterion
-  // does not apply rather than binding on a value copied from the coast
-  const wqM=onland>0.5?wq-20:99;
-  const S=Math.min(l1-3.5,l2-15,l3-18,l4-27,wqM),
-        pass=l1>=3.5&&l2>=15&&l3>=18&&l4>=27&&(onland<=0.5||wq>=20);
+  const s=tempAt(lat,lon),[l1,l2,l3,l4,wq,onland,wqn]=s.vals;
+  // WorldClim is land-only, so off its land the two summer criteria do not
+  // apply rather than binding on values copied from the nearest coast
+  const land=onland>0.5;
+  const S=Math.min(l1-3.5,l2-15,l3-18,land?wqn-17.5:99),
+        pass=l1>=3.5&&l2>=15&&l3>=18&&(!land||wqn>=17.5);
   const near=nearestCity(lat,lon);
   const mark=t=>tempLayer===t?'▶ ':'';
   const fruit=l3>=25?'well inside the heat-sum range':(l3>=18?'heat-sum ok':'below the heat-sum floor');
@@ -1762,16 +1841,14 @@ function showTemp(lat,lon){
       `(${l1>=3.5?'✓':'✗'} ≥ +3.5 °C)<br>`+
     `${mark('tL2')}Coldest month${s.source==='native'?' (land-capped)':''}: <b>${l2.toFixed(1)} °C</b> `+
       `(${l2>=15?'✓':'✗'} ≥ 15 °C)<br>`+
-    `${mark('tL4')}Winter warmth + light: <b>${l4.toFixed(1)}</b> `+
-      `(${l4>=27?'✓':'✗'} ≥ 27; coldest-quarter °C + 2×sun h/day)<br>`+
     `${mark('tL3')}Annual mean: <b>${l3.toFixed(1)} °C</b> `+
       `(${l3>=18?'✓':'✗'} ≥ 18 °C; ${fruit})<br>`+
-    `${mark('tL5')}Warmest quarter: `+(onland>0.5
-      ?`<b>${wq.toFixed(1)} °C</b> (${wq>=20?'✓':'✗'} ≥ 20 °C)`
+    `${mark('tL6')}Night minimum: `+(land
+      ?`<b>${wqn.toFixed(1)} °C</b> (${wqn>=17.5?'✓':'✗'} ≥ 17.5 °C)`
       :`<i>n/a over water</i>`)+`<br>`+
     `<b>Coconut: ${pass?'VIABLE':'NOT VIABLE'}</b> · margin ${S>=0?'+':''}${S.toFixed(2)}`+
     ` (${S>=0?'inside':'outside'} by the tightest criterion)`+
-    `<br><i>${prov} S=min(L1−3.5, L2cap−15, L3−18, L4−27, WQ−20 on land); viable where S ≥ 0. `+
+    `<br><i>${prov} S=min(L1−3.5, L2cap−15, L3−18, WQn−17.5; the last on land); viable where S ≥ 0. `+
     `Self-sustaining-in-the-wild limit; thermal and light envelope, `+
     `adequate water assumed (rain, groundwater or irrigation); `+
     `winter-light term from ERA5 sunshine proxy 2020–2022.</i>`;
