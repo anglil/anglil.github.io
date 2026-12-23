@@ -53,6 +53,8 @@ COCONUT = [
 NON_COCONUT = [
     ("Sydney", -33.87, 151.21), ("Perth", -31.95, 115.86),
     ("Corpus Christi", 27.80, -97.40), ("Brownsville", 25.90, -97.50),
+    # Tended urban specimens only, not a self-sustaining population.
+    ("Matamoros", 25.88, -97.50),
     ("Mexicali", 32.65, -115.47), ("Orlando", 28.54, -81.38),
     ("San Diego", 32.72, -117.16), ("Los Angeles", 34.05, -118.24),
     ("Xiamen", 24.48, 118.09), ("Kunming", 25.04, 102.72), ("Dalat", 11.94, 108.44),
