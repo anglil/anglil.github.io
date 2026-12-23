@@ -258,9 +258,39 @@ catch (e) { console.error('top level threw:', e.constructor.name + ':', e.messag
   }
   for (const k of want) if (!st.layers.includes(k)) { console.error(`button ${k} has no TEMP entry`); bad++; }
 
+  // Bay block means are world-zoom only and currently off (BAY_AGG_WORLD).
+  // Check both halves of that: the Bay view's own path must still work, and
+  // the world-zoom draw and hover must agree with the flag -- when they
+  // disagreed the map showed one product while the readout named another.
+  const bay = vm.runInContext(`(() => ({
+    dataLoaded: !!(typeof DATA !== 'undefined' && DATA && DATA.lat && DATA.lat.length),
+    indexSize: (typeof bayIndex !== 'undefined' && bayIndex) ? bayIndex.size : -1,
+    aggSize: (typeof bayAgg !== 'undefined' && bayAgg) ? bayAgg.size : -1,
+    flag: typeof BAY_AGG_WORLD !== 'undefined' ? BAY_AGG_WORLD : 'absent',
+    zoom: map.getZoom(),
+    aggAtBay: bayAggAt(37.77, -122.42) === null,
+    pixelAtBay: bayPixelAt(37.77, -122.42)
+  }))()`, sandbox);
+  if (bay.flag === 'absent') { console.error('BAY_AGG_WORLD is gone; the Bay/world scope rule is unguarded'); bad++; }
+  else if (!bay.dataLoaded) { console.error('Bay data did not load; the checks below are vacuous'); bad++; }
+  else {
+    if (bay.indexSize <= 0) { console.error('Bay native pixel index is empty; the Bay view would have no data'); bad++; }
+    if (bay.pixelAtBay < 0) { console.error('no Bay pixel found under San Francisco; Bay view hover is broken'); bad++; }
+    if (!(bay.zoom >= 3 && bay.zoom <= 7)) {
+      console.error(`stub zoom ${bay.zoom} is outside 3-7, so the aggregate checks prove nothing`); bad++;
+    }
+    if (bay.flag === false) {
+      if (bay.aggSize !== 0) { console.error(`BAY_AGG_WORLD off but ${bay.aggSize} block means were built`); bad++; }
+      if (!bay.aggAtBay) { console.error('BAY_AGG_WORLD off but hover still returns a Bay block mean; readout would name a different product than the map draws'); bad++; }
+    } else {
+      if (bay.aggSize === 0) { console.error('BAY_AGG_WORLD on but no block means were built'); bad++; }
+      if (bay.aggAtBay) { console.error('BAY_AGG_WORLD on but hover returns no Bay block mean'); bad++; }
+    }
+  }
+
   if (bad) { console.error(`\nFAIL: ${bad} problem(s) in the coconut layer path.`); process.exit(1); }
   console.log(`OK: ${want.length} layer buttons wired, data loaded ` +
               `(planes ${st.planes}, bio ${st.bio}, boundary ${st.s0} parts), ` +
               `Funchal night minimum ${st.funchalNight} °C on land, mid-Atlantic masked off, ` +
-              `${st.pockets} excluded pockets.`);
+              `${st.pockets} excluded pockets; Bay index ${bay.indexSize} px, block means ${bay.aggSize} (BAY_AGG_WORLD=${bay.flag}).`);
 })();

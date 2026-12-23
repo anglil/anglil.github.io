@@ -61,9 +61,11 @@
     <h1>World Sunshine</h1>
     <p>Clear-sky sunshine for the whole world, variable patch resolution
        by region, with the original 2&nbsp;km Bay Area map preserved
-       at high zoom and Bay Area aggregates of the same pixels at
-       zooms 3–7, over an OpenStreetMap water/coast/road basemap in
-       the Bay Area. Hover or tap anywhere — the readout names the
+       at high zoom, over an OpenStreetMap water/coast/road basemap in
+       the Bay Area. At world zooms the Bay shows the same layers as
+       everywhere else: its own pixels are a seven-year mean and the
+       world layers are a single year, so side by side they stepped by
+       about a colour stop. Hover or tap anywhere — the readout names the
        layer and resolution; they are <i>not</i> the same instrument.
        In the World view, temperature layers below show the coconut-palm
        climate (water assumed available); the dark-green line is a single
@@ -927,6 +929,31 @@ const BAY_BBOX={latMin:36.9,latMax:38.9,lonMin:-123.6,lonMax:-121.2};
 // observed/modeled ocean strip as well.
 const BAY_FOOT={latMin:36.89,latMax:38.91,lonMin:-124.96,lonMax:-121.22};
 const BAY_CELL=0.02, BAY_AGG_K={3:24,4:12,5:6,6:3,7:2}; // subcells/side: 0.48..0.04deg
+// Bay block means are OFF at world zooms, because they are not on the same
+// footing as anything they sit next to. The Bay set is an NSRDB 2019-2025
+// seven-year mean; every world layer here is 2020 alone (conus/conus_fix5
+// label: "...native 0.06deg patch, 2020"). Over the 4,213 original Bay land
+// pixels the CONUS tiles cover, 2020 reads +148 h/yr higher in strict
+// clear-sky (median +144) and +88 in clearish, while WMO sunshine (-14)
+// and GHI (0.0) agree. Cloud-mask metrics diverging while GHI does not is
+// a period difference, not a definition one: both products are NSRDB PSM
+// v4 and both define strict as cloud_type Clear with zenith < 90. A year's
+// clouds move hours between the clear and not-clear bins while the energy
+// total barely moves. On the strict ramp (0-4,200 h/yr) 148 h is 3.5%, a
+// colour stop or so, which is the rectangle that showed at zooms 3-7.
+// Correcting the world side instead is not possible from what ships here:
+// a single-year anomaly is not spatially uniform, and there is no
+// multi-year reference anywhere outside the Bay to calibrate against.
+// So at world zooms the Bay now falls through to the same 2020 products as
+// its surroundings (conus + conus_fix5 at z>=6, ratio/ERA5 below; coverage
+// checked complete, incl. -68_21 which conus_fix5 lacks and conus carries),
+// and the seven-year pixels keep the Bay view to themselves at z>=8, where
+// BAY_AGG_K has no entry and this flag is never consulted.
+// src/check_bay_world_step.py recomputes the figures above.
+// One flag drives the build, the draw and the hover readout together: when
+// these disagreed in the past the map showed one product and the readout
+// named another.
+const BAY_AGG_WORLD=false;
 function bayInView(){
   if(map.getZoom()<3)return false; // z2: agg coverage fails, ERA5 mean (measured)
   const b=map.getBounds();
@@ -970,6 +997,7 @@ function buildBayIndex(){
     // footprint must not paint a Bay mean over non-Bay land/water;
     // it falls through to the world layers (labelled as such).
     if(blk.idxs.length<0.5*blk.k*blk.k)continue;
+    if(!BAY_AGG_WORLD)continue; // block means are world-zoom only; see BAY_AGG_WORLD
     const vals={};
     for(const m of METRICS){
       vals[m]=new Array(13).fill(0);
@@ -990,6 +1018,7 @@ function bayPixelAt(lat,lon){
   return i===undefined?-1:i;
 }
 function bayAggAt(lat,lon){
+  if(!BAY_AGG_WORLD)return null;
   const k=BAY_AGG_K[map.getZoom()];
   if(!k||!bayAgg)return null;
   const [a,b]=bayGridIdx(lat,lon);
@@ -1026,6 +1055,7 @@ const BayAggLayer=L.Layer.extend({
     const ctx=cv.getContext('2d');
     ctx.setTransform(dpr,0,0,dpr,0,0);
     ctx.clearRect(0,0,size.x,size.y);
+    if(!BAY_AGG_WORLD)return;
     const k=BAY_AGG_K[m.getZoom()];
     if(!k||!bayAgg||!bayInView())return;
     const b=m.getBounds(),[lo,hi]=scale();
