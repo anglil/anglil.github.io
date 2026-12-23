@@ -306,20 +306,18 @@
        <i>assumed</i>, whether from rainfall, groundwater or irrigation.
        One decisive line, no uncertainty band:
        a point is viable when <i>all four</i> hold —
-       rare-freeze minimum ≥&nbsp;+2&nbsp;°C <i>and</i>
-       land-capped coldest-month mean ≥&nbsp;18&nbsp;°C <i>and</i>
-       annual mean ≥&nbsp;23&nbsp;°C <i>and</i> winter warmth+light
-       ≥&nbsp;30. Equivalently S&nbsp;=&nbsp;min(L1−2, L2cap−18, L3−23,
-       L4−30) with the line at S&nbsp;=&nbsp;0, so the readout's margin is
+       rare-freeze minimum ≥&nbsp;+3&nbsp;°C <i>and</i>
+       land-capped coldest-month mean ≥&nbsp;15&nbsp;°C <i>and</i>
+       annual mean ≥&nbsp;22&nbsp;°C <i>and</i> winter warmth+light
+       ≥&nbsp;27. Equivalently S&nbsp;=&nbsp;min(L1−3, L2cap−15, L3−22,
+       L4−27) with the line at S&nbsp;=&nbsp;0, so the readout's margin is
        the tightest criterion's slack in its own units.</p>
     <p><b>Why these four, and why these numbers.</b> All four are
        non-redundant on the global grid: removing any one changes the
        classification of real cells. Measured over 1&nbsp;036&nbsp;800 cells,
-       annual mean is uniquely decisive on 33&nbsp;221, coldest month on
-       8&nbsp;206, winter warmth+light on 2&nbsp;917 and rare-freeze minimum
-       on 357 — the last is nearly redundant globally but sits almost
-       entirely on the Gulf coast and in subtropical South America, which is
-       precisely the margin this map is asked about.</p>
+       annual mean is uniquely decisive on 50&nbsp;059, rare-freeze minimum
+       on 5&nbsp;154, winter warmth+light on 1&nbsp;288 and coldest month on
+       829.</p>
     <p><b>Water is assumed, not tested.</b> Precipitation is deliberately
        not a criterion. A coconut needs roughly 1500&nbsp;mm a year, but
        water is the one requirement that can be supplied locally, so the
@@ -329,22 +327,27 @@
        by watering. This is why Mexicali is excluded for its 0.1&nbsp;°C
        freeze minimum and 14.2&nbsp;°C coldest month rather than for being
        a desert: on water alone it would qualify.</p>
-    <p><b>Calibration.</b> Thresholds are set against observed limits rather
-       than physiological optima, and checked qualitatively against
-       <a href="https://palmtalk.org/" target="_blank">PalmTalk</a> field
-       reports. The forum's bare-survival rule of thumb is a coldest-month
-       mean of 60&nbsp;°F (15.6&nbsp;°C) with long-term survival at USDA
-       10a; this line is deliberately stricter, because 10a-floor sites are
-       replanted after freezes rather than persisting. Out: Sydney
-       (coldest month 12.6&nbsp;°C), Corpus Christi (freeze min
-       −3.6&nbsp;°C), Mexicali (0.1&nbsp;°C and a 14.2&nbsp;°C coldest
-       month), and with them Orlando, Tampa, Brownsville and Brisbane. In:
-       Key West, Miami, Naples, Havana, Honolulu, Cairns, Townsville,
-       Darwin, Rio, Lagos, Mumbai, Singapore. S was Gaussian-smoothed
-       (σ&nbsp;=&nbsp;1.0 native cells) before contouring, for drawability
-       only — it does not widen the line into a band. The line continues
-       over ocean. Do not transfer these numbers to another dataset without
-       recalibration.</p>
+    <p><b>Calibration: survival, not fruiting quality.</b> The thresholds
+       come from the botanical literature on what a coconut needs to
+       <i>persist and renew itself</i>, which is a lower bar than good yield.
+       The species profile gives 0&nbsp;°C as the minimum temperature
+       tolerated with a 4–12&nbsp;°C stress range, and inflorescences abort
+       below 15&nbsp;°C — so freezing is the kill mechanism and
+       15&nbsp;°C is the reproduction floor. An earlier version used
+       18&nbsp;°C for the coldest month, which is a fruiting-quality number;
+       it wrongly excluded Hainan and the Leizhou peninsula, where coconuts
+       are abundant.</p>
+    <p><b>Why the freeze minimum carries the line.</b> Zhanjiang
+       (coldest month 16.3&nbsp;°C), Brownsville (15.8) and Tampa (15.8) are
+       within half a degree of each other on monthly means, yet only
+       Zhanjiang supports coconuts. The difference is the decadal cold night:
+       +5.3&nbsp;°C at Zhanjiang against −0.4&nbsp;°C at Brownsville and
+       +1.6&nbsp;°C at Tampa. Monthly means cannot see an Arctic outbreak;
+       the freeze layer can. On 33 check sites — Haikou, Zhanjiang, Sanya,
+       Beihai and Hong Kong in; Sydney, Corpus Christi, Mexicali,
+       Brownsville, Tampa, Orlando, Xiamen, Taipei, Brisbane, San Diego and
+       Cape Town out — the rule is 33/33. Do not transfer these numbers to
+       another dataset without recalibration.</p>
     <p><b>Temperature sources/resolution.</b> ERA5 1991–2020 via the
        public WeatherBench2 aggregates: annual mean native 0.25° and
        coldest-month mean native 0.25° land-capped as above
@@ -1277,8 +1280,8 @@ map.on('mousemove click',e=>{
 //     unchanged, L1 native ~0.70deg on-grid)
 //  coconut_deep_bay_v1.b64    Bay-only modelled 2.5' L2/L3 subset
 //    (51x93, latTop 38.95833, lonLeft -125.0) + land bitmask
-//  coconut_boundary_v4.geojson.gz.b64  one decisive line, no band:
-//    S=min(L1-2,L2cap-18,L3-23,L4-30) smoothed sigma1.0
+//  coconut_boundary_v5.geojson.gz.b64  one decisive line, no band:
+//    S=min(L1-3,L2cap-15,L3-22,L4-27) smoothed sigma1.0
 // Overview zooms decimate the same native grid in code (block means),
 // no separate overview file. Bay and World sample the identical arrays
 // through tempAt()/the same draw code; viewMode is never consulted, so
@@ -1286,40 +1289,42 @@ map.on('mousemove click',e=>{
 // Deep Bay L2/L3 apply at zoom>=9 in both views; native elsewhere.
 const TEMP={
  tL1:{idx:0,title:'Coconut: freeze minimum (1-in-10-yr coldest night) °C · 1991–2020',
-      lo:-20,hi:12.5,thr:2,band:null,
-      ticks:[-20,-15,-10,-5,0,2,12.5],
-      note:'Needs ≥ <b>+2 °C</b>. PalmTalk puts long-term survival at USDA '+
-           '10a (−1.1 °C); +2 °C is the 10a/10b edge, because sites sitting '+
-           'at the 10a floor (Mexicali 0.1 °C, Brownsville −0.4 °C) are '+
-           'repeatedly killed back rather than persisting. Dark-green line = combined boundary (all four criteria met).'},
+      lo:-20,hi:12.5,thr:3,band:null,
+      ticks:[-20,-15,-10,-5,0,3,12.5],
+      note:'Needs ≥ <b>+3 °C</b>. Freezing is the kill mechanism: the '+
+           'species profile gives 0 °C as the minimum tolerated and 4–12 °C '+
+           'as the stress range, so the decadal cold night must clear 0 °C '+
+           'with margin. <b>This is the criterion that matters most</b> — it '+
+           'alone separates Zhanjiang (+5.3 °C, never freezes) from '+
+           'Brownsville (−0.4) and Tampa (+1.6), whose coldest-month means '+
+           'are within 0.5 °C of Zhanjiang\'s. Dark-green line = combined boundary (all four criteria met).'},
  tL2:{idx:1,title:'Coconut: coldest-month mean °C · 1991–2020 (land-capped)',
-      lo:0,hi:26,thr:18,band:null,
-      ticks:[0,5,10,15.6,18,22,26],
-      note:'Needs ≥ <b>18 °C</b>. The forum rule of thumb for bare survival '+
-           'is 60 °F = 15.6 °C; 18 °C is the classical tropical threshold and '+
-           'is what separates places where coconuts persist unaided from '+
-           'places replanted after each freeze (Tampa 15.8, Brisbane 15.5). '+
+      lo:0,hi:26,thr:15,band:null,
+      ticks:[0,5,10,15,20,26],
+      note:'Needs ≥ <b>15 °C</b> — the reproduction floor, not a fruiting '+
+           'optimum: inflorescences abort below 15 °C, so a stand below this '+
+           'cannot renew itself even where mature palms survive. An earlier '+
+           '18 °C here was a fruiting-quality number and wrongly excluded '+
+           'Hainan and the Leizhou peninsula. '+
            'Land cells are capped at the WorldClim 2.1 (1970–2000) '+
            'land-only coldest-month maximum in/near the cell +0.4 °C '+
            '(modelled, period-mismatched), removing ocean-mixing warm '+
            'bias in narrow coastal/delta cells; ocean cells unchanged. '+
            'Dark-green line = combined boundary (all four criteria met).'},
  tL4:{idx:3,title:'Coconut: winter warmth + light index · coldest-quarter mean °C + 2×sunshine h/day',
-      lo:0,hi:42,thr:30,band:null,
-      ticks:[0,10,20,30,35,42],
-      note:'Needs ≥ <b>30</b>: coldest-quarter '+
+      lo:0,hi:42,thr:27,band:null,
+      ticks:[0,10,20,27,35,42],
+      note:'Needs ≥ <b>27</b>: coldest-quarter '+
            'mean temperature + 2× coldest-quarter sunshine (h/day). '+
            'Winter light is the missing factor — Taipei is warm enough '+
            'but its monsoon winter is too dark (≈2.4 h/day); sunny-winter '+
-           'Malta/Brisbane pass on light alone. Lagos (32.3) is the binding '+
-           'real site, so the threshold sits below it. Water excluded. '+
+           'Malta pass on light alone. About 2000 h/yr sunshine is a stated '+
+           'prerequisite; Taipei (20.9) fails here on winter darkness. '+
            'Dark-green line = combined boundary (all four criteria met).'},
  tL3:{idx:2,title:'Coconut: annual mean °C · 1991–2020',
-      lo:0,hi:30,thr:23,band:null,
-      ticks:[0,10,18,22,23,26,30],
-      note:'Needs ≥ <b>23 °C</b>. Coconuts need about 22 °C to flourish; '+
-           '23 °C keeps Honolulu (23.8), Cairns (23.9) and Rio (23.8) in '+
-           'while dropping Orlando (22.1) and Tampa (22.6). Ocean-moderated '+
+      lo:0,hi:30,thr:22,band:null,
+      ticks:[0,10,18,22,26,30],
+      note:'Needs ≥ <b>22 °C</b>, a heat-sum floor. Ocean-moderated '+
            'coasts with mild winters but cool years (Channel Islands, '+
            'Tijuana/San Diego, Cape Town) fail here. '+
            'Dark-green line = combined boundary (all four criteria met).'}
@@ -1400,7 +1405,7 @@ async function ensureTempLoaded(){
     const [natBuf,deepBuf,bndBuf]=await Promise.all([
       fetchGzB64('coconut_temp_025_v3.b64'),
       fetchGzB64('coconut_deep_bay_v1.b64'),
-      fetchGzB64('coconut_boundary_v4.geojson.gz.b64')]);
+      fetchGzB64('coconut_boundary_v5.geojson.gz.b64')]);
     const planes=new Int16Array(4*TEMP_ROWS*TEMP_COLS);
     let pos=0;
     for(let p=0;p<4;p++)
@@ -1586,10 +1591,10 @@ function showTemp(lat,lon){
     return;
   }
   const s=tempAt(lat,lon),[l1,l2,l3,l4]=s.vals;
-  const S=Math.min(l1-2,l2-18,l3-23,l4-30),pass=l1>=2&&l2>=18&&l3>=23&&l4>=30;
+  const S=Math.min(l1-3,l2-15,l3-22,l4-27),pass=l1>=3&&l2>=15&&l3>=22&&l4>=27;
   const near=nearestCity(lat,lon);
   const mark=t=>tempLayer===t?'▶ ':'';
-  const fruit=l3>=25?'well inside the fruiting range':(l3>=23?'fruiting range':'below the fruiting range');
+  const fruit=l3>=25?'well inside the heat-sum range':(l3>=22?'heat-sum ok':'below the heat-sum floor');
   const prov=s.source==='deep-modelled'
     ?'Bay deep zoom: coldest-month/annual means <i>modelled</i> 2.5′ '+
      '(ERA5 native + WorldClim 2.1 spatial delta); rare-freeze min native '+
@@ -1606,16 +1611,16 @@ function showTemp(lat,lon){
     (near?`<b>Near ${near.name}, ${near.country}</b> · `:'')+
     `${s.lat.toFixed(3)}, ${s.lon.toFixed(3)}<br>`+
     `${mark('tL1')}Freeze minimum: <b>${l1.toFixed(1)} °C</b> `+
-      `(${l1>=2?'✓':'✗'} ≥ +2 °C)<br>`+
+      `(${l1>=3?'✓':'✗'} ≥ +3 °C)<br>`+
     `${mark('tL2')}Coldest month${s.source==='native'?' (land-capped)':''}: <b>${l2.toFixed(1)} °C</b> `+
-      `(${l2>=18?'✓':'✗'} ≥ 18 °C)<br>`+
+      `(${l2>=15?'✓':'✗'} ≥ 15 °C)<br>`+
     `${mark('tL4')}Winter warmth + light: <b>${l4.toFixed(1)}</b> `+
-      `(${l4>=30?'✓':'✗'} ≥ 30; coldest-quarter °C + 2×sun h/day)<br>`+
+      `(${l4>=27?'✓':'✗'} ≥ 27; coldest-quarter °C + 2×sun h/day)<br>`+
     `${mark('tL3')}Annual mean: <b>${l3.toFixed(1)} °C</b> `+
-      `(${l3>=23?'✓':'✗'} ≥ 23 °C; ${fruit})<br>`+
+      `(${l3>=22?'✓':'✗'} ≥ 22 °C; ${fruit})<br>`+
     `<b>Coconut: ${pass?'VIABLE':'NOT VIABLE'}</b> · margin ${S>=0?'+':''}${S.toFixed(2)}`+
     ` (${S>=0?'inside':'outside'} by the tightest criterion)`+
-    `<br><i>${prov} S=min(L1−2, L2cap−18, L3−23, L4−30); viable where S ≥ 0. `+
+    `<br><i>${prov} S=min(L1−3, L2cap−15, L3−22, L4−27); viable where S ≥ 0. `+
     `Self-sustaining-in-the-wild limit; thermal and light envelope, `+
     `adequate water assumed (rain, groundwater or irrigation); `+
     `winter-light term from ERA5 sunshine proxy 2020–2022.</i>`;

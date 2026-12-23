@@ -9,30 +9,33 @@ Input   sunshine/coconut_temp_025_v3.b64   gzip+base64, 4 varint planes
          L3 annual mean, L4 winter warmth+light], Int16 tenths of degC,
         720x1440 on a 0.25 deg grid, row 0 = 90N, col 0 = 180W.
 
-Output  sunshine/coconut_boundary_v4.geojson.gz.b64
+Output  sunshine/coconut_boundary_v5.geojson.gz.b64
         a single MultiLineString feature named boundary_S0.
 
 The v3 line carried an uncertainty ribbon drawn at S = +-1, which made
 marginal places read as "maybe". This version emits one decisive line.
 
-Criteria (all must hold). Thresholds are a self-sustaining-in-the-wild line,
-deliberately stricter than bare survival:
+Criteria (all must hold). Thresholds are survival-with-reproduction, taken
+from the botanical literature rather than from fruiting-quality optima:
 
-  L1 >= +2.0 degC   1-in-10-year coldest night. PalmTalk's long-term-survival
-                    floor is USDA 10a (-1.1 degC); +2.0 is the 10a/10b edge,
-                    chosen because sites sitting at the 10a floor (Mexicali,
-                    Brownsville) are repeatedly killed back rather than
-                    persisting.
-  L2 >= 18.0 degC   coldest-month mean. The forum rule of thumb for bare
-                    survival is 60 F = 15.6 degC; 18 degC is the classical
-                    tropical threshold and is what separates places where
-                    coconuts persist unaided from places where they are
-                    replanted after each freeze (Tampa, Brownsville).
-  L3 >= 23.0 degC   annual mean. Coconuts need ~22 degC to flourish; 23 keeps
-                    Honolulu (23.8), Cairns (23.9) and Rio (23.8) inside.
-  L4 >= 30.0        coldest-quarter mean degC + 2 x sunshine h/day. Guards
-                    warm-but-dark winters. Lagos (32.3) is the binding real
-                    site, so the threshold sits below it.
+  L1 >= +3.0 degC   1-in-10-year coldest night. The species profile gives a
+                    minimum tolerated temperature of 0 degC and a 4-12 degC
+                    stress range; freezing is the kill mechanism, so the
+                    decadal cold night must clear it with margin. This one
+                    criterion is what separates Zhanjiang (+5.3, never
+                    freezes) from Brownsville (-0.4) and Tampa (+1.6), whose
+                    coldest-month means are nearly identical to it.
+  L2 >= 15.0 degC   coldest-month mean. Inflorescences abort below 15 degC,
+                    so below this a stand cannot reproduce and is not
+                    self-sustaining even where mature palms survive. The
+                    previous 18 degC was a fruiting-quality number and wrongly
+                    excluded Hainan and the Leizhou peninsula.
+  L3 >= 22.0 degC   annual mean, a heat-sum floor. Excludes ocean-moderated
+                    coasts with mild winters but cool years (San Diego 16.7,
+                    Cape Town 16.3, Sydney 17.7).
+  L4 >= 27.0        coldest-quarter mean degC + 2 x sunshine h/day. Sunshine
+                    of about 2000 h/yr is a stated prerequisite; this guards
+                    warm-but-dark winters (Taipei 20.9 fails on light alone).
 
 All four are non-redundant on the global grid; L1 is uniquely decisive on
 only 357 cells but those sit on the Gulf coast and in subtropical South
@@ -53,7 +56,7 @@ ROWS, COLS = 720, 1440
 RES = 0.25
 SMOOTH_SIGMA = 1.0          # cartographic only; does not widen into a band
 
-THRESHOLDS = {"L1": 2.0, "L2": 18.0, "L3": 23.0, "L4": 30.0}
+THRESHOLDS = {"L1": 3.0, "L2": 15.0, "L3": 22.0, "L4": 27.0}
 
 
 def varints(raw):
@@ -128,7 +131,7 @@ def main():
         "type": "FeatureCollection",
         "properties": {
             "criteria": THRESHOLDS,
-            "rule": "S = min(L1-2.0, L2-18.0, L3-23.0, L4-30.0); viable where S >= 0",
+            "rule": "S = min(L1-3.0, L2-15.0, L3-22.0, L4-27.0); viable where S >= 0",
             "smoothing_sigma_cells": SMOOTH_SIGMA,
             "note": "Single decisive line. No uncertainty band.",
         },
@@ -139,7 +142,7 @@ def main():
         }],
     }
     blob = gzip.compress(json.dumps(gj, separators=(",", ":")).encode(), 9)
-    out = os.path.join(SUNSHINE, "coconut_boundary_v4.geojson.gz.b64")
+    out = os.path.join(SUNSHINE, "coconut_boundary_v5.geojson.gz.b64")
     with open(out, "w") as f:
         f.write(base64.b64encode(blob).decode())
     print(f"wrote {out} ({os.path.getsize(out)/1e3:.0f} kB base64)")
