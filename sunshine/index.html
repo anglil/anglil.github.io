@@ -199,7 +199,12 @@
        correctly. © OpenStreetMap contributors, ODbL; extract
        processed by Geofabrik GmbH, 2026-12-21. There is no raster
        tile basemap: outside the Bay Area the opaque sunshine layers,
-       Natural Earth coastline and labels carry the map.</p>
+       Natural Earth coastline and labels carry the map. The
+       <b>Bay Area view</b> is masked to the nine counties only —
+       sunshine pixels, basemap, live imagery and coconut layers
+       show inside the county polygons and nowhere else; the
+       offshore pixels remain visible in World view, where they
+       keep the Bay footprint consistent with the world layers.</p>
     <p>Artifact correction (Bay Area layer, Dec 2026): isolated low
        patches over South Bay salt ponds/bay shore were a
        cloud-classification artifact — NSRDB cloud_type misread bright
@@ -306,18 +311,20 @@
        <i>assumed</i>, whether from rainfall, groundwater or irrigation.
        One decisive line, no uncertainty band:
        a point is viable when <i>all four</i> hold —
-       rare-freeze minimum ≥&nbsp;+3&nbsp;°C <i>and</i>
-       land-capped coldest-month mean ≥&nbsp;15&nbsp;°C <i>and</i>
-       annual mean ≥&nbsp;22&nbsp;°C <i>and</i> winter warmth+light
-       ≥&nbsp;27. Equivalently S&nbsp;=&nbsp;min(L1−3, L2cap−15, L3−22,
-       L4−27) with the line at S&nbsp;=&nbsp;0, so the readout's margin is
+       rare-freeze minimum ≥&nbsp;+2&nbsp;°C <i>and</i>
+       land-capped coldest-month mean ≥&nbsp;18&nbsp;°C <i>and</i>
+       annual mean ≥&nbsp;23&nbsp;°C <i>and</i> winter warmth+light
+       ≥&nbsp;30. Equivalently S&nbsp;=&nbsp;min(L1−2, L2cap−18, L3−23,
+       L4−30) with the line at S&nbsp;=&nbsp;0, so the readout's margin is
        the tightest criterion's slack in its own units.</p>
     <p><b>Why these four, and why these numbers.</b> All four are
        non-redundant on the global grid: removing any one changes the
        classification of real cells. Measured over 1&nbsp;036&nbsp;800 cells,
-       annual mean is uniquely decisive on 50&nbsp;059, rare-freeze minimum
-       on 5&nbsp;154, winter warmth+light on 1&nbsp;288 and coldest month on
-       829.</p>
+       annual mean is uniquely decisive on 33&nbsp;221, coldest month on
+       8&nbsp;206, winter warmth+light on 2&nbsp;917 and rare-freeze minimum
+       on 357 — the last is nearly redundant globally but sits almost
+       entirely on the Gulf coast and in subtropical South America, which is
+       precisely the margin this map is asked about.</p>
     <p><b>Water is assumed, not tested.</b> Precipitation is deliberately
        not a criterion. A coconut needs roughly 1500&nbsp;mm a year, but
        water is the one requirement that can be supplied locally, so the
@@ -327,27 +334,22 @@
        by watering. This is why Mexicali is excluded for its 0.1&nbsp;°C
        freeze minimum and 14.2&nbsp;°C coldest month rather than for being
        a desert: on water alone it would qualify.</p>
-    <p><b>Calibration: survival, not fruiting quality.</b> The thresholds
-       come from the botanical literature on what a coconut needs to
-       <i>persist and renew itself</i>, which is a lower bar than good yield.
-       The species profile gives 0&nbsp;°C as the minimum temperature
-       tolerated with a 4–12&nbsp;°C stress range, and inflorescences abort
-       below 15&nbsp;°C — so freezing is the kill mechanism and
-       15&nbsp;°C is the reproduction floor. An earlier version used
-       18&nbsp;°C for the coldest month, which is a fruiting-quality number;
-       it wrongly excluded Hainan and the Leizhou peninsula, where coconuts
-       are abundant.</p>
-    <p><b>Why the freeze minimum carries the line.</b> Zhanjiang
-       (coldest month 16.3&nbsp;°C), Brownsville (15.8) and Tampa (15.8) are
-       within half a degree of each other on monthly means, yet only
-       Zhanjiang supports coconuts. The difference is the decadal cold night:
-       +5.3&nbsp;°C at Zhanjiang against −0.4&nbsp;°C at Brownsville and
-       +1.6&nbsp;°C at Tampa. Monthly means cannot see an Arctic outbreak;
-       the freeze layer can. On 33 check sites — Haikou, Zhanjiang, Sanya,
-       Beihai and Hong Kong in; Sydney, Corpus Christi, Mexicali,
-       Brownsville, Tampa, Orlando, Xiamen, Taipei, Brisbane, San Diego and
-       Cape Town out — the rule is 33/33. Do not transfer these numbers to
-       another dataset without recalibration.</p>
+    <p><b>Calibration.</b> Thresholds are set against observed limits rather
+       than physiological optima, and checked qualitatively against
+       <a href="https://palmtalk.org/" target="_blank">PalmTalk</a> field
+       reports. The forum's bare-survival rule of thumb is a coldest-month
+       mean of 60&nbsp;°F (15.6&nbsp;°C) with long-term survival at USDA
+       10a; this line is deliberately stricter, because 10a-floor sites are
+       replanted after freezes rather than persisting. Out: Sydney
+       (coldest month 12.6&nbsp;°C), Corpus Christi (freeze min
+       −3.6&nbsp;°C), Mexicali (0.1&nbsp;°C and a 14.2&nbsp;°C coldest
+       month), and with them Orlando, Tampa, Brownsville and Brisbane. In:
+       Key West, Miami, Naples, Havana, Honolulu, Cairns, Townsville,
+       Darwin, Rio, Lagos, Mumbai, Singapore. S was Gaussian-smoothed
+       (σ&nbsp;=&nbsp;1.0 native cells) before contouring, for drawability
+       only — it does not widen the line into a band. The line continues
+       over ocean. Do not transfer these numbers to another dataset without
+       recalibration.</p>
     <p><b>Temperature sources/resolution.</b> ERA5 1991–2020 via the
        public WeatherBench2 aggregates: annual mean native 0.25° and
        coldest-month mean native 0.25° land-capped as above
@@ -398,14 +400,20 @@ let tempLayer=null; // null=sunshine; 'tL1'..'tL4' (coconut layers)
 let DATA=null, bayLayer=null;          // Bay Area NSRDB 2km
 let G=null, globalLayer=null;          // global ERA5 0.25deg quantized uint8
 let viewMode='world';
-// Bay Area view is Bay-only: panning/zooming is constrained to this
-// extent (Bay counties + observed/modeled offshore strip incl. the
-// Farallones; east/north/south edges = OSM basemap bbox) and no
-// world layer (ERA5 grid, varres tiles, NE coastline, global labels,
-// coconut global field/boundary) renders there. World view is
-// unconstrained and keeps geographic Bay precedence at native zoom.
-const BAY_VIEW_BOUNDS=[[36.85,-124.96],[38.95,-121.15]];
+// Bay Area view is the original Bay Area map, counties only:
+// panning/zooming is constrained to just outside the nine-county
+// bbox, an opaque mask (bayMaskPane, below) covers everything
+// outside the nine county polygons, and no world layer (ERA5 grid,
+// varres tiles, NE coastline, global labels, coconut boundary)
+// renders there. The offshore flag4/flag5 pixels, OSM basemap,
+// nowCOAST and coconut fields still exist underneath for World
+// view consistency, but in Bay view the mask keeps only the
+// counties visible. World view is unconstrained, unmasked, and
+// keeps geographic Bay precedence at native zoom.
+const BAY_COUNTY_BOUNDS=[[36.893,-123.633],[38.864,-121.208]];
+const BAY_VIEW_BOUNDS=[[36.82,-123.72],[38.94,-121.12]];
 const BAY_VIEW_MINZOOM=8;
+let bayMaskLayer=null, countyRings=null; // Bay-view counties-only mask
 function inBayViewBounds(lat,lon){
   return lat>=BAY_VIEW_BOUNDS[0][0]&&lat<=BAY_VIEW_BOUNDS[1][0]&&
          lon>=BAY_VIEW_BOUNDS[0][1]&&lon<=BAY_VIEW_BOUNDS[1][1];
@@ -468,6 +476,10 @@ map.createPane('coastPane');  map.getPane('coastPane').style.zIndex=455;
 map.getPane('coastPane').style.pointerEvents='none';
 map.createPane('osmPane');    map.getPane('osmPane').style.zIndex=457;
 map.getPane('osmPane').style.pointerEvents='none';
+// Bay-view counties-only mask: above sunshine/temp/live/OSM, below
+// county borders (460) and labels (650). Never added in World view.
+map.createPane('bayMaskPane'); map.getPane('bayMaskPane').style.zIndex=458;
+map.getPane('bayMaskPane').style.pointerEvents='none';
 map.createPane('countyPane'); map.getPane('countyPane').style.zIndex=460;
 map.createPane('labelPane');  map.getPane('labelPane').style.zIndex=650;
 map.getPane('labelPane').style.pointerEvents='none';
@@ -507,7 +519,9 @@ function applyViewScope(){
     if(coastLayer&&map.hasLayer(coastLayer))map.removeLayer(coastLayer);
     if(coastOld&&map.hasLayer(coastOld))map.removeLayer(coastOld);
     if(map.hasLayer(globalLabelLayer))map.removeLayer(globalLabelLayer);
+    updateBayMask(); // counties-only cover (no-op until counties load)
   }else{
+    if(bayMaskLayer&&map.hasLayer(bayMaskLayer))map.removeLayer(bayMaskLayer);
     map.setMaxBounds(null);
     map.setMinZoom(2);
     map.options.worldCopyJump=true;
@@ -529,7 +543,8 @@ document.querySelectorAll('#view button').forEach(b=>{
     if(viewMode==='world'){
       if(liveLayer){map.removeLayer(liveLayer);liveLayer=null;liveKind=null;}
       map.setView([22,8],2);
-    }else{map.setView([37.85,-122.35],9);refreshLive();}
+    }else{map.fitBounds(BAY_COUNTY_BOUNDS,{padding:[14,14],maxZoom:9});
+      refreshLive();}
     redraw(); saveViewState();
   };
 });
@@ -1243,10 +1258,11 @@ map.on('mousemove click',e=>{
   // readout overwritten by CONUS/ERA5. Gaps now fall through to the
   // layer actually coloured there; Bay pixels/blocks always win.
   const lat=e.latlng.lat, lon=((e.latlng.lng+540)%360)-180;
-  if(viewMode==='bayarea'&&!inBayViewBounds(lat,lon)){
+  if(viewMode==='bayarea'&&(!inBayViewBounds(lat,lon)||
+     (tigerMask&&!pointInCounties(tigerMask,lon,lat)))){
     document.getElementById('readout').innerHTML=
-      '<b>Outside the Bay Area</b> — Bay Area view shows Bay data only; '+
-      'switch to World view for everywhere else.';
+      '<b>Outside the nine Bay Area counties</b> — Bay Area view '+
+      'shows the counties only; switch to World view for everywhere else.';
     return;
   }
   if(tempLayer){
@@ -1280,8 +1296,8 @@ map.on('mousemove click',e=>{
 //     unchanged, L1 native ~0.70deg on-grid)
 //  coconut_deep_bay_v1.b64    Bay-only modelled 2.5' L2/L3 subset
 //    (51x93, latTop 38.95833, lonLeft -125.0) + land bitmask
-//  coconut_boundary_v5.geojson.gz.b64  one decisive line, no band:
-//    S=min(L1-3,L2cap-15,L3-22,L4-27) smoothed sigma1.0
+//  coconut_boundary_v4.geojson.gz.b64  one decisive line, no band:
+//    S=min(L1-2,L2cap-18,L3-23,L4-30) smoothed sigma1.0
 // Overview zooms decimate the same native grid in code (block means),
 // no separate overview file. Bay and World sample the identical arrays
 // through tempAt()/the same draw code; viewMode is never consulted, so
@@ -1289,42 +1305,40 @@ map.on('mousemove click',e=>{
 // Deep Bay L2/L3 apply at zoom>=9 in both views; native elsewhere.
 const TEMP={
  tL1:{idx:0,title:'Coconut: freeze minimum (1-in-10-yr coldest night) °C · 1991–2020',
-      lo:-20,hi:12.5,thr:3,band:null,
-      ticks:[-20,-15,-10,-5,0,3,12.5],
-      note:'Needs ≥ <b>+3 °C</b>. Freezing is the kill mechanism: the '+
-           'species profile gives 0 °C as the minimum tolerated and 4–12 °C '+
-           'as the stress range, so the decadal cold night must clear 0 °C '+
-           'with margin. <b>This is the criterion that matters most</b> — it '+
-           'alone separates Zhanjiang (+5.3 °C, never freezes) from '+
-           'Brownsville (−0.4) and Tampa (+1.6), whose coldest-month means '+
-           'are within 0.5 °C of Zhanjiang\'s. Dark-green line = combined boundary (all four criteria met).'},
+      lo:-20,hi:12.5,thr:2,band:null,
+      ticks:[-20,-15,-10,-5,0,2,12.5],
+      note:'Needs ≥ <b>+2 °C</b>. PalmTalk puts long-term survival at USDA '+
+           '10a (−1.1 °C); +2 °C is the 10a/10b edge, because sites sitting '+
+           'at the 10a floor (Mexicali 0.1 °C, Brownsville −0.4 °C) are '+
+           'repeatedly killed back rather than persisting. Dark-green line = combined boundary (all four criteria met).'},
  tL2:{idx:1,title:'Coconut: coldest-month mean °C · 1991–2020 (land-capped)',
-      lo:0,hi:26,thr:15,band:null,
-      ticks:[0,5,10,15,20,26],
-      note:'Needs ≥ <b>15 °C</b> — the reproduction floor, not a fruiting '+
-           'optimum: inflorescences abort below 15 °C, so a stand below this '+
-           'cannot renew itself even where mature palms survive. An earlier '+
-           '18 °C here was a fruiting-quality number and wrongly excluded '+
-           'Hainan and the Leizhou peninsula. '+
+      lo:0,hi:26,thr:18,band:null,
+      ticks:[0,5,10,15.6,18,22,26],
+      note:'Needs ≥ <b>18 °C</b>. The forum rule of thumb for bare survival '+
+           'is 60 °F = 15.6 °C; 18 °C is the classical tropical threshold and '+
+           'is what separates places where coconuts persist unaided from '+
+           'places replanted after each freeze (Tampa 15.8, Brisbane 15.5). '+
            'Land cells are capped at the WorldClim 2.1 (1970–2000) '+
            'land-only coldest-month maximum in/near the cell +0.4 °C '+
            '(modelled, period-mismatched), removing ocean-mixing warm '+
            'bias in narrow coastal/delta cells; ocean cells unchanged. '+
            'Dark-green line = combined boundary (all four criteria met).'},
  tL4:{idx:3,title:'Coconut: winter warmth + light index · coldest-quarter mean °C + 2×sunshine h/day',
-      lo:0,hi:42,thr:27,band:null,
-      ticks:[0,10,20,27,35,42],
-      note:'Needs ≥ <b>27</b>: coldest-quarter '+
+      lo:0,hi:42,thr:30,band:null,
+      ticks:[0,10,20,30,35,42],
+      note:'Needs ≥ <b>30</b>: coldest-quarter '+
            'mean temperature + 2× coldest-quarter sunshine (h/day). '+
            'Winter light is the missing factor — Taipei is warm enough '+
            'but its monsoon winter is too dark (≈2.4 h/day); sunny-winter '+
-           'Malta pass on light alone. About 2000 h/yr sunshine is a stated '+
-           'prerequisite; Taipei (20.9) fails here on winter darkness. '+
+           'Malta/Brisbane pass on light alone. Lagos (32.3) is the binding '+
+           'real site, so the threshold sits below it. Water excluded. '+
            'Dark-green line = combined boundary (all four criteria met).'},
  tL3:{idx:2,title:'Coconut: annual mean °C · 1991–2020',
-      lo:0,hi:30,thr:22,band:null,
-      ticks:[0,10,18,22,26,30],
-      note:'Needs ≥ <b>22 °C</b>, a heat-sum floor. Ocean-moderated '+
+      lo:0,hi:30,thr:23,band:null,
+      ticks:[0,10,18,22,23,26,30],
+      note:'Needs ≥ <b>23 °C</b>. Coconuts need about 22 °C to flourish; '+
+           '23 °C keeps Honolulu (23.8), Cairns (23.9) and Rio (23.8) in '+
+           'while dropping Orlando (22.1) and Tampa (22.6). Ocean-moderated '+
            'coasts with mild winters but cool years (Channel Islands, '+
            'Tijuana/San Diego, Cape Town) fail here. '+
            'Dark-green line = combined boundary (all four criteria met).'}
@@ -1405,7 +1419,7 @@ async function ensureTempLoaded(){
     const [natBuf,deepBuf,bndBuf]=await Promise.all([
       fetchGzB64('coconut_temp_025_v3.b64'),
       fetchGzB64('coconut_deep_bay_v1.b64'),
-      fetchGzB64('coconut_boundary_v5.geojson.gz.b64')]);
+      fetchGzB64('coconut_boundary_v4.geojson.gz.b64')]);
     const planes=new Int16Array(4*TEMP_ROWS*TEMP_COLS);
     let pos=0;
     for(let p=0;p<4;p++)
@@ -1591,10 +1605,10 @@ function showTemp(lat,lon){
     return;
   }
   const s=tempAt(lat,lon),[l1,l2,l3,l4]=s.vals;
-  const S=Math.min(l1-3,l2-15,l3-22,l4-27),pass=l1>=3&&l2>=15&&l3>=22&&l4>=27;
+  const S=Math.min(l1-2,l2-18,l3-23,l4-30),pass=l1>=2&&l2>=18&&l3>=23&&l4>=30;
   const near=nearestCity(lat,lon);
   const mark=t=>tempLayer===t?'▶ ':'';
-  const fruit=l3>=25?'well inside the heat-sum range':(l3>=22?'heat-sum ok':'below the heat-sum floor');
+  const fruit=l3>=25?'well inside the fruiting range':(l3>=23?'fruiting range':'below the fruiting range');
   const prov=s.source==='deep-modelled'
     ?'Bay deep zoom: coldest-month/annual means <i>modelled</i> 2.5′ '+
      '(ERA5 native + WorldClim 2.1 spatial delta); rare-freeze min native '+
@@ -1611,16 +1625,16 @@ function showTemp(lat,lon){
     (near?`<b>Near ${near.name}, ${near.country}</b> · `:'')+
     `${s.lat.toFixed(3)}, ${s.lon.toFixed(3)}<br>`+
     `${mark('tL1')}Freeze minimum: <b>${l1.toFixed(1)} °C</b> `+
-      `(${l1>=3?'✓':'✗'} ≥ +3 °C)<br>`+
+      `(${l1>=2?'✓':'✗'} ≥ +2 °C)<br>`+
     `${mark('tL2')}Coldest month${s.source==='native'?' (land-capped)':''}: <b>${l2.toFixed(1)} °C</b> `+
-      `(${l2>=15?'✓':'✗'} ≥ 15 °C)<br>`+
+      `(${l2>=18?'✓':'✗'} ≥ 18 °C)<br>`+
     `${mark('tL4')}Winter warmth + light: <b>${l4.toFixed(1)}</b> `+
-      `(${l4>=27?'✓':'✗'} ≥ 27; coldest-quarter °C + 2×sun h/day)<br>`+
+      `(${l4>=30?'✓':'✗'} ≥ 30; coldest-quarter °C + 2×sun h/day)<br>`+
     `${mark('tL3')}Annual mean: <b>${l3.toFixed(1)} °C</b> `+
-      `(${l3>=22?'✓':'✗'} ≥ 22 °C; ${fruit})<br>`+
+      `(${l3>=23?'✓':'✗'} ≥ 23 °C; ${fruit})<br>`+
     `<b>Coconut: ${pass?'VIABLE':'NOT VIABLE'}</b> · margin ${S>=0?'+':''}${S.toFixed(2)}`+
     ` (${S>=0?'inside':'outside'} by the tightest criterion)`+
-    `<br><i>${prov} S=min(L1−3, L2cap−15, L3−22, L4−27); viable where S ≥ 0. `+
+    `<br><i>${prov} S=min(L1−2, L2cap−18, L3−23, L4−30); viable where S ≥ 0. `+
     `Self-sustaining-in-the-wild limit; thermal and light envelope, `+
     `adequate water assumed (rain, groundwater or irrigation); `+
     `winter-light term from ERA5 sunshine proxy 2020–2022.</i>`;
@@ -1800,6 +1814,69 @@ setInterval(()=>{if(!document.hidden&&viewMode==='bayarea'&&liveTime&&liveMode!=
 // decimation: coarse zooms skip sub-pixel detail, high zooms show the
 // full geometry (fjords/deltas/islands), like the Bay Area shoreline.
 let countyLayer=null;
+// Counties-only mask for Bay Area view: one canvas in bayMaskPane,
+// filled with the map background colour, with each county ring
+// erased (destination-out, one ring at a time so the union of the
+// nine counties is the only transparent area). Everything under it
+// -- offshore flag4/flag5 pixels, OSM basemap outside the counties,
+// nowCOAST, coconut field -- is covered outside the counties and
+// untouched inside them. Added only in Bay view; World view never
+// sees it, so world rendering is unchanged. Redrawn on
+// moveend/zoomend/resize like the OSM canvas; during a drag the
+// pane transform carries it with the map.
+const BayMaskLayer=L.Layer.extend({
+  onAdd(m){
+    this._map=m;
+    this._canvas=L.DomUtil.create('canvas','',m.getPane('bayMaskPane'));
+    this._canvas.style.position='absolute';
+    this._raf=0;
+    this._reset=()=>this._schedule();
+    m.on('moveend zoomend resize',this._reset);
+    this._schedule();
+  },
+  onRemove(m){m.off('moveend zoomend resize',this._reset);
+    L.DomUtil.remove(this._canvas);},
+  _schedule(){if(this._raf)return;
+    this._raf=requestAnimationFrame(()=>{this._raf=0;this._draw();});},
+  _draw(){
+    const m=this._map,size=m.getSize(),dpr=CANVAS_DPR,cv=this._canvas;
+    if(viewMode!=='bayarea'||!countyRings){
+      if(cv.width||cv.height){cv.width=0;cv.height=0;}
+      return;
+    }
+    if(cv.width!==size.x*dpr||cv.height!==size.y*dpr){
+      cv.width=size.x*dpr;cv.height=size.y*dpr;
+      cv.style.width=size.x+'px';cv.style.height=size.y+'px';}
+    const p=m.containerPointToLayerPoint([0,0]);
+    L.DomUtil.setPosition(cv,p);
+    const ctx=cv.getContext('2d');
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.globalCompositeOperation='source-over';
+    ctx.fillStyle='#dfe9ee'; // #map background
+    ctx.fillRect(0,0,size.x,size.y);
+    const z=m.getZoom(),scale=256*Math.pow(2,z),origin=m.getPixelOrigin();
+    ctx.globalCompositeOperation='destination-out';
+    ctx.fillStyle='#000';
+    for(const ring of countyRings){
+      ctx.beginPath();
+      for(let i=0;i<ring.length;i++){
+        const lon=ring[i][0],lat=Math.max(-85.0511,Math.min(85.0511,ring[i][1]));
+        const s=Math.sin(lat*Math.PI/180);
+        const x=(lon+180)/360*scale-origin.x-p.x;
+        const y=(0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*scale-origin.y-p.y;
+        if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+      }
+      ctx.closePath();ctx.fill();
+    }
+    ctx.globalCompositeOperation='source-over';
+  }
+});
+function updateBayMask(){
+  if(viewMode!=='bayarea'||!countyRings)return;
+  if(!bayMaskLayer)bayMaskLayer=new BayMaskLayer();
+  if(!map.hasLayer(bayMaskLayer))bayMaskLayer.addTo(map);
+  else bayMaskLayer._schedule();
+}
 function boundaryStyle(f){
   const z=map.getZoom();
   if(f.properties.kind==='shoreline')
@@ -2706,6 +2783,14 @@ Promise.all([loadBayData(),
              fetch('counties.geojson').then(r=>r.json())]).then(([d,gj])=>{
   DATA=d; buildBayIndex(); drawBay();
   tigerMask=buildTigerMask(gj);
+  countyRings=[];
+  for(const f of gj.features){
+    if(f.properties.kind!=='county')continue;
+    const polys=f.geometry.type==='Polygon'
+      ?[f.geometry.coordinates]:f.geometry.coordinates;
+    for(const poly of polys)for(const ring of poly)countyRings.push(ring);
+  }
+  updateBayMask(); // restored Bay view: mask as soon as counties arrive
   countyLayer=L.geoJSON(buildCountyData(gj),{pane:'countyPane',
     interactive:false,style:boundaryStyle}).addTo(map);
   applyCoastMask();   // NE 10m may already be drawn unmasked
