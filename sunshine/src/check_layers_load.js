@@ -1,0 +1,167 @@
+// Exercise the coconut layer data path against the real files on disk.
+//
+// check_page_loads.js runs the script's top level, which catches a binding
+// read before its declaration. It cannot catch a name that is never declared
+// at all when every use sits inside a function that only runs on a click:
+// TEMP_ROWS, TEMP_COLS and DEEP were deleted by a bad edit, the top level
+// still ran clean, and every coconut layer was dead because ensureTempLoaded
+// threw ReferenceError into a catch that replaced it with a readout string.
+//
+// So this clicks each layer button, waits for the loader, and asserts the
+// decoded arrays are the right size and the values are sane. Leaflet is
+// stubbed, so drawing cannot be checked here -- scheduleTemp will throw on
+// the stub, which is expected and happens after TEMP_DATA is assigned. The
+// assertion is on the data, not on the absence of a throw.
+//
+//   node src/check_layers_load.js
+
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const ROOT = path.join(__dirname, '..');
+const HTML = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const src = [...HTML.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1])[0];
+
+const NUMISH = new Set(['x','y','lat','lng','width','height','top','left','right','bottom',
+                        'zoom','length','size','offsetWidth','offsetHeight','clientWidth',
+                        'clientHeight','devicePixelRatio']);
+const STRISH = new Set(['textContent','innerHTML','value','id','className','href','src','type']);
+function any(name = 'stub') {
+  const f = function () { return any(name); };
+  return new Proxy(f, {
+    get(t, k) {
+      if (k === Symbol.toPrimitive) return () => 0;
+      if (k === Symbol.iterator) return function* () {};
+      if (typeof k === 'symbol' || k === 'then') return undefined;
+      if (k === 'constructor') return Object;
+      if (NUMISH.has(k)) return 0;
+      if (STRISH.has(k)) return '';
+      if (k === 'dataset' || k === 'style') return {};
+      if (k === 'classList') return { add() {}, remove() {}, toggle() {}, contains: () => false };
+      if (k === 'children' || k === 'childNodes') return [];
+      if (k === 'parentNode' || k === 'parentElement') return null;
+      if (k === 'extend') return (o) => { const C = function () {}; C.prototype = o || {}; C.extend = () => C; return C; };
+      if (k === 'getBounds') return () => ({ getWest: () => -123.5, getEast: () => -121.5,
+                                             getSouth: () => 37, getNorth: () => 38.5, pad: () => any('b') });
+      if (k === 'getZoom') return () => 7;
+      if (k === 'getSize') return () => ({ x: 900, y: 600 });
+      if (k === 'getPixelOrigin') return () => ({ x: 0, y: 0 });
+      return any(k);
+    },
+    set() { return true; }, has() { return true; },
+    apply() { return any(name); }, construct() { return any(name); },
+  });
+}
+
+const buttons = {};
+function elementsFor(sel) {
+  const attr = /\[data-([a-z]+)/.exec(sel || '');
+  const key = attr ? attr[1] : (/#tempMetric/.test(sel || '') ? 't' : /#metric/.test(sel || '') ? 'm' : null);
+  let vals = key ? [...new Set([...HTML.matchAll(new RegExp('data-' + key + '="([^"]+)"', 'g'))].map(m => m[1]))] : [];
+  if (!vals.length) vals = ['', '', ''];
+  return vals.map(v => {
+    const store = { dataset: key ? { [key]: v } : {} };
+    return new Proxy(any('el'), {
+      get(t, k) { return k === 'dataset' ? store.dataset : k === 'onclick' ? store.onclick : t[k]; },
+      set(t, k, val) { if (k === 'onclick') { store.onclick = val; if (key === 't') buttons[v] = store; } return true; },
+    });
+  });
+}
+
+const missing = [];
+const sandbox = {
+  console: { log() {}, warn() {}, error() {} },
+  L: any('L'),
+  document: new Proxy({}, {
+    get(t, k) {
+      if (k === 'querySelectorAll') return elementsFor;
+      if (k === 'querySelector' || k === 'getElementById' || k === 'createElement') return () => any('el');
+      if (k === 'body' || k === 'documentElement' || k === 'head') return any('el');
+      if (k === 'addEventListener' || k === 'removeEventListener') return () => {};
+      if (k === 'readyState') return 'complete';
+      if (typeof k === 'symbol') return undefined;
+      return () => any('el');
+    }, set() { return true; },
+  }),
+  navigator: { userAgent: 'node', language: 'en' },
+  location: { href: 'https://x.invalid/sunshine/', search: '', hash: '' },
+  devicePixelRatio: 1,
+  requestAnimationFrame: (f) => { try { f(); } catch (e) {} return 0; },
+  cancelAnimationFrame: () => {}, setTimeout: () => 0, clearTimeout: () => {},
+  setInterval: () => 0, clearInterval: () => {},
+  matchMedia: () => ({ matches: false, addEventListener() {}, addListener() {} }),
+  fetch: async (u) => {
+    const p = path.join(ROOT, u);
+    if (!fs.existsSync(p)) { missing.push(u); throw new Error('404 ' + u); }
+    const buf = fs.readFileSync(p);
+    return { ok: true, text: async () => buf.toString('utf8'), json: async () => JSON.parse(buf.toString('utf8')) };
+  },
+  atob: (s) => Buffer.from(s, 'base64').toString('binary'),
+  btoa: (s) => Buffer.from(s, 'binary').toString('base64'),
+  Blob, Response, DecompressionStream, TextDecoder, URL, URLSearchParams,
+  localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
+  Image: function () { return any('el'); },
+};
+sandbox.window = sandbox; sandbox.globalThis = sandbox;
+vm.createContext(sandbox);
+process.on('unhandledRejection', () => {});
+
+// surface whatever ensureTempLoaded swallows, which is otherwise only ever
+// shown to the user as a readout string
+let loaderError = null;
+sandbox.__loaderError = (e) => { loaderError = (e && e.stack ? e.stack.split('\n')[0] : String(e)); };
+const patched = src.replace('tempLoading=null; // retry on next temperature click',
+                            '__loaderError(e); tempLoading=null;');
+if (patched === src) { console.error('could not hook the loader catch; the source moved'); process.exit(1); }
+
+try { vm.runInContext(patched, sandbox, { filename: 'index.html', timeout: 30000 }); }
+catch (e) { console.error('top level threw:', e.constructor.name + ':', e.message); process.exit(1); }
+
+(async () => {
+  let bad = 0;
+  const keys = Object.keys(buttons);
+  const want = [...new Set([...HTML.matchAll(/data-t="([^"]+)"/g)].map(m => m[1]))];
+  for (const k of want) {
+    if (!buttons[k] || !buttons[k].onclick) { console.error(`${k}: button has no handler`); bad++; }
+  }
+  if (keys.length) { try { buttons[keys[0]].onclick(); } catch (e) {} }
+  await new Promise(r => setTimeout(r, 6000));
+
+  if (missing.length) { console.error('missing data files:', [...new Set(missing)].join(', ')); bad++; }
+
+  const st = vm.runInContext(`(() => {
+    if (!TEMP_DATA) return null;
+    const plane = TEMP_ROWS * TEMP_COLS;
+    const at = (la, lo, p) => TEMP_DATA.bio[p*plane + Math.floor((90-la)/0.25)*TEMP_COLS + Math.floor((lo+180)/0.25)] / 10;
+    return { planes: TEMP_DATA.planes.length, bio: TEMP_DATA.bio.length,
+             s0: TEMP_DATA.boundary.s0.length,
+             funchal: [at(32.65,-16.91,0), at(32.65,-16.91,1)],
+             layers: Object.keys(TEMP) };
+  })()`, sandbox);
+
+  if (!st) {
+    // the loader assigns TEMP_DATA before it touches Leaflet, so if the data
+    // is absent the throw happened during fetch or decode and is real
+    console.error('TEMP_DATA never populated' + (loaderError ? '; ensureTempLoaded threw: ' + loaderError : ''));
+    process.exit(1);
+  }
+  // A throw after the data landed is scheduleTemp hitting the Leaflet stub,
+  // which this harness cannot provide. Reported, not failed.
+  if (loaderError) console.log('note: after the data loaded, drawing threw on the Leaflet stub —', loaderError);
+  const expectPlanes = 4 * 720 * 1440, expectBio = 2 * 720 * 1440;
+  if (st.planes !== expectPlanes) { console.error(`planes ${st.planes}, expected ${expectPlanes}`); bad++; }
+  if (st.bio !== expectBio) { console.error(`bio ${st.bio}, expected ${expectBio}`); bad++; }
+  if (!st.s0) { console.error('boundary_S0 empty'); bad++; }
+  // Funchal is the site several thresholds bind at, so a wrong plane order or
+  // scale shows up here immediately
+  const [dr, wq] = st.funchal;
+  if (!(dr > 4 && dr < 7) || !(wq > 19 && wq < 22)) {
+    console.error(`Funchal reads diurnal ${dr}, warmest-quarter ${wq}; expected ~5.2 and ~20.5`); bad++;
+  }
+  for (const k of want) if (!st.layers.includes(k)) { console.error(`button ${k} has no TEMP entry`); bad++; }
+
+  if (bad) { console.error(`\nFAIL: ${bad} problem(s) in the coconut layer path.`); process.exit(1); }
+  console.log(`OK: ${want.length} layer buttons wired, data loaded ` +
+              `(planes ${st.planes}, bio ${st.bio}, boundary ${st.s0} parts), Funchal ${dr}/${wq} °C.`);
+})();
