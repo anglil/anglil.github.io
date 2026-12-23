@@ -143,6 +143,21 @@ catch (e) { console.error('top level threw:', e.constructor.name + ':', e.messag
              // open Atlantic: WorldClim has no data here, and the criterion
              // must stay inert or the false southward indent comes back
              oceanLand: raw(33.0,-20.0,1),
+             // The page recomputes S itself for the tint and the hover
+             // verdict, so it can drift from the line the builder drew.
+             // Score the page's own rule at four sites that pin the sliding
+             // coldest-month floor from both sides.
+             verdicts: [[23.35,116.68,'Shantou',1],[25.03,121.57,'Taipei',1],
+                        [36.94,-25.14,'Vila do Porto',0],[30.43,-9.60,'Agadir',0]]
+               .map(([la,lo,nm,want]) => {
+                 const k = Math.floor((90-la)/0.25)*TEMP_COLS + Math.floor((lo+180)/0.25);
+                 const P = TEMP_DATA.planes, B = TEMP_DATA.bio;
+                 const l1=P[k]/10, l2=P[plane+k]/10, l3=P[2*plane+k]/10;
+                 const land=B[plane+k]>0, wqn=B[2*plane+k]/10;
+                 let S=Math.min(l1-CRIT.l1, l2-l2floor(wqn,land), l3-CRIT.l3);
+                 if(land) S=Math.min(S, wqn-CRIT.wqn);
+                 return { nm, want, got: (S>=0 && land) ? 1 : 0, S: Math.round(S*100)/100 };
+               }),
              layers: Object.keys(TEMP) };
   })()`, sandbox);
 
@@ -167,20 +182,39 @@ catch (e) { console.error('top level threw:', e.constructor.name + ':', e.messag
     console.error(`Funchal night minimum ${st.funchalNight}; expected ~17.7`); bad++;
   }
   if (!st.pockets) { console.error('no excluded-pocket rings parsed from the boundary'); bad++; }
+  for (const v of st.verdicts || []) {
+    if (v.got !== v.want) {
+      console.error(`page rule puts ${v.nm} ${v.got ? 'in' : 'out'} (S=${v.S}); ` +
+                    `expected ${v.want ? 'in' : 'out'}`); bad++;
+    }
+  }
   // The page hard-codes the thresholds in three places (the viability tint,
   // the hover verdict and the layer legend) while the boundary file carries
   // the ones it was built with. A patch that updates one and not the others
   // ships a line that disagrees with the readout, so compare them.
   const builtWith = st.criteria || {};
-  const pageThr = {
-    L1: /l1-(\d+(?:\.\d+)?)/.exec(HTML), L2: /l2-(\d+(?:\.\d+)?)/.exec(HTML),
-    L3: /l3-(\d+(?:\.\d+)?)/.exec(HTML), WQN: /wqn-(\d+(?:\.\d+)?)/.exec(HTML),
-  };
+  // The page keeps the rule in one CRIT literal that the tint, the hover
+  // verdict and the legends all read; parse it and compare against the
+  // criteria the boundary file was built with.
+  const critSrc = /const CRIT=\{([^}]*)\}/.exec(HTML);
+  const pageThr = {};
+  if (!critSrc) {
+    console.error('page has no CRIT literal to check thresholds against'); bad++;
+  } else {
+    for (const pair of critSrc[1].split(',')) {
+      const m = /^\s*(\w+)\s*:\s*(-?\d+(?:\.\d+)?)\s*$/.exec(pair);
+      if (m) pageThr[m[1].toUpperCase()] = parseFloat(m[2]);
+    }
+  }
   for (const k of Object.keys(builtWith)) {
-    const m = pageThr[k];
-    if (!m) { console.error(`page has no threshold for ${k}`); bad++; continue; }
-    if (Math.abs(parseFloat(m[1]) - builtWith[k]) > 1e-9) {
-      console.error(`threshold ${k}: page uses ${m[1]}, boundary file was built with ${builtWith[k]}`); bad++;
+    if (!(k in pageThr)) { console.error(`page CRIT has no entry for ${k}`); bad++; continue; }
+    if (Math.abs(pageThr[k] - builtWith[k]) > 1e-9) {
+      console.error(`threshold ${k}: page uses ${pageThr[k]}, boundary file was built with ${builtWith[k]}`); bad++;
+    }
+  }
+  for (const k of Object.keys(pageThr)) {
+    if (!(k in builtWith)) {
+      console.error(`page CRIT has ${k} but the boundary file does not; the line may not use it`); bad++;
     }
   }
   if (st.oceanLand !== 0) {

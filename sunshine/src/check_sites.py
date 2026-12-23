@@ -25,7 +25,8 @@ from build_coconut_boundary import load_planes, load_scaled, margin_field, THRES
 # (name, lat, lon). Coconut palms established and persisting.
 COCONUT = [
     ("Haikou", 20.04, 110.32), ("Zhanjiang", 21.27, 110.36), ("Beihai", 21.48, 109.12),
-    ("Hong Kong", 22.32, 114.17), ("Jinghong", 22.00, 100.80), ("Yonaguni", 24.45, 123.00),
+    ("Hong Kong", 22.32, 114.17), ("Shantou", 23.35, 116.68),
+    ("Jinghong", 22.00, 100.80), ("Yonaguni", 24.45, 123.00),
     ("Hualien", 23.98, 121.60), ("Taitung", 22.76, 121.14), ("Taipei", 25.03, 121.57),
     ("Chennai", 13.08, 80.27), ("Kochi", 9.93, 76.27), ("Mumbai", 19.08, 72.88),
     ("Colombo", 6.93, 79.86), ("Yangon", 16.87, 96.20), ("Manila", 14.60, 120.98),

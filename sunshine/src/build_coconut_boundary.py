@@ -9,7 +9,7 @@ Input   sunshine/coconut_temp_025_v3.b64   gzip+base64, 4 varint planes
          L3 annual mean, L4 winter warmth+light], Int16 tenths of degC,
         720x1440 on a 0.25 deg grid, row 0 = 90N, col 0 = 180W.
 
-Output  sunshine/coconut_boundary_v10.geojson.gz.b64
+Output  sunshine/coconut_boundary_v11.geojson.gz.b64
         two MultiLineString features: boundary_S0, and boundary_S0_pockets
         for closed rings whose interior fails a criterion.
 
@@ -164,7 +164,8 @@ ROWS, COLS = 720, 1440
 RES = 0.25
 SIMPLIFY_TOL = 0.012        # deg; max distance the drawn line may leave the contour
 
-THRESHOLDS = {"L1": 1.2, "L2": 15.0, "L3": 18.0, "WQN": 16.2}
+THRESHOLDS = {"L1": 1.2, "L2": 15.0, "L3": 18.0, "WQN": 16.2,
+              "WQ0": 20.0, "WREL": 0.10}
 NO_CONSTRAINT = 99.0   # margin used where a land-only criterion does not apply
 
 
@@ -207,10 +208,39 @@ def margin_field(planes, bio):
     land = onland > 0.5
     return np.minimum.reduce([
         l1 - THRESHOLDS["L1"],
-        l2 - THRESHOLDS["L2"],
+        l2 - l2_floor(wqn, land),
         l3 - THRESHOLDS["L3"],
         np.where(land, wqn - THRESHOLDS["WQN"], NO_CONSTRAINT),
     ])
+
+
+def l2_floor(wqn, land):
+    """Coldest-month floor, relaxed by growing-season night warmth.
+
+    A flat 15.0 floor cannot be right for both halves of the margin. Shantou
+    (14.7) and Taipei (14.8) carry coconut palms; Vila do Porto (14.8) and
+    Agadir (14.7) do not, and no threshold on the other three axes separates
+    them -- Funchal pins L3 at 18.1 and Brasilia pins WQn at 16.3, so neither
+    can be raised, and the warmest-quarter mean interleaves the two groups
+    (Funchal 20.5 < Vila do Porto 21.4 < Brasilia 21.7, Agadir = Lima = 22.4).
+
+    What does separate them is that the first pair have tropical growing
+    seasons and the second pair do not: nights of 23-25 C against 18 C. Cool
+    weather is a drawdown on reserves, and a long hot growing season refills
+    them, so the same January mean is survivable in Shantou and not in the
+    Azores. The floor therefore slides: every degree of warmest-quarter night
+    warmth above WQ0 buys WREL degrees of winter tolerance.
+
+    Relief applies on land only, since wqn is land-only; over water the floor
+    stays flat at 15.0, which leaves the offshore line where it was.
+
+    (WQ0, WREL) = (20.0, 0.10) sits in the middle of the clean region: every
+    pair from (20, 0.064) to (20, 0.15) keeps all 53 coconut sites and
+    excludes all 32 non-coconut ones. Tightest survivor is Alexandria, out by
+    0.17; Riyadh is held out by the freeze minimum, not by this floor.
+    """
+    return THRESHOLDS["L2"] - THRESHOLDS["WREL"] * np.maximum(
+        0.0, wqn - THRESHOLDS["WQ0"]) * land
 
 
 def contours_lonlat(field, level=0.0, pad=16):
@@ -363,7 +393,9 @@ def main():
         "type": "FeatureCollection",
         "properties": {
             "criteria": THRESHOLDS,
-            "rule": "S = min(L1-1.2, L2-15.0, L3-18.0, WQn-16.2; the last on land only); viable where S >= 0",
+            "rule": ("S = min(L1-1.2, L2-L2floor, L3-18.0, WQn-16.2; the last on land only); "
+                     "L2floor = 15.0 - 0.10*max(0, WQn-20.0) on land, 15.0 over water; "
+                     "viable where S >= 0"),
             "simplify_tolerance_deg": SIMPLIFY_TOL,
             "note": "Single decisive line. No uncertainty band.",
         },
@@ -380,7 +412,7 @@ def main():
         }],
     }
     blob = gzip.compress(json.dumps(gj, separators=(",", ":")).encode(), 9)
-    out = os.path.join(SUNSHINE, "coconut_boundary_v10.geojson.gz.b64")
+    out = os.path.join(SUNSHINE, "coconut_boundary_v11.geojson.gz.b64")
     with open(out, "w") as f:
         f.write(base64.b64encode(blob).decode())
     print(f"wrote {out} ({os.path.getsize(out)/1e3:.0f} kB base64)")
