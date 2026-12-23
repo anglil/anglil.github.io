@@ -33,8 +33,6 @@ title: Angli Liu
 
     <hr>
 
-    <h2>Experiments</h2>
-
     <ul class="experiments">
       <li><a href="/sunshine/">World Sunshine</a></li>
       <li><a href="/creator-predictor/">Creator Predictor</a></li>
@@ -92,14 +90,6 @@ title: Angli Liu
     font-size: 2.35em;
     margin: 0 0 0.15em 0;
     color: #000;
-  }
-
-  h2 {
-    font-family: Georgia, "Times New Roman", Times, serif;
-    font-weight: normal;
-    font-size: 14px;
-    margin: 0 0 1em 0;
-    color: #444;
   }
 
   p {
