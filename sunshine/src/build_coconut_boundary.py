@@ -41,22 +41,29 @@ nor humidity is a criterion.
                     excluded equable oceanic climates where coconuts do grow
                     -- the Canaries, Madeira, Bermuda and coastal Peru, all of
                     which have a tiny annual swing and never freeze.
-  WQn >= 17.5 degC  warmest-quarter mean daily MINIMUM, same land masking.
-                    How cold it gets at night in the growing season. This is
-                    what separates an equable coast from a tropical highland:
-                    Funchal 17.7, Lima 18.9, La Paz 21.6, Hualien 23.7,
-                    Yonaguni 25.6 against Dalat 15.2, Kunming 15.0, Nairobi
-                    14.4, Bogota 8.4. The gap between the lowest coconut site
-                    and the highest non-coconut one is 2.5 degC. Applied
-                    only where WorldClim has land data.
+  WQn >= 16.2 degC  warmest-quarter mean daily MINIMUM, applied only where
+                    WorldClim has land data. How cold it gets at night in the
+                    growing season. This is what separates an equable coast
+                    from a tropical highland and from a cold-current desert
+                    coast: Brasilia 16.3, Funchal 17.7, Trujillo 17.9, Lima
+                    18.9, La Paz 21.6, Hualien 23.7, Yonaguni 25.6 against
+                    Swakopmund 16.0, Walvis Bay 15.6, Antofagasta 15.8, Dalat
+                    15.2, Kunming 15.0, Iquique 14.5, Nairobi 14.4, Bogota
+                    8.4.
 
-                    A warmest-quarter MEAN floor of 20.0 degC was carried
-                    alongside this for one revision and has been dropped: it
-                    is uniquely decisive on 0 cells globally, and removing it
-                    changes the classification of 0 of 1,036,800 cells. Night
-                    minimum subsumes it, since a cell cool enough to fail the
-                    mean floor fails the night floor first unless its diurnal
-                    range is under 5 degC.
+                    The floor sits in a 0.3 degC window and that is worth
+                    stating plainly. Brasilia grows coconuts and reads 16.3;
+                    Swakopmund on the Namib coast does not and reads 16.0.
+                    The two are within 0.3 degC on this axis, within 0.1 on
+                    warmest-quarter mean, and Brasilia leads on coldest month
+                    (19.1 vs 16.2) and annual mean (22.2 vs 18.9) -- but
+                    those floors are pinned at 15.0 by Beihai and 18.1 by
+                    Funchal, so neither can do the separating. Night minimum
+                    is the only axis left, and 16.2 is the only value that
+                    admits Brasilia while excluding Swakopmund. At 16.0
+                    Swakopmund returns. A 0.2 degC margin is thin, and the
+                    classification of the Namib coast should be read as
+                    marginal rather than settled.
 
 What was removed, and why.
 
@@ -136,7 +143,7 @@ ROWS, COLS = 720, 1440
 RES = 0.25
 VERTEX_SMOOTH = 2           # cartographic only; see smooth_polyline below
 
-THRESHOLDS = {"L1": 3.5, "L2": 15.0, "L3": 18.0, "WQN": 17.5}
+THRESHOLDS = {"L1": 3.5, "L2": 15.0, "L3": 18.0, "WQN": 16.2}
 NO_CONSTRAINT = 99.0   # margin used where a land-only criterion does not apply
 
 
@@ -347,7 +354,7 @@ def main():
         "type": "FeatureCollection",
         "properties": {
             "criteria": THRESHOLDS,
-            "rule": "S = min(L1-3.5, L2-15.0, L3-18.0, WQn-17.5; the last on land only); viable where S >= 0",
+            "rule": "S = min(L1-3.5, L2-15.0, L3-18.0, WQn-16.2; the last on land only); viable where S >= 0",
             "vertex_smoothing_passes": VERTEX_SMOOTH,
             "note": "Single decisive line. No uncertainty band.",
         },

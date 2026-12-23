@@ -139,6 +139,7 @@ catch (e) { console.error('top level threw:', e.constructor.name + ':', e.messag
              funchalWQ: raw(32.65,-16.91,0) / 10, funchalLand: raw(32.65,-16.91,1),
              funchalNight: raw(32.65,-16.91,2) / 10,
              pockets: TEMP_DATA.boundary.pockets.length,
+             criteria: TEMP_DATA.boundary.criteria || null,
              // open Atlantic: WorldClim has no data here, and the criterion
              // must stay inert or the false southward indent comes back
              oceanLand: raw(33.0,-20.0,1),
@@ -166,6 +167,22 @@ catch (e) { console.error('top level threw:', e.constructor.name + ':', e.messag
     console.error(`Funchal night minimum ${st.funchalNight}; expected ~17.7`); bad++;
   }
   if (!st.pockets) { console.error('no excluded-pocket rings parsed from the boundary'); bad++; }
+  // The page hard-codes the thresholds in three places (the viability tint,
+  // the hover verdict and the layer legend) while the boundary file carries
+  // the ones it was built with. A patch that updates one and not the others
+  // ships a line that disagrees with the readout, so compare them.
+  const builtWith = st.criteria || {};
+  const pageThr = {
+    L1: /l1-(\d+(?:\.\d+)?)/.exec(HTML), L2: /l2-(\d+(?:\.\d+)?)/.exec(HTML),
+    L3: /l3-(\d+(?:\.\d+)?)/.exec(HTML), WQN: /wqn-(\d+(?:\.\d+)?)/.exec(HTML),
+  };
+  for (const k of Object.keys(builtWith)) {
+    const m = pageThr[k];
+    if (!m) { console.error(`page has no threshold for ${k}`); bad++; continue; }
+    if (Math.abs(parseFloat(m[1]) - builtWith[k]) > 1e-9) {
+      console.error(`threshold ${k}: page uses ${m[1]}, boundary file was built with ${builtWith[k]}`); bad++;
+    }
+  }
   if (st.oceanLand !== 0) {
     console.error(`mid-Atlantic land mask ${st.oceanLand}, expected 0; the ` +
                   `warmest-quarter criterion would bind over open water again`); bad++;
