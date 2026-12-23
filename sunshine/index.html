@@ -550,6 +550,9 @@ document.querySelectorAll('#metric button').forEach(b=>{
     b.classList.add('on');syncTempUI();redraw();};
 });
 document.querySelectorAll('#tempMetric button').forEach(b=>{
+  // every layer button must resolve to a TEMP entry; a button whose key is
+  // missing would otherwise fail silently and draw nothing
+  if(!TEMP[b.dataset.t])console.error('no TEMP definition for layer',b.dataset.t);
   b.onclick=()=>{tempLayer=b.dataset.t;
     document.querySelectorAll('#metric button').forEach(x=>x.classList.remove('on'));
     document.querySelectorAll('#tempMetric button').forEach(x=>x.classList.remove('on'));
@@ -1410,6 +1413,19 @@ const TEMP={
            'floor drops to 18 °C to admit equable oceanic climates, this is '+
            'what still requires a real summer. Binds at Funchal (20.5) and '+
            'removes Dalat (19.9).'},
+ tL3:{idx:2,title:'Coconut: annual mean °C · 1991–2020',
+      lo:0,hi:30,thr:18,band:null,
+      ticks:[0,10,15,18,22,26,30],
+      note:'Needs ≥ <b>18 °C</b>, a heat-sum floor — lowered from 22 °C. '+
+           'Once the coldest month clears 15 °C, a low annual mean means '+
+           'cool summers, not cold winters: growth slows, nothing dies. '+
+           'At 22 °C this layer was double-counting winter cold and excluding '+
+           'the Canaries, Madeira, Bermuda and coastal Peru, which have a '+
+           'tiny annual swing (1.4–4.1 °C between coldest month and annual '+
+           'mean) and never freeze. Ocean-moderated '+
+           'coasts with mild winters but cool years (Channel Islands, '+
+           'Tijuana/San Diego, Cape Town) fail here. '+
+           'Dark-green line = combined boundary (all six criteria met).'}
 };
 // position on the colour ramp. d.invert flips it for layers where a lower
 // value is the favourable one (diurnal range), so warm colours always mean
