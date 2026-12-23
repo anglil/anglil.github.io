@@ -50,11 +50,31 @@ def _halve_3to2(a, axis):
     return np.moveaxis(out, 0, axis)
 
 
-def regrid(arr, fill):
-    """10 arc-min -> 0.25 deg, area-weighted and exact (3:2 per axis)."""
+def regrid_landmean(arr):
+    """10 arc-min -> 0.25 deg using only valid (land) pixels in each cell.
+
+    Filling nodata with a constant before aggregating drags every coastal
+    cell toward that constant -- it put Broome's warmest quarter at 19.2 degC
+    and Tenerife's at 15.8 degC, which is where all the sites of interest
+    live. Aggregate numerator and count separately instead, then divide.
+    """
     assert arr.shape == (1080, 2160), arr.shape
-    a = np.where(np.isnan(arr), fill, arr)
-    return _halve_3to2(_halve_3to2(a, 0), 1)
+    valid = ~np.isnan(arr)
+    num = _halve_3to2(_halve_3to2(np.where(valid, arr, 0.0), 0), 1)
+    den = _halve_3to2(_halve_3to2(valid.astype(np.float64), 0), 1)
+    return np.where(den > 1e-9, num / np.maximum(den, 1e-9), np.nan)
+
+
+def fill_from_nearest_land(grid):
+    """Give all-ocean cells their nearest land value, so the contour behaves
+    at coastlines instead of stepping onto a sentinel."""
+    from scipy import ndimage
+    bad = np.isnan(grid)
+    if not bad.any():
+        return grid
+    idx = ndimage.distance_transform_edt(bad, return_distances=False,
+                                         return_indices=True)
+    return grid[tuple(idx)]
 
 
 def encode_planes(planes):
@@ -97,11 +117,7 @@ def main():
                 arr = src.read(1).astype(np.float64)
                 if src.nodata is not None:
                     arr = np.where(arr == src.nodata, np.nan, arr)
-            # ocean fill: diurnal range over sea is small, warmest quarter
-            # is irrelevant there; use the global land median so ocean never
-            # drives a land decision at the coast
-            fill = float(np.nanmedian(arr))
-            g = regrid(arr, fill)
+            g = fill_from_nearest_land(regrid_landmean(arr))
             print(f"    regridded min {np.nanmin(g):.1f} max {np.nanmax(g):.1f}", flush=True)
             grids.append(g * 10.0)   # tenths of degC
 
