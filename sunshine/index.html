@@ -1415,7 +1415,7 @@ map.on('mousemove click',e=>{
 //     unchanged, L1 native ~0.70deg on-grid)
 //  coconut_deep_bay_v1.b64    Bay-only modelled 2.5' L2/L3 subset
 //    (51x93, latTop 38.95833, lonLeft -125.0) + land bitmask
-//  coconut_boundary_v9.geojson.gz.b64  decisive line, no band; two features,
+//  coconut_boundary_v10.geojson.gz.b64  decisive line, no band; two features,
 //    boundary_S0 and boundary_S0_pockets (closed rings whose interior fails):
 //    S=min(L1-3.5,L2cap-15,L3-18,WQn-17.5; the last where land) sigma1.0
 //  coconut_bio_025_v3.b64  three planes, same grid/format:
@@ -1590,7 +1590,7 @@ async function ensureTempLoaded(){
     const [natBuf,deepBuf,bndBuf,bioBuf]=await Promise.all([
       fetchGzB64('coconut_temp_025_v3.b64'),
       fetchGzB64('coconut_deep_bay_v1.b64'),
-      fetchGzB64('coconut_boundary_v9.geojson.gz.b64'),
+      fetchGzB64('coconut_boundary_v10.geojson.gz.b64'),
       fetchGzB64('coconut_bio_025_v3.b64')]);
     const planes=new Int16Array(4*TEMP_ROWS*TEMP_COLS);
     let pos=0;

@@ -9,7 +9,7 @@ Input   sunshine/coconut_temp_025_v3.b64   gzip+base64, 4 varint planes
          L3 annual mean, L4 winter warmth+light], Int16 tenths of degC,
         720x1440 on a 0.25 deg grid, row 0 = 90N, col 0 = 180W.
 
-Output  sunshine/coconut_boundary_v9.geojson.gz.b64
+Output  sunshine/coconut_boundary_v10.geojson.gz.b64
         two MultiLineString features: boundary_S0, and boundary_S0_pockets
         for closed rings whose interior fails a criterion.
 
@@ -134,7 +134,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SUNSHINE = os.path.dirname(HERE)
 ROWS, COLS = 720, 1440
 RES = 0.25
-SMOOTH_SIGMA = 1.0          # cartographic only; does not widen into a band
+VERTEX_SMOOTH = 2           # cartographic only; see smooth_polyline below
 
 THRESHOLDS = {"L1": 3.5, "L2": 15.0, "L3": 18.0, "WQN": 17.5}
 NO_CONSTRAINT = 99.0   # margin used where a land-only criterion does not apply
@@ -262,6 +262,63 @@ def split_rings(lines, S):
     return outer, pockets
 
 
+def smooth_polyline(line, passes=None):
+    """Chaikin-style corner rounding on the vertices of one polyline.
+
+    Purely cartographic: it rounds the staircase that marching squares leaves
+    on a 0.25 deg grid without touching which cells are inside, because it
+    only ever moves a vertex within the span of its own neighbours.
+    """
+    passes = VERTEX_SMOOTH if passes is None else passes
+    a = np.asarray(line, dtype=float)
+    if len(a) < 4:
+        return [[round(float(x), 4), round(float(y), 4)] for x, y in a]
+    closed = float(np.hypot(*(a[0] - a[-1]))) < 1e-9
+    for _ in range(passes):
+        if len(a) < 4:
+            break
+        mid = 0.5 * (a[:-1] + a[1:])
+        inner = 0.25 * a[:-2] + 0.5 * a[1:-1] + 0.25 * a[2:]
+        out = np.empty((len(mid) + len(inner), 2))
+        out[0::2] = mid
+        out[1::2] = inner[: len(mid) - 1] if len(inner) >= len(mid) else inner
+        a = np.vstack([a[:1], out[: 2 * len(inner) + 1], a[-1:]])
+        if closed:
+            a[-1] = a[0]
+    return simplify(a)
+
+
+def simplify(a, tol=0.012):
+    """Douglas-Peucker, iterative. Chaikin roughly quadruples the vertex count
+    and most of that is redundant at display scale; this removes it without
+    moving the line more than tol degrees (about 1.3 km)."""
+    a = np.asarray(a, dtype=float)
+    if len(a) < 3:
+        return [[round(float(x), 4), round(float(y), 4)] for x, y in a]
+    keep = np.zeros(len(a), bool)
+    keep[0] = keep[-1] = True
+    stack = [(0, len(a) - 1)]
+    while stack:
+        i, j = stack.pop()
+        if j <= i + 1:
+            continue
+        seg = a[j] - a[i]
+        L = float(np.hypot(*seg))
+        if L < 1e-12:
+            d = np.hypot(*(a[i + 1:j] - a[i]).T)
+        else:
+            v = a[i + 1:j] - a[i]
+            # 2-D cross product; np.cross dropped 2-D vectors in numpy 2
+            d = np.abs(seg[0] * v[:, 1] - seg[1] * v[:, 0]) / L
+        k = int(np.argmax(d))
+        if d[k] > tol:
+            keep[i + 1 + k] = True
+            stack.append((i, i + 1 + k))
+            stack.append((i + 1 + k, j))
+    out = a[keep]
+    return [[round(float(x), 4), round(float(y), 4)] for x, y in out]
+
+
 def main():
     src = os.path.join(SUNSHINE, "coconut_temp_025_v3.b64")
     planes = load_planes(src)
@@ -272,7 +329,15 @@ def main():
     viable = S >= 0
     print(f"viable cells: {viable.sum():,} / {viable.size:,} ({viable.mean():.2%})")
 
-    lines = contours_lonlat(gaussian_filter(S, SMOOTH_SIGMA))
+    # Contour the classification itself, never a blurred copy of it. Blurring
+    # the field before contouring biases the line against narrow viable strips
+    # that run alongside steeply negative terrain: Peru's coastal desert is two
+    # or three cells wide with the Andes at -18 just inland, so a sigma-1 blur
+    # dragged Lima from +0.40 to -0.34 and drew the line out at sea, while the
+    # hover verdict and the tint -- both computed from the real field -- still
+    # said viable. The line is smoothed afterwards instead, along its own
+    # vertices, which cannot move a cell from one side to the other.
+    lines = [smooth_polyline(l) for l in contours_lonlat(S)]
     outer, pockets = split_rings(lines, S)
     pts = sum(len(line) for line in lines)
     print(f"boundary: {len(lines)} polylines, {pts:,} vertices "
@@ -283,7 +348,7 @@ def main():
         "properties": {
             "criteria": THRESHOLDS,
             "rule": "S = min(L1-3.5, L2-15.0, L3-18.0, WQn-17.5; the last on land only); viable where S >= 0",
-            "smoothing_sigma_cells": SMOOTH_SIGMA,
+            "vertex_smoothing_passes": VERTEX_SMOOTH,
             "note": "Single decisive line. No uncertainty band.",
         },
         "features": [{
@@ -299,7 +364,7 @@ def main():
         }],
     }
     blob = gzip.compress(json.dumps(gj, separators=(",", ":")).encode(), 9)
-    out = os.path.join(SUNSHINE, "coconut_boundary_v9.geojson.gz.b64")
+    out = os.path.join(SUNSHINE, "coconut_boundary_v10.geojson.gz.b64")
     with open(out, "w") as f:
         f.write(base64.b64encode(blob).decode())
     print(f"wrote {out} ({os.path.getsize(out)/1e3:.0f} kB base64)")
