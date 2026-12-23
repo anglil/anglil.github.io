@@ -66,7 +66,7 @@
        the Bay Area. Hover or tap anywhere — the readout names the
        layer and resolution; they are <i>not</i> the same instrument.
        Temperature layers below show the coconut-palm climate
-       (water excluded); the dark-green line is a single decisive
+       (water assumed available); the dark-green line is a single decisive
        boundary — viable inside, not viable outside.</p>
     <div class="lbl">View</div>
     <div class="btns" id="view">
@@ -302,7 +302,9 @@
        Survival ≠ fruiting.</p>
     <p><b>Boundary.</b> Where coconuts are self-sustaining in the wild —
        not bare survival, and not a planting recommendation.
-       Water/rainfall excluded. One decisive line, no uncertainty band:
+       This is a thermal and light envelope: adequate water is
+       <i>assumed</i>, whether from rainfall, groundwater or irrigation.
+       One decisive line, no uncertainty band:
        a point is viable when <i>all four</i> hold —
        rare-freeze minimum ≥&nbsp;+2&nbsp;°C <i>and</i>
        land-capped coldest-month mean ≥&nbsp;18&nbsp;°C <i>and</i>
@@ -317,10 +319,16 @@
        8&nbsp;206, winter warmth+light on 2&nbsp;917 and rare-freeze minimum
        on 357 — the last is nearly redundant globally but sits almost
        entirely on the Gulf coast and in subtropical South America, which is
-       precisely the margin this map is asked about. Rainfall is omitted
-       deliberately: it is a real constraint for coconuts, but this dataset
-       carries no precipitation field, and the places that motivated the
-       recalibration fail on winter cold before they fail on water.</p>
+       precisely the margin this map is asked about.</p>
+    <p><b>Water is assumed, not tested.</b> Precipitation is deliberately
+       not a criterion. A coconut needs roughly 1500&nbsp;mm a year, but
+       water is the one requirement that can be supplied locally, so the
+       question this line answers is whether the <i>climate</i> permits a
+       coconut given water — not whether rain alone delivers it. A dry
+       cell inside the line means irrigate; a cell outside cannot be fixed
+       by watering. This is why Mexicali is excluded for its 0.1&nbsp;°C
+       freeze minimum and 14.2&nbsp;°C coldest month rather than for being
+       a desert: on water alone it would qualify.</p>
     <p><b>Calibration.</b> Thresholds are set against observed limits rather
        than physiological optima, and checked qualitatively against
        <a href="https://palmtalk.org/" target="_blank">PalmTalk</a> field
@@ -1608,7 +1616,8 @@ function showTemp(lat,lon){
     `<b>Coconut: ${pass?'VIABLE':'NOT VIABLE'}</b> · margin ${S>=0?'+':''}${S.toFixed(2)}`+
     ` (${S>=0?'inside':'outside'} by the tightest criterion)`+
     `<br><i>${prov} S=min(L1−2, L2cap−18, L3−23, L4−30); viable where S ≥ 0. `+
-    `Self-sustaining-in-the-wild limit, water/rainfall excluded; `+
+    `Self-sustaining-in-the-wild limit; thermal and light envelope, `+
+    `adequate water assumed (rain, groundwater or irrigation); `+
     `winter-light term from ERA5 sunshine proxy 2020–2022.</i>`;
 }
 
