@@ -1046,7 +1046,16 @@ function showBay(i){
 // Tiles are 2deg, fetched by viewport, cached; exact cell footprints.
 let VARRES=null;               // index json
 const tileCache=new Map();     // key -> Uint8Array|null (null=loading/failed)
+// Keys the current frame actually drew. Eviction must never touch these:
+// dropping a visible tile makes it refetch, and until it lands the cell
+// falls through to the coarse layer underneath, so the patch visibly
+// changes colour and changes back. That was the periodic flicker.
+let tilesInView=new Set();
 const BETA={strict:0.8,clearish:0.8,sun:0.8,ghi:1.0}; // replaced from index if present
+// ~43 KB/tile native. A world viewport at a domain's minZoom can need
+// several hundred, so keep enough headroom that a full screen never
+// evicts part of itself.
+const TILE_CACHE_MAX=900;
 function varresDomains(){return VARRES?VARRES.domains:[];}
 async function loadVarresIndex(){
   try{
@@ -1064,6 +1073,19 @@ async function loadVarresIndex(){
   }catch(e){VARRES=null;}
 }
 function tileKey(d,tx,ty){return d.id+'/'+tx+'_'+ty;}
+// Map iterates in insertion order, so the oldest *loaded* entry comes
+// first. Skip anything on screen and anything still loading; a tile that
+// survives is re-inserted so it moves to the back, which turns the walk
+// into least-recently-used rather than first-in-first-out.
+function evictTiles(keep){
+  if(tileCache.size<=TILE_CACHE_MAX)return;
+  for(const k of [...tileCache.keys()]){
+    if(tileCache.size<=TILE_CACHE_MAX)break;
+    if(k===keep||tilesInView.has(k))continue;
+    if(tileCache.get(k)===null)continue;   // in flight
+    tileCache.delete(k);
+  }
+}
 async function fetchTile(d,tx,ty){
   const key=tileKey(d,tx,ty);
   if(tileCache.has(key))return;
@@ -1082,15 +1104,7 @@ async function fetchTile(d,tx,ty){
       for(let c=0;c<n;c++){acc=(acc+buf[base+c])&255;buf[base+c]=acc;}
     }
     tileCache.set(key,buf);
-    // Bound the cache (was unbounded): ~43 KB/tile native, so 320
-    // tiles is ~14 MB worst case; a viewport needs far fewer.
-    while(tileCache.size>320){
-      let evicted=false;
-      for(const k of tileCache.keys()){
-        if(k!==key&&tileCache.get(k)!==null){tileCache.delete(k);evicted=true;break;}
-      }
-      if(!evicted)break;
-    }
+    evictTiles(key);
   }catch(e){tileCache.set(key,false);}
   scheduleVarres();
 }
@@ -1211,6 +1225,7 @@ const VarresLayer=L.Layer.extend({
     const z=m.getZoom(),b=m.getBounds(),[lo,hi]=scale();
     // draw lowest precedence first so native overwrites downscaled
     const domains=[...varresDomains()].reverse();
+    const seen=new Set();   // tiles this frame needs; protected from eviction
     for(const d of domains){
       if(z<d.minZoom)continue;
       const tx0=Math.floor(b.getWest()/d.tileDeg),tx1=Math.floor(b.getEast()/d.tileDeg);
@@ -1218,7 +1233,9 @@ const VarresLayer=L.Layer.extend({
       for(let tx=tx0;tx<=tx1;tx++)for(let ty=ty0;ty<=ty1;ty++){
         const wrap=Math.round(360/d.tileDeg); const txn=((tx+wrap/2)%wrap+wrap)%wrap-wrap/2;
         if(!d.tileSet.has(txn+'_'+ty))continue;
-        const buf=tileCache.get(tileKey(d,txn,ty));
+        const tk=tileKey(d,txn,ty);
+        seen.add(tk);
+        const buf=tileCache.get(tk);
         if(!buf){fetchTile(d,txn,ty);continue;}
         const shift=(tx-txn)*d.tileDeg;
         // cell range intersecting viewport
@@ -1243,6 +1260,8 @@ const VarresLayer=L.Layer.extend({
         }
       }
     }
+    tilesInView=seen;
+    evictTiles(null);
   }
 });
 let varresLayer=null;
