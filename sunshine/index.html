@@ -466,6 +466,30 @@
        La&nbsp;Palma all pass; Baguio is wrongly admitted because its 1500 m
        massif is averaged with the coconut lowlands around it. Do not
        transfer these numbers to another dataset without recalibration.</p>
+    <p><b>The same cell size mixes land with sea.</b> A shoreline cell is
+       part water, so its reanalysis temperature is partly sea surface, and
+       on a radiative freeze night the sea is much the warmer of the two.
+       Measured against a water fraction rasterised from the 10&nbsp;m
+       coastline, a linear blend of each coastal cell's nearest pure-land
+       and pure-sea neighbours predicts its freeze minimum about twice as
+       well as treating the cell as land: r²&nbsp;0.94 on the Gulf and
+       northeast Mexican coast, 0.83 in southern Brazil, 0.79 in southeast
+       China, 0.74 in southeast Australia
+       (<code>src/check_coastal_mixing.py</code> recomputes all of this
+       from the shipped planes and coastline). The effect is real but not the
+       whole story — it saturates rather than scaling straight with water
+       fraction, so land-dominated coastal cells come out warmer than
+       mixing alone would make them, which is ordinary maritime moderation.
+       The practical consequence is that on cold-winter coasts the line runs
+       a little seaward of the true land limit: it reaches the Gulf shore
+       near 26.4°&nbsp;N and runs down the Tamaulipas shoreline, though
+       Matamoros itself, whose cell is entirely land, is excluded at
+       −1.60. This is not screened out, because the same property is what
+       lets small islands register at all — 14 of the 53 coconut sites sit
+       in cells more than half water, Yonaguni at 0.92, Key West 0.84,
+       Bermuda 0.76, Las Palmas 0.64 — against 4 of 33 non-coconut sites.
+       Removing water-dominated cells would delete the Keys, Bermuda, the
+       Canaries, Yonaguni and Hainan to tidy up a coastal fringe.</p>
     <p><b>What the sliding floor fixed.</b> A flat 15&nbsp;°C coldest-month
        floor could not be right for both halves of its own margin. Shantou
        (14.7) and Taipei (14.8) carry coconut palms; Vila do Porto in the
