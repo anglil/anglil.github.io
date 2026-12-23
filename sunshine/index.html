@@ -550,9 +550,6 @@ document.querySelectorAll('#metric button').forEach(b=>{
     b.classList.add('on');syncTempUI();redraw();};
 });
 document.querySelectorAll('#tempMetric button').forEach(b=>{
-  // every layer button must resolve to a TEMP entry; a button whose key is
-  // missing would otherwise fail silently and draw nothing
-  if(!TEMP[b.dataset.t])console.error('no TEMP definition for layer',b.dataset.t);
   b.onclick=()=>{tempLayer=b.dataset.t;
     document.querySelectorAll('#metric button').forEach(x=>x.classList.remove('on'));
     document.querySelectorAll('#tempMetric button').forEach(x=>x.classList.remove('on'));
@@ -1446,6 +1443,12 @@ const TEMP={
            'Tijuana/San Diego, Cape Town) fail here. '+
            'Dark-green line = combined boundary (all six criteria met).'}
 };
+// Every layer button must resolve to a TEMP entry; a button whose key is
+// missing draws nothing and fails silently. This runs here, after the
+// object literal: the button wiring sits far above it, where TEMP is still
+// in its temporal dead zone and reading it throws.
+for(const b of document.querySelectorAll('#tempMetric button'))
+  if(!TEMP[b.dataset.t])console.error('no TEMP definition for layer',b.dataset.t);
 // position on the colour ramp. d.invert flips it for layers where a lower
 // value is the favourable one (diurnal range), so warm colours always mean
 // "good for coconuts" whichever layer is showing.
