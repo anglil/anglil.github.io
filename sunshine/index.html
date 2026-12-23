@@ -435,21 +435,38 @@
        18&nbsp;°C for the coldest month, which is a fruiting-quality number;
        it wrongly excluded Hainan and the Leizhou peninsula, where coconuts
        are abundant.</p>
-    <p><b>Why the freeze minimum carries the line.</b> Zhanjiang
-       (coldest month 16.3&nbsp;°C), Brownsville (15.8) and Tampa (15.8) sit
-       within half a degree of each other on monthly means, yet only
-       Zhanjiang supports coconuts. The difference is the decadal cold night:
-       +5.3&nbsp;°C at Zhanjiang against −0.4&nbsp;°C at Brownsville and
-       +1.6&nbsp;°C at Tampa. A monthly mean cannot see an Arctic outbreak;
-       the freeze layer can. On 51 check sites the rule is 51/51 — in: the
-       Canaries, Madeira, Bermuda, Lima, Trujillo, Piura, Haikou, Zhanjiang,
-       Beihai, Hong Kong, Miami, Naples, Key West, Havana, Honolulu, Cairns,
-       Townsville, Rio, Lagos, Mumbai, Kochi, Colombo, Manila, Jakarta,
-       Singapore, Darwin; out: Sydney, Corpus Christi, Mexicali, Brownsville,
-       Tampa, Orlando, Xiamen, Taipei, Brisbane, San Diego, Los Angeles,
-       Cape Town, Malta, the Azores, Agadir, Alexandria, Lisbon, Dalat,
-       Baguio, Nairobi, Addis Ababa, Mexico City and Bogotá. Do not transfer
-       these numbers to another dataset without recalibration.</p>
+    <p><b>Why the freeze minimum carries the line.</b> Brownsville and Tampa
+       share a coldest-month mean of 15.8&nbsp;°C and land on opposite sides
+       of the line; Zhanjiang, where coconuts are abundant, is half a degree
+       warmer at 16.3. What separates them is the decadal cold night:
+       −0.4&nbsp;°C at Brownsville against +1.6&nbsp;°C at Tampa and
+       +5.3&nbsp;°C at Zhanjiang. A monthly mean cannot see an Arctic
+       outbreak; the freeze layer can.</p>
+    <p><b>Score against field reports.</b> On 84 sites with explicit
+       palmtalk.org reports the rule is 80/84 — 49 of 52 coconut sites kept,
+       31 of 32 non-coconut sites excluded. The list and the scoring live in
+       <code>src/check_sites.py</code>, which recomputes the tally from the
+       shipped planes rather than quoting it, because this sentence went
+       stale once already: when the freeze floor moved from 3.5 to 1.2,
+       Tampa and Brisbane changed hands and the prose did not follow.
+       The four misses are worth naming. Three are a 0.25° cell
+       averaging its terrain. Cali shares a cell with the Western Cordillera
+       and fails the night minimum at 14.0 while the Cauca valley cell beside
+       it passes at 17.4; Tenerife is pulled to an annual mean of 17.9 by
+       Teide, 0.1 short, while Gran Canaria, Lanzarote, Fuerteventura and
+       La&nbsp;Palma all pass; Baguio is wrongly admitted because its 1500 m
+       massif is averaged with the coconut lowlands around it. The fourth is
+       not a resolution artifact. Taipei carries coconut palms and fails the
+       coldest month at 14.8 — and Vila do Porto in the Azores, which does
+       not carry them, reads 14.8 as well. The coldest month binds for both,
+       so both land at S&nbsp;=&nbsp;−0.2, and the remaining axes do not
+       break the tie in the right direction: Taipei is warmer on annual mean
+       (22.1 against 18.4) and night minimum (23.2 against 18.4), but Vila do
+       Porto is warmer on the decadal cold night (+10.2 against +6.3). No
+       threshold on these four criteria admits Taipei without admitting Vila
+       do Porto, so Taipei is excluded for want of an axis rather than for a
+       reason. Do not transfer these numbers to another
+       dataset without recalibration.</p>
     <p><b>Temperature sources/resolution.</b> ERA5 1991–2020 via the
        public WeatherBench2 aggregates: annual mean native 0.25° and
        coldest-month mean native 0.25° land-capped as above
