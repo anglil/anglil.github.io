@@ -21,14 +21,23 @@ and checked against palmtalk.org field reports rather than from
 fruiting-quality optima. All five are temperature statistics; neither water
 nor humidity is a criterion.
 
-  L1 >= +3.5 degC   1-in-10-year coldest night. The species profile gives a
+  L1 >= +2.0 degC   1-in-10-year coldest night. The species profile gives a
                     minimum tolerated temperature of 0 degC and a 4-12 degC
                     stress range; freezing is the kill mechanism, so the
-                    decadal cold night must clear it with margin. This alone
-                    separates Zhanjiang (+5.3, never freezes) from
-                    Brownsville (-0.4) and Tampa (+1.6), whose coldest-month
-                    means are nearly identical to it, and it is what removes
-                    Mexicali (+0.1) and Corpus Christi.
+                    decadal cold night must clear it with margin. Lowered from
+                    3.5, which was pinned by Miami (3.9) and cut the whole
+                    Gold Coast north of it: Fort Lauderdale, Hollywood and
+                    Pompano Beach share a cell reading 3.3, and Boca Raton,
+                    West Palm Beach and Jupiter sit between 2.7 and 3.4. At
+                    2.0 the Florida east coast is viable as far north as
+                    Stuart and no further, which is where growers put it:
+                    coconuts survive to Cocoa Beach and St Petersburg between
+                    killing freezes, but long-term survival is south of Stuart
+                    and Sarasota. Nothing else changes hands -- Tampa (1.6),
+                    Mexicali (0.1), Brownsville (-0.4) and Corpus Christi all
+                    stay out, and so does inland Florida, where the Everglades
+                    read 1.0-2.3 against 3.9-7.1 on the coast.
+
   L2 >= 15.0 degC   coldest-month mean. Inflorescences abort below 15 degC,
                     so below this a stand cannot renew itself even where
                     mature palms survive. Binds at Beihai (15.0); removes
@@ -141,9 +150,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SUNSHINE = os.path.dirname(HERE)
 ROWS, COLS = 720, 1440
 RES = 0.25
-VERTEX_SMOOTH = 2           # cartographic only; see smooth_polyline below
+SIMPLIFY_TOL = 0.012        # deg; max distance the drawn line may leave the contour
 
-THRESHOLDS = {"L1": 3.5, "L2": 15.0, "L3": 18.0, "WQN": 16.2}
+THRESHOLDS = {"L1": 2.0, "L2": 15.0, "L3": 18.0, "WQN": 16.2}
 NO_CONSTRAINT = 99.0   # margin used where a land-only criterion does not apply
 
 
@@ -269,36 +278,24 @@ def split_rings(lines, S):
     return outer, pockets
 
 
-def smooth_polyline(line, passes=None):
-    """Chaikin-style corner rounding on the vertices of one polyline.
+def smooth_polyline(line):
+    """Thin the contour's vertices without moving the line.
 
-    Purely cartographic: it rounds the staircase that marching squares leaves
-    on a 0.25 deg grid without touching which cells are inside, because it
-    only ever moves a vertex within the span of its own neighbours.
+    This used to round corners with two Chaikin passes. Chaikin cuts corners,
+    and on a contour threading a one-cell-wide strip it cut them hard: the
+    line moved up to 0.17 deg, about 19 km, enough to pull Hualien inside the
+    Central Mountain Range pocket even though its own cell sits at +0.90.
+    marching-squares already interpolates within each cell, so the raw contour
+    is piecewise-linear rather than a staircase and needs no rounding. Only
+    Douglas-Peucker remains, and that is bounded: no point of the result lies
+    further than `tol` from the original line.
     """
-    passes = VERTEX_SMOOTH if passes is None else passes
-    a = np.asarray(line, dtype=float)
-    if len(a) < 4:
-        return [[round(float(x), 4), round(float(y), 4)] for x, y in a]
-    closed = float(np.hypot(*(a[0] - a[-1]))) < 1e-9
-    for _ in range(passes):
-        if len(a) < 4:
-            break
-        mid = 0.5 * (a[:-1] + a[1:])
-        inner = 0.25 * a[:-2] + 0.5 * a[1:-1] + 0.25 * a[2:]
-        out = np.empty((len(mid) + len(inner), 2))
-        out[0::2] = mid
-        out[1::2] = inner[: len(mid) - 1] if len(inner) >= len(mid) else inner
-        a = np.vstack([a[:1], out[: 2 * len(inner) + 1], a[-1:]])
-        if closed:
-            a[-1] = a[0]
-    return simplify(a)
+    return simplify(np.asarray(line, dtype=float))
 
 
-def simplify(a, tol=0.012):
-    """Douglas-Peucker, iterative. Chaikin roughly quadruples the vertex count
-    and most of that is redundant at display scale; this removes it without
-    moving the line more than tol degrees (about 1.3 km)."""
+def simplify(a, tol=SIMPLIFY_TOL):
+    """Douglas-Peucker, iterative: drops vertices redundant at display scale
+    without moving the line more than tol degrees (about 1.3 km)."""
     a = np.asarray(a, dtype=float)
     if len(a) < 3:
         return [[round(float(x), 4), round(float(y), 4)] for x, y in a]
@@ -354,8 +351,8 @@ def main():
         "type": "FeatureCollection",
         "properties": {
             "criteria": THRESHOLDS,
-            "rule": "S = min(L1-3.5, L2-15.0, L3-18.0, WQn-16.2; the last on land only); viable where S >= 0",
-            "vertex_smoothing_passes": VERTEX_SMOOTH,
+            "rule": "S = min(L1-2.0, L2-15.0, L3-18.0, WQn-16.2; the last on land only); viable where S >= 0",
+            "simplify_tolerance_deg": SIMPLIFY_TOL,
             "note": "Single decisive line. No uncertainty band.",
         },
         "features": [{
