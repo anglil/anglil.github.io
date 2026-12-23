@@ -9,31 +9,30 @@ Input   sunshine/coconut_temp_025_v3.b64   gzip+base64, 4 varint planes
          L3 annual mean, L4 winter warmth+light], Int16 tenths of degC,
         720x1440 on a 0.25 deg grid, row 0 = 90N, col 0 = 180W.
 
-Output  sunshine/coconut_boundary_v7.geojson.gz.b64
+Output  sunshine/coconut_boundary_v8.geojson.gz.b64
         a single MultiLineString feature named boundary_S0.
 
 The v3 line carried an uncertainty ribbon drawn at S = +-1, which made
 marginal places read as "maybe". This version emits one decisive line.
 
-Criteria (all must hold). Thresholds are bare survival, taken from the
-botanical literature and checked against palmtalk.org field reports rather
-than from fruiting-quality optima. All six are temperature-derived; elevation
-is gone.
+Criteria. Thresholds are bare survival, taken from the botanical literature
+and checked against palmtalk.org field reports rather than from
+fruiting-quality optima. All five are temperature statistics; neither water
+nor humidity is a criterion.
 
   L1 >= +3.5 degC   1-in-10-year coldest night. The species profile gives a
                     minimum tolerated temperature of 0 degC and a 4-12 degC
                     stress range; freezing is the kill mechanism, so the
-                    decadal cold night must clear it with margin. This one
-                    criterion is what separates Zhanjiang (+5.3, never
-                    freezes) from Brownsville (-0.4) and Tampa (+1.6), whose
-                    coldest-month means are nearly identical to it.
+                    decadal cold night must clear it with margin. This alone
+                    separates Zhanjiang (+5.3, never freezes) from
+                    Brownsville (-0.4) and Tampa (+1.6), whose coldest-month
+                    means are nearly identical to it, and it is what removes
+                    Mexicali (+0.1) and Corpus Christi.
   L2 >= 15.0 degC   coldest-month mean. Inflorescences abort below 15 degC,
-                    so below this a stand cannot reproduce and is not
-                    self-sustaining even where mature palms survive. An
-                    earlier 18 degC was a fruiting-quality number and wrongly
-                    excluded Hainan and the Leizhou peninsula. Binds at
-                    Beihai (15.0); this is what removes Perth (13.1), Sydney
-                    (12.6), San Diego (13.4) and Malta (13.3).
+                    so below this a stand cannot renew itself even where
+                    mature palms survive. Binds at Beihai (15.0); removes
+                    Perth (13.1), Sydney (12.6), San Diego (13.4), Malta
+                    (13.3).
   L3 >= 18.0 degC   annual mean, a heat-sum floor. Lowered from 22: once the
                     coldest month clears 15 degC, a low annual mean means
                     cool summers rather than cold winters, which slows growth
@@ -45,32 +44,47 @@ is gone.
                     of about 2000 h/yr is a stated prerequisite; this guards
                     warm-but-dark winters (Taipei 20.9 fails on light alone)
                     and removes Nairobi (25.7).
-  DR <= 13.5 degC   mean diurnal range (WorldClim bio2), the oceanicity axis.
-                    This replaces the elevation criterion, which was only ever
-                    a crude proxy for it. A monthly mean cannot see how far
-                    the air swings within a day; equable maritime coasts that
-                    carry coconuts (Funchal 5.2, Bermuda 5.2, Zhanjiang 6.4,
-                    Lima 6.5) sit far below continental and highland sites at
-                    the same annual mean. It removes tropical highlands
-                    without appealing to altitude, and it is what excludes
-                    Mexicali (16.8) and La Paz BCS. Binds at Kalbarri (13.4).
-  WQ >= 20.0 degC   warmest-quarter mean (bio10), a growing-season floor.
-                    Binds at Funchal (20.5) and removes Dalat (19.9).
+  WQ >= 20.0 degC   warmest-quarter mean (WorldClim bio10), a growing-season
+                    floor, applied only where that dataset has land data.
+                    Binds at Funchal (20.5). Its whole job is tropical
+                    highlands that clear every other floor but have summers
+                    too cool for a coconut: Dalat reads 19.9.
 
-Vapour-pressure deficit was built and tested as a seventh axis (see
-build_vpd_layer.py, whose planes are still produced) on the assumption that
-Geraldton had to be excluded. It does not: palmtalk.org reports fruiting
-specimens at Geraldton and puts the Western Australian limit at Kalbarri and
-south of it, so Geraldton, Kalbarri and Carnarvon are all coconut country and
-the map should admit them. With that corrected, VPD excludes nothing the six
-criteria above do not, and a flat VPD ceiling is in any case unworkable --
-Chennai peaks at 3.55 kPa and Yangon at 3.73, both above Geraldton's 3.23.
+What was removed, and why.
+
+  Elevation was a crude stand-in for something else and is gone: altitude is
+  not what a palm responds to.
+
+  Mean diurnal range replaced it and is also gone. It looked like an
+  oceanicity axis, but a large day-night swing is mostly a DRYNESS
+  signature, so it quietly re-introduced the humidity criterion this map
+  excludes by assumption. It was the sole reason La Paz (16.1 degC range),
+  Culiacan (16.0), inland Yucatan (14.8) and Toliara (14.2) were cut, and
+  all four grow coconuts under irrigation -- every one of them clears every
+  temperature floor comfortably. Dropping it costs nothing: the remaining
+  five criteria keep all 42 known coconut sites and still exclude all 35
+  non-coconut sites, including every desert interior, because those fail on
+  the freeze minimum or the coldest month instead.
+
+  Vapour-pressure deficit was built and tested (see build_vpd_layer.py) on
+  the assumption that Geraldton had to be excluded. It does not:
+  palmtalk.org reports fruiting specimens there. A flat VPD ceiling is
+  unworkable anyway, since Chennai peaks at 3.55 kPa and Yangon at 3.73,
+  both above Geraldton's 3.23, and all three are coconut country.
+
+Why the warmest-quarter criterion is masked to land. WorldClim is a land
+dataset. Filling its ocean cells from the nearest land turned open water
+into blocky Voronoi patches -- a constant 21.4 degC for several degrees of
+longitude west of Madeira, then a hard step to 19.2; flat blocks of 21.1 off
+Baja California; 26.3 and 24.6 off Western Australia -- and the contour
+inherited those straight edges as false southward indents. Over water the
+four ERA5 planes decide, and those are genuinely defined there.
 
 Known limits. Walvis Bay is admitted; the Benguela coast is frost-free and
-mild by every monthly statistic here, and what actually rules coconuts out
-there is a 15 degC sea, which no air-temperature plane sees. Baguio is
-admitted because a 0.25 deg cell averages its massif with the coconut
-lowlands around it -- a resolution limit, not a threshold error.
+mild by every monthly air-temperature statistic used here, and what actually
+rules coconuts out there is a 15 degC sea, which no air-temperature plane
+sees. Baguio is admitted because a 0.25 deg cell averages its massif with
+the coconut lowlands around it -- a resolution limit, not a threshold error.
 """
 import base64
 import gzip
@@ -87,8 +101,8 @@ ROWS, COLS = 720, 1440
 RES = 0.25
 SMOOTH_SIGMA = 1.0          # cartographic only; does not widen into a band
 
-THRESHOLDS = {"L1": 3.5, "L2": 15.0, "L3": 18.0, "L4": 27.0,
-              "DR": 13.5, "WQ": 20.0}
+THRESHOLDS = {"L1": 3.5, "L2": 15.0, "L3": 18.0, "L4": 27.0, "WQ": 20.0}
+NO_CONSTRAINT = 99.0   # margin used where a land-only criterion does not apply
 
 
 def varints(raw):
@@ -124,14 +138,16 @@ def margin_field(planes, bio):
     how the smoothed contour is drawn.
     """
     l1, l2, l3, l4 = planes
-    dr, wq = bio
+    wq, onland = bio
+    # WorldClim is land-only; off its land the criterion simply does not
+    # apply, rather than binding on a value copied from the nearest coast.
+    wq_margin = np.where(onland > 0.5, wq - THRESHOLDS["WQ"], NO_CONSTRAINT)
     return np.minimum.reduce([
         l1 - THRESHOLDS["L1"],
         l2 - THRESHOLDS["L2"],
         l3 - THRESHOLDS["L3"],
         l4 - THRESHOLDS["L4"],
-        THRESHOLDS["DR"] - dr,
-        wq - THRESHOLDS["WQ"],
+        wq_margin,
     ])
 
 
@@ -165,7 +181,9 @@ def contours_lonlat(field, level=0.0, pad=16):
 def main():
     src = os.path.join(SUNSHINE, "coconut_temp_025_v3.b64")
     planes = load_planes(src)
-    bio = load_scaled(os.path.join(SUNSHINE, "coconut_bio_025_v1.b64"), 2, 10.0)
+    # plane 0 is tenths of degC, plane 1 is a 0/1 mask, so they scale apart
+    bio = load_scaled(os.path.join(SUNSHINE, "coconut_bio_025_v2.b64"), 2, 1.0)
+    bio = np.stack([bio[0] / 10.0, bio[1]])
     S = margin_field(planes, bio)
     viable = S >= 0
     print(f"viable cells: {viable.sum():,} / {viable.size:,} ({viable.mean():.2%})")
@@ -178,7 +196,7 @@ def main():
         "type": "FeatureCollection",
         "properties": {
             "criteria": THRESHOLDS,
-            "rule": "S = min(L1-3.5, L2-15.0, L3-18.0, L4-27.0, 13.5-DR, WQ-20.0); viable where S >= 0",
+            "rule": "S = min(L1-3.5, L2-15.0, L3-18.0, L4-27.0, WQ-20.0 on land only); viable where S >= 0",
             "smoothing_sigma_cells": SMOOTH_SIGMA,
             "note": "Single decisive line. No uncertainty band.",
         },
@@ -189,7 +207,7 @@ def main():
         }],
     }
     blob = gzip.compress(json.dumps(gj, separators=(",", ":")).encode(), 9)
-    out = os.path.join(SUNSHINE, "coconut_boundary_v7.geojson.gz.b64")
+    out = os.path.join(SUNSHINE, "coconut_boundary_v8.geojson.gz.b64")
     with open(out, "w") as f:
         f.write(base64.b64encode(blob).decode())
     print(f"wrote {out} ({os.path.getsize(out)/1e3:.0f} kB base64)")

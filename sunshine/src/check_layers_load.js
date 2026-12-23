@@ -133,10 +133,13 @@ catch (e) { console.error('top level threw:', e.constructor.name + ':', e.messag
   const st = vm.runInContext(`(() => {
     if (!TEMP_DATA) return null;
     const plane = TEMP_ROWS * TEMP_COLS;
-    const at = (la, lo, p) => TEMP_DATA.bio[p*plane + Math.floor((90-la)/0.25)*TEMP_COLS + Math.floor((lo+180)/0.25)] / 10;
+    const raw = (la, lo, p) => TEMP_DATA.bio[p*plane + Math.floor((90-la)/0.25)*TEMP_COLS + Math.floor((lo+180)/0.25)];
     return { planes: TEMP_DATA.planes.length, bio: TEMP_DATA.bio.length,
              s0: TEMP_DATA.boundary.s0.length,
-             funchal: [at(32.65,-16.91,0), at(32.65,-16.91,1)],
+             funchalWQ: raw(32.65,-16.91,0) / 10, funchalLand: raw(32.65,-16.91,1),
+             // open Atlantic: WorldClim has no data here, and the criterion
+             // must stay inert or the false southward indent comes back
+             oceanLand: raw(33.0,-20.0,1),
              layers: Object.keys(TEMP) };
   })()`, sandbox);
 
@@ -153,15 +156,20 @@ catch (e) { console.error('top level threw:', e.constructor.name + ':', e.messag
   if (st.planes !== expectPlanes) { console.error(`planes ${st.planes}, expected ${expectPlanes}`); bad++; }
   if (st.bio !== expectBio) { console.error(`bio ${st.bio}, expected ${expectBio}`); bad++; }
   if (!st.s0) { console.error('boundary_S0 empty'); bad++; }
-  // Funchal is the site several thresholds bind at, so a wrong plane order or
-  // scale shows up here immediately
-  const [dr, wq] = st.funchal;
-  if (!(dr > 4 && dr < 7) || !(wq > 19 && wq < 22)) {
-    console.error(`Funchal reads diurnal ${dr}, warmest-quarter ${wq}; expected ~5.2 and ~20.5`); bad++;
+  // Funchal is where the warmest-quarter floor binds, so a wrong plane order
+  // or scale shows up here immediately
+  if (!(st.funchalWQ > 19 && st.funchalWQ < 22)) {
+    console.error(`Funchal warmest-quarter reads ${st.funchalWQ}; expected ~20.5`); bad++;
+  }
+  if (st.funchalLand !== 1) { console.error(`Funchal land mask ${st.funchalLand}, expected 1`); bad++; }
+  if (st.oceanLand !== 0) {
+    console.error(`mid-Atlantic land mask ${st.oceanLand}, expected 0; the ` +
+                  `warmest-quarter criterion would bind over open water again`); bad++;
   }
   for (const k of want) if (!st.layers.includes(k)) { console.error(`button ${k} has no TEMP entry`); bad++; }
 
   if (bad) { console.error(`\nFAIL: ${bad} problem(s) in the coconut layer path.`); process.exit(1); }
   console.log(`OK: ${want.length} layer buttons wired, data loaded ` +
-              `(planes ${st.planes}, bio ${st.bio}, boundary ${st.s0} parts), Funchal ${dr}/${wq} °C.`);
+              `(planes ${st.planes}, bio ${st.bio}, boundary ${st.s0} parts), ` +
+              `Funchal warmest-quarter ${st.funchalWQ} °C on land, mid-Atlantic masked off.`);
 })();
