@@ -1,4 +1,4 @@
-name: Build Coconut Elevation Layer
+name: Build Coconut Terrain Layers
 
 # Manual only. The elevation field is static, so this needs to run once
 # (or again only if the source or the grid changes).
@@ -28,16 +28,19 @@ jobs:
       - name: Build elevation plane
         run: python sunshine/src/build_elevation_layer.py
 
+      - name: Build bioclim planes (diurnal range, warmest quarter)
+        run: python sunshine/src/build_bio_layers.py
+
       - name: Commit the layer
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sunshine/coconut_elev_025_v1.b64
+          git add sunshine/coconut_elev_025_v1.b64 sunshine/coconut_bio_025_v1.b64
           if git diff --staged --quiet; then
-            echo "Elevation layer unchanged; nothing to commit."
+            echo "Terrain layers unchanged; nothing to commit."
             exit 0
           fi
-          git commit -m "chore: build 0.25deg elevation plane for coconut criteria [skip ci]"
+          git commit -m "chore: build 0.25deg terrain/bioclim planes for coconut criteria [skip ci]"
           for attempt in 1 2 3; do
             if git pull --rebase origin "$GITHUB_REF_NAME" \
                && git push origin "HEAD:$GITHUB_REF_NAME"; then
@@ -48,5 +51,5 @@ jobs:
             git rebase --abort 2>/dev/null || true
             sleep $((attempt * 5))
           done
-          echo "::error::could not push the elevation layer after 3 attempts"
+          echo "::error::could not push the terrain layers after 3 attempts"
           exit 1
