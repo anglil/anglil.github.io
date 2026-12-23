@@ -1,27 +1,37 @@
 #!/usr/bin/env python3
-"""Add WorldClim bioclim planes the coconut criteria need.
+"""Add the WorldClim warmest-quarter plane the coconut criteria need.
 
 Runs in CI, where there is network.
 
-Why. The four temperature layers cannot separate the cases. For a
-conjunctive threshold rule, admitting Funchal forces L1<=11.6, L2<=15.1,
-L3<=18.1, L4<=29.2; admitting Zhanjiang forces L1<=5.3, L2<=16.3, L3<=23.9,
-L4<=27.2. Together that is L1<=5.3, L2<=15.1, L3<=18.1, L4<=27.2 -- and
-Geraldton (10.2, 15.2, 20.0, 32.0) clears all four. Geraldton lies
-numerically between Funchal and Zhanjiang on every axis, so it is admitted
-necessarily, not by a bad threshold choice.
+Why this layer. The four ERA5 temperature layers separate every known case
+but one: Dalat, a tropical highland that clears the freeze minimum, the
+coldest month, the annual mean and the winter warmth+light floor, yet has
+summers too cool for a coconut because of its altitude. Warmest-quarter mean
+(WorldClim bio10) is what sees that, and it is a temperature statistic, not
+an altitude proxy.
 
-Elevation was a crude proxy for the missing axis. The real one is
-oceanicity: mean diurnal range. Funchal and Zhanjiang are both equable
-(small day-night swing); Geraldton, like all Mediterranean-climate coasts,
-is not. The same variable subsumes what elevation was doing, because
-tropical highlands have large diurnal ranges.
+Why a validity mask ships with it. WorldClim is a LAND dataset. The previous
+version filled its ocean cells from the nearest land, which turned the open
+Atlantic into blocky Voronoi patches -- constant 21.4 degC for several
+degrees of longitude, then a hard step to 19.2 -- and the coconut contour
+inherited those straight edges as a false southward indent west of Madeira.
+Mean diurnal range (bio2) shipped here too and is gone: a large day-night
+swing is mostly a dryness signature, so it was re-introducing the humidity
+criterion this map deliberately excludes, and it wrongly cut La Paz,
+Culiacan, inland Yucatan and Toliara, all of which grow coconuts under
+irrigation.
+
+So the fill stays, because a coastal 0.25 deg cell should take its value
+from the land inside it, but the mask records where WorldClim actually had
+data. The boundary builder applies the warmest-quarter criterion only where
+the mask is set; over open water the ERA5 planes decide, and those are
+genuinely defined there.
 
 Outputs, same grid/format as the temperature planes (720x1440, 0.25 deg,
 row 0 = 90N, col 0 = 180W), Int16:
-  sunshine/coconut_bio_025_v1.b64   two planes:
-    plane 0  bio2  mean diurnal range, tenths of degC
-    plane 1  bio10 mean temperature of warmest quarter, tenths of degC
+  sunshine/coconut_bio_025_v2.b64   two planes:
+    plane 0  bio10 mean temperature of warmest quarter, tenths of degC
+    plane 1  1 where WorldClim had land data for that cell, else 0
 """
 import base64
 import gzip
@@ -36,7 +46,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SUNSHINE = os.path.dirname(HERE)
 ROWS, COLS = 720, 1440
 URL = "https://geodata.ucdavis.edu/climate/worldclim/2_1/base/wc2.1_10m_bio.zip"
-WANT = [("bio_2", "mean diurnal range"), ("bio_10", "warmest-quarter mean")]
 
 
 def _halve_3to2(a, axis):
@@ -51,12 +60,10 @@ def _halve_3to2(a, axis):
 
 
 def regrid_landmean(arr):
-    """10 arc-min -> 0.25 deg using only valid (land) pixels in each cell.
+    """10 arc-min -> 0.25 deg over valid (land) pixels only.
 
-    Filling nodata with a constant before aggregating drags every coastal
-    cell toward that constant -- it put Broome's warmest quarter at 19.2 degC
-    and Tenerife's at 15.8 degC, which is where all the sites of interest
-    live. Aggregate numerator and count separately instead, then divide.
+    Returns the regridded field with NaN where no source pixel had data, so
+    the caller can keep that as the validity mask before any filling.
     """
     assert arr.shape == (1080, 2160), arr.shape
     valid = ~np.isnan(arr)
@@ -66,8 +73,6 @@ def regrid_landmean(arr):
 
 
 def fill_from_nearest_land(grid):
-    """Give all-ocean cells their nearest land value, so the contour behaves
-    at coastlines instead of stepping onto a sentinel."""
     from scipy import ndimage
     bad = np.isnan(grid)
     if not bad.any():
@@ -107,34 +112,36 @@ def main():
     print(f"  {len(blob)/1e6:.1f} MB", flush=True)
 
     import rasterio
-    grids = []
     with zipfile.ZipFile(io.BytesIO(blob)) as z:
-        names = z.namelist()
-        for key, label in WANT:
-            name = next(n for n in names if n.endswith(f"{key}.tif"))
-            print(f"  {label}: {name}", flush=True)
-            with rasterio.open(io.BytesIO(z.read(name))) as src:
-                arr = src.read(1).astype(np.float64)
-                if src.nodata is not None:
-                    arr = np.where(arr == src.nodata, np.nan, arr)
-            g = fill_from_nearest_land(regrid_landmean(arr))
-            print(f"    regridded min {np.nanmin(g):.1f} max {np.nanmax(g):.1f}", flush=True)
-            grids.append(g * 10.0)   # tenths of degC
+        name = next(n for n in z.namelist() if n.endswith("bio_10.tif"))
+        print(f"  warmest-quarter mean: {name}", flush=True)
+        with rasterio.open(io.BytesIO(z.read(name))) as src:
+            arr = src.read(1).astype(np.float64)
+            if src.nodata is not None:
+                arr = np.where(arr == src.nodata, np.nan, arr)
+
+    coarse = regrid_landmean(arr)
+    mask = (~np.isnan(coarse)).astype(np.float64)
+    wq = fill_from_nearest_land(coarse)
+    print(f"  regridded min {np.nanmin(wq):.1f} max {np.nanmax(wq):.1f}; "
+          f"land cells {int(mask.sum()):,} of {mask.size:,} "
+          f"({mask.mean()*100:.1f}%)", flush=True)
 
     def at(g, lat, lon):
-        return g[int((90 - lat) / 0.25), int((lon + 180) / 0.25)] / 10.0
-    print("\n  site           diurnal  warmest-qtr")
+        return g[int((90 - lat) / 0.25), int((lon + 180) / 0.25)]
+    print("\n  site             warmest-qtr   onLand")
     for nm, la, lo in [("Funchal", 32.65, -16.91), ("Las Palmas", 28.12, -15.43),
                        ("Lima", -12.05, -77.04), ("Bermuda", 32.31, -64.78),
-                       ("Zhanjiang", 21.27, 110.36), ("Haikou", 20.04, 110.32),
-                       ("Miami", 25.76, -80.19), ("Geraldton", -28.77, 114.61),
-                       ("Kalbarri", -27.71, 114.16), ("Dakhla", 23.71, -15.93),
-                       ("Dalat", 11.94, 108.44), ("Baguio", 16.41, 120.59),
-                       ("Nairobi", -1.29, 36.82), ("Perth", -31.95, 115.86)]:
-        print(f"  {nm:14}{at(grids[0], la, lo):8.1f}{at(grids[1], la, lo):13.1f}")
+                       ("Zhanjiang", 21.27, 110.36), ("Miami", 25.76, -80.19),
+                       ("Geraldton", -28.77, 114.61), ("La Paz BCS", 24.14, -110.31),
+                       ("Culiacan", 24.80, -107.39), ("Merida", 20.97, -89.62),
+                       ("Toliara MG", -23.35, 43.67), ("Dalat", 11.94, 108.44),
+                       ("Nairobi", -1.29, 36.82),
+                       ("mid-Atlantic", 33.00, -20.00)]:
+        print(f"  {nm:16}{at(wq, la, lo):10.1f}{int(at(mask, la, lo)):9d}")
 
-    blob2 = gzip.compress(encode_planes(grids), 9)
-    out = os.path.join(SUNSHINE, "coconut_bio_025_v1.b64")
+    blob2 = gzip.compress(encode_planes([wq * 10.0, mask]), 9)
+    out = os.path.join(SUNSHINE, "coconut_bio_025_v2.b64")
     with open(out, "w") as f:
         f.write(base64.b64encode(blob2).decode())
     print(f"\nwrote {out} ({os.path.getsize(out)/1e3:.0f} kB base64)")
