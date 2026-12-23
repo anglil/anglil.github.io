@@ -105,11 +105,21 @@ Baja California; 26.3 and 24.6 off Western Australia -- and the contour
 inherited those straight edges as false southward indents. Over water the
 four ERA5 planes decide, and those are genuinely defined there.
 
-Known limits. Walvis Bay is admitted; the Benguela coast is frost-free and
-mild by every monthly air-temperature statistic used here, and what actually
-rules coconuts out there is a 15 degC sea, which no air-temperature plane
-sees. Baguio is admitted because a 0.25 deg cell averages its massif with
-the coconut lowlands around it -- a resolution limit, not a threshold error.
+Cold-current coasts need no sea-temperature layer. An earlier version
+admitted Walvis Bay and recorded that a 15 degC Benguela sea was the real
+limit, invisible to any air-temperature plane. Night minimum turned out to
+capture it: a cold current's effect on a palm is that it suppresses
+growing-season NIGHT warmth, measured here directly in the air rather than
+inferred from the water. Walvis Bay 15.6, Swakopmund 16.0, Luderitz 14.0,
+Antofagasta 15.8 and Iquique 14.5 all fail it, while Lima (18.9) and
+Trujillo (17.9) on the Humboldt coast, Namibe and Luanda on the Angolan
+coast and the Canaries all pass. The same axis admits Geraldton, where the
+boundary current is the warm poleward Leeuwin rather than a cold one.
+
+Known limits. Baguio is admitted because a 0.25 deg cell averages its
+1500 m massif with the coconut lowlands around it -- a resolution limit, not
+a threshold error, and the only miss among 104 checked sites (58 coconut
+sites kept, 45 of 46 non-coconut sites excluded).
 """
 import base64
 import gzip
