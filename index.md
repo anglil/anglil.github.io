@@ -117,6 +117,7 @@ title: Angli Liu
   .experiments li {
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-size: 13.5px;
+    font-style: italic;
     margin: 1.1em 0;
   }
 
