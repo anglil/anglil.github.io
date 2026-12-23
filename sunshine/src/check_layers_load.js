@@ -28,6 +28,10 @@ const NUMISH = new Set(['x','y','lat','lng','width','height','top','left','right
                         'clientHeight','devicePixelRatio']);
 const STRISH = new Set(['textContent','innerHTML','value','id','className','href','src','type']);
 function any(name = 'stub') {
+  // style and dataset must persist per element: code that writes
+  // el.style.display and reads it back was otherwise hitting a fresh
+  // object each access and always seeing undefined.
+  const own = {};
   const f = function () { return any(name); };
   return new Proxy(f, {
     get(t, k) {
@@ -37,7 +41,7 @@ function any(name = 'stub') {
       if (k === 'constructor') return Object;
       if (NUMISH.has(k)) return 0;
       if (STRISH.has(k)) return '';
-      if (k === 'dataset' || k === 'style') return {};
+      if (k === 'dataset' || k === 'style') return (own[k] || (own[k] = {}));
       if (k === 'classList') return { add() {}, remove() {}, toggle() {}, contains: () => false };
       if (k === 'children' || k === 'childNodes') return [];
       if (k === 'parentNode' || k === 'parentElement') return null;
@@ -70,13 +74,18 @@ function elementsFor(sel) {
 }
 
 const missing = [];
+const byId = {};
 const sandbox = {
   console: { log() {}, warn() {}, error() {} },
   L: any('L'),
   document: new Proxy({}, {
     get(t, k) {
       if (k === 'querySelectorAll') return elementsFor;
-      if (k === 'querySelector' || k === 'getElementById' || k === 'createElement') return () => any('el');
+      // getElementById must return the SAME object for an id across calls:
+      // code that writes el.style.display and reads it back later is
+      // otherwise testing two unrelated stubs and always sees undefined.
+      if (k === 'getElementById') return (id) => (byId[id] || (byId[id] = any('el')));
+      if (k === 'querySelector' || k === 'createElement') return () => any('el');
       if (k === 'body' || k === 'documentElement' || k === 'head') return any('el');
       if (k === 'addEventListener' || k === 'removeEventListener') return () => {};
       if (k === 'readyState') return 'complete';
@@ -182,6 +191,32 @@ catch (e) { console.error('top level threw:', e.constructor.name + ':', e.messag
     console.error(`Funchal night minimum ${st.funchalNight}; expected ~17.7`); bad++;
   }
   if (!st.pockets) { console.error('no excluded-pocket rings parsed from the boundary'); bad++; }
+  // The coconut section is World-view only. Switching to Bay view must
+  // hide it AND drop any coconut layer still selected, or its tint
+  // survives into a view whose controls cannot switch it off.
+  const scope = vm.runInContext(`(() => {
+    const box = document.getElementById('coconutBox');
+    if (!box) return { err: 'no #coconutBox element' };
+    const before = tempLayer;
+    viewMode = 'bayarea'; applyCoconutScope();
+    const bay = { display: box.style.display, temp: tempLayer,
+                  period: document.getElementById('periodWrap').style.display };
+    viewMode = 'world'; applyCoconutScope();
+    const world = { display: box.style.display };
+    return { before, bay, world };
+  })()`, sandbox);
+  if (scope.err) { console.error('coconut scope:', scope.err); bad++; }
+  else {
+    if (!scope.before) { console.error('coconut scope: no layer was active to test with'); bad++; }
+    if (scope.bay.display !== 'none') {
+      console.error(`coconut box still shown in Bay view (display=${scope.bay.display})`); bad++; }
+    if (scope.bay.temp !== null) {
+      console.error(`coconut layer ${scope.bay.temp} survived the switch to Bay view`); bad++; }
+    if (scope.bay.period !== 'block') {
+      console.error(`period controls still hidden in Bay view (display=${scope.bay.period})`); bad++; }
+    if (scope.world.display === 'none') {
+      console.error('coconut box did not come back in World view'); bad++; }
+  }
   for (const v of st.verdicts || []) {
     if (v.got !== v.want) {
       console.error(`page rule puts ${v.nm} ${v.got ? 'in' : 'out'} (S=${v.S}); ` +

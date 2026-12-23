@@ -65,9 +65,9 @@
        zooms 3–7, over an OpenStreetMap water/coast/road basemap in
        the Bay Area. Hover or tap anywhere — the readout names the
        layer and resolution; they are <i>not</i> the same instrument.
-       Temperature layers below show the coconut-palm climate
-       (water assumed available); the dark-green line is a single decisive
-       boundary — viable inside, not viable outside.</p>
+       In the World view, temperature layers below show the coconut-palm
+       climate (water assumed available); the dark-green line is a single
+       decisive boundary — viable inside, not viable outside.</p>
     <div class="lbl">View</div>
     <div class="btns" id="view">
       <button data-view="world" class="on">World</button>
@@ -80,7 +80,7 @@
       <button data-m="sun">WMO sunshine</button>
       <button data-m="ghi">Solar energy (GHI)</button>
     </div>
-    <div class="coconutBox">
+    <div class="coconutBox" id="coconutBox">
     <div class="lbl">Coconut palm survival</div>
     <div class="btns" id="tempMetric">
       <button data-t="tL1">Coconut: freeze minimum</button>
@@ -667,7 +667,26 @@ function applyViewScope(){
     if(coastLayer&&!map.hasLayer(coastLayer))coastLayer.addTo(map);
     updateCoastTier();
   }
+  applyCoconutScope();
   updateLabels(); drawBay(); scheduleTemp(); scheduleBoundary();
+}
+// The coconut layers are a world-scale product. The boundary line is
+// already suppressed in Bay view (see drawBoundary), and a coconut tint
+// clipped to the Bay extent says nothing about San Francisco, so the
+// whole section is hidden there. Any coconut layer still selected when
+// the view changes has to be dropped as well: its tint would otherwise
+// survive into a view whose controls can no longer switch it off, and
+// the period buttons would stay hidden behind it.
+function applyCoconutScope(){
+  const box=document.getElementById('coconutBox');
+  if(box)box.style.display=viewMode==='bayarea'?'none':'block';
+  if(viewMode==='bayarea'&&tempLayer){
+    tempLayer=null;
+    document.querySelectorAll('#tempMetric button').forEach(x=>x.classList.remove('on'));
+    document.querySelectorAll('#metric button').forEach(x=>
+      x.classList.toggle('on',x.dataset.m===metric));
+    syncTempUI();
+  }
 }
 document.querySelectorAll('#view button').forEach(b=>{
   b.onclick=()=>{
