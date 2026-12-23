@@ -57,7 +57,8 @@ title: Creator Predictor
     khoa_pug: "Khoa Pug", fayssal: "Fayssal", drew_binsky: "Drew Binsky",
     indigo_traveller: "Indigo Traveller", bald_and_bankrupt: "Bald and Bankrupt",
     eva_zu_beck: "Eva zu Beck", gabriel_traveler: "Gabriel Traveler",
-    kara_and_nate: "Kara and Nate", itchy_boots: "Itchy Boots"
+    kara_and_nate: "Kara and Nate", itchy_boots: "Itchy Boots",
+    harald_baldr: "Harald Baldr"
   };
   const pretty = k => LABELS[k] || k.replace(/_/g, " ");
 
@@ -232,7 +233,9 @@ title: Creator Predictor
         return r.json();
       });
 
-      const usable = meta.creators.filter(c => recentData[c] && recentData[c].length);
+      // The model trains on every creator; the page offers the shortlist.
+      const offered = meta.display_creators || meta.creators;
+      const usable = offered.filter(c => recentData[c] && recentData[c].length);
       if (!usable.length) throw new Error("No channels have recent uploads on file.");
       sel.innerHTML = usable
         .map(c => `<option value="${c}">${pretty(c)}</option>`).join("");

@@ -65,7 +65,15 @@ CREATORS = {
     "gabriel_traveler": {"handle": "gabrieltraveler"},
     "kara_and_nate": {"handle": "karaandnate"},
     "itchy_boots": {"handle": "itchyboots"},
+    "harald_baldr": {"handle": "HaraldBaldr"},
 }
+
+# Which channels the page offers. Training still uses every creator above:
+# generalisation comes from the breadth of the creator embedding, so cutting
+# the training set down to the six on display would work against the reason
+# for showing them.
+DISPLAY_CREATORS = ["simon_wilson", "timmy_karter", "gifgas", "sabbatical",
+                    "bald_and_bankrupt", "harald_baldr"]
 
 HALFLIFE_DAYS = 365.0   # recency weighting: a 1-year-old example counts half
 N_FOLDS = 4             # rolling-origin evaluation
@@ -927,6 +935,7 @@ def main():
     with open(OUT_DIR / "metadata.json", "w", encoding="utf-8") as f:
         json.dump({
             "creators": creator_names,
+            "display_creators": [c for c in DISPLAY_CREATORS if c in creator_names],
             "locations": loc_vocab,
             "regions": reg_vocab,
             "region_names": {r: REGION_NAMES.get(r, r) for r in reg_vocab},
