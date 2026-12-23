@@ -311,11 +311,11 @@
        <i>assumed</i>, whether from rainfall, groundwater or irrigation.
        One decisive line, no uncertainty band:
        a point is viable when <i>all four</i> hold —
-       rare-freeze minimum ≥&nbsp;+2&nbsp;°C <i>and</i>
+       rare-freeze minimum ≥&nbsp;+1.2&nbsp;°C <i>and</i>
        land-capped coldest-month mean ≥&nbsp;15&nbsp;°C <i>and</i>
        annual mean ≥&nbsp;18&nbsp;°C <i>and</i> warmest-quarter mean daily
        <i>minimum</i> ≥&nbsp;16.2&nbsp;°C.
-       Equivalently S&nbsp;=&nbsp;min(L1−2, L2cap−15, L3−18,
+       Equivalently S&nbsp;=&nbsp;min(L1−1.2, L2cap−15, L3−18,
        WQn−16.2) with the line at S&nbsp;=&nbsp;0, so the readout's margin is
        the tightest criterion's slack in its own units. Every criterion is a
        temperature statistic: neither water nor humidity enters, by
@@ -1417,7 +1417,7 @@ map.on('mousemove click',e=>{
 //    (51x93, latTop 38.95833, lonLeft -125.0) + land bitmask
 //  coconut_boundary_v10.geojson.gz.b64  decisive line, no band; two features,
 //    boundary_S0 and boundary_S0_pockets (closed rings whose interior fails):
-//    S=min(L1-2.0,L2cap-15,L3-18,WQn-16.2; the last where land); contour of
+//    S=min(L1-1.2,L2cap-15,L3-18,WQn-16.2; the last where land); contour of
 //    the real field, vertices smoothed after (Chaikin + Douglas-Peucker)
 //  coconut_bio_025_v3.b64  three planes, same grid/format:
 //    0 = warmest-quarter mean, tenths degC
@@ -1430,21 +1430,20 @@ map.on('mousemove click',e=>{
 // Deep Bay L2/L3 apply at zoom>=9 in both views; native elsewhere.
 const TEMP={
  tL1:{idx:0,title:'Coconut: freeze minimum (1-in-10-yr coldest night) °C · 1991–2020',
-      lo:-20,hi:12.5,thr:2,band:null,
-      ticks:[-20,-15,-10,-5,0,2,12.5],
-      note:'Needs ≥ <b>+2 °C</b>. Freezing is the kill mechanism: the '+
-           'species profile gives 0 °C as the minimum tolerated and 4–12 °C '+
-           'as the stress range, so the decadal cold night must clear 0 °C '+
-           'with margin. <b>This is the criterion that matters most</b> — it '+
-           'alone separates Zhanjiang (+5.3, never freezes) from '+
-           'Brownsville (−0.4) and Corpus Christi, whose coldest-month means '+
-           'are within 0.5 °C of Zhanjiang\'s, and it is what keeps inland '+
-           'Florida out: the Everglades read 1.0–2.3 against 3.9–7.1 on the '+
-           'coast. Lowered from 3.5, which was pinned by Miami (3.9) and cut '+
-           'the whole Gold Coast — Fort Lauderdale, Hollywood and Pompano '+
-           'Beach share a cell at 3.3. At +2 the Florida east coast reaches '+
-           'Stuart and no further, which is where growers put the limit for '+
-           'long-term survival; Tampa (1.6) and Mexicali (0.1) still fail. '+
+      lo:-20,hi:12.5,thr:1.2,band:null,
+      ticks:[-20,-15,-10,-5,0,1.2,12.5],
+      note:'Needs ≥ <b>+1.2 °C</b>. Freezing is the kill mechanism: the '+
+           'species profile gives 0 °C as the minimum tolerated, so the '+
+           'decadal cold night must clear freezing. <b>This is the criterion '+
+           'that matters most</b> — it alone separates Zhanjiang (+5.3, '+
+           'never freezes) from Brownsville (−0.4) and Corpus Christi, whose '+
+           'coldest-month means are within 0.5 °C of Zhanjiang\'s. The floor '+
+           'is set by the southern limits, not a round number: the Florida '+
+           'east coast reaches Stuart (1.6) and stops at Vero Beach (0.7), '+
+           'and in Brazil it admits the Santa Catarina coast where growers '+
+           'report coconut palms planted densely — Florianópolis 1.2, Laguna '+
+           '1.3. Mexicali (0.1), Brownsville and inland Florida west of the '+
+           'Everglades edge (Immokalee 1.0, Clewiston −0.2) all still fail. '+
            'Dark-green line = combined boundary (all four criteria met).'},
  tL2:{idx:1,title:'Coconut: coldest-month mean °C · 1991–2020 (land-capped)',
       lo:0,hi:26,thr:15,band:null,
@@ -1517,7 +1516,7 @@ function buildViabPyramid(){
   const base=new Float32Array(plane);
   for(let k=0;k<plane;k++){
     const l1=P[k]/10,l2=P[plane+k]/10,l3=P[2*plane+k]/10;
-    let S=Math.min(l1-2.0,l2-15,l3-18);
+    let S=Math.min(l1-1.2,l2-15,l3-18);
     if(B[plane+k]>0)S=Math.min(S,B[2*plane+k]/10-16.2);
     base[k]=S>=0?1:0;
   }
@@ -1846,8 +1845,8 @@ function showTemp(lat,lon){
   // WorldClim is land-only, so off its land the two summer criteria do not
   // apply rather than binding on values copied from the nearest coast
   const land=onland>0.5;
-  const S=Math.min(l1-2.0,l2-15,l3-18,land?wqn-16.2:99),
-        pass=l1>=2.0&&l2>=15&&l3>=18&&(!land||wqn>=16.2);
+  const S=Math.min(l1-1.2,l2-15,l3-18,land?wqn-16.2:99),
+        pass=l1>=1.2&&l2>=15&&l3>=18&&(!land||wqn>=16.2);
   const near=nearestCity(lat,lon);
   const mark=t=>tempLayer===t?'▶ ':'';
   const fruit=l3>=25?'well inside the heat-sum range':(l3>=18?'heat-sum ok':'below the heat-sum floor');
@@ -1867,7 +1866,7 @@ function showTemp(lat,lon){
     (near?`<b>Near ${near.name}, ${near.country}</b> · `:'')+
     `${s.lat.toFixed(3)}, ${s.lon.toFixed(3)}<br>`+
     `${mark('tL1')}Freeze minimum: <b>${l1.toFixed(1)} °C</b> `+
-      `(${l1>=2.0?'✓':'✗'} ≥ +2 °C)<br>`+
+      `(${l1>=1.2?'✓':'✗'} ≥ +1.2 °C)<br>`+
     `${mark('tL2')}Coldest month${s.source==='native'?' (land-capped)':''}: <b>${l2.toFixed(1)} °C</b> `+
       `(${l2>=15?'✓':'✗'} ≥ 15 °C)<br>`+
     `${mark('tL3')}Annual mean: <b>${l3.toFixed(1)} °C</b> `+
@@ -1877,7 +1876,7 @@ function showTemp(lat,lon){
       :`<i>n/a over water</i>`)+`<br>`+
     `<b>Coconut: ${pass?'VIABLE':'NOT VIABLE'}</b> · margin ${S>=0?'+':''}${S.toFixed(2)}`+
     ` (${S>=0?'inside':'outside'} by the tightest criterion)`+
-    `<br><i>${prov} S=min(L1−2, L2cap−15, L3−18, WQn−16.2; the last on land); viable where S ≥ 0. `+
+    `<br><i>${prov} S=min(L1−1.2, L2cap−15, L3−18, WQn−16.2; the last on land); viable where S ≥ 0. `+
     `Self-sustaining-in-the-wild limit; thermal and light envelope, `+
     `adequate water assumed (rain, groundwater or irrigation); `+
     `winter-light term from ERA5 sunshine proxy 2020–2022.</i>`;

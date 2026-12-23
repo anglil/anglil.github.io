@@ -21,22 +21,34 @@ and checked against palmtalk.org field reports rather than from
 fruiting-quality optima. All five are temperature statistics; neither water
 nor humidity is a criterion.
 
-  L1 >= +2.0 degC   1-in-10-year coldest night. The species profile gives a
-                    minimum tolerated temperature of 0 degC and a 4-12 degC
-                    stress range; freezing is the kill mechanism, so the
-                    decadal cold night must clear it with margin. Lowered from
-                    3.5, which was pinned by Miami (3.9) and cut the whole
-                    Gold Coast north of it: Fort Lauderdale, Hollywood and
-                    Pompano Beach share a cell reading 3.3, and Boca Raton,
-                    West Palm Beach and Jupiter sit between 2.7 and 3.4. At
-                    2.0 the Florida east coast is viable as far north as
-                    Stuart and no further, which is where growers put it:
-                    coconuts survive to Cocoa Beach and St Petersburg between
-                    killing freezes, but long-term survival is south of Stuart
-                    and Sarasota. Nothing else changes hands -- Tampa (1.6),
-                    Mexicali (0.1), Brownsville (-0.4) and Corpus Christi all
-                    stay out, and so does inland Florida, where the Everglades
-                    read 1.0-2.3 against 3.9-7.1 on the coast.
+  L1 >= +1.2 degC   1-in-10-year coldest night. The species profile gives a
+                    minimum tolerated temperature of 0 degC, so the decadal
+                    cold night must clear freezing; +1.2 does, with the
+                    margin a 0.25 deg cell mean warrants.
+
+                    Set by the southern limits rather than by a round number.
+                    It was 3.5, pinned by Miami (3.9), which cut the whole
+                    Florida Gold Coast -- Fort Lauderdale, Hollywood and
+                    Pompano Beach share a cell reading 3.3. At 1.2 the
+                    Florida east coast reaches Stuart (1.6) and stops at Vero
+                    Beach (0.7), and Coral Springs (1.2) comes in. In Brazil
+                    it admits the Santa Catarina coast where growers report
+                    coconut palms planted densely -- Florianopolis 1.2,
+                    Laguna 1.3 -- and stops there.
+
+                    Porto Alegre further south reads 0.4 but is excluded by
+                    the coldest-month floor instead, at 14.0 against 15.0,
+                    and that is the right reason: growers there report a
+                    dozen palms in good health that do NOT fruit, which is
+                    exactly what a failed inflorescence floor predicts. The
+                    Pelotas candidate, further south again, turned out to be
+                    a Phoenix hybrid rather than a coconut.
+
+                    Nothing else changes hands: Mexicali (0.1), Brownsville
+                    (-0.4), Corpus Christi, Curitiba (-2.0), Montevideo and
+                    Buenos Aires all stay out, and so does inland Florida
+                    west of the Everglades edge -- Immokalee 1.0, Clewiston
+                    -0.2.
 
   L2 >= 15.0 degC   coldest-month mean. Inflorescences abort below 15 degC,
                     so below this a stand cannot renew itself even where
@@ -152,7 +164,7 @@ ROWS, COLS = 720, 1440
 RES = 0.25
 SIMPLIFY_TOL = 0.012        # deg; max distance the drawn line may leave the contour
 
-THRESHOLDS = {"L1": 2.0, "L2": 15.0, "L3": 18.0, "WQN": 16.2}
+THRESHOLDS = {"L1": 1.2, "L2": 15.0, "L3": 18.0, "WQN": 16.2}
 NO_CONSTRAINT = 99.0   # margin used where a land-only criterion does not apply
 
 
@@ -351,7 +363,7 @@ def main():
         "type": "FeatureCollection",
         "properties": {
             "criteria": THRESHOLDS,
-            "rule": "S = min(L1-2.0, L2-15.0, L3-18.0, WQn-16.2; the last on land only); viable where S >= 0",
+            "rule": "S = min(L1-1.2, L2-15.0, L3-18.0, WQn-16.2; the last on land only); viable where S >= 0",
             "simplify_tolerance_deg": SIMPLIFY_TOL,
             "note": "Single decisive line. No uncertainty band.",
         },
