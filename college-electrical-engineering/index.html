@@ -6916,19 +6916,34 @@
     
   <div class="page" id="ant-page-30">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 30</div>
-  <p>3. Impedance Example</p>
-  <p>P48. Example 2.8 (Delta Impedance).</p>
-  <p>$$ Z_{c} = \frac{1 + \Gamma_{F}}{1 - \Gamma_{F}} = \frac{1 + \Gamma_{F} e^{-j2k_{a}z}}{1 - \Gamma_{F} e^{j2k_{a}z}} $$</p>
-  <p>$$ = \frac{1 + \Gamma_{F} e^{-j\pi}}{1 - \Gamma_{F} e^{-j\pi}} = \frac{1 - \Gamma_{F}}{1 + \Gamma_{F}} = \frac{1}{2\Gamma_{F}} $$</p>
-  <p>P76. 2.10.</p>
-<div class="figure"><img src="images/ant_page_30_diag_1.png" class="diagram" alt="Page 30 Diagram 1" /></div>
-  <p>$$ Z_{F} = \frac{20 - j30}{30} = 0.67 - j1 $$</p>
-<div class="figure"><img src="images/ant_page_30_diag_2.png" class="diagram" alt="Page 30 Diagram 2" /></div>
-  <p>4. Voltage Distribution</p>
-  <p>P46. Example 2.6. Before.</p>
-  <p>$$ \Gamma_{F} = \frac{4 - 1}{4 + 1} = \frac{2 - 1}{2 + 1} = \frac{1}{3} = \frac{V_{0-}}{V_{0+}} $$</p>
-  <p>$$ Z = 0 \text{ when } |V| = |V_{0+}|(1 + \frac{1}{3}) $$</p>
-<div class="figure"><img src="images/ant_page_30_diag_3.png" class="diagram" alt="Page 30 Diagram 3" /></div>
+    <p><strong>3. Worked examples read off the chart.</strong></p>
+    <p>P48, example 2.8 &mdash; the quarter-wave transformer.</p>
+    <div class="figure"><img src="images/ant_page_30_diag_1.png" class="diagram" alt="A line of impedance Z-c, a quarter-wave section of impedance Z-c-prime, and then the load" /><div class="caption">A quarter-wave section of impedance $Z_c'$ between the line and the load $\bar{z}_F$.</div></div>
+    <div class="figure"><img src="images/ant_page_30_diag_2.png" class="diagram" alt="An impedance chart with two points on the real axis either side of the centre" /><div class="caption">On the impedance chart the load and its transform sit on the real axis, one inside and one outside the unit circle.</div></div>
+    <p>Following it round the chart:</p>
+    <p>$$ \bar{R}_F \;\rightarrow\; \bar{R}_F Z_c \;\rightarrow\; \frac{\bar{R}_F Z_c}{Z_c'} \;\rightarrow\; \frac{Z_c'}{\bar{R}_F Z_c} \;\rightarrow\; \frac{Z_c'^{2}}{\bar{R}_F Z_c} \;\rightarrow\; \frac{Z_c'^{2}}{\bar{R}_F Z_c^{2}} \triangleq 1 $$</p>
+    <p>$$ \therefore\;\; Z_c' = \sqrt{\bar{R}_F Z_c^{2}} = \sqrt{R_F Z_c} $$</p>
+    <p>and directly,</p>
+    <p>$$ z_i = \frac{1 + \Gamma}{1 - \Gamma} = \frac{1 + \Gamma_F e^{-j2k_z z}}{1 - \Gamma_F e^{-j2k_z z}} = \frac{1 + \Gamma_F e^{-j\pi}}{1 - \Gamma_F e^{-j\pi}} = \frac{1 - \Gamma_F}{1 + \Gamma_F} = \frac{1}{\bar{z}_F} $$</p>
+
+    <p>P76, problem 2.10.</p>
+    <div class="figure"><img src="images/ant_page_30_diag_3.png" class="diagram" alt="A fifty ohm line, a thirty ohm section of length 0.2 lambda into a load of twenty minus j thirty ohms, with a sixty ohm stub of length 0.15 lambda" /><div class="caption">The arrangement: $0.15\lambda$ of $50\,\Omega$ line, $0.2\lambda$ of $30\,\Omega$ line into $20 - j30\,\Omega$, with a $60\,\Omega$ stub $0.15\lambda$ long.</div></div>
+    <p>$$ \bar{z}_F = \frac{20 - j30}{30} = 0.67 - j1 $$</p>
+    <p>Turning $0.2\lambda$ clockwise gives about $0.36 + j0.3$.</p>
+    <div class="figure"><img src="images/ant_page_30_diag_4.png" class="diagram" alt="An admittance chart with an arc swept round towards minus j nought point seven three" /><div class="caption">On the admittance chart, the run round to $-j0.73$.</div></div>
+    <p>Normalising to $30\,\Omega$ gives about $10.8 + j10$; normalising to $50\,\Omega$ gives $0.216 + j0.204$. With the stub in parallel,</p>
+    <p>$$ 0.216 + j0.204 - j0.73 = 0.216 - j0.526 $$</p>
+    <p>and turning a further $0.15\lambda$ clockwise finishes it.</p>
+    <p style="font-size:0.9rem; color:var(--text-light);">Some of the figures on these lines run past the right edge of the scan and are only partly legible.</p>
+
+    <p><strong>4. Drawing the voltage along the line.</strong></p>
+    <p>P46, example 2.6 &mdash; as above. P76, problem 2.2.</p>
+    <p><strong>(a)</strong></p>
+    <div class="figure"><img src="images/ant_page_30_diag_5.png" class="diagram" alt="A quarter-wavelength of line of impedance Z-c ending in a load of twice Z-c" /><div class="caption">A quarter wavelength of line into a load of $2Z_c$.</div></div>
+    <p>$$ \Gamma_F = \frac{\bar{z}_F - 1}{\bar{z}_F + 1} = \frac{2 - 1}{2 + 1} = \frac{1}{3} = \frac{V_{0-}}{V_{0+}} $$</p>
+    <p>$$ \therefore\;\; |V| = |V_{0+}| \left| e^{\,jk_z z} + \tfrac{1}{3} e^{-jk_z z} \right| = |V_{0+}| \left| 1 + \tfrac{1}{3} e^{-j2k_z z} \right| $$</p>
+    <p>and at $z = 0$, $|V| = |V_{0+}| \left( 1 + \tfrac{1}{3} \right)$.</p>
+    <div class="figure"><img src="images/ant_page_30_diag_6.png" class="diagram" alt="The voltage magnitude rising towards the load end of the line" /><div class="caption">$|V|$ along the line, largest at the load.</div></div>
   </div>
   <hr />
 
