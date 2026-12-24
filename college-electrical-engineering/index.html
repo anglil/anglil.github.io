@@ -693,51 +693,47 @@
   
   <div class="page" id="page-17">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 17</div>
-  <h3>Linear Resistive Circuit Analysis</h3>
-  <h3># 1. Node Voltage Method:
-In the circuit, select one node as the reference node, setting its voltage to zero. The voltage of other nodes is called the node voltage \(U_n\), \(U_m\), etc. The circuit automatically satisfies Kirchhoff's Current Law (KCL). Only write the (n-1) KCL equations at the nodes.</h3>
-  <p>1. If the circuit only contains current sources, voltage sources, and resistors, then there is a general form:
-   - Mutual conductance is positive, mutual resistance is negative. Actual voltage sources are converted to actual current sources. This is a symmetrical circuit.
-2. If the circuit contains dependent sources, first convert the dependent source into an independent source, write the node equation, and then write the control quantity and node voltage relationship equation.
-3. If the circuit contains resistors in series with ideal current sources or resistors in parallel with ideal voltage sources, then the resistance in the equation has no effect, and it causes the current at a certain node to be known or the voltage at two nodes to be known.
-4. If there are two nodes connected by a pure voltage source (or dependent voltage source), you can write the node equation by selecting the reference node at the negative terminal of the voltage source, adding the voltage source branch current, and adding the voltage source into the generalized node. (When using the generalized node method, the concept of "mutual conductance" is expanded)</p>
-  <h3># 2. Mesh Current Method:
-In the circuit mesh, assume the mesh current, making the actual current on each branch the algebraic sum of the currents in all meshes. The mesh current automatically satisfies Kirchhoff's Current Law (KCL). Only write the (b-n+1) mesh KCL equations.</h3>
-  <p>1. If the circuit only contains current sources, voltage sources, and resistors, then there is a general form:
-   - The currents in the two meshes are the same when they are positive, and opposite when they are negative. The voltage source's voltage direction is opposite to the mesh current (parallel) when it is positive. (Compare with the node voltage method, the current flowing into the node is positive).
-2. If the circuit contains dependent sources, treat them as independent sources and write the equation, and then find the relationship between the control quantity and the mesh current.
-3. If there are current sources in parallel with resistors, convert them to voltage sources. If there are resistors in parallel with ideal voltage sources, the current source and the resistor in series with the ideal voltage source are not considered.</p>
+  <h3>Analysis of Linear Resistive Circuits</h3>
+  <p><strong>1. The node-voltage method.</strong></p>
+  <p>Choose one node of the circuit as the reference node and let its potential be zero. The voltages of the remaining nodes are then called the <em>node voltages</em> $U_{n1},\, U_{n2},\, \ldots$ They satisfy KVL automatically, so it is only necessary to write the KCL equations at those $(n-1)$ nodes.</p>
+  <p><strong>&#9312;</strong> If the circuit contains nothing but current sources, voltage sources and resistances, the equations take the general form in which the <em>self-conductances</em> are positive and the <em>mutual conductances</em> negative, every practical voltage source having first been converted into a practical current source. The coefficient matrix is then symmetric.</p>
+  <p><strong>&#9313;</strong> If controlled sources are present, first treat each controlled source as though it were an independent source and write the node equations; then write the further equations relating each controlling variable to the node voltages.</p>
+  <p><strong>&#9314;</strong> If the circuit contains a resistance in series with an ideal current source, or a resistance in parallel with an ideal voltage source, such resistances contribute nothing to the coefficients of the equations. What they do instead is to make either the current fed into some node known, or the voltage between two nodes known.</p>
+  <p><strong>&#9315;</strong> If a pure voltage source (or a controlled voltage source) is connected between two nodes, the node equations can still be written, by any of these devices: choosing the reference node at the negative terminal of that source; introducing the branch current of the voltage source as an extra unknown; or absorbing the voltage source into a generalised node. (When the generalised-node method is used, the notion of &ldquo;self-conductance&rdquo; is correspondingly widened.)</p>
+  <p><strong>2. The loop-current method.</strong></p>
+  <p>Imagine a loop current circulating in each loop of the circuit, so that the actual current in every branch is the algebraic sum of all the loop currents flowing in that branch. Since loop currents satisfy KCL automatically, it is only necessary to write the KVL equations of $(b - n + 1)$ loops.</p>
+  <p><strong>&#9312;</strong> If the circuit contains nothing but current sources, voltage sources and resistances, the general form is this: on a mutual resistance the term is positive when the currents of the two loops run the same way through it, and negative when they run opposite ways; a voltage source in the loop is taken positive when the direction of its voltage is opposite to the direction in which the loop current is traced. (Compare the node-voltage method, where current flowing <em>into</em> the node is taken positive.)</p>
+  <p><strong>&#9313;</strong> If controlled sources are present, treat them as independent sources when writing the equations, and then find the further equations relating each controlling variable to the loop currents.</p>
+  <p><strong>&#9314;</strong> When there is a current source in parallel with a resistance, convert it into a voltage source. When there is a resistance in series with an ideal current source, or a resistance in parallel with an ideal voltage source, the former is dealt with below, and the latter is simply ignored.</p>
   </div>
   <hr />
 
   
   <div class="page" id="page-18">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 18</div>
-  <p>4. Regardless of whether there is a resistor in the common branch of the two loops, as long as there is a current source, it can be used.  
-   - When selecting a loop, ensure the current source is not part of any loop.
-   - Increase the current source's voltage.
-   - Define the generalized mesh (with equations of neighboring meshes and its own KVL constraints).</p>
-  <p>3. Superposition Theorem  
-   The response (current or voltage between two points in the circuit) and the excitation (independent power source) satisfy superposition.  
-   Since the branch voltage and branch current can be expressed linearly in terms of the branch voltage, the linear resistive circuit's response and excitation satisfy superposition.  
-   Note: When a controlled source is in the circuit, the controlled relationship remains unchanged. The effect of the controlled source is only reflected in the circuit containing the independent source, not in the superposition.  
-   - Voltage sources not in use are set to zero → short circuit  
-   - Current sources not in use are set to zero → open circuit</p>
-  <p>4. Homogeneity Theorem  
-   The response and excitation satisfy homogeneity (linear equations are linear).  
-   When all independent sources change by k times, the response also changes by k times (including controlled sources).</p>
-  <p>5. Replacement Theorem  
-   Assuming ab contains an independent source and a resistor.  
-   The voltage u = u0 - R0i.  
-   The current i = u0 / R0.  
-   The voltage u = R0i.  
-   The current i = u0 / R0.  
-   The voltage u = u0 - R0i.  
-   The current i = u0 / R0.  
-   The voltage u = R0i.  
-   The current i</p>
-
-  <div class="figure"><img src="images/page_18_diag_1.png" class="diagram" alt="Page 18 Fallback Diagram" /></div>
+  <p><strong>&#9315;</strong> Whether or not there is a resistance on the branch common to two loops, so long as a current source sits there any of the following will serve:</p>
+  <ul>
+  <li>when the independent loops are chosen, arrange that the current-source branch belongs to one loop only;</li>
+  <li>introduce the voltage across the current source as a further unknown;</li>
+  <li>set up a generalised mesh enclosing the current source (which supplies an equation shared with the neighbouring mesh together with the KVL constraint of the mesh itself).</li>
+  </ul>
+  <p><strong>3. The superposition theorem.</strong></p>
+  <p>This follows from the additivity holding between the response (a current in the circuit, or the voltage between two points) and the excitation (the independent sources). Since every branch voltage and every branch current can be written as a linear combination of the node voltages, response and excitation in a linear resistive circuit do satisfy additivity.</p>
+  <p><em>Note.</em> When controlled sources are present they stay in the circuit and their controlling relations are left untouched; the action of a controlled source must be exhibited within each circuit that retains an independent source, and the controlled source itself takes no part in the superposition.</p>
+  <ul>
+  <li>a voltage source not acting is set to zero &rarr; short circuit;</li>
+  <li>a current source not acting is set to zero &rarr; open circuit.</li>
+  </ul>
+  <p><strong>4. The homogeneity theorem.</strong></p>
+  <p>This follows from the homogeneity holding between response and excitation, itself a consequence of the linear system of equations: when every independent source in the circuit is changed by a factor $k$, the response changes by the same factor $k$ (controlled sources included).</p>
+  <p><strong>5. The substitution theorem.</strong></p>
+  <div class="figure"><img src="images/page_18_diag_1.png" class="diagram" alt="Network N with terminals a and b, feeding a resistance branch on the right" /><div class="caption">The one-port $N$, with terminals $a$ and $b$, feeding a resistance branch.</div></div>
+  <p>Suppose that what lies to the left of $a$&ndash;$b$ contains independent sources and resistances, and that its port volt&ndash;ampere relation is</p>
+  <p>$$ u = u_0 - R_0\, i $$</p>
+  <p>while what lies to the right is a resistance branch, $u = R\,i$. The operating point of the system is then the one shown below.</p>
+  <div class="figure"><img src="images/page_18_diag_2.png" class="diagram" alt="Graph of current against voltage: the straight line u equals R i through the origin meets the falling line u equals u_0 minus R_0 i at the operating point" /><div class="caption">The line $u = R\,i$ through the origin meets the source line $u = u_0 - R_0 i$ at the operating point $P$; its coordinates are the port voltage and the port current.</div></div>
+  <p>If the resistance branch on the right is replaced by a voltage source of value $u$, or by a current source of value $i$, then clearly no quantity anywhere in $N$ changes. In fact the one-port on the right may be replaced by <em>any</em> one-port whose volt&ndash;ampere relation meets $u = u_0 - R_0 i$ at $P$ and nowhere else, and the working state everywhere in $N$ will still be unchanged.</p>
+  <p><em>Note.</em> The branch being replaced must have no coupling with $N$.</p>
 
   </div>
   <hr />
@@ -745,69 +741,55 @@ In the circuit mesh, assume the mesh current, making the actual current on each 
   
   <div class="page" id="page-19">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 19</div>
-  <p>6. Thevenin's Theorem:
-For any circuit composed of linear resistors, linear controlled sources, and independent voltage sources, the circuit can be simplified to a voltage source in series with a resistor.  
-$$U_{0}$$ is the open-circuit voltage.  
-The equivalent resistance is the total resistance of the circuit when all independent sources are set to zero.  
-(1) The open-circuit voltage can be calculated using the voltage drop method, loop current method, superposition theorem, and simple resistance circuit analysis methods.  
-(2) The resistance can be calculated using the equivalent resistance method.  
-(3) The controlled source's controlled quantity in the circuit cannot be equivalent to $$U_{0}$$ and $$R_{i}$$ when the controlled quantity is outside the circuit.  
-(4) The resistance can be negative.  
-(5) As long as the circuit is linearly equivalent, it can be transformed.  
-Norton's Theorem: $$I_{0}$$, $$G_{i}$$ ↔ $$U_{0}$$, $$R_{i}$$</p>
-  <p>7. Kirchhoff's Current Law:
-For any network N and $$\hat{N}$$ with the same topology, if the reference directions of the branches are the same, and the voltages and currents of the branches are taken as the same reference direction, then:
-$$\sum_{k=1}^{n} u_{k} i_{k} = 0$$</p>
-  <p>Proof: Suppose k branches are connected between nodes α and β.  
-$$U_{k}$$ = $$U_{\alpha}$$ - $$U_{\beta}$$  
-$$U_{k}$$ = $$U_{\alpha}$$ $$i_{\alpha}$$ - $$U_{\beta}$$ $$i_{\beta}$$ = $$U_{\alpha}$$ $$i_{\alpha}$$ + $$U_{\beta}$$ $$i_{\beta}$$  
-Where $$i_{\alpha}$$ represents the current flowing out of node α, and $$i_{\beta}$$ represents the current flowing out of node β.  
-The sum of the currents flowing through all branches in the circuit is zero.  
-$$U_{\alpha}$$ $$i_{\alpha}$$ + $$U_{\beta}$$ $$i_{\beta}$$ + ... + $$U_{k}$$ $$i_{k}$$ = 0</p>
+  <p><strong>6. Th&eacute;venin's theorem.</strong></p>
+  <p>Any one-port circuit built out of linear resistances, linear controlled sources and independent sources has, so far as its $u$&ndash;$i$ relation is concerned, the same behaviour as a series circuit of an ideal voltage source $u_0$ with a resistance $R_i$, where</p>
+  <ul>
+  <li>the <strong>voltage source</strong> is the open-circuit voltage of the circuit;</li>
+  <li>the <strong>resistance</strong> is the equivalent resistance of the port after every independent source inside it has been set to zero.</li>
+  </ul>
+  <p><strong>&#9312;</strong> The open-circuit voltage may be found by the node-voltage method, by the loop-current method, by the superposition theorem, or by simple resistive-circuit analysis.</p>
+  <p><strong>&#9313;</strong> The resistance may be obtained by equivalent simplification of the resistances, or as the ratio of the open-circuit voltage to the short-circuit current.</p>
+  <p><strong>&#9314;</strong> When a controlled source has its controlled quantity inside the port while its controlling quantity lies outside the port, the circuit cannot be reduced to $u_0$ in series with $R_i$.</p>
+  <p><strong>&#9315;</strong> When controlled sources are present, the equivalent resistance may turn out to be a <em>negative</em> resistance.</p>
+  <p><strong>&#9316;</strong> Provided only that the circuit on which the Th&eacute;venin transformation is performed is linear &mdash; whatever lies outside the port being arbitrary &mdash; the transformation may always be made.</p>
+  <p><strong>Norton's theorem.</strong></p>
+  <p>$$ I_0,\ G_i \quad \Longleftrightarrow \quad u_0,\ R_i $$</p>
+  <p><strong>7. Tellegen's theorem.</strong></p>
+  <p>Let the networks $N$ and $\hat{N}$ have the same topological structure, let corresponding branches be given the same reference direction, and let the voltage and the current of every branch be given associated reference directions. Then</p>
+  <p>$$ \sum_{k=1}^{b} u_k \hat{\imath}_k = 0, \qquad \sum_{k=1}^{b} \hat{u}_k i_k = 0 $$</p>
+  <p><strong>Proof.</strong> Let branch $k$ join the nodes $\alpha$ and $\beta$. Multiply the voltage $u_k$ of branch $k$ in the left-hand figure by the current $\hat{\imath}_k$ of branch $k$ in the right-hand figure.</p>
+  <div class="figure"><img src="images/page_19_diag_1.png" class="diagram" alt="Branch k of network N carrying voltage u_k and current i_k between nodes alpha and beta, beside the corresponding branch of the network N-hat" /><div class="caption">Branch $k$ between nodes $\alpha$ and $\beta$, in $N$ and in $\hat{N}$; corresponding branches carry the same reference direction.</div></div>
+  <p>$$ u_k \hat{\imath}_k = (u_\alpha - u_\beta)\,\hat{\imath}_{\alpha\beta} = u_\alpha \hat{\imath}_{\alpha\beta} - u_\beta \hat{\imath}_{\alpha\beta} = u_\alpha \hat{\imath}_{\alpha\beta} + u_\beta \hat{\imath}_{\beta\alpha} $$</p>
+  <p>where $\hat{\imath}_{\alpha\beta}$ denotes the current flowing <em>out of</em> node $\alpha$, and $\hat{\imath}_{\beta\alpha}$ the current flowing out of node $\beta$.</p>
+  <p>Multiplying the corresponding voltages and currents of every branch of the circuit and summing, we obtain</p>
+  <p>$$ u_1 \hat{\imath}_1 + u_2 \hat{\imath}_2 + \cdots + u_b \hat{\imath}_b $$</p>
   </div>
   <hr />
 
   
   <div class="page" id="page-20">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 20</div>
-  <p>The text and formulas extracted from the handwritten note are as follows:</p>
-  <p>---</p>
-  <p>The text at the top of the page discusses the transformation of a circuit's voltage into nodal voltage and the subsequent combination of currents at the same node. It leads to the following expression:</p>
-  <p>$$\sum_{k=1}^{k} u_{n} \hat{I}_{n} = u_{n,1} \sum_{k=1}^{k} \hat{I}_{n} + ... + u_{n,k} \sum_{k=1}^{k} \hat{I}_{n} + ... + u_{n,m} \sum_{k=1}^{k} \hat{I}_{n}$$</p>
-  <p>From this, it is deduced that:</p>
-  <p>$$\sum_{k=1}^{k} \hat{I}_{n} = 0$$</p>
-  <p>Thus,</p>
-  <p>$$\sum_{k=1}^{k} u_{n} \hat{I}_{n} = 0$$</p>
-  <p>---</p>
-  <p>The section titled "8. Ohm's Law" discusses the relationship between voltage and current in a circuit. It presents two forms of Ohm's Law:</p>
-  <p>1. Form 1: $$\frac{u_{1}(t)}{u_{2}(t)} = \frac{i_{1}(t)}{i_{2}(t)}$$ or $$u_{1}(t) i_{2}(t) = u_{2}(t) i_{1}(t)$$</p>
-  <p>The proof provided states that in the left diagram, there are b branches, and the circuit within the box has b-2 branches. The voltage and current on these branches are denoted as u_k(t) and i_k(t) for k=3, ..., b. In the right diagram, the corresponding voltage and current are denoted as u_k(t) and i_k(t) for k=3, ..., b. According to Kirchhoff's Current Law:</p>
-  <p>$$\left\{\begin{array}{l}
-u_{1}(t) i_{1}(t) + 0 + \sum_{k=3}^{b} u_{k}(t) i_{k}(t) = 0 \\
-0 + u_{2}(t) i_{2}(t) + \sum_{k=3}^{b} u_{k}(t) i_{k}(t) = 0
-\end{array}\right.$$</p>
-  <p>Since the left and right diagrams represent the same circuit, it follows that:</p>
-  <p>$$u_{1}(t) i_{1}(t) = i_{1}(t) R, u_{2}(t) i_{2}(t) = i_{2}(t) u_{2}(t)$$</p>
-  <p>Thus,</p>
-  <p>$$\sum_{k=3}^{b} u_{k}(t) i_{k}(t) = \sum_{k=3}^{b} u_{k}(t) i_{k}(t)$$</p>
-  <p>Therefore,</p>
-  <p>$$u_{1}(t) i_{1}(t) = u_{2}(t) i_{2}(t)$$</p>
-  <p>This implies:</p>
-  <p>$$G_{21} = \left.\frac{u_{2}(t)}{u_{1}(t)}\right|_{i_{2}=0} = G_{12} = \left.\frac{i_{1}(t)}{u_{1}(t)}\right|_{i_{1}=0}$$</p>
-  <p>This is the necessary and sufficient condition for two-terminal mutual conductance.</p>
-  <p>---</p>
-  <p>The section concludes with the following:</p>
-  <p>$$\frac{u_{1}(t)}{u_{2}(t)} = \frac{i_{1}(t)}{i_{2}(t)} \quad \Leftrightarrow \quad i_{1}(t) u_{2}(t) = i_{2}(t) u_{1}(t) \quad \Leftrightarrow \quad R_{21} = R_{12}$$</p>
-  <p>---</p>
-  <p>The text at the bottom of the page discusses the relationship between voltage and current in a circuit, specifically in the context of mutual conductance. It states that the mutual conductance G_{21} is equal to the mutual conductance G_{12}, and that this is the necessary and sufficient condition for two-terminal mutual conductance. The final equation shows that the mutual conductance is equal to the reciprocal of the resistance between the two terminals.</p>
-
-  <div class="figure"><img src="images/page_20_diag_1.png" class="diagram" alt="Page 20 Fallback Diagram" /></div>
-
-
-  <div class="figure"><img src="images/page_20_diag_2.png" class="diagram" alt="Page 20 Fallback Diagram" /></div>
-
-
-  <div class="figure"><img src="images/page_20_diag_3.png" class="diagram" alt="Page 20 Fallback Diagram" /></div>
+  <p>Express the branch voltages of the sum above in terms of the node voltages, and then collect the current coefficients standing in front of one and the same node voltage. This gives an expression of the form</p>
+  <p>$$ \sum_{k=1}^{b} u_k \hat{\imath}_k = U_{n1}\sum_{n1}\hat{\imath} + \cdots + U_{nk}\sum_{nk}\hat{\imath} + \cdots + U_{nn}\sum_{nn}\hat{\imath} $$</p>
+  <p>Since, by KCL at each node,</p>
+  <p>$$ \sum_{nk}\hat{\imath} = 0 $$</p>
+  <p>it follows that</p>
+  <p>$$ \sum_{k=1}^{b} u_k \hat{\imath}_k = 0 $$</p>
+  <p><strong>8. The reciprocity theorem.</strong></p>
+  <div class="figure"><img src="images/page_20_diag_1.png" class="diagram" alt="A passive linear resistive network driven at port one by a voltage source with the current measured at port two, beside the same network driven at port two with the current measured at port one" /><div class="caption">Left: the source $u_{s1}(t)$ at port 1, the response being the current $i_2(t)$ in the short-circuited port 2. Right: the source $u_{s2}(t)$ at port 2, the response being the current $i_1(t)$ in the short-circuited port 1.</div></div>
+  <p><strong>First form.</strong></p>
+  <p>$$ \frac{i_2(t)}{u_{s1}(t)} = \frac{i_1(t)}{u_{s2}(t)} \qquad \text{or} \qquad u_{s1}(t)\,i_1(t) = u_{s2}(t)\,i_2(t) $$</p>
+  <p><strong>Proof.</strong> Suppose the left-hand figure has $b$ branches in all, so that the box contains $b-2$ of them. Write the voltage and the current of those branches as $u_k(t)$ and $i_k(t)$, $k = 3, \ldots, b$, and write the voltage and the current of the corresponding branches of the right-hand figure as $\hat{u}_k(t)$ and $\hat{\imath}_k(t)$. Tellegen's theorem then gives</p>
+  <p>$$ \left\{ \begin{aligned} u_{s1}(t)\,\hat{\imath}_1(t) + 0 + \sum_{k=3}^{b} u_k(t)\,\hat{\imath}_k(t) &= 0 \\ 0 + u_{s2}(t)\,i_2(t) + \sum_{k=3}^{b} \hat{u}_k(t)\,i_k(t) &= 0 \end{aligned} \right. $$</p>
+  <p>Since the two boxes contain one and the same resistive circuit,</p>
+  <p>$$ u_k(t)\,\hat{\imath}_k(t) = i_k(t)\,R_k\,\hat{\imath}_k(t) = i_k(t)\,\hat{u}_k(t) $$</p>
+  <p>$$ \therefore\quad \sum_{k=3}^{b} u_k(t)\,\hat{\imath}_k(t) = \sum_{k=3}^{b} \hat{u}_k(t)\,i_k(t) $$</p>
+  <p>$$ \therefore\quad u_{s1}(t)\,\hat{\imath}_1(t) = u_{s2}(t)\,i_2(t) $$</p>
+  <p>$$ \therefore\quad G_{21} = \left.\frac{i_2(t)}{u_{s1}(t)}\right|_{u_{s2}=0} = G_{12} = \left.\frac{\hat{\imath}_1(t)}{u_{s2}(t)}\right|_{u_{s1}=0} $$</p>
+  <p>which is the necessary and sufficient condition for a two-port to be reciprocal.</p>
+  <p><strong>Second form.</strong></p>
+  <div class="figure"><img src="images/page_20_diag_2.png" class="diagram" alt="A resistive network driven at port one by a current source with the voltage measured at the open port two, beside the same network driven at port two with the voltage measured at port one" /><div class="caption">The dual arrangement: the excitation is a current source and the response is the voltage at the opposite, open-circuited port.</div></div>
+  <p>$$ \frac{u_2(t)}{i_{s1}(t)} = \frac{u_1(t)}{i_{s2}(t)} \qquad \Longleftrightarrow \qquad i_{s1}(t)\,u_1(t) = i_{s2}(t)\,u_2(t) \qquad \Longleftrightarrow \qquad R_{21} = R_{12} $$</p>
 
   </div>
   <hr />
