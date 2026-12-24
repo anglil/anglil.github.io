@@ -39,276 +39,307 @@
 
   <div class="page" id="page-1">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 1</div>
-  <ol>
-    <li>Complex Numbers and Complex Functions
-   - z = r(cosθ + i sinθ) = re^(iθ) = x + iy
-   - Arg z = arg z + 2kπ, k = 0, ±1, ±2, ...
-   - arg z = {arctan(y/x) + π} for the first quadrant
-   - arg z = {arctan(y/x) + π} for the second quadrant
-   - arg z = {arctan(y/x) - π} for the third quadrant
-   - ±π/2 for z on the imaginary axis
-   - π for z on the real axis</li>
-  </ol>
-  <ol>
-    <li>|z1z2| = |z1||z2| > |z1z2| = |z1|
-   - Arg(z1z2) = Arg z1 + Arg z2
-   - Arg(z1/z2) = Arg z1 - Arg z2
-   - Meaning: Multiplying two complex numbers is equivalent to rotating the second complex number by the argument of the first and scaling by its magnitude.</li>
-  </ol>
-  <ol>
-    <li>Complex Plane Ω = C ∪ iC</li>
-  </ol>
-  <ol>
-    <li>Complex Functions: (x, y) ∈ Ω → (u, v) : (u, v) = f(x, y)
-   - u = u(x, y)
-   - v = v(x, y)
-   - ω = f(Ω)
-   - If f(Ω) is defined in Ω, z0 is a limit point of Ω. For ∀ε > 0, ∃δ > 0, such that z ∈ V*(z0; δ) ∩ Ω, then f(z) ∈ V(L; ε), then f(z) has a limit L.
-   - If a ∈ Ω, and ∀ε > 0, ∃δ > 0, such that f(V(a; δ) ∩ Ω) ⊂ V(f(a); ε)
-   - Then f(Ω) is continuous at z = a. If f(Ω) is continuous at every point in Ω, then f(Ω) is continuous in Ω.
-   - Limit and continuity of two real-valued functions are equivalent (proof by contradiction).</li>
-  </ol>
-  <ol>
-    <li>Line: Bz + Bz̅ + C = 0
-   - Circle: |z - z0| = R ⇔ Az̅ + Bz + Bz̅ + C = 0</li>
-  </ol>
-  <p>If Ω ⊂ C is compact, and f(Ω) is continuous in Ω, then:
-   - f(Ω) is bounded in Ω, and f maps bounded sets to bounded sets.
-   - |f(z)| ∈ [1, f(z1), f(z2)] for ∀z1, z2 ∈ Ω, ∀z ∈ Ω
-   - f(Ω) is uniformly continuous in Ω. Therefore, u and v are uniformly continuous.</p>
+  <h3>I. Complex Numbers and Functions of a Complex Variable</h3>
+
+  <p><strong>1. Polar form and the argument.</strong></p>
+  $$ z = r(\cos\theta + i\sin\theta) = re^{i\theta} = x + iy $$
+  $$ \operatorname{Arg} z = \arg z + 2k\pi, \qquad k = 0, \pm 1, \pm 2, \ldots $$
+  <p>where $\arg z$ is the principal value of the argument, $\arg z \in (-\pi, \pi]$:</p>
+  $$ \arg z = \begin{cases} \arctan\dfrac{y}{x} & z \text{ in the first or fourth quadrant} \\[4pt] \arctan\dfrac{y}{x} + \pi & z \text{ in the second quadrant} \\[4pt] \arctan\dfrac{y}{x} - \pi & z \text{ in the third quadrant} \\[4pt] \pm\dfrac{\pi}{2} & z \text{ on the imaginary axis} \\[4pt] \pi & z \text{ on the negative real axis} \end{cases} $$
+  <p>Hence the argument is multivalued.</p>
+
+  <p><strong>2. Products and quotients.</strong></p>
+  $$ |z_1 z_2| = |z_1||z_2|, \qquad \left|\frac{z_1}{z_2}\right| = \frac{|z_1|}{|z_2|} $$
+  $$ \operatorname{Arg}(z_1 z_2) = \operatorname{Arg} z_1 + \operatorname{Arg} z_2, \qquad \operatorname{Arg}\!\left(\frac{z_1}{z_2}\right) = \operatorname{Arg} z_1 - \operatorname{Arg} z_2 $$
+  <p>The two sides of each identity are equal <em>as sets</em> &mdash; each contains infinitely many arguments.</p>
+  <p>Geometric meaning: multiplying by a complex number rotates by its argument and scales the modulus by its absolute value.</p>
+
+  <p><strong>3. The Riemann sphere.</strong> $\overline{\mathbb{C}} = \mathbb{C} \cup \{\infty\}$.</p>
+
+  <p><strong>4. Functions of a complex variable.</strong> $(x,y) \in \Omega \mapsto (u,v)$, with $(u,v) = f(x,y)$:</p>
+  $$ \begin{cases} u = u(x,y) \\ v = v(x,y) \end{cases} \qquad \omega = f(z) $$
+  <p>Let $f(z)$ be defined on $\Omega$ and let $z_0$ be a limit point of $\Omega$. If for every $\varepsilon > 0$ there is a $\delta > 0$ such that $z \in V^*(z_0;\delta) \cap \Omega$ implies $f(z) \in V(L;\varepsilon)$, then $f(z)$ has the limit $L$.</p>
+  <p>Let $a \in \Omega$. If for every $\varepsilon > 0$ there is a $\delta > 0$ with $f\big(V(a;\delta) \cap \Omega\big) \subset V\big(f(a);\varepsilon\big)$, then $f(z)$ is continuous at $z = a$. If $f(z)$ is continuous at every point of $\Omega$, it is continuous on $\Omega$.</p>
+  <p>The limit and the continuity of $f$ are equivalent to the limits and the continuity of the two real functions of two variables $u$ and $v$ &mdash; to disprove a limit, approach along different directions.</p>
+
+  <p><strong>5. Lines and circles.</strong></p>
+  $$ \text{Line:}\quad \bar{B}z + B\bar{z} + C = 0 $$
+  $$ \text{Circle:}\quad |z - z_0| = R \iff Az\bar{z} + \bar{B}z + B\bar{z} + C = 0 $$
+  <p>If $\Omega \subset \mathbb{C}$ is compact and $f(z)$ is continuous on $\Omega$, then:</p>
+  <ul>
+    <li>$f(z)$ is bounded on $\Omega$, and $f$ maps compact sets to compact sets;</li>
+    <li>there exist $z_1, z_2 \in \Omega$ such that $|f(z)| \in \big[\,|f(z_1)|,\ |f(z_2)|\,\big]$ for every $z \in \Omega$;</li>
+    <li>$f(z)$ is uniformly continuous on $\Omega$, and so therefore are $u$ and $v$.</li>
+  </ul>
   </div>
   <hr style="margin: 40px 0;" />
 
   <div class="page" id="page-2">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 2</div>
-  <p>**Section II. Analytic Functions**</p>
-  <ol>
-    <li>**Derivative:**
-   - If the limit of the difference quotient exists, the function is differentiable. The derivative is the limit of the difference quotient. The derivative is the sum of the partial derivatives and the mixed partial derivatives. The function satisfies the Cauchy-Riemann equations. (In some points) k = 2. The derivative is continuous and differentiable.</li>
-  </ol>
-  <p>**(1) u, v are two real-valued functions. Their differentiability can be verified through:**</p>
+  <h3>II. Analytic Functions</h3>
+
+  <p><strong>1. The derivative.</strong> If $\displaystyle\lim_{\Delta z \to 0} \frac{f(z_0 + \Delta z) - f(z_0)}{\Delta z}$ exists, $f$ is differentiable at $z_0$. At a single point,</p>
+  $$ f \ \text{differentiable at } z_0 \iff u, v \ \text{differentiable at } z_0 \ \text{and satisfying the C--R equations} $$
+  <p>Sums, differences, products, quotients and compositions of differentiable functions are differentiable.</p>
+
+  <p><strong>1) $u$ and $v$ are two real functions of two variables.</strong> Their differentiability is checked either by</p>
   <ul>
-    <li>**Definition:** $$\left|\frac{\Delta u - \Delta u}{\Delta x^2 + \Delta y^2}\right|_{z_0} = 0$$</li>
-    <li>**Sufficient condition for differentiability:** u, v have continuous partial derivatives at z_0.</li>
+    <li><strong>the definition:</strong> $\left.\left|\dfrac{\Delta u - du}{\rho}\right|\right|_{z \to z_0} = 0$, where $\rho = \sqrt{\Delta x^2 + \Delta y^2}$; or</li>
+    <li><strong>a sufficient condition:</strong> the four partial derivatives of $u$ and $v$ are continuous at $z_0$.</li>
   </ul>
-  <ol>
-    <li>**Differentiable ⇔ u, v are differentiable and satisfy the Cauchy-Riemann equations. Proof:**</li>
-  </ol>
-  <p>**Necessity:** Suppose f(z) is differentiable at z_0 = x_0 + iy_0. Then:
-   $$\left|\frac{f(z_0 + \Delta z) - f(z_0)}{\Delta z} - f'(z_0)\right| < \epsilon \quad \forall \epsilon > 0$$
-   Define $$\varphi(\Delta z) = \frac{f(z_0 + \Delta z) - f(z_0) - f'(z_0)}{\Delta z}$$.
-   Then $$\lim_{\Delta z \to 0} \varphi(\Delta z) = 0$$.
-   $$\therefore f(z_0 + \Delta z) - f(z_0) = f'(z_0) \Delta z + \varphi(\Delta z) \Delta z$$.
-   Let $$f(z_0 + \Delta z) - f(z_0) = \Delta u + i \Delta v$$, $$f'(z_0) = a + ib$$, $$\varphi(\Delta z) = p_1 + i p_2$$.
-   $$\therefore \Delta u + i \Delta v = (a + ib)(\Delta x + i \Delta y) + (p_1 + i p_2)(\Delta x + i \Delta y)$$
-   $$= (a \Delta x - b \Delta y + p_1 \Delta x - p_2 \Delta y) + i (b \Delta x + a \Delta y + p_2 \Delta x + p_1 \Delta y)$$
-   $$\therefore \Delta u = a \Delta x - b \Delta y + p_1 \Delta x - p_2 \Delta y$$
-   $$\Delta v = b \Delta x + a \Delta y + p_2 \Delta x + p_1 \Delta y$$.
-   $$\because \lim_{\Delta z \to 0} \varphi(\Delta z) = 0 \quad \therefore p_1 = p_2 = 0$$.
-   $$\therefore u, v are differentiable at z_0 = x_0 + iy_0$$. Thus, $$a = \frac{\partial u}{\partial x} = \frac{\partial v}{\partial y}$$, $$b = -\frac{\partial u}{\partial y} = \frac{\partial v}{\partial x}$$.</p>
-  <p>**Sufficiency:** $$\because f(z_0 + \Delta z) - f(z_0) = [u(x + \Delta x, y + \Delta y) - u(x, y)] + i [v(x + \Delta x, y + \Delta y) - v(x, y)]$$
-   $$= \Delta u + i \Delta v$$.
-   $$\therefore u, v are differentiable at z_0$$. Thus, $$\Delta u = \frac{\partial u}{\partial x} \Delta x + \frac{\partial u}{\partial y} \Delta y + \varepsilon_1 \Delta x + \varepsilon_2 \Delta y$$
-   $$\Delta v = \frac{\partial v}{\partial x} \Delta x + \frac{\partial v}{\partial y} \Delta y + \varepsilon_3 \Delta x + \varepsilon_4 \Delta y$$.
-   $$\therefore \lim_{\Delta z \to 0} \varepsilon_1 = \lim_{\Delta z \to 0} \varepsilon_2 = \lim_{\Delta z \to 0} \varepsilon_3 = \lim_{\Delta z \to 0} \varepsilon_4 = 0$$.
-   $$\therefore u, v satisfy the Cauchy-Riemann equations. Thus, $$\frac{\partial u}{\partial y} = -\frac{\partial u}{\partial x}$$, $$\frac{\partial v}{\partial y} = \frac{\partial v}{\partial x}$$.</p>
+
+  <p><strong>2) Proof that differentiability is equivalent to $u, v$ being differentiable and satisfying the C&ndash;R equations.</strong></p>
+
+  <p><strong>Necessity.</strong> Let $f(z)$ be differentiable at $z_0 = x_0 + iy_0$. Then for every $\varepsilon > 0$</p>
+  $$ \left|\frac{f(z_0 + \Delta z) - f(z_0)}{\Delta z} - f'(z_0)\right| &lt; \varepsilon $$
+  <p>Put $\rho(\Delta z) = \dfrac{f(z_0+\Delta z) - f(z_0)}{\Delta z} - f'(z_0)$, so that $\lim_{\Delta z \to 0}\rho(\Delta z) = 0$ and</p>
+  $$ f(z_0 + \Delta z) - f(z_0) = f'(z_0)\,\Delta z + \rho(\Delta z)\,\Delta z $$
+  <p>Writing $f(z_0+\Delta z) - f(z_0) = \Delta u + i\Delta v$, $f'(z_0) = a + ib$ and $\rho(\Delta z) = \rho_1 + i\rho_2$,</p>
+  $$ \Delta u + i\Delta v = (a + ib)(\Delta x + i\Delta y) + (\rho_1 + i\rho_2)(\Delta x + i\Delta y) $$
+  $$ = (a\Delta x - b\Delta y + \rho_1 \Delta x - \rho_2 \Delta y) + i\,(b\Delta x + a\Delta y + \rho_2 \Delta x + \rho_1 \Delta y) $$
+  $$ \therefore\ \Delta u = a\Delta x - b\Delta y + \rho_1\Delta x - \rho_2\Delta y $$
+  $$ \Delta v = b\Delta x + a\Delta y + \rho_2\Delta x + \rho_1\Delta y $$
+  <p>Since $\lim_{\Delta z\to 0}\rho(\Delta z) = 0$, also $\lim_{\Delta z \to 0}\rho_1 = \lim_{\Delta z\to 0}\rho_2 = 0$. Hence $u$ and $v$ are differentiable at $z_0 = x_0 + iy_0$, and</p>
+  $$ a = \frac{\partial u}{\partial x} = \frac{\partial v}{\partial y}, \qquad b = -\frac{\partial u}{\partial y} = \frac{\partial v}{\partial x} $$
+
+  <p><strong>Sufficiency.</strong></p>
+  $$ f(z_0+\Delta z) - f(z_0) = \big[u(x+\Delta x, y+\Delta y) - u(x,y)\big] + i\big[v(x+\Delta x, y+\Delta y) - v(x,y)\big] = \Delta u + i\Delta v $$
+  <p>Since $u$ and $v$ are differentiable at $z_0$,</p>
+  $$ \Delta u = \frac{\partial u}{\partial x}\Delta x + \frac{\partial u}{\partial y}\Delta y + \varepsilon_1 \Delta x + \varepsilon_2 \Delta y $$
+  $$ \Delta v = \frac{\partial v}{\partial x}\Delta x + \frac{\partial v}{\partial y}\Delta y + \varepsilon_3 \Delta x + \varepsilon_4 \Delta y $$
+  <p>with $\lim_{\Delta z \to 0}\varepsilon_1 = \lim_{\Delta z\to 0}\varepsilon_2 = \lim_{\Delta z\to 0}\varepsilon_3 = \lim_{\Delta z\to 0}\varepsilon_4 = 0$. Therefore</p>
+  $$ f(z_0+\Delta z) - f(z_0) = \left(\frac{\partial u}{\partial x} + i\frac{\partial v}{\partial x}\right)\Delta x + \left(\frac{\partial u}{\partial y} + i\frac{\partial v}{\partial y}\right)\Delta y + (\varepsilon_1 + i\varepsilon_3)\Delta x + (\varepsilon_2 + i\varepsilon_4)\Delta y $$
+  <p>and by the C&ndash;R equations $\dfrac{\partial u}{\partial y} = -\dfrac{\partial v}{\partial x}$, $\dfrac{\partial v}{\partial y} = \dfrac{\partial u}{\partial x}$,</p>
   </div>
   <hr style="margin: 40px 0;" />
 
   <div class="page" id="page-3">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 3</div>
-  <p>The function f(z) is defined as:
-$$f(z)=\frac{\partial u}{\partial x}+i\cdot \frac{\partial v}{\partial y},$$
-where u and v are real-valued functions of complex variable z. The Cauchy-Riemann equations must be satisfied:
-$$\frac{\partial u}{\partial x}=\frac{\partial v}{\partial y},$$
-and 
-$$-\frac{\partial u}{\partial y}=\frac{\partial v}{\partial x},$$
-for f(z) to be complex differentiable at a point z. If these conditions hold, then the function is said to have an analytic derivative.</p>
-  <p>The Cauchy-Riemann equations are a necessary and sufficient condition for the function to be complex differentiable. If u, v satisfy these equations in a neighborhood of z and are continuous thereon, then f(z) is analytic at that point. The function can be expanded in a Taylor series around z.</p>
-  <p>The derivative of f(z) at point z is given by:
-$$f'(z)=\frac{\partial u}{\partial x}+i\cdot \frac{\partial v}{\partial y},$$
-which is a complex number. If f(z) has an analytic derivative at z, then it can be written as:
-$$f'(z)=\frac{\partial u}{\partial x}+i\cdot \frac{\partial v}{\partial y},$$
-where u and v are the real part of f(z) in terms of x and y. The function is said to be analytic at z if it can be written in this form.</p>
+  $$ f(z_0+\Delta z) - f(z_0) = \left(\frac{\partial u}{\partial x} + i\frac{\partial v}{\partial x}\right)(\Delta x + i\Delta y) + (\varepsilon_1+i\varepsilon_3)\Delta x + (\varepsilon_2+i\varepsilon_4)\Delta y $$
+  <p>that is,</p>
+  $$ \frac{f(z_0+\Delta z)-f(z_0)}{\Delta z} = \frac{\partial u}{\partial x} + i\frac{\partial v}{\partial x} + (\varepsilon_1+i\varepsilon_3)\frac{\Delta x}{\Delta z} + (\varepsilon_2+i\varepsilon_4)\frac{\Delta y}{\Delta z} $$
+  <p>Since $\left|\dfrac{\Delta x}{\Delta z}\right| \le 1$ and $\left|\dfrac{\Delta y}{\Delta z}\right| \le 1$, and every $\varepsilon_k \to 0$, the last two terms vanish as $\Delta z \to 0$. Hence</p>
+  $$ f'(z_0) = \lim_{\Delta z\to 0}\frac{f(z_0+\Delta z)-f(z_0)}{\Delta z} = \frac{\partial u}{\partial x} + i\frac{\partial v}{\partial x} $$
+  <p>so $f(z)$ is differentiable at $z_0$; and at the same time</p>
+  $$ f'(z_0) = \frac{\partial u}{\partial x} + i\frac{\partial v}{\partial x} = \frac{\partial v}{\partial y} - i\frac{\partial u}{\partial y} $$
+
+  <p><strong>2. Analyticity.</strong></p>
+  <ul>
+    <li><strong>Analytic at a point:</strong> $f(z)$ is differentiable at $z_0$ and everywhere in some neighbourhood of $z_0$, which in particular makes $f(z)$ differentiable at $z_0$.</li>
+    <li><strong>Analytic in a region:</strong> $f(z)$ is analytic at every point of the region $D$, which is equivalent to $f(z)$ being differentiable throughout $D$.</li>
+    <li><strong>Not analytic:</strong> every neighbourhood of $z_0$ contains a point at which $f(z)$ fails to be differentiable &mdash; a singular point, where $\lim \dfrac{f(z_0+\Delta z)-f(z_0)}{\Delta z}$ does not exist.</li>
+  </ul>
+  <p><strong>Corollary.</strong> If the partial derivatives of $u$ and $v$ exist and are continuous in the region $D$ and satisfy the C&ndash;R equations, then $f(z)$ is analytic in $D$, and conversely &mdash; a function analytic in a region has derivatives of every order there (Cauchy). Analyticity at a single point carries no such corollary.</p>
+  <p>At a single point: differentiable in the complex sense is the same as differentiable in the real sense together with the C&ndash;R equations; differentiable implies continuous, but not conversely (for instance $f(z) = \bar{z}$); continuous implies that the limit exists, but not conversely (for instance $f(z) = \dfrac{z\,\mathrm{Re}(z)}{|z|}$ at $z = 0$); analytic implies differentiable, but not conversely (for instance $f(z) = z\,\mathrm{Re}(z)$).</p>
+  <p>Moreover, the discontinuity of a partial derivative of $u$ or $v$ at a point does not mean that $u$ and $v$ fail to be differentiable there. Differentiability must then be tested from the definition,</p>
+  $$ \frac{\Delta u - du}{\rho} \to 0 $$
+  <p>as, for example, with</p>
+  $$ f(z) = \begin{cases} |z|^2 \sin\dfrac{1}{|z|} & z \neq 0 \\[4pt] 0 & z = 0 \end{cases} $$
+
+  <p><strong>3. Elementary functions.</strong></p>
+  <p><strong>Exponential.</strong> $e^z = e^x(\cos y + i\sin y)$ &mdash; analytic everywhere, periodic with period $2k\pi i$, and $e^{z_1+z_2} = e^{z_1}\cdot e^{z_2}$.</p>
+  <p><strong>Logarithm.</strong> $\operatorname{Ln} z = \ln|z| + i\operatorname{Arg} z$, with principal branch $\ln z = \ln|z| + i\arg z$, where $\operatorname{Arg} z = \arg z + 2k\pi$, $k = 0, \pm 1, \pm 2, \ldots$ Both $\operatorname{Ln} z$ and $\ln z$ are analytic on the $z$-plane with the origin and the negative real axis removed, and</p>
+  $$ (\operatorname{Ln} z)' = (\ln z)' = \frac{1}{z} $$
+  <p>Note that $n \operatorname{Ln} z \neq \operatorname{Ln} z^n$ and $\operatorname{Ln}\sqrt[n]{z} \neq \frac{1}{n}\operatorname{Ln} z$: the real parts agree, but the sets of values taken by the imaginary parts differ.</p>
+  <p><strong>Powers.</strong> For $a \in \mathbb{C}$,</p>
+  $$ a^b = e^{b\operatorname{Ln} a} = e^{b(\ln|a| + i \operatorname{Arg} a)} = e^{b[\ln|a| + i(\arg a + 2k\pi)]} $$
+  <ul>
+    <li>$b$ an integer: $e^{2kb\pi i} = 1$, so the value is single;</li>
+    <li>$b$ rational $= p/q$ with $p, q$ coprime: $k = 0, 1, 2, \ldots, q-1$, so there are $q$ values;</li>
+    <li>$b$ irrational: infinitely many values;</li>
+    <li>$b$ purely imaginary $= ih$: $e^{2k\pi i \cdot ih} = e^{-2k\pi h}$ &mdash; the modulus changes, the argument does not;</li>
+    <li>$b$ complex $= g + ih$: $e^{2k\pi i(g+ih)} = e^{-2k\pi h}\,e^{2k\pi g i}$ &mdash; both the argument and the modulus change.</li>
+  </ul>
   </div>
   <hr style="margin: 40px 0;" />
 
   <div class="page" id="page-4">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 4</div>
-  <p>The exponential function z^b = e^(bln z), can be decomposed into the original point and the real part of the complex plane. (z^b)' = b z^(b-1).</p>
-  <p>Before: b = integer, unitary
-b = rational, finite value
-b = other, infinite value.</p>
-  <p>Trigonometric functions:
-sin z = (e^(iz) - e^(-iz)) / 2i
-cos z = (e^(iz) + e^(-iz)) / 2
-The derivative of (cos z) = -sin z
-tan z = sin z / cos z = -i (e^(iz) - e^(-iz)) / (e^(iz) + e^(-iz))
-z = π/2 + 2kπ is a pole (cos z has a pole)
-1/z and cos z have no boundary.</p>
-  <p>Hyperbolic functions:
-sh z = (e^z - e^(-z)) / 2
-ch z = (e^z + e^(-z)) / 2
-{sh iy = i sh y, sh iy = i sy}
-{cos iy = ch y, ch iy = cosy}</p>
-  <ol>
-    <li>C-R coordinate form:
-∂u/∂r = 1/r ∂u/∂θ, ∂u/∂θ = -1/r ∂u/∂r</li>
-  </ol>
-  <p>Let r = √(x^2 + y^2) and θ = arctan y/x
-∂u/∂x = ∂u/∂r cosθ - ∂u/∂θ sinθ / r, ∂u/∂y = ∂u/∂r sinθ + ∂u/∂θ cosθ / r
-∂v/∂x = ∂v/∂r cosθ - ∂v/∂θ sinθ / r, ∂v/∂y = ∂v/∂r sinθ + ∂v/∂θ cosθ / r</p>
-  <p>Thus, (∂u/∂r - 1/r ∂v/∂θ) cosθ = (∂v/∂r + 1/r ∂u/∂θ) sinθ.
-(∂u/∂r - 1/r ∂v/∂θ) sinθ = - (∂v/∂r + 1/r ∂u/∂θ) cosθ.
-Thus ∂u/∂r = 1/r ∂v/∂θ. Similarly ∂v/∂r = -1/r ∂u/∂θ.</p>
-  <p>III. Complex variable integral.</p>
-  <ol>
-    <li>Riemann integral of the second kind of closed curves. (Directional, linear, path additivity)
-∫_C f(z) dz ≤ ∫_C |f(z)| ds ≤ M L.
-∫_C f(z) dz = ∫_C u dx - v dy + i ∫_C v dx + u dy.
-∫_C f(z) dz = ∫_a^b f(z(t)) z'(t) dt</li>
-  </ol>
-  <ol>
-    <li>Analytic function integral:
-If f(z) is analytic in the simply connected domain D, and C is a closed curve in D, then ∫_C f(z) dz = 0.</li>
-  </ol>
+  <p><strong>Power function.</strong> $z^b = e^{b\operatorname{Ln} z}$ is analytic on the $z$-plane with the origin and the negative real axis removed &mdash; the origin is a non-isolated singularity &mdash; and $(z^b)' = b\,z^{b-1}$. As above, $b$ an integer gives a single value, $b$ rational finitely many values, and $b$ anything else infinitely many values.</p>
+
+  <p><strong>Trigonometric functions.</strong></p>
+  $$ \sin z = \frac{e^{iz} - e^{-iz}}{2i}, \qquad \cos z = \frac{e^{iz} + e^{-iz}}{2} $$
+  <p>both analytic everywhere, with $(\sin z)' = \cos z$ and $(\cos z)' = -\sin z$.</p>
+  $$ \tan z = \frac{\sin z}{\cos z} = -i\,\frac{e^{iz} - e^{-iz}}{e^{iz} + e^{-iz}} $$
+  <p>$z = \dfrac{\pi}{2} + k\pi$ is a simple pole of $\tan z$, being a simple zero of $\cos z$. Both $|\sin z|$ and $|\cos z|$ are unbounded.</p>
+
+  <p><strong>Hyperbolic functions.</strong></p>
+  $$ \operatorname{sh} z = \frac{e^z - e^{-z}}{2}, \qquad \operatorname{ch} z = \frac{e^z + e^{-z}}{2} $$
+  $$ \sin iy = i \operatorname{sh} y, \quad \operatorname{sh} iy = i \sin y, \qquad \cos iy = \operatorname{ch} y, \quad \operatorname{ch} iy = \cos y $$
+
+  <p><strong>4. The C&ndash;R equations in polar form.</strong></p>
+  $$ \frac{\partial u}{\partial r} = \frac{1}{r}\frac{\partial v}{\partial \theta}, \qquad \frac{\partial v}{\partial r} = -\frac{1}{r}\frac{\partial u}{\partial \theta} $$
+  <p>With $r = \sqrt{x^2+y^2}$ and $\theta = \arctan\dfrac{y}{x}$,</p>
+  $$ \frac{\partial u}{\partial x} = \frac{\partial u}{\partial r}\cos\theta - \frac{\sin\theta}{r}\frac{\partial u}{\partial\theta}, \qquad \frac{\partial u}{\partial y} = \frac{\partial u}{\partial r}\sin\theta + \frac{\cos\theta}{r}\frac{\partial u}{\partial\theta} $$
+  $$ \frac{\partial v}{\partial x} = \frac{\partial v}{\partial r}\cos\theta - \frac{\sin\theta}{r}\frac{\partial v}{\partial\theta}, \qquad \frac{\partial v}{\partial y} = \frac{\partial v}{\partial r}\sin\theta + \frac{\cos\theta}{r}\frac{\partial v}{\partial\theta} $$
+  <p>Substituting these into $\dfrac{\partial u}{\partial x} = \dfrac{\partial v}{\partial y}$ and $\dfrac{\partial u}{\partial y} = -\dfrac{\partial v}{\partial x}$ gives</p>
+  $$ \left(\frac{\partial u}{\partial r} - \frac{1}{r}\frac{\partial v}{\partial\theta}\right)\cos\theta = \left(\frac{\partial v}{\partial r} + \frac{1}{r}\frac{\partial u}{\partial\theta}\right)\sin\theta $$
+  $$ \left(\frac{\partial u}{\partial r} - \frac{1}{r}\frac{\partial v}{\partial\theta}\right)\sin\theta = -\left(\frac{\partial v}{\partial r} + \frac{1}{r}\frac{\partial u}{\partial\theta}\right)\cos\theta $$
+  <p>whence $\dfrac{\partial u}{\partial r} = \dfrac{1}{r}\dfrac{\partial v}{\partial \theta}$, and likewise $\dfrac{\partial v}{\partial r} = -\dfrac{1}{r}\dfrac{\partial u}{\partial \theta}$.</p>
+
+  <h3>III. Integration of Functions of a Complex Variable</h3>
+
+  <p><strong>1. The Riemann integral</strong> &mdash; a line integral of the second kind, and so oriented, linear and additive over paths.</p>
+  $$ \left|\int_C f(z)\,dz\right| \le \int_C |f(z)|\,ds &lt; ML $$
+  $$ \int_C f(z)\,dz = \int_C u\,dx - v\,dy + i\int_C v\,dx + u\,dy $$
+  $$ \int_C f(z)\,dz = \int_\alpha^\beta f[z(t)]\,z'(t)\,dt $$
+
+  <p><strong>2. Integrals of analytic functions.</strong></p>
+  <p><strong>Cauchy&ndash;Goursat.</strong> Let $D \subset \mathbb{C}$ be a simply connected region, $f(z)$ analytic in $D$, and $C$ any rectifiable simple closed curve in $D$. Then</p>
+  $$ \oint_C f(z)\,dz = 0 $$
+  <p><strong>Extension.</strong> Let $D$ consist of a rectifiable simple closed curve $C$ together with its interior. If $f(z)$ is analytic inside and continuous up to the boundary, then $\oint_C f(z)\,dz = 0$.</p>
   </div>
   <hr style="margin: 40px 0;" />
 
   <div class="page" id="page-5">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 5</div>
-  <p>The Cauchy Integral Formula: $f(z_0) = \frac{1}{2\pi i} \oint_C \frac{f(z)}{z-z_0} dz$. $f(z)$ is analytic in $D$ and continuous in $\overline{D}$.</p>
-  <p>Higher-order derivatives formula: $f^{(n)}(z_0) = \frac{n!}{2\pi i} \oint_C \frac{f(z)}{(z-z_0)^{n+1}} dz$. $\Rightarrow$ Higher-order derivatives.</p>
-  <p>Cauchy Inequality: $|f^{(n)}(a)| \leq \frac{n!M}{R^n}$ ($n=1,2,\ldots$). $f(z)$ is analytic in $|z-a|<R$ and bounded by $M$.</p>
-  <p>Liouville's Theorem: If $|f(z)| \leq \frac{M}{R}$, as $R \to \infty$ then $f(z) = \text{constant}$. $f(z)$ is a constant function.</p>
-  <ol>
-    <li>Antiderivative: $f(z)$ is continuous in $D$ and if there exists a function $F(z)$ such that $F(z) = f(z)$, then $F(z)$ is an antiderivative of $f(z)$.</li>
-  </ol>
-  <p>Theorem: If $D$ is a simply connected domain and $f(z)$ is analytic in $D$, then $F(z) = \int_{z_0}^z f(\zeta) d\zeta$.</p>
-  <p>Proof: $D$ has an antiderivative:
-Since $f(z)$ is analytic in $D$, the integral is path-independent. Thus, the integral determines the unique antiderivative $F(z)$ in $D$.</p>
-  <p>2) $F(z)$ is differentiable:
-Since $f(z)$ is continuous at $z_1$, $\forall \epsilon > 0$ $\exists \delta > 0$ such that $|z-z_1| < \delta$ implies $|f(z) - f(z_1)| < \epsilon$.
-$|F(z) - F(z_1)| = \left|\frac{1}{z-z_1} \int_{z_1}^z [f(\zeta) - f(z_1)] d\zeta\right| \leq \frac{1}{|z-z_1|} \int_{z_1}^z |f(\zeta) - f(z_1)| d\zeta | < \frac{1}{\delta} \epsilon \cdot \delta = \epsilon$.
-$\therefore$ Differentiable, $F'(z) = f(z)$</p>
-  <p>$\Rightarrow$ Any order derivative of the antiderivative: Constant.</p>
-  <p>Morera's Theorem: $f(z)$ is continuous in $D$ and $C$ is any simple closed curve in $D$. If $\oint_C f(z) dz = 0$ then $f(z)$ is analytic in $D$.</p>
-  <p>Proof: By hypothesis, $f(z)$ along $B(z_0, \delta)$ is any simple closed curve integral is zero. $\therefore$ $f(z)$ is analytic in $D$.</p>
-  <p>$\therefore$ $F(z)$ is differentiable in $D$ and $F(z)$ is analytic in $D$.</p>
-  <p>$\therefore$ $f(z)$ is analytic.</p>
+  <p><strong>Composite-contour theorem.</strong> For a multiply connected region $D$,</p>
+  $$ \oint_C f(z)\,dz = \sum_k \oint_{C_k} f(z)\,dz $$
+  <p><strong>Contour-deformation principle.</strong> So long as the deformation does not cross a singularity, $\oint_C f(z)\,dz$ is unchanged.</p>
+  <p><strong>Cauchy's integral formula.</strong> For $f(z)$ analytic in $D$ and continuous on $\overline{D}$,</p>
+  $$ f(z_0) = \frac{1}{2\pi i}\oint_C \frac{f(z)}{z - z_0}\,dz $$
+  <p><strong>Formula for the higher derivatives.</strong></p>
+  $$ f^{(n)}(z_0) = \frac{n!}{2\pi i}\oint_C \frac{f(z)}{(z-z_0)^{n+1}}\,dz $$
+  <p>so derivatives of every order exist.</p>
+  <p><strong>Cauchy's inequality.</strong> For $f(z)$ analytic in $|z-a| &lt; R$ and bounded there by $M$,</p>
+  $$ |f^{(n)}(a)| \le \frac{n!\,M}{R^n}, \qquad n = 1, 2, \ldots $$
+  <p><strong>Liouville's theorem.</strong> $|f'(a)| \le \dfrac{M}{R}$; letting $R \to \infty$ gives $f(z) = \text{const}$ for a bounded entire function $f$.</p>
+
+  <p><strong>3. Antiderivatives.</strong> Let $f(z)$ be continuous in $D$. If there is a function $F(z)$ on $D$ with $F'(z) = f(z)$, then $F(z)$ is an antiderivative of $f(z)$.</p>
+  <p><strong>Theorem.</strong> If $D$ is simply connected and $f(z)$ is analytic in $D$, then</p>
+  $$ F(z) = \int_{z_0}^{z} f(s)\,ds $$
+  <p><strong>Proof. 1) $F(z)$ exists.</strong> Since $f(z)$ is analytic in $D$, the integral is independent of the path joining $z_0$ to $z$, so it determines a single-valued function $F(z)$ on $D$.</p>
+  <p><strong>2) $F(z)$ is differentiable.</strong> Since $f(z)$ is continuous at $z_1$, for every $\varepsilon > 0$ there is a $\delta_0 > 0$ such that $|z - z_1| &lt; \delta_0$ implies $|f(z) - f(z_1)| &lt; \varepsilon$, and then</p>
+  $$ \left|\frac{F(z)-F(z_1)}{z-z_1} - f(z_1)\right| = \left|\frac{1}{z-z_1}\int_{z_1}^{z}\big[f(s)-f(z_1)\big]\,ds\right| \le \frac{1}{|z-z_1|}\int_{z_1}^{z}\big|f(s)-f(z_1)\big|\,|ds| &lt; \frac{1}{\delta_0}\cdot\varepsilon\cdot\delta_0 = \varepsilon $$
+  <p>so $F$ is differentiable with $F'(z) = f(z)$. Antiderivatives may therefore be taken any number of times, each one single-valued.</p>
+
+  <p><strong>Morera's theorem.</strong> Let $f(z)$ be continuous in $D$, and let $C$ be any rectifiable simple closed curve in $D$ whose interior also lies in $D$. If $\oint_C f(z)\,dz = 0$, then $f(z)$ is analytic in $D$.</p>
+  <p><strong>Proof.</strong> By hypothesis the integral of $f(z)$ along every rectifiable simple closed curve in $B(z_0;\delta)$ vanishes, for every $z_0 \in D$. Hence</p>
+  $$ F(z) = \int_{z_0}^{z} f(s)\,ds $$
+  <p>is single-valued on $B(z_0;\delta)$, and $F'(z) = f(z)$. Since $z_0$ was arbitrary, $F(z)$ is differentiable throughout $D$ and therefore analytic in $D$. An analytic function has derivatives of every order and those derivatives are themselves analytic, so $f(z) = F'(z)$ is analytic.</p>
   </div>
   <hr style="margin: 40px 0;" />
 
   <div class="page" id="page-6">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 6</div>
-  <ol>
-    <li>Given an analytic function (single-valued within) in the complex plane, find f(z):</li>
-  </ol>
-  <p>**Integration Method:**
-   Given u, through $\frac{\partial u}{\partial y} = \frac{\partial v}{\partial x}$ we get $v = \int \frac{\partial u}{\partial x} dy + C(x)$. Also $\frac{\partial v}{\partial x} = -\frac{\partial u}{\partial y}$, thus $\frac{\partial}{\partial x} (\int \frac{\partial u}{\partial y} dy) + C'(x) = -\frac{\partial u}{\partial y}$. Thus $C(x)$ is the solution for v.
-   
-   **Line Integral Method:**
-   $\because \text{rot}(-\frac{\partial u}{\partial y}, \frac{\partial u}{\partial x}) = \frac{\partial u}{\partial x} + \frac{\partial u}{\partial y} = 0$
-   $\therefore v = \int_{(x_0, y_0)}^{(x, y)} \frac{\partial v}{\partial x} dx + \frac{\partial v}{\partial y} dy = \int_{(x_0, y_0)}^{(x, y)} -\frac{\partial u}{\partial y} dx + \frac{\partial u}{\partial x} dy$ is path-independent.
-   
-   **Direct Integration Method:**
-   $f'(z) = \frac{\partial u}{\partial x} + i \frac{\partial u}{\partial y} = \frac{\partial u}{\partial x} - i \frac{\partial u}{\partial y}$
-   $\therefore f(z)$ is an analytic function
-   $\therefore$ it can be expressed as $g(z)$.
-   $\therefore f(z) = \int g(z) dz + C$. C is a real constant.</p>
-  <ol>
-    <li>**Cauchy Integral Formula:** If f(z) is analytic in |z-a|<R, then $f(a) = \frac{1}{2\pi} \int_{\gamma} f(a+re^{i\theta}) d\theta$.
-   
-   **Maximum Modulus Principle:** If f(z) is analytic in D and not constant, then f(z) attains its maximum value in D only at the boundary of D.
-   
-   **Green's Theorem:** $\nabla^2 u = 0 \Rightarrow u(x, y) = u(r\cos\theta, r\sin\theta)$
-   $$ = \frac{1}{2\pi} \int_{0}^{2\pi} \frac{(R^2 - r^2) u(R\cos\theta, R\sin\theta)}{R^2 - 2Rr\cos(\theta-\phi) + r^2} d\theta. $$</li>
-  </ol>
-  <p>**Proof:**
-   If f(z) = u + iv is analytic in D, C is the circle |z|=R. Let z be a point in C, let $\tilde{z} = R^2/z$, then $\tilde{z} = \frac{2\pi z}{\tilde{z}} = |z|/z$.
-   $\therefore |\tilde{z}| > |z|$. $\therefore \tilde{z}$ is outside C. $\therefore \frac{f(\tilde{z})}{\tilde{z}}$ is analytic in C.
-   
-   $$ \therefore \oint_{C} \frac{f(\tilde{z})}{\tilde{z} - z} d\tilde{z} = \oint_{C} \frac{f(z)}{z - \tilde{z}} d\tilde{z} = 0. $$
-   
-   $$ \therefore f(z) = \frac{1}{2\pi i} \oint_{C} \left( \frac{1}{z - \tilde{z}} + \frac{R^2}{R^2 - \tilde{z}z} \right) f(\tilde{z}) d\tilde{z} = \frac{1}{2\pi i} \oint_{C} \frac{(R^2 - z\tilde{z}) f(\tilde{z})}{(z - \tilde{z})(R^2 - \tilde{z}z)} d\tilde{z}. $$
-   
-   $\because C: |z| = R$, $\therefore \tilde{z} = Re^{i\phi}$, $z = re^{i\theta}$.
-   
-   $$ \therefore f(z) = \frac{1}{2\pi i} \oint_{C} \frac{(R^2 - z\tilde{z}) f(\tilde{z})}{(z - \tilde{z})(R^2 - \tilde{z}z)} d\tilde{z} = \frac{1}{2\pi i} \oint_{C} \frac{(R^2 - z\tilde{z}) f(\tilde{z})}{(z - \tilde{z})(R^2 - \tilde{z}z)} d\tilde{z}. $$</p>
+  <p><strong>4. Harmonic functions.</strong> $u$ has continuous second-order partial derivatives in $D$ and</p>
+  $$ \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = 0 $$
+  <p>If $u$ and $v$ are harmonic in $D$ and satisfy the C&ndash;R equations $\dfrac{\partial u}{\partial x} = \dfrac{\partial v}{\partial y}$ and $\dfrac{\partial u}{\partial y} = -\dfrac{\partial v}{\partial x}$, then $v$ is the harmonic conjugate of $u$. So in an analytic function $v$ is the harmonic conjugate of $u$, and $-u$ is the harmonic conjugate of $v$.</p>
+
+  <p><strong>5. Recovering $f(z)$ from the real part (or the imaginary part) of an analytic function, in a simply connected domain.</strong></p>
+  <p><strong>Partial-integration method.</strong> Given $u$, from $\dfrac{\partial u}{\partial x} = \dfrac{\partial v}{\partial y}$ we get $v = \displaystyle\int \frac{\partial u}{\partial x}\,dy + C(x)$; then from $\dfrac{\partial v}{\partial x} = -\dfrac{\partial u}{\partial y}$,</p>
+  $$ \frac{\partial}{\partial x}\left(\int \frac{\partial u}{\partial x}\,dy\right) + C'(x) = -\frac{\partial u}{\partial y} $$
+  <p>which determines $C(x)$ and hence $v$.</p>
+  <p><strong>Line-integral method.</strong> Since $\operatorname{rot}\left(-\dfrac{\partial u}{\partial y},\ \dfrac{\partial u}{\partial x}\right) = \dfrac{\partial^2 u}{\partial x^2} + \dfrac{\partial^2 u}{\partial y^2} = 0$,</p>
+  $$ v = \int_{(x_0,y_0)}^{(x,y)} \frac{\partial v}{\partial x}\,dx + \frac{\partial v}{\partial y}\,dy = \int_{(x_0,y_0)}^{(x,y)} -\frac{\partial u}{\partial y}\,dx + \frac{\partial u}{\partial x}\,dy $$
+  <p>is independent of the path, so a conveniently simple path gives $v$.</p>
+  <p><strong>Indefinite-integral method.</strong></p>
+  $$ f'(z) = \frac{\partial u}{\partial x} + i\frac{\partial v}{\partial x} = \frac{\partial u}{\partial x} - i\frac{\partial u}{\partial y} $$
+  <p>is itself analytic, so it can be written as a function $g(z)$ of $z$ alone, and then $f(z) = \displaystyle\int g(z)\,dz + C$ with $C$ a real constant.</p>
+
+  <p><strong>6. Mean-value formula.</strong> If $f(z)$ is analytic in $|z - a| &lt; R$, then</p>
+  $$ f(a) = \frac{1}{2\pi}\int_0^{2\pi} f\big(a + re^{i\theta}\big)\,d\theta $$
+  <p><strong>Maximum-modulus principle.</strong> If $f(z)$ is analytic in $D$ and not constant, $|f(z)|$ attains its maximum only on the boundary of $D$.</p>
+  <p><strong>Poisson's integral.</strong> From $\nabla^2 u = 0$,</p>
+  $$ u(x,y) = u(r\cos\varphi,\, r\sin\varphi) = \frac{1}{2\pi}\int_0^{2\pi} \frac{(R^2-r^2)\,u(R\cos\theta,\, R\sin\theta)}{R^2 - 2Rr\cos(\theta-\varphi) + r^2}\,d\theta $$
+  <p><strong>Proof.</strong> Let $f(z) = u + iv$ be analytic in $D$ and let $C$ be the circle $|z| = R$ lying in $D$. Let $z$ be a point inside $C$ and set $\tilde{z} = \dfrac{R^2}{\bar{z}}$, so that $|\tilde{z}| = \dfrac{R^2}{|\bar z|} = \dfrac{R^2}{|z|} > R$ and $\tilde{z}$ lies outside $C$. Then $\dfrac{f(s)}{s - \tilde{z}}$ is analytic inside $C$, and</p>
+  $$ \oint_C \frac{f(s)}{s-\tilde{z}}\,ds = \oint_C \frac{\bar{z}\,f(s)}{\bar{z}s - R^2}\,ds = 0 $$
+  <p>Adding this to Cauchy's formula,</p>
+  $$ f(z) = \frac{1}{2\pi i}\oint_C \left(\frac{1}{s-z} + \frac{\bar{z}}{R^2 - s\bar{z}}\right) f(s)\,ds = \frac{1}{2\pi i}\oint_C \frac{(R^2 - z\bar{z})\,f(s)}{(s-z)(R^2 - s\bar{z})}\,ds $$
+  <p>On $C$ put $s = Re^{i\theta}$ and $z = re^{i\varphi}$, so that $\dfrac{ds}{s} = i\,d\theta$ and $\dfrac{(s-z)(R^2-s\bar z)}{s} = R^2 - 2Rr\cos(\theta-\varphi) + r^2$. Hence</p>
+  $$ f(z) = \frac{1}{2\pi i}\oint_C \frac{(R^2 - z\bar{z})\,f(s)\,\dfrac{ds}{s}}{\dfrac{(s-z)(R^2 - s\bar{z})}{s}} = \frac{1}{2\pi}\int_0^{2\pi} \frac{(R^2-r^2)\,f\big(Re^{i\theta}\big)}{R^2 - 2Rr\cos(\theta-\varphi) + r^2}\,d\theta $$
+  <p>and taking real parts gives Poisson's integral.</p>
   </div>
   <hr style="margin: 40px 0;" />
 
   <div class="page" id="page-7">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 7</div>
-  <ol>
-    <li>**Complex Series Convergence**:
-   - **Cauchy Convergence Criterion**: $\lim_{n\to\infty} |\alpha_n - \beta_n| < \epsilon$.
-   - **Convergence of Series**: $\sum \alpha_n$ and $\sum \beta_n$ converge $\Leftrightarrow$ Cauchy Convergence Criterion: $|\sum_{n=1}^N \alpha_n + \sum_{n=1}^N \beta_n| < \epsilon$.
-   - **Sufficient Condition**: $\lim_{n\to\infty} \alpha_n = 0$, $\beta_n = 0$, $\alpha_n = 0$. Check sufficient condition, then use (1) or (3).
-   - **Absolute Convergence**: $\sum |\alpha_n| \sum |\beta_n|$ absolutely convergent $\Rightarrow$ $\sum C_n$ convergent.
-   - **Absolute Convergence Condition**: $\sum |\alpha_n| \leq \sqrt{\alpha_n^2 + \beta_n^2}$, $\sum |\beta_n| \leq \sqrt{\alpha_n^2 + \beta_n^2}$.
-   - **Convergence of Series**: $\sum \alpha_n$ and $\sum \beta_n$ convergent $\Leftrightarrow$ Cauchy: $|f_n(z) + \cdots + f_m(z)| < \epsilon$.
-   - **Sufficient Condition**: Weierstrass Test.</li>
-  </ol>
-  <ol>
-    <li>**Power Series**:
-   - **Convergent Series**: Convergent series of complex numbers, function evaluation (holomorphic function), Taylor series (holomorphic function).
-   - **Abel's Theorem**: $\sum C_n z^n$ converges at $z_0$ if $|z_0| < R_1$, $\sum C_n z^n$ absolutely convergent.
-   - **Divergent Series**: $\sum C_n z^n$ diverges at $z_0$ if $|z_0| > R_1$, $\sum C_n z^n$ divergent.
-   - **Radius of Convergence**: $R = \lim_{n\to\infty} \frac{|C_n|}{|C_{n-1}|} = \lim_{n\to\infty} \frac{1}{n! C_n}$.
-   - **Series Property**: $\sum (\alpha a_n + \beta b_n) z^n = \alpha \sum a_n z^n + \beta \sum b_n z^n$. $R = \min(R_1, R_2)$.
-   - **Taylor Series**: $f(z)$ is holomorphic in $D$. $z \in D$. If $z_0$ is the closest point in $D$ to $z$, then in the disk $|z - z_0| < d$ $f(z) = \sum C_n (z - z_0)^n$. $C_n = \frac{1}{2\pi i} \oint_{C} \frac{f(s)}{(s - z_0)^{n+1}} ds$.
-   - **Radius of Convergence**: $R$ is the distance from $z_0$ to the nearest singularity; convergence in the whole disk does not imply holomorphicity!
-   - **Uniqueness**: $f(z) = \sum_{n=0}^{\infty} C_n (z - z_0)^n$. $C_n = \frac{1}{2\pi i} \oint_{C} \frac{f(s)}{(s - z_0)^{n+1}} ds$.</li>
-  </ol>
-  <ol>
-    <li>**Laurent Series**:
-   - **Laurent Series**: $f(z) = \sum_{n=-\infty}^{\infty} C_n (z - z_0)^n$. $C_n = \frac{1}{2\pi i} \oint_{C} \frac{f(s)}{(s - z_0)^{n+1}} ds$.
-   - **Convergent Part**: $|z - z_0| < R_2$ convergent.
-   - **Main Part**: $|z - z_0| > R_1$ convergent.
-   - **Integral Form**: $\oint_{R_1 < |z - z_0| < R_2} \frac{f(s)}{(s - z_0)^{n+1}} ds = \sum_{n=-\infty}^{\infty} C_n (z - z_0)^n$.
-   - **Integral Formula**: $\oint_{C} \frac{f(s)}{(s - z_0)^{n+1}} ds = 2\pi i C_n$.</li>
-  </ol>
+  <h3>IV. Series</h3>
+
+  <p><strong>1. Convergence.</strong></p>
+  <p>A complex sequence converges if and only if $\{\alpha_n\}$ and $\{\beta_n\}$ both converge, and if and only if Cauchy's criterion $|z_n - z_m| &lt; \varepsilon$ holds.&nbsp;&#9312;</p>
+  <p>A series of complex terms converges if and only if $\sum\alpha_n$ and $\sum\beta_n$ both converge, and if and only if Cauchy's criterion $|z_{n+1} + z_{n+2} + \cdots + z_{n+p}| &lt; \varepsilon$ holds.&nbsp;&#9313;&#9314;</p>
+  <p><strong>Necessary condition:</strong> $\lim_{n\to\infty}\alpha_n = \lim_{n\to\infty}\beta_n = \lim_{n\to\infty} C_n = 0$. Check the necessary condition first, then apply &#9312;&#9313;&#9314;.</p>
+  <p>$\sum|C_n|$ converges absolutely if and only if $\sum|\alpha_n|$ and $\sum|\beta_n|$ converge absolutely, and then $\sum C_n$ converges, since</p>
+  $$ |\alpha_n| \le \sqrt{\alpha_n^2 + \beta_n^2}, \qquad |\beta_n| \le \sqrt{\alpha_n^2+\beta_n^2} $$
+  $$ \sum\sqrt{\alpha_n^2+\beta_n^2} \le \sum|\alpha_n| + \sum|\beta_n| $$
+  <p>A series of functions converges uniformly if and only if $\sum\alpha_n(z)$ and $\sum\beta_n(z)$ converge uniformly, and if and only if Cauchy's criterion $|f_{n+1}(z) + \cdots + f_{n+p}(z)| &lt; \varepsilon$ holds. <strong>Sufficient condition:</strong> the Weierstrass $M$-test.</p>
+
+  <p><strong>2. Power series</strong> &mdash; analytic inside the circle of convergence, and there differentiable term by term (the differentiated series converging) and integrable term by term (the integrated series converging).</p>
+  <p><strong>Abel's first theorem.</strong> If $\sum C_n z^n$ converges at $z_0$, then it converges absolutely for every $|z| &lt; |z_0|$; if it diverges at $z_1$, then it diverges for every $|z| > |z_1|$.</p>
+  <p><strong>Radius of convergence.</strong></p>
+  $$ R = \lim_{n\to\infty}\left|\frac{C_n}{C_{n+1}}\right| = \lim_{n\to\infty}\frac{1}{\sqrt[n]{|C_n|}} $$
+  <p>For a series with missing terms, apply the ratio or the root test directly.</p>
+  <p><strong>Algebra.</strong></p>
+  $$ \sum_0^\infty (\alpha a_n + \beta b_n)\,z^n = \alpha\sum_0^\infty a_n z^n + \beta \sum_0^\infty b_n z^n, \qquad R = \min(R_1, R_2) $$
+  $$ \left(\sum_0^\infty a_n z^n\right)\left(\sum_0^\infty b_n z^n\right) = \sum_0^\infty \big(a_n b_0 + a_{n-1}b_1 + \cdots + a_0 b_n\big)z^n $$
+  <p><strong>Taylor's theorem.</strong> Let $f(z)$ be analytic in $D$ and let $z_0 \in D$. If $d$ is the shortest distance from $z_0$ to the boundary, then in the disc $|z-z_0| &lt; d$</p>
+  $$ f(z) = \sum_0^\infty C_n (z-z_0)^n, \qquad C_n = \frac{1}{n!}f^{(n)}(z_0) $$
+  <p>proved with Cauchy's integral formula.</p>
+  <ul>
+    <li>$R$ is the distance from $z_0$ to the nearest singularity; convergence on the boundary circle does not by itself imply analyticity there.</li>
+    <li>The expansion is unique, as term-by-term differentiation verifies.</li>
+  </ul>
+
+  <p><strong>3. Laurent series.</strong></p>
+  $$ f(z) = \sum_{n=-\infty}^{+\infty} C_n (z-z_0)^n, \qquad C_n = \frac{1}{2\pi i}\oint_C \frac{f(s)}{(s-z_0)^{n+1}}\,ds $$
+  <ul>
+    <li><strong>Analytic part:</strong> converges for $|z - z_0| &lt; R_2$;</li>
+    <li><strong>Principal part:</strong> converges for $|z - z_0| > R_1$,</li>
+  </ul>
+  <p>so the expansion has to be discussed separately for each annulus $R_1 &lt; |z-z_0| &lt; R_2$.</p>
+  <p><strong>Uniqueness.</strong> From $f(s) = \sum_{-\infty}^{+\infty} C_n (s-z_0)^n$,</p>
+  $$ \oint_C \frac{f(s)}{(s-z_0)^{p+1}}\,ds = \sum_{n=-\infty}^{+\infty} C_n \oint_C (s-z_0)^{n-p-1}\,ds = 2\pi i\,C_p $$
+  <p>The function is analytic in the annulus, and the series may be integrated and differentiated term by term.</p>
   </div>
   <hr style="margin: 40px 0;" />
 
   <div class="page" id="page-8">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 8</div>
-  <ol>
-    <li>Poles and singular points.
-   - Removable singularity: f(z) = 0 when z → ∞. 
-     $$\lim_{z \to a} f(z)$$
-   - Essential singularity: $\frac{1}{z}$ has a finite limit. (a is not defined)
-   - Pole: $\lim_{z \to z_0} f(z) = ∞$.
-   - Removable singularity: $\lim_{z \to z_0} f(z)$ does not exist and is ∞ (any form).
-   - Also use Laurent series definition. Can be judged by poles, key is to determine the type of singularity.
-   - Removable point a: f(z) has an upper bound in V*(a; δ). |f(z)| ≤ M.
-   - Pole a: f(z) = g(z)/(z-a)^m. g(a) is not zero in V*(a; δ).
-   - ∞ removable point: f(z) has an upper bound in V*(∞; R). The normal value is 0.
-   - ∞ pole: f(z) = z^m g(z). g(∞) is not zero in V*(0; R).</li>
-  </ol>
-  <ol>
-    <li>Residue:
-   - Res[f(z), z_0] = $\frac{1}{2πi}$ ∮ f(z) dz.
-   - ∞: Res[f(∞), z_0] = $\frac{1}{2πi}$ ∮ f(z) dz. (∞ is a pole point)
-   - Removable singularity: Res = 0; ∞ then Res is not zero.
-     $$Res(f(z), z_0) = \frac{1}{(m+1)!}$$
-     $$Res(f(z), z_0) = \frac{P(a)}{Q'(z)}, P and Q are not zero at z_0, then Res = \frac{P(a)}{Q'(z)}. $$
-     $$Res(f(z), z_0) = -1 \times Res(\frac{f(∞)}{z^2}, 0).$$
-   - Essential singularity: Laurent series.
-     $$\oint f(z) dz = 2πi \sum_{k=1}^{n} Res(f(∞), z_k).$$
-     $$Res[f(z, ∞) + \sum_{k=1}^{n} Res(f(∞), z_k)] = 0. k is a finite pole point.$$</li>
-  </ol>
-  <ol>
-    <li>Contour integration.
-   - f(z) = $\frac{f(∞)}{(z-z_0)^n}$, then Res[f(z), z] = $\frac{1}{(m+1)!} \oint f(z) dz$.
-   - ∫ R(C, z_0) dx → ∮ f(z).
-     $$\int_{-∞}^{+∞} \frac{P(x)}{Q'(x)} e^{\text{i}ax} dx$$
-     $$\int_{-∞}^{</li>
-  </ol>
+  <h3>V. Residues</h3>
+
+  <p><strong>1. Isolated and non-isolated singularities.</strong> For the behaviour as $z \to \infty$, put $\zeta = 1/z \to 0$ and study $f(1/\zeta)$.</p>
+  <ul>
+    <li><strong>Removable singularity</strong> &mdash; $\lim_{z\to z_0} f(z)$ exists and is finite, $z_0$ being a point at which $f(z)$ is undefined.</li>
+    <li><strong>Pole</strong> &mdash; $\lim_{z\to z_0} f(z) = \infty$.</li>
+    <li><strong>Essential singularity</strong> &mdash; $\lim_{z\to z_0}f(z)$ neither exists nor is $\infty$, along any manner of approach.</li>
+  </ul>
+  <p>These may equally be defined through the Laurent series, or settled from the definitions directly; what matters is determining the order of the zero involved.</p>
+  <ul>
+    <li><strong>Removable singularity at $a$:</strong> $f(z)$ is bounded on $V^*(a;\delta)$, with $|f(z)| &lt; M$.</li>
+    <li><strong>Pole at $a$:</strong> $f(z) = \dfrac{g(z)}{(z-a)^m}$, where $g(z)$ is analytic and non-zero on $V(a;\delta)$.</li>
+    <li><strong>Removable singularity at $\infty$:</strong> $f(z)$ is bounded on $V^*(\infty;R)$, so every positive power in the expansion vanishes.</li>
+    <li><strong>Pole at $\infty$:</strong> $f(z) = z^m g(z)$, where $g(z)$ is analytic and non-zero on $V(\infty;R)$.</li>
+  </ul>
+
+  <p><strong>2. Residues.</strong></p>
+  $$ \operatorname{Res}[f(z),\, z_0] = \frac{1}{2\pi i}\oint_C f(z)\,dz = C_{-1} $$
+  $$ \operatorname{Res}[f(z),\, \infty] = \frac{1}{2\pi i}\oint_{C^-} f(z)\,dz = -C_{-1} $$
+  <p>the latter from the expansion at the point at infinity.</p>
+  <ul>
+    <li><strong>Removable singularity:</strong> at a finite point the residue is $0$; at $\infty$ it need not be.</li>
+    <li><strong>Pole:</strong>
+      $$ \text{1)}\qquad \operatorname{Res}[f(z),\, z_0] = \frac{1}{(m-1)!}\lim_{z\to z_0}\frac{d^{\,m-1}}{dz^{\,m-1}}\Big[(z-z_0)^m f(z)\Big] $$
+      <p>where $m$ may be taken larger than the actual order of the pole.</p>
+      $$ \text{2)}\qquad f(z) = \frac{P(z)}{Q(z)},\ \ P, Q \text{ analytic at } z_0,\ z_0 \text{ a simple zero of } Q \ \Longrightarrow\ \operatorname{Res} = \frac{P(z_0)}{Q'(z_0)} $$
+      $$ \text{3)}\qquad \operatorname{Res}[f(z),\, \infty] = -\operatorname{Res}\left[f\!\left(\frac{1}{z}\right)\cdot\frac{1}{z^2},\ 0\right] $$
+    </li>
+    <li><strong>Essential singularity:</strong> expand in a Laurent series.</li>
+  </ul>
+  $$ \oint_C f(z)\,dz = 2\pi i \sum_{k=1}^{n}\operatorname{Res}[f(z),\, z_k] $$
+  $$ \operatorname{Res}[f(z),\, \infty] + \sum_{k=1}^{n}\operatorname{Res}[f(z),\, z_k] = 0 $$
+  <p>where the $z_k$ are the finite isolated singularities.</p>
+
+  <p><strong>3. Integrals by residues.</strong> For $F(z) = \dfrac{f(z)}{(z-z_0)^{n+1}}$ with $f(z)$ analytic in $D$,</p>
+  $$ \operatorname{Res}[F(z),\, z_0] = \frac{1}{n!}\left.\frac{d^n}{dz^n}f(z)\right|_{z_0} = \frac{1}{2\pi i}\oint_C F(z)\,dz $$
+  <ul>
+    <li>$\displaystyle\int_0^{2\pi} R(\cos\theta,\, \sin\theta)\,d\theta \ \Longrightarrow\ \oint_{|z|=1}\cdots$</li>
+    <li>$\displaystyle\int_{-\infty}^{+\infty}\frac{P(x)}{Q(x)}\,dx \ \Longrightarrow\ $ a contour in the upper half-plane enclosing every isolated singularity there, with $\deg Q \ge \deg P + 2$.</li>
+    <li>$\displaystyle\int_{-\infty}^{+\infty}\frac{P(x)}{Q(x)}\,e^{iax}\,dx \ \Longrightarrow\ $ a contour in the upper half-plane enclosing every isolated singularity there, with $\deg Q \ge \deg P + 1$.</li>
+  </ul>
+  <p>Integrals of other types are converted into contour integrals in the complex plane in the same way, and evaluated from the residues at the enclosed singularities.</p>
   </div>
   <hr style="margin: 40px 0;" />
-
 </main>
 </body>
 </html>
