@@ -5005,48 +5005,43 @@
     
   <div class="page" id="comm-page-41">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 41</div>
-  <p>(Subject: ) Math Homework</p>
-  <p>3) Noise Factor</p>
-  <p>1) F_n and T_e</p>
-  <p>$$F_n = \frac{P_{s1}/P_{n1}}{P_{s0}/P_{n0}} = \frac{P_{s1}P_{n1}}{G_{p1}P_{n1}} = \frac{G_{p1}P_{n1} + P_{n1}}{G_{p1}P_{n1}} = 1 + \frac{P_{n1}}{G_{p1}P_{n1}}$$</p>
-  <p>$$T_e = (F_n - 1)T_0 = 290K = \frac{P_{n1}}{G_{p1}P_{n1}} \cdot T_0$$</p>
-  <p>When the signal source is matched</p>
-  <p>$$P_{s1} = \frac{V_{s1}^2}{4R_s}, P_{n1} = \frac{V_{n1}^2}{4R_s} = kT\Delta f$$</p>
-  <p>$$F_n = \frac{P_{n1}}{G_{p1}kT\Delta f}$$</p>
-  <p>$$T_e = \frac{P_{n1}}{G_{p1}kT\Delta f}$$</p>
-  <p>When the network is matched, but the output is not matched</p>
-  <p>$$P_{nom} = \frac{V_{no}^2}{4R_{in}} = kT\Delta f$$</p>
-  <p>$$F_n = \frac{1}{G_{p1}}$$</p>
-  <p>$$T_e = (\frac{1}{G_{p1}} - 1)T_0$$</p>
-  <p>2) Two-Port Network Noise Model</p>
-  <p>$$V_{n1} = -i_{n1}z_{11}, i_{n1} = i_{11}|u=0, v=0$$</p>
-  <p>$$V_{n2} = -V_{n1}/z_{21}, v_{n2} = v_{21}|i_{n1}=0$$</p>
-  <p>$$F_n = F_{n1} + \frac{R_n}{G_{p1}}(Y_{s1} - Y_{sop1})^2 = F_{n1} + \frac{G_{p1}R_n}{G_{p1}}(Z_{s1} - Z_{sop1})^2$$</p>
-  <p>3) Two-Port Network Noise Model</p>
-  <p>$$F_n = 1 + (F_{n1} - 1) + \frac{F_{n2} - 1}{G_{p1}} + \cdots + \frac{F_{nN} - 1}{G_{p1} \cdots G_{p(N-1)}}$$</p>
-  <p>$$T_e = T_{e1} + \frac{T_{e2}}{G_{p1}} + \cdots + \frac{T_{eN}}{G_{p1} \cdots G_{p(N-1)}}$$</p>
-  <p>4) Receiver Sensitivity and Minimum Detectable Power</p>
-  <p>When matched</p>
-  <p>$$P_{s1}(min) = \left(\frac{P_{s0}}{P_{n1}}\right)_{min} F_n kT\Delta f$$</p>
-  <p>$$V_{i1}(min) = 2\sqrt{R_i P_{s1}(min)}$$</p>
-  <p>5) LNA Impedance Matching</p>
-  <p>$$R_s = R_1$$</p>
-  <p>$$R_1$$ increases amplifier noise</p>
-  <p>$$R_2$$ decreases amplifier power gain</p>
-  <p>$$L_2 + C_2$$ low-pass filter</p>
-  <p>$$L_2$$ and $$C_2$$ tuned to 2nd frequency</p>
-  <p>To achieve matched source</p>
-  <p>No noise, no power consumption, noise matching</p>
-  <p>IV. Nonlinear Circuits and Analysis</p>
-  <p>1. Nonlinear Circuit Basic Concepts</p>
-  <p>Nonlinearity (additive) time variation → new frequency</p>
-  <p>2. Nonlinear Elements</p>
-  <p>Parameters (current, voltage) → nonlinearity</p>
-  <p>Contains at least one element operating in a nonlinear state</p>
-  <p>e.g. amplifiers, frequency mixers, oscillators, modulators</p>
-  <p>e.g. frequency mixers, modulators, switches</p>
+    <p><strong>&#9314; The noise figure.</strong></p>
+    <p><strong>1) $F_n$ and $T_e$.</strong></p>
+    <p>$$ F_n = \frac{P_{si}/P_{ni}}{P_{so}/P_{no}} = \frac{P_{no}}{G_p P_{ni}} = \frac{G_p P_{ni} + P_{nA}}{G_p P_{ni}} = 1 + \frac{P_{nA}}{G_p P_{ni}} $$</p>
+    <p>$$ T_e = (F_n - 1)\, T_0 \big|_{T_0 = 290\,\text{K}} = \frac{P_{nA}}{G_p P_{ni}}\, T_0 $$</p>
+    <p>With the source end matched,</p>
+    <p>$$ P_{si} = \frac{V_s^2}{4 R_s}, \qquad P_{ni} = \frac{\overline{U_n^2}}{4 R_s} = k T \Delta f $$</p>
+    <p>$$ F_n = \frac{P_{nom}}{G_{pm}\, k T \Delta f}, \qquad T_e = \frac{P_{nA}}{G_{pm}\, k \Delta f} $$</p>
+    <p>and when the network is passive and its output end matched,</p>
+    <p>$$ P_{nom} = \frac{\overline{U_{no}^2}}{4 R_{in}} = k T \Delta f, \qquad F_n = \frac{1}{G_{pm}}, \qquad T_e = \left( \frac{1}{G_{pm}} - 1 \right) T_0 $$</p>
 
-  <div class="figure"><img src="images/comm_page_41_diag_1.png" class="diagram" alt="Page 41 Fallback Diagram" /></div>
+    <p><strong>2) The noise model of a two-port.</strong></p>
+    <div class="figure"><img src="images/comm_page_41_diag_1.png" class="diagram" alt="Two-port noise model: an equivalent noise current source in series and an equivalent noise voltage source in shunt ahead of a box marked noiseless network" /><div class="caption">All the noise is pushed to the input, leaving a noiseless network behind it.</div></div>
+    <p>$$ V_n = -\frac{i_{n2}}{y_{21}}, \qquad i_{n2} = \left. i_2 \right|_{V_1 = 0,\; V_2 = 0} $$</p>
+    <p>$$ I_n = -\frac{V_{n2}}{Z_{21}}, \qquad V_{n2} = \left. V_2 \right|_{i_1 = 0,\; i_2 = 0} $$</p>
+    <p>$$ F_n = F_{n\min} + \frac{R_n}{G_s}\left| Y_s - Y_{s,opt} \right|^2 = F_{\min} + \frac{G_n}{R_s}\left| Z_s - Z_{s,opt} \right|^2 $$</p>
+
+    <p><strong>3) The noise model of a cascade of two-ports.</strong></p>
+    <p>$$ F_n = 1 + (F_{n1} - 1) + \frac{F_{n2} - 1}{G_{pm1}} + \cdots + \frac{F_{nN} - 1}{G_{pm1} \cdots G_{pm(N-1)}} $$</p>
+    <p>$$ T_e = T_{e1} + \frac{T_{e2}}{G_{pm1}} + \cdots + \frac{T_{eN}}{G_{pm1} \cdots G_{pm(N-1)}} $$</p>
+    <p>both with the ports matched. To decide the order, compare each network's</p>
+    <p>$$ \frac{G_{pm} - 1}{G_{pm} F_n - 1} $$</p>
+    <p>and put the larger one first.</p>
+
+    <p><strong>4) Receiver sensitivity and the smallest detectable power.</strong> With the ports matched,</p>
+    <p>$$ P_{si(\min)} = \left( \frac{P_{so}}{P_{no}} \right)_{\min} F_n\, k T \Delta f, \qquad V_{i(\min)} = 2 \sqrt{R_i\, P_{si(\min)}} $$</p>
+
+    <p><strong>5) Matching the input of a low-noise amplifier.</strong></p>
+    <div class="figure"><img src="images/comm_page_41_diag_2.png" class="diagram" alt="Low-noise amplifier with a shunt resistor R_1 across the gate of the transistor, the source resistance R_S feeding it and R_L at the drain" /><div class="caption">Matching with a shunt resistor: $R_S = R_1$.</div></div>
+    <p>$$ \left\{ \begin{aligned} &R_1 \text{ adds noise of its own to the amplifier} \\ &R_1 \text{ lowers the amplifier's power gain} \end{aligned} \right. $$</p>
+    <div class="figure"><img src="images/comm_page_41_diag_3.png" class="diagram" alt="Low-noise amplifier with inductive degeneration: a gate inductor L_g in series from the source resistance and a source inductor L_s below the transistor, with R_L at the drain" /><div class="caption">Matching with inductances instead: $L_g + L_s$ resonate with $C_{gs}$ at the working frequency.</div></div>
+    <p>$$ \left\{ \begin{aligned} &\text{it gives a conjugate match to the source} \\ &\text{it adds no noise and dissipates no power, and it matches the noise resistance} \end{aligned} \right. $$</p>
+
+    <h3>IV. Non-Linear Circuits and their Analysis</h3>
+    <p><strong>1. The basic idea.</strong> Non-linearity, where superposition fails, and time variation both bring new frequencies into being.</p>
+    <p><strong>2. Non-linear elements.</strong></p>
+    <p>When a <em>parameter</em> &mdash; a resistance or a voltage &mdash; is itself non-linear, the circuit contains at least one non-linear element working in its non-linear region. Power amplifiers, frequency multipliers, oscillators and modulators and demodulators (for FM and AM, and the frequency and phase discriminators) are all of this kind.</p>
+    <p>When a parameter varies with <em>time</em>, the circuit contains at least one time-varying element. Mixers, analogue multipliers and switches are of this kind.</p>
 
   </div>
   <hr />
