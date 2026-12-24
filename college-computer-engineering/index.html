@@ -1690,95 +1690,106 @@
     
   <div class="page" id="c-page-38">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 38</div>
-  <h3>Arrays</h3>
-  <h3># Arrays:
-- <strong>Arrays</strong>: A collection of elements of the same data type.
-- <strong>One-dimensional array definition</strong>: `type arrayName[constantExpression];`
-- <strong>Two-dimensional array definition</strong>: `type arrayName[constantExpression1][constantExpression2];`</h3>
-  <h3># Notes:
-1. <strong>Array elements</strong>: Also known as subscripts. `a[i]` represents the `i`th element of array `a[]`.
-2. <strong>Constant expression</strong>: The value of the constant expression is the number of elements in the array. For a two-dimensional array, the element count is `m * (sizeof(arrayName) / sizeof(dataType))`.
-3. <strong>Array naming rules</strong>: Same as variable names.
-4. <strong>Constant expression</strong>: Must be of integer type, can include symbolic constants (ASCII codes), but not variables or parameters!
-5. <strong>In multi-dimensional arrays, count from the last dimension to the first</strong>: 
-   - For example, `a[3][4]` storage order: `a[0][0] -> a[0][1] -> a[0][2] -> a[1][0] -> a[1][1] -> a[1][2] -> a[2][0] -> a[2][1] -> a[2][2] -> a[2][3] -> a[2][4]`.</h3>
-  <h3># 1. Providing data to array elements:
-1. <strong>Using assignment statements</strong>: `a[i] = xx`
-2. <strong>Using input functions in loop structures</strong>: `scanf("%d", &a[i]);`
-3. <strong>Directly in declaration</strong>: Can only initialize "static" arrays, i.e., external (extern) and static (static) types. Example:</h3>
-  <pre><code class="language-c">static int a[5] = {1, 3, 5, 6, 10};
-</code></pre>
-  <p>- <strong>Note</strong>: In most machine systems, you can also initialize local dynamic (auto) arrays at declaration time. Example:</p>
-  <pre><code class="language-c">int a[5] = {1, 3, 5, 6, 10};
-</code></pre>
-  <p>- <strong>Note</strong>: At compile time, the space is allocated.</p>
+      <h3>XIII. Arrays</h3>
+      <p>An <strong>array</strong> is a collection of elements all of the same data type.</p>
+      <table>
+        <tr><td>a one-dimensional array</td><td><code>type-specifier array-name[constant expression];</code></td></tr>
+        <tr><td>a two-dimensional array</td><td><code>type-specifier array-name[constant expression 1][constant expression 2];</code></td></tr>
+      </table>
+      <p><em>Notes.</em></p>
+      <p>&#9312; The elements of an array are also called subscripted variables: <code>a[i]</code> is the $i$-th element of the array <code>a[m]</code>.</p>
+      <p>&#9313; The value of the constant expression is the number of elements in the array. For an $m$-dimensional array the number of elements is</p>
+      <p style="text-align:center;">$\displaystyle\prod_{i=1}^{m}\bigl(\texttt{sizeof(array name)} \,/\, \texttt{sizeof(data type)}\bigr)$.</p>
+      <p>&#9314; Arrays are named by the same rules as variables.</p>
+      <p>&#9315; The constant expression must be of integer type. It may hold symbolic constants, an ASCII code among them, but it may not be a variable or a formal parameter!</p>
+      <p>&#9316; In an array of several dimensions the subscripts run from the last up to the first. The order in which <code>a[3][4]</code> is stored, for instance, is</p>
+      <p style="text-align:center;"><code>a[0][0] &rarr; a[0][1] &rarr; a[0][2] &hellip; a[1][0] &hellip; a[1][0] &hellip; a[3][0] &hellip; a[3][4]</code></p>
+
+      <p><strong>1. Supplying data to the elements of an array.</strong></p>
+      <p><strong>1)</strong> Assign to them one at a time with assignment statements: <code>a[i] = xx</code>.</p>
+      <p><strong>2)</strong> Assign to them inside a loop with an input function, e.g. for <code>a[n]</code>:</p>
+      <p style="text-align:center;"><code>for (i=0; i&lt;n; i++) scanf("%d", &amp;a[i]);</code></p>
+      <p><strong>3)</strong> Assign to them right where they are defined. But only an array in <em>static storage</em> may be given starting values this way &mdash; that is, an external (<code>extern</code>) or a static (<code>static</code>) array:</p>
+      <p style="text-align:center;"><code>static int a[5] = {1, 3, 5, 6, 10};</code></p>
+      <p>Such an array is given its storage space while the program is being compiled and linked.</p>
+      <p><em>Note.</em> On most small-machine compiling systems a local automatic (<code>auto</code>) array may be given starting values too:</p>
+      <p style="text-align:center;"><code>int a[5] = {1, 3, 5, 6, 10};</code></p>
+      <p>and that one is given its storage space only when the program runs.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-39">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 39</div>
-  <p><strong>Note:</strong></p>
-  <p>The note discusses array initialization and matrix multiplication in C programming. It explains that arrays not initialized with a specific value will be automatically initialized to zero. It also demonstrates a simple example of matrix multiplication.</p>
-  <p><strong>Code:</strong></p>
-  <pre><code class="language-c">#include &lt;stdio.h&gt;
+      <p><em>Notes.</em></p>
+      <ul>
+        <li>In <code>static int a[10] = {1,2,3,4,5};</code> the elements not assigned to are set to 0 by the system.</li>
+        <li>In <code>int a[10] = {1,2,3,4,5};</code> the elements not assigned to are also set to 0 by the system.</li>
+        <li>In <code>int a[10];</code> no element at all is given a starting value: every one of them holds whatever happened to be there.</li>
+        <li>In <code>static int a[] = {1,2,3,4,5};</code> there is no constant expression at all, and the array is taken to be <code>a[5]</code>.</li>
+      </ul>
 
-void main(void)
-{
-    int i, j, k, c[2][3]; /* The number of rows and columns of the two arrays is known. */
-    static int a[2][4] = {1, 2, 3, 4, 5, 6, 7, 8}; /* Initialize array a */
-    static int b[4][3] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}; /* Initialize array b */
-
-    for (i = 0; i &lt; 2; i++) /* a[i][j], a[i][j] */
-    {
-        for (j = 0; j &lt; 3; j++) /* b[j][k], b[j][k], b[j][k] */
-        {
-            c[i][j] = 0; /* Initialize the dynamic array */
-        }
+      <p><strong>A worked algorithm: multiplying two matrices.</strong></p>
+  <pre><code>#include &lt;stdio.h&gt;
+  void main(void)
+  { int i, j, k, c[2][3];     /* the number of rows and of columns of the
+                                 product is known beforehand */
+    static int a[2][4] = {1, 2, 3, 4, 5, 6, 7, 8};
+    static int b[4][3] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12};
+    for (i=0; i&lt;2; i++)       /* a[0][ ], a[1][ ] */
+      for (j=0; j&lt;3; j++)     /* b[ ][0], b[ ][1], b[ ][2] */
+      { c[i][j] = 0;          /* a dynamic array has to be set to zero here */
+        for (k=0; k&lt;4; k++)
+          c[i][j] = c[i][j] + a[i][k] * b[k][j];   /* c(i,j) = sum over k of
+                                                      a(i,k) b(k,j) */
+      }
+    for (i=0; i&lt;2; i++)
+    { for (j=0; j&lt;3; j++) printf("%6d", c[i][j]);  /* printed as a 2 x 3 block */
+      printf("\n");                                /* a line printed, a line
+                                                      left blank */
     }
-
-    for (k = 0; k &lt; 4; k++) /* a[i][k] * b[k][j] */
-    {
-        c[i][j] = c[i][j] + a[i][k] * b[k][j];
-    }
-
-    for (i = 0; i &lt; 2; i++) /* Print the result */
-    {
-        for (j = 0; j &lt; 3; j++)
-        {
-            printf("%6d", c[i][j]);
-        }
-        printf("\n");
-    }
-}
-</code></pre>
-  <p><strong>Explanation:</strong></p>
-  <p>The code initializes two 2x4 and 4x3 matrices, `a` and `b`, respectively. It then calculates the product of these matrices and stores the result in a 2x3 matrix `c`. The result is printed out in a formatted manner.</p>
+  }</code></pre>
+      <p>$$c_{ij} = \sum_{k=0}^{3} a_{ik}\,b_{kj}$$</p>
+      <p style="font-size:0.9rem; color:var(--text-light);">A first attempt at the heading, <code>void j**c(int a</code>, is struck out in the original and replaced by <code>main(void)</code>.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-40">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 40</div>
-  <p>2. Character Arrays and Strings</p>
-  <p>1) Character Arrays</p>
-  <p>Definition:
-- char array[] [constant expression];
-- char array name [constant expression] [constant expression 2]; two-dimensional character array.</p>
-  <p>Initialization: Rules are the same as general arrays. Elements are initialized to '\0' (ASCII code of the null character). However, elements of dynamic arrays are not initialized.</p>
-  <p>Element: A character array element stores one character.</p>
-  <p>2) String Constants</p>
-  <p>Character: A string enclosed in double quotes, followed by a null character '\0'.</p>
-  <p>Example:</p>
-  <pre><code class="language-c">static char a[] = "how do you do?";
-</code></pre>
-  <p>3) Character Arrays and String Input and Output</p>
-  <p>Input/output a character (%c):
-- Input: Array element address, e.g., &a[3]. Do not use single quotes.
-- Output: Array element, e.g., a[3]. No need for a delimiter (read one character at a time).</p>
-  <p>Input/output a string (%s):
-- Input: Array name. The system automatically adds '\0' at the end.
-- Output: Array name. If there is no data after, it automatically breaks.</p>
+      <p><strong>2. Character arrays and strings.</strong></p>
+      <p><strong>1) Character arrays.</strong></p>
+      <table>
+        <tr><td><code>char array-name[constant expression];</code></td><td>a one-dimensional character array</td></tr>
+        <tr><td><code>char array-name[constant expression 1][constant expression 2];</code></td><td>a two-dimensional character array</td></tr>
+      </table>
+      <p><em>Assigning:</em> by the same rules as for any other array. What is not assigned to is set to <code>'\0'</code> &mdash; the character of ASCII code 0. But the elements of a dynamic character array that has been given no values at all hold whatever happened to be there.</p>
+      <p><em>Elements:</em> one element of a character array holds one character, and no more.</p>
+
+      <p><strong>2) String constants.</strong></p>
+      <p><em>What one is:</em> a run of characters inside a pair of double quotes, closed at the end by a <code>'\0'</code> terminator that takes up 1 B of its own.</p>
+      <p>A string constant may be used to give a character array its starting values, but it may not be assigned to a dynamic character array.</p>
+  <pre><code>static char a[] = "how do you do?";
+
+     is the same as
+
+  static char a[] = {'h','o','w',' ','d','o',' ','y','o','u',' ','d','o','?','\0'};</code></pre>
+
+      <p><strong>3) Reading and printing character arrays and strings.</strong></p>
+      <table>
+        <tr><td><code>%c</code></td><td>&rarr;</td><td><code>'ch'</code></td></tr>
+        <tr><td><code>%s</code></td><td>&rarr;</td><td><code>"&hellip;"</code></td></tr>
+      </table>
+      <p><strong>Reading and printing a single character (<code>%c</code>).</strong></p>
+      <table>
+        <tr><td><em>the item read</em></td><td>the address of an array element, such as <code>&amp;a[3]</code>. Do not wrap it in single quotes.</td></tr>
+        <tr><td><em>the item printed</em></td><td>an array element, such as <code>a[3]</code>. No space parts them &mdash; only one <code>char</code> is read at a time.</td></tr>
+      </table>
+      <p><strong>Reading and printing a whole string (<code>%s</code>).</strong></p>
+      <table>
+        <tr><td><em>the item read</em></td><td>the array's name. Two strings typed one after another are parted by a space, and the system puts a <code>'\0'</code> in front of that space by itself. If more characters are typed than the $n$ of the declaration <code>a[n]</code> allows for &mdash; the <code>'\0'</code> counted in &mdash; then, if nothing follows that array, the bound $n$ is simply overrun; and if something does follow it, such as a <code>b[n]</code>, that something is washed away.</td></tr>
+        <tr><td><em>the item printed</em></td><td>the array's name. The system stops when it meets a <code>'\0'</code> &mdash; the one it put in at the end of the line by itself, in front of the space or the newline.</td></tr>
+      </table>
   </div>
   <hr />
 
