@@ -1,0 +1,18 @@
+name: Probe Cool-Season Wetness
+
+# Diagnostic only. Downloads WorldClim monthly fields and prints candidate
+# values at the decisive sites. Writes nothing and commits nothing.
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install numpy rasterio
+      - run: python sunshine/src/probe_wet_winter.py
