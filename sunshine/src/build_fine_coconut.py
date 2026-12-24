@@ -1,0 +1,248 @@
+#!/usr/bin/env python3
+"""Evaluate the coconut rule on a 2.5 arc-minute grid, not a 0.25 degree one.
+
+Why. Three of the four misses are a 0.25 deg cell averaging its terrain.
+Medellin sits at 1,495 m in the Aburra valley and its cell averages 1,952 m,
+so the cell reads 3.0 C colder than the city at a 6.5 C/km lapse; Cali is
+the same at 681 m and 4.4 C. Both fail the night minimum by 2.2 C, which
+the terrain more than accounts for. WorldClim at 10 arc-minutes (~18 km)
+cannot resolve a 10 km valley, so the error is in the source as much as in
+the regrid.
+
+What this does. Rebuilds the warmest-quarter night minimum at 2.5 arc-min
+(~4.6 km, 6 subcells per 0.25 deg cell), evaluates the whole rule there,
+contours the boundary there, and aggregates back to 0.25 deg as the
+fraction of each cell's land that passes.
+
+What it does NOT do. The freeze minimum, coldest-month mean and annual mean
+are ERA5 at 0.25 deg native; this repo has no builder for them and no CDS
+credentials, so they are block-repeated to the fine grid rather than
+refined. No lapse-rate downscaling is applied to them: that would invent
+structure the source does not have. So fine detail enters only through the
+night minimum -- which is exactly the criterion Medellin and Cali bind on.
+Tenerife (binds on annual mean) and Baguio (needs finer ERA5) are expected
+to stay as they are.
+
+Runs in CI, where there is network. Outputs:
+  sunshine/coconut_frac_025_v1.b64         one plane, percent of cell land passing
+  sunshine/coconut_boundary_v12.geojson.gz.b64   contoured on the fine grid
+"""
+import base64
+import gzip
+import io
+import json
+import os
+import urllib.request
+import zipfile
+
+import numpy as np
+
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from build_coconut_boundary import load_planes
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SUNSHINE = os.path.dirname(HERE)
+
+FINE = 24                      # subcells per degree: 2.5 arc-min
+H, W = 180*FINE, 360*FINE      # 4320 x 8640
+K = FINE // 4                  # 6 fine cells per 0.25 deg cell
+ROWS, COLS = 720, 1440
+
+BASE = "https://geodata.ucdavis.edu/climate/worldclim/2_1/base/"
+URLS = {"tavg": BASE + "wc2.1_2.5m_tavg.zip", "tmin": BASE + "wc2.1_2.5m_tmin.zip"}
+
+THRESHOLDS = {"L1": 1.2, "L2": 15.0, "L3": 18.0, "WQN": 16.2,
+              "WQ0": 20.0, "WREL": 0.10}
+NO_CONSTRAINT = 99.0
+SIMPLIFY_TOL = 0.006           # deg; half a fine cell
+MIN_RING = 3                   # a triangle is the smallest real ring; v11 keeps these
+
+SITES = [("Medellin", 6.24, -75.58), ("Cali", 3.44, -76.52),
+         ("Palmira", 3.54, -76.30), ("Bogota", 4.71, -74.07),
+         ("Nairobi", -1.29, 36.82), ("Baguio", 16.41, 120.59),
+         ("Tenerife", 28.4682, -16.2546), ("Shantou", 23.35, 116.68),
+         ("Taipei", 25.03, 121.57), ("Funchal", 32.65, -16.91),
+         ("Brasilia", -15.79, -47.88), ("Mexico City", 19.43, -99.13)]
+
+
+def fetch_months(kind):
+    """Yield (month_index, array) as int16 tenths of degC, -32768 for nodata."""
+    url = URLS[kind]
+    print(f"downloading {kind}: {url}", flush=True)
+    req = urllib.request.Request(url, headers={"User-Agent": "anglil.github.io/coconut"})
+    with urllib.request.urlopen(req, timeout=1800) as r:
+        blob = r.read()
+    print(f"  {len(blob)/1e6:.0f} MB", flush=True)
+    import rasterio
+    with zipfile.ZipFile(io.BytesIO(blob)) as z:
+        names = z.namelist()
+        for mo in range(12):
+            name = next(n for n in names if n.endswith(f"_{mo+1:02d}.tif"))
+            with rasterio.open(io.BytesIO(z.read(name))) as src:
+                a = src.read(1)
+                nod = src.nodata
+            assert a.shape == (H, W), (a.shape, (H, W))
+            bad = ~np.isfinite(a) if nod is None else (~np.isfinite(a)) | (a == nod)
+            out = np.where(bad, -32768, np.rint(a*10.0)).astype(np.int16)
+            del a, bad
+            yield mo, out
+
+
+def warmest_quarter():
+    """Returns (wqn tenths int16, land mask bool) on the fine grid.
+
+    Streams the months rather than stacking them: at 2.5 arc-min a single
+    float32 plane is 149 MB and the naive 12-deep stacks used at 10 arc-min
+    would need several GB.
+    """
+    tavg = np.empty((12, H, W), dtype=np.int16)
+    for mo, a in fetch_months("tavg"):
+        tavg[mo] = a
+        print(f"  tavg {mo+1:02d} read", flush=True)
+    land = tavg[0] != -32768
+    print(f"  land cells {int(land.sum()):,} of {H*W:,} ({land.mean()*100:.1f}%)", flush=True)
+
+    best = np.full((H, W), -(1 << 30), dtype=np.int32)
+    start = np.zeros((H, W), dtype=np.int8)
+    for i in range(12):
+        s = (tavg[i].astype(np.int32) + tavg[(i+1) % 12] + tavg[(i+2) % 12])
+        better = s > best
+        best = np.where(better, s, best)
+        start = np.where(better, np.int8(i), start)
+        del s, better
+    del tavg, best
+    print("  warmest quarter chosen", flush=True)
+
+    acc = np.zeros((H, W), dtype=np.int32)
+    cnt = np.zeros((H, W), dtype=np.int8)
+    for mo, a in fetch_months("tmin"):
+        inq = (start == mo) | (start == (mo-1) % 12) | (start == (mo-2) % 12)
+        acc += np.where(inq, a.astype(np.int32), 0)
+        cnt += inq
+        del a, inq
+        print(f"  tmin {mo+1:02d} folded", flush=True)
+    assert int(cnt[land].min()) == 3, int(cnt[land].min())
+    wqn = np.where(land, acc//3, 0).astype(np.int16)
+    del acc, cnt, start
+    return wqn, land
+
+
+def encode_plane(plane):
+    v = np.rint(plane).astype(np.int64)
+    res = v.copy()
+    res[1:, :] -= v[:-1, :]
+    res[:, 1:] -= v[:, :-1]
+    res[1:, 1:] += v[:-1, :-1]
+    flat = res.ravel()
+    zz = (flat << 1) ^ (flat >> 63)
+    out = bytearray()
+    for n in zz.tolist():
+        while True:
+            b = n & 127
+            n >>= 7
+            out.append(b | 128 if n else b)
+            if not n:
+                break
+    return bytes(out)
+
+
+def main():
+    global FINE, H, W, K
+    selftest = "--selftest" in sys.argv
+    if selftest:
+        # Exercise contour/simplify/fraction/encode without the 1.5 GB
+        # download, by running the fine path at the coarse grid using the
+        # shipped planes. Output must land close to the current boundary.
+        from build_coconut_boundary import load_scaled
+        FINE, H, W, K = 4, ROWS, COLS, 1
+        bio = load_scaled(os.path.join(SUNSHINE, "coconut_bio_025_v3.b64"), 3, 1.0)
+        wqn = (bio[2]/10.0).astype(np.float32)
+        land = bio[1] > 0.5
+        print(f"selftest: {H}x{W} grid, land {int(land.sum()):,}", flush=True)
+    else:
+        wqn_t, land = warmest_quarter()
+        wqn = wqn_t.astype(np.float32)/10.0
+        del wqn_t
+
+    planes = load_planes(os.path.join(SUNSHINE, "coconut_temp_025_v3.b64"), 4)
+    print("ERA5 planes loaded; block-repeating to the fine grid", flush=True)
+    l1, l2, l3 = (np.repeat(np.repeat(p, K, 0), K, 1) for p in planes[:3])
+    del planes
+
+    floor = THRESHOLDS["L2"] - THRESHOLDS["WREL"]*np.maximum(
+        0.0, wqn - THRESHOLDS["WQ0"])*land
+    S = np.minimum.reduce([
+        l1 - THRESHOLDS["L1"],
+        l2 - floor,
+        l3 - THRESHOLDS["L3"],
+        np.where(land, wqn - THRESHOLDS["WQN"], NO_CONSTRAINT),
+    ]).astype(np.float32)
+    del l1, l2, l3, floor
+    viable = S >= 0
+    print(f"  fine viable cells {int(viable.sum()):,}; "
+          f"viable land {int((viable & land).sum()):,}", flush=True)
+
+    print("\n  site           fine WQn   fine S   verdict")
+    for nm, la, lo in SITES:
+        r = int((90.0-la)*FINE); c = int((lo+180.0)*FINE)
+        print(f"  {nm:14s} {wqn[r, c]:8.1f} {S[r, c]:+8.2f}   "
+              f"{'IN' if viable[r, c] and land[r, c] else 'out'}", flush=True)
+
+    # fraction of each 0.25 deg cell's land that passes; over water, the
+    # cell is uniform because ERA5 is constant across it and wqn does not
+    # apply, so this is 0 or 100 there.
+    vb = viable.reshape(ROWS, K, COLS, K)
+    lb = land.reshape(ROWS, K, COLS, K)
+    land_n = lb.sum(axis=(1, 3))
+    frac = np.where(land_n > 0,
+                    (vb & lb).sum(axis=(1, 3))/np.maximum(land_n, 1),
+                    vb.mean(axis=(1, 3)))
+    pct = np.clip(np.rint(frac*100.0), 0, 100)
+    out = ("/tmp/coconut_frac_selftest.b64" if selftest
+           else os.path.join(SUNSHINE, "coconut_frac_025_v1.b64"))
+    with open(out, "w") as f:
+        f.write(base64.b64encode(gzip.compress(encode_plane(pct), 9)).decode())
+    print(f"\n  wrote {out} ({os.path.getsize(out)/1e3:.0f} kB); "
+          f"cells fully viable {int((pct == 100).sum()):,}, "
+          f"partly {int(((pct > 0) & (pct < 100)).sum()):,}", flush=True)
+
+    # Contour with the shipped builder's own functions, pointed at the fine
+    # grid. Reimplementing them drifted twice: the antimeridian padding and
+    # the cell-centre convention both have to match the ring classifier, and
+    # a half-cell offset silently reclassifies every ring a cell or two
+    # across. Reuse is the only way these stay in step.
+    import build_coconut_boundary as B
+    B.RES, B.ROWS, B.COLS = 1.0/FINE, H, W
+    lines = B.contours_lonlat(S)
+    print(f"  raw contours {len(lines)}, "
+          f"{sum(len(x) for x in lines):,} vertices", flush=True)
+    outer, pockets = B.split_rings(lines, S)
+    thin = lambda ls: [np.asarray(B.simplify(np.asarray(l, dtype=float), SIMPLIFY_TOL),
+                                  dtype=float)
+                       for l in ls if len(l) >= 2]
+    outer, pockets = thin(outer), thin(pockets)
+    def feat(name, ls):
+        return {"type": "Feature", "properties": {"name": name},
+                "geometry": {"type": "MultiLineString",
+                             "coordinates": [[[round(float(x), 4), round(float(y), 4)]
+                                              for x, y in a] for a in ls]}}
+    gj = {"type": "FeatureCollection",
+          "criteria": THRESHOLDS,
+          "grid": f"{FINE} per degree",
+          "rule": ("S = min(L1-1.2, L2-L2floor, L3-18.0, WQn-16.2; the last on land only); "
+                   "L2floor = 15.0 - 0.10*max(0, WQn-20.0) on land, 15.0 over water; "
+                   "WQn on a 2.5 arc-min grid, ERA5 terms block-repeated from 0.25 deg"),
+          "features": [feat("boundary_S0", outer), feat("boundary_S0_pockets", pockets)]}
+    blob = gzip.compress(json.dumps(gj, separators=(",", ":")).encode(), 9)
+    outb = ("/tmp/coconut_boundary_selftest.geojson.gz.b64" if selftest
+            else os.path.join(SUNSHINE, "coconut_boundary_v12.geojson.gz.b64"))
+    with open(outb, "w") as f:
+        f.write(base64.b64encode(blob).decode())
+    print(f"  wrote {outb} ({os.path.getsize(outb)/1e3:.0f} kB); "
+          f"{len(outer)} outer + {len(pockets)} pockets, "
+          f"{sum(len(a) for a in outer+pockets):,} vertices", flush=True)
+
+
+if __name__ == "__main__":
+    main()
