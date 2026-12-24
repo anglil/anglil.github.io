@@ -1289,168 +1289,237 @@
     
   <div class="page" id="c-page-28">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 28</div>
-  <p><strong>Inner Peace</strong></p>
-  <p>4. A C program has only one `main()`, but other functions can be arbitrary. When `main()` starts executing, it encounters functions and calls them (from .c or .h files).</p>
-  <p>5. A C program can have all functions in one file or in multiple files.</p>
-  <p>1. Function Call</p>
-  <p><strong>Function Call vs. Function Definition:</strong></p>
-  <p>- <strong>Definition:</strong> `type identifier function_name (type identifier param1, type identifier param2...);`
-- <strong>Call:</strong> `function_name (actual parameter list).`</p>
-  <p><strong>Function Prototype:</strong> `type identifier function_name (param1 type, param2 type...).`</p>
-  <p>↓</p>
-  <p><strong>The essence is to describe the function being called in the calling function.</strong></p>
-  <p>↓</p>
-  <p>**The purpose is to make the compiler easy to check "function type", "parameter count", and "parameter type" with the function being called.**</p>
-  <p><strong>Note:</strong>
-1. Function calls can appear in expressions: they return a value.
-2. They can also be used as statements: they do not return a value, just perform an operation.
-3. For example, `void` type.</p>
-  <p>2. The called function is described in the "function prototype" form in the "description part" of the calling function.</p>
-  <p>3. Compilation: according to the order of the statements in the program, regardless of `main()`. Execution: from `main()`.</p>
-  <p>4. If the called function is defined before the calling function, the calling function can describe the called function's "function prototype" before defining it. The actual parameters should match the formal parameters in the function prototype.</p>
+      <p>&#9315; A C program has one <code>main()</code> and only one; of the other functions there may be as many as one likes. When <code>main()</code> starts running, each function it meets is called there and then &mdash; from an <code>x.c</code> or an <code>x.h</code>.</p>
+      <p>&#9316; All the functions of one C program may be put in a single file, or they may be spread over several files.</p>
+
+      <p><strong>1. Calling a function.</strong></p>
+      <p>Tell the <em>definition</em> of a function from the <em>call</em> of it:</p>
+      <table>
+        <tr><td>definition</td><td><code>type-identifier function-name(type-identifier parameter 1, type-identifier parameter 2, &hellip;)</code></td></tr>
+        <tr><td>call</td><td><code>function-name(list of actual arguments)</code></td></tr>
+      </table>
+      <p>And the <strong>function prototype</strong>:</p>
+      <p style="text-align:center;"><code>type-identifier function-name(type of parameter 1, type of parameter 2, &hellip;);</code></p>
+      <p>which is really a declaration, made inside the calling function, of the function being called; and whose use is to let the compiling system check easily whether the function's type, the number of its arguments and their types match those of the function being called.</p>
+
+      <p><em>Notes.</em></p>
+      <p>&#9312; A function call may either stand inside an expression &mdash; then a function value comes back &mdash; or stand alone as a statement of its own: no function value comes back, some operation is merely carried out, as with a <code>void</code> function.</p>
+      <p>&#9313; The function being called is declared in the declarations of the calling function, in the shape of its function prototype.</p>
+      <p>&#9314; Compiling goes through the statements in the order they stand in the program, wherever <code>main()</code> happens to be; running starts from <code>main()</code>. So if either</p>
+      <ul>
+        <li>the function being called is defined before the function that calls it, or</li>
+        <li>its prototype has already been declared, before the calling function, by some other function that also calls it,</li>
+      </ul>
+      <p>then the calling function need not declare the prototype of the called function itself.</p>
+      <p>&#9315; A <strong>formal parameter</strong> is one of the set of parameters written as letters when the function is defined; it does nothing but hold a place. An <strong>actual argument</strong> is one of the set of variables on which the real work is to be done when the function is called, and it may be an expression. The actual arguments must answer to the formal parameters of the function in type and in number, and are parted from one another by commas.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-29">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 29</div>
-  <p>nothing better than an example:</p>
-  <pre><code class="language-c">#include &lt;math.h&gt; /* this function uses the sqrt() function from the math library */
-sushu(int n) /* function name and parameter definition and description */
-{
-    int k, i, flag; /* declaration part: explains the type and representation of parameters and function values */
-    k = (int)sqrt((double)n); /* */
-    i = 2;
-    flag = 1;
+      <p><em>nothing better than an example:</em></p>
+  <pre><code>#include &lt;math.h&gt;      /* this function calls sqrt() out of the math library */
+  sushu(int n)           /* the function's name, and its formal parameter,
+                            defined and declared */
+  { int k, i, flag;      /* the declarations: the types and the names of the
+                            helper variables and of the function's own value */
+    k = (int) sqrt((double)n);     /*
+    i = 2;                            the
+    flag = 1;                         statements
     while ((i &lt;= k) &amp;&amp; (flag == 1))
-    {
-        if (n % i == 0) flag = 0;
-        i = i + 1;
-    }
-    return (flag); /* returns the value 1 (prime) or 0 (composite) */
-}
-</code></pre>
-  <pre><code class="language-c">#include &lt;stdio.h&gt;
-void main()
-{
-    int k, sushu(int) /* the declaration of the function sushu() is in the "description part" */
-    for (k = 3; k &lt; 100; k = k + 2) /* actual parameter k, which is unrelated to the definition of sushu() */
-    {
-        if (sushu(k) == 1) printf("%d\n", k);
-    }
-}
-</code></pre>
-  <p>The function `sushu()` is used to determine whether a number is prime or composite.</p>
+    { if (n%i == 0) flag = 0;
+      i = i + 1;
+    }                                 */
+    return (flag);       /* hands back 1 (prime) or 0 (composite) */
+  }                      /* so sushu() tells whether its parameter n
+                            is (1) or is not (0) a prime */</code></pre>
+  <pre><code>#include &lt;stdio.h&gt;
+  void main()            /* properly it is void main(), main() having no type */
+  { int k, sushu(int)    /* the called function is declared in the declarations */
+    for (k=3; k&lt;100; k=k+2)  /* the actual argument is k; it stands for the n in
+                                the definition of sushu(), and otherwise has
+                                nothing to do with that n */
+      if (sushu(k) == 1) printf("%d\n", k);
+  }
+        /* if void main() came after sushu(), the declaration sushu(int)
+           would not be needed */
+        /* and if sushu() lived in another file x.c, that file would have
+           to be included before void main() */</code></pre>
+      <p style="font-size:0.9rem; color:var(--text-light);">The declaration line <code>int k, sushu(int)</code> wants a semicolon after it. The loop itself is sound: $k = \lfloor\sqrt{n}\rfloor$ and the test is <code>i &lt;= k</code>, so the squares of primes are caught here &mdash; which the version on the earlier page missed.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-30">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 30</div>
-  <p><strong>2. Parameter Passing: Combination of Formal Parameters (in the called function) and Actual Parameters (in the calling function)</strong></p>
-  
-  <p>During a function call, parameters can be passed in two ways:</p>
-  
-  <p><strong>1) Pass by Address (Reference):</strong> When the calling function invokes the module, the address of the actual parameter is passed to the formal parameter.
-  <ul>
-    <li>This enables bidirectional data transmission.</li>
-    <li>The formal parameter and the actual parameter share the same memory location.</li>
-    <li>Any modification of the formal parameter inside the called function directly affects the actual parameter.</li>
-    <li>Since it requires a memory location, the actual parameter must be a variable (l-value) and cannot be a constant or an expression.</li>
-  </ul>
-  </p>
+      <p><strong>2. How the formal parameters (in the function being called) are bound to the actual arguments (in the calling function).</strong></p>
+      <figure>
+        <svg viewBox="0 0 470 86" style="width:100%;max-width:470px;height:auto" role="img" aria-label="The calling module's actual argument and the called module's formal parameter, joined by arrows running both ways." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="p30h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g font-family="inherit" font-size="14" fill="#171719" text-anchor="middle">
+            <text x="85" y="22">calling module:</text>
+            <text x="385" y="22">called module:</text>
+            <text x="85" y="62">actual argument</text>
+            <text x="385" y="62">formal parameter</text>
+          </g>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <path d="M175 50 H288" marker-end="url(#p30h)"/>
+            <path d="M295 66 H182" marker-end="url(#p30h)"/>
+          </g>
+        </svg>
+      </figure>
 
-  <p><strong>2) Pass by Value:</strong> The value of the actual parameter is copied directly into the memory location allocated for the formal parameter.
-  <ul>
-    <li>This enables unidirectional data transmission.</li>
-    <li>The formal parameter and the actual parameter have different memory addresses.</li>
-    <li>Modifying the formal parameter inside the called function does not affect the actual parameter.</li>
-    <li>The actual parameter can be a variable, constant, or expression.</li>
-  </ul>
-  </p>
-  
-  <p><strong>Note in C Language:</strong> When the formal parameter is a simple variable, C always uses <strong>pass-by-value</strong>! A formal parameter is treated as a local variable that is initialized with the value of the actual parameter upon entering the function.</p>
+      <p>&#9312; <strong>Binding by address</strong> &mdash; data passes both ways. When the calling module calls the called module, the value of the actual argument is not handed straight to the formal parameter of the called module; what is handed over is the address at which the actual argument is kept. The formal parameter and the actual argument then have the same address, so whatever the statements of the called program do to the formal parameter they do to the actual argument.</p>
+      <p><em>Note.</em> A change made to the formal parameter inside the called function at the same moment changes the actual argument in the calling function. So under this binding the actual argument can as a rule only be a variable &mdash; a variable has a fixed address in memory, an expression has none.</p>
+
+      <p>&#9313; <strong>Binding by value</strong> &mdash; data passes one way only. When the calling module calls the called module, the value of the actual argument is handed straight to the formal parameter and kept at the formal parameter's own address. The two addresses are different, so whatever the statements of the called program do to the formal parameter leaves the calling program's actual argument untouched.</p>
+      <p><em>Note.</em> When the called program has run to its end and goes back to the calling program, the new value of its formal parameter cannot be carried back. The actual argument is therefore unaffected by the formal parameter, and may be either a variable or an expression.</p>
+
+      <p style="text-align:center;"><strong>In C, when the formal parameter is a simple variable, the binding is always by value.</strong></p>
+      <p style="text-align:center;"><strong>A function can hand back one value, and only one, through its name.</strong></p>
+
+      <p>&#9314; <strong>Local variables:</strong> variables defined inside a function, good only within that function.</p>
+      <ul>
+        <li>Local variables of different functions may bear the same name without affecting one another.</li>
+        <li>A formal parameter <em>is</em> a local variable, so on a call the actual argument can only be handed in to the formal parameter; on return the formal parameter cannot be handed back out to the actual argument's variable.</li>
+      </ul>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-31">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 31</div>
-  <p>4. Global variables: Variables defined outside functions, accessible by all functions in the program. (Can achieve address linkage functionality (bidirectional transmission). If a local variable has the same name as a global variable, the local variable's scope is within the function, and the global variable is invalid.)</p>
-  <p>3. Variable storage types:
-- Program area: Program code.
-- Static storage area: Fixed storage unit allocated at program start (e.g., global variables).
-- Dynamic storage area: Storage unit dynamically allocated during function calls (e.g., parameters).</p>
-  <p>Variable and function basic attributes:
-- Data types: Integer, real, character.
-- Storage types: Automatic (auto), static (static), register (register), external (extern)</p>
-  <p>1. Without storage type declaration, it is considered auto type, stored in dynamic storage area.
-2. static means local static variables are local static variables, retained their original values for the next call.
-3. If a global variable is out of scope and needs a global variable, it should be declared with extern first.
-   e.g.: Using swap() function to swap two variables:</p>
-  <pre><code class="language-c">extern int x, y;  // Declare x, y as external variables, so they can be used in the global scope.
-#include &lt;stdio.h&gt;
+      <p>&#9315; <strong>Global variables:</strong> variables defined outside any function; they belong to every function of the program.</p>
+      <ul>
+        <li>They give the effect of binding by address &mdash; data passing both ways.</li>
+        <li>If a local variable bears the same name as a global one, then inside that local variable's scope the global one is of no use.</li>
+      </ul>
 
-int main() {
-    extern int x, y; /* Define x, y as external variables, so they can be used in the global scope. */
-    scanf("%d%d", &amp;x, &amp;y); /* The global variables x, y are also applicable here. */
+      <p><strong>3. The storage class of a variable.</strong></p>
+      <p>How a user program is laid out in the machine's store:</p>
+      <table>
+        <tr><td><strong>program area</strong></td><td>the statements of the program</td></tr>
+        <tr><td><strong>static store</strong></td><td>fixed storage cells handed out when the program starts, e.g. the global variables</td></tr>
+        <tr><td><strong>dynamic store</strong></td><td>storage cells handed out as the program runs, during a function call, e.g. the formal parameters</td></tr>
+      </table>
+      <p>The basic attributes of a variable or a function:</p>
+      <ul>
+        <li><strong>data type</strong> &mdash; integer, real, character;</li>
+        <li><strong>storage class</strong> &mdash; automatic (<code>auto</code>), static (<code>static</code>), register (<code>register</code>), external (<code>extern</code>).</li>
+      </ul>
+      <p>&#9312; With no storage class declared, <code>auto</code> is taken, and the variable lives in the dynamic store.</p>
+      <p>&#9313; A local variable declared <code>static</code> is a local static variable: once the function has been called it keeps its value for the next call &mdash; which may be of use when iterating. It lives in the static store.</p>
+      <p>&#9314; If a global variable is wanted outside the range in which it holds good, it must be declared beforehand with <code>extern</code>.</p>
+      <p>For example, swapping the values of two variables with a <code>swap()</code> function:</p>
+  <pre><code>#include &lt;stdio.h&gt;
+  main()
+  { extern int x, y;   /* declares x and y as external variables, so that the
+                          global x and y defined further on serve here too */
+    scanf("x=%d, y=%d", &amp;x, &amp;y);
     swap();
-    printf("%d%d\n", x, y);
-}
-</code></pre>
+    printf("x=%d, y=%d\n", x, y);
+  }</code></pre>
+      <p style="font-size:0.9rem; color:var(--text-light);">An <code>extern int x, y;</code> written outside <code>main()</code>, before the <code>#include</code>, is struck out in the original.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-32">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 32</div>
-  <pre><code class="language-c">int x, y; /* Variables defined before the function are global variables, applicable to all functions defined after. */
-swap() /* No parameters, only returns an operation (i.e., swapping two variable values), default is integer type */
-{
-    int t;
-    t = x; x = y; y = t;
+  <pre><code>int x, y;      /* a variable defined before any function name is a global
+                    variable; it holds good for every function defined after it */
+  swap()         /* no formal parameters: it hands nothing back and merely does
+                    something, namely swap the values of the two variables.
+                    Its type defaults to int */
+  { int t;
+    t=x;  x=y;  y=t;
     return;
-}
-</code></pre>
-  <p>4. If another file (.c) outside the file containing the global variables needs to use these global variables, you can use `extern` in this file to declare them.
-Example: /* file1.c */</p>
-  <pre><code class="language-c">int x, y; /* Global variables x, y in file1 */
-#include &lt;stdio.h&gt;
-main()
-{
-    scanf("x=%d, y=%d", &amp;x, &amp;y);
-    swap(); /* Will be defined in file2 */
+  }</code></pre>
+
+      <p>&#9315; If a file other than the one the global variable lives in (another <code>.c</code>) also needs that global variable, it can be marked out in this file with <code>extern</code>.</p>
+  <pre><code>/* file1.c */
+  int x, y;      /* the global variables x and y of file1 */
+  #include &lt;stdio.h&gt;
+  main()
+  { scanf("x=%d, y=%d", &amp;x, &amp;y);
+    swap();      /* which will be defined in file2 */
     printf("x=%d, y=%d\n", x, y);
-}
-</code></pre>
-  <p>/* file2.c */</p>
-  <pre><code class="language-c">extern int x, y; /* Declaring x, y as external variables, so the global variables x, y defined in file1 can be accessed in file2. */
-swap() /* The global variables x, y defined in file1 can be accessed in file2. */
-{
-    int t;
-    t = x; x = y; y = t;
+  }</code></pre>
+  <pre><code>/* file2.c */
+  extern int x, y;   /* declares x and y as external variables, so that the
+                        global x and y, whose scope would not otherwise reach
+                        file2, hold good in this file too */
+  swap()
+  { int t;
+    t=x;  x=y;  y=t;
     return;
-}
-</code></pre>
-  <p>/* The effect is the same as example 3. */</p>
+  }                  /* the effect is the same as in the example of &#9314; */</code></pre>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-33">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 33</div>
-  <p>Dynamic variables: When a function is called, the system allocates storage space for them. When the function call ends, these storage spaces are automatically released. Static variables: When the program starts, storage space is allocated, and when the program ends, it is released.</p>
-  <p>(5) In the same program, two function files cannot define the same global variable at the same time. Otherwise, the system will indicate "redefinition".</p>
-  <p>(6) Define global variables as static variables. This way, the global variable can only be referenced by functions in this file and cannot be referenced by functions in other files (including external variables).</p>
-  <p>4. Internal functions and external functions.</p>
-  <p>Internal functions: Functions that can only be called by other functions in the same file.
-Form: static function type function name (parameters).</p>
-  <p>External functions: Functions that can be called by other files. Can be written as extern.
-Form: extern function type function name (parameters).</p>
-  <p>Summary: Modular program design:
-Header files: `&lt;math.h>` double cos(double x) `&lt;stdio.h>` int getc() double log(double x) int putc(char ch) ... User-defined files: `&lt;xx.c>` function type function name (parameter type parameter1, parameter type parameter2 ...)</p>
-  <p>Workplace -> project1 -> file1(.c): main() { ... } xx() yy() ... project2 -> file2(.c): main() { ... } wv() zz() ...</p>
-  <p>Example: In project1, there are many files (.c), and only one file contains the main() function. When calling functions in project1, directly specify the function prototype in the calling function.</p>
+      <p><em>Written in red at the head of the page.</em> <strong>Dynamic variables:</strong> when the function is called, the system hands them storage space, and when the call ends that space is given back by itself &mdash; space handed out and released dynamically. <strong>Static variables:</strong> storage is handed out at the start of the program, and only released once the program has run to its end.</p>
+
+      <p>&#9316; The same global variable cannot be defined in two function files of one program at once; if it is, the system reports "<code>x, y</code> redefined".</p>
+      <p>&#9317; Define a global variable as <code>static</code> and it can only be used by the functions of its own file &mdash; functions in other files cannot reach it, not even through an <code>extern</code> declaration.</p>
+
+      <p><strong>4. Internal and external functions.</strong></p>
+      <table>
+        <tr><td><strong>internal function</strong></td><td>a function that only the other functions of its own file may call<br><code>static function-type function-name(parameter list)</code></td></tr>
+        <tr><td><strong>external function</strong></td><td>a function that functions in other files may call; the <code>extern</code> may be left unwritten<br><code>extern function-type function-name(parameter list)</code></td></tr>
+      </table>
+
+      <p><strong>In sum: designing a program in modules.</strong></p>
+      <table>
+        <tr><td rowspan="2"><strong>header files</strong></td><td><code>&lt;math.h&gt;</code></td><td><code>double cos(double x)</code><br><code>double log(double x)</code><br>&hellip;</td></tr>
+        <tr><td><code>&lt;stdio.h&gt;</code></td><td><code>int getchar()</code><br><code>int putchar(char ch)</code><br>&hellip;</td></tr>
+        <tr><td><strong>the user's own files</strong></td><td><code>&lt;xx.c&gt;</code></td><td><code>function-type function-name(type parameter 1, type parameter 2, &hellip;)</code><br>&hellip;</td></tr>
+      </table>
+      <figure>
+        <svg viewBox="0 0 840 170" style="width:100%;max-width:840px;height:auto" role="img" aria-label="The workplace holds projects; each project holds source files; one file of a project holds main() and the project's other functions sit beside it. File inclusion joins project to file; function calls and prototypes join main() to the other functions." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="w33h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#171719" stroke-width="1.5">
+            <path d="M98 72 L148 64" marker-end="url(#w33h)"/>
+            <path d="M98 78 L148 104" marker-end="url(#w33h)"/>
+            <path d="M226 66 H256" marker-end="url(#w33h)"/>
+            <path d="M226 106 H256" marker-end="url(#w33h)"/>
+            <rect x="248" y="6" width="186" height="24"/>
+            <path d="M300 30 L266 56" marker-end="url(#w33h)"/>
+            <rect x="556" y="6" width="238" height="24"/>
+            <path d="M604 30 L430 58" marker-end="url(#w33h)"/>
+            <path d="M646 30 L534 58" marker-end="url(#w33h)"/>
+          </g>
+          <g font-family="inherit" font-size="14" fill="#171719">
+            <text x="10" y="76">workplace</text>
+            <text x="154" y="70">project 1</text>
+            <text x="154" y="110">project 2</text>
+            <text x="262" y="70">file1 (.c):</text>
+            <text x="262" y="110">file2 (.c):</text>
+            <text x="358" y="70">main() { &hellip; }</text>
+            <text x="358" y="110">main() { &hellip; }</text>
+            <text x="500" y="70">xx()&#160;&#160; yy()&#160; &hellip;</text>
+            <text x="500" y="110">ww()&#160; zz()&#160; &hellip;</text>
+            <text x="178" y="142">&#8942;</text>
+            <text x="290" y="142">&#8942;</text>
+          </g>
+          <g font-family="inherit" font-size="12" fill="#171719" text-anchor="middle">
+            <text x="341" y="23">file inclusion&#160; #include</text>
+            <text x="675" y="23">function call&#160; /&#160; function prototype</text>
+          </g>
+        </svg>
+      </figure>
+      <p>In <em>project 1</em>, say, there are a good many <code>.c</code> files, and just one of them holds the single <code>main()</code> function. To call a function inside project 1, it is enough to write the prototype of the called function in the calling function, wherever in the project that function happens to live. To call a function that project 1 does not hold, the file that function lives in must be brought into project 1 with <code>#include</code>.</p>
   </div>
   <hr />
 
