@@ -2688,70 +2688,78 @@
     
   <div class="page" id="c-page-60">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 60</div>
-  <h3>Function 2: Fill each row of the 2D array according to the number of elements specified in the first row.
-# Parameters:
-- <strong>table</strong>: Pointer to the 2D array.
-# Return:
-- None.</h3>
-  <pre><code class="language-c">void fill(int** table) {
-    int row = 0, cn = 1; /* Start filling from the first row. */
-    while (table[row] != NULL) /* The first row has already set table[row] = NULL. */
-    {
-        printf("\n row%d (%d integers) ===&gt;", row + 1, table[row][0]); /* Print the row number and the number of integers in the row. */
-        for (cn = 1; cn &lt;= *table[row]; cn++) /* For each element in the row. */
-            scanf("%d", table[row] + cn); /* Scan the element and store it in the corresponding position. */
-        row++;
+      <p><strong>Function 2.</strong> Fill each row of the array with as many numbers as the <code>cn</code> of function 1 said it should hold.</p>
+      <ul>
+        <li><em>parameter:</em> the two-dimensional dynamic array already built;</li>
+        <li><em>returns:</em> nothing.</li>
+      </ul>
+  <pre><code>void fill(int **table)
+  { int row=0, cn=1;              /* fill from row 1 on; cn starts at
+                                     the second column */
+    while (table[row] != NULL)    /* function 1 has already set the last
+                                     row to NULL */
+    { printf("\n row %d (%d integers) ====&gt; ", row+1, table[row][0]);
+                                  /* before each row is stored, print the
+                                     row's column count */
+      for (cn=1; cn &lt;= *table[row]; cn++)
+        scanf("%d", table[row]+cn);
+                                  /* read in as many numbers as the first
+                                     element of each row says there are
+                                     columns */
+      row++;
     }
     return;
-}
-</code></pre>
-  <h3>Function 3: Main</h3>
-  <pre><code class="language-c">#include &lt;stdio.h&gt;
-#include &lt;stdlib.h&gt;
+  }</code></pre>
 
-int** build(void); /* Function prototype declaration. */
-
-void fill(int**); /* Function prototype declaration. */
-
-int main(void) {
-    int** table;
-    table = build(); /* Create the dynamic 2D array. */
-    fill(table); /* Fill the 2D array. */
+      <p><strong>Function 3: <code>main</code>.</strong></p>
+  <pre><code>#include &lt;stdio.h&gt;
+  #include &lt;stdlib.h&gt;
+  int **build(void);
+  void fill(int **);        /* the prototypes of the functions called */
+  int main(void)
+  { int **table;
+    table = build();        /* give the dynamic two-dimensional array that
+                               build() made to the pointer-to-pointer table,
+                               and fill the two-dimensional array with fill() */
+    fill(table);
     return 0;
-}
-</code></pre>
+  }</code></pre>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-61">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 61</div>
-  <h3>Chapter 16: Enumerations, Structures, Unions, and Type Definitions</h3>
-  <h3># 1. Type Definitions:
-- <strong>Type Definition</strong>: Any type (basic or derived) can be defined as a new name for better understanding. It is recommended to use uppercase for type names to distinguish them from existing data types.</h3>
-  <pre><code class="language-c">  typedef int INTEGER;
-  typedef char* STRING;
-  </code></pre>
-  <p>- <strong>Example</strong>: Using the new name to declare variables:</p>
-  <pre><code class="language-c">  STRING strArray[20];
-  </code></pre>
-  <p>- <strong>Analogous to</strong>: `#define PI 3.1415926`.</p>
-  <h3># 2. Enumerations:
-- <strong>Enumerations</strong>: Based on standard integer types, each integer value is assigned a specific name (enumeration constant) to improve program readability. If not explicitly defined, enumeration constants default to 0, 1, 2, etc.
-  - <strong>Declaration</strong>: `enum type_name { enumeration_constants};`</h3>
-  <pre><code class="language-c">    enum color { red, blue, green, white };
-    </code></pre>
-  <p>- <strong>Variable Declaration</strong>: `enum color skyColor; enum color flagColor;`
-  - <strong>Assignment</strong>: `skyColor = blue; flagColor = red;`
-  - <strong>Comparison</strong>: Enumerations can be compared using `==`, `>`, `&lt;` relationships.
-  - <strong>Switch Case</strong>: Since enumeration constants correspond to integers, they can be used in any integer data operations.</p>
-  <pre><code class="language-c">    enum day { Sun, Mon, Tue, Wed, Thu, Fri, Sat };
-    enum state day date; // Define enumeration variable
-    switch (date) {
-      case Sun: ...; break;
-      ...
-    }
-    </code></pre>
+      <h3>XVI. Enumerations, structures, unions and type declarations</h3>
+
+      <p><strong>1. Type definitions.</strong></p>
+      <p>Any type at all, basic or derived, may be given a new name of its own, which can make it easier to follow. It is recommended that the newly defined type name be written in capitals, to tell it from the data types already there.</p>
+  <pre><code>typedef int    INTEGER;
+  typedef char * STRING;</code></pre>
+      <p>and variables may then be declared by the new name:</p>
+      <p style="text-align:center;"><code>STRING stringPtrAry[20];</code></p>
+      <p>which is to be compared with <code>#define PI 3.1415926</code>.</p>
+
+      <p><strong>2. Enumerated types.</strong></p>
+      <p>A type of one's own founded on the plain integer type: every integer value in it is given an identifier of its own &mdash; an enumeration constant &mdash; which makes the program easier to read. If the values of these enumeration constants are not particularly declared, they are taken in order to be 0, 1, 2, &hellip;</p>
+      <p>&#9312; <em>Declaring:</em> <code>enum type-name {list of enumeration constants};</code></p>
+  <pre><code>enum color {red, blue, green, white};
+               |     |     |      |
+               0     1     2      3</code></pre>
+      <p>&#9313; <em>Defining variables:</em> <code>enum color skycolor;  enum color flagcolor;</code> &hellip;</p>
+      <p>&#9314; <em>Assigning:</em> <code>skycolor = blue;</code> (that is 1), <code>flagcolor = red;</code> (that is 0), &hellip;</p>
+      <p>&#9315;</p>
+      <ul>
+        <li><em>Comparing:</em> between enumeration variables, and between an enumeration identifier and an enumeration variable, the relations <code>==</code>, <code>&gt;</code>, <code>&lt;</code> may be used.</li>
+        <li><em>Many-branch selection:</em> since an enumeration constant or variable answers to an integer, an enumerated type may be used wherever integer data may be used.</li>
+      </ul>
+  <pre><code>enum day {Sun, Mon, Tue, Wed, Thu, Fri, Sat};
+  enum day date;                    /* an enumeration variable defined */
+  switch (date)
+  { case Sun:  .....;  break;
+    case Mon:  .....;  break;
+        ...
+  }</code></pre>
   </div>
   <hr />
 
