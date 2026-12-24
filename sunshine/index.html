@@ -1571,7 +1571,7 @@ map.on('mousemove click',e=>{
 // them against the criteria block inside the boundary file, so a rebuild that
 // changes one without the other fails the check instead of shipping a line
 // that disagrees with the readout.
-const CRIT={l1:1.2,l2:15,l3:17.8,wqn:16.2,wq0:20,wrel:0.1};
+const CRIT={l1:1.2,l2:15,l3:17.8,wqn:16.2,wq0:20,wrel:0.1,cqt:17.7,cqp:135};
 // Coldest-month floor, relaxed by growing-season night warmth: every degree of
 // warmest-quarter night minimum above wq0 buys wrel degrees of winter
 // tolerance. Land only -- wqn is land-only, so over water the floor stays flat
@@ -1760,12 +1760,13 @@ async function ensureTempLoaded(){
   if(TEMP_DATA||tempLoading)return;
   document.getElementById('readout').textContent='Loading temperature layers…';
   tempLoading=(async()=>{
-    const [natBuf,deepBuf,bndBuf,bioBuf,fracBuf]=await Promise.all([
+    const [natBuf,deepBuf,bndBuf,bioBuf,fracBuf,wetBuf]=await Promise.all([
       fetchGzB64('coconut_temp_025_v3.b64'),
       fetchGzB64('coconut_deep_bay_v1.b64'),
       fetchGzB64('coconut_boundary_v12.geojson.gz.b64'),
       fetchGzB64('coconut_bio_025_v3.b64'),
-      fetchGzB64('coconut_frac_025_v1.b64')]);
+      fetchGzB64('coconut_frac_025_v1.b64'),
+      fetchGzB64('coconut_wet_025_v1.b64')]);
     const planes=new Int16Array(4*TEMP_ROWS*TEMP_COLS);
     let pos=0;
     for(let p=0;p<4;p++)
@@ -1789,7 +1790,14 @@ async function ensureTempLoaded(){
     // arc-min evaluation; one plane, 0..100
     const frac=new Int16Array(TEMP_ROWS*TEMP_COLS);
     decodeTempPlane(fracBuf,0,TEMP_ROWS,TEMP_COLS,frac,0);
-    TEMP_DATA={planes,bio,deep,landBits,frac,
+    // cool-season leaf-wetness gate inputs: plane 0 = coldest-quarter mean
+    // temperature in tenths of degC, plane 1 = its mean monthly precipitation
+    // in mm. Bud rot needs the crown wet AND cool, so the gate is the
+    // conjunction; either half alone would cut real coconut sites.
+    const wet=new Int16Array(2*TEMP_ROWS*TEMP_COLS);
+    {let wp=0;for(let p=0;p<2;p++)
+       wp=decodeTempPlane(wetBuf,wp,TEMP_ROWS,TEMP_COLS,wet,p*TEMP_ROWS*TEMP_COLS);}
+    TEMP_DATA={planes,bio,deep,landBits,frac,wet,
                boundary:{s0:byName.boundary_S0||[],
                          pockets:byName.boundary_S0_pockets||[],
                          // thresholds the line was built with, so a check can
@@ -2011,8 +2019,14 @@ function showTemp(lat,lon){
   // WorldClim is land-only, so off its land the two summer criteria do not
   // apply rather than binding on values copied from the nearest coast
   const land=onland>0.5,l2f=l2floor(wqn,land);
-  const S=Math.min(l1-CRIT.l1,l2-l2f,l3-CRIT.l3,land?wqn-CRIT.wqn:99),
-        pass=l1>=CRIT.l1&&l2>=l2f&&l3>=CRIT.l3&&(!land||wqn>=CRIT.wqn);
+  const wi=Math.min(TEMP_ROWS-1,Math.max(0,Math.floor((90-lat)/0.25))),
+        wj=Math.min(TEMP_COLS-1,Math.max(0,Math.floor((lon+180)/0.25)));
+  const wplane=TEMP_ROWS*TEMP_COLS,wk=wi*TEMP_COLS+wj;
+  const cqt=TEMP_DATA.wet[wk]/10,cqp=TEMP_DATA.wet[wplane+wk];
+  const gated=land&&cqt<CRIT.cqt&&cqp>CRIT.cqp;
+  let S=Math.min(l1-CRIT.l1,l2-l2f,l3-CRIT.l3,land?wqn-CRIT.wqn:99);
+  if(gated)S=Math.min(S,-0.5);
+  const pass=!gated&&l1>=CRIT.l1&&l2>=l2f&&l3>=CRIT.l3&&(!land||wqn>=CRIT.wqn);
   const near=nearestCity(lat,lon);
   const mark=t=>tempLayer===t?'▶ ':'';
   const fruit=l3>=25?'well inside the heat-sum range':(l3>=18?'heat-sum ok':'below the heat-sum floor');

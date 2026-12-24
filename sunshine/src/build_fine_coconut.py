@@ -83,6 +83,7 @@ SITES = [("Medellin", 6.24, -75.58), ("Cali", 3.44, -76.52),
          ("Nairobi", -1.29, 36.82), ("Baguio", 16.41, 120.59),
          ("Tenerife", 28.4682, -16.2546), ("Shantou", 23.35, 116.68),
          ("Taipei", 25.03, 121.57), ("Funchal", 32.65, -16.91),
+         ("Saint Helena", -15.955, -5.718), ("Ascension", -7.93, -14.42),
          ("Brasilia", -15.79, -47.88), ("Mexico City", 19.43, -99.13)]
 
 
@@ -187,7 +188,70 @@ def encode_plane(plane):
     return bytes(out)
 
 
-def refine_wqn_30s(start_25, land_25, probes=None, gate_25=None):
+def coastline_land(sub=FINE):
+    """Land mask from the shipped 10 m coastline, at `sub` cells per degree.
+
+    WorldClim is the climate source but not a reliable land inventory at
+    this scale: Saint Helena, 122 km2, is absent from its grid entirely --
+    no land within 1,269 km of it -- while Ascension and Bermuda are
+    present. An island WorldClim has never heard of should still be judged
+    on the three reanalysis criteria rather than vanishing from the map.
+
+    Rasterise the coastline as barriers and flood-fill from open ocean;
+    whatever the fill cannot reach is land. Point-in-polygon does not work
+    on that layer: only islands are closed rings, continents are open lines.
+    """
+    from scipy import ndimage
+    b64 = "".join(open(os.path.join(SUNSHINE, f"coastline10.b64.part{i}")).read()
+                  for i in (0, 1))
+    buf = np.frombuffer(gzip.decompress(base64.b64decode(b64)), dtype=np.uint8)
+    pos = 0
+
+    def uvar():
+        nonlocal pos
+        v = 0; sh = 0
+        while True:
+            x = int(buf[pos]); pos += 1
+            v |= (x & 0x7F) << sh
+            if not (x & 0x80):
+                return v
+            sh += 7
+
+    def svar():
+        v = uvar()
+        return (v >> 1) ^ (-(v & 1))
+
+    res = 1.0/sub
+    rows, cols = int(180*sub), int(360*sub)
+    bar = np.zeros((rows, cols), dtype=bool)
+    for _ in range(uvar()):
+        n = uvar()
+        x = svar(); y = svar()
+        xs = [x]; ys = [y]
+        for _ in range(n-1):
+            x += svar(); y += svar()
+            xs.append(x); ys.append(y)
+        xs = np.array(xs)/100000.0; ys = np.array(ys)/100000.0
+        dx = np.diff(xs); dy = np.diff(ys)
+        steps = np.maximum(1, (np.hypot(dx, dy)/(res*0.5)).astype(int))
+        for i in range(len(dx)):
+            t = np.linspace(0, 1, steps[i]+1)
+            r = ((90.0-(ys[i]+dy[i]*t))/res).astype(int)
+            c = (((xs[i]+dx[i]*t)+180.0)/res).astype(int)
+            ok = (r >= 0) & (r < rows) & (c >= 0) & (c < cols)
+            bar[r[ok], c[ok]] = True
+    lab, _ = ndimage.label(~bar)
+    sea = lab[int((90.0+30.0)/res), int((-140.0+180.0)/res)]
+    water = lab == sea
+    for la in range(-80, 81, 2):          # the fill cannot cross the seam
+        r = int((90.0-la)/res)
+        a, b = lab[r, 0], lab[r, cols-1]
+        if a and b and a != b and (water[r, 0] or water[r, cols-1]):
+            water |= (lab == a) | (lab == b)
+    return ~water
+
+
+def refine_wqn_30s(start_25, land_25, probes=None, gate_25=None, coast_25=None):
     """Warmest-quarter night minimum on the 30 arc-sec grid, banded.
 
     Returns (viable_count, land_count) summed into 2.5 arc-min cells, so the
@@ -266,7 +330,13 @@ def refine_wqn_30s(start_25, land_25, probes=None, gate_25=None):
             inq = (q == mo) | (q == (mo-1) % 12) | (q == (mo-2) % 12)
             acc += np.where(inq, t, 0); cnt += inq
             del a, m, t, inq
-        ln = ~bad
+        ln = ~bad                      # WorldClim validity: where wqn exists
+        lnf = ln                       # land for counting: union with coastline
+        if coast_25 is not None:
+            cg = np.repeat(np.repeat(coast_25[r0//SUB30:(r0+nr)//SUB30], SUB30, 0),
+                           SUB30, 1)[:nr]
+            lnf = ln | cg
+            del cg
         wqn = np.where(cnt > 0, acc/np.maximum(cnt, 1), 0)/10.0
         del acc, cnt, bad
         # ERA5 terms, block-repeated from 0.25 deg into this band
@@ -287,7 +357,7 @@ def refine_wqn_30s(start_25, land_25, probes=None, gate_25=None):
                           SUB30, 1)[:nr]
             Sb = np.where(g, np.minimum(Sb, -0.5), Sb)
             del g
-        vb = (Sb >= 0) & ln
+        vb = (Sb >= 0) & lnf
 
         # A coastal or island site's exact 30 arc-sec cell is often water --
         # Miami, Bermuda and Florianopolis all landed on one -- and WorldClim
@@ -301,7 +371,7 @@ def refine_wqn_30s(start_25, land_25, probes=None, gate_25=None):
             if rhi < rlo:
                 continue
             clo, chi = max(pc-PROBE_R, 0), min(pc+PROBE_R, W30-1)
-            sub = ln[rlo-r0:rhi-r0+1, clo:chi+1]
+            sub = lnf[rlo-r0:rhi-r0+1, clo:chi+1]
             if not sub.any():
                 continue
             rr_i, cc_i = np.nonzero(sub)
@@ -311,17 +381,18 @@ def refine_wqn_30s(start_25, land_25, probes=None, gate_25=None):
             if best is not None and best["dist2"] <= int(d2[k]):
                 continue
             br, bc = rr_i[k]+rlo-r0, cc_i[k]+clo
-            probe_out[nm] = {"wqn30": round(float(wqn_keep[br, bc]), 1),
+            has_wc = bool(ln[br, bc])
+            probe_out[nm] = {"wqn30": round(float(wqn_keep[br, bc]), 1) if has_wc else None,
                              "S30": round(float(Sb[br, bc]), 2),
-                             "land": True, "dist2": int(d2[k]),
+                             "land": True, "worldclim": has_wc, "dist2": int(d2[k]),
                              "snapped_km": round(float(np.sqrt(d2[k]))*0.927, 1)}
         del Sb
         rows25 = nr//SUB30
         vcount[r0//SUB30:r0//SUB30+rows25] += \
             vb.reshape(rows25, SUB30, W, SUB30).sum(axis=(1, 3)).astype(np.int16)
         lcount[r0//SUB30:r0//SUB30+rows25] += \
-            ln.reshape(rows25, SUB30, W, SUB30).sum(axis=(1, 3)).astype(np.int16)
-        del vb, ln, wqn, wqn_keep
+            lnf.reshape(rows25, SUB30, W, SUB30).sum(axis=(1, 3)).astype(np.int16)
+        del vb, ln, lnf, wqn, wqn_keep
         print(f"  band {r0//BAND_ROWS+1}/{-(-H30//BAND_ROWS)} done", flush=True)
     for src in srcs:
         src.close()
@@ -343,11 +414,19 @@ def main():
         wqn = (bio[2]/10.0).astype(np.float32)
         land = bio[1] > 0.5
         cq_tavg = cq_prec = None
+        wc_land = land
         print(f"selftest: {H}x{W} grid, land {int(land.sum()):,}", flush=True)
     else:
-        wqn_t, land, start_25, cq_tavg, cq_prec = warmest_quarter()
+        wqn_t, wc_land, start_25, cq_tavg, cq_prec = warmest_quarter()
         wqn = wqn_t.astype(np.float32)/10.0
         del wqn_t
+        coast = coastline_land()
+        extra = coast & ~wc_land
+        land = wc_land | coast
+        print(f"  coastline adds {int(extra.sum()):,} land cells WorldClim lacks "
+              f"({extra.sum()/max(int(land.sum()), 1)*100:.2f}% of land); on those "
+              f"the night minimum cannot be evaluated and does not apply",
+              flush=True)
 
     planes = load_planes(os.path.join(SUNSHINE, "coconut_temp_025_v3.b64"), 4)
     print("ERA5 planes loaded; block-repeating to the fine grid", flush=True)
@@ -355,18 +434,22 @@ def main():
     del planes
 
     floor = THRESHOLDS["L2"] - THRESHOLDS["WREL"]*np.maximum(
-        0.0, wqn - THRESHOLDS["WQ0"])*land
+        0.0, wqn - THRESHOLDS["WQ0"])*(wc_land if not selftest else land)
     S = np.minimum.reduce([
         l1 - THRESHOLDS["L1"],
         l2 - floor,
         l3 - THRESHOLDS["L3"],
-        np.where(land, wqn - THRESHOLDS["WQN"], NO_CONSTRAINT),
+        # keyed on WorldClim validity, not the union: where only the
+        # coastline says land there is no night minimum to test against
+        np.where(wc_land if not selftest else land,
+                 wqn - THRESHOLDS["WQN"], NO_CONSTRAINT),
     ]).astype(np.float32)
     del l1, l2, l3, floor
     # cool-season leaf-wetness gate (conjunctive; see THRESHOLDS)
     gate = None
     if cq_tavg is not None:
-        gate = (cq_tavg < THRESHOLDS["CQT"]) & (cq_prec > THRESHOLDS["CQP"]) & land
+        gate = ((cq_tavg < THRESHOLDS["CQT"]) & (cq_prec > THRESHOLDS["CQP"])
+                & wc_land)
         print(f"  cool-wet gate removes {int(gate.sum()):,} land cells "
               f"({gate.sum()/max(int(land.sum()), 1)*100:.2f}% of land)", flush=True)
         S = np.where(gate, np.minimum(S, -0.5), S).astype(np.float32)
@@ -383,7 +466,8 @@ def main():
         # 16.2 floor, so the Aburra valley is only just unresolved here.
         from check_sites import COCONUT as _CO, NON_COCONUT as _NC
         probes = {n: (la, lo) for n, la, lo in list(_CO)+list(_NC)+SITES}
-        vcount, lcount, probe30 = refine_wqn_30s(start_25, land, probes, gate)
+        vcount, lcount, probe30 = refine_wqn_30s(start_25, land, probes, gate,
+                                                 coast_25=coast)
         frac25 = np.where(lcount > 0, vcount/np.maximum(lcount, 1), 0.0)
         land = lcount > 0
         viable = frac25 >= 0.5

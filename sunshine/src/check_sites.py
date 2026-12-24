@@ -47,6 +47,9 @@ COCONUT = [
     # rounding convention alone; use the real coordinate.
     ("Tenerife", 28.4682, -16.2546), ("Bermuda", 32.31, -64.78),
     ("Lagos", 6.52, 3.38), ("Luanda", -8.84, 13.23), ("Namibe", -15.19, 12.15),
+    # mid-Atlantic islands. Saint Helena is absent from WorldClim's grid
+    # entirely, so it is judged on the reanalysis criteria alone.
+    ("Saint Helena", -15.955, -5.718), ("Ascension", -7.93, -14.42),
     ("Durban", -29.86, 31.02), ("Toliara", -23.35, 43.67),
     ("Darwin", -12.46, 130.84), ("Cairns", -16.92, 145.77),
     ("Townsville", -19.26, 146.82), ("Geraldton", -28.77, 114.61),
