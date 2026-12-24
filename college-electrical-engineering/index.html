@@ -4190,30 +4190,37 @@
     
   <div class="page" id="comm-page-25">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 25</div>
-  <p><strong>3.7.2. Active-load class-AB complementary output stage</strong></p>
-  <p>(1) <strong>Dynamic range.</strong> On the negative half the class-A driver transistor saturates; on the positive half the current-source output transistor saturates.</p>
-  <p>(2) <strong>Maximum output power and efficiency of the output stage.</strong> The positive and negative output swings are the same, so $V_{om}$ and $I_m$ are the same either way:</p>
-  <p>$$ P_{DC} = \frac{2V_{cc}}{\pi}\cdot\frac{V_{om}}{R_L}, \qquad P_o = \frac{1}{2}V_{om}I_m, \qquad \eta = \frac{P_o}{P_{DC}} $$</p>
-  <p>(3) <strong>Limiting parameters $I_{cm}$, $P_{cm}$, $V_{(BR)CEO}$.</strong></p>
-  <p>$I_{cm}$: with one-way conduction, $I_{cm} \ge \dfrac{V_{cc}}{R_L}$ is needed if the device is not to be destroyed.</p>
-  <p>$P_{cm}$: differentiate the device dissipation with respect to $V_{om}$ to find its maximum, which gives $P_{cm} \ge \dfrac{V_{cc}^2}{\pi^2 R_L}$.</p>
-  <p>$V_{(BR)CEO}$: when $T_1$ or $T_2$ is cut off almost the whole $2V_{cc}$ appears across $T_4$ or $T_5$, so $V_{(BR)CEO} \ge 2V_{cc}$.</p>
-  <p>(4) <strong>Minimum output current of the current source</strong> (for maximum output power). At the positive peak $T_2$ saturates and the output current is just at its minimum; $T_1$ is then not conducting, $i_{C1} \approx 0$, and all of $i_{C7}$ flows into the base of $T_4$, so</p>
-  <p>$$ i_{C7}\,(1+\beta)\,R_L = V_{om} $$</p>
-  <p><em>Note:</em> with RC coupling the supply is effectively halved &mdash; the other half is dropped across the coupling capacitor.</p>
-  <p><strong>3.7.3. Compound-transistor push-pull complementary output stage, RC coupled</strong></p>
-  <p>(1) <strong>Quiescent point.</strong> The essential condition is that the output node sits at $\dfrac{V_{cc}}{2}$ at rest.</p>
-  <p>(2) <strong>Maximum output power and efficiency of the output stage.</strong> Because the load is resistive ($T_1$), the maximum voltage obtainable on the positive swing is smaller than on the negative swing, so the positive swing is what the calculation must use:</p>
-  <p>$$ P_o = \frac{V_{om}^2}{2R_L}, \qquad P_{DC} = \frac{2 \cdot (V_{cc}/2)}{\pi}\cdot\frac{V_{om}}{R_L}, \qquad \eta = \frac{P_o}{P_{DC}} $$</p>
-  <p><strong>3.7.4. Class-AB complementary output stage with bootstrap, RC coupled</strong></p>
-  <p>(1) <strong>Setting the quiescent point.</strong> $R_1$ provides DC negative feedback; adjusting $R_1$ changes the depth of that feedback and with it the output voltage.</p>
-  <p>(2) <strong>Maximum positive swing without the bootstrap.</strong> $V_o$ is largest when $D_1$ and $D_2$ are cut off. Writing the two equations</p>
-  <p>$$ \begin{cases} V_o = \dfrac{V_{cc}}{2} - \left[R_3\,(i_{C1} + i_{B2}) + V_{BE2}\right] \\[6pt] V_o = (1 + \beta)\, i_{B2}\, R_L \end{cases} $$</p>
-  <p>and eliminating $i_{B2}$,</p>
-  <p>$$ V_o = \frac{\dfrac{V_{cc}}{2} - V_{BE2} - R_3\, i_{C1}}{1 + \dfrac{R_3}{(1+\beta) R_L}} $$</p>
-  <p>so $V_o$ is largest when $i_{C1} = 0$, which gives $V_{om}$.</p>
-  <p>(3) <strong>Maximum positive swing with the bootstrap, and how the bootstrap works.</strong> $C_3$ is large, so its charge and discharge time constant is long and $V_{AB}$ stays very nearly constant. In operation, when $V_K$ rises $V_o$ rises with it; $V_C = V_{cc}$ does not change, so once $V_A$ has risen far enough the current in $R_4$ reverses and flows to the right. As $V_o$ rises further $T_2$ may enter saturation, and $V_o$ can then reach $V_{cc} - V_{CE(sat)} - \dfrac{V_{cc}}{2}$; the maximum output swing is whichever of the two limits is the smaller.</p>
-  <div class="figure"><img src="images/comm_page_25_diag_1.png" class="diagram" alt="Page 25 Fallback Diagram" /></div>
+    <p><strong>3.7.2 The class-AB complementary output stage with an active load.</strong></p>
+    <p><strong>(1) Dynamic range.</strong> Negative-going, the class-A amplifying transistor saturates; positive-going, the current source's output transistor saturates.</p>
+    <p><strong>(2) Maximum output power and the efficiency of the output stage.</strong> The positive-going and negative-going output voltages are the same here, so $V_{om}$ and $I_{om}$ are too, and</p>
+    <p>$$ P_{DC} = \frac{2 V_{CC}}{\pi}\,\frac{V_{om}}{R_L}, \qquad P_o = \tfrac{1}{2} V_{om} I_{om}, \qquad \eta = \frac{P_o}{P_{DC}} $$</p>
+    <p><strong>(3) The limiting ratings $I_{CM}$, $P_{CM}$ and $V_{(BR)CEO}$.</strong></p>
+    <p>$I_{CM}$: while one side conducts, $I_{CM} \geq V_{CC}/R_L$ is what keeps the transistor from burning out.</p>
+    <p>$P_{CM}$: differentiate the dissipation with respect to $V_{om}$ to find where it peaks; the rating must satisfy</p>
+    <p>$$ P_{CM} \geq \frac{V_{CC}^2}{\pi^2 R_L} $$</p>
+    <p>$V_{(BR)CEO}$: when $T_1$ or $T_2$ saturates, almost the whole $2 V_{CC}$ stands across $T_4$ or $T_5$, so $V_{(BR)CEO} \geq 2 V_{CC}$.</p>
+    <p><strong>(4) The smallest current the current source has to deliver</strong> if the output power is to reach its maximum. At the top of the positive swing $T_2$ saturates and the output current is at its smallest; there $i_{C1} \approx 0$, all of $I_{C2}$ flows into the base of $T_4$, and</p>
+    <p>$$ I_{C7}\,(1 + \beta)\, R_L = V_{om} $$</p>
+    <div class="figure"><img src="images/comm_page_25_diag_1.png" class="diagram" alt="Class-AB output stage with an active load: the PNP mirror T6 and T7 fed by I_R across the top from plus V_CC, the bias chain T2 and T3 down the middle, the driver T1 taking V_2, and the complementary pair T4 and T5 feeding R_L between plus and minus V_CC" /><div class="caption">The complete stage: $T_6$&ndash;$T_7$ is the active load, $T_2$ and $T_3$ set the bias, $T_4$ and $T_5$ are the complementary pair.</div></div>
+
+    <p><strong>3.7.3 The quasi-complementary output stage with composite transistors, RC-coupled.</strong></p>
+    <p><strong>(1) Quiescent point:</strong> the thing that matters is that the output node sits at $V_{CC}/2$.</p>
+    <p><strong>(2) Maximum output power and efficiency.</strong> Because the load is a plain resistor, the largest voltage the positive-going half can put out is no bigger than what the negative-going half can, so the calculation is made for the positive-going case:</p>
+    <p>$$ P_o = \frac{V_{om}^2}{2 R_L}, \qquad P_{DC} = \frac{2 \cdot (V_{CC}/2)}{\pi}\,\frac{V_{om}}{R_L}, \qquad \eta = \frac{P_o}{P_{DC}} $$</p>
+    <p><em>Note.</em> With RC coupling the supply counts as halved; the other half stands across the coupling capacitor.</p>
+
+    <p><strong>3.7.4 The class-AB complementary output stage with bootstrapping, RC-coupled.</strong></p>
+    <p><strong>(1) Setting the quiescent point.</strong> $R_1$ provides d.c. negative feedback; turning $R_1$ changes the depth of that feedback and with it the output voltage.</p>
+    <p><strong>(2) The largest positive swing without bootstrapping.</strong> $V_o$ is at its largest when $D_1$ and $D_2$ cut off. From</p>
+    <p>$$ \left\{ \begin{aligned} V_o &= \frac{V_{CC}}{2} - \big[ R_3 (i_{C1} + i_{B2}) + V_{BE2} \big] \\ V_o &= (1 + \beta_2)\, i_{B2} R_L \end{aligned} \right. $$</p>
+    <p>eliminating $i_{B2}$ gives</p>
+    <p>$$ V_o = \frac{\dfrac{V_{CC}}{2} - V_{BE2} - R_3 i_{C1}}{1 + \dfrac{R_3}{(1 + \beta_2) R_L}} $$</p>
+    <p>so $V_o$ is greatest when $i_{C1} = 0$, which gives $V_{om}$.</p>
+    <p><strong>(3) The largest positive swing with bootstrapping, and how the bootstrap works.</strong></p>
+    <div class="figure"><img src="images/comm_page_25_diag_2.png" class="diagram" alt="Bootstrapped output stage: node A at the top left joined through R_4 to node C at V_CC, the bootstrap capacitor C_3 from A down to node B, R_3 and the two bias diodes feeding node D at the base of T_2, R_1 from B to the driver T_1 fed through C_1, the output node K between T_2 and T_3 coupled through C_2 into R_L" /><div class="caption">$C_3$ carries node $A$ up with the output, so the drive to $T_2$ does not run out at the top of the swing.</div></div>
+    <p>$C_3$ is large, so its charge-and-discharge time constant is long and $V_{AB}$ stays practically constant. On the positive-going half, as $V_K$ rises $V_A$ rises with it; $V_C = V_{CC}$ does not move, so once $V_A$ has risen far enough the current in $R_4$ reverses and flows the other way. The potential at $D$ rises, $T_2$ can be driven right into saturation, and $V_o$ can then reach</p>
+    <p>$$ V_{CC} - V_{CE(\text{sat})2} - \frac{V_{CC}}{2} $$</p>
+    <p>The maximum output amplitude is whichever of the two limits is the smaller.</p>
 
   </div>
   <hr />
