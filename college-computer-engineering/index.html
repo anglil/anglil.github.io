@@ -3182,89 +3182,71 @@
     
   <div class="page" id="c-page-72">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 72</div>
-  <p>3) Append file.</p>
-  <pre><code class="language-c">#include &lt;stdio.h&gt;
-#include &lt;stdlib.h&gt;
-int main(void)
-{
-    FILE *p;
+      <p><strong>3) Add to a file.</strong></p>
+  <pre><code>#include &lt;stdio.h&gt;
+  #include &lt;stdlib.h&gt;
+  int main(void)
+  { FILE *p;
     int a;
-    p = fopen("2008.dat", "a");
+    p = fopen("2008.DAT", "a");
     if (!p)
-    {
-        printf("Could not add to input file\n");
-        exit(100);
-    }
-    while (fscanf(p, "%d", &amp;a) == 1)
-    {
-        fprintf(p, "%d", a);
-    }
+      { printf("Could not add to input file\n");  exit(100); }
+    while (scanf("%d", &amp;a) == 1)
+      fprintf(p, "%d\n", a);
     return 0;
-}
-</code></pre>
-  <p>3. Character input/output
-D. Read character function - fgetc()
-Parameters: A pointer to the file stream opened in read mode.
-Returns: The character read from the stream.
-Example: Read characters sequentially from the file "2009.dat" and display them on the screen.</p>
-  <pre><code class="language-c">#include &lt;stdio.h&gt;
-#include &lt;stdlib.h&gt;
-int main(void)
-{
-    FILE *p;
+  }</code></pre>
+      <p style="font-size:0.9rem; color:var(--text-light);">The <code>while</code> line first read <code>fscanf(p, "%d", &amp;a) == 1</code>; that is struck out in the original and replaced by <code>scanf</code>, so the numbers come from the keyboard and go onto the end of the file.</p>
+
+      <p>&#9314; <strong>Character input and output.</strong></p>
+      <p><strong>1) The character-reading function, <code>fgetc()</code>.</strong></p>
+      <ul>
+        <li><em>parameter:</em> the stream pointer of a file opened for reading;</li>
+        <li><em>returns:</em> the one character read, taken from the stream pointer.</li>
+      </ul>
+      <p><em>Example: read the characters of the file 2009.dat in order and print them on the screen.</em></p>
+  <pre><code>#include &lt;stdio.h&gt;
+  #include &lt;stdlib.h&gt;
+  int main(void)
+  { FILE *p;
     char c;
-    p = fopen("2009.dat", "r");
-    if (p == NULL)
-    {
-        printf("Could not open the file\n");
-        exit(100);
-    }
-    while ((c = fgetc(p)) != EOF)
-    {
-        printf("%c", c);
-    }
-    fclose(p);
-    return 0;
-}
-</code></pre>
+    if ((p = fopen("2009.dat", "r")) == NULL)
+      { printf("Could not open the file\n");  exit(100); }</code></pre>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-73">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 73</div>
-  <pre><code class="language-c">c = fgetc(p); /* read a character from the stream */
-while (c != EOF) {
-    putchar(c);
-    c = fgetc(p);
-}
-fclose(p); /* close the stream */
-return 0;
-</code></pre>
-  <p>2) Write character function `fputc()`
-Parameters: character type constant/variable/expression + stream pointer.
-Return: writes a character to the specified file. If successful, returns the written character. Otherwise returns EOF (constant in stdio.h).</p>
-  <p>Example:</p>
-  <pre><code class="language-c">#include &lt;stdio.h&gt;
-#include &lt;stdlib.h&gt;
-
-int main(void) {
-    FILE *p;
-    char c;
-    p = fopen("2009.PAT", "w");
-    if (!p) {
-        printf("cannot open the file\n");
-        exit(0);
-    }
-    c = getchar(); /* read a character from the keyboard (standard input) */
-    while (c != '\n') {
-        fputc(c, p); /* write the character to the file */
-        c = getchar();
-    }
-    fclose(p);
+  <pre><code>  c = fgetc(p);          /* read one character out of the stream */
+    while (c != EOF)
+      { putchar(c);
+        c = fgetc(p);
+      }
+    fclose(p);             /* close the stream */
     return 0;
-}
-</code></pre>
+  }</code></pre>
+
+      <p><strong>2) The character-writing function, <code>fputc()</code>.</strong></p>
+      <ul>
+        <li><em>parameters:</em> a character constant, variable or expression, and a stream pointer;</li>
+        <li><em>returns:</em> it writes the character into the file named. If the write succeeds it hands back the character just sent out; otherwise it hands back <code>EOF</code>, a constant defined in <code>stdio.h</code>.</li>
+      </ul>
+  <pre><code>#include &lt;stdio.h&gt;
+  #include &lt;stdlib.h&gt;
+  int main(void)
+  { FILE *p;
+    char c;
+    p = fopen("2009.DAT", "w");
+    if (!p)
+      { printf("cannot open the file\n");  exit(0); }
+    c = getchar();          /* read one character from the keyboard, which
+                               is the standard stream stdin */
+    while (c != '\n')
+      { fputc(c, p);        /* put the character into the writing stream */
+        c = getchar();
+      }
+    fclose(p);  return 0;
+  }</code></pre>
   </div>
   <hr />
 
