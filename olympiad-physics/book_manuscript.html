@@ -2900,7 +2900,7 @@
     $$ -L \frac{di}{dt} - iR = 0 $$
     $$ \therefore dt = -\frac{L}{R} \frac{di}{i} \implies \int_0^t dt = -\frac{L}{R} \int_{i_0}^i \frac{di}{i} $$
     $$ \therefore t = -\frac{L}{R} \ln\frac{i}{i_0} \implies \text{Solving yields } i = i_0 e^{-\frac{R}{L}t} $$
-    $$ \therefore U_L = -L \frac{di}{dt} = \mathcal{E} e^{-\frac{R}{L}t} $$
+    $$ \therefore U_L = -iR = \mathcal{E} e^{-\frac{R}{L}t} $$
     </div>
     <div style="clear: both;"></div>
 
@@ -3189,7 +3189,7 @@
     $$ \therefore \mathcal{E}_S = I R_{AC} = \frac{\mathcal{E}_0 R_{AC}}{R_{AC} + R + r} $$
     <p>Close $K_2$ to position 2, move the contact to $B$ so the current through $\mathcal{E}_x$ is 0.</p>
     $$ \therefore I' = \frac{\mathcal{E}_0}{R_{BC} + R + r} $$
-    $$ \therefore \mathcal{E}_x = I' R_{BC} = \frac{\mathcal{E}_0 R_{BC}}{R_{AC} + R + r} $$
+    $$ \therefore \mathcal{E}_x = I' R_{BC} = \frac{\mathcal{E}_0 R_{BC}}{R_{BC} + R + r} $$
     $$ \therefore \mathcal{E}_x = \frac{R_{BC}}{R_{AC}} \mathcal{E}_S = \frac{BC}{AC} \mathcal{E}_S $$
 
     <p><strong>③ U-I Graph Method:</strong></p>
@@ -3240,11 +3240,7 @@
     </ol>
     $$ \rho = \frac{\bar{R} S}{\bar{L}} = \frac{\pi \bar{d}^2 \bar{U}}{4 \bar{L} \bar{I}} $$
 
-    <h4>Experiment 8: Measure the Electromotive Force and Internal Resistance of a Power Source</h4>
-    <p><em>(See earlier &mdash; covered in section 8, Measuring Electromotive Force, above.)</em></p>
-
     <h4>Experiment 9: Practice Using a Multimeter</h4>
-    <p><em>(See earlier &mdash; the ohmmeter circuit is covered in section 6 ③ above.)</em></p>
     <p><strong>Precautions:</strong></p>
     <ol>
         <li>Before use, observe whether the pointer points to the zero scale of the ammeter. If not, use a screwdriver to adjust the mechanical zero-adjust screw on the dial to zero.</li>
@@ -3316,7 +3312,7 @@
     </div>
     <div style="clear: both;"></div>
     <p><strong>⑤ Current-Carrying Solenoid:</strong> (Turns per unit length $n$, total turns $N$, current per turn $I$)</p>
-    $$ dI = n I dl \implies dB = \frac{\mu_0 R^2 n I dl}{2 r^3} $$
+    $$ dl = n I dl \implies dB = \frac{\mu_0 R^2 n I dl}{2 r^3} $$
     $$ \text{Also, } dl = \frac{r d\theta}{\sin\theta} \text{ and } r = \frac{R}{\sin\theta} $$
     $$ \therefore dB = \frac{\mu_0 n I}{2} \sin\theta d\theta \implies B = \frac{\mu_0 n I}{2} (\cos\theta_2 - \cos\theta_1) $$
     <p>When the tube is infinitely long, $B = \mu_0 n I$.</p>
@@ -3332,9 +3328,9 @@
     <p><strong>① Ampere's Force Torque:</strong></p>
     <img src="images/ch08_ampere_torque.png" alt="Ampere's force torque" style="max-width: 60%; display: block; margin: 1em auto;">
     $$ dF_{\perp} = I dl B_{\parallel} \quad \text{(In the same plane as the coil, produces no torque)} $$
-    $$ dF_{\parallel} = I dl B_{\perp} \sin\beta $$
-    $$ \therefore dM = dF_{\parallel} \cdot r = I dl B_{\perp} \sin\beta \cdot r = I \cdot R d\beta \cdot B_{\perp} \sin\beta \cdot R \sin\beta $$
-    $$ \therefore M = I R^2 B_{\perp} \int_0^{2\pi} \sin^2\beta d\beta = \pi I R^2 B_{\perp} $$
+    $$ dF_{\parallel} = I dl B \sin\beta $$
+    $$ \therefore dM = dF_{\parallel} \cdot r = I dl B \sin\beta \cdot r = I \cdot R d\beta \cdot B \sin\beta \cdot R \sin\beta $$
+    $$ \therefore M = I R^2 B_{\perp} \int_0^{\pi} \sin^2\beta d\beta = \pi I R^2 B_{\perp} $$
     <p>Written in vector form: $\vec{M} = I \vec{S} \times \vec{B}$.</p>
     <p>Defining magnetic moment: $\vec{m} = I \vec{S}$.</p>
     $$ \therefore \vec{M} = \vec{m} \times \vec{B} $$
@@ -3415,7 +3411,7 @@
     $$ m g = \frac{\mu_0 I}{2\pi \cdot 2h} \cdot 2\pi r \cdot I \implies I = \sqrt{\frac{2 m g h}{\mu_0 r}} $$
     <ul>
         <li><strong>If the ring oscillates slightly up and down:</strong>
-        $$ F = \frac{\mu_0 r I^2}{2(h - x)} - m g \approx -m g + \frac{\mu_0 r I^2}{2 h}\left(1 + \frac{x}{h}\right) = \frac{\mu_0 r I^2}{2 h^2} x $$
+        $$ F = \frac{\mu_0 r I^2}{2(h - x)} - m g \approx m g + \frac{\mu_0 r I^2}{2 h^2} x $$
         $$ \therefore T = 2\pi \sqrt{\frac{m}{\frac{\mu_0 r I^2}{2h^2}}} = 2\pi \sqrt{\frac{h}{g}} $$
         </li>
         <li><strong>If it oscillates slightly around the axis $P_1 P_2$:</strong>
@@ -3436,7 +3432,7 @@
     <p>Also, $\Delta F = F + f$</p>
     $$ \implies pab = \frac{B^2 a^2 v}{R_L + \rho \frac{a}{bl}} + kv = \frac{B^2 a^2 v}{R_L + \rho \frac{a}{bl}} + pab \frac{v}{v_0} $$
     $$ \therefore v = \frac{pab}{\frac{pab}{v_0} + \frac{B^2 a^2}{R_L + \rho \frac{a}{bl}}} $$
-    $$ \therefore \mathcal{E} = Bav = \frac{B a v_0}{1 + \frac{B^2 a v_0}{p b \left(R_L + \rho \frac{a}{bl}\right)}} $$
+    $$ \therefore \mathcal{E} = Bav = \frac{B a v_0}{1 + \frac{B^2 a l v_0}{p b \left(R_L + \rho \frac{a}{bl}\right)}} $$
     <hr style="margin: 2em 0;">
 
     <h3>Special Topic: Motion of Charged Particles in Special Electromagnetic Fields - Solving by Differential Equations</h3>
