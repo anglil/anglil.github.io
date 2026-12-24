@@ -8945,46 +8945,111 @@
     
   <div class="page" id="ant-page-39">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 39</div>
-  <p>4. Interconnected matrices [A], [a] [A] ~ [S] transformation.</p>
-  <p>Interconnected matrix
-$$\frac{z_1}{v_1} \rightarrow \begin{bmatrix} [A] \\ \downarrow v_2 \end{bmatrix} \frac{z_2}{v_2}$$</p>
-  <p>$$\begin{bmatrix} v_1 \\ z_1 \end{bmatrix} = \begin{bmatrix} A & B \\ C & D \end{bmatrix} \begin{bmatrix} v_2 \\ z_2 \end{bmatrix} \quad [A] = \sum_{i=1}^{n} [A_i].$$</p>
-  <p>Normalized interconnected matrix (normalized matrix).
-$$\frac{z_1}{v_1} \rightarrow \begin{bmatrix} \bar{a} \\ \downarrow v_2 \end{bmatrix} \frac{z_2}{v_2} (z_2). \quad \left\{ \begin{array}{l} z = I \cdot \sqrt{2} e \\ v = V / \sqrt{2} e. \end{array} \right.$$</p>
-  <p>$$\begin{bmatrix} \bar{a} & \bar{b} \\ \bar{c} & \bar{d} \end{bmatrix} = \begin{bmatrix} A \sqrt{\frac{2}{2c_1}} & B \sqrt{\frac{2}{2c_1c_2}} \\ C \sqrt{\frac{2}{2c_1c_2}} & D \sqrt{\frac{2}{2c_1c_2}} \end{bmatrix}.$$</p>
-  <p>[A] ~ [S] transformation:
-$$\begin{aligned}
-S_{11} &= \frac{\bar{a} + \bar{b} - \bar{c} - \bar{d}}{\bar{a} + \bar{b} + \bar{c} + \bar{d}} \\
-S_{12} &= \frac{2(\bar{a} - \bar{c})}{\bar{a} + \bar{b} + \bar{c} + \bar{d}} \\
-S_{21} &= \frac{2(\bar{a} - \bar{c})}{\bar{a} + \bar{b} + \bar{c} + \bar{d}} \\
-S_{22} &= \frac{\bar{a} + \bar{b} - \bar{c} + \bar{d}}{\bar{a} + \bar{b} + \bar{c} + \bar{d}} \\
-\end{aligned}$$
-$$\begin{aligned}
-\bar{a} &= \frac{1}{2S_{11}} (1 + S_{11} - S_{22} - |S|) \\
-\bar{b} &= \frac{1}{2S_{11}} (1 + S_{11} + S_{22} + |S|) \\
-\bar{c} &= \frac{1}{2S_{11}} (1 - S_{11} - S_{22} + |S|) \\
-\bar{d} &= \frac{1}{2S_{11}} (1 - S_{11} + S_{22} - |S|).
-\end{aligned}$$</p>
-  <p>Example: Find [A] when the input impedance is matched (S11 = 1 = 0). Use a, b, c, d for convenience.
-$$\frac{(z_{c1})}{(z_{c1})} \frac{(z_{c2})}{(z_{c2})} \frac{(z_{c3})}{(z_{c3})}$$</p>
-  <p>First find [A2]:
-$$\begin{aligned}
-\bar{a} &= \frac{V_1}{V_2} \mid_{z_2 = 0} = \frac{V_2 \cos k_1 l}{V_2} = \cos k_1 l \\
-\bar{b} &= \frac{V_1}{V_2} \mid_{z_2 = 0} = \frac{j2k_1 \sin k_1 l}{\sqrt{2c_1}} = j \sin k_1 l.
-\end{aligned}$$
-Since symmetric: $\bar{a} = \bar{a}$, $\bar{b} = \bar{c}$.</p>
-  <p>Find [A3]:
-$$\begin{aligned}
-\bar{a} &= \frac{V_1}{V_2} \mid_{z_2 = 0} = \frac{V_2 \cos k_1 l}{V_2} = \cos k_1 l \\
-\bar{b} &= \frac{V_1}{V_2} \mid_{z_2 = 0} = \frac{j2k_1 \sin k_1 l}{\sqrt{2c_1}} = j \sin k_1 l.
-\end{aligned}$$
-Since symmetric: $\bar{a} = \bar{a}$, $\bar{b} = \bar{c}$.
-$$\therefore [A] = \begin{bmatrix} \sqrt{\frac{2}{2c_1}} & 0 \\ 0 & \sqrt{\frac{2}{2c_1}} \end{bmatrix} = \begin{bmatrix} \sqrt{\frac{2c_1}{2c_1}} & 0 \\ 0 & \sqrt{\frac{2c_1}{2c_1}} \end{bmatrix}.$$</p>
+      <p><strong>4. The cascade matrices $[A]$ and $[a]$, and converting between $[A]$ and $[S]$.</strong></p>
 
-  <div class="figure"><img src="images/ant_page_39_diag_1.png" class="diagram" alt="Page 39 Fallback Diagram" /></div>
+      <div class="figure">
+        <svg viewBox="30 32 580 124" xmlns="http://www.w3.org/2000/svg" role="img"
+             aria-label="The cascade two-port drawn twice: on the left with the ordinary voltages and currents and the matrix A, on the right with the normalised voltages and currents and the matrix a bar, its two ports carrying different characteristic impedances"
+             style="max-width:100%; height:auto; color:inherit;">
+          <defs>
+            <marker id="p39a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1a1a1a"/></marker>
+            <marker id="p39b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#555"/></marker>
+          </defs>
+          <g stroke="#1a1a1a" stroke-width="1.6" fill="none">
+            <path d="M56.0,58.0 L112.0,58.0 M56.0,90.0 L112.0,90.0" />
+            <path d="M188.0,58.0 L244.0,58.0 M188.0,90.0 L244.0,90.0" />
+          </g>
+          <rect x="112.0" y="51.0" width="76.0" height="46.0" fill="#f4f6f9" stroke="#1a1a1a" stroke-width="1.7" />
+          <text x="150.0" y="79.0" font-family="Georgia, serif" font-style="italic" font-size="14" text-anchor="middle" fill="#1a1a1a">[A]</text>
+          <g stroke="#1a1a1a" stroke-width="1.2" fill="none" marker-end="url(#p39a)">
+            <path d="M64.0,48.0 L90.0,48.0" />
+            <path d="M196.0,48.0 L222.0,48.0" />
+            <path d="M76.0,66.0 L76.0,82.0" />
+            <path d="M228.0,66.0 L228.0,82.0" />
+          </g>
+          <text x="76.0" y="42.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="middle" fill="#1a1a1a">I<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+          <text x="208.0" y="42.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="middle" fill="#1a1a1a">I<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+          <text x="70.0" y="78.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="end" fill="#1a1a1a">V<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+          <text x="236.0" y="78.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="start" fill="#1a1a1a">V<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+          <g stroke="#1a1a1a" stroke-width="1.6" fill="none">
+            <path d="M344.0,58.0 L400.0,58.0 M344.0,90.0 L400.0,90.0" />
+            <path d="M476.0,58.0 L532.0,58.0 M476.0,90.0 L532.0,90.0" />
+          </g>
+          <rect x="400.0" y="51.0" width="76.0" height="46.0" fill="#f4f6f9" stroke="#1a1a1a" stroke-width="1.7" />
+          <text x="438.0" y="79.0" font-family="Georgia, serif" font-style="italic" font-size="14" text-anchor="middle" fill="#1a1a1a">[&#257;]</text>
+          <g stroke="#1a1a1a" stroke-width="1.2" fill="none" marker-end="url(#p39a)">
+            <path d="M352.0,48.0 L378.0,48.0" />
+            <path d="M484.0,48.0 L510.0,48.0" />
+            <path d="M364.0,66.0 L364.0,82.0" />
+            <path d="M516.0,66.0 L516.0,82.0" />
+          </g>
+          <text x="364.0" y="42.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="middle" fill="#1a1a1a">i<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+          <text x="496.0" y="42.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="middle" fill="#1a1a1a">i<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+          <text x="358.0" y="78.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="end" fill="#1a1a1a">v<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+          <text x="524.0" y="78.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="start" fill="#1a1a1a">v<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+          <text x="340.0" y="78.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="end" fill="#555">(Z<tspan baseline-shift="sub" font-size="9">c1</tspan>)</text>
+          <text x="540.0" y="78.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="start" fill="#555">(Z<tspan baseline-shift="sub" font-size="9">c2</tspan>)</text>
+          <text x="150.0" y="142.0" font-family="Georgia, serif" font-size="11.5" text-anchor="middle" fill="#555">unnormalised</text>
+          <text x="438.0" y="142.0" font-family="Georgia, serif" font-size="11.5" text-anchor="middle" fill="#555">normalised</text>
+        </svg>
+        <div class="caption">The cascade matrix works from the output end back to the input, which is what lets a chain of them be multiplied out in order.</div>
+      </div>
 
+      <p><strong>The cascade matrix:</strong></p>
+      <p>$$ \begin{bmatrix} V_1 \\ I_1 \end{bmatrix} = \begin{bmatrix} A & B \\ C & D \end{bmatrix} \begin{bmatrix} V_2 \\ I_2 \end{bmatrix} \qquad\qquad [A] = \prod_{i=1}^{n} [A_i] $$</p>
 
-  <div class="figure"><img src="images/ant_page_39_diag_2.png" class="diagram" alt="Page 39 Fallback Diagram" /></div>
+      <p><strong>The normalised cascade matrix</strong> (the transfer matrix), with</p>
+      <p>$$ \left\{ \begin{aligned} i &= I \sqrt{Z_c} \\[3pt] v &= V / \sqrt{Z_c} \end{aligned} \right. \qquad\qquad \begin{bmatrix} \bar{a} & \bar{b} \\ \bar{c} & \bar{d} \end{bmatrix} = \begin{bmatrix} A \sqrt{\dfrac{Z_{c2}}{Z_{c1}}} & B \Big/ \sqrt{Z_{c1} Z_{c2}} \\[8pt] C \sqrt{Z_{c1} Z_{c2}} & D \sqrt{\dfrac{Z_{c1}}{Z_{c2}}} \end{bmatrix} $$</p>
+
+      <p><strong>Converting $[a] \leftrightarrow [S]$:</strong></p>
+      <p>$$ \begin{aligned} S_{11} &= \frac{\bar{a} + \bar{b} - \bar{c} - \bar{d}}{\bar{a} + \bar{b} + \bar{c} + \bar{d}} & \bar{a} &= \frac{1}{2 S_{21}} \left( 1 + S_{11} - S_{22} - |S| \right) \\[6pt] S_{12} &= \frac{2 \,|\bar{a}|}{\bar{a} + \bar{b} + \bar{c} + \bar{d}} & \bar{b} &= \frac{1}{2 S_{21}} \left( 1 + S_{11} + S_{22} + |S| \right) \\[6pt] S_{21} &= \frac{2}{\bar{a} + \bar{b} + \bar{c} + \bar{d}} & \bar{c} &= \frac{1}{2 S_{21}} \left( 1 - S_{11} - S_{22} + |S| \right) \\[6pt] S_{22} &= \frac{-\bar{a} + \bar{b} - \bar{c} + \bar{d}}{\bar{a} + \bar{b} + \bar{c} + \bar{d}} & \bar{d} &= \frac{1}{2 S_{21}} \left( 1 - S_{11} + S_{22} - |S| \right) \end{aligned} $$</p>
+      <p style="font-size:0.9rem; color:var(--text-light);">$|\bar{a}|$ is the determinant $\bar{a}\bar{d} - \bar{b}\bar{c}$ of the normalised cascade matrix, $|S|$ the determinant $S_{11} S_{22} - S_{12} S_{21}$ of the scattering matrix.</p>
+
+      <p><strong>Example.</strong> Find $[S]$, and say when the input is matched, $S_{11} = \Gamma_1 = 0$.</p>
+      <p>$[\bar{a}]$ suits a junction of like sections, $[A]$ one of unlike sections, whichever is handier: the first has to be normalised to $Z_c$, the second does not.</p>
+
+      <div class="figure">
+        <svg viewBox="26 24 420 142" xmlns="http://www.w3.org/2000/svg" role="img"
+             aria-label="Three sections in cascade: a line of impedance Z c 1, then a length l 1 of Z c 2, then Z c 3, the two junctions and the middle length each carrying their own normalised cascade matrix"
+             style="max-width:100%; height:auto; color:inherit;">
+          <defs>
+            <marker id="p39a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1a1a1a"/></marker>
+            <marker id="p39b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#555"/></marker>
+          </defs>
+          <g stroke="#1a1a1a" stroke-width="1.7" fill="none">
+            <path d="M50.0,62.0 L420.0,62.0" />
+            <path d="M50.0,94.0 L420.0,94.0" />
+          </g>
+          <g stroke="#1a1a1a" stroke-width="3.2" fill="none">
+            <path d="M170.0,62.0 L300.0,62.0 M170.0,94.0 L300.0,94.0" />
+          </g>
+          <g stroke="#c0392b" stroke-width="1.1" fill="none" stroke-dasharray="5 4">
+            <rect x="150.0" y="48.0" width="40.0" height="60.0" />
+            <rect x="194.0" y="48.0" width="82.0" height="60.0" />
+            <rect x="280.0" y="48.0" width="40.0" height="60.0" />
+          </g>
+          <text x="170.0" y="124.0" font-family="Georgia, serif" font-style="italic" font-size="12.5" text-anchor="middle" fill="#c0392b">[&#257;<tspan baseline-shift="sub" font-size="9">1</tspan>]</text>
+          <text x="235.0" y="124.0" font-family="Georgia, serif" font-style="italic" font-size="12.5" text-anchor="middle" fill="#c0392b">[&#257;<tspan baseline-shift="sub" font-size="9">2</tspan>]</text>
+          <text x="300.0" y="124.0" font-family="Georgia, serif" font-style="italic" font-size="12.5" text-anchor="middle" fill="#c0392b">[&#257;<tspan baseline-shift="sub" font-size="9">3</tspan>]</text>
+          <text x="110.0" y="82.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="middle" fill="#555">(Z<tspan baseline-shift="sub" font-size="9">c1</tspan>)</text>
+          <text x="235.0" y="82.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="middle" fill="#555">(Z<tspan baseline-shift="sub" font-size="9">c2</tspan>)</text>
+          <text x="360.0" y="82.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="middle" fill="#555">(Z<tspan baseline-shift="sub" font-size="9">c3</tspan>)</text>
+          <g stroke="#555" stroke-width="0.9" fill="none" marker-start="url(#p39b)" marker-end="url(#p39b)">
+            <path d="M173.0,38.0 L297.0,38.0" />
+          </g>
+          <text x="235.0" y="32.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="middle" fill="#555">l<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+        </svg>
+        <div class="caption">A length $l_1$ of $Z_{c2}$ line let into the run, with a step at each end. Three matrices in cascade: the step up, the line, the step down.</div>
+      </div>
+
+      <p><strong>First $[\bar{a}_2]$</strong>, the length of line itself:</p>
+      <p>$$ \begin{aligned} \bar{a} &= \left. \frac{v_1}{v_2} \right|_{i_2 = 0} = \frac{V_2 \cos k_z l}{V_2} = \cos k_z l \\[6pt] \bar{b} &= \left. \frac{v_1}{i_2} \right|_{v_2 = 0} = \frac{j\, 2 V_{0+} \sin k_z l}{2 V_{0+}} = j \sin k_z l \end{aligned} $$</p>
+      <p>and since it is symmetric, $\bar{a} = \bar{d}$ and $\bar{b} = \bar{c}$.</p>
+
+      <p><strong>Then $[\bar{a}_1]$</strong> &mdash; first $[A_1]$, which is not symmetric:</p>
+      <p>$$ A = \left. \frac{V_1}{V_2} \right|_{I_2 = 0} = 1, \quad B = \left. \frac{V_1}{I_2} \right|_{V_2 = 0} = 0, \quad C = \left. \frac{I_1}{V_2} \right|_{I_2 = 0} = 0, \quad D = \left. \frac{I_1}{I_2} \right|_{V_2 = 0} = 1 $$</p>
+      <p>$$ \therefore\;\; [\bar{a}_1] = \begin{bmatrix} \sqrt{\dfrac{Z_{c2}}{Z_{c1}}}\, A & B \Big/ \sqrt{Z_{c1} Z_{c2}} \\[8pt] \sqrt{Z_{c1} Z_{c2}}\, C & D \sqrt{\dfrac{Z_{c1}}{Z_{c2}}} \end{bmatrix} = \begin{bmatrix} \sqrt{\dfrac{Z_{c2}}{Z_{c1}}} & 0 \\[8pt] 0 & \sqrt{\dfrac{Z_{c1}}{Z_{c2}}} \end{bmatrix} $$</p>
+      <p>and $[\bar{a}_3]$ goes the same way.</p>
 
   </div>
   <hr />
