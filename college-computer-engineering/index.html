@@ -3557,75 +3557,109 @@
     
   <div class="page" id="c-page-82">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 82</div>
-  <pre><code class="language-c">head = NULL; /* Set the head pointer of the linked list to NULL. */
-q = NULL; /* q is set to the last node's pointer. */
-scanf("%d", &amp;x); /* Read an integer from the user. */
-while (x &gt; 0) /* Use a negative number as the termination signal of the linked list. */
-{
-    p = (struct node*) malloc(sizeof(struct node)); /* Allocate memory for a new node. */
-    if (p == NULL) /* If memory allocation fails. */
-    {
-        printf("can't get memory!\n");
-        exit(1);
+  <pre><code>  head = NULL;      /* set the list's head pointer empty */
+    q = NULL;         /* q stands for the pointer field of the last node */
+    scanf("%d", &amp;x);
+    while (x &gt; 0)     /* a negative number typed in ends the list */
+    { p = (struct node *) malloc(sizeof(struct node));
+                                      /* ask for one node */
+      if (p == NULL)                  /* memory full: the request failed */
+        { printf("can't get memory !\n");
+          exit(1);
+        }
+      p-&gt;d = x;        /* set this node's data field to the positive
+                          integer x just typed in */
+      p-&gt;next = NULL;  /* set this node's pointer field empty */
+      if (head == NULL)
+        head = p;      /* if the list is empty so far, point the head
+                          pointer at the first node asked for */
+      else q-&gt;next = p;   /* otherwise link this node on at the end */
+      q = p;           /* this node is now the last node of the list */
+      scanf("%d", &amp;x); /* read the data for the next node */
     }
-    p-&gt;d = x; /* Set the data field of the current node to the input positive integer x. */
-    p-&gt;next = NULL; /* Set the pointer of the current node to NULL. */
-    if (head == NULL) /* If the linked list is empty. */
-    {
-        head = p; /* Set the head pointer to the first node. */
+
+    p = head;          /* starting at the list's first node, print each
+                          node's value and delete it */
+    while (p != NULL)
+    { printf("%5d", p-&gt;d);
+      q = p;
+      p = p-&gt;next;
+      free(q);         /* give back the space of the node deleted */
     }
-    else
-    {
-        q-&gt;next = p; /* Otherwise, link the current node to the last node. */
-        q = p; /* Set the current node as the last node. */
-    }
-    scanf("%d", &amp;x); /* Read the next node's data field. */
-}
-p = head; /* Start from the head of the linked list. */
-while (p != NULL)
-{
-    printf("%d", p-&gt;d); /* Print the element value of each node. */
-    q = p;
-    p = p-&gt;next;
-    free(q); /* Free the space of the deleted node. */
-}
-printf("\n"); /* Print a newline. */
-return 0; /* Return 0. */
-</code></pre>
-  <p>The code snippet provided is a C program that creates a singly linked list. It reads positive integers from the user and adds them to the linked list until a negative integer is entered. The program then prints out the elements of the linked list and frees the memory of each node.</p>
+    printf("\n");
+    return 0;
+  }</code></pre>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-83">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 83</div>
-  <p>3. Search for a specific element in the linked list.
-   Search the linked list for the previous node containing the specified element value. After finding it, you can insert a new node after this node or delete this node.</p>
-  <pre><code class="language-c">struct node
-    /* Define node type */
-    {
-        ET d; /* ET is the type of data element */
-        struct node *next;
-    };
+      <p><strong>3. Looking for a particular element in a linked list.</strong></p>
+      <p>Sweep along the list looking for the node <em>in front of</em> the one that holds the element wanted. Found that way, it is the node after which a new node can be put in, or after which a node can be taken out.</p>
+  <pre><code>struct node          /* the node type, defined */
+  { ET d;              /* ET is the name of the data element's type */
+    struct node *next;
+  };
 
-struct node *lookup(struct node *head, ET x)
-    /* Structure pointer function: 
-    * p = head; 
-    * return a pointer to a node type structure */
-    {
-        struct node *p;
-        p = head;
-        while ((p-&gt;next != NULL) &amp;&amp; (p-&gt;next-&gt;d != x))
-            p = p-&gt;next;
-        return (p); /* Once x is found, exit the loop. Through the lookup function, return it. */
-    }
-</code></pre>
-  <p>4. Insert a new node.
-   Algorithm:
-   HEAD -> [ ] -> ... [ ] -> x -> ... -> [ ] -> 0 (NULL) -> ...</p>
-  <pre><code class="language-c">   struct node *p;
-   p = lookup(head, x);
-   </code></pre>
+  struct node *lookup(struct node *head, ET x)
+  { struct node *p;    /* a function returning a structure pointer:
+                          it hands back an address of a node structure */
+    p = head;
+    while ((p-&gt;next != NULL) &amp;&amp; (p-&gt;next-&gt;d != x))
+      p = p-&gt;next;
+    return (p);        /* once x is found the loop is left, and lookup
+                          hands the node back */
+  }</code></pre>
+
+      <p><strong>4. Putting in a new node.</strong></p>
+      <p><em>The algorithm.</em></p>
+      <figure>
+        <svg viewBox="0 0 720 220" style="width:100%;max-width:720px;height:auto" role="img" aria-label="The node q used to point at the node holding x; that link is cut, q is made to point at the new node p holding b, and p is made to point at the node holding x." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="i83h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <path d="M64 40 H94" marker-end="url(#i83h)"/>
+            <rect x="100" y="24" width="80" height="32"/>
+            <path d="M150 24 V56"/>
+            <path d="M167 40 H208" marker-end="url(#i83h)"/>
+            <rect x="260" y="24" width="80" height="32"/>
+            <path d="M310 24 V56"/>
+            <path d="M327 40 H412" marker-end="url(#i83h)"/>
+            <path d="M363 32 L379 48 M379 32 L363 48" stroke="#C2292B" stroke-width="2"/>
+            <rect x="420" y="24" width="80" height="32"/>
+            <path d="M470 24 V56"/>
+            <path d="M487 40 H528" marker-end="url(#i83h)"/>
+            <rect x="590" y="24" width="80" height="32"/>
+            <path d="M640 24 V56"/>
+            <rect x="260" y="150" width="100" height="32"/>
+            <path d="M320 150 V182"/>
+            <path d="M324 58 C318 104, 302 124, 294 144" marker-end="url(#i83h)"/>
+            <path d="M344 150 C378 110, 398 82, 414 60" marker-end="url(#i83h)"/>
+          </g>
+          <g fill="#171719">
+            <circle cx="165" cy="40" r="3"/>
+            <circle cx="325" cy="40" r="3"/>
+            <circle cx="485" cy="40" r="3"/>
+            <circle cx="340" cy="166" r="3"/>
+          </g>
+          <g font-family="inherit" font-size="14" fill="#171719" text-anchor="middle">
+            <text x="445" y="45">x</text>
+            <text x="655" y="45">0</text>
+            <text x="290" y="171">b</text>
+            <text x="232" y="46">&#183;&#183;&#183;&#183;</text>
+            <text x="556" y="46">&#183;&#183;&#183;&#183;</text>
+            <text x="300" y="18">q</text>
+            <text x="300" y="200">p</text>
+          </g>
+          <g font-family="inherit" font-size="15" fill="#171719">
+            <text x="10" y="45">HEAD</text>
+          </g>
+        </svg>
+      </figure>
   </div>
   <hr />
 
