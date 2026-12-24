@@ -51,6 +51,13 @@ ROWS, COLS = 720, 1440
 
 BASE = "https://geodata.ucdavis.edu/climate/worldclim/2_1/base/"
 URLS = {"tavg": BASE + "wc2.1_2.5m_tavg.zip", "tmin": BASE + "wc2.1_2.5m_tmin.zip"}
+# 30 arc-sec is 25x the cells of 2.5 arc-min. Only tmin is fetched at that
+# size: the warmest-quarter index is a seasonal phase that barely moves over
+# a few km, so it is taken from the 2.5 arc-min tavg and upsampled. That
+# halves an 11 GB download to one.
+URL_TMIN_30S = BASE + "wc2.1_30s_tmin.zip"
+SUB30 = 5                      # 30 arc-sec cells per 2.5 arc-min cell
+BAND_ROWS = 2160               # rows of the 30s grid processed at a time
 
 THRESHOLDS = {"L1": 1.2, "L2": 15.0, "L3": 18.0, "WQN": 16.2,
               "WQ0": 20.0, "WREL": 0.10}
@@ -124,8 +131,8 @@ def warmest_quarter():
         print(f"  tmin {mo+1:02d} folded", flush=True)
     assert int(cnt[land].min()) == 3, int(cnt[land].min())
     wqn = np.where(land, acc//3, 0).astype(np.int16)
-    del acc, cnt, start
-    return wqn, land
+    del acc, cnt
+    return wqn, land, start
 
 
 def encode_plane(plane):
@@ -147,6 +154,104 @@ def encode_plane(plane):
     return bytes(out)
 
 
+def refine_wqn_30s(start_25, land_25):
+    """Warmest-quarter night minimum on the 30 arc-sec grid, banded.
+
+    Returns (viable_count, land_count) summed into 2.5 arc-min cells, so the
+    caller never holds a 933M-cell plane. The quarter index comes from the
+    2.5 arc-min tavg and is repeated into each 30s cell.
+    """
+    import rasterio
+    H30, W30 = H*SUB30, W*SUB30
+    path = "/tmp/wc_tmin_30s.zip"
+    if not os.path.exists(path):
+        print(f"downloading 30s tmin: {URL_TMIN_30S}", flush=True)
+        req = urllib.request.Request(URL_TMIN_30S,
+                                     headers={"User-Agent": "anglil.github.io/coconut"})
+        with urllib.request.urlopen(req, timeout=3600) as r, open(path, "wb") as f:
+            n = 0
+            while True:
+                chunk = r.read(1 << 24)
+                if not chunk:
+                    break
+                f.write(chunk); n += len(chunk)
+                if n % (1 << 30) < (1 << 24):
+                    print(f"  {n/1e9:.1f} GB", flush=True)
+        print(f"  {os.path.getsize(path)/1e9:.1f} GB on disk", flush=True)
+
+    zf = zipfile.ZipFile(path)
+    members = []
+    for mo in range(12):
+        members.append(next(n for n in zf.namelist() if n.endswith(f"_{mo+1:02d}.tif")))
+    # extract once; rasterio needs random access and the zip members are
+    # deflated, so a windowed read straight from the archive would inflate
+    # the whole member for every band.
+    tifs = []
+    for mo, nm in enumerate(members):
+        dst = f"/tmp/tmin30_{mo:02d}.tif"
+        if not os.path.exists(dst):
+            with zf.open(nm) as src, open(dst, "wb") as out:
+                while True:
+                    c = src.read(1 << 24)
+                    if not c:
+                        break
+                    out.write(c)
+        tifs.append(dst)
+    zf.close()
+    os.remove(path)
+    print(f"  extracted 12 months, {sum(os.path.getsize(t) for t in tifs)/1e9:.1f} GB",
+          flush=True)
+
+    srcs = [rasterio.open(t) for t in tifs]
+    assert srcs[0].height == H30 and srcs[0].width == W30, (srcs[0].shape, (H30, W30))
+    vcount = np.zeros((H, W), dtype=np.int16)
+    lcount = np.zeros((H, W), dtype=np.int16)
+    planes = load_planes(os.path.join(SUNSHINE, "coconut_temp_025_v3.b64"), 4)
+    for r0 in range(0, H30, BAND_ROWS):
+        nr = min(BAND_ROWS, H30-r0)
+        win = rasterio.windows.Window(0, r0, W30, nr)
+        acc = np.zeros((nr, W30), dtype=np.int32)
+        cnt = np.zeros((nr, W30), dtype=np.int8)
+        q = np.repeat(np.repeat(start_25[r0//SUB30:(r0+nr)//SUB30], SUB30, 0),
+                      SUB30, 1)[:nr]
+        bad = None
+        for mo, src in enumerate(srcs):
+            a = src.read(1, window=win)
+            m = (~np.isfinite(a)) if src.nodata is None else \
+                ((~np.isfinite(a)) | (a == src.nodata))
+            bad = m if bad is None else (bad | m)
+            t = np.where(m, 0, np.rint(a*10.0)).astype(np.int32)
+            inq = (q == mo) | (q == (mo-1) % 12) | (q == (mo-2) % 12)
+            acc += np.where(inq, t, 0); cnt += inq
+            del a, m, t, inq
+        ln = ~bad
+        wqn = np.where(cnt > 0, acc/np.maximum(cnt, 1), 0)/10.0
+        del acc, cnt, bad
+        # ERA5 terms, block-repeated from 0.25 deg into this band
+        rr = (np.arange(r0, r0+nr)//(SUB30*K))
+        era = [np.repeat(p[rr][:, np.arange(W30)//(SUB30*K)], 1, 0) for p in planes[:3]]
+        floor = THRESHOLDS["L2"] - THRESHOLDS["WREL"]*np.maximum(
+            0.0, wqn - THRESHOLDS["WQ0"])*ln
+        Sb = np.minimum.reduce([
+            era[0]-THRESHOLDS["L1"], era[1]-floor, era[2]-THRESHOLDS["L3"],
+            np.where(ln, wqn-THRESHOLDS["WQN"], NO_CONSTRAINT)])
+        del era, floor, wqn
+        vb = (Sb >= 0) & ln
+        del Sb
+        rows25 = nr//SUB30
+        vcount[r0//SUB30:r0//SUB30+rows25] += \
+            vb.reshape(rows25, SUB30, W, SUB30).sum(axis=(1, 3)).astype(np.int16)
+        lcount[r0//SUB30:r0//SUB30+rows25] += \
+            ln.reshape(rows25, SUB30, W, SUB30).sum(axis=(1, 3)).astype(np.int16)
+        del vb, ln
+        print(f"  band {r0//BAND_ROWS+1}/{-(-H30//BAND_ROWS)} done", flush=True)
+    for src in srcs:
+        src.close()
+    for t in tifs:
+        os.remove(t)
+    return vcount, lcount
+
+
 def main():
     global FINE, H, W, K
     selftest = "--selftest" in sys.argv
@@ -161,7 +266,7 @@ def main():
         land = bio[1] > 0.5
         print(f"selftest: {H}x{W} grid, land {int(land.sum()):,}", flush=True)
     else:
-        wqn_t, land = warmest_quarter()
+        wqn_t, land, start_25 = warmest_quarter()
         wqn = wqn_t.astype(np.float32)/10.0
         del wqn_t
 
@@ -182,6 +287,21 @@ def main():
     viable = S >= 0
     print(f"  fine viable cells {int(viable.sum()):,}; "
           f"viable land {int((viable & land).sum()):,}", flush=True)
+
+    frac25 = None
+    if not selftest and "--arcsec30" in sys.argv:
+        # Decide on the 30 arc-sec grid instead, and carry the answer up as
+        # the share of each 2.5 arc-min cell that passes. Medellin's cell
+        # already reaches 16.3 at its warmest 2.5 arc-min subcell against a
+        # 16.2 floor, so the Aburra valley is only just unresolved here.
+        vcount, lcount = refine_wqn_30s(start_25, land)
+        frac25 = np.where(lcount > 0, vcount/np.maximum(lcount, 1), 0.0)
+        land = lcount > 0
+        viable = frac25 >= 0.5
+        S = (frac25 - 0.5).astype(np.float32)   # contour this at zero
+        print(f"  30s decision: viable 2.5-min cells {int((viable & land).sum()):,}; "
+              f"partly-passing cells "
+              f"{int(((frac25 > 0) & (frac25 < 1) & land).sum()):,}", flush=True)
 
     print("\n  site           fine WQn   fine S   verdict")
     for nm, la, lo in SITES:
