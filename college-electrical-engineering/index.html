@@ -2422,28 +2422,28 @@
   
   <div class="page" id="page-78">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 78</div>
-  <h3>MOSFET's Transient Model</h3>
-  <h3># Capacitors:
-- Linear Capacitors (Planar Capacitors): \(C_{SS'}, C_{SS}, C_{DD}\) (C: Channel)
-- Nonlinear Capacitors (Affected by Bias Voltage): \(C_{BS}, C_{BD}, C_{BC}\) (PN Junction Capacitors)
-- Among them, \(\frac{1}{C_{BC}} + \frac{1}{C_{BC}} = \frac{1}{C_{BS}}\)</h3>
-  <h3># Linear: \(i_D = \frac{k}{2} \frac{W}{L} [2(V_{GS} - V_{GS(off)})V_{DS} - V_{DS}^2]\) or \(\frac{k}{2} \frac{W}{L} [2(V_{GS} - V_{GS(off)})V_{DS} - V_{DS}^2]\)</h3>
-  <h3># Saturation: \(i_D = \frac{k}{2} \frac{W}{L} (V_{GS} - V_{GS(off)})^2 (1 + \frac{V_{DS}}{V_A})\) or \(\frac{k}{2} \frac{W}{L} (V_{GS} - V_{GS(off)})^2 (1 + \frac{V_{DS}}{V_A})\)</h3>
-  <h3>Source (S) and Drain (D) Can Be Interchanged</h3>
-  <h3># NMOS and PMOS:
-- \(k_n = \mu_n C_{ox} \propto 4 \times \mu_p C_{ox} = PMOS's k_p\)</h3>
-  <h3># Due to MOSFETs, the carriers involved are only electrons. The temperature has little effect on their concentration. Therefore, MOSFETs have good temperature stability. Temperature affects two aspects: \(T \uparrow\), \(W\) (channel width) \(\downarrow\), current density \(\downarrow\); \(T \uparrow\), \(\mu\) (\(\mu_n\)) \(\downarrow\), \(i_0\) \(\downarrow\).</h3>
-  <h3>Junction Field-Effect Transistor - JFET</h3>
-  <h3># Transfer Characteristics:
-- \(V_{GS} = 5V\)
-- \(V_{DS} = -V_{GS(off)}\)</h3>
-  <h3># Output Characteristics:
-- \(V_{GS} = 0V\)
-- \(V_{DS} = -V_{GS(off)}\)</h3>
-  <h3># Off-State Region: \(V_{GS} &lt; V_{GS(off)}\), \(0 &lt; V_{DS} &lt; V_{GS} - V_{GS(off)}\)</h3>
-  <h3># On-State Region: \(V_{GS} > V_{GS(off)}\), \(0 &lt; V_{DS} &lt; V_{GS} - V_{GS(off)}\)</h3>
-  <h3># Drain Current: \(i_D = \frac{k}{2} \frac{W}{L} [2(V_{GS} - V_{GS(off)})V_{DS} - V_{DS}^2]\) or \(i_D = \frac{k}{2} \frac{W}{L} [2(V_{GS} - V_{GS(off)})V_{DS} - V_{DS}^2]\)</h3>
-  <h3># Saturation Region: \(i_D = \frac{k}{2} \frac{W}{L} (V_{GS} - V_{GS(off)})^2 (1 + \frac{V_{DS}}{V_A})\) or \(i_D = \frac{k}{2} \frac{W}{L} (V_{GS} - V_{GS(off)})^2 (1 + \frac{V_{DS}}{V_A})\)</h3>
+  <p><strong>&#9312; The transient model of the MOSFET.</strong></p>
+  <div class="figure"><img src="images/page_78_diag_1.png" class="diagram" alt="Transient model of the MOSFET with the source and drain bulk resistances, the gate capacitances to source, drain and substrate, the drain current source, and the two substrate junction diodes with their capacitances" /><div class="caption">The model: the bulk resistances $r_{SS'}$ and $r_{DD'}$, the gate capacitances $C_{GS}$, $C_{GD}$ and $C_{GB}$, the controlled current $i_D$, and the substrate junctions $D_{BS}$ and $D_{BD}$ with their capacitances $C_{BS}$ and $C_{BD}$.</div></div>
+  <p><strong>Linear capacitances</strong> &mdash; the parallel-plate kind: $C_{GD}$, $C_{GS}$, $C_{GB}$ (where C stands for the channel).</p>
+  <p><strong>Non-linear capacitances</strong> &mdash; those that the bias affects: $C_{BS}$, $C_{BD}$, $C_{BC}$, the junction capacitances, where</p>
+  <p>$$ \frac{1}{C_{BC}} + \frac{1}{C_{GC}} = \frac{1}{C_{GB}} $$</p>
+  <p><strong>In the linear region:</strong></p>
+  <p>$$ i_D = \frac{k_p}{2}\cdot\frac{W}{L}\left[2\big(V_{GS} - V_{GS(th)}\big)V_{DS} - V_{DS}^2\right] \quad \text{or} \quad \frac{k_p}{2}\cdot\frac{W}{L}\left[2\big(V_{GS} - V_{GS(off)}\big)V_{DS} - V_{DS}^2\right] $$</p>
+  <p><strong>In saturation:</strong></p>
+  <p>$$ i_D = \frac{k_p}{2}\cdot\frac{W}{L}\big(V_{GS} - V_{GS(th)}\big)^2\left(1 + \frac{V_{DS}}{V_A}\right) \quad \text{or} \quad \frac{k_p}{2}\cdot\frac{W}{L}\big(V_{GS} - V_{GS(off)}\big)^2\left(1 + \frac{V_{DS}}{V_A}\right) $$</p>
+  <p><strong>&#9313;</strong> The source (S) and the drain (D) may be interchanged.</p>
+  <p><strong>&#9314;</strong> For the NMOS, $\ k_p = \mu_n C_{ox} \approx 4\,\mu_p C_{ox} = 4\,k_p(\text{PMOS})$.</p>
+  <p><strong>&#9315;</strong> Since only the majority carriers take part in the conduction of a MOSFET, and temperature has little effect on their concentration, the MOSFET is well behaved with temperature. Temperature acts in two opposing ways: as $T$ rises, $W$ &mdash; the width of the depletion region &mdash; falls and the carrier concentration rises, so $i_D$ rises; while as $T$ rises, $\mu_n$ and $\mu_p$ fall, so $i_D$ falls.</p>
+  <p><strong>&#9651; The junction field-effect transistor (JFET).</strong></p>
+  <div class="figure"><img src="images/page_78_diag_2.png" class="diagram" alt="Circuit symbol of the N-channel JFET with gate, drain and source" /><div class="caption">Circuit symbol of the JFET.</div></div>
+  <div class="figure"><img src="images/page_78_diag_3.png" class="diagram" alt="Structure of the N-channel JFET: an N channel between two heavily doped P gate regions, with heavily doped N contacts at source and drain" /><div class="caption">Structure of the N-channel JFET: the N channel lies between two $\mathrm{P^+}$ gate regions, with $\mathrm{N^+}$ contacts at the source and the drain; $V_{GS}$ reverse-biases the gate junctions and so squeezes the channel.</div></div>
+  <div class="figure"><img src="images/page_78_diag_4.png" class="diagram" alt="Transfer characteristic of the JFET, rising from the negative cut-off voltage towards the saturation current at zero gate voltage" /><div class="caption">Transfer characteristic: the current rises from zero at $V_{GS(off)}$, which is negative, towards $I_{DSS}$.</div></div>
+  <div class="figure"><img src="images/page_78_diag_5.png" class="diagram" alt="Output characteristics of the JFET for gate voltages of zero down to minus four volts" /><div class="caption">Output characteristics for $V_{GS} = 0,\ -1,\ -2,\ -3,\ -4\,$V.</div></div>
+  <p><strong>(1) Cut-off region:</strong> $V_{GS} &lt; V_{GS(off)}$.</p>
+  <p><strong>(2) Variable-resistance region:</strong> $0 > V_{GS} > V_{GS(off)}$, $\ 0 &lt; V_{DS} &lt; V_{GS} - V_{GS(off)}$,</p>
+  <p>$$ i_D = \frac{k_p}{2}\cdot\frac{W}{L}\left[2\big(V_{GS} - V_{GS(off)}\big)V_{DS} - V_{DS}^2\right] $$</p>
+  <p><strong>(3) Saturation region:</strong> $0 > V_{GS} > V_{GS(off)}$, $\ V_{DS} \ge V_{GS} - V_{GS(off)}$,</p>
+  <p>$$ i_D = \frac{k_p}{2}\cdot\frac{W}{L}\left[V_{GS} - V_{GS(off)}\right]^2\left(1 + \frac{V_{DS}}{V_A}\right) $$</p>
   </div>
   <hr />
 
