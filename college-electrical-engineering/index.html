@@ -8574,26 +8574,161 @@
     
   <div class="page" id="ant-page-37">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 37</div>
-  <p>2. Reference plane transformation of [S]</p>
-  <p>$$ S_{11}' = \frac{b_1 e^{-j\theta_1}}{a_1 e^{j\theta_1}} |_{a_2=0} = S_{11} e^{-j2\theta_1} $$
-$$ S_{22}' = \frac{b_2 e^{-j\theta_2}}{a_2 e^{j\theta_2}} |_{a_1=0} = S_{22} e^{-j2\theta_2} $$
-$$ S_{21}' = \frac{b_2 e^{-j\theta_2}}{a_1 e^{j\theta_1}} |_{a_2=0} = S_{21} e^{-j(\theta_1+\theta_2)} $$
-$$ S_{12}' = \frac{b_1 e^{-j\theta_1}}{a_2 e^{j\theta_2}} |_{a_1=0} = S_{12} e^{-j(\theta_1+\theta_2)} $$</p>
-  <p>$$ \therefore [S'] = \begin{bmatrix} S_{11} e^{-j2\theta_1} & S_{12} e^{-j(\theta_1+\theta_2)} \\ S_{21} e^{-j(\theta_1+\theta_2)} & S_{22} e^{-j2\theta_2} \end{bmatrix} = \begin{bmatrix} e^{-j\theta_1} & 0 \\ 0 & e^{-j\theta_2} \end{bmatrix} \begin{bmatrix} S_{11} & S_{12} \\ S_{21} & S_{22} \end{bmatrix} \begin{bmatrix} e^{-j\theta_1} & 0 \\ 0 & e^{-j\theta_2} \end{bmatrix} $$</p>
-  <p>Note: [S'] = [P] [S] [P] , [P] = diag{e^{-j\theta_i}}. i=1,...,n.</p>
-  <p>3. Time-domain network [S] solution method: open circuit → S1; short circuit → S2.
-Page 187 Example 4.5.
-$$ S_{21} = S_{11} = \frac{S_1 + S_2}{2} $$
-$$ S_{12} = S_{21} = \frac{S_1 - S_2}{2} $$</p>
-  <p>$$ \frac{(Z_c) Y}{(Z_c)} \Rightarrow \frac{(Z_c) Y}{\frac{1}{2} (Z_c)} $$</p>
-  <p>Short:
-$$ S_2 = -1 $$</p>
-  <p>Open:
-$$ S_1 = \frac{Y/2 \cdot Z_c + 1}{Y/2 \cdot Z_c + 1} = \frac{2Yc - Y}{2Yc + Y} $$</p>
-  <p>$$ \therefore S_{11} = S_{22} = \frac{S_1 + S_2}{2} = \frac{1}{2} \cdot \frac{-2Y}{2Yc + Y} = -\frac{Y}{2Yc + Y} $$</p>
-  <p>$$ S_{12} = S_{21} = \frac{S_1 - S_2}{2} = \frac{1}{2} \cdot \frac{4Yc}{2Yc + Y} = \frac{2Yc}{2Yc + Y} $$</p>
-  <p>$$ S_{11} = \frac{b_1}{a_1} |_{a_2=0} = \Gamma_1 = \frac{1 - Y_1}{1 + Y_1} = \frac{Y_c - (R + Y_c)}{Y_c + (R + Y_c)} = -\frac{Y}{R + 2Y_c} $$</p>
-  <p>$$ S_{21} = \frac{b_2}{a_1} |_{a_2=0} = \frac{a_1 + a_1 \Gamma_1}{a_1} = 1 + \Gamma_1 = \frac{2Yc}{Y + 2Y_c} $$</p>
+      <p><strong>2. $[S]$ after the reference planes are moved.</strong></p>
+
+      <div class="figure">
+        <svg viewBox="14 26 446 168" xmlns="http://www.w3.org/2000/svg" role="img"
+             aria-label="A two-port described by its scattering matrix, with a length of line added at each end: the inner reference planes T1 and T2 sit at the box, the outer planes T1 prime and T2 prime a distance l1 and l2 away, so each wave picks up a phase theta"
+             style="max-width:100%; height:auto; color:inherit;">
+          <defs>
+            <marker id="p37a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1a1a1a"/></marker>
+            <marker id="p37b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#555"/></marker>
+          </defs>
+          <g stroke="#1a1a1a" stroke-width="1.6" fill="none">
+            <path d="M54.0,74.0 L180.0,74.0 M284.0,74.0 L410.0,74.0" />
+            <path d="M54.0,118.0 L180.0,118.0 M284.0,118.0 L410.0,118.0" />
+          </g>
+          <rect x="180.0" y="54.0" width="104.0" height="84.0" fill="#f4f6f9" stroke="#1a1a1a" stroke-width="1.8" />
+          <text x="232.0" y="102.0" font-family="Georgia, serif" font-size="16" text-anchor="middle" fill="#1a1a1a">[S]</text>
+          <g stroke="#555" stroke-width="1" fill="none" stroke-dasharray="4 4">
+            <path d="M54.0,44.0 L54.0,148.0" />
+            <path d="M180.0,44.0 L180.0,148.0" />
+            <path d="M284.0,44.0 L284.0,148.0" />
+            <path d="M410.0,44.0 L410.0,148.0" />
+          </g>
+          <g stroke="#1a1a1a" stroke-width="1.2" fill="none" marker-end="url(#p37a)">
+            <path d="M62.0,88.0 L90.0,88.0" />
+            <path d="M90.0,106.0 L62.0,106.0" />
+            <path d="M136.0,88.0 L164.0,88.0" />
+            <path d="M164.0,106.0 L136.0,106.0" />
+            <path d="M328.0,88.0 L300.0,88.0" />
+            <path d="M300.0,106.0 L328.0,106.0" />
+            <path d="M402.0,88.0 L374.0,88.0" />
+            <path d="M374.0,106.0 L402.0,106.0" />
+          </g>
+            <text x="48.0" y="92.0" font-family="Georgia, serif" font-style="italic" font-size="12.5" text-anchor="end" fill="#1a1a1a">a<tspan baseline-shift="super" font-size="9">&#8242;</tspan><tspan baseline-shift="sub" font-size="9">1</tspan></text>
+            <text x="48.0" y="110.0" font-family="Georgia, serif" font-style="italic" font-size="12.5" text-anchor="end" fill="#1a1a1a">b<tspan baseline-shift="super" font-size="9">&#8242;</tspan><tspan baseline-shift="sub" font-size="9">1</tspan></text>
+            <text x="130.0" y="92.0" font-family="Georgia, serif" font-style="italic" font-size="12.5" text-anchor="end" fill="#1a1a1a">a<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+            <text x="130.0" y="110.0" font-family="Georgia, serif" font-style="italic" font-size="12.5" text-anchor="end" fill="#1a1a1a">b<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+            <text x="334.0" y="92.0" font-family="Georgia, serif" font-style="italic" font-size="12.5" text-anchor="start" fill="#1a1a1a">a<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+            <text x="334.0" y="110.0" font-family="Georgia, serif" font-style="italic" font-size="12.5" text-anchor="start" fill="#1a1a1a">b<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+            <text x="416.0" y="92.0" font-family="Georgia, serif" font-style="italic" font-size="12.5" text-anchor="start" fill="#1a1a1a">a<tspan baseline-shift="super" font-size="9">&#8242;</tspan><tspan baseline-shift="sub" font-size="9">2</tspan></text>
+            <text x="416.0" y="110.0" font-family="Georgia, serif" font-style="italic" font-size="12.5" text-anchor="start" fill="#1a1a1a">b<tspan baseline-shift="super" font-size="9">&#8242;</tspan><tspan baseline-shift="sub" font-size="9">2</tspan></text>
+          <g font-family="Georgia, serif" font-style="italic" font-size="12.5" fill="#555" text-anchor="middle">
+            <text x="117.0" y="36.0">&#952;<tspan baseline-shift="sub" font-size="9">1</tspan> = k<tspan baseline-shift="sub" font-size="9">z</tspan>l<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+            <text x="347.0" y="36.0">&#952;<tspan baseline-shift="sub" font-size="9">2</tspan> = k<tspan baseline-shift="sub" font-size="9">z</tspan>l<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+          </g>
+          <g font-family="Georgia, serif" font-style="italic" font-size="12.5" fill="#1a1a1a" text-anchor="middle">
+            <text x="54.0" y="166.0">T<tspan baseline-shift="super" font-size="9">&#8242;</tspan><tspan baseline-shift="sub" font-size="9">1</tspan></text>
+            <text x="180.0" y="166.0">T<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+            <text x="284.0" y="166.0">T<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+            <text x="410.0" y="166.0">T<tspan baseline-shift="super" font-size="9">&#8242;</tspan><tspan baseline-shift="sub" font-size="9">2</tspan></text>
+          </g>
+        </svg>
+        <div class="caption">A length $l_1$ of line is added at port 1 and $l_2$ at port 2, so the planes move out from $T_1, T_2$ to $T_1', T_2'$ and every wave picks up $e^{-j\theta}$ on the way, $\theta_i = k_z l_i$.</div>
+      </div>
+
+      <p>$$ \begin{aligned} S_{11}' &= \left. \frac{b_1 e^{-j\theta_1}}{a_1 e^{\,j\theta_1}} \right|_{a_2 = 0} = S_{11}\, e^{-j2\theta_1} \\[6pt] S_{22}' &= \left. \frac{b_2 e^{-j\theta_2}}{a_2 e^{\,j\theta_2}} \right|_{a_1 = 0} = S_{22}\, e^{-j2\theta_2} \\[6pt] S_{21}' &= \left. \frac{b_2 e^{-j\theta_2}}{a_1 e^{\,j\theta_1}} \right|_{a_2 = 0} = S_{21}\, e^{-j(\theta_1 + \theta_2)} \\[6pt] S_{12}' &= \left. \frac{b_1 e^{-j\theta_1}}{a_2 e^{\,j\theta_2}} \right|_{a_1 = 0} = S_{12}\, e^{-j(\theta_1 + \theta_2)} \end{aligned} $$</p>
+      <p>$$ \therefore\;\; [S'] = \begin{bmatrix} S_{11} e^{-j2\theta_1} & S_{12} e^{-j(\theta_1 + \theta_2)} \\[3pt] S_{21} e^{-j(\theta_1 + \theta_2)} & S_{22} e^{-j2\theta_2} \end{bmatrix} = \begin{bmatrix} e^{-j\theta_1} & 0 \\ 0 & e^{-j\theta_2} \end{bmatrix} \begin{bmatrix} S_{11} & S_{12} \\ S_{21} & S_{22} \end{bmatrix} \begin{bmatrix} e^{-j\theta_1} & 0 \\ 0 & e^{-j\theta_2} \end{bmatrix} $$</p>
+      <p>and for an $n$-port,</p>
+      <p>$$ [S'] = [P]\,[S]\,[P], \qquad [P] = \operatorname{diag}\left\{ e^{-j\theta_i} \right\}, \quad i = 1, \ldots, n $$</p>
+
+      <p><strong>3. How to solve for $[S]$ of a symmetric two-port.</strong> Open the plane of symmetry &rarr; $S_1$; short it &rarr; $S_2$. Then</p>
+      <p>$$ S_{22} = S_{11} = \frac{S_1 + S_2}{2}, \qquad S_{12} = S_{21} = \frac{S_1 - S_2}{2} $$</p>
+      <p>P187, worked example 4.5.</p>
+
+      <div class="figure">
+        <svg viewBox="22 36 440 124" xmlns="http://www.w3.org/2000/svg" role="img"
+             aria-label="A symmetric two-port made of a single shunt admittance Y, redrawn as two shunt admittances of Y over 2 with the plane of symmetry between them"
+             style="max-width:100%; height:auto; color:inherit;">
+          <defs>
+            <marker id="p37a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1a1a1a"/></marker>
+            <marker id="p37b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#555"/></marker>
+          </defs>
+          <g stroke="#1a1a1a" stroke-width="1.6" fill="none">
+            <path d="M40,72.0 L196,72.0" />
+            <path d="M118.0,72.0 L118.0,82.0 M118.0,108.0 L118.0,132.0" />
+            <rect x="112.5" y="82.0" width="11.0" height="26.0" fill="#fff" />
+            <path d="M96.0,132.0 L140.0,132.0" />
+            <path d="M252,72.0 L440,72.0" />
+            <path d="M322.0,72.0 L322.0,82.0 M322.0,108.0 L322.0,132.0" />
+            <rect x="316.5" y="82.0" width="11.0" height="26.0" fill="#fff" />
+            <path d="M370.0,72.0 L370.0,82.0 M370.0,108.0 L370.0,132.0" />
+            <rect x="364.5" y="82.0" width="11.0" height="26.0" fill="#fff" />
+            <path d="M300.0,132.0 L392.0,132.0" />
+          </g>
+          <path d="M346,46.0 L346,142.0" stroke="#555" stroke-width="1" stroke-dasharray="4 4" fill="none" />
+            <text x="130.0" y="99.0" font-family="Georgia, serif" font-style="italic" font-size="12.5" fill="#1a1a1a">Y</text>
+            <text x="292.0" y="99.0" font-family="Georgia, serif" font-style="italic" font-size="12.5" fill="#1a1a1a">Y/2</text>
+            <text x="382.0" y="99.0" font-family="Georgia, serif" font-style="italic" font-size="12.5" fill="#1a1a1a">Y/2</text>
+          <text x="222" y="78.0" font-family="Georgia, serif" font-size="17" text-anchor="middle" fill="#1a1a1a">&#8658;</text>
+            <text x="62.0" y="62.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="middle" fill="#555">(Z<tspan baseline-shift="sub" font-size="9">c</tspan>)</text>
+            <text x="174.0" y="62.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="middle" fill="#555">(Z<tspan baseline-shift="sub" font-size="9">c</tspan>)</text>
+            <text x="276.0" y="62.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="middle" fill="#555">(Z<tspan baseline-shift="sub" font-size="9">c</tspan>)</text>
+            <text x="416.0" y="62.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="middle" fill="#555">(Z<tspan baseline-shift="sub" font-size="9">c</tspan>)</text>
+        </svg>
+        <div class="caption">The shunt $Y$ split into two halves of $Y/2$, one on each side of the plane of symmetry. Open or short that plane and each half becomes a one-port whose reflection coefficient is $S_1$ or $S_2$.</div>
+      </div>
+
+      <div class="figure">
+        <svg viewBox="26 30 410 118" xmlns="http://www.w3.org/2000/svg" role="img"
+             aria-label="The two half networks used to find the scattering matrix of the symmetric two-port: on the left the plane of symmetry is shorted, leaving a shorted line; on the right it is left open, leaving a line loaded by half the shunt admittance"
+             style="max-width:100%; height:auto; color:inherit;">
+          <defs>
+            <marker id="p37a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1a1a1a"/></marker>
+            <marker id="p37b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#555"/></marker>
+          </defs>
+          <g stroke="#1a1a1a" stroke-width="1.6" fill="none">
+            <path d="M44,56 L172,56" />
+            <path d="M172,56 L172,112" />
+            <path d="M150.0,112.0 L194.0,112.0" />
+            <path d="M276,56 L392,56" />
+            <path d="M392.0,56.0 L392.0,66.0 M392.0,92.0 L392.0,112.0" />
+            <rect x="386.5" y="66.0" width="11.0" height="26.0" fill="#fff" />
+            <path d="M370.0,112.0 L414.0,112.0" />
+          </g>
+            <text x="404.0" y="83.0" font-family="Georgia, serif" font-style="italic" font-size="12.5" fill="#1a1a1a">Y/2</text>
+            <text x="70.0" y="46.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="middle" fill="#555">(Z<tspan baseline-shift="sub" font-size="9">c</tspan>)</text>
+            <text x="302.0" y="46.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="middle" fill="#555">(Z<tspan baseline-shift="sub" font-size="9">c</tspan>)</text>
+          <g font-family="Georgia, serif" font-size="12" fill="#555" text-anchor="middle">
+            <text x="112" y="132">short-circuited half</text>
+            <text x="344" y="132">open-circuited half</text>
+          </g>
+        </svg>
+        <div class="caption">The two half networks. Shorting the plane shorts the line outright; opening it leaves the line loaded by $Y/2$ and nothing beyond.</div>
+      </div>
+
+      <p>$$ \text{short:} \quad S_2 = -1 \qquad\qquad \text{open:} \quad S_1 = \frac{-\dfrac{Y}{2} Z_c + 1}{+\dfrac{Y}{2} Z_c + 1} = \frac{2Y_c - Y}{2Y_c + Y} $$</p>
+      <p>$$ \begin{aligned} \therefore\;\; S_{11} = S_{22} &= \frac{S_1 + S_2}{2} = \frac{1}{2} \cdot \frac{-2Y}{2Y_c + Y} = -\frac{Y}{2Y_c + Y} \\[6pt] S_{12} = S_{21} &= \frac{S_1 - S_2}{2} = \frac{1}{2} \cdot \frac{4Y_c}{2Y_c + Y} = \frac{2Y_c}{2Y_c + Y} \end{aligned} $$</p>
+
+      <p><strong>The same thing read straight off the physical meaning:</strong></p>
+
+      <div class="figure">
+        <svg viewBox="26 34 326 112" xmlns="http://www.w3.org/2000/svg" role="img"
+             aria-label="The same shunt admittance driven from port one with port two closed in its matched load, the arrangement in which S11 is the reflection coefficient at port one"
+             style="max-width:100%; height:auto; color:inherit;">
+          <defs>
+            <marker id="p37a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1a1a1a"/></marker>
+            <marker id="p37b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#555"/></marker>
+          </defs>
+          <g stroke="#1a1a1a" stroke-width="1.6" fill="none">
+            <path d="M44,60 L330,60" />
+            <path d="M168.0,60.0 L168.0,70.0 M168.0,96.0 L168.0,120.0" />
+            <rect x="162.5" y="70.0" width="11.0" height="26.0" fill="#fff" />
+            <path d="M296.0,60.0 L296.0,70.0 M296.0,96.0 L296.0,120.0" />
+            <rect x="290.5" y="70.0" width="11.0" height="26.0" fill="#fff" />
+            <path d="M146.0,120.0 L190.0,120.0" />
+            <path d="M274.0,120.0 L318.0,120.0" />
+          </g>
+            <text x="180.0" y="87.0" font-family="Georgia, serif" font-style="italic" font-size="12.5" fill="#1a1a1a">Y</text>
+            <text x="308.0" y="87.0" font-family="Georgia, serif" font-style="italic" font-size="12.5" fill="#1a1a1a">Y<tspan baseline-shift="sub" font-size="9">c</tspan></text>
+            <text x="80.0" y="50.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="middle" fill="#555">(Z<tspan baseline-shift="sub" font-size="9">c</tspan>)</text>
+            <text x="238.0" y="50.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="middle" fill="#555">(Z<tspan baseline-shift="sub" font-size="9">c</tspan>)</text>
+        </svg>
+        <div class="caption">Port 2 closed in its matched load $Y_c$, so that port 1 looks into $Y + Y_c$.</div>
+      </div>
+
+      <p>$$ \begin{aligned} S_{11} &= \left. \frac{b_1}{a_1} \right|_{a_2 = 0} = \Gamma_1 = \frac{1 - \bar{y}_1}{1 + \bar{y}_1} = \frac{Y_c - (Y + Y_c)}{Y_c + (Y + Y_c)} = -\frac{Y}{Y + 2Y_c} \\[6pt] S_{21} &= \left. \frac{b_2}{a_1} \right|_{a_2 = 0} = \frac{a_1 + a_1 \Gamma_1}{a_1} = 1 + \Gamma_1 = \frac{2Y_c}{Y + 2Y_c} \end{aligned} $$</p>
   </div>
   <hr />
 
