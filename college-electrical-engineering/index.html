@@ -5097,52 +5097,43 @@
     
   <div class="page" id="comm-page-43">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 43</div>
-  <p>4. Power Amplifier
-① A class: θ = 180°, η &lt; 50%
-② B class: θ = 90°, η &lt; π/4 ≈ 79%
-I_m = Vp/Rc, Pout = Vp^2/2Rc
-Iavg = 2/π ∫_0^π Vp sin(ωt) dt = 2/π * Vp/Rc, Pdc = Iavg * Vp
-③ C class: θ &lt; 90°, η = 1/2 α(θ) * θ &lt; 100%
-Pout = 1/2 Ie * Vom = 1/2 I_m * α(θ) * Vom
-Pdc = Ic * Vcc = 1/2 I_m * α(θ) * Vom * η
-④ D class: θ = 90°, η &lt; 10%
-Circuit switching state.
-Vc = Vcc + (Vcc - 2Vcc) * switching function (kot)
-Vc = 2/π (Vcc - 2Vcc) cos(ωt)
-I_m = (α(θ) * θ) * I_m = 2/π * I_m
-η = ±Vcc/Rc = Vcc - 2Vcc
-5. Analog Multiplier
-① Gilbert multiplier:
-Vc = Rc * Ic * tanh(Vc/2Vcc) * tanh(Vc/2Vcc)
-Linear input range small
-Temperature stability poor
-② Common-emitter bipolar analog multiplier:
-Vc = 2RC * Ic * tanh(Vc/2Vcc) * tanh(Vc/2Vcc)
-Linear input range small
-Temperature stability poor
-6. Frequency Converter
-① Time-variant linear circuit
-② Frequency converter technical indicators
-{Downconversion: Difference frequency
-Upconversion: Sum frequency}
-{Input: Small signal
-Control signal: Local oscillator (external input is a frequency multiplier)}
-1) Frequency conversion gain.
-Ap = 1/2 * Vcc^2 / 1/8 * Vcc^2 / Rc
-{Without source: Ap &lt; 1: Large linear range, fast speed.
-With source: Ap > 1: Good noise performance}
-2) Noise factor.
-F_n = Sref / Nref
-Sref / Nref
-3) Frequency conversion accuracy
-Using 10dB power attenuation and third-order phase shift (PS) measurement.
-4) Working stability
-Stability of the control signal (local oscillator) frequency.
-5) Intermediate frequency bandwidth.
-{Local oscillator → RF: Affects the previous stage LNA, radiated out.
-RF → Local oscillator: Frequency pull-in.
-Local oscillator → Intermediate frequency: Post-stage LNA blockage.
-RF → Intermediate frequency: Due to LNA non-linearity, intermodulation interference.}</p>
+    <p><strong>4. The power amplifier.</strong></p>
+    <p><strong>&#9312; Class A:</strong> $\theta = 180^\circ$, $\eta < 50\%$.</p>
+    <p><strong>&#9313; Class B:</strong> $\theta = 90^\circ$, $\eta < \tfrac{\pi}{4} \approx 79\%$.</p>
+    <p>$$ I_m = \frac{V_D}{R_L}, \qquad P_{out} = \frac{V_D^2}{2 R_L} $$</p>
+    <p>$$ I_{avg} = \frac{2}{T} \int_0^{T/2} \frac{V_D}{R_L} \sin \omega t\, dt = \frac{2}{\pi}\,\frac{V_D}{R_L}, \qquad P_{dc} = I_{avg} V_D $$</p>
+    <p><strong>&#9314; Class C:</strong> $\theta < 90^\circ$, and</p>
+    <p>$$ \eta = \frac{1}{2}\,\frac{\alpha_1(\theta)}{\alpha_0(\theta)}\,\rho < 100\% $$</p>
+    <p>$$ P_{out} = \tfrac{1}{2} I_{c1} V_{om} = \tfrac{1}{2} i_m \alpha_1(\theta) V_{om}, \qquad P_{dc} = I_{c0} V_{CC} = \tfrac{1}{2} i_m \alpha_0(\theta)\,\frac{V_{om}}{\rho} $$</p>
+    <p><strong>&#9315; Class D:</strong> $\theta = 90^\circ$, $\eta < 100\%$, with the transistor used as a switch.</p>
+    <p>$$ V_{o1} = V_{CES} + \left( V_{CC} - 2 V_{CES} \right) \cdot \text{(switching function of } \omega t) $$</p>
+    <p>$$ V_o = \frac{2}{\pi}\left( V_{CC} - 2 V_{CES} \right) \cos \omega t, \qquad I_m = \frac{2}{\pi R_L}\left( V_{CC} - 2 V_{CES} \right) $$</p>
+    <p>$$ I_0 = \alpha_0(90^\circ)\, I_m = \frac{I_m}{\pi}, \qquad \eta = \frac{\tfrac{1}{2} V_{om}^2 / R_L}{I_0 V_{CC}} = \frac{V_{CC} - 2 V_{CES}}{V_{CC}} $$</p>
+
+    <p><strong>5. The analogue multiplier.</strong></p>
+    <p><strong>&#9312; The Gilbert multiplier.</strong></p>
+    <p>$$ V_o = R_c I_0 \tanh \frac{V_x}{2 V_T} \tanh \frac{V_y}{2 V_T} $$</p>
+    <p>$$ \left\{ \begin{aligned} &\text{its linear input range is small} \\ &\text{its temperature stability is poor} \end{aligned} \right. $$</p>
+    <p><strong>&#9313; The general four-quadrant analogue multiplier.</strong></p>
+    <p>$$ V_o = \frac{2 R_c}{I_x R_x R_y}\, V_x V_y $$</p>
+    <p>$$ \left\{ \begin{aligned} &\text{source degeneration converts voltage to current} \\ &\text{an inverse-hyperbolic-tangent transformation linearises the characteristic} \end{aligned} \right. $$</p>
+    <p><strong>&#9314; The ring diode multiplier.</strong></p>
+
+    <p><strong>6. The mixer.</strong></p>
+    <p><strong>&#9312;</strong> A linear circuit with a time-varying parameter.</p>
+    <p><strong>&#9313; What a mixer is specified on.</strong></p>
+    <p>$$ \left\{ \begin{aligned} &\text{down-conversion: take the difference frequency} \\ &\text{up-conversion: take the sum frequency} \end{aligned} \right. \qquad \left\{ \begin{aligned} &\text{input: the small signal} \\ &\text{control: the large signal, the local oscillator} \end{aligned} \right. $$</p>
+    <p>&mdash; and when that large signal comes from outside rather than from an oscillator of its own, the circuit is called a mixer rather than a converter.</p>
+    <p><strong>1) Conversion gain.</strong></p>
+    <p>$$ A_p = \frac{\dfrac{1}{2}\,\dfrac{V_{IF}^2}{R_L}}{\dfrac{1}{8}\,\dfrac{V_{RF}^2}{R_g}} $$</p>
+    <p>$$ \left\{ \begin{aligned} \text{passive:} \;\; & A_p < 1 && \text{wide linear range, fast} \\ \text{active:} \;\; & A_p > 1 && \text{better noise behaviour} \end{aligned} \right. $$</p>
+    <p><strong>2) Noise figure.</strong></p>
+    <p>$$ F_n = \frac{S_{RF} / N_{RF}}{S_{IF} / N_{IF}} $$</p>
+    <p><strong>3) Conversion distortion,</strong> measured by the $1\,\text{dB}$ compression point and the third-order intercept $IP3$.</p>
+    <p><strong>4) Stability,</strong> which comes down to the frequency stability of the controlling local-oscillator signal.</p>
+    <p><strong>5) Isolation between the ports.</strong></p>
+    <p>$$ \left\{ \begin{aligned} &\text{LO} \rightarrow \text{RF:} && \text{it upsets the LNA in front and gets radiated} \\ &\text{RF} \rightarrow \text{LO:} && \text{frequency pulling} \\ &\text{LO} \rightarrow \text{IF:} && \text{it blocks the IF amplifier behind} \\ &\text{RF} \rightarrow \text{IF:} && \text{IF interference made by the LNA's own non-linearity} \end{aligned} \right. $$</p>
+    <p><strong>6) Port impedance:</strong> all three ports have to be matched.</p>
   </div>
   <hr />
 
