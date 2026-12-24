@@ -10188,115 +10188,672 @@
     
   <div class="page" id="dig-page-2">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 2</div>
-  <p>The page contains a series of diagrams and notes related to digital electronics and logic gates. Here's a breakdown of the content:</p>
-  <p>1. <strong>Logic Gates and Expressions</strong>:
-   - <strong>SOP (Sum of Products)</strong>: The smallest form of a logic expression.
-   - <strong>POS (Product of Sums)</strong>: The largest form of a logic expression.
-   - <strong>Truth Tables</strong>: Used to represent the truth values of logic gates.
-   - <strong>Karnaugh Maps</strong>: Used to simplify logic expressions.</p>
-2. <strong>Logic Gate Circuits</strong>:
-   - <strong>TTL (Transistor-Transistor Logic)</strong>:
-     - 
-  <div class="figure"><img src="images/dig_page_2_diag_1.png" class="diagram" alt="Page 2 Diagram 1" /></div>
- shows a basic TTL AND gate circuit.
-     - 
-  <div class="figure"><img src="images/dig_page_2_diag_2.png" class="diagram" alt="Page 2 Diagram 2" /></div>
- shows a basic TTL OR gate circuit.
-     - 
-  <div class="figure"><img src="images/dig_page_2_diag_3.png" class="diagram" alt="Page 2 Diagram 3" /></div>
- shows a basic TTL NOT gate circuit.
-     - 
-  <div class="figure"><img src="images/dig_page_2_diag_4.png" class="diagram" alt="Page 2 Diagram 4" /></div>
- shows a basic TTL NAND gate circuit.
-     - 
-  <div class="figure"><img src="images/dig_page_2_diag_5.png" class="diagram" alt="Page 2 Diagram 5" /></div>
- shows a basic TTL NOR gate circuit.
-     - 
-  <div class="figure"><img src="images/dig_page_2_diag_6.png" class="diagram" alt="Page 2 Diagram 6" /></div>
- shows a basic TTL XOR gate circuit.
-     - 
-  <div class="figure"><img src="images/dig_page_2_diag_7.png" class="diagram" alt="Page 2 Diagram 7" /></div>
- shows a basic TTL XNOR gate circuit.
-     - 
-  <div class="figure"><img src="images/dig_page_2_diag_8.png" class="diagram" alt="Page 2 Diagram 8" /></div>
- shows a basic TTL 2-input AND gate circuit.
-     - 
-  <div class="figure"><img src="images/dig_page_2_diag_9.png" class="diagram" alt="Page 2 Diagram 9" /></div>
- shows a basic TTL 2-input OR gate circuit.
-     - 
-  <div class="figure"><img src="images/dig_page_2_diag_10.png" class="diagram" alt="Page 2 Diagram 10" /></div>
- shows a basic TTL 2-input NAND gate circuit.
-     - 
-  <div class="figure"><img src="images/dig_page_2_diag_11.png" class="diagram" alt="Page 2 Diagram 11" /></div>
- shows a basic TTL 2-input NOR gate circuit.
-  <p>3. <strong>CMOS Logic Gates</strong>:
-   - <strong>CMOS (Complementary Metal-Oxide-Semiconductor)</strong>:
-     - Includes implementations of basic CMOS gates: NOT gate (Inverter), Transmission gate, Tri-state gate, NAND gate, NOR gate, and Wired-AND gate.</p>
+      <p><strong>Number systems and codes.</strong></p>
+
+      <p><strong>Logic algebra:</strong> completely specified / incompletely specified (the don't-cares, written $\varphi$, $\times$ or $d$); simplification by Karnaugh map, or by the Quine&ndash;McCluskey method with its search table and prime-implicant cover chart.</p>
+      <p>$$ \begin{aligned} \text{minterms:} \quad & \text{the AND--OR form, SOP} \\ \text{maxterms:} \quad & \text{the OR--AND form, POS} \end{aligned} $$</p>
+
+      <p><strong>Logic operations built out of devices.</strong></p>
+
+      <p><strong>1. Bipolar: TTL.</strong></p>
+
+      <div class="figure">
+        <svg viewBox="-6 44 1170 250" xmlns="http://www.w3.org/2000/svg" role="img"
+             aria-label="Five bipolar gates: a diode AND, a transistor inverter, a TTL NAND made of the two together, a diode OR, and an emitter-follower OR"
+             style="max-width:100%; height:auto; color:inherit;">
+          <defs>
+            <marker id="d2aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1.5 L9,5 L0,8.5 z" fill="#1a1a1a"/></marker>
+            <marker id="d2ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1.5 L9,5 L0,8.5 z" fill="#c0392b"/></marker>
+          </defs>
+          <g stroke="#1a1a1a" stroke-width="1.50" fill="none" stroke-linecap="round">
+            <path d="M52.0,130.0 L83.0,130.0" />
+            <path d="M71.0,130.0 L52.0,130.0" />
+            <path d="M83.0,122.0 L83.0,138.0 L71.0,130.0 Z" fill="#fff" />
+            <path d="M71.0,122.0 L71.0,138.0" />
+            <path d="M52.0,170.0 L83.0,170.0" />
+            <path d="M71.0,170.0 L52.0,170.0" />
+            <path d="M83.0,162.0 L83.0,178.0 L71.0,170.0 Z" fill="#fff" />
+            <path d="M71.0,162.0 L71.0,178.0" />
+            <path d="M42.0,130.0 L52.0,130.0" />
+            <path d="M42.0,170.0 L52.0,170.0" />
+            <path d="M86.0,130.0 L122.0,130.0" />
+            <path d="M86.0,170.0 L122.0,170.0" />
+            <path d="M122.0,130.0 L122.0,170.0" />
+            <path d="M122.0,130.0 L166.0,130.0" />
+            <path d="M122.0,78.0 L122.0,83.0" />
+            <path d="M122.0,99.0 L122.0,104.0" />
+            <rect x="117.0" y="83.0" width="10" height="16.0" fill="#fff" />
+            <path d="M122.0,104.0 L122.0,130.0" />
+            <path d="M122.0,68.0 L122.0,78.0" />
+            <path d="M252.0,144.0 L257.0,144.0" />
+            <path d="M277.0,144.0 L282.0,144.0" />
+            <rect x="257.0" y="139.0" width="20.0" height="10" fill="#fff" />
+            <path d="M282.0,144.0 L282.0,144.0" />
+            <path d="M282.0,144.0 L302.0,144.0" />
+            <path d="M302.0,133.0 L302.0,155.0" />
+            <path d="M302.0,137.0 L315.0,126.0" />
+            <path d="M315.0,126.0 L315.0,120.0" />
+            <path d="M302.0,151.0 L315.0,162.0" />
+            <path d="M315.0,162.0 L315.0,168.0" />
+            <path d="M309.0,156.6 L303.6,155.4 L306.4,161.2 Z" fill="#1a1a1a" stroke="none" />
+            <path d="M315.0,74.0 L315.0,79.0" />
+            <path d="M315.0,95.0 L315.0,100.0" />
+            <rect x="310.0" y="79.0" width="10" height="16.0" fill="#fff" />
+            <path d="M315.0,100.0 L315.0,120.0" />
+            <path d="M315.0,64.0 L315.0,74.0" />
+            <path d="M315.0,104.0 L358.0,104.0" />
+            <path d="M315.0,168.0 L315.0,176.0" />
+            <path d="M304.0,176.0 L326.0,176.0" />
+            <path d="M308.0,180.0 L322.0,180.0" />
+            <path d="M312.0,184.0 L318.0,184.0" />
+            <path d="M482.0,130.0 L513.0,130.0" />
+            <path d="M501.0,130.0 L482.0,130.0" />
+            <path d="M513.0,122.0 L513.0,138.0 L501.0,130.0 Z" fill="#fff" />
+            <path d="M501.0,122.0 L501.0,138.0" />
+            <path d="M482.0,170.0 L513.0,170.0" />
+            <path d="M501.0,170.0 L482.0,170.0" />
+            <path d="M513.0,162.0 L513.0,178.0 L501.0,170.0 Z" fill="#fff" />
+            <path d="M501.0,162.0 L501.0,178.0" />
+            <path d="M472.0,130.0 L482.0,130.0" />
+            <path d="M472.0,170.0 L482.0,170.0" />
+            <path d="M516.0,130.0 L540.0,130.0" />
+            <path d="M516.0,170.0 L540.0,170.0" />
+            <path d="M540.0,130.0 L540.0,170.0" />
+            <path d="M540.0,78.0 L540.0,83.0" />
+            <path d="M540.0,99.0 L540.0,104.0" />
+            <rect x="535.0" y="83.0" width="10" height="16.0" fill="#fff" />
+            <path d="M540.0,104.0 L540.0,130.0" />
+            <path d="M540.0,68.0 L540.0,78.0" />
+            <path d="M540.0,130.0 L554.0,130.0" />
+            <path d="M554.0,130.0 L557.0,130.0" />
+            <path d="M569.0,130.0 L584.0,130.0" />
+            <path d="M557.0,122.0 L557.0,138.0 L569.0,130.0 Z" fill="#fff" />
+            <path d="M569.0,122.0 L569.0,138.0" />
+            <path d="M584.0,130.0 L590.0,130.0" />
+            <path d="M590.0,130.0 L590.0,144.0" />
+            <path d="M590.0,144.0 L610.0,144.0" />
+            <path d="M610.0,133.0 L610.0,155.0" />
+            <path d="M610.0,137.0 L623.0,126.0" />
+            <path d="M623.0,126.0 L623.0,120.0" />
+            <path d="M610.0,151.0 L623.0,162.0" />
+            <path d="M623.0,162.0 L623.0,168.0" />
+            <path d="M617.0,156.6 L611.6,155.4 L614.4,161.2 Z" fill="#1a1a1a" stroke="none" />
+            <path d="M623.0,74.0 L623.0,79.0" />
+            <path d="M623.0,95.0 L623.0,100.0" />
+            <rect x="618.0" y="79.0" width="10" height="16.0" fill="#fff" />
+            <path d="M623.0,100.0 L623.0,120.0" />
+            <path d="M623.0,64.0 L623.0,74.0" />
+            <path d="M623.0,104.0 L666.0,104.0" />
+            <path d="M623.0,168.0 L623.0,176.0" />
+            <path d="M612.0,176.0 L634.0,176.0" />
+            <path d="M616.0,180.0 L630.0,180.0" />
+            <path d="M620.0,184.0 L626.0,184.0" />
+            <path d="M762.0,130.0 L765.0,130.0" />
+            <path d="M777.0,130.0 L796.0,130.0" />
+            <path d="M765.0,122.0 L765.0,138.0 L777.0,130.0 Z" fill="#fff" />
+            <path d="M777.0,122.0 L777.0,138.0" />
+            <path d="M762.0,170.0 L765.0,170.0" />
+            <path d="M777.0,170.0 L796.0,170.0" />
+            <path d="M765.0,162.0 L765.0,178.0 L777.0,170.0 Z" fill="#fff" />
+            <path d="M777.0,162.0 L777.0,178.0" />
+            <path d="M752.0,130.0 L762.0,130.0" />
+            <path d="M752.0,170.0 L762.0,170.0" />
+            <path d="M796.0,130.0 L832.0,130.0" />
+            <path d="M796.0,170.0 L832.0,170.0" />
+            <path d="M832.0,130.0 L832.0,170.0" />
+            <path d="M832.0,130.0 L876.0,130.0" />
+            <path d="M832.0,170.0 L832.0,175.0" />
+            <path d="M832.0,191.0 L832.0,196.0" />
+            <rect x="827.0" y="175.0" width="10" height="16.0" fill="#fff" />
+            <path d="M832.0,196.0 L832.0,204.0" />
+            <path d="M821.0,204.0 L843.0,204.0" />
+            <path d="M825.0,208.0 L839.0,208.0" />
+            <path d="M829.0,212.0 L835.0,212.0" />
+            <path d="M960.0,82.0 L1046.0,82.0" />
+            <path d="M976.0,124.0 L996.0,124.0" />
+            <path d="M996.0,113.0 L996.0,135.0" />
+            <path d="M996.0,117.0 L1009.0,106.0" />
+            <path d="M1009.0,106.0 L1009.0,100.0" />
+            <path d="M996.0,131.0 L1009.0,142.0" />
+            <path d="M1009.0,142.0 L1009.0,148.0" />
+            <path d="M1003.0,136.6 L997.6,135.4 L1000.4,141.2 Z" fill="#1a1a1a" stroke="none" />
+            <path d="M976.0,168.0 L996.0,168.0" />
+            <path d="M996.0,157.0 L996.0,179.0" />
+            <path d="M996.0,161.0 L1009.0,150.0" />
+            <path d="M1009.0,150.0 L1009.0,144.0" />
+            <path d="M996.0,175.0 L1009.0,186.0" />
+            <path d="M1009.0,186.0 L1009.0,192.0" />
+            <path d="M1003.0,180.6 L997.6,179.4 L1000.4,185.2 Z" fill="#1a1a1a" stroke="none" />
+            <path d="M1009.0,100.0 L1009.0,82.0" />
+            <path d="M1009.0,144.0 L1009.0,82.0" />
+            <path d="M1009.0,148.0 L1009.0,202.0" />
+            <path d="M1009.0,192.0 L1009.0,202.0" />
+            <path d="M1009.0,202.0 L1056.0,202.0" />
+            <path d="M1009.0,202.0 L1009.0,207.0" />
+            <path d="M1009.0,223.0 L1009.0,228.0" />
+            <rect x="1004.0" y="207.0" width="10" height="16.0" fill="#fff" />
+            <path d="M1009.0,228.0 L1009.0,236.0" />
+            <path d="M998.0,236.0 L1020.0,236.0" />
+            <path d="M1002.0,240.0 L1016.0,240.0" />
+            <path d="M1006.0,244.0 L1012.0,244.0" />
+          </g>
+          <circle cx="40.0" cy="130.0" r="3.4" fill="#fff" stroke="#1a1a1a" stroke-width="1.2" />
+          <circle cx="40.0" cy="170.0" r="3.4" fill="#fff" stroke="#1a1a1a" stroke-width="1.2" />
+          <circle cx="122.0" cy="130.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <text x="28.0" y="134.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="end" fill="#1a1a1a">A</text>
+          <text x="28.0" y="174.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="end" fill="#1a1a1a">B</text>
+          <text x="172.0" y="134.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="start" fill="#1a1a1a">F</text>
+          <text x="124.0" y="62.0" font-family="Georgia, serif" font-style="italic" font-size="11" text-anchor="middle" fill="#1a1a1a">V<tspan baseline-shift="sub" font-size="9">CC</tspan></text>
+          <circle cx="250.0" cy="144.0" r="3.4" fill="#fff" stroke="#1a1a1a" stroke-width="1.2" />
+          <circle cx="315.0" cy="104.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <text x="238.0" y="148.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="end" fill="#1a1a1a">A</text>
+          <text x="364.0" y="108.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="start" fill="#1a1a1a">F</text>
+          <text x="317.0" y="58.0" font-family="Georgia, serif" font-style="italic" font-size="11" text-anchor="middle" fill="#1a1a1a">V<tspan baseline-shift="sub" font-size="9">CC</tspan></text>
+          <circle cx="470.0" cy="130.0" r="3.4" fill="#fff" stroke="#1a1a1a" stroke-width="1.2" />
+          <circle cx="470.0" cy="170.0" r="3.4" fill="#fff" stroke="#1a1a1a" stroke-width="1.2" />
+          <circle cx="540.0" cy="130.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <circle cx="623.0" cy="104.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <text x="458.0" y="134.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="end" fill="#1a1a1a">A</text>
+          <text x="458.0" y="174.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="end" fill="#1a1a1a">B</text>
+          <text x="672.0" y="108.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="start" fill="#1a1a1a">F</text>
+          <text x="542.0" y="62.0" font-family="Georgia, serif" font-style="italic" font-size="11" text-anchor="middle" fill="#1a1a1a">V<tspan baseline-shift="sub" font-size="9">CC</tspan></text>
+          <text x="625.0" y="58.0" font-family="Georgia, serif" font-style="italic" font-size="11" text-anchor="middle" fill="#1a1a1a">V<tspan baseline-shift="sub" font-size="9">CC</tspan></text>
+          <circle cx="750.0" cy="130.0" r="3.4" fill="#fff" stroke="#1a1a1a" stroke-width="1.2" />
+          <circle cx="750.0" cy="170.0" r="3.4" fill="#fff" stroke="#1a1a1a" stroke-width="1.2" />
+          <circle cx="832.0" cy="130.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <circle cx="832.0" cy="170.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <text x="738.0" y="134.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="end" fill="#1a1a1a">A</text>
+          <text x="738.0" y="174.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="end" fill="#1a1a1a">B</text>
+          <text x="882.0" y="134.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="start" fill="#1a1a1a">F</text>
+          <text x="972.0" y="128.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="end" fill="#1a1a1a">A</text>
+          <text x="972.0" y="172.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="end" fill="#1a1a1a">B</text>
+          <text x="1062.0" y="206.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="start" fill="#1a1a1a">F</text>
+          <circle cx="1009.0" cy="202.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <text x="1052.0" y="86.0" font-family="Georgia, serif" font-style="italic" font-size="11" text-anchor="start" fill="#1a1a1a">V<tspan baseline-shift="sub" font-size="9">CC</tspan></text>
+          <text x="110.0" y="268.0" font-family="Georgia, serif" font-size="11.5" text-anchor="middle" fill="#555">diode AND</text>
+          <text x="325.0" y="268.0" font-family="Georgia, serif" font-size="11.5" text-anchor="middle" fill="#555">inverter</text>
+          <text x="575.0" y="268.0" font-family="Georgia, serif" font-size="11.5" text-anchor="middle" fill="#555">NAND</text>
+          <text x="820.0" y="268.0" font-family="Georgia, serif" font-size="11.5" text-anchor="middle" fill="#555">diode OR</text>
+          <text x="1030.0" y="268.0" font-family="Georgia, serif" font-size="11.5" text-anchor="middle" fill="#555">emitter-follower OR</text>
+        </svg>
+        <div class="caption">The diode AND holds its output down whenever an input is low; the diode OR pulls it up whenever an input is high. Put the AND in front of an inverter and the result is the NAND, which is why the NAND is the natural gate in this family. The emitter-follower OR does the same job as the diode OR but can drive something.</div>
+      </div>
+
+      <div class="figure">
+        <svg viewBox="20 80 420 290" xmlns="http://www.w3.org/2000/svg" role="img"
+             aria-label="A TTL tri-state gate: a phase splitter drives a totem-pole output, and the enable transistor can pull the splitter's base down and, through a diode, hold the upper output transistor off as well, so that both output transistors are off together and the output floats"
+             style="max-width:100%; height:auto; color:inherit;">
+          <defs>
+            <marker id="d2ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1.5 L9,5 L0,8.5 z" fill="#1a1a1a"/></marker>
+            <marker id="d2cr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1.5 L9,5 L0,8.5 z" fill="#c0392b"/></marker>
+          </defs>
+          <g stroke="#1a1a1a" stroke-width="1.50" fill="none" stroke-linecap="round">
+            <path d="M80.0,180.0 L85.0,180.0" />
+            <path d="M107.0,180.0 L112.0,180.0" />
+            <rect x="85.0" y="175.0" width="22.0" height="10" fill="#fff" />
+            <path d="M112.0,180.0 L170.0,180.0" />
+            <path d="M170.0,180.0 L190.0,180.0" />
+            <path d="M190.0,169.0 L190.0,191.0" />
+            <path d="M190.0,173.0 L203.0,162.0" />
+            <path d="M203.0,162.0 L203.0,156.0" />
+            <path d="M190.0,187.0 L203.0,198.0" />
+            <path d="M203.0,198.0 L203.0,204.0" />
+            <path d="M197.0,192.6 L191.6,191.4 L194.4,197.2 Z" fill="#1a1a1a" stroke="none" />
+            <path d="M203.0,108.0 L203.0,113.0" />
+            <path d="M203.0,129.0 L203.0,134.0" />
+            <rect x="198.0" y="113.0" width="10" height="16.0" fill="#fff" />
+            <path d="M203.0,134.0 L203.0,156.0" />
+            <path d="M203.0,98.0 L203.0,108.0" />
+            <path d="M203.0,204.0 L203.0,209.0" />
+            <path d="M203.0,225.0 L203.0,230.0" />
+            <rect x="198.0" y="209.0" width="10" height="16.0" fill="#fff" />
+            <path d="M203.0,230.0 L203.0,250.0" />
+            <path d="M203.0,250.0 L203.0,258.0" />
+            <path d="M192.0,258.0 L214.0,258.0" />
+            <path d="M196.0,262.0 L210.0,262.0" />
+            <path d="M200.0,266.0 L206.0,266.0" />
+            <path d="M300.0,140.0 L320.0,140.0" />
+            <path d="M320.0,129.0 L320.0,151.0" />
+            <path d="M320.0,133.0 L333.0,122.0" />
+            <path d="M333.0,122.0 L333.0,116.0" />
+            <path d="M320.0,147.0 L333.0,158.0" />
+            <path d="M333.0,158.0 L333.0,164.0" />
+            <path d="M327.0,152.6 L321.6,151.4 L324.4,157.2 Z" fill="#1a1a1a" stroke="none" />
+            <path d="M300.0,250.0 L320.0,250.0" />
+            <path d="M320.0,239.0 L320.0,261.0" />
+            <path d="M320.0,243.0 L333.0,232.0" />
+            <path d="M333.0,232.0 L333.0,226.0" />
+            <path d="M320.0,257.0 L333.0,268.0" />
+            <path d="M333.0,268.0 L333.0,274.0" />
+            <path d="M327.0,262.6 L321.6,261.4 L324.4,267.2 Z" fill="#1a1a1a" stroke="none" />
+            <path d="M333.0,116.0 L333.0,98.0" />
+            <path d="M300.0,140.0 L203.0,140.0" />
+            <path d="M300.0,250.0 L203.0,250.0" />
+            <path d="M333.0,164.0 L333.0,176.0" />
+            <path d="M333.0,176.0 L333.0,179.0" />
+            <path d="M333.0,191.0 L333.0,200.0" />
+            <path d="M325.0,179.0 L341.0,179.0 L333.0,191.0 Z" fill="#fff" />
+            <path d="M325.0,191.0 L341.0,191.0" />
+            <path d="M333.0,200.0 L333.0,226.0" />
+            <path d="M333.0,195.0 L394.0,195.0" />
+            <path d="M333.0,274.0 L333.0,282.0" />
+            <path d="M322.0,282.0 L344.0,282.0" />
+            <path d="M326.0,286.0 L340.0,286.0" />
+            <path d="M330.0,290.0 L336.0,290.0" />
+            <path d="M130.0,98.0 L360.0,98.0" />
+            <path d="M90.0,320.0 L110.0,320.0" />
+            <path d="M110.0,309.0 L110.0,331.0" />
+            <path d="M110.0,313.0 L123.0,302.0" />
+            <path d="M123.0,302.0 L123.0,296.0" />
+            <path d="M110.0,327.0 L123.0,338.0" />
+            <path d="M123.0,338.0 L123.0,344.0" />
+            <path d="M117.0,332.6 L111.6,331.4 L114.4,337.2 Z" fill="#1a1a1a" stroke="none" />
+            <path d="M90.0,320.0 L54.0,320.0" />
+            <path d="M123.0,296.0 L123.0,180.0" />
+            <path d="M123.0,204.0 L123.0,296.0" />
+            <path d="M123.0,344.0 L123.0,352.0" />
+            <path d="M112.0,352.0 L134.0,352.0" />
+            <path d="M116.0,356.0 L130.0,356.0" />
+            <path d="M120.0,360.0 L126.0,360.0" />
+            <path d="M123.0,180.0 L170.0,180.0" />
+            <path d="M150.0,260.0 L153.0,260.0" />
+            <path d="M165.0,260.0 L180.0,260.0" />
+            <path d="M153.0,252.0 L153.0,268.0 L165.0,260.0 Z" fill="#fff" />
+            <path d="M165.0,252.0 L165.0,268.0" />
+            <path d="M123.0,260.0 L150.0,260.0" />
+            <path d="M180.0,260.0 L300.0,260.0" />
+            <path d="M300.0,260.0 L300.0,140.0" />
+          </g>
+          <circle cx="203.0" cy="140.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <circle cx="203.0" cy="250.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <circle cx="333.0" cy="195.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <circle cx="123.0" cy="180.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <circle cx="123.0" cy="260.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <circle cx="300.0" cy="140.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <text x="74.0" y="184.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="end" fill="#1a1a1a">A</text>
+          <text x="48.0" y="324.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="end" fill="#1a1a1a">G</text>
+          <text x="400.0" y="199.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="start" fill="#1a1a1a">F</text>
+          <text x="366.0" y="102.0" font-family="Georgia, serif" font-style="italic" font-size="11" text-anchor="start" fill="#1a1a1a">V<tspan baseline-shift="sub" font-size="9">CC</tspan></text>
+        </svg>
+        <div class="caption">The tri-state gate. The phase splitter drives a totem pole; the enable $G$, when it is asserted, pulls the splitter's base down and at the same time holds the upper transistor off through the clamp diode, so both output transistors are off together and the output simply floats &mdash; which is what lets several of them share one bus.</div>
+      </div>
+
+      <p><strong>2. MOS: CMOS.</strong></p>
+
+      <div class="figure">
+        <svg viewBox="6 34 1223 400" xmlns="http://www.w3.org/2000/svg" role="img"
+             aria-label="Four CMOS gates: the inverter, the transmission gate with an n-channel and a p-channel device in parallel, the NAND with its p-channel pair in parallel and its n-channel pair in series, and the NOR with the two arrangements exchanged"
+             style="max-width:100%; height:auto; color:inherit;">
+          <defs>
+            <marker id="d2ba" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1.5 L9,5 L0,8.5 z" fill="#1a1a1a"/></marker>
+            <marker id="d2br" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1.5 L9,5 L0,8.5 z" fill="#c0392b"/></marker>
+          </defs>
+          <g stroke="#1a1a1a" stroke-width="1.50" fill="none" stroke-linecap="round">
+            <path d="M92.0,124.0 L101.0,124.0" />
+            <circle cx="97.4" cy="124.0" r="3.6" fill="#fff" />
+            <path d="M105.0,110.0 L105.0,138.0" />
+            <path d="M112.0,110.0 L112.0,119.0" />
+            <path d="M112.0,121.0 L112.0,127.0" />
+            <path d="M112.0,129.0 L112.0,138.0" />
+            <path d="M112.0,114.0 L126.0,114.0" />
+            <path d="M126.0,114.0 L126.0,98.0" />
+            <path d="M112.0,134.0 L126.0,134.0" />
+            <path d="M126.0,134.0 L126.0,150.0" />
+            <path d="M92.0,214.0 L105.0,214.0" />
+            <path d="M105.0,200.0 L105.0,228.0" />
+            <path d="M112.0,200.0 L112.0,209.0" />
+            <path d="M112.0,211.0 L112.0,217.0" />
+            <path d="M112.0,219.0 L112.0,228.0" />
+            <path d="M112.0,204.0 L126.0,204.0" />
+            <path d="M126.0,204.0 L126.0,188.0" />
+            <path d="M112.0,224.0 L126.0,224.0" />
+            <path d="M126.0,224.0 L126.0,240.0" />
+            <path d="M126.0,98.0 L126.0,80.0" />
+            <path d="M126.0,150.0 L126.0,188.0" />
+            <path d="M126.0,240.0 L126.0,248.0" />
+            <path d="M115.0,248.0 L137.0,248.0" />
+            <path d="M119.0,252.0 L133.0,252.0" />
+            <path d="M123.0,256.0 L129.0,256.0" />
+            <path d="M66.0,80.0 L156.0,80.0" />
+            <path d="M92.0,124.0 L74.0,124.0" />
+            <path d="M74.0,124.0 L74.0,214.0" />
+            <path d="M74.0,214.0 L92.0,214.0" />
+            <path d="M74.0,169.0 L48.0,169.0" />
+            <path d="M126.0,169.0 L176.0,169.0" />
+            <path d="M316.0,170.0 L325.0,170.0" />
+            <circle cx="321.4" cy="170.0" r="3.6" fill="#fff" />
+            <path d="M329.0,156.0 L329.0,184.0" />
+            <path d="M336.0,156.0 L336.0,165.0" />
+            <path d="M336.0,167.0 L336.0,173.0" />
+            <path d="M336.0,175.0 L336.0,184.0" />
+            <path d="M336.0,160.0 L350.0,160.0" />
+            <path d="M350.0,160.0 L350.0,144.0" />
+            <path d="M336.0,180.0 L350.0,180.0" />
+            <path d="M350.0,180.0 L350.0,196.0" />
+            <path d="M382.0,170.0 L395.0,170.0" />
+            <path d="M395.0,156.0 L395.0,184.0" />
+            <path d="M402.0,156.0 L402.0,165.0" />
+            <path d="M402.0,167.0 L402.0,173.0" />
+            <path d="M402.0,175.0 L402.0,184.0" />
+            <path d="M402.0,160.0 L416.0,160.0" />
+            <path d="M416.0,160.0 L416.0,144.0" />
+            <path d="M402.0,180.0 L416.0,180.0" />
+            <path d="M416.0,180.0 L416.0,196.0" />
+            <path d="M350.0,144.0 L350.0,114.0" />
+            <path d="M416.0,144.0 L416.0,114.0" />
+            <path d="M350.0,196.0 L350.0,230.0" />
+            <path d="M416.0,196.0 L416.0,230.0" />
+            <path d="M290.0,114.0 L450.0,114.0" />
+            <path d="M290.0,230.0 L450.0,230.0" />
+            <path d="M316.0,170.0 L280.0,170.0" />
+            <path d="M382.0,170.0 L368.0,170.0" />
+            <path d="M368.0,170.0 L368.0,214.0" />
+            <path d="M368.0,214.0 L280.0,214.0" />
+            <path d="M609.0,122.0 L618.0,122.0" />
+            <circle cx="614.4" cy="122.0" r="3.6" fill="#fff" />
+            <path d="M622.0,108.0 L622.0,136.0" />
+            <path d="M629.0,108.0 L629.0,117.0" />
+            <path d="M629.0,119.0 L629.0,125.0" />
+            <path d="M629.0,127.0 L629.0,136.0" />
+            <path d="M629.0,112.0 L643.0,112.0" />
+            <path d="M643.0,112.0 L643.0,96.0" />
+            <path d="M629.0,132.0 L643.0,132.0" />
+            <path d="M643.0,132.0 L643.0,148.0" />
+            <path d="M675.0,122.0 L684.0,122.0" />
+            <circle cx="680.4" cy="122.0" r="3.6" fill="#fff" />
+            <path d="M688.0,108.0 L688.0,136.0" />
+            <path d="M695.0,108.0 L695.0,117.0" />
+            <path d="M695.0,119.0 L695.0,125.0" />
+            <path d="M695.0,127.0 L695.0,136.0" />
+            <path d="M695.0,112.0 L709.0,112.0" />
+            <path d="M709.0,112.0 L709.0,96.0" />
+            <path d="M695.0,132.0 L709.0,132.0" />
+            <path d="M709.0,132.0 L709.0,148.0" />
+            <path d="M643.0,96.0 L643.0,80.0" />
+            <path d="M709.0,96.0 L709.0,80.0" />
+            <path d="M643.0,148.0 L643.0,230.0" />
+            <path d="M709.0,148.0 L709.0,230.0" />
+            <path d="M643.0,230.0 L709.0,230.0" />
+            <path d="M609.0,270.0 L622.0,270.0" />
+            <path d="M622.0,256.0 L622.0,284.0" />
+            <path d="M629.0,256.0 L629.0,265.0" />
+            <path d="M629.0,267.0 L629.0,273.0" />
+            <path d="M629.0,275.0 L629.0,284.0" />
+            <path d="M629.0,260.0 L643.0,260.0" />
+            <path d="M643.0,260.0 L643.0,244.0" />
+            <path d="M629.0,280.0 L643.0,280.0" />
+            <path d="M643.0,280.0 L643.0,296.0" />
+            <path d="M609.0,336.0 L622.0,336.0" />
+            <path d="M622.0,322.0 L622.0,350.0" />
+            <path d="M629.0,322.0 L629.0,331.0" />
+            <path d="M629.0,333.0 L629.0,339.0" />
+            <path d="M629.0,341.0 L629.0,350.0" />
+            <path d="M629.0,326.0 L643.0,326.0" />
+            <path d="M643.0,326.0 L643.0,310.0" />
+            <path d="M629.0,346.0 L643.0,346.0" />
+            <path d="M643.0,346.0 L643.0,362.0" />
+            <path d="M643.0,244.0 L643.0,230.0" />
+            <path d="M643.0,296.0 L643.0,310.0" />
+            <path d="M643.0,362.0 L643.0,370.0" />
+            <path d="M632.0,370.0 L654.0,370.0" />
+            <path d="M636.0,374.0 L650.0,374.0" />
+            <path d="M640.0,378.0 L646.0,378.0" />
+            <path d="M675.0,122.0 L669.0,122.0" />
+            <path d="M669.0,122.0 L669.0,170.0" />
+            <path d="M669.0,170.0 L567.0,170.0" />
+            <path d="M567.0,170.0 L567.0,336.0" />
+            <path d="M567.0,336.0 L609.0,336.0" />
+            <path d="M609.0,122.0 L589.0,122.0" />
+            <path d="M589.0,122.0 L589.0,270.0" />
+            <path d="M589.0,270.0 L609.0,270.0" />
+            <path d="M573.0,80.0 L751.0,80.0" />
+            <path d="M589.0,176.0 L547.0,176.0" />
+            <path d="M567.0,236.0 L547.0,236.0" />
+            <path d="M709.0,230.0 L757.0,230.0" />
+            <path d="M945.0,122.0 L954.0,122.0" />
+            <circle cx="950.4" cy="122.0" r="3.6" fill="#fff" />
+            <path d="M958.0,108.0 L958.0,136.0" />
+            <path d="M965.0,108.0 L965.0,117.0" />
+            <path d="M965.0,119.0 L965.0,125.0" />
+            <path d="M965.0,127.0 L965.0,136.0" />
+            <path d="M965.0,112.0 L979.0,112.0" />
+            <path d="M979.0,112.0 L979.0,96.0" />
+            <path d="M965.0,132.0 L979.0,132.0" />
+            <path d="M979.0,132.0 L979.0,148.0" />
+            <path d="M945.0,188.0 L954.0,188.0" />
+            <circle cx="950.4" cy="188.0" r="3.6" fill="#fff" />
+            <path d="M958.0,174.0 L958.0,202.0" />
+            <path d="M965.0,174.0 L965.0,183.0" />
+            <path d="M965.0,185.0 L965.0,191.0" />
+            <path d="M965.0,193.0 L965.0,202.0" />
+            <path d="M965.0,178.0 L979.0,178.0" />
+            <path d="M979.0,178.0 L979.0,162.0" />
+            <path d="M965.0,198.0 L979.0,198.0" />
+            <path d="M979.0,198.0 L979.0,214.0" />
+            <path d="M979.0,96.0 L979.0,80.0" />
+            <path d="M979.0,148.0 L979.0,162.0" />
+            <path d="M979.0,214.0 L979.0,230.0" />
+            <path d="M945.0,270.0 L958.0,270.0" />
+            <path d="M958.0,256.0 L958.0,284.0" />
+            <path d="M965.0,256.0 L965.0,265.0" />
+            <path d="M965.0,267.0 L965.0,273.0" />
+            <path d="M965.0,275.0 L965.0,284.0" />
+            <path d="M965.0,260.0 L979.0,260.0" />
+            <path d="M979.0,260.0 L979.0,244.0" />
+            <path d="M965.0,280.0 L979.0,280.0" />
+            <path d="M979.0,280.0 L979.0,296.0" />
+            <path d="M1011.0,270.0 L1024.0,270.0" />
+            <path d="M1024.0,256.0 L1024.0,284.0" />
+            <path d="M1031.0,256.0 L1031.0,265.0" />
+            <path d="M1031.0,267.0 L1031.0,273.0" />
+            <path d="M1031.0,275.0 L1031.0,284.0" />
+            <path d="M1031.0,260.0 L1045.0,260.0" />
+            <path d="M1045.0,260.0 L1045.0,244.0" />
+            <path d="M1031.0,280.0 L1045.0,280.0" />
+            <path d="M1045.0,280.0 L1045.0,296.0" />
+            <path d="M979.0,244.0 L979.0,230.0" />
+            <path d="M1045.0,244.0 L1045.0,230.0" />
+            <path d="M979.0,230.0 L1045.0,230.0" />
+            <path d="M979.0,296.0 L979.0,328.0" />
+            <path d="M1045.0,296.0 L1045.0,328.0" />
+            <path d="M979.0,328.0 L1045.0,328.0" />
+            <path d="M1012.0,328.0 L1012.0,336.0" />
+            <path d="M1001.0,336.0 L1023.0,336.0" />
+            <path d="M1005.0,340.0 L1019.0,340.0" />
+            <path d="M1009.0,344.0 L1015.0,344.0" />
+            <path d="M945.0,122.0 L925.0,122.0" />
+            <path d="M925.0,122.0 L925.0,270.0" />
+            <path d="M925.0,270.0 L945.0,270.0" />
+            <path d="M1011.0,270.0 L1005.0,270.0" />
+            <path d="M1005.0,270.0 L1005.0,224.0" />
+            <path d="M1005.0,224.0 L903.0,224.0" />
+            <path d="M903.0,224.0 L903.0,188.0" />
+            <path d="M903.0,188.0 L945.0,188.0" />
+            <path d="M909.0,80.0 L1087.0,80.0" />
+            <path d="M925.0,176.0 L883.0,176.0" />
+            <path d="M903.0,236.0 L883.0,236.0" />
+            <path d="M1045.0,230.0 L1093.0,230.0" />
+          </g>
+          <circle cx="74.0" cy="169.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <circle cx="126.0" cy="169.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <text x="42.0" y="173.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="end" fill="#1a1a1a">A</text>
+          <text x="182.0" y="173.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="start" fill="#1a1a1a">F</text>
+          <text x="162.0" y="84.0" font-family="Georgia, serif" font-style="italic" font-size="11" text-anchor="start" fill="#1a1a1a">V<tspan baseline-shift="sub" font-size="9">DD</tspan></text>
+          <circle cx="350.0" cy="114.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <circle cx="416.0" cy="114.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <circle cx="350.0" cy="230.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <circle cx="416.0" cy="230.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <text x="284.0" y="106.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="start" fill="#1a1a1a">in</text>
+          <text x="456.0" y="234.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="start" fill="#1a1a1a">out</text>
+          <text x="274.0" y="174.0" font-family="Georgia, serif" font-style="italic" font-size="12.5" text-anchor="end" fill="#1a1a1a">C&#773;</text>
+          <text x="274.0" y="218.0" font-family="Georgia, serif" font-style="italic" font-size="12.5" text-anchor="end" fill="#1a1a1a">C</text>
+          <circle cx="643.0" cy="80.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <circle cx="709.0" cy="80.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <circle cx="643.0" cy="230.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <circle cx="589.0" cy="176.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <circle cx="567.0" cy="236.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <text x="541.0" y="180.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="end" fill="#1a1a1a">A</text>
+          <text x="541.0" y="240.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="end" fill="#1a1a1a">B</text>
+          <text x="763.0" y="234.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="start" fill="#1a1a1a">F</text>
+          <text x="757.0" y="84.0" font-family="Georgia, serif" font-style="italic" font-size="11" text-anchor="start" fill="#1a1a1a">V<tspan baseline-shift="sub" font-size="9">DD</tspan></text>
+          <circle cx="979.0" cy="80.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <circle cx="979.0" cy="230.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <circle cx="1012.0" cy="328.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <circle cx="925.0" cy="176.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <circle cx="903.0" cy="236.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <text x="877.0" y="180.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="end" fill="#1a1a1a">A</text>
+          <text x="877.0" y="240.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="end" fill="#1a1a1a">B</text>
+          <text x="1099.0" y="234.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="start" fill="#1a1a1a">F</text>
+          <text x="1093.0" y="84.0" font-family="Georgia, serif" font-style="italic" font-size="11" text-anchor="start" fill="#1a1a1a">V<tspan baseline-shift="sub" font-size="9">DD</tspan></text>
+          <text x="135.0" y="412.0" font-family="Georgia, serif" font-size="11.5" text-anchor="middle" fill="#555">inverter</text>
+          <text x="383.5" y="412.0" font-family="Georgia, serif" font-size="11.5" text-anchor="middle" fill="#555">transmission gate</text>
+          <text x="682.0" y="412.0" font-family="Georgia, serif" font-size="11.5" text-anchor="middle" fill="#555">NAND</text>
+          <text x="1018.0" y="412.0" font-family="Georgia, serif" font-size="11.5" text-anchor="middle" fill="#555">NOR</text>
+        </svg>
+        <div class="caption">Every CMOS gate is a p-channel network to $V_{DD}$ and the dual n-channel network to ground, so that exactly one of them conducts and no steady current flows. Series in one network answers to parallel in the other: AND-ing in the pull-down is series, which makes the pull-up parallel, and that is the NAND; swap them and it is the NOR. The transmission gate uses the pair the other way round, as a switch that passes a level cleanly in either direction.</div>
+      </div>
   </div>
   <hr />
 
     
   <div class="page" id="dig-page-3">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 3</div>
-  <h3>IV. Combination Circuit Analysis and Design</h3>
-  <p>1. <strong>Analysis</strong></p>
-  <p>- <strong>① Encoders and Priority Encoders</strong>
-     - 1) Binary Encoders: \( n \rightarrow 2^n \)
-     - 2) Priority Encoders: \( 2^n \rightarrow n \). Not completely determined.
-     - 3) Medium-Scale Integrated Priority Encoders: 74148. Capacity expansion: \( (8-3) \times 2 \rightarrow (16-4) \)</p>
-  <p>- <strong>② Decoders</strong>
-     - 1) Binary Decoders: \( n \rightarrow 2^n \)
-     - 2) Medium-Scale Integrated Decoders: 74139(54). Capacity expansion: previous output after the last bit.
-     - 3) Digital Display Decoders: Output truth table and simplify to the simplest expression.</p>
-  <p>- <strong>③ Multiplexers and Demultiplexers</strong>
-     - 1) Multiplexer: Select data source by address code.
-     - 2) Medium-Scale Integrated Multiplexer: 74153. Capacity expansion: hierarchical selection.
-     - 3) Demultiplexer: Select data source by address code.</p>
-  <p>- <strong>④ Comparator</strong>
-     - 1) Binary Comparison: \( (A > B) = AB, (A &lt; B) = \overline{A}B, (A = B) = \overline{A} \overline{B} \)
-     - 2) Binary Comparison: Can be constructed using binary comparators and other combinational logic.
-     - 3) Medium-Scale Integrated Comparator: 7485. Capacity expansion: between "L", "E", "G" connections.</p>
-  <p>- <strong>⑤ Adders</strong>
-     - 1) Full Adder: \( A_n, B_n, C_{n-1} \rightarrow S_n, C_n \)
-     - 2) Ripple-Carry Adder: Propagate carry.
-     - 3) Look-Ahead Carry Adder: \( P_n = A_n \oplus B_n \), \( S_n = P_n \oplus C_{n-1} \), \( C_n = P_n \cdot C_{n-1} + G_n \)</p>
-  <p>- <strong>⑥ 8421 BCD Code Adder Circuit</strong>: For addition of 9's complement, need to perform a 6's complement correction.</p>
+      <h2>IV. Combinational Logic: Analysis and Design</h2>
+
+      <p><strong>1. Analysis.</strong></p>
+
+      <p><strong>&#9312; Encoders and priority encoders.</strong></p>
+      <p>1) The encoder with mutually exclusive inputs: $2^{n} \rightarrow n$.<br />
+      2) The priority encoder: $2^{n} \rightarrow n$, carrying don't-care terms.<br />
+      3) The MSI priority encoder: 74148. To extend it: $(8\!-\!3) \times 2 \Rightarrow (16\!-\!4)$.</p>
+
+      <p><strong>&#9313; Decoders.</strong></p>
+      <p>1) The binary decoder: $n \rightarrow 2^{n}$.<br />
+      2) The MSI decoder: 74139 (54). To extend it: the earlier stage's outputs drive the later stage's chip selects.<br />
+      3) The display decoder: write out the truth table and simplify to the shortest logic expression.</p>
+
+      <p><strong>&#9314; Multiplexers and demultiplexers.</strong></p>
+      <p>1) The multiplexer: the address code picks the data <em>source</em>.<br />
+      2) The MSI multiplexer: 74153. To extend it: select in stages.<br />
+      3) The demultiplexer: the address code picks the data <em>sink</em>.</p>
+
+      <p><strong>&#9315; Magnitude comparators.</strong></p>
+      <p>1) Comparing one bit:</p>
+      <p>$$ (A > B) = A \bar{B}, \qquad (A < B) = \bar{A} B, \qquad (A = B) = \overline{A \oplus B} $$</p>
+      <p>2) Comparing two bits: build it from the one-bit results and a little combinational logic.<br />
+      3) The MSI comparator: 7485. To extend it: chain the &ldquo;L&rdquo;, &ldquo;E&rdquo; and &ldquo;G&rdquo; lines from chip to chip.</p>
+
+      <p><strong>&#9316; Adders.</strong></p>
+      <p>1) The full adder: $A_n,\, B_n,\, C_{n-1} \;\Rightarrow\; S_n,\, C_n$.<br />
+      2) The ripple-carry adder: the carry has to walk along.<br />
+      3) The carry-lookahead adder:</p>
+      <p>$$ \left\{ \begin{aligned} P_n &= A_n \oplus B_n \\ G_n &= A_n \cdot B_n \end{aligned} \right. \qquad\qquad \left\{ \begin{aligned} S_n &= P_n \oplus C_{n-1} \\ C_n &= P_n \cdot C_{n-1} + G_n \end{aligned} \right. $$</p>
+      <p>4) The MSI adder: 74283. To extend it: pass the carry on.<br />
+      5) The 8421 BCD adder: wherever the sum comes to more than 9, correct it by adding 6.</p>
   </div>
   <hr />
 
     
   <div class="page" id="dig-page-4">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 4</div>
-  <p><strong>Stability: Simultaneous toggle errors.</strong></p>
-  <p><strong>Single Change: Regardless of input changes, output changes only once.</strong></p>
-  <p><strong>Flipping: Output changes only when CP=1.</strong></p>
-  <p><strong>Design</strong></p>
-  <p><strong>Truth table → Simplify → Logical expression → Eliminate race conditions → Logical diagram.</strong></p>
-  <p><strong>Race and Hazard: Transient</strong></p>
-  <p><strong>1. Algebraic elimination: Add redundant terms to eliminate possible forms of A + A̅ or A · A̅.</strong></p>
-  <p><strong>2. Karnaugh map elimination: Add redundant terms, connect all adjacent minimal terms.</strong></p>
-  <p><strong>Sequential Logic Circuit Analysis & Design</strong></p>
-  <p><strong>1. Analysis</strong></p>
-  <p><strong>1) Flip-flops and registers</strong></p>
-  <p>1) Flip-flops: Edge-triggered, no CP</p>
-  <p>- RS Flip-flop: Stable state, single change, flipping
-   - D Flip-flop: Flipping</p>
-  <p>2) Registers: Edge-triggered, with CP</p>
-  <p>- Master-slave type:
-     - Master-slave RS Flip-flop: Stable state, single change
-     - Master-slave JK Flip-flop: Single change
-     - Master-slave D Flip-flop: √</p>
-  <p>- Edge-triggered type: √</p>
-  <p><strong>2) Registers: 1 bit register; asynchronous: independent of CP; synchronous: dependent on CP.</strong></p>
-  <p><strong>3) Counters: 74161: Asynchronous reset, synchronous count. Capacity expansion: connect to the next lower level.</strong></p>
-  <p><strong>74160: Up, down, up-down counter. Capacity expansion: same.</strong></p>
-  <p><strong>4) Shift registers: Store, serial-parallel conversion, parallel-serial conversion.</strong></p>
-  <p><strong>5) Sequential Signal Generator:</strong></p>
-  <p>- Register (right shift) → Feedback logic: If the feedback logic is asynchronous or synchronous, it will produce a race condition.</p>
-  <p>- Q1 → Qn+1 → out</p>
-  <p>- Feedback logic: F = f(Q1, ..., Qn)</p>
+      <p>$$ \left\{ \begin{aligned} &\textbf{forbidden state:} && \text{setting both at once gives a logical contradiction} \\ &\textbf{one change:} && \text{however many times the input changes, the output changes once} \\ &\textbf{transparency:} && \text{while } CP = 1 \text{ the output follows the input and may change again and again} \end{aligned} \right. $$</p>
 
-  <div class="figure"><img src="images/dig_page_4_diag_1.png" class="diagram" alt="Page 4 Fallback Diagram" /></div>
+      <p><strong>Design:</strong></p>
+      <p>$$ \text{truth table} \;\xrightarrow{\;\text{simplify}\;}\; \text{logic expression} \;\xrightarrow{\;\text{remove the hazards}\;}\; \text{logic diagram} $$</p>
+
+      <p><strong>Races and hazards</strong> &mdash; a transient business.</p>
+      <p>&#9312; By algebra: add a redundant term, so that no $A + \bar{A}$ or $A \cdot \bar{A}$ can come out.<br />
+      &#9313; By Karnaugh map: add redundant terms, ringing every pair of adjacent minterms.</p>
+
+      <h2>V. Sequential Logic: Analysis and Design</h2>
+
+      <p><strong>1. Analysis.</strong></p>
+
+      <p><strong>&#9312; Latches and flip-flops.</strong></p>
+      <p>1) <strong>Latches</strong> &mdash; level-controlled, no $CP$.</p>
+
+      <div class="figure">
+        <svg viewBox="66 24 280 200" xmlns="http://www.w3.org/2000/svg" role="img"
+             aria-label="An R-S latch made of two NAND gates, each one's output fed back to the other's second input: pulling S bar low sets Q high, pulling R bar low clears it, and pulling both low at once is the forbidden state"
+             style="max-width:100%; height:auto; color:inherit;">
+          <defs>
+            <marker id="d4aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1.5 L9,5 L0,8.5 z" fill="#1a1a1a"/></marker>
+            <marker id="d4ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1.5 L9,5 L0,8.5 z" fill="#c0392b"/></marker>
+          </defs>
+          <g stroke="#1a1a1a" stroke-width="1.50" fill="none" stroke-linecap="round">
+            <path d="M140.0,46.0 L180.0,46.0 A24.0,24.0 0 0 1 180.0,94.0 L140.0,94.0 Z" fill="#fff" />
+            <path d="M140.0,146.0 L180.0,146.0 A24.0,24.0 0 0 1 180.0,194.0 L140.0,194.0 Z" fill="#fff" />
+            <path d="M204.0,70.0 L266.0,70.0" />
+            <path d="M204.0,170.0 L266.0,170.0" />
+            <path d="M90.0,58.0 L140.0,58.0" />
+            <path d="M90.0,182.0 L140.0,182.0" />
+            <path d="M234.0,70.0 L234.0,116.0" />
+            <path d="M234.0,116.0 L116.0,116.0" />
+            <path d="M116.0,116.0 L116.0,158.0" />
+            <path d="M116.0,158.0 L140.0,158.0" />
+            <path d="M234.0,170.0 L234.0,124.0" />
+            <path d="M234.0,124.0 L116.0,124.0" />
+            <path d="M116.0,124.0 L116.0,82.0" />
+            <path d="M116.0,82.0 L140.0,82.0" />
+          </g>
+          <circle cx="207.8" cy="70.0" r="4.2" fill="#fff" stroke="#1a1a1a" stroke-width="1.4" />
+          <circle cx="207.8" cy="170.0" r="4.2" fill="#fff" stroke="#1a1a1a" stroke-width="1.4" />
+          <circle cx="234.0" cy="70.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <circle cx="234.0" cy="170.0" r="2.6" fill="#1a1a1a" stroke="none" />
+          <text x="84.0" y="62.0" font-family="Georgia, serif" font-style="italic" font-size="13" text-anchor="end" fill="#1a1a1a">S&#773;</text>
+          <text x="84.0" y="186.0" font-family="Georgia, serif" font-style="italic" font-size="13" text-anchor="end" fill="#1a1a1a">R&#773;</text>
+          <text x="272.0" y="74.0" font-family="Georgia, serif" font-style="italic" font-size="13" text-anchor="start" fill="#1a1a1a">Q</text>
+          <text x="272.0" y="174.0" font-family="Georgia, serif" font-style="italic" font-size="13" text-anchor="start" fill="#1a1a1a">Q&#773;</text>
+        </svg>
+        <div class="caption">The R-S latch: two NAND gates, each holding the other up. Pull $\bar{S}$ low and $Q$ goes high; pull $\bar{R}$ low and it goes low; pull both low and the two outputs are both high &mdash; the state the thing is not allowed to be in.</div>
+      </div>
+
+      <p>The gated R-S latch: forbidden state, one change, transparency. The D latch: transparency.</p>
+
+      <p>2) <strong>Flip-flops</strong> &mdash; pulse-controlled, with $CP$. Master&ndash;slave:</p>
+      <p>$$ \begin{aligned} \text{master--slave R-S:} \quad & \text{forbidden state, one change} & Q^{n+1} &= S^{n} + Q^{n} \bar{R}^{n} \quad (R^{n} S^{n} = 0) \\[4pt] \text{master--slave J-K:} \quad & \text{one change} & Q^{n+1} &= J^{n} \bar{Q}^{n} + \bar{K}^{n} Q^{n} \\[4pt] \text{master--slave D:} \quad & \checkmark & Q^{n+1} &= D^{n} \end{aligned} $$</p>
+      <p>Edge-triggered: free of all three.</p>
+
+      <p><strong>&#9313; Registers:</strong> one flip-flop to a bit; asynchronous means nothing to do with $CP$, synchronous means everything to do with it.</p>
+
+      <p><strong>&#9314; Counters:</strong> 74161 &mdash; asynchronous clear, synchronous load; to extend it, the carry out drives the next stage's enable. 74160 &mdash; the same, counting in tens; extended the same way.</p>
+
+      <p><strong>&#9315; Shift registers:</strong> storage, serial-to-parallel, parallel-to-serial; to extend, the serial output feeds the next stage's serial input.</p>
+
+      <p><strong>&#9316; Shift-type counters:</strong></p>
+      <p>$$ \left\{ \begin{aligned} &\text{ring counter:} && \text{divides by } n \\ &\text{twisted-ring counter:} && \text{divides by } 2n \end{aligned} \right. $$</p>
+
+      <p><strong>&#9317; Sequence generators</strong> of the shift type:</p>
+
+      <div class="figure">
+        <svg viewBox="92 34 440 220" xmlns="http://www.w3.org/2000/svg" role="img"
+             aria-label="A sequence generator: a shift register whose outputs drive a block of feedback logic, whose single output goes back into the register's serial input, while the register also carries the sequence out"
+             style="max-width:100%; height:auto; color:inherit;">
+          <defs>
+            <marker id="d4ba" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1.5 L9,5 L0,8.5 z" fill="#1a1a1a"/></marker>
+            <marker id="d4br" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1.5 L9,5 L0,8.5 z" fill="#c0392b"/></marker>
+          </defs>
+          <g stroke="#1a1a1a" stroke-width="1.50" fill="none" stroke-linecap="round">
+            <rect x="170.0" y="60.0" width="220.0" height="56.0" fill="#f4f6f9" />
+            <rect x="170.0" y="190.0" width="220.0" height="50.0" fill="#f4f6f9" />
+            <path d="M390.0,88.0 L438.0,88.0" />
+            <path d="M438.0,88.0 L438.0,215.0" />
+            <path d="M170.0,215.0 L114.0,215.0" />
+            <path d="M114.0,215.0 L114.0,88.0" />
+          </g>
+          <g stroke="#1a1a1a" stroke-width="1.5" fill="none" marker-end="url(#d4ba)">
+            <path d="M438.0,88.0 L502.0,88.0" />
+            <path d="M438.0,215.0 L392.0,215.0" />
+            <path d="M114.0,88.0 L168.0,88.0" />
+          </g>
+          <text x="280.0" y="93.0" font-family="Georgia, serif" font-size="13" text-anchor="middle" fill="#1a1a1a">shift register (right)</text>
+          <text x="280.0" y="220.0" font-family="Georgia, serif" font-size="12.5" text-anchor="middle" fill="#1a1a1a">feedback logic  F = f(Q<tspan baseline-shift="sub" font-size="9">1</tspan> &#8230; Q<tspan baseline-shift="sub" font-size="9">n</tspan>)</text>
+          <text x="508.0" y="93.0" font-family="Georgia, serif" font-size="12.5" text-anchor="start" fill="#1a1a1a">out</text>
+          <text x="446.0" y="155.5" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="start" fill="#555">Q<tspan baseline-shift="sub" font-size="9">1</tspan> &#8230; Q<tspan baseline-shift="sub" font-size="9">n</tspan></text>
+          <circle cx="438.0" cy="88.0" r="2.6" fill="#1a1a1a" stroke="none" />
+        </svg>
+        <div class="caption">The register holds the state, the feedback logic decides what goes in next. Choose $F$ and the register walks round whatever cycle of states you please, and the sequence comes out of the last stage.</div>
+      </div>
 
   </div>
   <hr />
@@ -10304,63 +10861,157 @@
     
   <div class="page" id="dig-page-5">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 5</div>
-  <p>(Finite State Machine)</p>
-  <p><strong>Example: Synchronous Circuit Analysis</strong></p>
-  <p>- <strong>Mealy Model:</strong> Input, State → Output
-- <strong>Moore Model:</strong> State → Output</p>
-  <p><strong>Trigger Types → Trigger State Equation → Output Function → State Table → Waveform Diagram</strong></p>
-  <p><strong>2. (Synchronous Circuit) Design</strong></p>
-  <p>- <strong>① Draw Out Initial State Diagram and Initial State Table.</strong>
-- <strong>② State Simplification</strong></p>
-  <p>1) <strong>Complete Deterministic Synchronous Circuit State Simplification:</strong></p>
-  <p>- <strong>Truth Table → Association Comparison → Maximum Equivalence Class → Minimum State Table</strong></p>
-  <p>2) <strong>Incomplete Deterministic Synchronous Circuit State Simplification:</strong></p>
-  <p>- <strong>Truth Table → Association Comparison → Maximum Equivalence Class → Minimum State Table</strong></p>
-  <p>- <strong>③ State Distribution: Mutual Exclusion Rule.</strong></p>
-  <p>1) <strong>Same Input Different States.</strong></p>
-  <p>2) <strong>Different Inputs Same State.</strong></p>
-  <p>3) <strong>Output Same State.</strong></p>
-  <p>- <strong>④ Trigger Type Selection: Write Output Function. Draw Out FSM Logic Diagram</strong></p>
-  <p>- <strong>⑤ Add Reset Circuit or Additional Circuit to Make FSM Self-Start.</strong></p>
-  <p><strong>3. Race and Hazard:Essential</strong></p>
-  <p>- <strong>① Add Buffer Drivers to Prevent Clock Skew.</strong></p>
-  <p>- <strong>② Signal Timing Synchronization.</strong></p>
-  <p>- <strong>③ Reliable Clock Signal.</strong></p>
+      <p>$$ \left\{ \begin{aligned} &\textbf{synchronous:} && \text{no races or hazards; but a great gulp of power every clock} \\ &\textbf{asynchronous:} && \text{glitches, races and hazards; and hard to design} \end{aligned} \right. $$</p>
+
+      <p><strong>(The finite state machine.)</strong></p>
+
+      <p><strong>e.g. analysing a synchronous sequential circuit.</strong></p>
+      <p>$$ \left\{ \begin{aligned} &\textbf{Mealy:} && \text{input and state} \rightarrow \text{output} \\ &\textbf{Moore:} && \text{state} \rightarrow \text{output} \end{aligned} \right. $$</p>
+      <p>$$ \begin{aligned} \text{flip-flop type} \;\rightarrow\; & \text{the flip-flops' state equations} \\ \text{how many flip-flops} \;\rightarrow\; & \text{how many states} \end{aligned} \;\longrightarrow\; \begin{aligned} & \text{output equations} \\ & \text{state equations} \end{aligned} \;\longrightarrow\; \begin{aligned} & \text{state table} \\ & \text{state diagram} \end{aligned} \;\longrightarrow\; \begin{aligned} & \text{waveforms} \\ & \text{what it does} \end{aligned} $$</p>
+
+      <p><strong>2. Designing a synchronous sequential circuit.</strong></p>
+
+      <p>&#9312; Draw the raw state diagram and the raw state table.</p>
+
+      <p>&#9313; Reduce the states.</p>
+      <p>1) For a completely specified circuit:</p>
+      <p>$$ \text{implication table} \;\rightarrow\; \text{pairwise comparison} \;\rightarrow\; \text{maximal equivalence classes} \;\rightarrow\; \text{minimised state table} $$</p>
+      <p>2) For an incompletely specified one:</p>
+      <p>$$ \text{implication table} \;\rightarrow\; \text{pairwise comparison} \;\rightarrow\; \text{maximal compatibility classes} \;\rightarrow\; \text{minimised state table} $$</p>
+
+      <p>&#9314; Assign the states, by the adjacency rule. Put next to each other:</p>
+      <p>1) two present states that go to the same next state;<br />
+      2) the two next states of one present state under different inputs;<br />
+      3) two present states that give the same output.</p>
+
+      <p>&#9315; Pick the flip-flop, write the drive equations, draw the logic diagram of the machine.</p>
+
+      <p>&#9316; Add a power-on reset, or an extra clock arrangement, so that the machine starts itself.</p>
+
+      <p><strong>3. Races and hazards here are a matter of substance, not of transients.</strong></p>
+      <p>&#9312; Add buffer drivers, to keep the clock from skewing.<br />
+      &#9313; Time the signals to suit one another.<br />
+      &#9314; Give the circuit dependable set and reset lines.<br />
+      &#9315; And a dependable clock.</p>
   </div>
   <hr />
 
     
   <div class="page" id="dig-page-6">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 6</div>
-  <p>1. RAM: random access memory</p>
-  <p>$$ 	ext{Address} \rightarrow \left[ 	ext{Decode} \right] \rightarrow \left[ 2^n \right] \rightarrow \left[ 	ext{Storage} \right] \leftarrow \left[ m \right] \leftarrow \left[ 	ext{Read} \right] \leftarrow \left[ I/O \right] \rightarrow 2^n 	ext{Word} \times m 	ext{Bit} $$</p>
-  <p>① SRAM: No refresh, small capacity, high power consumption
-   ② DRAM: Requires refresh, large capacity, low power consumption</p>
-  <p>Capacity Expansion:
-   ① Bit expansion: One address code, multiple I/O
-   ② Word expansion: Multiple address codes - I/O
-   ③ Word-bit expansion</p>
-  <p>2. ROM: read only memory</p>
-  <p>① PROM: One-time programmable; fuse.
-   ② EPROM: Multiple-time programmable; UV reset.
-   ③ E²PROM: Multiple-time programmable; tunnel effect
-   ④ flash memory</p>
-  <p>3. PLD: programmable logic device</p>
-  <p>① SPLD: AND array (address), OR array (storage).
-   ② CPLD: Multiple GALs.
-   ③ FPGA: Multiple CLBs</p>
-  <p>$$ \text{AND} \leq 2^n \rightarrow \text{OR} $$</p>
+      <h2>VI. Memories and Programmable Logic</h2>
 
-  <div class="figure"><img src="images/dig_page_6_diag_1.png" class="diagram" alt="Page 6 Fallback Diagram" /></div>
+      <p>$$ \left\{ \begin{aligned} &\textbf{register:} && \text{everything comes out at once} \\ &\textbf{memory:} && \text{the address code picks out what comes out} \end{aligned} \right. $$</p>
 
+      <p><strong>1. RAM</strong> &mdash; random access memory.</p>
+
+      <div class="figure">
+        <svg viewBox="-14 24 670 120" xmlns="http://www.w3.org/2000/svg" role="img"
+             aria-label="The layout of a random-access memory: the address goes to a decoder whose two to the n outputs drive the storage matrix, which exchanges m bits at a time with a buffer and so with the outside"
+             style="max-width:100%; height:auto; color:inherit;">
+          <defs>
+            <marker id="d6a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1.5 L9,5 L0,8.5 z" fill="#1a1a1a"/></marker>
+            <marker id="d6r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1.5 L9,5 L0,8.5 z" fill="#c0392b"/></marker>
+          </defs>
+          <g stroke="#1a1a1a" stroke-width="1.50" fill="none" stroke-linecap="round">
+            <rect x="130.0" y="44.0" width="70.0" height="52.0" fill="#f4f6f9" />
+            <rect x="272.0" y="38.0" width="92.0" height="64.0" fill="#f4f6f9" />
+            <rect x="436.0" y="44.0" width="70.0" height="52.0" fill="#f4f6f9" />
+            <path d="M50.0,70.0 L130.0,70.0" />
+            <path d="M200.0,70.0 L272.0,70.0" />
+            <path d="M364.0,70.0 L436.0,70.0" />
+            <path d="M506.0,70.0 L584.0,70.0" />
+            <path d="M85.0,76.0 L95.0,64.0" />
+            <path d="M231.0,76.0 L241.0,64.0" />
+            <path d="M395.0,76.0 L405.0,64.0" />
+            <path d="M540.0,76.0 L550.0,64.0" />
+          </g>
+          <g stroke="#1a1a1a" stroke-width="1.5" fill="none" marker-end="url(#d6a)">
+            <path d="M110.0,70.0 L128.0,70.0" />
+            <path d="M252.0,70.0 L270.0,70.0" />
+          </g>
+          <g stroke="#1a1a1a" stroke-width="1.5" fill="none" marker-end="url(#d6a)" marker-start="url(#d6a)">
+            <path d="M368.0,70.0 L432.0,70.0" />
+            <path d="M510.0,70.0 L580.0,70.0" />
+          </g>
+          <text x="165.0" y="75.0" font-family="Georgia, serif" font-size="12.5" text-anchor="middle" fill="#1a1a1a">decode</text>
+          <text x="318.0" y="75.0" font-family="Georgia, serif" font-size="12.5" text-anchor="middle" fill="#1a1a1a">store</text>
+          <text x="471.0" y="75.0" font-family="Georgia, serif" font-size="12.5" text-anchor="middle" fill="#1a1a1a">buffer</text>
+          <text x="92.0" y="59.0" font-family="Georgia, serif" font-style="italic" font-size="11" text-anchor="middle" fill="#555">n</text>
+          <text x="238.0" y="59.0" font-family="Georgia, serif" font-style="italic" font-size="11" text-anchor="middle" fill="#555">2<tspan baseline-shift="super" font-size="8">n</tspan></text>
+          <text x="402.0" y="59.0" font-family="Georgia, serif" font-style="italic" font-size="11" text-anchor="middle" fill="#555">m</text>
+          <text x="547.0" y="59.0" font-family="Georgia, serif" font-style="italic" font-size="11" text-anchor="middle" fill="#555">m</text>
+          <text x="44.0" y="75.0" font-family="Georgia, serif" font-size="12.5" text-anchor="end" fill="#1a1a1a">address</text>
+          <text x="590.0" y="75.0" font-family="Georgia, serif" font-size="12.5" text-anchor="start" fill="#1a1a1a">I/O</text>
+          <text x="318.0" y="130.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="middle" fill="#555">2<tspan baseline-shift="super" font-size="9">n</tspan> words &#215; m bits</text>
+        </svg>
+        <div class="caption">Capacity is $2^{n}$ words of $m$ bits: $n$ address lines decode into $2^{n}$ word lines, and each word is $m$ bits wide.</div>
+      </div>
+
+      <p>&#9312; <strong>SRAM:</strong> no refreshing; small; thirsty.<br />
+      &#9313; <strong>DRAM:</strong> needs refreshing; large; frugal.</p>
+
+      <p><strong>Extending the capacity:</strong></p>
+      <p>&#9312; wider words: one address code, more I/O lines;<br />
+      &#9313; more words: more address codes, the same I/O lines;<br />
+      &#9314; both at once.</p>
+
+      <p><strong>2. ROM</strong> &mdash; read only memory.</p>
+      <p>&#9312; <strong>PROM:</strong> programmed once, by blowing fuses.<br />
+      &#9313; <strong>EPROM:</strong> programmed again and again, erased by ultraviolet light.<br />
+      &#9314; <strong>E&#178;PROM:</strong> programmed again and again, erased by tunnelling.<br />
+      &#9315; <strong>Flash memory.</strong></p>
+
+      <p><strong>3. PLD</strong> &mdash; programmable logic device.</p>
+
+      <p>&#9312; <strong>SPLD.</strong> Which of the two arrays can be programmed:</p>
+
+      <table>
+        <tr><th></th><th>AND array (selects)</th><th>OR array (stores)</th></tr>
+        <tr><td>PAL, GAL</td><td>&#10003;</td><td>&#10007;</td></tr>
+        <tr><td>PLA</td><td>&#10003;</td><td>&#10003;</td></tr>
+        <tr><td>ROM</td><td>&#10007;</td><td>&#10003;</td></tr>
+      </table>
+
+      <div class="figure">
+        <svg viewBox="6 26 580 112" xmlns="http://www.w3.org/2000/svg" role="img"
+             aria-label="Any simple programmable logic device is an AND array feeding an OR array: the AND array picks out the product terms, as an address would, and the OR array says what is stored against each of them"
+             style="max-width:100%; height:auto; color:inherit;">
+          <defs>
+            <marker id="d6a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1.5 L9,5 L0,8.5 z" fill="#1a1a1a"/></marker>
+            <marker id="d6r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1.5 L9,5 L0,8.5 z" fill="#c0392b"/></marker>
+          </defs>
+          <g stroke="#1a1a1a" stroke-width="1.50" fill="none" stroke-linecap="round">
+            <rect x="150.0" y="36.0" width="92.0" height="68.0" fill="#f4f6f9" />
+            <rect x="330.0" y="36.0" width="92.0" height="68.0" fill="#f4f6f9" />
+            <path d="M60.0,70.0 L150.0,70.0" />
+            <path d="M242.0,70.0 L330.0,70.0" />
+            <path d="M422.0,70.0 L512.0,70.0" />
+            <path d="M99.0,76.0 L109.0,64.0" />
+            <path d="M281.0,76.0 L291.0,64.0" />
+            <path d="M463.0,76.0 L473.0,64.0" />
+          </g>
+          <g stroke="#1a1a1a" stroke-width="1.5" fill="none" marker-end="url(#d6a)">
+            <path d="M126.0,70.0 L146.0,70.0" />
+            <path d="M306.0,70.0 L326.0,70.0" />
+            <path d="M488.0,70.0 L508.0,70.0" />
+          </g>
+          <text x="196.0" y="75.0" font-family="Georgia, serif" font-size="12.5" text-anchor="middle" fill="#1a1a1a">AND array</text>
+          <text x="376.0" y="75.0" font-family="Georgia, serif" font-size="12.5" text-anchor="middle" fill="#1a1a1a">OR array</text>
+          <text x="106.0" y="59.0" font-family="Georgia, serif" font-style="italic" font-size="11" text-anchor="middle" fill="#555">n</text>
+          <text x="288.0" y="59.0" font-family="Georgia, serif" font-style="italic" font-size="11" text-anchor="middle" fill="#555">2<tspan baseline-shift="super" font-size="8">n</tspan></text>
+          <text x="470.0" y="59.0" font-family="Georgia, serif" font-style="italic" font-size="11" text-anchor="middle" fill="#555">m</text>
+          <text x="54.0" y="75.0" font-family="Georgia, serif" font-size="12.5" text-anchor="end" fill="#1a1a1a">inputs</text>
+          <text x="518.0" y="75.0" font-family="Georgia, serif" font-size="12.5" text-anchor="start" fill="#1a1a1a">outputs</text>
+          <text x="196.0" y="124.0" font-family="Georgia, serif" font-style="italic" font-size="11.5" text-anchor="middle" fill="#555">selects (the address)</text>
+          <text x="376.0" y="124.0" font-family="Georgia, serif" font-style="italic" font-size="11.5" text-anchor="middle" fill="#555">stores (the contents)</text>
+        </svg>
+        <div class="caption">The AND array does the choosing and the OR array the remembering. A ROM fixes the first and lets you write the second; a PAL or GAL does the opposite; a PLA lets you have both.</div>
+      </div>
+
+      <p>&#9313; <strong>CPLD:</strong> a great many GALs.<br />
+      &#9314; <strong>FPGA:</strong> a great many configurable logic blocks.</p>
   </div>
-  <hr />
-
-    <!-- INSERT DIGITAL PAGES HERE -->
-  </div>
-
-  <div class="footer-links" style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
-    <a href="/notes/" style="text-decoration: none; font-weight: 600; color: var(--accent-light);">← Back to Notes</a>
   </div>
 </main>
 
