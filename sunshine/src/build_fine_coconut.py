@@ -61,7 +61,7 @@ SUB30 = 5                      # 30 arc-sec cells per 2.5 arc-min cell
 BAND_ROWS = 2160               # rows of the 30s grid processed at a time
 PROBE_R = 5                    # 30s cells to search for land around a site
 
-THRESHOLDS = {"L1": 1.2, "L2": 15.0, "L3": 17.8, "WQN": 16.2,
+THRESHOLDS = {"L1": 1.2, "L2": 15.0, "L3": 17.8, "WQN": 16.35,
               "WQ0": 20.0, "WREL": 0.10,
               # Cool-season leaf wetness. Bud rot needs the crown to stay wet
               # at cool temperatures, so the gate is conjunctive: a cold

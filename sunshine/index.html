@@ -316,14 +316,14 @@
        rare-freeze minimum ≥&nbsp;+1.2&nbsp;°C <i>and</i>
        land-capped coldest-month mean ≥&nbsp;its floor <i>and</i>
        annual mean ≥&nbsp;17.8&nbsp;°C <i>and</i> warmest-quarter mean daily
-       <i>minimum</i> ≥&nbsp;16.2&nbsp;°C.
+       <i>minimum</i> ≥&nbsp;16.35&nbsp;°C.
        The coldest-month floor is 15&nbsp;°C, relaxed on land by
        0.1&nbsp;°C for every degree the warmest-quarter night minimum
        exceeds 20&nbsp;°C: a hot growing season rebuilds what a cool month
        draws down, so the same January mean is survivable in subtropical
        East Asia and not in the cool-summer Atlantic. Over water the floor
        stays flat at 15. Equivalently
-       S&nbsp;=&nbsp;min(L1−1.2, L2cap−L2floor, L3−17.8, WQn−16.2) with
+       S&nbsp;=&nbsp;min(L1−1.2, L2cap−L2floor, L3−17.8, WQn−16.35) with
        L2floor&nbsp;=&nbsp;15&nbsp;−&nbsp;0.1·max(0,&nbsp;WQn−20) and the
        line at S&nbsp;=&nbsp;0, so the readout's margin is the tightest
        criterion's slack in its own units.</p>
@@ -1581,7 +1581,7 @@ map.on('mousemove click',e=>{
 // them against the criteria block inside the boundary file, so a rebuild that
 // changes one without the other fails the check instead of shipping a line
 // that disagrees with the readout.
-const CRIT={l1:1.2,l2:15,l3:17.8,wqn:16.2,wq0:20,wrel:0.1,cqt:17.7,cqp:135};
+const CRIT={l1:1.2,l2:15,l3:17.8,wqn:16.35,wq0:20,wrel:0.1,cqt:17.7,cqp:135};
 // Coldest-month floor, relaxed by growing-season night warmth: every degree of
 // warmest-quarter night minimum above wq0 buys wrel degrees of winter
 // tolerance. Land only -- wqn is land-only, so over water the floor stays flat
@@ -1630,9 +1630,9 @@ const TEMP={
            'bias in narrow coastal/delta cells; ocean cells unchanged. '+
            'Dark-green line = combined boundary (all four criteria met).'},
  tL6:{bio:2,title:'Coconut: warmest-quarter mean daily minimum (°C) · WorldClim 2.1, 10′ aggregated to 0.25°',
-      lo:0,hi:28,thr:16.2,band:null,
+      lo:0,hi:28,thr:16.35,band:null,
       ticks:[0,6,12,16.2,22,28],
-      note:'Needs ≥ <b>16.2 °C</b>: how cold it gets at <b>night</b> during '+
+      note:'Needs ≥ <b>16.35 °C</b>: how cold it gets at <b>night</b> during '+
            'the growing season. This separates an equable coast from a '+
            'tropical highland and from a cold-current desert coast — '+
            'Brasília 16.3, Funchal 17.7, Lima 18.9, La Paz 21.6, '+
