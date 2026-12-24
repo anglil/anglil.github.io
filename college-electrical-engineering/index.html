@@ -9057,41 +9057,164 @@
     
   <div class="page" id="ant-page-40">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 40</div>
-  <p>$$\therefore [a] = [a_1] \cdot [a_2] \cdot [a_3]$$
-$$= \begin{bmatrix}
-\frac{z_{c_3}}{z_{c_1}} \cos k_1 & \frac{z_{c_2}}{z_{c_1} z_{c_3}} \sin k_1 \\
-\frac{z_{c_2}}{z_{c_1}} \sin k_1 & \frac{z_{c_1}}{z_{c_3}} \cos k_1
-\end{bmatrix}$$</p>
-  <p>Solve for S11:
-$$S_{11} = \frac{\bar{a} + \bar{b} - \bar{c} - \bar{d}}{\bar{a} + \bar{b} + \bar{c} + \bar{d}} = \frac{1}{K} \left[ (\sqrt{\frac{z_{c_3}}{z_{c_1}}} - \sqrt{\frac{z_{c_1}}{z_{c_3}}}) \cos k_1 + j (\frac{z_{c_2}}{\sqrt{z_{c_1} z_{c_3}}} - \frac{\sqrt{z_{c_1} z_{c_3}}}{z_{c_2}}) \sin k_1 \right]$$
-(K ≠ 0).</p>
-  <p>$$\left\{
-\begin{array}{ll}
-z_{c_1} = z_{c_2} = z_{c_3} & S_{11} = 0 \quad \text{Uniform Line} \\
-z_{c_1} = z_{c_3}, l = \frac{\lambda}{4} & S_{11} = 0 \quad \text{Quarter-Wave Transformer} \\
-z_{c_2} = \sqrt{z_{c_1} z_{c_3}}, l = \frac{\lambda}{4} & S_{11} = 0 \quad \text{Quarter-Wave Transformer}
-\end{array}
-\right.$$</p>
-  <h3>Antenna</h3>
-  <p>1. <strong>Antenna Pattern</strong>: Main Beam, Side Lobe, Tail, Half Power Angle, Main Beam Half Angle.</p>
-  <p>$$f_n(\theta, \phi)$$</p>
-<div class="figure"><img src="images/ant_page_40_diag_1.png" class="diagram" alt="Page 40 Diagram 1" /></div>
-  <p>2. <strong>Antenna Directivity Coefficient D and Gain G</strong>: What are they? What is the difference between them?</p>
-  <p>Directivity Coefficient: $$D_n(\theta, \phi) = \left| \frac{S_{\mathrm{r}, \max}(\theta, \phi)}{P_r / 4 \pi r^2} \right|$$
-Gain: $$G_n(\theta, \phi) = \left| \frac{S_{\mathrm{r}, \max}(\theta, \phi)}{P_r / 4 \pi r^2} \right|$$</p>
-  <p>$$P_{\mathrm{r}} &lt; P_{\mathrm{in}}$$</p>
-  <p>$$P_{\mathrm{in}}$$</p>
-  <p>$$P_{\mathrm{r}} = P_{\mathrm{in}}$$</p>
-  <p>3. <strong>What is the polarization of an antenna, polarization matching, and polarization correction?</strong></p>
-  <p>Polarization (Maximum Gain Direction):
-- Linear Polarization: Parallel (Parallel to the receiving surface), Vertical (Perpendicular to the receiving surface).
-- Circular Polarization: Right-hand (Right-hand circular), Left-hand (Left-hand circular).</p>
-  <p>Circular Polarization: Equal to the right-hand and left-hand circularly polarized wave components.</p>
+      <p>$$ \therefore\;\; [\bar{a}] = [\bar{a}_1] \cdot [\bar{a}_2] \cdot [\bar{a}_3] = \begin{bmatrix} \sqrt{\dfrac{Z_{c3}}{Z_{c1}}} \cos k_z l & j \sqrt{\dfrac{Z_{c2}^{2}}{Z_{c1} Z_{c3}}} \sin k_z l \\[12pt] j \sqrt{\dfrac{Z_{c1} Z_{c3}}{Z_{c2}^{2}}} \sin k_z l & \sqrt{\dfrac{Z_{c1}}{Z_{c3}}} \cos k_z l \end{bmatrix} $$</p>
+      <p style="font-size:0.9rem; color:var(--text-light);">The original writes the lower-left entry as $\sqrt{Z_{c3}/Z_{c1}} \sin k_z l$, dropping the $j$ and the $Z_{c2}$; the line below it uses the right value, $j\sqrt{Z_{c1}Z_{c3}}/Z_{c2} \cdot \sin k_z l$, so the slip never reaches the answer.</p>
 
-  <div class="figure"><img src="images/ant_page_40_diag_2.png" class="diagram" alt="Page 40 Fallback Diagram" /></div>
+      <p><strong>and $S_{11}$ comes out as</strong></p>
+      <p>$$ S_{11} = \frac{\bar{a} + \bar{b} - \bar{c} - \bar{d}}{\bar{a} + \bar{b} + \bar{c} + \bar{d}} = \frac{1}{k} \left[ \left( \sqrt{\frac{Z_{c3}}{Z_{c1}}} - \sqrt{\frac{Z_{c1}}{Z_{c3}}} \right) \cos k_z l + j \left( \frac{Z_{c2}}{\sqrt{Z_{c1} Z_{c3}}} - \frac{\sqrt{Z_{c1} Z_{c3}}}{Z_{c2}} \right) \sin k_z l \right] \qquad (k \ne 0) $$</p>
+      <p>$$ \left\{ \begin{aligned} &Z_{c1} = Z_{c2} = Z_{c3}: && S_{11} = 0 && \text{a uniform line} \\[4pt] &Z_{c1} = Z_{c3},\; l = \tfrac{\lambda}{2}: && S_{11} = 0 && \text{a half-wave impedance transformer} \\[4pt] &Z_{c2} = \sqrt{Z_{c1} Z_{c3}},\; l = \tfrac{\lambda}{4}: && S_{11} = 0 && \text{a quarter-wave impedance transformer} \end{aligned} \right. $$</p>
 
+      <p><strong>IV. Antennas.</strong></p>
 
-  <div class="figure"><img src="images/ant_page_40_diag_3.png" class="diagram" alt="Page 40 Fallback Diagram" /></div>
+      <p><strong>1. What the main lobe, the side lobes, the tail lobe, the half-power angle and the null-to-null width of the main lobe mean in a radiation pattern.</strong></p>
+
+      <div class="figure">
+        <svg viewBox="24 6 760 230" xmlns="http://www.w3.org/2000/svg" role="img"
+             aria-label="The same antenna pattern drawn twice: on the left the power pattern F n, whose half power points sit at the 0.5 level, and on the right the field pattern f n, whose half power points sit at 0.707. Each shows the main lobe about theta equals zero, the first nulls at plus and minus theta zero, side lobes beyond them and a tail lobe at the back"
+             style="max-width:100%; height:auto; color:inherit;">
+          <defs>
+            <marker id="p40a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1a1a1a"/></marker>
+            <marker id="p40b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#555"/></marker>
+          </defs>
+          <g stroke="#1a1a1a" stroke-width="1.5" fill="none">
+            <path d="M56.0,171.2 L62.8,171.8 L77.3,175.2 L84.2,176.0 L88.2,175.8 L92.7,175.1 L108.8,169.7 L115.6,168.5 L119.6,168.7 L123.7,169.5 L137.0,174.8 L141.4,175.9 L143.8,176.0 L146.2,175.5 L150.7,173.1 L154.3,169.3 L157.5,164.4 L160.7,158.0 L164.3,149.1 L170.4,131.1 L183.7,86.3 L189.7,69.7 L192.5,63.9 L195.4,59.5 L198.2,56.9 L201.0,56.0 L203.8,56.9 L206.6,59.5 L209.5,63.9 L212.3,69.7 L218.3,86.3 L231.6,131.1 L237.7,149.1 L241.3,158.0 L244.5,164.4 L247.7,169.3 L251.3,173.1 L255.8,175.5 L258.2,176.0 L260.6,175.9 L265.0,174.8 L278.3,169.5 L282.4,168.7 L286.4,168.5 L293.2,169.7 L309.3,175.1 L313.8,175.8 L317.8,176.0 L324.7,175.2 L339.2,171.8 L346.0,171.2" />
+          </g>
+          <g stroke="#1a1a1a" stroke-width="1.4" fill="none" marker-end="url(#p40a)">
+            <path d="M44.0,176.0 L362.0,176.0" />
+            <path d="M201.0,182.0 L201.0,32.0" />
+          </g>
+          <g stroke="#555" stroke-width="1" fill="none" stroke-dasharray="4 4">
+            <path d="M174.9,116.0 L227.1,116.0" />
+            <path d="M174.9,116.0 L174.9,176.0" />
+            <path d="M227.1,116.0 L227.1,176.0" />
+          </g>
+          <text x="168.9" y="120.0" font-family="Georgia, serif" font-size="10.5" text-anchor="end" fill="#555">0.5</text>
+          <text x="194.0" y="60.0" font-family="Georgia, serif" font-size="10.5" text-anchor="end" fill="#555">1</text>
+          <g stroke="#bbb" stroke-width="0.9" fill="none">
+            <path d="M196.0,56.0 L206.0,56.0" />
+          </g>
+          <g stroke="#bbb" stroke-width="0.9" fill="none"><path d="M143.0,172.0 L143.0,180.0" /></g>
+          <g stroke="#bbb" stroke-width="0.9" fill="none"><path d="M259.0,172.0 L259.0,180.0" /></g>
+          <text x="201.0" y="26.0" font-family="Georgia, serif" font-style="italic" font-size="12.5" text-anchor="middle" fill="#1a1a1a">F<tspan baseline-shift="sub" font-size="9">n</tspan>(&#952;, &#966;)</text>
+          <text x="368.0" y="181.0" font-family="Georgia, serif" font-style="italic" font-size="13" text-anchor="start" fill="#1a1a1a">&#952;</text>
+          <text x="174.9" y="191.0" font-family="Georgia, serif" font-style="italic" font-size="10.5" text-anchor="middle" fill="#555">&#8722;&#952;<tspan baseline-shift="sub" font-size="8">0.5</tspan></text>
+          <text x="143.0" y="206.0" font-family="Georgia, serif" font-style="italic" font-size="10.5" text-anchor="middle" fill="#555">&#8722;&#952;<tspan baseline-shift="sub" font-size="8">0</tspan></text>
+          <text x="56.0" y="191.0" font-family="Georgia, serif" font-style="italic" font-size="10.5" text-anchor="middle" fill="#555">&#8722;&#960;</text>
+          <text x="227.1" y="191.0" font-family="Georgia, serif" font-style="italic" font-size="10.5" text-anchor="middle" fill="#555">&#952;<tspan baseline-shift="sub" font-size="8">0.5</tspan></text>
+          <text x="259.0" y="206.0" font-family="Georgia, serif" font-style="italic" font-size="10.5" text-anchor="middle" fill="#555">&#952;<tspan baseline-shift="sub" font-size="8">0</tspan></text>
+          <text x="346.0" y="191.0" font-family="Georgia, serif" font-style="italic" font-size="10.5" text-anchor="middle" fill="#555">&#960;</text>
+          <text x="201.0" y="191.0" font-family="Georgia, serif" font-style="italic" font-size="10.5" text-anchor="middle" fill="#555">0</text>
+          <g stroke="#1a1a1a" stroke-width="1.5" fill="none">
+            <path d="M436.0,152.0 L439.2,152.4 L442.4,153.4 L445.7,155.1 L449.3,157.8 L456.1,164.6 L465.0,176.0 L477.1,159.8 L481.1,155.2 L485.1,151.3 L489.2,148.4 L492.8,146.7 L496.4,146.0 L500.0,146.4 L502.9,147.6 L505.7,149.4 L511.3,155.3 L517.0,163.9 L523.0,176.0 L531.9,154.2 L551.6,99.4 L560.5,78.5 L565.7,68.8 L570.9,61.6 L573.8,58.9 L576.2,57.3 L578.6,56.3 L581.0,56.0 L583.4,56.3 L585.8,57.3 L588.2,58.9 L591.1,61.6 L596.3,68.8 L601.5,78.5 L610.4,99.4 L630.1,154.2 L639.0,176.0 L645.0,163.9 L650.7,155.3 L656.3,149.4 L659.1,147.6 L662.0,146.4 L665.6,146.0 L669.2,146.7 L672.8,148.4 L676.9,151.3 L680.9,155.2 L684.9,159.8 L697.0,176.0 L705.9,164.6 L712.7,157.8 L716.3,155.1 L719.6,153.4 L722.8,152.4 L726.0,152.0" />
+          </g>
+          <g stroke="#1a1a1a" stroke-width="1.4" fill="none" marker-end="url(#p40a)">
+            <path d="M424.0,176.0 L742.0,176.0" />
+            <path d="M581.0,182.0 L581.0,32.0" />
+          </g>
+          <g stroke="#555" stroke-width="1" fill="none" stroke-dasharray="4 4">
+            <path d="M545.5,91.1 L616.5,91.1" />
+            <path d="M545.5,91.1 L545.5,176.0" />
+            <path d="M616.5,91.1 L616.5,176.0" />
+          </g>
+          <text x="539.5" y="95.1" font-family="Georgia, serif" font-size="10.5" text-anchor="end" fill="#555">0.707</text>
+          <text x="574.0" y="60.0" font-family="Georgia, serif" font-size="10.5" text-anchor="end" fill="#555">1</text>
+          <g stroke="#bbb" stroke-width="0.9" fill="none">
+            <path d="M576.0,56.0 L586.0,56.0" />
+          </g>
+          <g stroke="#bbb" stroke-width="0.9" fill="none"><path d="M523.0,172.0 L523.0,180.0" /></g>
+          <g stroke="#bbb" stroke-width="0.9" fill="none"><path d="M639.0,172.0 L639.0,180.0" /></g>
+          <text x="581.0" y="26.0" font-family="Georgia, serif" font-style="italic" font-size="12.5" text-anchor="middle" fill="#1a1a1a">f<tspan baseline-shift="sub" font-size="9">n</tspan>(&#952;, &#966;)</text>
+          <text x="748.0" y="181.0" font-family="Georgia, serif" font-style="italic" font-size="13" text-anchor="start" fill="#1a1a1a">&#952;</text>
+          <text x="545.5" y="191.0" font-family="Georgia, serif" font-style="italic" font-size="10.5" text-anchor="middle" fill="#555">&#8722;&#952;<tspan baseline-shift="sub" font-size="8">0.5</tspan></text>
+          <text x="523.0" y="206.0" font-family="Georgia, serif" font-style="italic" font-size="10.5" text-anchor="middle" fill="#555">&#8722;&#952;<tspan baseline-shift="sub" font-size="8">0</tspan></text>
+          <text x="436.0" y="191.0" font-family="Georgia, serif" font-style="italic" font-size="10.5" text-anchor="middle" fill="#555">&#8722;&#960;</text>
+          <text x="616.5" y="191.0" font-family="Georgia, serif" font-style="italic" font-size="10.5" text-anchor="middle" fill="#555">&#952;<tspan baseline-shift="sub" font-size="8">0.5</tspan></text>
+          <text x="639.0" y="206.0" font-family="Georgia, serif" font-style="italic" font-size="10.5" text-anchor="middle" fill="#555">&#952;<tspan baseline-shift="sub" font-size="8">0</tspan></text>
+          <text x="726.0" y="191.0" font-family="Georgia, serif" font-style="italic" font-size="10.5" text-anchor="middle" fill="#555">&#960;</text>
+          <text x="581.0" y="191.0" font-family="Georgia, serif" font-style="italic" font-size="10.5" text-anchor="middle" fill="#555">0</text>
+          <g stroke="#999" stroke-width="0.9" fill="none">
+            <path d="M597.2,80.0 L615.6,64.0" />
+            <path d="M668.7,144.0 L668.7,122.0" />
+            <path d="M717.2,150.0 L714.8,132.0" />
+          </g>
+          <text x="617.0" y="62.0" font-family="Georgia, serif" font-size="11" text-anchor="start" fill="#555">main lobe</text>
+          <text x="668.7" y="118.0" font-family="Georgia, serif" font-size="11" text-anchor="middle" fill="#555">side lobe</text>
+          <text x="717.2" y="128.0" font-family="Georgia, serif" font-size="11" text-anchor="middle" fill="#555">tail lobe</text>
+        </svg>
+        <div class="caption">The same pattern as power, $F_n$, and as field, $f_n$. The half-power points are where the power falls to $0.5$ and the field to $0.707$; $2\theta_{0.5}$ is the half-power beamwidth and $2\theta_0$ the width from null to null.</div>
+      </div>
+
+      <p><strong>2. The definitions of the directivity $D$ and the gain $G$, and how they differ.</strong></p>
+      <p>$$ \text{directivity:} \quad D_0(\theta, \varphi) = \left. \frac{S_{r,\max}(\theta, \varphi)}{P_r / 4\pi r^{2}} \right|_{P_r \text{ the same}} \qquad\qquad \text{gain:} \quad G_0(\theta, \varphi) = \left. \frac{S_{r,\max}(\theta, \varphi)}{P_r / 4\pi r^{2}} \right|_{P_{in} \text{ the same}} $$</p>
+      <p style="font-size:0.9rem; color:var(--text-light);">The two fractions are written the same way on purpose: what changes is the condition hung on the bar. For $D$ the isotropic reference is made to <em>radiate</em> the same power as the antenna; for $G$ it is <em>fed</em> the same power, and being lossless it radiates all of it, so its denominator is $P_{in}/4\pi r^{2}$.</p>
+
+      <div class="figure">
+        <svg viewBox="28 36 680 170" xmlns="http://www.w3.org/2000/svg" role="img"
+             aria-label="Directivity against gain: for the directivity the antenna and the isotropic reference are made to radiate the same power, for the gain they are fed the same power, and since a real antenna radiates less than it is fed its gain falls short of its directivity"
+             style="max-width:100%; height:auto; color:inherit;">
+          <defs>
+            <marker id="p40a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1a1a1a"/></marker>
+            <marker id="p40b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#555"/></marker>
+          </defs>
+          <g stroke="#1a1a1a" stroke-width="1.5" fill="none">
+            <path d="M70.0,70.0 L156.0,70.0" />
+            <path d="M70.0,140.0 L150.0,140.0" />
+          </g>
+            <circle cx="60.0" cy="70.0" r="9" fill="#fff" stroke="#1a1a1a" stroke-width="1.4" />
+            <path d="M55.0,70.0 q 2.5,-4 5,0 q 2.5,4 5,0" fill="none" stroke="#1a1a1a" stroke-width="1.2" />
+            <path d="M160.0,57.0 L160.0,83.0 M159.0,70.0 L159.0,70.0" stroke="#1a1a1a" stroke-width="1.8" fill="none" />
+            <circle cx="60.0" cy="140.0" r="9" fill="#fff" stroke="#1a1a1a" stroke-width="1.4" />
+            <path d="M55.0,140.0 q 2.5,-4 5,0 q 2.5,4 5,0" fill="none" stroke="#1a1a1a" stroke-width="1.2" />
+            <circle cx="164.0" cy="140.0" r="6" fill="#f4f6f9" stroke="#1a1a1a" stroke-width="1.4" />
+            <g stroke="#1a1a1a" stroke-width="1" fill="none" opacity="0.8">
+              <path d="M172.0,140.0 L178.0,140.0" />
+              <path d="M169.7,145.7 L173.9,149.9" />
+              <path d="M164.0,148.0 L164.0,154.0" />
+              <path d="M158.3,145.7 L154.1,149.9" />
+              <path d="M156.0,140.0 L150.0,140.0" />
+              <path d="M158.3,134.3 L154.1,130.1" />
+              <path d="M164.0,132.0 L164.0,126.0" />
+              <path d="M169.7,134.3 L173.9,130.1" />
+            </g>
+          <text x="60.0" y="54.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="middle" fill="#1a1a1a">P<tspan baseline-shift="sub" font-size="9">in</tspan></text>
+          <text x="60.0" y="124.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="middle" fill="#1a1a1a">P<tspan baseline-shift="sub" font-size="9">in</tspan>&#8242;</text>
+          <text x="176.0" y="62.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="start" fill="#1a1a1a">P<tspan baseline-shift="sub" font-size="9">r</tspan></text>
+          <text x="182.0" y="144.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="start" fill="#1a1a1a">P<tspan baseline-shift="sub" font-size="9">r</tspan></text>
+          <g stroke="#1a1a1a" stroke-width="1.5" fill="none">
+            <path d="M430.0,70.0 L516.0,70.0" />
+            <path d="M430.0,140.0 L510.0,140.0" />
+          </g>
+            <circle cx="420.0" cy="70.0" r="9" fill="#fff" stroke="#1a1a1a" stroke-width="1.4" />
+            <path d="M415.0,70.0 q 2.5,-4 5,0 q 2.5,4 5,0" fill="none" stroke="#1a1a1a" stroke-width="1.2" />
+            <path d="M520.0,57.0 L520.0,83.0 M519.0,70.0 L519.0,70.0" stroke="#1a1a1a" stroke-width="1.8" fill="none" />
+            <circle cx="420.0" cy="140.0" r="9" fill="#fff" stroke="#1a1a1a" stroke-width="1.4" />
+            <path d="M415.0,140.0 q 2.5,-4 5,0 q 2.5,4 5,0" fill="none" stroke="#1a1a1a" stroke-width="1.2" />
+            <circle cx="524.0" cy="140.0" r="6" fill="#f4f6f9" stroke="#1a1a1a" stroke-width="1.4" />
+            <g stroke="#1a1a1a" stroke-width="1" fill="none" opacity="0.8">
+              <path d="M532.0,140.0 L538.0,140.0" />
+              <path d="M529.7,145.7 L533.9,149.9" />
+              <path d="M524.0,148.0 L524.0,154.0" />
+              <path d="M518.3,145.7 L514.1,149.9" />
+              <path d="M516.0,140.0 L510.0,140.0" />
+              <path d="M518.3,134.3 L514.1,130.1" />
+              <path d="M524.0,132.0 L524.0,126.0" />
+              <path d="M529.7,134.3 L533.9,130.1" />
+            </g>
+          <text x="420.0" y="54.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="middle" fill="#1a1a1a">P<tspan baseline-shift="sub" font-size="9">in</tspan></text>
+          <text x="420.0" y="124.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="middle" fill="#1a1a1a">P<tspan baseline-shift="sub" font-size="9">in</tspan></text>
+          <text x="536.0" y="62.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="start" fill="#1a1a1a">P<tspan baseline-shift="sub" font-size="9">r</tspan> &lt; P<tspan baseline-shift="sub" font-size="9">in</tspan></text>
+          <text x="542.0" y="144.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="start" fill="#1a1a1a">P<tspan baseline-shift="sub" font-size="9">r</tspan> = P<tspan baseline-shift="sub" font-size="9">in</tspan></text>
+          <text x="160.0" y="186.0" font-family="Georgia, serif" font-size="11.5" text-anchor="middle" fill="#555">directivity: both radiate the same P<tspan baseline-shift="sub" font-size="9">r</tspan></text>
+          <text x="520.0" y="186.0" font-family="Georgia, serif" font-size="11.5" text-anchor="middle" fill="#555">gain: both are fed the same P<tspan baseline-shift="sub" font-size="9">in</tspan></text>
+        </svg>
+        <div class="caption">On the left the antenna and the isotropic reference radiate the same $P_r$; on the right they are fed the same $P_{in}$, and the real antenna radiates less than it swallows.</div>
+      </div>
+
+      <p>$$ \text{an ideal lossless antenna:} \quad \boxed{G_0 = D_0} \qquad\qquad \text{a real antenna:} \quad \boxed{G_0 < D_0} $$</p>
+
+      <p><strong>3. What is meant by the polarisation of an antenna, by polarisation matching and by orthogonal polarisation.</strong></p>
+      <p>Polarisation is taken in the direction of maximum gain:</p>
+      <p>$$ \left\{ \begin{aligned} &\textbf{linear:} && \text{parallel } (\vec{E} \text{ parallel to the plane of the receiving aperture}), \\ & && \text{perpendicular (at right angles to the parallel one)} \\[4pt] &\textbf{circular:} && \text{right-hand (a right-handed screw), left-hand (a left-handed screw)} \\[4pt] &\textbf{elliptical:} && \text{the sum of two counter-rotating circular waves of unequal amplitude} \end{aligned} \right. $$</p>
 
   </div>
   <hr />
