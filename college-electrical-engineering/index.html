@@ -6207,9 +6207,31 @@
     
   <div class="page" id="ant-page-7">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 7</div>
-  <p>The page contains a detailed mathematical analysis of antenna radiation patterns and impedance calculations. It discusses the far-field radiation pattern of a dipole antenna and the radiation resistance of a half-wave dipole antenna. The formulas include expressions for the electric field, magnetic field, and radiation resistance. The text also mentions the concept of a two-element array and its radiation pattern. The page is filled with complex mathematical derivations and equations, including integrals and trigonometric functions. The bottom part of the page discusses the radiation resistance of a dipole antenna and the input impedance of a two-element array. The formulas are written in a structured format, with each step clearly delineated. The page is a comprehensive study of antenna theory, focusing on the radiation pattern and impedance of various antenna configurations.</p>
+    <p><strong>IV.</strong> &mdash; left out.</p>
 
-  <div class="figure"><img src="images/ant_page_7_diag_1.png" class="diagram" alt="Page 7 Fallback Diagram" /></div>
+    <p><strong>V. Dipole antennas.</strong></p>
+    <p><strong>1. The symmetric dipole.</strong></p>
+    <div class="figure"><img src="images/ant_page_7_diag_1.png" class="diagram" alt="A thin dipole along the z axis with an element dz-prime, the angle theta and the distance r-zero to the far field point" /><div class="caption">An element $dz'$ of the wire, with $r_0$ measured from the centre and $\theta$ from the axis.</div></div>
+    <p>Starting from the field of the electric dipole, in the far zone:</p>
+    <p>$$ \begin{aligned} dE_\theta &\approx j\eta\, \frac{k I(z')\, e^{-jkr}}{4\pi r} \sin\theta\, dz' \\[4pt] &\approx j\eta\, \frac{k I(z')\, e^{-jk(r_0 - z' \cos\theta)}}{4\pi r_0} \sin\theta\, dz' \end{aligned} $$</p>
+    <p>Taking the current along the wire to be</p>
+    <p>$$ I(z') \approx \left\{ \begin{aligned} &I_0 \sin \left[ k \left( \tfrac{l}{2} - z' \right) \right] && \tfrac{l}{2} \ge z' \ge 0 \\ &I_0 \sin \left[ k \left( \tfrac{l}{2} + z' \right) \right] && 0 \ge z' \ge -\tfrac{l}{2} \end{aligned} \right. $$</p>
+    <p>gives</p>
+    <p>$$ \begin{aligned} E_\theta &= j\eta\, \frac{k e^{-jkr_0}}{4\pi r_0} \sin\theta\, I_0 \int_{-l/2}^{0} \sin \left[ k \left( \tfrac{l}{2} + z' \right) \right] e^{jkz' \cos\theta}\, dz' \\[4pt] &\quad + j\eta\, \frac{k e^{-jkr_0}}{4\pi r_0} \sin\theta\, I_0 \int_{0}^{l/2} \sin \left[ k \left( \tfrac{l}{2} - z' \right) \right] e^{jkz' \cos\theta}\, dz' \\[6pt] &= j\eta\, \frac{I_0 e^{-jkr_0}}{2\pi r_0} \left[ \frac{\cos \left( \frac{kl}{2} \cos\theta \right) - \cos \frac{kl}{2}}{\sin\theta} \right] \end{aligned} $$</p>
+    <p>$$ H_\varphi = \frac{E_\theta}{\eta} $$</p>
+    <p>and the pattern is</p>
+    <p>$$ F_n(\theta, \varphi) = \frac{\cos \left( \frac{kl}{2} \cos\theta \right) - \cos \frac{kl}{2}}{\sin\theta} $$</p>
+    <p><strong>The half-wave dipole,</strong> $l = \dfrac{\lambda}{2}$:</p>
+    <p>$$ \left\{ \begin{aligned} E_\theta &= j\eta\, \frac{I_0 e^{-jkr_0}}{2\pi r_0} \left[ \frac{\cos \left( \frac{\pi}{2} \cos\theta \right)}{\sin\theta} \right] \\[4pt] H_\varphi &= j\, \frac{I_0 e^{-jkr_0}}{2\pi r_0} \left[ \frac{\cos \left( \frac{\pi}{2} \cos\theta \right)}{\sin\theta} \right] \\[4pt] F_n(\theta, \varphi) &= \frac{\cos \left( \frac{\pi}{2} \cos\theta \right)}{\sin\theta} \quad \left( \theta = \tfrac{\pi}{2} \Rightarrow 1 \right) \\[4pt] S_r &= \frac{1}{2\eta} |E_\theta|^{2} = \frac{2\eta I_0^{2}}{(4\pi r_0)^{2}} \left[ \frac{\cos \left( \frac{\pi}{2} \cos\theta \right)}{\sin\theta} \right]^{2} \\[4pt] P_{rad} &= \int_{4\pi} S_r\, r_0^{2}\, d\Omega = 0.609\, \frac{\eta I_0^{2}}{2\pi} \\[4pt] R_{rad} &= \frac{P}{I_0^{2}/2} = \frac{0.609\, \eta}{\pi} \approx 73\,\Omega \\[4pt] Z_{in} &\approx R_{rad} = 73\,\Omega \end{aligned} \right. $$</p>
+
+    <p><strong>2. The folded dipole.</strong></p>
+    <p>Its directivity is the same as the half-wave dipole's. $Z = 4 Z_{\text{half}} = 292\,\Omega$, which matches a $300\,\Omega$ twin line easily.</p>
+    <p>$$ R_{rad} \approx 2 Z_{\text{half}} = 146\,\Omega $$</p>
+    <p style="font-size:0.9rem; color:var(--text-light);">The two lines do not agree: the line above puts the folded dipole at four times the half-wave dipole, $292\,\Omega$, which is the usual result; this one puts it at twice.</p>
+
+    <p><strong>VI. Array antennas.</strong></p>
+    <p><strong>1. The two-element array.</strong></p>
+    <p>$$ E_\theta = E_{\theta 1} + E_{\theta 2} = j\, \frac{\eta k I l}{4\pi} \left[ \frac{e^{-j \left( k r_1 - \frac{\xi}{2} \right)}}{r_1} \sin\theta_1 + \frac{e^{-j \left( k r_2 + \frac{\xi}{2} \right)}}{r_2} \sin\theta_2 \right] $$</p>
 
   </div>
   <hr />
