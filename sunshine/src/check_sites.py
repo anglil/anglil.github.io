@@ -156,12 +156,80 @@ def main():
             print(f"    {name:16s} should be {'in ' if want else 'out'} "
                   f" S30={d.get('S30', float('nan')):+.2f}"
                   f"  night min {d.get('wqn30', float('nan')):.1f}")
+    score_drawn_line(fine)
     fine = {"sites": fine}
     moved = [n for n, d in fine["sites"].items()
              if d.get("snapped_km", 0) > 0.0]
     if moved:
         print(f"\n  {len(moved)} site(s) snapped to the nearest land cell: "
               + ", ".join(f"{n} {fine['sites'][n]['snapped_km']}km" for n in sorted(moved)))
+
+
+def score_drawn_line(fine_sites):
+    """Score the polygon the map actually draws, not the per-site probe.
+
+    These are different questions and they gave different answers: the probe
+    asks whether a site's own 30-arc-second cell passes, while the line is
+    contoured where half of a 0.25 deg cell's LAND passes. A narrow valley
+    floor can clear the rule while its cell stays far below half, so the
+    site tally read 90/91 with Medellin "in" for a release while the line
+    on screen ran outside the city. Nothing compared the two, so the page
+    claimed a site the map excluded. This compares them.
+    """
+    import base64, gzip, json
+    sun = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    path = os.path.join(sun, "coconut_boundary_v12.geojson.gz.b64")
+    if not os.path.exists(path):
+        print("\n  (no boundary file on disk; skipping the drawn-line score)")
+        return 0
+    gj = json.loads(gzip.decompress(base64.b64decode(open(path).read())).decode())
+    byname = {f["properties"].get("name"): f for f in gj["features"]}
+
+    def rings(f):
+        g = f["geometry"]
+        return g["coordinates"] if g["type"] == "MultiLineString" else [g["coordinates"]]
+
+    def crosses(x, y, ring):
+        c = False
+        n = len(ring)
+        for a in range(n):
+            x1, y1 = ring[a][:2]
+            x2, y2 = ring[(a + 1) % n][:2]
+            if ((y1 > y) != (y2 > y)) and (x < (x2 - x1) * (y - y1) / ((y2 - y1) or 1e-18) + x1):
+                c = not c
+        return c
+
+    outer = rings(byname["boundary_S0"])
+    pock = rings(byname.get("boundary_S0_pockets", byname["boundary_S0"])) \
+        if "boundary_S0_pockets" in byname else []
+    truth = {n: True for n, _, _ in COCONUT}
+    truth.update({n: False for n, _, _ in NON_COCONUT})
+    split, wrong = [], []
+    for name, d in fine_sites.items():
+        want = truth.get(name)
+        if want is None:
+            continue
+        x, y = d["lon"], d["lat"]
+        inside = (sum(crosses(x, y, r) for r in outer) % 2 == 1) and \
+                 (sum(crosses(x, y, r) for r in pock) % 2 == 0)
+        if inside != want:
+            wrong.append((name, want, inside, d.get("got")))
+        if inside != bool(d.get("got")):
+            split.append((name, bool(d.get("got")), inside))
+    n = len(wrong)
+    print(f"\nDrawn line (point-in-polygon against the published boundary)")
+    print(f"  overall      {len(truth) - n}/{len(truth)}")
+    for name, want, got, probe in sorted(wrong):
+        print(f"    {name:16s} should be {'in ' if want else 'out'} "
+              f" line says {'in ' if got else 'out'}"
+              f"  probe says {'in' if probe else 'out'}")
+    if split:
+        print(f"\n  {len(split)} site(s) where the line and the per-site probe disagree:")
+        for name, probe, line in sorted(split):
+            print(f"    {name:16s} probe {'in ' if probe else 'out'} "
+                  f" line {'in ' if line else 'out'}"
+                  f"   (the page must not claim the probe's verdict for the map)")
+    return n
 
 
 if __name__ == "__main__":

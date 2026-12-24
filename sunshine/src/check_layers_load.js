@@ -282,6 +282,48 @@ catch (e) { console.error('top level threw:', e.constructor.name + ':', e.messag
       console.error(`page CRIT has ${k} but the boundary file does not; the line may not use it`); bad++;
     }
   }
+  // The hover readout runs on no code path either check above takes, so a
+  // name that is never declared there, or a threshold left behind when the
+  // rule moved, ships unseen: i/j were once undefined in it, and it kept
+  // printing "L3-18, WQn-16.2" for a release after both floors moved. Drive
+  // it directly and audit every number it puts on screen.
+  {
+    let html = '';
+    byId.readout = new Proxy(any('el'), {
+      get(t, k) { return k === 'innerHTML' ? html : t[k]; },
+      set(t, k, v) { if (k === 'innerHTML') html = String(v); return true; },
+    });
+    const showTempIn = (lat, lon) =>
+      vm.runInContext(`showTemp(${lat},${lon})`, sandbox, { timeout: 5000 });
+    const probes = [[23.35, 116.68, 'Shantou'], [25.04, 121.56, 'Taipei'],
+                    [6.24, -75.58, 'Medellin'], [40.0, -40.0, 'open ocean']];
+    for (const [lat, lon, nm] of probes) {
+      html = '';
+      try { showTempIn(lat, lon); }
+      catch (e) { console.error(`hover readout threw at ${nm}: ${e.constructor.name}: ${e.message}`); bad++; continue; }
+      if (!html) { console.error(`hover readout wrote nothing at ${nm}`); bad++; continue; }
+      if (/undefined|NaN/.test(html)) {
+        console.error(`hover readout prints undefined/NaN at ${nm}`); bad++;
+      }
+      // Every ">= n C" floor it shows must be one the rule actually applies:
+      // l1, l3 and wqn verbatim, or the coldest-month floor after the slide.
+      const exact = new Set([pageThr.L1, pageThr.L3, pageThr.WQN]);
+      for (const m of html.matchAll(/≥\s*\+?(\d+(?:\.\d+)?)\s*°C/g)) {
+        const n = parseFloat(m[1]);
+        if (exact.has(n)) continue;
+        if (n <= pageThr.L2 + 1e-9 && n >= pageThr.L2 - 1.5) continue; // slid L2 floor
+        console.error(`hover readout at ${nm} shows a ≥ ${n} °C floor that is in no CRIT entry`); bad++;
+      }
+      // the summary line restates the rule; it must not name a stale floor
+      for (const m of html.matchAll(/(L1|L3|WQn)−(\d+(?:\.\d+)?)/g)) {
+        const want = { L1: pageThr.L1, L3: pageThr.L3, WQn: pageThr.WQN }[m[1]];
+        if (Math.abs(parseFloat(m[2]) - want) > 1e-9) {
+          console.error(`hover readout at ${nm} restates ${m[1]}−${m[2]}, but CRIT says ${want}`); bad++;
+        }
+      }
+    }
+  }
+
   if (st.oceanLand !== 0) {
     console.error(`mid-Atlantic land mask ${st.oceanLand}, expected 0; the ` +
                   `warmest-quarter criterion would bind over open water again`); bad++;
