@@ -6982,50 +6982,31 @@
     
   <div class="page" id="ant-page-32">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 32</div>
-  <h3>Waveguides</h3>
-  <h3># 1. Solution Methods for Waveguides, Cylindrical Waveguides, and Coaxial Cables</h3>
-  <p><strong>Circular Waveguide:</strong>
-- TE mode:
-  $$\left\{\begin{array}{l}
-  \nabla^2 H_z(x, y) + k_0^2 H_z(x, y) = 0 \\
-  \left.\frac{\partial H_z}{\partial n}\right|_{z=0} = 0
-  \end{array}\right.$$
-  $$\eta_{TE} = \frac{\omega \mu}{k_0^2}$$</p>
-  <p>- TM mode:
-  $$\left\{\begin{array}{l}
-  \nabla^2 E_z(x, y) + k_0^2 E_z(x, y) = 0 \\
-  \left.\frac{\partial E_z}{\partial n}\right|_{z=0} = 0
-  \end{array}\right.$$
-  $$\eta_{TM} = \frac{k_0^2}{\omega \mu}$$</p>
-  <p><strong>Rectangular TE mode:</strong>
-  $$\left\{\begin{array}{l}
-  \frac{\partial^2}{\partial x^2} H_z + \frac{\partial^2}{\partial y^2} H_z + k_0^2 H_z = 0 \\
-  \left.\frac{\partial H_z}{\partial x}\right|_{x=0, a} = 0, \left.\frac{\partial H_z}{\partial y}\right|_{y=0, b} = 0
-  \end{array}\right.$$
-  $$\therefore H_z(x, y) = H_{mn} \cos\left(\frac{m\pi}{a} x\right) \cos\left(\frac{n\pi}{b} y\right)$$
-  $$H_x(x, y) = \frac{j k_0}{k_0^2} \left(\frac{m\pi}{a}\right) H_{mn} \sin\left(\frac{m\pi}{a} x\right) \cos\left(\frac{n\pi}{b} y\right)$$
-  $$H_y(x, y) = \frac{j k_0}{k_0^2} \left(\frac{n\pi}{b}\right) H_{mn} \cos\left(\frac{m\pi}{a} x\right) \sin\left(\frac{n\pi}{b} y\right)$$
-  $$E_x(x, y) = \eta_{TE} H_y(x, y)$$
-  $$E_y(x, y) = -\eta_{TE} H_x(x, y)$$</p>
-  <p><strong>Rectangular TM mode:</strong>
-  $$\left\{\begin{array}{l}
-  \frac{\partial^2}{\partial x^2} E_z + \frac{\partial^2}{\partial y^2} E_z + k_0^2 E_z = 0 \\
-  \left.\frac{\partial E_z}{\partial x}\right|_{x=0, a} = 0, \left.\frac{\partial E_z}{\partial y}\right|_{y=0, b} = 0
-  \end{array}\right.$$
-  $$\therefore E_z(x, y) = E_{mn} \sin\left(\frac{m\pi}{a} x\right) \sin\left(\frac{n\pi}{b} y\right)$$
-  $$E_x(x, y) = -\frac{j k_0}{k_0^2} \left(\frac{m\pi}{a}\right) E_{mn} \cos\left(\frac{m\pi}{a} x\right) \sin\left(\frac{n\pi}{b} y\right)$$
-  $$E_y(x, y) = -\frac{j k_0}{k_0^2} \left(\frac{n\pi}{b}\right) E_{mn} \sin\left(\frac{m\pi}{a} x\right) \cos\left(\frac{n\pi}{b} y\right)$$
-  $$H_x(x, y) = -\frac{1}{\eta_{TM}} E_y(x, y)$$
-  $$H_y(x, y) = \frac{1}{\eta_{TM}} E_x(x, y)$$</p>
-  <p><strong>Circular TE mode:</strong>
-  $$\left\{\begin{array}{l}
-  \frac{1}{r} \frac{\partial}{\partial r} \left(r \frac{\partial H_z}{\partial r}\right) + \frac{1}{r^2} \frac{\partial^2 H_z}{\partial \varphi^2} + k_0^2 H_z = 0
-  \end{array}\right.$$
-  $$H_z(r, \varphi) = H_{mn} J_n(k_0 r) \cos(n\varphi)$$
-  $$H_r(r, \varphi) = -\frac{j k_0 n}{k_0^2 r} H_{mn} J_n'(k_0 r) \cos(n\varphi)$$
-  $$H_\varphi(r, \varphi) = \frac{j k_0 n}{k_0^2 r} H_{mn} J_n(k_0 r) \sin(n\varphi)$$
-  $$E_r(r, \varphi) = \eta_{TE} H_\varphi(r, \varphi)$$
-  $$E_\varphi(r, \varphi) = -\eta_{TE} H_r(r, \varphi)$$</p>
+    <p><strong>II. Waveguides.</strong></p>
+    <p>$$ \text{the scalar wave equation} \;\xrightarrow{\;\text{boundary conditions}\;}\; \text{the longitudinal component} \;\xrightarrow{\;\text{longitudinal--transverse relations}\;}\; \text{the transverse components} $$</p>
+
+    <p><strong>1. Know how the field patterns are found in a rectangular guide, a circular guide and a coaxial line.</strong></p>
+    <p><strong>Rectangular and circular:</strong></p>
+    <p>$$ \text{TE:} \;\; \left\{ \begin{aligned} &\nabla_T^{2} H_z(x,y) + k_c^{2} H_z(x,y) = 0 \\ &\left. \frac{\partial H_z}{\partial n} \right|_{\text{boundary}} = 0 \end{aligned} \right. \qquad \eta_{TE} = \frac{\omega\mu}{k_z} $$</p>
+    <p>$$ \text{TM:} \;\; \left\{ \begin{aligned} &\nabla_T^{2} E_z(x,y) + k_c^{2} E_z(x,y) = 0 \\ &\big. E_z \big|_{\text{boundary}} = 0 \end{aligned} \right. \qquad \eta_{TM} = \frac{k_z}{\omega\varepsilon} $$</p>
+
+    <p><strong>Rectangular, TE:</strong></p>
+    <p>$$ \left\{ \begin{aligned} &\frac{\partial^{2} H_z}{\partial x^{2}} + \frac{\partial^{2} H_z}{\partial y^{2}} + k_c^{2} H_z = 0 \\ &\left. \frac{\partial H_z}{\partial x} \right|_{x = 0,\, a} = 0, \qquad \left. \frac{\partial H_z}{\partial y} \right|_{y = 0,\, b} = 0 \end{aligned} \right. $$</p>
+    <p>$$ \therefore\;\; H_z(x,y) = H_{mn} \cos \frac{m\pi x}{a} \cos \frac{n\pi y}{b} $$</p>
+    <p>and the longitudinal&ndash;transverse relations give</p>
+    <p>$$ \begin{aligned} H_x(x,y) &= \frac{j k_z}{k_c^{2}} \left( \frac{m\pi}{a} \right) H_{mn} \sin \frac{m\pi x}{a} \cos \frac{n\pi y}{b} \\[4pt] H_y(x,y) &= \frac{j k_z}{k_c^{2}} \left( \frac{n\pi}{b} \right) H_{mn} \cos \frac{m\pi x}{a} \sin \frac{n\pi y}{b} \\[4pt] E_x(x,y) &= \eta_{TE}\, H_y(x,y) \\[4pt] E_y(x,y) &= -\eta_{TE}\, H_x(x,y) \end{aligned} $$</p>
+
+    <p><strong>Rectangular, TM:</strong></p>
+    <p>$$ \left\{ \begin{aligned} &\frac{\partial^{2} E_z}{\partial x^{2}} + \frac{\partial^{2} E_z}{\partial y^{2}} + k_c^{2} E_z = 0 \\ &\big. E_z \big|_{x = 0,\, a} = 0, \qquad \big. E_z \big|_{y = 0,\, b} = 0 \end{aligned} \right. $$</p>
+    <p>$$ \therefore\;\; E_z(x,y) = E_{mn} \sin \frac{m\pi x}{a} \sin \frac{n\pi y}{b} $$</p>
+    <p>and again by the longitudinal&ndash;transverse relations,</p>
+    <p>$$ \begin{aligned} E_x(x,y) &= -j \frac{k_z}{k_c^{2}} \left( \frac{m\pi}{a} \right) E_{mn} \cos \frac{m\pi x}{a} \sin \frac{n\pi y}{b} \\[4pt] E_y(x,y) &= -j \frac{k_z}{k_c^{2}} \left( \frac{n\pi}{b} \right) E_{mn} \sin \frac{m\pi x}{a} \cos \frac{n\pi y}{b} \\[4pt] H_x(x,y) &= -\frac{1}{\eta_{TM}}\, E_y(x,y) \\[4pt] H_y(x,y) &= \frac{1}{\eta_{TM}}\, E_x(x,y) \end{aligned} $$</p>
+
+    <p><strong>Circular, TE:</strong></p>
+    <p>$$ \left\{ \begin{aligned} &\frac{1}{r} \frac{\partial}{\partial r} \left( r \frac{\partial H_z}{\partial r} \right) + \frac{1}{r^{2}} \frac{\partial^{2} H_z}{\partial \varphi^{2}} + k_c^{2} H_z = 0 \\ &\left. \frac{\partial H_z}{\partial r} \right|_{r = R} = 0 \end{aligned} \right. $$</p>
+    <p>$$ H_z(r, \varphi) = H_{ni}\, J_n(k_c r) \cos n\varphi $$</p>
+    <p>and by the same relations,</p>
+    <p>$$ \begin{aligned} H_r(r, \varphi) &= -j \frac{k_z}{k_c}\, H_{ni}\, J_n'(k_c r) \cos n\varphi \\[4pt] H_\varphi(r, \varphi) &= j \frac{k_z n}{k_c^{2} r}\, H_{ni}\, J_n(k_c r) \sin n\varphi \\[4pt] E_r(r, \varphi) &= \eta_{TE}\, H_\varphi(r, \varphi) \\[4pt] E_\varphi(r, \varphi) &= -\eta_{TE}\, H_r(r, \varphi) \end{aligned} $$</p>
   </div>
   <hr />
 
