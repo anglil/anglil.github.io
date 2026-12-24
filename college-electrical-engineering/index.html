@@ -6700,29 +6700,32 @@
     
   <div class="page" id="ant-page-24">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 24</div>
-  <p><strong>1. Basic Parameters:</strong></p>
-  <p>- <strong>Radiation Pattern:</strong> Far field region has E and H components. The power density:
-  $$ S = \frac{1}{2} (\vec{E} \times \vec{H}^*) = \frac{1}{r} \frac{1}{2\eta} (|E_{\theta}|^2 + |E_{\phi}|^2) $$
-  $$ E_{\theta} = \frac{f_{\theta}(\theta, \phi)}{r} e^{-jkr}, E_{\phi} = \frac{f_{\phi}(\theta, \phi)}{r} e^{-jkr}, \vec{H} = \frac{1}{r} \hat{\phi} \times \vec{E} $$
-  $$ \therefore S = \frac{1}{2\eta r^2} (|f_{\theta}(\theta, \phi)|^2 + |f_{\phi}(\theta, \phi)|^2) $$
-  $$ F(\theta, \phi) \triangleq r^2 S = \frac{1}{2\eta} (|f_{\theta}(\theta, \phi)|^2 + |f_{\phi}(\theta, \phi)|^2) $$
-  $$ F_{\mathrm{m}}(\theta, \phi) \triangleq F(\theta, \phi) / F_{\mathrm{max}}(\theta, \phi) $$</p>
-  <p>- <strong>E Plane Pattern:</strong> E field in plane F, e.g. φ = const for a disk.
-- <strong>H Plane Pattern:</strong> H field in plane F, e.g. θ = 90° for a disk.</p>
-  <p><strong>2. Directional Coefficient (Radiation Power Density):</strong></p>
-  <p>$$ D(\theta, \phi) \triangleq \frac{S_r(\theta, \phi)}{P_r / 4\pi r^2} $$</p>
-  <p><strong>3. Antenna Gain (Input Power is the same):</strong></p>
-  <p>$$ G(\theta, \phi) \triangleq \frac{S_r(\theta, \phi)}{P_{\mathrm{in}} / 4\pi r^2} $$</p>
-  <p><strong>4. Polarization:</strong></p>
-  <p>- Linear Polarization: Parallel polarization (parallel to the plane), Vertical polarization (perpendicular to the plane).
-- Circular Polarization: Right-hand circular polarization (right-hand rule), Left-hand circular polarization (left-hand rule).
-- Elliptical Polarization: The ratio of the major axis to the minor axis of the ellipse.</p>
-  <p><strong>5. Input Impedance:</strong></p>
-  <p>$$ Z_{\mathrm{in}} = \text{standing wave ratio} / \text{incident current} \text{ (on the surface)} $$</p>
-  <p><strong>6. Radiation Resistance:</strong></p>
-  <p>$$ R_{\mathrm{rad}} = \frac{2P_r}{I^2} $$</p>
-  <p><strong>7. Bandwidth:</strong></p>
-  <p>The frequency range that meets the radiation resistance and gain requirements.</p>
+    <h3>V. Antennas</h3>
+    <div class="figure"><img src="images/ant_page_24_diag_1.png" class="diagram" alt="The spherical coordinate system with x, y and z axes, the polar angle theta and the azimuth phi" /><div class="caption">The angles used throughout: $\theta$ from the $z$ axis and $\varphi$ round from $x$.</div></div>
+
+    <p><strong>1. The basic quantities.</strong></p>
+    <p><strong>&#9312; The radiation pattern.</strong> In the far field $\vec{E}$ and $\vec{H}$ have only $\theta$ and $\varphi$ components, and the wave is spherical.</p>
+    <p>$$ \vec{S} = \tfrac{1}{2} \big( \vec{E} \times \vec{H}^{*} \big) = \hat{r}\, \frac{1}{2\eta} \big( |E_\theta|^{2} + |E_\varphi|^{2} \big) $$</p>
+    <p>$$ E_\theta = \frac{f_\theta(\theta, \varphi)}{r} e^{-jkr}, \qquad E_\varphi = \frac{f_\varphi(\theta, \varphi)}{r} e^{-jkr}, \qquad \vec{H} = \frac{1}{\eta}\, \hat{r} \times \vec{E} $$</p>
+    <p>$$ \therefore\;\; S = \frac{1}{2\eta r^{2}} \Big[ \big| f_\theta(\theta, \varphi) \big|^{2} + \big| f_\varphi(\theta, \varphi) \big|^{2} \Big] $$</p>
+    <p>$$ F(\theta, \varphi) \triangleq r^{2} S = \frac{1}{2\eta} \Big[ \big| f_\theta(\theta, \varphi) \big|^{2} + \big| f_\varphi(\theta, \varphi) \big|^{2} \Big], \qquad F_n(\theta, \varphi) \triangleq \frac{F(\theta, \varphi)}{F_{max}(\theta, \varphi)} $$</p>
+    <p>$$ \left\{ \begin{aligned} \text{the } E \text{-plane pattern:} \;\; & F \text{ in the plane that holds } \vec{E}, \text{ e.g. } \varphi = \text{const for a dipole} \\ \text{the } H \text{-plane pattern:} \;\; & F \text{ in the plane that holds } \vec{H}, \text{ e.g. } \theta = 90^{\circ} \text{ for a dipole} \end{aligned} \right. $$</p>
+    <p><strong>&#9313; The directivity</strong> &mdash; comparing antennas that radiate the same power.</p>
+    <p>$$ D(\theta, \varphi) \triangleq \frac{S_r(\theta, \varphi)}{P_r / 4\pi r^{2}} $$</p>
+    <p><strong>&#9314; The gain</strong> &mdash; comparing antennas fed the same power.</p>
+    <p>$$ G(\theta, \varphi) \triangleq \frac{S_r(\theta, \varphi)}{P_{in} / 4\pi r^{2}} $$</p>
+    <p><strong>&#9315; Polarisation</strong> &mdash; a property of the field.</p>
+    <p>$$ \left\{ \begin{aligned} \text{linear:} \;\; & \text{parallel (to the plane of incidence) or perpendicular to it} \\ \text{circular:} \;\; & \text{right-handed (by the right-hand screw rule) or left-handed} \\ \text{elliptical:} \;\; & \text{two circular waves turning opposite ways, of unequal amplitude, added} \end{aligned} \right. $$</p>
+    <p><strong>&#9316; The input impedance:</strong> $Z_{in} = \dfrac{\text{the voltage at the terminals}}{\text{the current at the terminals}}$.</p>
+    <p><strong>&#9317; The radiation resistance:</strong> $R_{rad} = \dfrac{2 P_r}{I^{2}}$.</p>
+    <p><strong>&#9318; The bandwidth:</strong> the range of frequency over which the reflection, and the other figures asked for, are met.</p>
+
+    <p><strong>2. The antenna's radiation field.</strong></p>
+    <p><strong>From an electric current:</strong></p>
+    <p>$$ \begin{aligned} \vec{A}_e(\vec{r}\,) &= \frac{\mu}{4\pi} \int \frac{e^{-jk|\vec{r} - \vec{r}\,'|}}{|\vec{r} - \vec{r}\,'|}\, \vec{J}_e(\vec{r}\,')\, dV' \\ \vec{H}_e &= \frac{1}{\mu} \nabla \times \vec{A}_e \\ \vec{E}_e &= -j\omega \vec{A}_e - \frac{1}{\omega\varepsilon\mu} \nabla \big( \nabla \cdot \vec{A}_e \big) \end{aligned} $$</p>
+    <p><strong>From a magnetic current:</strong></p>
+    <p>$$ \begin{aligned} \vec{A}_m(\vec{r}\,) &= \frac{\varepsilon}{4\pi} \int \frac{e^{-jk|\vec{r} - \vec{r}\,'|}}{|\vec{r} - \vec{r}\,'|}\, \vec{J}_m(\vec{r}\,')\, dV' \\ \vec{H}_m &= -j\omega \vec{A}_m - \frac{1}{\omega\varepsilon\mu} \nabla \big( \nabla \cdot \vec{A}_m \big) \\ \vec{E}_m &= -\frac{1}{\varepsilon} \nabla \times \vec{A}_m \end{aligned} $$</p>
+    <p style="font-size:0.9rem; color:var(--text-light);">As on page 3, the second term of $\vec{E}_e$ and of $\vec{H}_m$ wants a $j$: carrying the Lorenz gauge through gives $-\dfrac{j}{\omega\varepsilon\mu}\nabla(\nabla\cdot\vec{A})$, which is how page 4 writes it.</p>
   </div>
   <hr />
 
