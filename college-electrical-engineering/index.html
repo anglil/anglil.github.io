@@ -3999,46 +3999,40 @@
     
   <div class="page" id="comm-page-21">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 21</div>
-  <p><strong>Subject: Mathematics Assignment</strong></p>
-  <p><strong>Topic: Analog-to-Digital and Digital-to-Analog Converters</strong></p>
-  <p><strong>1. D/A Converter</strong></p>
-  <p><strong>1.1 Technical Specifications</strong></p>
-  <p>- MSB: Dn-1
-- LSB: D0
-- VLSB: Vom / (2^n - 1) = ΔV
-- Resolution: VLSB / Vom = 1 / (2^n - 1)
-- tset: Time for error to enter ±1/2 VLSB</p>
-  <p><strong>1.2 Basic Circuits</strong></p>
-  <p>1) Inverted T-shaped resistor network:
-   - io = Vref / R * (1 / 2^n * Σ Pi * 2^i)
-   - The conductance of the analog switch affects the matching accuracy.</p>
-  <p>2) Current:
-   - io = I * (1 / 2^n * Σ Di * 2^i)
-   - The current value is not affected by the analog switch R0 or Vo.</p>
-  <p>3) Resistor ladder structure:
-   - Vo = Vref * (1 / 2^n * Σ Pi * 2^i)
-   - Multi-channel selection switch 0: 1/2^n Vref; 1: 2^n-1 Vref
-   - Requires high input resistance buffer.</p>
-  <p><strong>2. A/D Converter</strong></p>
-  <p>- Sampling frequency ≥ 2fmax
-- Hold time: CH hold time constant
-- Hold voltage drop rate: CH hold current size
-- Quantization noise: Rounding method: Δ = 1 / 2^n, error: Δ
-- Rounding method: Δ = 2 / (2^n + 1), error: Δ / 2</p>
-  <p><strong>1.1 Technical Specifications</strong></p>
-  <p>- Vmax: Maximum input voltage
-- Vmin / 2^n: Minimum input voltage = Resolution</p>
-  <p><strong>1.2 Basic Circuits</strong></p>
-  <p>1) Parallel Capacitive Type
-   - Time: 1, Components: 2^n - 1 Holders.
-2) Segmented Parallel (Segmented).
-   - Time: k + ..., Components: k (2^n - 1) Holders.
-3) Feedback Type.
-   - Time: (2^n - 1) Tcp
-4) Successive Approximation Type.
-   - Time: (n + 2) Tcp. 1/2 Vref → 1/2^n Vref → ... → 1/2^n Vref
-5) Dual Integration Type.
-   - Time: 2^n Tcp. T1 = 2^n Tcp, T2 = -Vref / 2^n Tcp. Vmax = -Vref / R*C * 2^n Tcp</p>
+    <h3>IX. A/D and D/A Converters</h3>
+    <p><strong>1. The D/A converter.</strong></p>
+    <p><strong>&#9312; Specifications.</strong></p>
+    <p>$$ \text{MSB: } D_{n-1}, \qquad \text{LSB: } D_0, \qquad V_{LSB} = \frac{V_{om}}{2^n - 1} = \Delta V $$</p>
+    <p>$$ \text{resolution} = \frac{V_{LSB}}{V_{om}} = \frac{1}{2^n - 1} $$</p>
+    <p>$t_{set}$, the settling time, is how long the error takes to come inside $\pm\tfrac{1}{2} V_{LSB}$.</p>
+
+    <p><strong>&#9313; The basic circuits.</strong></p>
+    <p><strong>1) The inverted-T resistor ladder.</strong></p>
+    <p>$$ i_o = \frac{V_{REF}}{R} \cdot \frac{1}{2^n} \sum_{i=0}^{n-1} D_i\, 2^{\,i} $$</p>
+    <p>Here the on-resistance of the analogue switches eats into the matching accuracy.</p>
+    <p><strong>2) Weighted current sources.</strong></p>
+    <p>$$ i_o = I \cdot \frac{1}{2^n} \sum_{i=0}^{n-1} D_i\, 2^{\,i} $$</p>
+    <p>The current values are now largely free of the switches' $R_o$ and $V_o$.</p>
+    <p><strong>3) The resistor-divider structure.</strong></p>
+    <p>$$ V_o = V_{REF} \cdot \frac{1}{2^n} \sum_{i=0}^{n-1} D_i\, 2^{\,i} $$</p>
+    <p>A multiplexer picks one of $0,\; \tfrac{1}{2^n} V_{REF},\; \ldots,\; \tfrac{2^n - 1}{2^n} V_{REF}$, so a buffer stage of high input impedance is needed behind it.</p>
+
+    <p><strong>2. The A/D converter.</strong></p>
+    <p>$$ \text{sample } (f_s \geq 2 f_M) \;\longrightarrow\; \text{hold} \;\longrightarrow\; \text{quantise and encode} \;\longrightarrow\; \text{(back to sample)} $$</p>
+    <p>The sampling time is set by the charging time constant of $C_H$; the droop of the held voltage, by the leakage current of $C_H$.</p>
+    <p>$$ \text{quantisation noise} \left\{ \begin{aligned} \text{truncation:} \quad & \Delta = \frac{1}{2^n}, && \text{error } \Delta \\ \text{rounding:} \quad & \Delta = \frac{2}{2^{\,n+1} - 1}, && \text{error } \tfrac{\Delta}{2} \end{aligned} \right. $$</p>
+    <p><strong>&#9312; Specifications.</strong> $V_{im}$ is the largest input voltage, and $V_{im}/2^n$ the smallest &mdash; that is, the resolution.</p>
+    <p><strong>&#9313; The basic circuits.</strong></p>
+    <table style="border-collapse:collapse; margin:1rem 0; font-size:0.95rem;">
+      <tr><th style="padding:0.35rem 0.8rem 0.35rem 0; text-align:left; border-bottom:1px solid var(--border);">type</th><th style="padding:0.35rem 0.8rem; text-align:left; border-bottom:1px solid var(--border);">time</th><th style="padding:0.35rem 0; text-align:left; border-bottom:1px solid var(--border);">hardware</th></tr>
+      <tr><td style="padding:0.35rem 0.8rem 0.35rem 0;">1) flash (parallel comparison)</td><td style="padding:0.35rem 0.8rem;">$1$</td><td style="padding:0.35rem 0;">$2^n - 1$ comparators</td></tr>
+      <tr><td style="padding:0.35rem 0.8rem 0.35rem 0;">2) sub-ranging flash, in $K$ sections</td><td style="padding:0.35rem 0.8rem;">$K + \cdots$</td><td style="padding:0.35rem 0;">$K\left( 2^{\,n/K} - 1 \right)$ comparators</td></tr>
+      <tr><td style="padding:0.35rem 0.8rem 0.35rem 0;">3) feedback counting</td><td style="padding:0.35rem 0.8rem;">$(2^n - 1) T_{cp}$</td><td style="padding:0.35rem 0;"></td></tr>
+      <tr><td style="padding:0.35rem 0.8rem 0.35rem 0;">4) successive approximation</td><td style="padding:0.35rem 0.8rem;">$(n + 2) T_{cp}$</td><td style="padding:0.35rem 0;">trial values $\tfrac{1}{2}V_{REF} \Rightarrow \tfrac{1}{2^2}V_{REF} \Rightarrow \cdots \Rightarrow \tfrac{1}{2^n}V_{REF}$</td></tr>
+      <tr><td style="padding:0.35rem 0.8rem 0.35rem 0;">5) dual-slope integration</td><td style="padding:0.35rem 0.8rem;">$2^{\,n+1} T_{cp}$</td><td style="padding:0.35rem 0;">$T_1 = 2^n T_{cp}$, $T_2 = -\dfrac{V_I}{V_{REF}}\, 2^n T_{cp}$</td></tr>
+    </table>
+    <p>and for the dual-slope converter the integrator reaches</p>
+    <p>$$ V_{\max} = -\frac{V_I}{RC}\, 2^n T_{cp} $$</p>
   </div>
   <hr />
 
