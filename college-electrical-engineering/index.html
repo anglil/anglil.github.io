@@ -4039,46 +4039,55 @@
     
   <div class="page" id="comm-page-22">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 22</div>
-  <p>3.1.1 PNP single transistor amplification principle.
-3.1.2 Determine the effect of the frequency equivalent circuit on the amplification of the positive signal.
-3.2.1 Factors determining voltage gain.
-$$A_v = \frac{\beta R_C}{R_E + R_C}, A_v' = -\frac{\beta R_C}{R_E + R_C + R_S}$$
-3.2.2 Elements determining voltage gain.
-$$V_i = -\frac{\beta R_C}{R_E + R_C} V_o$$
-3.3.1 1. Graphical method and static operating point.
-Analysis method: DC path -> input characteristic equation and input characteristic curve to find I_B -> output characteristic equation and I_B corresponding output characteristic curve to find Q point.
-2. Graphical method and dynamic range.
-Analysis method: input characteristic curve on V_BE add signal -> input signal (sinusoidal) -> working point fluctuation (output characteristic curve) -> Q point away from saturation and cutoff -> output voltage waveform bottom cutting.
-3.3.2 Graphical method analysis of static operating point;
-Graphical method analysis of static point with positive signal
--> dynamic range Vom1 Vom2 graphical solution.
-3.3.3 1. By the truth waveform to judge distortion type:
-Bottom cutting: saturation distortion; bottom cutting: cutoff distortion (BJT base-emitter junction's reverse phase): memorize the output characteristic curve.
-2. Eliminate distortion methods:
-Bottom cutting: saturation distortion; bottom cutting: cutoff distortion.
-3.3.4 Basic common-emitter amplification
-1) Static operating point: remove capacitor (open), DC path.
-2) Dynamic performance: remove base-emitter junction and collector-emitter junction capacitors, open BJT
-base-emitter capacitor, remove AC path.
-$$A_v = -\frac{\beta R_C}{R_E} \quad (R_{be} = R_{be'} + R_{be} = V_{be} + \frac{\beta V_{ce}}{2 \pi})$$
-$$R_i = R_E // R_{be} \quad (\text{split current method})$$
-$$R_o = R_{ce} // R_C \approx R_C \quad (V_i \to 0, R_L \to \infty)$$
-3.3.5 Common-emitter, common-emitter bypass resistor (negative feedback stabilizes the static operating point) and collector bypass capacitor (the middle frequency part of the collector resistance increases the gain).
-1) Static operating point: voltage divider method, calculate V_{BB}.
-2) Dynamic performance: AC equivalent circuit, voltage gain Av = \frac{R_i}{R_i + R_S} Av
-3) Dynamic range: Vom1 = V_{CEQ} - V_{BEQ}, Vom2 = R_i' \cdot I_{Q} (output triangular wave).
-3.3.6 Basic common-emitter amplification, resistance biasing.
-Draw the DC path and AC path, calculate the static response and dynamic performance.
-Note the voltage gain:
-$$V_{o1} = V_{o2} = \frac{V_o}{V_i} = \frac{V_i}{V_s} = \frac{R_i}{R_i + R_S} A_v$$
-3.4.1 Divider circuit (common collector & common emitter)
-$$A_{v1} = A_{v2} = -\frac{\beta R_C}{R_E + R_{be} + R_{be'}} \quad (\text{same phase output: common emitter})$$
-$$R_{o1} = \frac{R_S + R_{be} // R_E}{\beta + 1} \quad (\text{split current method})$$
-$$A_{v2} = A_{v2} = -\frac{\beta R_C}{R_E + R_{be} + (\beta + 1) R_E} \quad (\text{opposite phase output: common emitter})$$
-$$R_{o2} = R_C \quad (\text{current control current source open circuit})$$
-To make A_{v1} A_{v2} close and opposite, R_S should be as large as possible.</p>
+    <h3>Revision Checklist &mdash; Single-Stage Amplifiers</h3>
+    <p><strong>3.1.1</strong> How a single PNP transistor amplifies.</p>
+    <p><strong>3.1.2</strong> Judging the amplification of a sinusoid from the mid-band equivalent circuit.</p>
+    <p><strong>3.2.1</strong> What decides the voltage gain.</p>
+    <p>$$ A_v = -\frac{\beta R_C}{R_B + r_{be}}, \qquad A_v' = -\frac{\beta R_C}{R_B + r_{be} + r_S} $$</p>
+    <p><strong>3.2.2</strong> Which component parameters decide the voltage gain.</p>
+    <p>$$ \frac{V_o}{V_i} = -\frac{\beta\,(R_C \parallel R_L)}{R_B + r_{be}} $$</p>
 
-  <div class="figure"><img src="images/comm_page_22_diag_1.png" class="diagram" alt="Page 22 Fallback Diagram" /></div>
+    <p><strong>3.3.1 &#9312; The graphical method and the quiescent operating point.</strong></p>
+    <p>The method: take the d.c. path &rarr; cross the input constraint equation with the input characteristic to find $I_B$ &rarr; cross the output constraint equation with the output characteristic belonging to that $I_B$ to find the point $Q$.</p>
+    <p><strong>&#9313; The graphical method and the dynamic range.</strong></p>
+    <p>The method: on the input characteristic, add the signal on top of $V_{BE}$ &rarr; that gives the swing of $I_B$ &rarr; which gives the swing of the operating point on the output characteristics, matching the input swing &rarr; and if $Q$ sits close to the saturation region, the output voltage is clipped at the bottom.</p>
+    <p><strong>3.3.2</strong> Analysing the quiescent point graphically; analysing a sinusoid superimposed on it graphically &rarr; reading $V_{om1}$ and $V_{om2}$, the dynamic range, off the graph.</p>
+
+    <p><strong>3.3.3 &#9312; Telling the kind of distortion from the clipped waveform.</strong></p>
+    <p>Clipped at the bottom: saturation distortion. Clipped at the top: cut-off distortion. (The common-emitter BJT inverts &mdash; which is why the output characteristics are worth knowing by heart.)</p>
+    <p><strong>&#9313; How to get rid of it.</strong></p>
+    <p>$$ \text{clipped at the bottom} \;\rightarrow\; \text{lower the operating point} \;\rightarrow\; I_C \downarrow \;\rightarrow\; I_B \downarrow \;\rightarrow\; V_{BB} \downarrow $$</p>
+    <p>and clipped at the top, the same thing the other way about.</p>
+    <p><strong>&#9314; In a PNP stage</strong> it is reversed: clipped at the bottom is cut-off distortion, clipped at the top is saturation distortion.</p>
+    <div class="figure"><img src="images/comm_page_22_diag_1.png" class="diagram" alt="PNP characteristics: the input characteristic i_B against v_BE and the output characteristic i_C against v_CE, both drawn into the third quadrant as a PNP requires, with a load line across the output family" /><div class="caption">The PNP characteristics, drawn with both axes reversed.</div></div>
+
+    <p><strong>3.3.4 The basic common-emitter amplifier.</strong></p>
+    <p><strong>(1) Quiescent point:</strong> take the capacitors out (open-circuit) and work on the d.c. path.</p>
+    <p><strong>(2) Dynamic behaviour:</strong> in the mid-band, short the coupling and bypass capacitors and open the BJT's inter-electrode capacitances; work on the mid-band a.c. path.</p>
+    <p>$$ A_v = -\frac{\beta R_L'}{r_{be}} \qquad \left( r_{be} = r_{bb'} + r_{b'e} = r_{bb'} + \frac{\beta V_T}{I_{CQ}} \right) $$</p>
+    <p>$$ R_i = R_B \parallel r_{be} \quad \text{(taken in two parts)}, \qquad R_o = r_{ce} \parallel R_C \approx R_C \quad (V_i \rightarrow 0,\; R_L \rightarrow \infty) $$</p>
+
+    <p><strong>3.3.5 Common emitter with an emitter resistor</strong> &mdash; negative feedback that holds the quiescent point steady &mdash; <strong>and an emitter bypass capacitor</strong>, which shorts part of that resistor in the mid-band and brings the gain back up.</p>
+    <p><strong>(1) Quiescent point:</strong> split the voltage source, and use Th&eacute;venin for $V_{BB}$.</p>
+    <p><strong>(2) Dynamic behaviour:</strong> the mid-band equivalent circuit, with the source gain</p>
+    <p>$$ A_{vs} = \frac{R_i}{R_i + R_S}\, A_v $$</p>
+    <p><strong>(3) Dynamic range:</strong></p>
+    <p>$$ V_{om1} = V_{CEQ} - V_{CE(\text{sat})}, \qquad V_{om2} = R_L'\, I_{CQ} \quad \text{(the cut-off side, read off the triangle)} $$</p>
+
+    <p><strong>3.3.6 The basic common-emitter amplifier with resistor bias.</strong></p>
+    <p>Draw the d.c. path and the mid-band a.c. path, then work out the quiescent point and the dynamic behaviour. Mind the source gain:</p>
+    <div class="figure"><img src="images/comm_page_22_diag_2.png" class="diagram" alt="Source V_s in series with R_s feeding the input resistance R_i, with v_i across it" /><div class="caption">The source and its internal resistance against the amplifier's input resistance.</div></div>
+    <p>$$ A_{vs} = \frac{V_o}{V_s} = \frac{V_o}{V_i} \cdot \frac{V_i}{V_s} = \frac{R_i}{R_i + R_S}\, A_v $$</p>
+
+    <p><strong>3.4.1 The phase splitter</strong> (common collector and common emitter at once).</p>
+    <div class="figure"><img src="images/comm_page_22_diag_3.png" class="diagram" alt="Phase splitter: source V_s through R_B into the base, R_C from the collector to V_CC giving the output V_o2, R_E in the emitter giving the output V_o1, with V_BB biasing the base" /><div class="caption">One transistor, two outputs: $V_{o1}$ at the emitter and $V_{o2}$ at the collector.</div></div>
+    <p><strong>Taking $V_{o1}$</strong> &mdash; the common-collector output, in phase with the input:</p>
+    <p>$$ A_{v1} = A_{vs1} = \frac{\beta R_E}{R_B + r_{be} + \beta R_E}, \qquad R_{o1} = \frac{R_B + r_{be}}{\beta + 1} \parallel R_E $$</p>
+    <p><strong>Taking $V_{o2}$</strong> &mdash; the common-emitter output, inverted:</p>
+    <p>$$ A_{v2} = A_{vs2} = -\frac{\beta R_C}{R_B + r_{be} + (\beta+1) R_E}, \qquad R_{o2} = R_C $$</p>
+    <p>since the controlled current source blocks the path through the transistor. With a load attached,</p>
+    <p>$$ A_{vs1} = \frac{\beta (R_E \parallel R_L)}{R_B + r_{be} + \beta (R_E \parallel R_L)}, \qquad A_{vs2} = -\frac{\beta (R_C \parallel R_L)}{R_B + r_{be} + (\beta+1) R_E} $$</p>
+    <p>and to bring $A_{vs1}$ and $A_{vs2}$ close to each other in size while staying opposite in sign, $R_E$ should be made as large as possible.</p>
 
   </div>
   <hr />
