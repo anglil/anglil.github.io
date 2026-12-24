@@ -157,18 +157,17 @@
   
   <div class="page" id="page-4">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 4</div>
-  <p>The average value: $$\overline{x} = \frac{1}{T} \int_{0}^{T} x(t) dt$$</p>
-  <p>The effective value: $$\overline{y} = \sqrt{\frac{1}{T} \int_{0}^{T} y(t)^2 dt}$$</p>
-  <p>The RMS voltage of a sine wave is given by: $$U = \sqrt{\frac{1}{T} \int_{0}^{T} u(t)^2 dt}$$</p>
-  <p>For a sine wave voltage: $$u(t) = U_m \sin(\omega t - \phi)$$</p>
-  <p>The RMS voltage is: $$U = \frac{U_m}{\sqrt{2}}$$</p>
-  <p>Linear circuit: $$ay_1 + by_2 = f(ax_1 + bx_2)$$</p>
-  <p>Passive circuit: $$\int_{-\infty}^{t} u(\tau) v(\tau) d\tau \geq 0$$</p>
-  <p>Active circuit: $$\int_{-\infty}^{t} u(\tau) v(\tau) d\tau &lt; 0$$</p>
-  <p>Total parameter circuit: The current and voltage of the component are not functions of the component's spatial dimensions. The component model is an indivisible whole.</p>
-  <p>Distributed parameter circuit: The current and voltage along the transmission line are functions of the spatial dimension. This is used when the spatial dimensions of the component and the wavelength of the electromagnetic wave are comparable.</p>
-  <p>Another case is when considering leakage current. For example, in a distributed parameter model: parallel resistance (inter-wire energy leakage) → parallel capacitance (inter-wire electric field) → inductance (magnetic field) → resistance (loss).</p>
-
+  <p><strong>Average value and RMS value.</strong></p>
+  <p>$$ \bar{x} = \frac{1}{T}\int_0^T x(t)\,dt, \qquad \bar{y}_{\text{rms}} = \sqrt{\frac{1}{T}\int_0^T y(t)^2\,dt} $$</p>
+  <p>For a sinusoidal voltage $u(t) = U_m \sin(\omega t - \varphi)$ the RMS value is</p>
+  <p>$$ U = \sqrt{\frac{1}{T}\int_0^T u(t)^2\,dt} = \sqrt{\frac{1}{T}\int_0^T U_m^2 \sin^2(\omega t - \varphi)\,dt} $$</p>
+  <p>$$ = \sqrt{\frac{U_m^2}{2T}\int_0^T \big(1 - \cos(2\omega t - 2\varphi)\big)\,dt} = \frac{U_m}{\sqrt{2}} $$</p>
+  <p><strong>Linear circuit:</strong> $\ a y_1 + b y_2 = f(a x_1 + b x_2)$.</p>
+  <p><strong>Passive circuit:</strong> $\displaystyle \int_{t_0}^{t} u(\tau)\,i(\tau)\,d\tau \ge 0$.</p>
+  <p><strong>Active circuit:</strong> $\displaystyle \int_{t_0}^{t} u(\tau)\,i(\tau)\,d\tau &lt; 0$.</p>
+  <p><strong>Lumped-parameter circuit:</strong> the current through an element and the voltage across it are not functions of the element's spatial extent. The model of the element is one complete, indivisible whole.</p>
+  <p><strong>Distributed-parameter circuit:</strong> the current along a transmission line and the voltage on it are both functions of the distance $x$. This is needed when the spatial extent of the element is comparable with the wavelength of the electromagnetic wave the source emits. The other case in which it is needed is when leakage current has to be accounted for.</p>
+  <p>Example &mdash; the distributed-parameter model of a transmission line: a shunt resistance (energy leaking between the lines) $\rightarrow$ a shunt capacitance (the electric field between the lines) $\rightarrow$ a series inductance (the magnetic field) $\rightarrow$ a series resistance (loss) $\ \Longrightarrow$ the ideal-conductor model.</p>
   <div class="figure"><img src="images/page_4_diag_1.png" class="diagram" alt="Page 4 Fallback Diagram" /></div>
 
   </div>
@@ -177,32 +176,33 @@
   
   <div class="page" id="page-5">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 5</div>
-  <p><strong>Kirchhoff's Laws</strong></p>
-  <p>1. <strong>Current:</strong>
-   $$ di = \frac{dq}{dt} = \frac{en\vec{v} \cdot d\vec{s}}{dt} = en\vec{v} \cdot d\vec{s} $$
-   $$ \vec{J} = en\vec{v} \quad \therefore i = \iint \vec{J} \cdot d\vec{s} $$</p>
-  <p>2. <strong>Voltage:</strong>
-   $$ \varphi_A - \varphi_B = \frac{dU_{AB}}{dt} = \frac{1}{\partial q} \int_A^B \vec{F} \cdot d\vec{r} = \frac{1}{\partial q} \int_A^B dq \vec{E} \cdot d\vec{r} = \int_A^B \vec{E} \cdot d\vec{r} = U_{AB} $$</p>
-  <p>3. <strong>Power:</strong>
-   $$ \vec{F} = dq \cdot \vec{E} \quad dw = Fvdt = dq \cdot E \cdot v \cdot dt $$
-   $$ P = \frac{dw}{dt} = dq \cdot E \cdot v = \frac{dq}{dt} \cdot E \cdot v \cdot dt = i(t) \cdot u(t) $$
-   In non-associated reference direction, $$ P(t) = -i(t) \cdot u(t) $$</p>
-  <p>4. <strong>KCL:</strong>
-   $$ \oint \vec{J} \cdot d\vec{s} = \frac{dq_{net}}{dt} = 0 \quad \text{or} \quad \sum i = 0, \text{or} \quad \sum_{in} i = \sum_{out} i $$</p>
-  <p>5. <strong>KVL:</strong>
-   $$ \oint \vec{E} \cdot d\vec{r} = 0, \quad U_{AB} = \int_A^B \vec{E} \cdot d\vec{r} \quad \text{or} \quad \sum u = 0, \text{or} \quad \sum_{down} u = \sum_{up} u $$</p>
-  <p><strong>Independent Sources:</strong>
-- Voltage Source: The voltage at the terminals of the voltage source or the current flowing through the element of the voltage source is determined solely by its internal characteristics and is independent of the external circuit or connected elements. Examples: Battery, microphone.
-- Current Source: The current flowing through the terminals of the current source or the current flowing through the element of the current source is determined solely by its internal characteristics and is independent of the external circuit or connected elements. Examples: Solar cell.</p>
-  <p><strong>Controlled Sources:</strong>
-- VCVS, VCCS, CCVS, CCCS (the second C stands for controlled)
-- There are two parts: the control terminal and the output terminal. Therefore, a two-terminal network can be described as follows:
-  - $$ u_1 = g_{m} i_1 $$
-  - $$ u_2 = g_{m} i_2 $$
-  - $$ g_m: \text{transconductance} $$
-  - $$ r_m: \text{transresistance} $$
-  - $$ \beta: \text{transconductance ratio} $$</p>
-
+  <h3>II. Kirchhoff's Laws</h3>
+  <p><strong>1. Current.</strong></p>
+  <p>$$ di = \frac{dq}{dt} = \frac{e\,n\,dt\,(\vec{v}\cdot d\vec{S})}{dt} = e\,n\,\vec{v}\cdot d\vec{S} $$</p>
+  <p>Defining the current density $\vec{J} = e\,n\,\vec{v}$,</p>
+  <p>$$ i = \iint \vec{J}\cdot d\vec{S} $$</p>
+  <p><strong>Voltage.</strong></p>
+  <p>$$ \varphi_A - \varphi_B = \frac{dW_{AB}}{dq} = \frac{1}{dq}\int_A^B \vec{F}\cdot d\vec{l} = \frac{1}{dq}\int_A^B dq\,\vec{E}\cdot d\vec{l} = \int_A^B \vec{E}\cdot d\vec{l} = u_{AB} $$</p>
+  <p><strong>Power.</strong> With $\vec{F} = dq\,\vec{E}$ and $dW = F v\,dt = dq\,E v\,dt$,</p>
+  <p>$$ P = \frac{dW}{dt} = dq\,\vec{E}\cdot\vec{v} = \frac{dq}{dt}\,\vec{E}\cdot\vec{v}\,dt = i(t)\,u(t) $$</p>
+  <p>Under the non-associated reference direction, $\ P(t) = -i(t)\,u(t)$.</p>
+  <p><strong>KCL.</strong></p>
+  <p>$$ \oint_S \vec{J}\cdot d\vec{S} = -\frac{dq_{\text{enc}}}{dt} = 0 \quad \Longrightarrow \quad \sum i = 0, \quad \text{that is} \quad \sum_{\text{out}} i = \sum_{\text{in}} i $$</p>
+  <p><strong>KVL.</strong></p>
+  <p>$$ \oint \vec{E}\cdot d\vec{l} = 0, \qquad u_{AB} = \int_A^B \vec{E}\cdot d\vec{l} \quad \Longrightarrow \quad \sum u = 0, \quad \text{that is} \quad \sum_{\text{down}} u = \sum_{\text{up}} u $$</p>
+  <p><strong>Independent sources.</strong> A two-terminal element whose terminal voltage (independent voltage source) or whose element current (independent current source) is fixed by its own internal nature alone, and is independent of whatever element or circuit is connected to it.</p>
+  <ul>
+  <li>Voltage source $u_s$: its $u$&ndash;$i$ characteristic is a horizontal line at $u = u_s$. A dry cell or a microphone is approximately a voltage source.</li>
+  <li>Current source $i_s$: its $u$&ndash;$i$ characteristic is a vertical line at $i = i_s$. A solar cell is approximately a current source.</li>
+  </ul>
+  <p><strong>Controlled sources:</strong> VCVS, VCCS, CCVS, CCCS (the second C stands for <em>controlled</em>).</p>
+  <p>A controlled source has two parts, a controlling port and an output port, so it is described as a two-port network.</p>
+  <ol>
+  <li>VCVS, output $\mu u_1$: $\ \mu$ is the <em>voltage transfer ratio</em>.</li>
+  <li>CCVS, output $r_m i_1$: $\ r_m$ is the <em>transfer resistance</em>.</li>
+  <li>VCCS, output $g_m u_1$: $\ g_m$ is the <em>transfer conductance</em>.</li>
+  <li>CCCS, output $\beta i_1$: $\ \beta$ is the <em>current transfer ratio</em>.</li>
+  </ol>
   <div class="figure"><img src="images/page_5_diag_1.png" class="diagram" alt="Page 5 Fallback Diagram" /></div>
 
   </div>
@@ -211,113 +211,178 @@
   
   <div class="page" id="page-6">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 6</div>
-  <p>1. <strong>Resistance Equivalent Transformation</strong></p>
-  <p>A two-terminal network without independent sources can be replaced by an equivalent resistance, \( R_{eq} = \frac{U}{I} \).</p>
-  <p><strong>① Series Resistors</strong></p>
-  <p>From \( U = U_1 + ... + U_n \), \( U_k = R_k i \) we get:
-   $$ U = (R_1 + ... + R_n) i $$
-   Therefore, \( R_{eq} = \frac{U}{I} = R_1 + ... + R_n \).</p>
-  <p><strong>② Parallel Resistors</strong></p>
-  <p>From \( i = i_1 + ... + i_n \), \( i_k = \frac{U_k}{R_k} = \frac{U}{R_k} \) we get:
-   $$ i = (\frac{1}{R_1} + ... + \frac{1}{R_n}) U $$
-   Therefore, \( R_{eq} = \frac{U}{I} = (\frac{1}{R_1} + ... + \frac{1}{R_n})^{-1} \), i.e., \( G_{eq} = G_1 + ... + G_n \).</p>
-  <p><strong>③ Balanced Bridge</strong></p>
+  <h3>III. Equivalent Transformations of Resistance</h3>
+  <p>A two-terminal network containing no independent source can be replaced by a single resistance</p>
+  <p>$$ R_{eq} = \frac{u}{i} $$</p>
+  <p><strong>&#9312; Resistances in series.</strong> From $u = u_1 + \cdots + u_n$ and $u_k = R_k i$,</p>
+  <p>$$ u = (R_1 + \cdots + R_n)\,i \quad \Longrightarrow \quad R_{eq} = \frac{u}{i} = R_1 + \cdots + R_n $$</p>
+  <p><strong>&#9313; Resistances in parallel.</strong> From $i = i_1 + \cdots + i_n$ and $i_k = \dfrac{u_k}{R_k} = \dfrac{u}{R_k}$,</p>
+  <p>$$ i = \left(\frac{1}{R_1} + \cdots + \frac{1}{R_n}\right) u \quad \Longrightarrow \quad R_{eq} = \frac{u}{i} = \left(\frac{1}{R_1} + \cdots + \frac{1}{R_n}\right)^{-1} $$</p>
+  <p>that is, $\ G_{eq} = G_1 + \cdots + G_n$.</p>
+  <p><strong>&#9314; Balanced bridge.</strong> When</p>
+  <p>$$ \frac{R_1}{R_2} = \frac{R_3}{R_4} $$</p>
+  <p>no current flows in the bridge arm $R_0$ between the nodes $a$ and $b$, so that arm may be removed (or short-circuited) without changing anything, and the bridge reduces to $R_1$, $R_2$ in one branch and $R_3$, $R_4$ in the other.</p>
+  <p><strong>&#9315; Y&ndash;&Delta; equivalent transformation.</strong></p>
+  <p>In the $\Delta$ connection:</p>
+  <p>$$ i_1 = \frac{u_{12}}{R_{12}} - \frac{u_{31}}{R_{31}}, \qquad i_2 = \frac{u_{23}}{R_{23}} - \frac{u_{12}}{R_{12}}, \qquad i_3 = \frac{u_{31}}{R_{31}} - \frac{u_{23}}{R_{23}} $$</p>
+  <p>$$ i_1 + i_2 + i_3 = 0, \qquad u_{12} + u_{23} + u_{31} = 0 $$</p>
+  <p>In the Y connection:</p>
+  <p>$$ u_{12} = R_1 i_1 - R_2 i_2, \qquad u_{23} = R_2 i_2 - R_3 i_3, \qquad u_{31} = R_3 i_3 - R_1 i_1 $$</p>
 <div class="figure"><img src="images/page_6_diag_1.png" class="diagram" alt="Page 6 Diagram 1" /></div>
-  <p><strong>④ Y-Δ Equivalent Transformation</strong></p>
-  <p>[DIAGRAM 2]</p>
-  <p>In Δ form:
-   $$ i_1 = \frac{U_{12}}{R_{12}} - \frac{U_{21}}{R_{21}} $$
-   $$ i_2 = \frac{U_{23}}{R_{23}} - \frac{U_{12}}{R_{12}} $$
-   $$ i_3 = \frac{U_{31}}{R_{31}} - \frac{U_{23}}{R_{23}} $$</p>
-  <p>In Y form:
-   $$ U_{12} = R_1 i_1 - R_2 i_2 $$
-   $$ U_{23} = R_2 i_2 - R_3 i_3 $$
-   $$ U_{31} = R_3 i_3 - R_1 i_1 $$</p>
-  <p>$$ i_1 + i_2 + i_3 = 0 $$
-   $$ U_{12} + U_{23} + U_{31} = 0 $$</p>
   </div>
   <hr />
 
   
   <div class="page" id="page-7">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 7</div>
-  <p>In $\Delta$ form, we have:
-$$ u_{12} = \frac{R_{12} R_{31} i_1 - R_{31} R_{12} i_2}{R_{12} + R_{23} + R_{31}} $$
-$$ u_{23} = \frac{R_{23} R_{12} i_2 - R_{31} R_{23} i_3}{R_{12} + R_{23} + R_{31}} $$
-$$ u_{31} = \frac{R_{31} R_{23} i_3 - R_{12} R_{31} i_1}{R_{12} + R_{23} + R_{31}} $$</p>
-  <p>Comparing with the Y form, we get:
-$$ R_{1} = \frac{R_{12} R_{31}}{R_{12} + R_{23} + R_{31}} $$
-$$ R_{2} = \frac{R_{23} R_{12}}{R_{12} + R_{23} + R_{31}} $$
-$$ R_{3} = \frac{R_{31} R_{23}}{R_{12} + R_{23} + R_{31}} $$</p>
-  <p>$$ R_{12} = R_1 + R_2 + \frac{R_1 R_2}{R_3} $$
-$$ R_{23} = R_2 + R_3 + \frac{R_2 R_3}{R_1} $$
-$$ R_{31} = R_3 + R_1 + \frac{R_3 R_1}{R_2} $$</p>
-  <p>5. Equivalent resistance of a two-terminal network with resistors and controlled sources.
-For such a network, if the controlled source is in the network, it can be equivalent to a resistor. (The terminal voltage-current relationship is the same). Using current or voltage to find the terminal voltage and current in a linear relationship can find the equivalent resistance.</p>
-  <p>3. Power supply equivalent transformation.
-1. Ideal independent voltage source in series (voltage source)
-$$ u_{eq} = u_{s1} + \ldots + u_{sn} $$</p>
-  <p>2. Ideal independent current source in parallel (current source)
-$$ i_{eq} = i_{s1} + \ldots + i_{sn} $$</p>
-<div class="figure"><img src="images/page_7_diag_1.png" class="diagram" alt="Page 7 Diagram 1" /></div>
+  <p>Solving in the $\Delta$ form gives</p>
+  <p>$$ u_{12} = \frac{R_{12} R_{31}\, i_1 - R_{23} R_{12}\, i_2}{R_{12} + R_{23} + R_{31}} $$</p>
+  <p>$$ u_{23} = \frac{R_{23} R_{12}\, i_2 - R_{31} R_{23}\, i_3}{R_{12} + R_{23} + R_{31}} $$</p>
+  <p>$$ u_{31} = \frac{R_{31} R_{23}\, i_3 - R_{12} R_{31}\, i_1}{R_{12} + R_{23} + R_{31}} $$</p>
+  <p>Comparing these with the expressions in the Y form, we obtain</p>
+  <p>$$ R_{1} = \frac{R_{12} R_{31}}{R_{12} + R_{23} + R_{31}}, \qquad R_{2} = \frac{R_{23} R_{12}}{R_{12} + R_{23} + R_{31}}, \qquad R_{3} = \frac{R_{31} R_{23}}{R_{12} + R_{23} + R_{31}} $$</p>
+  <p>and these are easily solved the other way round:</p>
+  <p>$$ R_{12} = R_1 + R_2 + \frac{R_1 R_2}{R_3}, \qquad R_{23} = R_2 + R_3 + \frac{R_2 R_3}{R_1}, \qquad R_{31} = R_3 + R_1 + \frac{R_3 R_1}{R_2} $$</p>
+  <p><strong>&#9316; Equivalent resistance of a two-terminal network containing resistances and controlled sources.</strong></p>
+  <p>For such a two-terminal network, provided the controlling variable of the controlled source lies <em>inside</em> the network, the network may be replaced by a single resistance (in essence, because the $u$&ndash;$i$ relation seen at the port is the same). Apply a current and find the voltage, or apply a voltage and find the current; expressing the port voltage and port current as a linear relation is exactly what yields the equivalent resistance.</p>
+  <h3>Equivalent Transformation of Sources</h3>
+  <p><strong>&#9312; Ideal independent sources in series (voltage sources).</strong></p>
+  <p>$$ u_{eq} = u_{s1} + \cdots + u_{sn} $$</p>
+  <p><strong>&#9313; Ideal independent sources in parallel (current sources).</strong></p>
+  <p>$$ i_{eq} = i_{s1} + \cdots + i_{sn} $$</p>
+  <p><strong>&#9314; Models of practical independent sources and their equivalent transformation.</strong></p>
+  <div class="figure"><img src="images/page_7_diag_1.png" class="diagram" alt="Practical voltage-source model and practical current-source model, with their u-i characteristics" /><div class="caption">Practical voltage source $u_s$ in series with $R_s$, and practical current source $i_s$ in parallel with $G_s$, with their $u$&ndash;$i$ characteristics.</div></div>
+  <p>The practical voltage source gives</p>
+  <p>$$ u = u_s - R_s\, i $$</p>
+  <p>and the practical current source gives</p>
+  <p>$$ i = i_s - G_s\, u $$</p>
+  <p>The two are equivalent at the port when</p>
+  <p>$$ i_s = \frac{u_s}{R_s}, \qquad G_s = \frac{1}{R_s} $$</p>
   </div>
   <hr />
 
   
   <div class="page" id="page-8">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 8</div>
-  <p>4. Metal-Oxide-Semiconductor-Field-Effect-Transistor</p>
-  <p>Applications:
-- Digital systems: logic gates.
-- Analog systems: amplifiers.</p>
-  <p>Model: Three-terminal device, such as N-channel enhancement-type MOSFET:
-- G: Gate (always open)
-- S: Source
-- D: Drain</p>
-  <p>Electrical characteristics: Ugs affects the I-V characteristics between D and S.
-1) When 0 ≤ Ugs ≤ U_T, D-S is open.
-2) When Ugs > U_T, Uds &lt; Ugs - U_T, then the switch closes. D-S appears as a resistor, known as the MOSFET switch-resistor model.
-3) When Ugs > U_T, Uds > Ugs - U_T, then the switch closes. D-S appears as a voltage-controlled current source, id = K(Ugs - U_T)^2, known as the switch-current-source model.</p>
+  <p><strong>&#9315; Equivalent transformation of controlled sources.</strong></p>
+  <p>If the controlling variable of a controlled source in the network does not lie inside the sub-network being transformed, the equivalent transformation of the controlled source may still be carried out. The precondition is that the transformation must not change the controlling variable of the controlled source. The method of transformation is analogous to that for independent sources.</p>
+  <h3>The Metal&ndash;Oxide&ndash;Semiconductor Field-Effect Transistor</h3>
+  <p>MOSFET = metal&ndash;oxide&ndash;semiconductor&ndash;field&ndash;effect&ndash;transistor.</p>
+  <p>Applications:</p>
+  <ul>
+  <li>in digital systems: logic gates;</li>
+  <li>in analogue systems: amplifier circuits.</li>
+  </ul>
+  <p>Model: a three-terminal element &mdash; for example the N-channel enhancement-mode MOSFET.</p>
+  <div class="figure"><img src="images/page_8_diag_1.png" class="diagram" alt="Circuit symbol of the N-channel enhancement-mode MOSFET, with gate G, drain D and source S" /><div class="caption">N-channel enhancement-mode MOSFET.</div></div>
+  <ul>
+  <li><strong>G</strong>: gate &mdash; always open-circuited;</li>
+  <li><strong>S</strong>: source;</li>
+  <li><strong>D</strong>: drain.</li>
+  </ul>
+  <p>S and D form the two-terminal element whose $u$&ndash;$i$ relation we are after.</p>
+  <p><strong>Electrical characteristics.</strong> $u_{GS}$ governs the $u$&ndash;$i$ relation between D and S.</p>
+  <p><strong>1)</strong> When $0 \le u_{GS} \le U_T$, D&ndash;S is an open circuit.</p>
+  <p><strong>2)</strong> When $u_{GS} > U_T$ and $u_{DS} &lt; u_{GS} - U_T$, the switch is closed and D&ndash;S behaves as a resistance. This is the <em>switch&ndash;resistance model</em> of the MOSFET.</p>
+  <div class="figure"><img src="images/page_8_diag_2.png" class="diagram" alt="Switch-resistance model: gate open, drain-source branch a switch in series with R_on" /><div class="caption">Switch&ndash;resistance model, valid for $u_{GS} > U_T$, $u_{DS} &lt; u_{GS} - U_T$ &mdash; the basic unit of digital systems, the logic gate.</div></div>
+  <p><strong>3)</strong> When $u_{GS} > U_T$ and $u_{DS} > u_{GS} - U_T$, the switch is closed and D&ndash;S behaves as a voltage-controlled current source,</p>
+  <p>$$ i_{DS} = \frac{K\,(u_{GS} - U_T)^2}{2} $$</p>
+  <p>This is the <em>switch&ndash;current-source model</em>.</p>
+  <div class="figure"><img src="images/page_8_diag_3.png" class="diagram" alt="Switch-current-source model: gate open, drain-source branch a switch in series with a controlled current source" /><div class="caption">Switch&ndash;current-source model, valid for $u_{GS} > U_T$, $u_{DS} > u_{GS} - U_T$ &mdash; the basic unit of analogue systems, the amplifier.</div></div>
   </div>
   <hr />
 
   
   <div class="page" id="page-9">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 9</div>
-  <p>No.  
-Date.</p>
-  <p>$$\begin{array}{c|c}
-U_{DS}/V & I_{DS}/A \\
-\hline
-0 & 0 \\
-2V & \frac{K}{2} \\
-3V & 2 \\
-\end{array}$$</p>
-  <p>$$U_{GS}=3V$$</p>
-  <p>$$U_{GS}=2V$$</p>
-  <p>$$U_{GS}=0V$$</p>
-  <p>$$U_{DS}/V$$</p>
-  <p>When \(U_{GS}=U_{IN}\), when \(0 &lt; U_{IN} &lt; U_{T}\), ① \(I_{DS}=0\), D-S does not conduct.</p>
-  <p>When \(U_{GS}=U_{IN}\) and \(U_{IN}=0\), \(I_{DS}=0\), D-S does not conduct.</p>
-  <p>When \(U_{IN} > U_{T}\), when \(U_{IN} > 0\), ② then \(U_{DS} &lt; U_{IN}\) when D-S is a resistor.</p>
-  <p>Resistance is \(R_{DS} = \frac{U_{DS}}{I_{DS}} = \frac{U_{IN} - U_{T}}{\frac{K}{2}(U_{IN} - U_{T})^2} = \frac{2}{K(U_{IN} - U_{T})} = \frac{2}{K} \cdot \frac{1}{U_{IN} - U_{T}}\)</p>
-  <p>③ When \(U_{DS} > U_{IN}\), D-S is a voltage-controlled current source.</p>
-  <p>$$I_{DS} = \frac{K}{2} \cdot (U_{IN} - U_{T})^2$$</p>
-  <p>5. Operational Amplifier.</p>
-<div class="figure"><img src="images/page_9_diag_1.png" class="diagram" alt="Page 9 Diagram 1" /></div>
-<div class="figure"><img src="images/page_9_diag_2.png" class="diagram" alt="Page 9 Diagram 2" /></div>
-  <p>Parameters:  
-① Supply voltage: \(V_{CC}\)  
-② Open-loop gain (open-loop gain): \(A\)</p>
-  <p>$$U_{O} = A(U_{+} - U_{-}) = AU_{d}$$</p>
-  <p>\(U_{d}\) is the basic function of the operational amplifier, which is to amplify.  
-The different operational amplifiers have different A values, which are very large and change with temperature.</p>
-  <p>③ Input resistance \(R_{i}\): The equivalent resistance of the input terminal of the operational amplifier from the inverting input terminal and the non-inverting input terminal.  
-\(M\Omega\) level.</p>
-  <p>④ Output resistance \(R_{o}\): The equivalent resistance of the output terminal of the operational amplifier and the ground terminal.  
-\(\Omega\) level.</p>
+  <div class="figure"><img src="images/page_9_diag_1.png" class="diagram" alt="Output characteristics of the N-channel enhancement MOSFET: drain current against drain-source voltage for three gate-source voltages" /><div class="caption">Output characteristics for $U_T = 1\,$V. For $u_{GS} = 0$ the drain current is zero; for $u_{GS} = 2\,$V it rises linearly to $K/2$ at $u_{DS} = 1\,$V and then saturates; for $u_{GS} = 3\,$V it rises to $2K$ at $u_{DS} = 2\,$V and then saturates.</div></div>
+  <p>Let $u_{GS} = u_{in}$.</p>
+  <p><strong>&#9312;</strong> When $0 \le u_{in} &lt; U_T$ &mdash; and in particular when $u_{in} = 0$ &mdash; we have $i_{DS} = 0$ and D&ndash;S does not conduct.</p>
+  <p>When $u_{in} > U_T$, so that $u_{in} - U_T > 0$:</p>
+  <p><strong>&#9313;</strong> for $u_{DS} &lt; u_{in} - U_T$, D&ndash;S behaves as a resistance, of value</p>
+  <p>$$ \frac{u_{DS}}{i_{DS}} = \frac{u_{in} - U_T}{\dfrac{K}{2}\,(u_{in} - U_T)^2} = \frac{2}{K\,(u_{in} - U_T)} = \frac{2}{K}\cdot\frac{1}{u_{in} - U_T} $$</p>
+  <p><strong>&#9314;</strong> for $u_{DS} > u_{in} - U_T$, D&ndash;S behaves as a voltage-controlled current source,</p>
+  <p>$$ i_{DS} = \frac{K}{2}\,(u_{in} - U_T)^2 $$</p>
+  <h3>The Operational Amplifier</h3>
 
-  <div class="figure"><img src="images/page_9_diag_3.png" class="diagram" alt="Page 9 Fallback Diagram" /></div>
+  <div class="figure">
+  <svg viewBox="0 0 980 330" xmlns="http://www.w3.org/2000/svg" role="img"
+       aria-label="Complete operational-amplifier symbol with its two supply sources and common terminal, and the simplified symbol obtained from it"
+       style="max-width:100%; height:auto; color:inherit;">
+    <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+      <!-- ===== complete symbol ===== -->
+      <rect x="210" y="85" width="120" height="120" rx="2"/>
+      <path d="M248 120 L248 170 L292 145 Z"/>
+      <!-- inverting input a -->
+      <path d="M124 115 H210"/><circle cx="120" cy="115" r="4"/>
+      <!-- non-inverting input b -->
+      <path d="M124 175 H210"/><circle cx="120" cy="175" r="4"/>
+      <!-- supply, upper -->
+      <path d="M270 85 V52"/><circle cx="270" cy="38" r="14"/><path d="M270 24 H520"/>
+      <!-- supply, lower -->
+      <path d="M270 205 V238"/><circle cx="270" cy="252" r="14"/><path d="M270 266 V272"/>
+      <!-- common rail -->
+      <path d="M120 272 H520"/><path d="M520 24 V272"/>
+      <!-- output -->
+      <path d="M330 145 H436"/><circle cx="440" cy="145" r="4"/><circle cx="440" cy="272" r="4"/>
+      <!-- ground -->
+      <path d="M360 272 V284"/><path d="M349 284 H371"/><path d="M353 290 H367"/><path d="M357 296 H363"/>
+      <!-- simplify arrow -->
+      <path d="M540 150 H606"/><path d="M598 144 L608 150 L598 156 Z" fill="currentColor"/>
+      <!-- ===== simplified symbol ===== -->
+      <rect x="700" y="95" width="110" height="105" rx="2"/>
+      <path d="M735 125 L735 170 L772 147 Z"/>
+      <path d="M644 120 H700"/><circle cx="640" cy="120" r="4"/>
+      <path d="M644 175 H700"/><circle cx="640" cy="175" r="4"/>
+      <path d="M810 147 H896"/><circle cx="900" cy="147" r="4"/>
+      <path d="M640 272 H900"/><circle cx="900" cy="272" r="4"/><circle cx="640" cy="272" r="4"/>
+      <path d="M770 272 V284"/><path d="M759 284 H781"/><path d="M763 290 H777"/><path d="M767 296 H773"/>
+    </g>
+    <g fill="currentColor" font-size="15" font-family="Georgia, 'Times New Roman', serif">
+      <!-- complete symbol labels -->
+      <text x="132" y="105" font-style="italic">a</text>
+      <text x="132" y="196" font-style="italic">b</text>
+      <text x="224" y="120">&#8722;</text>
+      <text x="224" y="181">+</text>
+      <text x="300" y="150" font-style="italic">A</text>
+      <text x="166" y="128">&#8722;</text>
+      <text x="166" y="178">+</text>
+      <text x="150" y="153" font-style="italic">u<tspan font-size="10" dy="4">d</tspan></text>
+      <text x="292" y="34">&#8722;</text><text x="292" y="54">+</text>
+      <text x="292" y="248">&#8722;</text><text x="292" y="268">+</text>
+      <text x="248" y="44" text-anchor="end" font-size="13">+V<tspan font-size="10" dy="4">CC</tspan></text>
+      <text x="248" y="258" text-anchor="end" font-size="13">&#8722;V<tspan font-size="10" dy="4">CC</tspan></text>
+      <text x="452" y="140">+</text><text x="452" y="268">&#8722;</text>
+      <text x="474" y="210" font-style="italic">u<tspan font-size="10" dy="4">o</tspan></text>
+      <text x="104" y="112" text-anchor="end" font-size="13">inverting</text>
+      <text x="104" y="128" text-anchor="end" font-size="13">input</text>
+      <text x="104" y="172" text-anchor="end" font-size="13">non-inverting</text>
+      <text x="104" y="188" text-anchor="end" font-size="13">input</text>
+      <text x="360" y="315" text-anchor="middle" font-size="13">common terminal</text>
+      <text x="540" y="140" font-size="13">simplify</text>
+      <!-- simplified symbol labels -->
+      <text x="652" y="110" font-style="italic">a</text>
+      <text x="652" y="196" font-style="italic">b</text>
+      <text x="712" y="126">&#8722;</text>
+      <text x="712" y="182">+</text>
+      <text x="782" y="152" font-style="italic">A</text>
+      <text x="676" y="132">&#8722;</text>
+      <text x="676" y="178">+</text>
+      <text x="660" y="156" font-style="italic">u<tspan font-size="10" dy="4">d</tspan></text>
+      <text x="912" y="142">+</text><text x="912" y="268">&#8722;</text>
+      <text x="934" y="210" font-style="italic">u<tspan font-size="10" dy="4">o</tspan></text>
+    </g>
+  </svg>
+  <div class="caption">The operational amplifier. Terminal $a$ is the inverting input, terminal $b$ the non-inverting input; the lower rail is the common terminal, to which the two supply sources $V_{CC}$ return. $u_-$ and $u_+$ are measured from $a$ and from $b$ to the common terminal, and $u_d = u_+ - u_-$. Dropping the supply branch gives the simplified symbol on the right.</div>
+  </div>
+
+  <p><strong>Parameters.</strong></p>
+  <p><strong>&#9312; Supply voltage:</strong> $V_{CC}$.</p>
+  <p><strong>&#9313; Open-loop gain</strong> (open-loop amplification factor) $A$:</p>
+  <p>$$ u_o = A\,(u_+ - u_-) = A\,u_d $$</p>
+  <p>Amplifying $u_d$ is the most basic function of the operational amplifier. Different operational amplifiers have different values of $A$; it is extremely large, and it varies with temperature.</p>
+  <p><strong>&#9314; Input resistance</strong> $R_i$: the equivalent resistance seen looking in at the inverting and non-inverting input terminals of the operational amplifier. Of the order of M&Omega;.</p>
+  <p><strong>&#9315; Output resistance</strong> $R_o$: the equivalent resistance seen looking in at the output terminal and the ground terminal of the operational amplifier. Of the order of &Omega;.</p>
 
   </div>
   <hr />
@@ -325,25 +390,21 @@ The different operational amplifiers have different A values, which are very lar
   
   <div class="page" id="page-10">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 10</div>
-  <p><strong>⑤ Saturation Voltage Udsat</strong></p>
-  <p>In the input Uds in (-Udsat ~ +Udsat) range, Uo = Au1 holds, this is the linear region.
-In the input Uds in (-∞ -Udsat) V(+Udsat, +∞) range, the output of the amplifier is -Udsat or +Udsat.
-This is equivalent to a voltage source externally, this is the positive (negative) saturation region.</p>
-  <p><strong>DC or low-frequency operational amplifier circuit model. (From the ideal perspective, Ri→∞, Ro→0)</strong></p>
-<div class="figure"><img src="images/page_10_diag_1.png" class="diagram" alt="Page 10 Diagram 1" /></div>
-  <p>Simplification:
-$$ u_{o} = A(u_{+} - u_{-}) $$</p>
-  <p><strong>Connect the operational amplifier directly to the signal source:</strong></p>
-  <p>Based on the following reasons, this operational amplifier circuit is not practical:
-1. The difference between u+ and u- is too small (otherwise it's not in the linear region), the input and output voltage difference is too large.
-2. The open-loop gain of different operational amplifiers is very different, it is difficult to match them in a circuit.
-3. The open-loop gain of the operational amplifier changes with temperature, this cannot maintain the normal operation of the circuit.</p>
-  <p>To solve the above problems, it is necessary to feedback part of the output back to the input (feedback to the inverting input terminal: negative feedback; feedback to the non-inverting input terminal: positive feedback).</p>
-
-  <div class="figure"><img src="images/page_10_diag_2.png" class="diagram" alt="Page 10 Fallback Diagram" /></div>
-
-
-  <div class="figure"><img src="images/page_10_diag_3.png" class="diagram" alt="Page 10 Fallback Diagram" /></div>
+  <p><strong>&#9316; Saturation voltage</strong> $U_{sat}$.</p>
+  <div class="figure"><img src="images/page_10_diag_1.png" class="diagram" alt="Transfer characteristic of the operational amplifier: output voltage against differential input voltage, linear between minus and plus U_ds and flat at plus or minus U_sat outside" /><div class="caption">Transfer characteristic $u_o$ against $u_d$. The straight segment of slope $A$ runs between $-U_{ds}$ and $+U_{ds}$; beyond it the output is clamped at $\pm U_{sat}$.</div></div>
+  <p>While the input $u_d$ lies in the range $(-U_{ds},\, +U_{ds})$, the relation</p>
+  <p>$$ u_o = A\,u_d $$</p>
+  <p>holds: this is the <em>linear region</em>.</p>
+  <p>While the input $u_d$ lies in $(-\infty,\, -U_{ds}) \cup (+U_{ds},\, +\infty)$, the output of the operational amplifier is $-U_{sat}$ or $+U_{sat}$. Seen from outside it is then equivalent to an independent voltage source; this is the positive (negative) <em>saturation region</em>.</p>
+  <p><strong>Circuit model of the operational amplifier at d.c. and at low frequency.</strong> (From the point of view of circuit analysis, $R_i \rightarrow \infty$ and $R_o \rightarrow 0$.)</p>
+  <div class="figure"><img src="images/page_10_diag_2.png" class="diagram" alt="Circuit model of the operational amplifier: input resistance R_i between the two input terminals, and a voltage-controlled voltage source A(u_plus minus u_minus) in series with the output resistance R_o" /><div class="caption">Full model: the input resistance $R_i$ across the two input terminals, and the controlled source $A(u_+ - u_-)$ in series with the output resistance $R_o$.</div></div>
+  <div class="figure"><img src="images/page_10_diag_3.png" class="diagram" alt="Simplified circuit model: the input terminals left open and the controlled source A(u_plus minus u_minus) connected straight to the output" /><div class="caption">Simplified model, with $R_i \rightarrow \infty$ (the input terminals open) and $R_o \rightarrow 0$ (the controlled source connected straight to the output).</div></div>
+  <p><strong>Connecting the operational amplifier directly to the signal sources.</strong> For the reasons that follow, an operational-amplifier circuit of this kind is not practical.</p>
+  <div class="figure"><img src="images/page_10_diag_4.png" class="diagram" alt="Operational amplifier driven directly by two signal sources, one at each input, with the output taken to the common terminal" /><div class="caption">The two signal sources $u_i$ and $u_i'$ drive the inverting and the non-inverting input directly; the output $u_o$ is taken between the output terminal and the common terminal.</div></div>
+  <p><strong>1)</strong> The range of values that the difference $u_i - u_i'$ may take is far too small (outside it the circuit is no longer in the linear region), whereas the input and the output voltages differ enormously in magnitude.</p>
+  <p><strong>2)</strong> The open-loop gains of different operational amplifiers differ greatly, so it is very hard to match one to a given circuit.</p>
+  <p><strong>3)</strong> The open-loop gain of an operational amplifier varies with temperature, so an amplifier built this way cannot be kept working properly.</p>
+  <p>To solve the problems above, part of the output must be led back to the input: led to the inverting input terminal it is <em>negative feedback</em>; led to the non-inverting input terminal it is <em>positive feedback</em>.</p>
 
   </div>
   <hr />
@@ -351,43 +412,36 @@ $$ u_{o} = A(u_{+} - u_{-}) $$</p>
   
   <div class="page" id="page-11">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 11</div>
-  <h3>Ideal Op-Amp:</h3>
-  <h3># Negative Feedback Op-Amp Circuit:
-$$
-\begin{aligned}
-& u_{o} = -A u_{i} \\
-& i = \frac{u_{i} - u_{o}}{R_{1}} \\
-& i = \frac{u_{i} - u_{o}}{R_{f}} \rightarrow \frac{u_{o}}{u_{i}} = -\frac{A R_{f}}{(R_{f} + R_{1}) + A R_{1}} \\
-& -A u_{i} = u_{o}
-\end{aligned}
-$$</h3>
-  <p>Since R1 and Rf are in the kΩ range, A is in the range of 10^5 to 10^8, so uo is approximately -Rf/R1 and independent of A.</p>
-  <p>1) Since -U_sat &lt; uo &lt; U_sat, -U_sat &lt; uo/R1 &lt; U_sat.
-The op-amp input voltage requirements are much lower than without feedback.</p>
-  <p>2) Input voltage u_i and output voltage u_o are in the same order of magnitude (same).</p>
-  <p>3) A is temperature-independent and needs to be sufficiently large.</p>
-  <h3># Ideal Op-Amp:
-Properties:
-1. Input resistance R_in is ∞ → i+ = i- = 0: virtual short
-2. Output resistance R_out is 0 → uo = A(u+ - u-) + uRo(=0)
-3. Open-loop gain A is ∞ → ∞(u+ - u-) = uo ∈ [-U_sat, +U_sat]. u+ = u-: virtual short.</h3>
-  <p>Example:
-1. Voltage follower.
-2. Inverting amplifier.</p>
-  <p>$$
-\frac{u_{o}}{R_{1}} = -\frac{R_{f}}{R_{1}} u_{i}
-$$</p>
-
-  <div class="figure"><img src="images/page_11_diag_1.png" class="diagram" alt="Page 11 Fallback Diagram" /></div>
-
-
-  <div class="figure"><img src="images/page_11_diag_2.png" class="diagram" alt="Page 11 Fallback Diagram" /></div>
-
-
-  <div class="figure"><img src="images/page_11_diag_3.png" class="diagram" alt="Page 11 Fallback Diagram" /></div>
-
-
-  <div class="figure"><img src="images/page_11_diag_4.png" class="diagram" alt="Page 11 Fallback Diagram" /></div>
+  <h3>The Ideal Operational Amplifier</h3>
+  <p><strong>&#9651; The negative-feedback operational-amplifier circuit.</strong></p>
+  <div class="figure"><img src="images/page_11_diag_1.png" class="diagram" alt="Negative-feedback operational-amplifier circuit: source u_i through R_1 to the inverting input, R_f from output back to the inverting input, non-inverting input grounded" /><div class="caption">The source $u_i$ reaches the inverting input through $R_1$; $R_f$ carries part of the output back to the same terminal, and the non-inverting input is tied to the common terminal.</div></div>
+  <div class="figure"><img src="images/page_11_diag_2.png" class="diagram" alt="The same circuit with the amplifier replaced by its model: currents i_1 through R_1 and i_f through R_f, input voltage u_1, and a controlled source minus A u_1 at the output" /><div class="caption">The same circuit after the amplifier is replaced by its model: $i_1$ flows in $R_1$, $i_f$ in $R_f$, the input voltage is $u_1$ and the output is the controlled source $-A u_1$.</div></div>
+  <p>$$ \left\{ \begin{aligned} i_1 &= \frac{u_i - u_1}{R_1} \\[2pt] i_f &= \frac{u_1 - u_o}{R_f} \\[2pt] -A\,u_1 &= u_o \end{aligned} \right. \qquad \Longrightarrow \qquad \frac{u_o}{u_i} = -\,\frac{A R_f}{(R_f + R_1) + A R_1} $$</p>
+  <p>Since $R_1$ and $R_f$ are both of the order of k&Omega;, while $A$ runs from $10^5$ to $10^8$,</p>
+  <p>$$ \frac{u_o}{u_i} \approx -\frac{R_f}{R_1} $$</p>
+  <p>which is independent of $A$.</p>
+  <p><strong>1)</strong> Since $-U_{sat} &lt; u_o &lt; U_{sat}$, it follows that</p>
+  <p>$$ -U_{sat} &lt; u_i\,\frac{R_f}{R_1} &lt; U_{sat} $$</p>
+  <p>so the requirement placed on the input voltage of the operational amplifier is far less stringent than it is without feedback.</p>
+  <p><strong>2)</strong> The input voltage $u_i$ and the output voltage $u_o$ are now of comparable orders of magnitude, the ratio being $R_f/R_1$.</p>
+  <p><strong>3)</strong> The way $A$ varies with temperature no longer matters: the gain is independent of temperature, provided only that $A$ is large enough.</p>
+  <p>&#8658; <strong>The ideal operational amplifier.</strong> Its properties:</p>
+  <p><strong>&#9312;</strong> The input resistance $R_i$ is $\infty$, so that</p>
+  <p>$$ i_+ = i_- = 0 $$</p>
+  <p>&mdash; the <em>virtual open circuit</em>.</p>
+  <p><strong>&#9313;</strong> The output resistance $R_o$ is $0$, so that</p>
+  <p>$$ u_o = A\,(u_+ - u_-) + u_{R_o}, \qquad u_{R_o} = 0 $$</p>
+  <p><strong>&#9314;</strong> The open-loop gain $A$ is $\infty$, so that</p>
+  <p>$$ \infty \cdot (u_+ - u_-) = u_o \in [-U_{sat},\, +U_{sat}] \qquad \Longrightarrow \qquad u_+ = u_- $$</p>
+  <p>&mdash; the <em>virtual short circuit</em>.</p>
+  <p><strong>Examples.</strong></p>
+  <p><strong>1) The voltage follower.</strong></p>
+  <div class="figure"><img src="images/page_11_diag_3.png" class="diagram" alt="Voltage follower: u_i at the non-inverting input and the output tied straight back to the inverting input" /><div class="caption">The voltage follower: $u_i$ drives the non-inverting input and the output is tied straight back to the inverting input.</div></div>
+  <p>$$ u_i = u_o $$</p>
+  <p>This isolates the signal source from the load circuit, and so removes the loading effect.</p>
+  <p><strong>2) The inverting proportional amplifier.</strong></p>
+  <div class="figure"><img src="images/page_11_diag_4.png" class="diagram" alt="Inverting proportional amplifier: u_i through R_1 to the inverting input, R_f from output back to the inverting input, non-inverting input grounded" /><div class="caption">The inverting proportional amplifier.</div></div>
+  <p>$$ \frac{u_i}{R_1} = -\frac{u_o}{R_f} \qquad \Longrightarrow \qquad u_o = -\frac{R_f}{R_1}\,u_i $$</p>
 
   </div>
   <hr />
@@ -395,34 +449,31 @@ $$</p>
   
   <div class="page" id="page-12">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 12</div>
-  <p>3) Common-Mode Amplifier</p>
-  <p>$$ u_{o} = u_{1} + u_{2} + u_{3} = -\frac{R_{1}}{R_{2}} u_{1} $$</p>
-  <p>$$ i_{+} = i_{-} = 0 $$</p>
-  <p>$$ u_{1} = \frac{R_{2}}{R_{1} + R_{2}} u_{o} \Rightarrow u_{o} = (1 + \frac{R_{2}}{R_{1}}) u_{1} $$</p>
-  <p>4) Differential Amplifier</p>
-  <p>$$ u_{o} = -\left(\frac{R_{1}}{R_{1}} u_{1} + \frac{R_{2}}{R_{2}} u_{2} + \frac{R_{3}}{R_{3}} u_{3}\right) $$</p>
-  <p>5) Subtractor</p>
-  <p>$$ u_{o} = -\frac{R_{1}}{R_{1} + R_{2}} u_{1} $$</p>
-  <p>6) Voltage-Controlled Current Source</p>
-  <p>$$ u_{o} = -\frac{R_{1}}{R_{1} + R_{2}} u_{1} $$</p>
-  <p>7) Negative Resistance</p>
-  <p>$$ u_{1} = u_{2} $$</p>
-  <p>$$ u_{2} = -\frac{R_{1}}{R_{2}} u_{1} $$</p>
-  <p>$$ u_{1} = u_{2} $$</p>
-  <p>8) Voltage Comparator (No Feedback)</p>
-  <p>$$ u_{o} > u_{ref} \text{, then output } -u_{in} $$</p>
-  <p>$$ u_{o} &lt; u_{ref} \text{, then output } u_{sat} $$</p>
-
-  <div class="figure"><img src="images/page_12_diag_1.png" class="diagram" alt="Page 12 Fallback Diagram" /></div>
-
-
-  <div class="figure"><img src="images/page_12_diag_2.png" class="diagram" alt="Page 12 Fallback Diagram" /></div>
-
-
-  <div class="figure"><img src="images/page_12_diag_3.png" class="diagram" alt="Page 12 Fallback Diagram" /></div>
-
-
-  <div class="figure"><img src="images/page_12_diag_4.png" class="diagram" alt="Page 12 Fallback Diagram" /></div>
+  <p><strong>3) The non-inverting proportional amplifier.</strong></p>
+  <div class="figure"><img src="images/page_12_diag_1.png" class="diagram" alt="Non-inverting proportional amplifier: u_i at the non-inverting input, with R_1 from the output back to the inverting node and R_2 from that node to the common terminal" /><div class="caption">$u_i$ drives the non-inverting input; $R_1$ returns part of the output to the inverting node and $R_2$ takes that node to the common terminal.</div></div>
+  <p>$$ i_+ = i_- = 0 $$</p>
+  <p>$$ u_i = \frac{R_2}{R_1 + R_2}\,u_o \qquad \Longrightarrow \qquad u_o = \left(1 + \frac{R_1}{R_2}\right) u_i $$</p>
+  <p><strong>4) The inverting adder.</strong></p>
+  <div class="figure"><img src="images/page_12_diag_2.png" class="diagram" alt="Inverting adder: three inputs u_1, u_2, u_3 reaching the inverting node through R_1, R_2 and R_3, with R_f as the feedback resistance" /><div class="caption">The three inputs reach the inverting node through $R_1$, $R_2$ and $R_3$; $R_f$ is the feedback resistance.</div></div>
+  <p>$$ \frac{u_1}{R_1} + \frac{u_2}{R_2} + \frac{u_3}{R_3} = -\frac{u_o}{R_f} $$</p>
+  <p>$$ \therefore\quad u_o = -\left( \frac{R_f}{R_1}u_1 + \frac{R_f}{R_2}u_2 + \frac{R_f}{R_3}u_3 \right) $$</p>
+  <p><strong>5) The subtractor.</strong></p>
+  <div class="figure"><img src="images/page_12_diag_3.png" class="diagram" alt="Subtractor: u_1 reaching the inverting node through R_1 with feedback R_f, and u_2 reaching the non-inverting node through R_1 with R_f to the common terminal" /><div class="caption">$u_1$ reaches the inverting node through $R_1$ with $R_f$ in feedback; $u_2$ reaches the non-inverting node through an equal $R_1$, with an equal $R_f$ to the common terminal.</div></div>
+  <p>$$ \left\{ \begin{aligned} \frac{u_1 - u}{R_1} &= \frac{u - u_o}{R_f} && \text{(virtual open circuit)} \\[2pt] u &= \frac{R_f}{R_1 + R_f}\,u_2 && \text{(KVL)} \end{aligned} \right. $$</p>
+  <p>Eliminating $u$ gives</p>
+  <p>$$ u_o = -\frac{R_f}{R_1}\,(u_1 - u_2) $$</p>
+  <p><strong>6) The voltage-controlled current source.</strong></p>
+  <div class="figure"><img src="images/page_12_diag_4.png" class="diagram" alt="Voltage-controlled current source: u_i reaching the non-inverting input through R_2, the load R_L carrying the output current, and R_1 from the junction below the load to the common terminal, that junction feeding the inverting input" /><div class="caption">$u_i$ reaches the non-inverting input through $R_2$, which carries no current. The load $R_L$ sits in the output branch, and $R_1$ runs from the junction below it to the common terminal; that same junction is the inverting input.</div></div>
+  <p>$$ i = \frac{u_i}{R_1} $$</p>
+  <p>which is independent of the value of the load resistance $R_L$.</p>
+  <p><strong>7) The negative resistance.</strong></p>
+  <div class="figure"><img src="images/page_12_diag_5.png" class="diagram" alt="Negative-resistance converter: u_1 at the non-inverting input, R_1 from the output back to that input carrying i_1, and R_2 and R from the inverting node, the current i_2 flowing through R" /><div class="caption">Negative-resistance converter. $u_1$ is applied at the non-inverting input, $R_1$ carries $i_1$ from the output back to it, and $R_2$ with $R$ sets the current $i_2$.</div></div>
+  <p>$$ \left\{ \begin{aligned} u_2 &= -\,i_2 R \\ i_1 R_1 &= i_2 R_2 \\ u_1 &= u_2 \end{aligned} \right. $$</p>
+  <p>$$ \therefore\quad \frac{u_1}{i_1} = \frac{u_2}{\dfrac{R_2}{R_1}\,i_2} = \frac{R_1}{R_2}\cdot\frac{u_2}{i_2} = -\frac{R_1}{R_2}\,R $$</p>
+  <p><strong>8) The voltage comparator</strong> (no feedback).</p>
+  <div class="figure"><img src="images/page_12_diag_6.png" class="diagram" alt="Voltage comparator: the reference voltage at the non-inverting input and u_i at the inverting input, with no feedback path" /><div class="caption">The reference $U_{ref}$ sits at the non-inverting input and $u_i$ at the inverting input; there is no feedback path.</div></div>
+  <p>If $u_i > U_{ref}$, the output is $-U_{sat}$.</p>
+  <p>If $u_i &lt; U_{ref}$, the output is $+U_{sat}$.</p>
 
   </div>
   <hr />
