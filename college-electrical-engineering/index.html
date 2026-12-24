@@ -5218,34 +5218,59 @@
     
   <div class="page" id="comm-page-46">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 46</div>
-  <p>4. Oscillator frequency stability.  
-   Causes: parasitic inductance, DC voltage, Q value, temperature...  
-   Solution: standardization, temperature compensation, operating point, voltage, input resistance...</p>
-  <p>5. Crystal Oscillator.  
-$$ f \propto \frac{1}{\text{frequency}} $$  
-$$ f_0 = \frac{1}{2\pi\sqrt{L_0C_0}} $$  
-$$ f_p = \frac{1}{2\pi\sqrt{L_0C_0}} $$  
-$$ f_n = \frac{1}{2\pi\sqrt{L_0C_0}} $$  
-$$ f_1 \approx (1 + \frac{1}{2} \frac{1}{C_0} Q) f_0 $$  
-$$ f_2 \approx (1 - \frac{1}{2} \frac{1}{C_0} Q) f_0 $$  
-$$ f_2 - f_1 \approx f_p - f_n \approx \frac{1}{2} C_0 \cdot f_0 \approx 0 $$</p>
-  <p>1. Series crystal oscillator: crystal works at high Q short circuit (f = f_0)  
-2. Parallel crystal oscillator: crystal works at low Q (f_0 &lt; f &lt; f_p).</p>
-<div class="figure"><img src="images/comm_page_46_diag_1.png" class="diagram" alt="Page 46 Diagram 1" /></div>
-<div class="figure"><img src="images/comm_page_46_diag_2.png" class="diagram" alt="Page 46 Diagram 2" /></div>
-  <p>3. Quartz crystal oscillator (fundamental and odd harmonics).  
-$$ f_0 \in (2k-1) f, (2k+1) f $$  
-$$ f &lt; f_0: \text{resonant frequency, no phase shift condition.} $$  
-$$ f > (2k+1) f: \text{feedback small, amplitude flat condition.} $$  
-$$ f = (2k+1) f: \text{resonant frequency.} $$</p>
-  <p>6. Other Oscillator Forms.  
-1. Wien Bridge Oscillator.  
-2. RC Phase Shift Oscillator  
-3. Integrator Oscillator  
-4. Voltage-Controlled Oscillator.</p>
-<div class="figure"><img src="images/comm_page_46_diag_3.png" class="diagram" alt="Page 46 Diagram 3" /></div>
-<div class="figure"><img src="images/comm_page_46_diag_4.png" class="diagram" alt="Page 46 Diagram 4" /></div>
-<div class="figure"><img src="images/comm_page_46_diag_5.png" class="diagram" alt="Page 46 Diagram 5" /></div>
+    <p><em>Written in red across the top of the page, as a reminder of what the last page settled: a low $Q$ &rarr; use a crystal; stray parameters &rarr; Clapp or Seiler; feedback that drags $Q$ down &rarr; an emitter follower.</em></p>
+
+    <p><strong>4. The frequency stability of an oscillator.</strong></p>
+    <p><strong>What one sees:</strong> phase noise.</p>
+    <p><strong>Where it comes from:</strong> stray inductance, the d.c. voltage, the value of $Q$, temperature&nbsp;&hellip;</p>
+    <p><strong>What to do about it:</strong> a tank built of components that hold their value, a constant temperature, the operating point, a regulated voltage source, the tapping coefficient&nbsp;&hellip;</p>
+
+    <p><strong>5. The crystal oscillator.</strong></p>
+    <div class="figure"><img src="images/comm_page_46_diag_1.png" class="diagram" alt="Equivalent circuit of a quartz crystal: the static capacitance C_0 across a set of parallel motional branches, each a series L_q, C_q, R_q" /><div class="caption">The equivalent circuit of the crystal: the static capacitance $C_0$ across the motional branches $L_{q1}, C_{q1}, R_{q1}$ to $L_{qn}, C_{qn}, R_{qn}$.</div></div>
+    <p>$$ f \propto \frac{1}{\text{thickness}} $$</p>
+    <p>$$ \text{series: } f_q = \frac{1}{2\pi \sqrt{L_q C_q}}, \qquad \text{parallel: } f_p = \frac{1}{2\pi \sqrt{L_q \dfrac{C_q C_0}{C_q + C_0}}} \quad (\text{with } R_q \text{ left out}) $$</p>
+    <div class="figure"><img src="images/comm_page_46_diag_2.png" class="diagram" alt="The crystal's resistance, reactance, impedance magnitude and phase plotted against frequency, each marked at f_q and f_p" /><div class="caption">$R$, $X$, $|Z|$ and $\varphi$ against frequency. Between $f_q$ and $f_p$ the crystal is inductive and the phase sits at $+\pi/2$; everywhere else it is capacitive.</div></div>
+    <p>With $R_q$ kept in, the two frequencies at which the reactance really vanishes are</p>
+    <p>$$ f_1 \approx \left( 1 + \frac{1}{2 \dfrac{C_q}{C_0} Q^{2}} \right) f_q, \qquad f_2 = \left( 1 - \frac{1}{2 \dfrac{C_q}{C_0} Q^{2}} \right) f_p $$</p>
+    <p>$$ f_2 - f_1 \approx f_p - f_q \approx \frac{1}{2}\, \frac{C_q}{C_0}\, f_q \approx 0 $$</p>
+    <p>&mdash; the two resonances sit almost on top of one another, which is exactly why the reactance climbs so steeply between them.</p>
+
+    <p><strong>&#9314; The series-mode crystal oscillator:</strong> the crystal is used as a high-$Q$ short circuit, at $f = f_q$. A small inductance may be hung across the crystal to cancel $C_0$, which raises the feedback and makes the circuit start faster.</p>
+    <p><strong>&#9315; The parallel-mode crystal oscillator:</strong> the crystal is used as an inductance, at $f_q < f \to f_p$.</p>
+    <div class="figure"><img src="images/comm_page_46_diag_3.png" class="diagram" alt="Pierce crystal oscillator: the crystal between base and ground with a capacitive divider, the tank capacitor on the collector side" /><div class="caption">Pierce.</div></div>
+    <div class="figure"><img src="images/comm_page_46_diag_4.png" class="diagram" alt="Miller crystal oscillator: the crystal on the base side and an inductor on the collector side" /><div class="caption">Miller.</div></div>
+
+    <p><strong>&#9316; The overtone crystal oscillator</strong> &mdash; it works on an odd multiple of the fundamental.</p>
+    <div class="figure"><img src="images/comm_page_46_diag_5.png" class="diagram" alt="Overtone crystal oscillator: a capacitive three-point circuit whose collector-side element is a parallel LC tank tuned between two odd overtones" /><div class="caption">The overtone circuit: the collector-side element is a parallel $LC$ tank, tuned so that it looks capacitive at the wanted overtone and inductive below it.</div></div>
+    <p>$$ f_0 \in \big( (2k-1) f, \;\; (2k+1) f \big) $$</p>
+    <p>$$ \left\{ \begin{aligned} &f < f_0: && \text{the tank is inductive, so the phase-balance condition is not met} \\ &f > (2k+1) f: && \text{the feedback factor is small, so the amplitude condition is not met} \\ &f = (2k+1) f: && \text{it resonates on the overtone} \end{aligned} \right. $$</p>
+
+    <p><strong>6. Other forms of oscillator.</strong></p>
+    <p><strong>&#9312; The Wien-bridge oscillator.</strong></p>
+    <div class="figure">
+    <svg viewBox="0 0 540 265" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="Feedback factor against frequency in a Wien-bridge oscillator: the positive-feedback branch peaks at omega zero while the negative-feedback branch is flat"
+         style="max-width:100%; height:auto; color:inherit;">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M70 215 H494"/><path d="M486 209 L498 215 L486 221 Z" fill="currentColor" stroke="none"/>
+        <path d="M70 215 V38"/><path d="M64 46 L70 34 L76 46 Z" fill="currentColor" stroke="none"/>
+        <path d="M85 203 C 160 201, 196 162, 216 98 C 223 74, 239 74, 246 98 C 266 162, 330 201, 440 203"/>
+        <path d="M85 112 H386"/>
+        <path d="M231 76 V215" stroke-dasharray="6 5"/>
+        <path d="M392 170 L358 186" stroke-width="1.3"/>
+      </g>
+      <g fill="currentColor" font-size="15" font-family="Georgia, 'Times New Roman', serif">
+        <text x="48" y="46" font-style="italic">F</text>
+        <text x="500" y="221" font-style="italic">&#969;</text>
+        <text x="214" y="236" font-style="italic">&#969;<tspan font-size="10" dy="4" font-style="normal">0</tspan></text>
+        <text x="394" y="108">negative feedback</text>
+        <text x="396" y="175">positive feedback</text>
+      </g>
+    </svg>
+    <div class="caption">The positive feedback peaks at $\omega_0$ and the negative feedback is flat, so only at $\omega_0$ does the loop gain exceed one.</div></div>
+    <p><strong>&#9313; The phase-shift $RC$ oscillator:</strong> three $RC$ sections, which together turn the phase by $180^\circ$ at $\omega_0$, followed by an inverting amplifier.</p>
+    <p><strong>&#9314; The integrator sine-wave oscillator:</strong> two cascaded integrators and an inverting amplifier.</p>
+    <p><strong>&#9315; The voltage-controlled oscillator:</strong> made with a varactor diode; the next chapter has the details.</p>
   </div>
   <hr />
 
