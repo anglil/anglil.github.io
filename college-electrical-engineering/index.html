@@ -5672,31 +5672,178 @@
     
   <div class="page" id="comm-page-52">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 52</div>
-  <p>3. Digital Modulation
-   ASK.
-   - Frequency Demodulator
-   - Sampler
-   - Decision器
-   FSK (fm = fc + af: 信号; fs = fc - af: 信号) MF = 2fd / fs
-   DBPSK.
-   - 1bit延时
-   QPSK.
-   - 跳并转换
-   - sinout
-   - cosout</p>
-  <p>7. Loop Filter
-1. Overview.
-   Feedback control system: AGC, AFC, APC → PLL.
-   Among them, PLL: narrowband (noise, frequency combination), loop filter, signal detection.</p>
-  <p>2. PLL Basic Principles.
-   1. PD: Phase detector, low-pass filter
-   2. LF: Loop filter, low-pass filter in the loop, part of the loop filter memory
-   3. VCO: Voltage-controlled oscillator</p>
-  <p>3. PLL Linear Analysis.
-   When θe is small, f[θe(t)] ≈ k_d θe(t) + s[θe(t)] + k_w k_d H[θe(t)] = s[θe(t)]
-   θe(t) + k_w k_d H[θe(t)] = s[θe(t)]</p>
+    <p><strong>3. Digital modulation.</strong></p>
+    <p><strong>ASK.</strong></p>
+    <div class="figure">
+    <svg viewBox="0 0 620 110" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="Amplitude-shift-keying receiver: an intermediate-frequency demodulator, a sampler and a decision circuit in a row"
+         style="max-width:100%; height:auto; color:inherit;">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 55 H54"/><path d="M54 49 L66 55 L54 61 Z" fill="currentColor" stroke="none"/>
+        <rect x="66" y="29" width="160" height="52" rx="2"/>
+        <path d="M226 55 H268"/><path d="M268 49 L280 55 L268 61 Z" fill="currentColor" stroke="none"/>
+        <rect x="280" y="29" width="118" height="52" rx="2"/>
+        <path d="M398 55 H440"/><path d="M440 49 L452 55 L440 61 Z" fill="currentColor" stroke="none"/>
+        <rect x="452" y="29" width="118" height="52" rx="2"/>
+        <path d="M570 55 H596"/><path d="M596 49 L608 55 L596 61 Z" fill="currentColor" stroke="none"/>
+      </g>
+      <g fill="currentColor" font-size="15" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+        <text x="146" y="61">IF demodulator</text>
+        <text x="339" y="61">sampler</text>
+        <text x="511" y="61">decision</text>
+      </g>
+    </svg>
+    <div class="caption">Demodulate at the intermediate frequency, sample, then decide.</div></div>
+    <p><strong>FSK</strong> &mdash; $f_m = f_c + \Delta f$ for a mark and $f_s = f_c - \Delta f$ for a space, with $m_F = \dfrac{2\Delta f}{f_b}$.</p>
+    <div class="figure">
+    <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="Frequency-shift-keying receiver: two arms, each mixing with one of the two tones, filtering and envelope-detecting, compared at the end"
+         style="max-width:100%; height:auto; color:inherit;">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 140 H66"/><path d="M66 134 L78 140 L66 146 Z" fill="currentColor" stroke="none"/>
+        <path d="M78 60 V220"/>
+        <path d="M78 60 H100"/><path d="M78 220 H100"/>
+        <circle cx="120" cy="60" r="18"/><path d="M109 49 L131 71 M131 49 L109 71"/>
+        <circle cx="120" cy="220" r="18"/><path d="M109 209 L131 231 M131 209 L109 231"/>
+        <path d="M120 24 V30"/><path d="M114 42 L120 30 L126 42 Z" fill="currentColor" stroke="none"/>
+        <path d="M120 262 V250"/><path d="M114 250 L120 238 L126 250 Z" fill="currentColor" stroke="none"/>
+        <path d="M138 60 H174"/><path d="M174 54 L186 60 L174 66 Z" fill="currentColor" stroke="none"/>
+        <path d="M138 220 H174"/><path d="M174 214 L186 220 L174 226 Z" fill="currentColor" stroke="none"/>
+        <rect x="186" y="36" width="88" height="48" rx="2"/>
+        <rect x="186" y="196" width="88" height="48" rx="2"/>
+        <path d="M274 60 H310"/><path d="M310 54 L322 60 L310 66 Z" fill="currentColor" stroke="none"/>
+        <path d="M274 220 H310"/><path d="M310 214 L322 220 L310 226 Z" fill="currentColor" stroke="none"/>
+        <rect x="322" y="34" width="180" height="52" rx="2"/>
+        <rect x="322" y="194" width="180" height="52" rx="2"/>
+        <path d="M502 60 H560 V130 H578"/><path d="M578 124 L590 130 L578 136 Z" fill="currentColor" stroke="none"/>
+        <path d="M502 220 H560 V178 H578"/><path d="M578 172 L590 178 L578 184 Z" fill="currentColor" stroke="none"/>
+        <path d="M592 108 L592 200 L676 154 Z"/>
+        <path d="M676 154 H718"/><path d="M718 148 L730 154 L718 160 Z" fill="currentColor" stroke="none"/>
+      </g>
+      <g fill="currentColor" font-size="15" font-family="Georgia, 'Times New Roman', serif">
+        <text x="112" y="20" font-style="italic">f<tspan font-size="10" dy="4" font-style="normal">m</tspan></text>
+        <text x="112" y="288" font-style="italic">f<tspan font-size="10" dy="4" font-style="normal">s</tspan></text>
+        <text x="202" y="66">HPF</text>
+        <text x="202" y="226">HPF</text>
+        <text x="336" y="66">envelope detector</text>
+        <text x="336" y="226">envelope detector</text>
+        <text x="604" y="136">&#8722;</text>
+        <text x="604" y="186">+</text>
+      </g>
+    </svg>
+    <div class="caption">One arm for each tone: mix, filter, detect the envelope, and let a comparator choose between them.</div></div>
+    <p style="font-size:0.9rem; color:var(--text-light);">The notebook marks both filters HPF. After mixing with its own tone the wanted term lands at zero frequency and the unwanted one at $2\Delta f$, so a low-pass &mdash; or a band-pass about each tone, taken before the mixers &mdash; is what sorts the two arms out; a high-pass would pass the wrong one.</p>
+    <p><strong>DBPSK.</strong></p>
+    <div class="figure">
+    <svg viewBox="0 0 620 210" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="Differential binary phase-shift-keying detector: the signal multiplied by itself delayed one bit, then low-pass filtered"
+         style="max-width:100%; height:auto; color:inherit;">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 56 H268"/><path d="M268 50 L280 56 L268 62 Z" fill="currentColor" stroke="none"/>
+        <circle cx="68" cy="56" r="3.4" fill="currentColor"/>
+        <path d="M68 56 V130 H110"/><path d="M110 124 L122 130 L110 136 Z" fill="currentColor" stroke="none"/>
+        <rect x="122" y="106" width="150" height="48" rx="2"/>
+        <path d="M272 130 H300 V86"/><path d="M294 86 L300 74 L306 86 Z" fill="currentColor" stroke="none"/>
+        <circle cx="300" cy="56" r="19"/><path d="M288 44 L312 68 M312 44 L288 68"/>
+        <path d="M319 56 H358"/><path d="M358 50 L370 56 L358 62 Z" fill="currentColor" stroke="none"/>
+        <rect x="370" y="32" width="96" height="48" rx="2"/>
+        <path d="M466 56 H540"/><path d="M540 50 L552 56 L540 62 Z" fill="currentColor" stroke="none"/>
+      </g>
+      <g fill="currentColor" font-size="15" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+        <text x="197" y="136">one-bit delay</text>
+        <text x="418" y="62">LPF</text>
+      </g>
+    </svg>
+    <div class="caption">The wave multiplied by itself delayed one bit, then a low-pass filter.</div></div>
+    <p><strong>QPSK.</strong></p>
+    <div class="figure">
+    <svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="Quadrature phase-shift-keying modulator: the bit stream is split into two, each half multiplied by a quadrature carrier, and the two added"
+         style="max-width:100%; height:auto; color:inherit;">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 130 H54"/><path d="M54 124 L66 130 L54 136 Z" fill="currentColor" stroke="none"/>
+        <rect x="66" y="100" width="170" height="60" rx="2"/>
+        <path d="M236 112 H300 V60 H348"/><path d="M348 54 L360 60 L348 66 Z" fill="currentColor" stroke="none"/>
+        <path d="M236 148 H300 V200 H348"/><path d="M348 194 L360 200 L348 206 Z" fill="currentColor" stroke="none"/>
+        <circle cx="382" cy="60" r="19"/><path d="M370 48 L394 72 M394 48 L370 72"/>
+        <circle cx="382" cy="200" r="19"/><path d="M370 188 L394 212 M394 188 L370 212"/>
+        <path d="M382 98 V91"/><path d="M376 91 L382 79 L388 91 Z" fill="currentColor" stroke="none"/>
+        <path d="M382 162 V169"/><path d="M376 169 L382 181 L388 169 Z" fill="currentColor" stroke="none"/>
+        <path d="M401 60 H520 V112"/><path d="M401 200 H520 V148"/>
+        <circle cx="520" cy="130" r="19"/><path d="M506 130 H534 M520 116 V144"/>
+        <path d="M539 130 H600"/><path d="M600 124 L612 130 L600 136 Z" fill="currentColor" stroke="none"/>
+      </g>
+      <g fill="currentColor" font-size="15" font-family="Georgia, 'Times New Roman', serif">
+        <text x="151" y="136" text-anchor="middle">serial to parallel</text>
+        <text x="398" y="112">sin&#8201;<tspan font-style="italic">&#969;</tspan><tspan font-size="10" dy="4">c</tspan><tspan font-size="15" dy="-4" font-style="italic">t</tspan></text>
+        <text x="398" y="158">cos&#8201;<tspan font-style="italic">&#969;</tspan><tspan font-size="10" dy="4">c</tspan><tspan font-size="15" dy="-4" font-style="italic">t</tspan></text>
+      </g>
+    </svg>
+    <div class="caption">The bits are split two ways, each half rides a carrier in quadrature with the other, and the two are added.</div></div>
 
-  <div class="figure"><img src="images/comm_page_52_diag_1.png" class="diagram" alt="Page 52 Fallback Diagram" /></div>
+    <p><strong>In summary: the transmitter that modulates the angle.</strong></p>
+    <p><strong>&#9312;</strong> Because the wave is limited its amplitude is constant, so an efficient class-C amplifier may be used &mdash; which amplitude modulation will not allow.</p>
+    <p><strong>&#9313;</strong> Because the wave is limited, amplitude noise does not get through; and pre-emphasis with de-emphasis lifts the signal-to-noise ratio.</p>
+    <p><strong>&#9312;</strong> It takes up a wide band: $BW \approx 2(m+1)F$.</p>
+    <p><strong>&#9313;</strong> The system is complicated.</p>
+
+    <h3>VII. The Phase-Locked Loop</h3>
+    <p><strong>1. In outline.</strong></p>
+    <p>Feedback control systems: AGC, AFC, APC &rarr; the PLL.</p>
+    <p>What the PLL is for: narrow-band tracking, which is to say filtering; frequency synthesis; modulating and demodulating; and detecting signals.</p>
+
+    <p><strong>2. How the loop works.</strong></p>
+    <p>$$ \left\{ \begin{aligned} &\text{pulling in} \\ &\text{locked: tracking the modulation, tracking the carrier (narrow-band tracking)} \end{aligned} \right. $$</p>
+    <p><strong>&#9312; PD</strong> &mdash; it detects the phase: it takes one phase from the other and turns the difference into a voltage.</p>
+    <p><strong>&#9313; LF</strong> &mdash; it filters: it takes the noise out of the error voltage, and gives the loop a short memory.</p>
+    <p><strong>&#9314; VCO</strong> &mdash; it modulates the frequency: by its nature it integrates.</p>
+    <div class="figure">
+    <svg viewBox="0 0 780 220" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="Phase-locked loop: the phase error drives the detector characteristic, the loop filter, the oscillator gain and an integrator, whose output is fed back"
+         style="max-width:100%; height:auto; color:inherit;">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 62 H76"/>
+        <circle cx="96" cy="62" r="19"/><path d="M82 62 H110 M96 48 V76"/>
+        <path d="M115 62 H168"/><path d="M168 56 L180 62 L168 68 Z" fill="currentColor" stroke="none"/>
+        <rect x="180" y="38" width="86" height="48" rx="2"/>
+        <path d="M266 62 H300"/><path d="M300 56 L312 62 L300 68 Z" fill="currentColor" stroke="none"/>
+        <rect x="312" y="38" width="86" height="48" rx="2"/>
+        <path d="M398 62 H440"/><path d="M440 56 L452 62 L440 68 Z" fill="currentColor" stroke="none"/>
+        <circle cx="472" cy="62" r="19"/><path d="M460 50 L484 74 M484 50 L460 74"/>
+        <path d="M472 24 V32"/><path d="M466 32 L472 44 L478 32 Z" fill="currentColor" stroke="none"/>
+        <path d="M491 62 H524"/><path d="M524 56 L536 62 L524 68 Z" fill="currentColor" stroke="none"/>
+        <rect x="536" y="36" width="124" height="52" rx="2"/>
+        <path d="M660 62 H736"/><path d="M736 56 L748 62 L736 68 Z" fill="currentColor" stroke="none"/>
+        <circle cx="700" cy="62" r="3.4" fill="currentColor"/>
+        <path d="M700 62 V168 H96 V81"/><path d="M90 81 L96 93 L102 81 Z" fill="currentColor" stroke="none"/>
+      </g>
+      <g fill="currentColor" font-size="15" font-family="Georgia, 'Times New Roman', serif">
+        <text x="22" y="50" font-style="italic">&#952;<tspan font-size="10" dy="4" font-style="normal">i</tspan></text>
+        <text x="76" y="40">+</text>
+        <text x="106" y="112">&#8722;</text>
+        <text x="118" y="112" font-style="italic">&#952;<tspan font-size="10" dy="4" font-style="normal">o</tspan></text>
+        <text x="130" y="50" font-style="italic">&#952;<tspan font-size="10" dy="4" font-style="normal">e</tspan></text>
+        <text x="206" y="68" font-style="italic">f<tspan font-style="normal">[&#8201;&#183;&#8201;]</tspan></text>
+        <text x="334" y="68" font-style="italic">h<tspan font-style="normal">(</tspan>t<tspan font-style="normal">)</tspan></text>
+        <text x="486" y="22" font-style="italic">K<tspan font-size="10" dy="4" font-style="normal">&#969;</tspan></text>
+        <text x="552" y="70">&#8747;<tspan font-size="10" dy="5">0</tspan><tspan font-size="10" dy="-16" font-style="italic">t</tspan><tspan font-size="15" dy="11">&#8201;[&#8201;&#183;&#8201;]&#8201;</tspan><tspan font-style="italic">dt</tspan></text>
+        <text x="704" y="50" font-style="italic">&#952;<tspan font-size="10" dy="4" font-style="normal">o</tspan></text>
+      </g>
+    </svg>
+    <div class="caption">The loop drawn out: the phase error through the detector's characteristic, the filter, the oscillator's gain and the integration that the oscillator itself performs.</div></div>
+    <p style="font-size:0.9rem; color:var(--text-light);">The notebook labels the fed-back phase $\theta_e$ as well; it is $\theta_o$, since $\theta_e = \theta_i - \theta_o$ is what comes out of the adder.</p>
+    <p>$$ V_{in} = V_{im} \sin \big( \omega_{io} t + \theta_i(t) \big), \qquad V_{out} = V_{om} \cos \big( \omega_{oo} t + \theta_o(t) \big) $$</p>
+    <p>$$ \frac{d\theta_e}{dt} + K_{\omega} \int_0^t h(t - \tau)\, f\big[ \theta_e(\tau) \big] \, d\tau = \big( \omega_{io} - \omega_{oo} \big) + \frac{d\theta_i}{dt} $$</p>
+
+    <p><strong>3. The loop treated as linear.</strong></p>
+    <p>When $\theta_e$ is small, $f\big[ \theta_e(\tau) \big] \approx k_d\, \theta_e(\tau)$, so that</p>
+    <p>$$ s\, \theta_e(s) + K_{\omega} k_d H(s)\, \theta_e(s) = s\, \theta_i(s) $$</p>
+    <p><strong>&#9312; What happens once it has settled.</strong></p>
+    <p>$$ \left\{ \begin{aligned} &\text{the instantaneous frequency difference is zero} \\ &\text{the error phase stands at a constant; with a sine phase detector, } \varphi_{e\infty} = \arcsin \frac{\omega_{io} - \omega_{oo}}{K_P A_v} \end{aligned} \right. $$</p>
+    <p>The hold-in range:</p>
+    <p>$$ \omega_{oo} - \Delta \omega_H \;\le\; \omega_{io} \;\le\; \omega_{oo} + \Delta \omega_H $$</p>
+    <p>$$ \left\{ \begin{aligned} &\text{with a sine phase detector, } \Delta \omega_H = K_P A_v \\ &\text{if } A_v \text{ is very large, how far the VCO stays linear is what limits the range} \end{aligned} \right. $$</p>
+    <p><em>Written in red across the top of the page: whether the loop will lock depends on whether the capture range covers the whole band of the carrier frequency $\pm \Delta f_m$; and the hold-in range is the smaller of the VCO's linear range and $K_P$.</em></p>
 
   </div>
   <hr />
