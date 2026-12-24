@@ -3204,56 +3204,55 @@
     
   <div class="page" id="comm-page-5">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 5</div>
-  <p>The page contains a detailed analysis of a differential amplifier circuit. It includes mathematical derivations and circuit diagrams. Here's the translated content:</p>
-  <p>---</p>
-  <p><strong>5. Differential Amplifier Circuit</strong></p>
-  <p>Let V1 and V2 be arbitrary amplitude and phase signals:
-$$V_{o1} = \frac{1}{2}(V_{i1} + V_{i2}) + \frac{1}{2}(V_{i1} - V_{i2})$$
-$$V_{o2} = \frac{1}{2}(V_{i1} + V_{i2}) - \frac{1}{2}(V_{i1} - V_{i2})$$
-Common mode input signal: Vic = (V1 + V2) / 2
-Differential mode input signal: Vid = V1 - V2</p>
-<div class="figure"><img src="images/comm_page_5_diag_1.png" class="diagram" alt="Page 5 Diagram 1" /></div>
-  <p>The circuit diagram shows a differential amplifier with two transistors T1 and T2, a voltage source Vcc, and resistors R1 and R2. The output is labeled as Vo1 and Vo2.</p>
-  <p>$$V_{cc}$$
-$$V_{o1}$$
-$$V_{o2}$$
-$$R1$$
-$$R2$$
-$$V_{i1}$$
-$$V_{i2}$$</p>
-  <p><strong>2. Dynamic Analysis: Large Signal State</strong></p>
-  <p>1) Differential mode:
-- Function: Non-saturated switch (operating in the linear region)
-- Limitation: Vcm = Vce + Vbrcebo</p>
-  <p>2) Common mode:
-- Function: Collector voltage almost constant
-- Limitation: Cannot drive BJT into saturation (Vcm).</p>
-  <p><strong>3. Dynamic Analysis: Small Signal State</strong></p>
-  <p>Aod: Differential mode voltage gain; Auc: Common mode voltage gain.
-Vo = Vod + Voc = Aud Vid + Auc Vic</p>
-  <p>1) Differential mode:
-- Double-ended output:
-  - Input circuit: Collector grounded
-  - Output circuit: R1 midpoint grounded
-  - Aud = Vo1 / Vid = (Vod1 - Vod2) / (Vi1 - Vi2) = 2Vod1 / 2Vi1 = -βRc / Rbe
-  - Rod = 2Rc, Rid = 2Rbe (with respect to ground)
-- Single-ended output:
-  - Base width modulation. Assuming symmetry.
-  - Aud = -1/2 βRc / Rbe. If both sides are connected to ground Rc, Aud = -βRc / Rbe.
-  - Rod = Rc, Rid = 2Rbe.</p>
-  <p>2) Common mode:
-- Double-ended output:
-  - Input circuit: Collector 2Rc feedback resistor. Single-ended analysis.
-  - Output circuit: R2 open circuit
-  - Roc = 2Rc, Ric = 1/2 (2Rc || Rc). Icc = Vcc / 2Rc
-- Single-ended output:
-  - Base width modulation. Assuming symmetry.
-  - Aud = -βRc / Rbe. If both sides are connected to ground Rc, Aud = -βRc / Rbe.
-  - Rod = Rc, Rid = 2Rbe.</p>
-  <p>---</p>
-  <p>The page also includes a graph of Vo1 and Vo2 as a function of Vid. The graph shows a linear relationship between Vo1 and Vo2, with a slope of 1 and an intercept of 0.</p>
+    <h3>VI. The Differential Amplifier</h3>
+    <p>Let $v_{i1}$ and $v_{i2}$ be signals of any amplitude and either polarity. Each can be split into a part the two share and a part that distinguishes them:</p>
+    <p>$$ \begin{aligned} v_{i1} &= \tfrac{1}{2}(v_{i1} + v_{i2}) + \tfrac{1}{2}(v_{i1} - v_{i2}) \\ v_{i2} &= \tfrac{1}{2}(v_{i1} + v_{i2}) - \tfrac{1}{2}(v_{i1} - v_{i2}) \end{aligned} $$</p>
+    <p>$$ \text{common-mode input: } v_{ic} = \frac{v_{i1} + v_{i2}}{2}, \qquad \text{differential-mode input: } v_{id} = v_{i1} - v_{i2} $$</p>
+    <div class="figure"><img src="images/comm_page_5_diag_1.png" class="diagram" alt="Differential pair: T1 and T2 with equal collector resistors R_C to V_CC, inputs v_i1 and v_i2 at the bases, output v_o taken between the two collectors, and the common emitter node fed by a tail current source I_EE with resistance R_EE returning to minus V_EE" /><div class="caption">The pair, with the tail current $I_{EE}$ and the output resistance $R_{EE}$ of the source that supplies it. The output may be taken single-ended (one collector to ground) or double-ended (between the collectors).</div></div>
+    <p>$$ I_{EE} = i_{E1} + i_{E2} \approx i_{E1}\!\left(1 + \frac{i_{E2}}{i_{E1}}\right) \approx i_{E1}\Big[1 + e^{-(V_{BE1} - V_{BE2})/V_T}\Big] = i_{E1}\big(1 + e^{-v_{ID}/V_T}\big) $$</p>
+    <p>so that</p>
+    <p>$$ \begin{aligned} i_{C1} \approx i_{E1} &= \frac{I_{EE}}{1 + e^{-v_{ID}/V_T}} \\ &= \tfrac{1}{2} I_{EE} + \tfrac{1}{2} I_{EE}\, \frac{e^{v_{ID}/V_T} - 1}{e^{v_{ID}/V_T} + 1} \\ &= \tfrac{1}{2} I_{EE} + \tfrac{1}{2} I_{EE}\, \operatorname{th}\!\left(\frac{v_{ID}}{2 V_T}\right) \end{aligned} $$</p>
+    <p>and</p>
+    <p>$$ i_{C2} \approx I_{EE} - i_{C1} = \tfrac{1}{2} I_{EE} - \tfrac{1}{2} I_{EE}\, \operatorname{th}\!\left(\frac{v_{ID}}{2 V_T}\right) $$</p>
+    <p>With a double-ended output,</p>
+    <p>$$ v_O = v_{O1} - v_{O2} = (V_{CC} - R_C i_{C1}) - (V_{CC} - R_C i_{C2}) \approx -I_{EE} R_C \operatorname{th}\!\left(\frac{v_{ID}}{2 V_T}\right) $$</p>
+    <p>whose slope through the origin is</p>
+    <p>$$ \left.\frac{d v_O}{d v_{ID}}\right|_{0} \approx -\frac{I_{EE} R_C}{2 V_T} $$</p>
+    <div class="figure"><img src="images/comm_page_5_diag_2.png" class="diagram" alt="Transfer characteristic: v_O against v_ID, an S-shaped curve of negative slope through the origin, flattening to constant levels on both sides" /><div class="caption">The transfer characteristic. It is straight near the origin and flattens out once $|v_{ID}|$ grows.</div></div>
+    <p>$$ |v_{ID}| \leq V_T : \text{the linear region}; \qquad |v_{ID}| \geq 4 V_T : \text{the limiting region} $$</p>
 
-  <div class="figure"><img src="images/comm_page_5_diag_2.png" class="diagram" alt="Page 5 Fallback Diagram" /></div>
+    <p><strong>1. Static analysis: the d.c. operating point</strong> (with no signal source connected, $v_S = 0$).</p>
+    <p>$$ v_{i1} = v_{i2} = 0, \qquad V_{BEQ1} = V_{BEQ2} \approx 0.7\,\text{V} $$</p>
+    <p>$$ \left\{ \begin{aligned} I_{EQ1} &= I_{EQ2} \approx \tfrac{1}{2} I_{EE} \\ V_{CQ1} &= V_{CQ2} \approx V_{CC} - \tfrac{1}{2} R_C I_{EE} \end{aligned} \right. \qquad V_O = 0 $$</p>
+
+    <p><strong>2. Dynamic analysis: large-signal operation.</strong></p>
+    <p>$$ \text{differential mode} \left\{ \begin{aligned} &\text{use: a non-saturating switch, working in the limiting region} \\ &\text{limit: } V_{IDM} = V_{BE} + V_{(BR)EBO} \end{aligned} \right. $$</p>
+    <p>$$ \text{common mode} \left\{ \begin{aligned} &\text{effect: the collector potentials barely move} \\ &\text{limit: the BJT must not be driven into saturation } (V_{ICM}) \end{aligned} \right. $$</p>
+
+    <p><strong>3. Dynamic analysis: small-signal operation.</strong></p>
+    <p>$A_{vd}$ is the differential-mode voltage gain and $A_{vc}$ the common-mode voltage gain, and</p>
+    <p>$$ v_O = v_{Od} + v_{Oc} = A_{vd} v_{id} + A_{vc} v_{ic} $$</p>
+
+    <p><strong>1) Differential mode.</strong></p>
+    <p><strong>&#9312; Double-ended output.</strong></p>
+    <p>$$ \left. \begin{aligned} &\text{input loop: the emitter is at signal ground} \\ &\text{output loop: the midpoint of } R_L \text{ is at signal ground} \end{aligned} \right\} \text{half-circuit analysis} $$</p>
+    <p>$$ \dot{A}_{vd} = \frac{\dot{V}_{od}}{\dot{V}_{id}} = \frac{\dot{V}_{od1} - \dot{V}_{od2}}{\dot{V}_{i1} - \dot{V}_{i2}} = \frac{2 \dot{V}_{od1}}{2 \dot{V}_{i1}} = -\frac{\beta R_L'}{r_{be}} \approx -\frac{I_{EE} R_C}{2 V_T} $$</p>
+    <p>$$ R_{od} = 2 R_C, \qquad R_{id} = 2 r_{be} $$</p>
+    <p>both measured to ground, with no a.c. load and a double-ended output.</p>
+    <p><strong>&#9313; Single-ended output.</strong> Base-width modulation is neglected and the two halves are taken to be symmetric.</p>
+    <p>$$ \dot{A}_{vd} = -\frac{1}{2}\,\frac{\beta R_L'}{r_{be}}, \qquad\text{and with collector resistors } R_C \text{ on both sides, } \dot{A}_{vd} = -\frac{\beta R_L'}{r_{be}} $$</p>
+    <p>$$ R_{od} \approx R_C, \qquad R_{id} = 2 r_{be} $$</p>
+    <p style="font-size:0.9rem; color:var(--text-light);">The second of the two gains is transcribed as the notebook has it. Half-circuit analysis gives $-\tfrac{1}{2}\beta R_L'/r_{be}$ for a single-ended output whether or not the idle collector carries a resistor, since that resistor sits in the other half; the full $-\beta R_L'/r_{be}$ belongs to the double-ended output of &#9312;.</p>
+
+    <p><strong>2) Common mode.</strong></p>
+    <p><strong>&#9312; Double-ended output.</strong></p>
+    <p>$$ \left. \begin{aligned} &\text{input loop: } 2 R_{EE} \text{ in the emitter as the negative-feedback resistor} \\ &\text{output loop: } R_L \text{ open} \end{aligned} \right\} \text{half-circuit analysis} $$</p>
+    <p>$$ \dot{A}_{vc} = 0, \qquad K_{CMR} = \left| \frac{\dot{A}_{vd}}{\dot{A}_{vc}} \right| \rightarrow \infty $$</p>
+    <p>$$ R_{oc} \approx 2 R_C, \qquad R_{ic} \approx \frac{\beta}{2}\left( 2 R_{EE} \parallel \frac{r_{ce}}{2} \right), \qquad r_{ce} = \frac{V_A + V_{CEQ}}{I_{CQ}} $$</p>
+    <p>where $R_{EE}$ is the output resistance of the tail current source.</p>
+    <p><strong>&#9313; Single-ended output.</strong> The emitter sees $2 R_{EE}$, and base-width modulation is neglected.</p>
+    <p>$$ \dot{A}_{vc} \approx -\frac{R_L'}{2 R_{EE}}, \qquad K_{CMR} \approx \frac{\beta R_{EE}}{r_{be}} $$</p>
+    <p>$$ R_{oc} \approx R_C, \qquad R_{ic} \approx \frac{\beta}{2}\left( 2 R_{EE} \parallel \frac{r_{ce}}{2} \right) $$</p>
 
   </div>
   <hr />
