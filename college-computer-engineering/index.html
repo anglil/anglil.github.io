@@ -2950,61 +2950,101 @@
     
   <div class="page" id="c-page-66">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 66</div>
-  <p><strong>17. Text Input/Output</strong></p>
-  <p>1. <strong>File:</strong>
-   - For storing data records and related external data.
-   - When the system is turned off, the content in memory will be lost. Files store data.
-   - Files are stored in auxiliary storage (magnetic disk, hard disk, CD, DVD, tape).
-   - Files are data that cannot be transferred all at once. They must be read and written in segments.
-   - Buffer area: data read from external devices to memory.
-   - Data written to external devices from memory.
-   - Temporary storage area.
-   - According to program needs, the communication between the host and the physical device is synchronized.
-   - The place where the data required by the program is stored.
-   - File information table: defined in stdio.h of FILE type structure, containing
-   - File corresponding to the operating system name and the current position in the file.</p>
-  <p>2. <strong>Stream:</strong>
-   - Data source or destination is a file (including program source code) or
-   - Physical device (keyboard, printer), data input and output in the form of streams.
-   - Text stream: formed by character sequences, each line ends with a '\n' (line feed).
-   - Binary stream: formed by integer, real numbers, etc., using their own storage representation.</p>
-  <p>3. <strong>Stream-File Processing:</strong>
-   - File: a logical entity in the program, with a name and a file name in the operating system.
-   - Stream: a logical entity created by the program.</p>
+      <h3>XVII. Text input and output</h3>
+      <figure>
+        <svg viewBox="0 0 640 150" style="width:100%;max-width:640px;height:auto" role="img" aria-label="A file or the keyboard feeds data into the program as a text input stream, and the program sends data out to a file or the display as a text output stream." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="f66h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <ellipse cx="80" cy="74" rx="62" ry="52"/>
+            <ellipse cx="320" cy="74" rx="52" ry="38"/>
+            <ellipse cx="556" cy="74" rx="66" ry="52"/>
+            <path d="M148 74 H262" marker-end="url(#f66h)"/>
+            <path d="M376 74 H484" marker-end="url(#f66h)"/>
+          </g>
+          <g font-family="inherit" font-size="14" fill="#171719" text-anchor="middle">
+            <text x="80" y="62">file,</text>
+            <text x="80" y="82">keyboard</text>
+            <text x="80" y="102">&#183;&#183;&#183;</text>
+            <text x="320" y="80">program</text>
+            <text x="556" y="62">file,</text>
+            <text x="556" y="82">display</text>
+            <text x="556" y="102">&#183;&#183;&#183;</text>
+            <text x="205" y="62">data</text>
+            <text x="430" y="62">data</text>
+          </g>
+          <g font-family="inherit" font-size="12.5" fill="#C2292B" text-anchor="middle">
+            <text x="205" y="96">text input stream</text>
+            <text x="430" y="96">text output stream</text>
+          </g>
+        </svg>
+      </figure>
+
+      <p><strong>1. A file</strong> is a gathering of related data outside the machine, kept so as to save records of it.</p>
+      <ul>
+        <li>When the machine is switched off, whatever is in main store is lost; a file is how data is kept for good.</li>
+        <li>A file lives in backing store &mdash; a disc (hard disc, CD, DVD, &hellip;) or a tape.</li>
+        <li>A file is data, and it cannot all be carried over at once: it has to be read and written in batches.</li>
+      </ul>
+      <p><strong>The buffer.</strong> When data is read, it goes from the outside device into memory; when data is written, it goes from memory out to the device.</p>
+      <ul>
+        <li>It is one block of temporary storage.</li>
+        <li>It keeps the talk between the machine and the physical device in step, as the program requires.</li>
+        <li>It is where the data the program wants at this moment is put when it is read in.</li>
+      </ul>
+      <p><strong>The file information table</strong> is the <code>FILE</code> structure type, defined in <code>stdio.h</code>. It holds the operating system's name for the file, the place in the file where the current character sits, and so on.</p>
+
+      <p><strong>2. A stream.</strong> The source or the destination of data is either a file &mdash; the program's own source file included &mdash; or a physical device (keyboard, scanner, &hellip;), and the data goes in and out in the shape of a stream.</p>
+      <ul>
+        <li><em>A text stream</em> is made of a run of characters, with a <code>'\n'</code> &mdash; a newline &mdash; after the characters of each line.</li>
+        <li><em>A binary stream</em> is made of integers, reals and the like, each kept in its own stored representation.</li>
+      </ul>
+
+      <p><strong>3. Streams and files together.</strong></p>
+      <ul>
+        <li><em>A file</em> is an entity that stands on its own, named by a name the operating system knows.</li>
+        <li><em>A stream</em> is an entity the program itself makes.</li>
+      </ul>
+      <p>To use a file in a program, the program's name for the stream must be tied to the operating system's name for the file.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-67">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 67</div>
-  <p>1. Creating a stream:</p>
-  <pre><code class="language-c">FILE *p; /* Defined a pointer to a FILE type structure. */
-</code></pre>
-  <p>2. Opening a file:</p>
-  <pre><code class="language-c">{
-    Using standard open file function, so the stream is associated with the file.
-    FILE type structure will store all information related to the file.
-    The open function returns the file structure address, stored in p.
-}
-</code></pre>
-  <p>3. Using the stream name:</p>
-  <pre><code class="language-c">Using stream pointer p to access the file and perform read/write operations.
-</code></pre>
-  <p>4. Closing the stream:</p>
-  <pre><code class="language-c">Using standard close function to remove the association between the stream name and the file name, and delete the file content.
-</code></pre>
-  <p>Note: C language provides standard streams. In stdio.h, it defines 3 types of stream pointers.</p>
-  <pre><code class="language-c">stdin: Pointer to standard input stream (e.g., scanf())
-stdout: Pointer to standard output stream (e.g., printf())
-stderr: Pointer to standard error stream (e.g., fprintf())
-</code></pre>
-  <p>These streams are automatically created when the program starts and automatically closed when the program ends.
-4. Standard input/output functions:</p>
-  <pre><code class="language-c">File open/close, formatted input/output, character input/output
-1. File open/close
-fopen("filename", "open mode");
-</code></pre>
-  <p>The function returns the address of the file structure storing file information. If the file is not found, it returns NULL.</p>
+      <p>&#9312; <strong>Making the stream.</strong></p>
+  <pre><code>FILE *p;   /* defines one pointer to a FILE structure. p is the file-type
+                (FILE) stream pointer; it points at the stream -- at the
+                address in the buffer */</code></pre>
+
+      <p>&#9313; <strong>Opening a file.</strong></p>
+      <ul>
+        <li>It is done with the standard opening function; that is how the stream comes to be tied to the file.</li>
+        <li>The <code>FILE</code> structure then records everything to do with that file.</li>
+        <li>The opening function returns the address of the file structure, which is kept in <code>p</code>.</li>
+      </ul>
+
+      <p>&#9314; <strong>Using the stream's name.</strong></p>
+      <p>The stream pointer <code>p</code> is used to reach the file in question and to read from it or write to it.</p>
+
+      <p>&#9315; <strong>Closing the stream.</strong></p>
+      <p>The standard closing function unties the stream's name from the file's name, and clears the file's contents out of the buffer.</p>
+
+      <p><em>Note.</em> C provides standard streams: three stream pointers are defined in <code>stdio.h</code>.</p>
+      <table>
+        <tr><td><code>stdin</code></td><td>points at the standard input stream &mdash; <code>scanf()</code>, for instance</td></tr>
+        <tr><td><code>stdout</code></td><td>points at the standard output stream &mdash; <code>printf()</code>, for instance</td></tr>
+        <tr><td><code>stderr</code></td><td>points at the standard error stream</td></tr>
+      </table>
+      <p>They are made by themselves when the program starts, and closed by themselves when it ends.</p>
+
+      <p><strong>4. The standard input and output functions</strong> fall into: opening and closing files, formatted input and output, and character input and output.</p>
+      <p>&#9312; <strong>Opening and closing a file.</strong></p>
+      <p style="text-align:center;"><code>fopen("file name", "opening mode");</code></p>
+      <p><em>Returns:</em> the address of the file structure holding the file's details; on failure it returns <code>NULL</code>.</p>
   </div>
   <hr />
 
