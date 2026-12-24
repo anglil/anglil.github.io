@@ -6398,26 +6398,37 @@
     
   <div class="page" id="ant-page-14">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 14</div>
-  <p>7. Interference and elimination of sources on the same side of the wavefront. Problem: shadowing, reflection, and interference of sources.</p>
-  <p>1. Install a hole in the wavefront.
-2. Install a compensating disc before installation.
-3. Eliminate the source method.
-S = π²/4C (source area) d = √(4π²/λ), l = (2n+1)π/4 - π/4. Φ = a1(π/4)² + a2(π/4) - a3(π)</p>
-  <p>8. Find the far-field radiation pattern of a parabolic antenna.
-1. Near-field method.
-E.H = 0.
-E + H ∈ plane of the hole.
-Jes = H × Ha = Jms = H × Ea
-Am - A
-E - H</p>
-  <p>a. Find the surface of E and H in the near-field and far-field regions.
-b. In the plane of the hole, E and H are zero.
-c. Use the principle of electric field source and image theorem to find Jes and Jms.
-d. Use Jms to find Am and Jms.
-e. Use Am to find A and calculate E and H.</p>
-  <p>II. Mirror surface current flow:
-a. Js = (n × H) + (n × H)
-= 2(n × H) + (n × H)</p>
+    <p><strong>7. How the reflector acts back on the feed, and how to stop it.</strong></p>
+    <p>The trouble: the feed blocks the aperture, and what the dish reflects goes back into the feed.</p>
+    <p><strong>&#9312; A round hole at the vertex of the paraboloid.</strong></p>
+    <div class="figure"><img src="images/ant_page_14_diag_1.png" class="diagram" alt="A dish with a hole at its vertex so that the rays near the axis pass through instead of returning to the feed" /><div class="caption">The rays that would come straight back pass through the hole instead.</div></div>
+    <p>$$ S = \frac{\lambda^{2}}{4\pi}\, G_{\text{feed}} \qquad (\text{the feed's gain}) $$</p>
+    <p><strong>&#9313; A compensating disc in front of the vertex.</strong></p>
+    <div class="figure"><img src="images/ant_page_14_diag_2.png" class="diagram" alt="A small disc of diameter d held a distance l in front of the dish vertex, between it and the feed at F" /><div class="caption">A disc of diameter $d$, held $l$ in front of the vertex, sends its reflection back out of step with the one from the dish.</div></div>
+    <p>$$ d = \sqrt{\frac{4 f \lambda}{\pi}}, \qquad l = (2n+1)\frac{\lambda}{4} - \frac{\lambda}{4\pi} $$</p>
+    <p><strong>&#9314; Offsetting the feed.</strong></p>
+    <div class="figure"><img src="images/ant_page_14_diag_3.png" class="diagram" alt="An offset paraboloid: only the part of the dish above the axis is used, with the feed off to one side" /><div class="caption">Only a part of the dish is used, and the feed sits out of the beam; $\psi_1$ is the angle it is offset by, $h$ the offset.</div></div>
+    <p>$$ \psi_1 = a_1 \left( \frac{h}{f} \right)^{2} + a_2 \left( \frac{h}{f} \right) - a_3 \quad (\text{rad}) $$</p>
+
+    <p><strong>8. Finding the far field of a parabolic antenna.</strong></p>
+    <p><strong>I. By the field over the aperture.</strong></p>
+    <div class="figure"><img src="images/ant_page_14_diag_4.png" class="diagram" alt="The dish with the plane across its mouth, the field taken as zero outside the mouth, and the beam going off along the axis" /><div class="caption">The field is taken over the plane across the mouth and zero elsewhere, with $R = \infty$.</div></div>
+    <p>Over that plane $\vec{E}_n = \vec{H}_n = 0$, and $\vec{E}_a$, $\vec{H}_a$ lie in it, so</p>
+    <p>$$ \vec{J}_{es} = \hat{n} \times \vec{H}_a, \qquad \vec{J}_{ms} = -\hat{n} \times \vec{E}_a $$</p>
+    <p>$$ \text{the field on the dish } \vec{E}, \vec{H} \;\rightarrow\; \text{over the mouth } \vec{J}_{es}, \vec{J}_{ms} \;\rightarrow\; \vec{A}_m, \vec{A} \;\rightarrow\; \vec{E}, \vec{H} $$</p>
+    <p><strong>a.</strong> Find $\vec{E}_a$, $\vec{H}_a$ on the mirror, from geometrical optics and the way a paraboloid reflects.</p>
+    <p><strong>b.</strong> On the plane across the mouth take $\vec{E}_a$, $\vec{H}_a$; everywhere else take zero.</p>
+    <p><strong>c.</strong> By the equivalence principle together with images, get $\vec{J}_{es}$ and $\vec{J}_{ms}$.</p>
+    <p><strong>d.</strong> From $\vec{J}_{ms}$ get $\vec{A}_m$, and from $\vec{J}_{es}$ get $\vec{A}$.</p>
+    <p><strong>e.</strong> From $\vec{A}_m$ or $\vec{A}$ work out $\vec{E}$ and $\vec{H}$.</p>
+
+    <p><strong>II. By the current on the mirror.</strong></p>
+    <div class="figure"><img src="images/ant_page_14_diag_5.png" class="diagram" alt="A wave arriving at the conducting surface with its incident and reflected electric and magnetic vectors and the surface current between them" /><div class="caption">At the surface the tangential $\vec{H}$ of the incident and the reflected wave are equal, so the surface current is twice $\hat{n} \times \vec{H}_i$.</div></div>
+    <p><strong>a.</strong> $$ \vec{J}_s = \big( \hat{n} \times \vec{H}_i \big) + \big( \hat{n} \times \vec{H}_r \big) = 2 \big( \hat{n} \times \vec{H}_i \big) $$</p>
+    <p><strong>b.</strong> Get $\vec{H}_i$ on the surface $S_i$ from the spherical wave the feed sends out.</p>
+    <p><strong>c.</strong> From $\vec{J}_s$ get $\vec{A}$, the integral being taken over the curved surface.</p>
+    <p><strong>d.</strong> From $\vec{A}$ get $\vec{E}$ and $\vec{H}$.</p>
+    <p>$$ \text{on the dish } \vec{H}_i \;\rightarrow\; \text{on the dish } \vec{J}_s \;\rightarrow\; \vec{A} \;\rightarrow\; \vec{E}, \vec{H} $$</p>
   </div>
   <hr />
 
