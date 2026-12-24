@@ -2349,51 +2349,95 @@
     
   <div class="page" id="c-page-54">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 54</div>
-  <p>4. Pointer to Array</p>
-  <p>- Pointer to one-dimensional array: type `(*arrayName)[size];`
-- More accurately, it's the pointer name.
-- This is a two-level data structure. The pointer points to the array name, and the array name points to the address of the first element.
-- Example:</p>
-  <pre><code class="language-c">  int a[2][4];
+      <p><strong>4. Pointers to arrays.</strong></p>
+      <p>A pointer to a one-dimensional array:</p>
+      <p style="text-align:center;"><code>type (*array-name)[size];</code> &nbsp;&mdash;&nbsp; more exactly, that name is the pointer's name.</p>
+      <p>It differs from the declaration of an array of pointers by one pair of parentheses. This is a two-level structure: the pointer points at the array's name, and the array's name points at the address of the array's first element.</p>
+  <pre><code>int a[2][4];
   int (*p)[4];
-  p = a;
-  p[0] = &amp;a[0][0];
-  </code></pre>
-  <p>5. Pointer as Function Parameter
-- This has been discussed in "Pointer Application". It's an effective way of passing addresses.</p>
-  <p>6. Function Returning Pointer
-- Declaration: `return type *functionName(parameters);`
-- Example:</p>
-  <pre><code class="language-c">  char *f(int i) {
-    return (i &lt; 11 &amp;&amp; i &gt; 3) ? day[0] : day[i];
-  }
-  </code></pre>
+  p = a;</code></pre>
+      <figure>
+        <svg viewBox="0 0 370 128" style="width:100%;max-width:370px;height:auto" role="img" aria-label="The array a[2][4] drawn as two rows of four cells, 00 to 03 and 10 to 13; the pointer p points at a row of four cells numbered 0 to 3." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="q54h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="150" y="16" width="160" height="52"/>
+            <path d="M190 16 V68 M230 16 V68 M270 16 V68 M150 42 H310"/>
+            <path d="M126 98 H144" marker-end="url(#q54h)"/>
+            <rect x="150" y="84" width="160" height="28"/>
+            <path d="M190 84 V112 M230 84 V112 M270 84 V112"/>
+          </g>
+          <g font-family="inherit" font-size="13" fill="#171719" text-anchor="middle">
+            <text x="170" y="35">00</text><text x="210" y="35">01</text><text x="250" y="35">02</text><text x="290" y="35">03</text>
+            <text x="170" y="61">10</text><text x="210" y="61">11</text><text x="250" y="61">12</text><text x="290" y="61">13</text>
+            <text x="170" y="103">0</text><text x="210" y="103">1</text><text x="250" y="103">2</text><text x="290" y="103">3</text>
+          </g>
+          <g font-family="inherit" font-size="13" fill="#171719">
+            <text x="8" y="47">a[2][4]:</text>
+            <text x="8" y="103">(*p)[4]:</text>
+            <text x="112" y="103">p</text>
+          </g>
+        </svg>
+      </figure>
+      <p>Since <code>a</code> is the address of the first row of the two-dimensional array <code>a[2][4]</code>, once <code>p</code> has been assigned it points at that first row &mdash; that is, <code>p = &amp;a[0]</code>, and we already have <code>a[0] = &amp;a[0][0]</code>. So <code>p++</code> is <code>&amp;a[1]</code>, and in general</p>
+      <p style="text-align:center;"><code>*(*(p+i)+j)</code> = <code>a[i][j]</code>,</p>
+      <p>which is the same as writing <code>p = p+i</code> and then <code>(*p)[j]</code> = <code>a[i][j]</code>.</p>
+
+      <p><strong>5. A pointer as an argument of a function.</strong></p>
+      <p>This was dealt with above under what pointers are for: it is the effective way of binding by address.</p>
+
+      <p><strong>6. Functions that return a pointer.</strong></p>
+      <p style="text-align:center;"><code>return-type *function-name(parameter list);</code></p>
+  <pre><code>char *day[] = {"I", "love", "my", "parents"};
+  char *f(int i)
+  { return (i&lt;1 || i&gt;3) ? day[0] : day[i]; }
+  /* f() hands back a string -- a string constant being a pointer */</code></pre>
+      <p style="font-size:0.9rem; color:var(--text-light);">The original writes <code>char *day = {&hellip;}</code>; what is meant, and what the body of <code>f()</code> uses, is the array of pointers <code>char *day[]</code>.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-55">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 55</div>
-  <p><strong>Note:</strong> The function returns a pointer within the function's scope. It must not return a pointer to the function's local variables or a pointer to `void`.</p>
-  <p>7. Pointer to a function — Function pointer.</p>
-  <p>Function type: return type of the function
-Address: entry address.
-Define function pointer:</p>
-  <p>Function return type (function pointer name) (parameter list).
-Value: function pointer name = function name.</p>
-  <p>1. Only functions with the same return type and parameter types can be assigned to the same function pointer.
-2. C does not allow passing functions as parameters, but with function pointers, you can pass the address of the function's return value to the called function, achieving the function as a parameter in the called function.</p>
-  <p>8. Pointer to a structure.</p>
-  <p>Through such pointers, you can achieve the called function returning a structure, i.e., returning multiple different types of data.</p>
-  <p>Definition:</p>
-  <p>1. `struct xxx`
-2. `struct xxx`
-3. `struct`</p>
-  <pre><code class="language-c">field list
-field list
-field list
-</code></pre>
-  <p>9. Structure containing pointers. Using it is very convenient and saves memory.</p>
+      <p><em>Mind:</em> the pointer a function hands back must point at something that still exists where the function was called from. Never hand back a pointer to a local variable inside the function, nor a pointer to <code>void</code>.</p>
+
+      <p><strong>7. Pointers to functions &mdash; function pointers.</strong></p>
+      <p>A function has two things about it:</p>
+      <ul>
+        <li>a <strong>type</strong> &mdash; the type of the value it returns;</li>
+        <li>an <strong>address</strong> &mdash; the address it is entered at.</li>
+      </ul>
+      <p>The second of these is what a function pointer is defined on:</p>
+      <p style="text-align:center;"><code>function-return-type (*function-pointer-name)(parameter list);</code></p>
+      <p>and it is assigned to thus: <code>function-pointer-name = function-name;</code></p>
+      <p>&#9312; Only the address of a function whose return type <em>and</em> whose parameter types both agree may be given to a particular function pointer.</p>
+      <p>&#9313; C does not allow a function itself to be an argument; but with a function pointer the address of the function's return value can be handed to the called function, and so, by binding through the address, a function does serve as an argument of the called function.</p>
+
+      <p><strong>8. Pointers to structures.</strong></p>
+      <p>With such a pointer a called function can hand back a whole structure &mdash; that is, hand back several pieces of data of different types at once.</p>
+      <p>It is defined in any of three ways:</p>
+      <table>
+        <tr>
+          <td><pre><code>struct xxx
+  {
+    field list
+  };
+  struct xxx *p;</code></pre></td>
+          <td><pre><code>struct xxx
+  {
+    field list
+  } *p;</code></pre></td>
+          <td><pre><code>struct
+  {
+    field list
+  } *p;</code></pre></td>
+        </tr>
+      </table>
+
+      <p><strong>9. Structures that hold pointers</strong> &mdash; handy to use, and sparing of memory.</p>
   </div>
   <hr />
 
