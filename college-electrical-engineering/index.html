@@ -4428,45 +4428,48 @@
     
   <div class="page" id="comm-page-30">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 30</div>
-  <p>4.3.3. Source-Follower MOSFET Current Source (mirrored).  
-Output current I0: two current equations; constraint equation.  
-4.3.4. Current Source with PMOS Current Source: dual current source.  
-Output current I0: includes channel length modulation:  
-$$\frac{I_{i}}{W_{i}/L_{i}} = \frac{I_{j}}{W_{j}/L_{j}}$$  
-4.3.5. Combined Current Source (mirrored).  
-Based on the breakdown of the diode.  
-4.3.6. Dual Source-Follower with Two-Stage Current Source.  
-Find the operating point of the mirrored transistor:  
-$$\sqrt{w_{i}/L_{i}}(V_{osj}-V_{th}) = \cdots = \sqrt{w_{j}/L_{j}}(V_{osj}-V_{th})$$  
-$$(V_{osj}-V_{th}) + \cdots + (V_{osj}-V_{th}) = V_{dd} - V_{th} - i_{th}$$  
-Find the corresponding output current I0: λ = 0.  
-4.3.7. Source-Follower with Load Resistor.  
-Output current: same as the basic mirrored current source.  
-Output resistance: R0 = (gm1 + gm2) * R0.  
-$$V_{osj} = \frac{1}{g_{ds1}} = \frac{1}{\sum \frac{1}{gm_{1}}(V_{osj}-V_{th})^{2}}$$  
-$$\frac{V_{osj}-V_{th}}{V_{osj}-V_{th}} = \frac{\sqrt{w_{j}/L_{j}}}{\sqrt{w_{j}/L_{j}}}$$  
-4.3.8. Step Current Source.  
-4.3.9. JFET Single-Stage Current Source.  
-Since JFET is a voltage-controlled current source, the current I0 is:  
-$$I_{0} = \frac{1}{2} \frac{V_{gs}}{V_{th}} I_{DSS}$$  
-$$= \frac{1}{2} \frac{V_{gs}-V_{th}}{V_{gs}} I_{DSS}$$  
-4.4.1. CS; E/D; NMOS  
-(1) Dynamic Characteristics  
-$$A_{V} = \frac{g_{m1}}{g_{m1} + g_{ds1} + g_{ds1}}$$  
-$$R_{0} = \frac{1}{g_{m1} + g_{ds1} + g_{ds1}}$$  
-(2) f1: Pay attention to the units given in the question.</p>
-<div class="figure"><img src="images/comm_page_30_diag_1.png" class="diagram" alt="Page 30 Diagram 1" /></div>
-  
-$$C_{0} = C_{gb1} + C_{gs1} + C_{gd1}$$  
-$$R_{0} = \frac{1}{g_{ds1} + g_{ds2}}$$  
-1. f1 = $$\frac{1}{2\pi R_{S}\left(C_{gb1} + C_{gs1} + C_{gd1} + g_{m1}\left(R_{ds1} \parallel R_{0}\right)C_{gd1}\right)}$$  
-f2 = $$\frac{1}{2\pi\left(R_{ds1} \parallel R_{0}\right)\left(C_{gd1} + C_{gd1} + C_{0}\right)}$$  
-f3 = $$(\sqrt{f_{p1}^{-2} + f_{p2}^{-2}})^{-1}$$  
-4.4.2. CS; E/E; NMOS.
-<div class="figure"><img src="images/comm_page_30_diag_2.png" class="diagram" alt="Page 30 Diagram 2" /></div>
-  
-$$A_{V} = \frac{g_{m1}}{g_{m1} + g_{ds1} + g_{ds1}}$$  
-$$R_{0} = \frac{1}{g_{m1} + g_{ds1} + g_{ds1}}$$
+    <p><strong>4.3.3 The NMOS current source built from an active resistor (a mirror).</strong> The output current $I_o$ comes from two current equations and the constraint equation.</p>
+
+    <p><strong>4.3.4 A PMOS current source as the load of a current source &mdash; two current sources together.</strong> Neglecting channel-length modulation,</p>
+    <p>$$ \frac{I_i}{W_i / L_i} = \frac{I_j}{W_j / L_j} $$</p>
+
+    <p><strong>4.3.5 Combined current sources (mirrors).</strong> Take the diode-connected device, the one that sets the voltage drop, as the way into the problem.</p>
+
+    <p><strong>4.3.6 Two mirrors with two active loads.</strong> Find the operating point of the mirror transistor in the reference branch first:</p>
+    <p>$$ \left\{ \begin{aligned} \sqrt{\frac{W_i}{L_i}}\,(V_{DSi} - V_{th}) &= \cdots = \sqrt{\frac{W_j}{L_j}}\,(V_{DSj} - V_{th}) \\ (V_{DSi} - V_{th}) + \cdots &+ (V_{DSj} - V_{th}) = V_{DD} - (j - i) V_{th} \end{aligned} \right. $$</p>
+    <p>then find the $I_o$ of the output transistor that belongs to each mirror transistor, with $\lambda = 0$.</p>
+
+    <p><strong>4.3.7 The Wilson current source with an active load.</strong></p>
+    <p>The output current is the same as for the basic mirror. The output resistance is</p>
+    <p>$$ R_o = \big( g_{m,\text{mirror}}\; r_{ds,\text{mirror}} \big)\, r_{ds,\text{comp}} $$</p>
+    <p>where</p>
+    <p>$$ r_{dsi} = \frac{1}{g_{ds}} = \frac{1}{\dfrac{K_p}{2}\,\dfrac{W_i}{L_i}\,\lambda\,(V_{GSi} - V_{th})^2} $$</p>
+    <p>and the overdrive voltages are related by</p>
+    <p>$$ \frac{V_{GSi} - V_{th}}{V_{GSj} - V_{th}} = \frac{\sqrt{W_j / L_j}}{\sqrt{W_i / L_i}} $$</p>
+
+    <p><strong>4.3.8 Current sources in series.</strong></p>
+
+    <p><strong>4.3.9 The single-transistor JFET current source.</strong></p>
+    <p>A JFET is a depletion device, so gate and source may simply be tied together; the current is then</p>
+    <p>$$ I_{DSS} = \frac{K_p}{2}\,\frac{W}{L}\, V_{th}^2, \qquad\text{so}\qquad I_{DS} = \frac{K_p}{2}\,\frac{W}{L}\,(V_{GS} - V_{th})^2 = \left( \frac{V_{GS} - V_{th}}{V_{th}} \right)^2 I_{DSS} $$</p>
+    <p>The current equation together with KVL round the gate&ndash;source loop gives $I_o$ at once; the output resistance needs the equations solved.</p>
+
+    <p><strong>4.4.1 Common source, E/D, NMOS.</strong></p>
+    <p><strong>(1) Dynamic behaviour.</strong></p>
+    <div class="figure"><img src="images/comm_page_30_diag_1.png" class="diagram" alt="E/D common-source stage: the depletion device T2 as the load with its gate tied to its source and its bulk to its drain, the enhancement driver T1 below it fed through R_S from the source V_s with bias V_GG, output V_o taken at their junction, supply V_DD" /><div class="caption">The depletion load $T_2$ over the enhancement driver $T_1$.</div></div>
+    <p>$$ A_v = \frac{g_{m1}}{g_{mb2} + g_{ds2} + g_{ds1}}, \qquad R_o = \frac{1}{g_{mb2} + g_{ds2} + g_{ds1}} $$</p>
+    <p><strong>(2) $f_H$</strong> &mdash; and mind the units the question gives.</p>
+    <div class="figure"><img src="images/comm_page_30_diag_2.png" class="diagram" alt="High-frequency small-signal model drawn between the gate, drain and bulk terminals, with the gate capacitances on the left, the controlled current sources and conductances in the middle and the drain capacitance on the right" /><div class="caption">The high-frequency model of the device.</div></div>
+    <div class="figure"><img src="images/comm_page_30_diag_3.png" class="diagram" alt="The same model with the source v_i and R_S at the input and the output resistance R_o and capacitance C_o at the output, v_o taken across them" /><div class="caption">The same model with the source and the load folded in.</div></div>
+    <p>$$ C_o = C_{gb2} + C_{gd2} + C_{bs2}, \qquad R_o = \frac{1}{g_{ds2} + g_{mb2}} $$</p>
+    <p>$$ f_{p1} = \frac{1}{2\pi R_S \Big\{ C_{gb1} + C_{gs1} + \Big[ 1 + g_{m1}\big( r_{ds1} \parallel R_o \big) \Big] C_{gd1} \Big\}} $$</p>
+    <p>$$ f_{p2} = \frac{1}{2\pi \big( r_{ds1} \parallel R_o \big)\big( C_{gd1} + C_{bd1} + C_o \big)} $$</p>
+    <p>$$ f_H = \left( \sqrt{f_{p1}^{-2} + f_{p2}^{-2}} \right)^{-1} $$</p>
+
+    <p><strong>4.4.2 Common source, E/E, NMOS.</strong></p>
+    <p><strong>(1) Dynamic behaviour.</strong></p>
+    <div class="figure"><img src="images/comm_page_30_diag_4.png" class="diagram" alt="E/E common-source stage: the enhancement device T2 as the load with its bulk, gate and drain tied together at V_DD, the enhancement driver T1 below it fed through R_S, output V_o at their junction" /><div class="caption">Both devices enhancement type; the load now adds its own $g_{m2}$.</div></div>
+    <p>$$ A_v = \frac{g_{m1}}{g_{mb2} + g_{ds2} + g_{m2} + g_{ds1}}, \qquad R_o = \frac{1}{g_{mb2} + g_{ds2} + g_{m2} + g_{ds1}} $$</p>
   </div>
   <hr />
 
