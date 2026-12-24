@@ -2280,48 +2280,53 @@
   
   <div class="page" id="page-72">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 72</div>
-  <p>The problem solution in the emitter and collector quasi-neutral region:</p>
-  <p>$$\Delta P_{E}(x_{1}) = P_{E0}(e^{\frac{V_{BE}}{V_{T}}}-1)e^{-\frac{2x_{1}}{L_{E}}} \quad \therefore I_{Ep} = -qS\frac{D_{E}}{L_{E}}\left.\frac{d\Delta P_{E}}{dx_{1}}\right|_{x_{1}=0}$$</p>
-  <p>$$= qS\frac{D_{E}}{L_{E}}P_{E0}(e^{\frac{V_{BE}}{V_{T}}}-1)$$</p>
-  <p>$$\Delta P_{C}(x_{3}) = P_{C0}(e^{\frac{V_{BC}}{V_{T}}}-1)e^{-\frac{2x_{3}}{L_{C}}} \quad \therefore I_{Cp} = qS\frac{D_{C}}{L_{C}}\left.\frac{d\Delta P_{C}}{dx_{3}}\right|_{x_{3}=0}$$</p>
-  <p>$$= -qS\frac{D_{C}}{L_{C}}P_{C0}(e^{\frac{V_{BC}}{V_{T}}}-1).$$</p>
-  <p>The problem solution in the base quasi-neutral region:</p>
-  <p>$$\Delta n_{B}(x) = A_{1}e^{-\frac{x}{L_{B}}} + A_{2}e^{\frac{x}{L_{B}}}$$</p>
-  <p>$$\therefore \Delta n_{B}(0) = n_{B0}(e^{\frac{V_{BC}}{V_{T}}}-1) = A_{1} + A_{2}$$</p>
-  <p>$$\text{and} \quad \Delta n_{B}(W) = n_{B0}(e^{\frac{V_{BC}}{V_{T}}}-1) = A_{1}e^{-\frac{W}{L_{B}}} + A_{2}e^{\frac{W}{L_{B}}}$$</p>
-  <p>$$\therefore \Delta n_{B}(x) = \Delta n_{B}(0)\frac{sh\left(\frac{(W-x)}{L_{B}}\right)}{sh\left(\frac{W}{L_{B}}\right)} + \Delta n_{B}(W)\frac{sh\left(\frac{x}{L_{B}}\right)}{sh\left(\frac{W}{L_{B}}\right)}$$</p>
-  <p>$$\therefore I_{En} = -qS\frac{D_{B}}{L_{B}}\left.\frac{d\Delta n_{B}}{dx_{2}}\right|_{x_{2}=0} = qS\frac{D_{B}}{L_{B}}n_{B0}\left[\frac{sh\left(\frac{W}{L_{B}}\right)}{sh\left(\frac{W}{L_{B}}\right)}(e^{\frac{V_{BC}}{V_{T}}}-1) - \frac{1}{sh\left(\frac{W}{L_{B}}\right)}(e^{\frac{V_{BC}}{V_{T}}}-1)\right]$$</p>
-  <p>$$I_{Cn} = -qS\frac{D_{B}}{L_{B}}\left.\frac{d\Delta n_{B}}{dx_{2}}\right|_{x_{2}=W} = qS\frac{D_{B}}{L_{B}}n_{B0}\left[\frac{1}{sh\left(\frac{W}{L_{B}}\right)}(e^{\frac{V_{BC}}{V_{T}}}-1) - \frac{ch\left(\frac{W}{L_{B}}\right)}{sh\left(\frac{W}{L_{B}}\right)}(e^{\frac{V_{BC}}{V_{T}}}-1)\right]$$</p>
-  <p>$$\therefore I_{E} = I_{Ep} + I_{En} = qS\left[\left(\frac{D_{E}}{L_{E}}P_{E0} + \frac{D_{B}}{L_{B}}n_{B0}\frac{ch\left(\frac{W}{L_{B}}\right)}{sh\left(\frac{W}{L_{B}}\right)}\right)(e^{\frac{V_{BE}}{V_{T}}}-1) - \left(\frac{D_{B}}{L_{B}}n_{B0}\frac{1}{sh\left(\frac{W}{L_{B}}\right)}\right)(e^{\frac{V_{BC}}{V_{T}}}-1)\right]$$</p>
-  <p>$$I_{C} = I_{Cp} + I_{Cn} = qS\left[\left(\frac{D_{B}}{L_{B}}n_{B0}\frac{1}{sh\left(\frac{W}{L_{B}}\right)}\right)(e^{\frac{V_{BC}}{V_{T}}}-1) - \left(\frac{D_{C}}{L_{C}}P_{C0} + \frac{D_{B}}{L_{B}}n_{B0}\frac{ch\left(\frac{W}{L_{B}}\right)}{sh\left(\frac{W}{L_{B}}\right)}\right)(e^{\frac{V_{BC}}{V_{T}}}-1)\right]$$</p>
-  <p>$$\therefore \alpha_{dc} = \frac{1}{ch\left(\frac{W}{L_{B}}\right) + \left(\frac{D_{E}}{D_{B}}\frac{L_{B}}{L_{E}}\frac{N_{B}}{N_{E}}\right)sh\left(\frac{W}{L_{B}}\right)}$$</p>
-  <p>$$\beta_{dc} = \frac{1}{1 - \alpha_{dc}} = \frac{1}{ch\left(\frac{W}{L_{B}}\right) + \left(\frac{D_{E}}{D_{B}}\frac{L_{B}}{L_{E}}\frac{N_{B}}{N_{E}}\right)sh\left(\frac{W}{L_{B}}\right)}$$</p>
-  <p>When the base width is much less than the minority carrier diffusion length.</p>
+  <p><strong>The solution in the emitter and collector quasi-neutral regions.</strong></p>
+  <p>$$ \Delta p_E(x_1) = p_{E0}\left(e^{\,V_{BE}/V_T} - 1\right)e^{-x_1/L_E} $$</p>
+  <p>$$ \therefore\quad I_{Ep} = -q S D_E\left.\frac{d\,\Delta p_E}{dx_1}\right|_{x_1=0} = q S\,\frac{D_E}{L_E}\,p_{E0}\left(e^{\,V_{BE}/V_T} - 1\right) $$</p>
+  <p>$$ \Delta p_C(x_3) = p_{C0}\left(e^{\,V_{BC}/V_T} - 1\right)e^{-x_3/L_C} $$</p>
+  <p>$$ \therefore\quad I_{Cp} = q S D_C\left.\frac{d\,\Delta p_C}{dx_3}\right|_{x_3=0} = -q S\,\frac{D_C}{L_C}\,p_{C0}\left(e^{\,V_{BC}/V_T} - 1\right) $$</p>
+  <p><strong>The solution in the base quasi-neutral region.</strong></p>
+  <p>$$ \Delta n_B(x) = A_1 e^{-x_2/L_B} + A_2 e^{\,x_2/L_B} $$</p>
+  <p>Since</p>
+  <p>$$ \Delta n_B(0) = n_{B0}\left(e^{\,V_{BE}/V_T} - 1\right) = A_1 + A_2 $$</p>
+  <p>$$ \Delta n_B(W) = n_{B0}\left(e^{\,V_{BC}/V_T} - 1\right) = A_1 e^{-W/L_B} + A_2 e^{\,W/L_B} $$</p>
+  <p>we obtain</p>
+  <p>$$ \Delta n_B(x) = \Delta n_B(0)\,\frac{\operatorname{sh}\big[(W - x)/L_B\big]}{\operatorname{sh}(W/L_B)} + \Delta n_B(W)\,\frac{\operatorname{sh}(x/L_B)}{\operatorname{sh}(W/L_B)} $$</p>
+  <p>$$ \therefore\quad I_{En} = -q S D_B\left.\frac{d\,\Delta n_B}{dx_2}\right|_{x_2=0} = q S\,\frac{D_B}{L_B}\,n_{B0}\left[\frac{\operatorname{ch}(W/L_B)}{\operatorname{sh}(W/L_B)}\left(e^{\,V_{BE}/V_T} - 1\right) - \frac{1}{\operatorname{sh}(W/L_B)}\left(e^{\,V_{BC}/V_T} - 1\right)\right] $$</p>
+  <p>$$ I_{Cn} = -q S D_B\left.\frac{d\,\Delta n_B}{dx_2}\right|_{x_2=W} = q S\,\frac{D_B}{L_B}\,n_{B0}\left[\frac{1}{\operatorname{sh}(W/L_B)}\left(e^{\,V_{BE}/V_T} - 1\right) - \frac{\operatorname{ch}(W/L_B)}{\operatorname{sh}(W/L_B)}\left(e^{\,V_{BC}/V_T} - 1\right)\right] $$</p>
+  <p>$$ \therefore\quad I_E = I_{Ep} + I_{En} = q S\left[\left(\frac{D_E}{L_E}p_{E0} + \frac{D_B}{L_B}n_{B0}\frac{\operatorname{ch}(W/L_B)}{\operatorname{sh}(W/L_B)}\right)\left(e^{\,V_{BE}/V_T} - 1\right) - \left(\frac{D_B}{L_B}n_{B0}\frac{1}{\operatorname{sh}(W/L_B)}\right)\left(e^{\,V_{BC}/V_T} - 1\right)\right] $$</p>
+  <p>$$ I_C = I_{Cp} + I_{Cn} = q S\left[\left(\frac{D_B}{L_B}n_{B0}\frac{1}{\operatorname{sh}(W/L_B)}\right)\left(e^{\,V_{BE}/V_T} - 1\right) - \left(\frac{D_C}{L_C}p_{C0} + \frac{D_B}{L_B}n_{B0}\frac{\operatorname{ch}(W/L_B)}{\operatorname{sh}(W/L_B)}\right)\left(e^{\,V_{BC}/V_T} - 1\right)\right] $$</p>
+  <p>$$ \therefore\quad \alpha_{dc} = \frac{1}{\operatorname{ch}(W/L_B) + \left(\dfrac{D_E}{D_B}\cdot\dfrac{L_B}{L_E}\cdot\dfrac{N_B}{N_E}\right)\operatorname{sh}(W/L_B)} $$</p>
+  <p>$$ \beta_{dc} = \frac{\alpha_{dc}}{1 - \alpha_{dc}} = \frac{1}{\operatorname{ch}(W/L_B) + \left(\dfrac{D_E}{D_B}\cdot\dfrac{L_B}{L_E}\cdot\dfrac{N_B}{N_E}\right)\operatorname{sh}(W/L_B) - 1} $$</p>
+  <p>When the base width is much less than the minority-carrier diffusion length &hellip;</p>
   </div>
   <hr />
 
   
   <div class="page" id="page-73">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 73</div>
-  <p>ΔnB(x) ≈ ΔnB(0) + [ΔnB(W) - ΔnB(0)]x/W</p>
-  <p>αdc ≈ 1 + DB/NB * W/LB + 1/2(W/LB)^2 ≈ 1 + DB * WN/B (LB >> W)</p>
-  <p>Pdc ≈ DB * NE * W/LB + 1/2(W/LB)^2 ≈ DB * L * NE / (DB * W * NB) most of the minority carriers make it across the base.</p>
-  <p>Mode | Emitter-Base | Collector-Base | VBE | IB | VCE (VCE = VBE + VCB) | IC | IE
------|-------------|--------------|-----|----|-----------------------|-----|-----
-Active | Forward | Reverse | ~0.6V | >0 | >VBE | IB * β | IE / α
-Saturated | Forward | Forward | >0.7 | >IC/β | &lt;VBE (VCE small no 2) | Controlled by circuit (not IC/β) | Controlled by circuit (not IE/α)
-Cutoff | Reverse | Reverse | &lt;0 | &lt;0 | Controlled by circuit | ~0 | ~0
-Inverted | Reverse | Forward | &lt;0 | Not Normally Used. | Not Normally Used. | Not Normally Used. | Not Normally Used.</p>
-  <p>△共射极输入特性: (VCE = const)
-IB = IC - IC = qS * DE/LE * PEO (e^(VBE/VT) - 1) + qS * DC/LE * PEO (e^(VBE/VT) - 1)
-= qS [DE/LE * PEO (e^(VBE/VT) - 1) + DC/LE * PEO (e^(VBE/VT) - 1)]</p>
-  <p>△共射极输出特性: (VBE = const)
-IC = qS [(DB/LE * nBO * sh(W/LB)) (e^(VBE/VT) - 1) - (DB/LE * PEO + DB/LE * nBO * sh(W/LB)) (e^(VBE/VT) - 1)]
-≈ qS [DB/LE * nBO * sh(W/LB) (e^(VBE/VT) - 1) (1 + VCE/VT)]</p>
-  <p>△共射极输出特性: (VBE = const)
-综合上两式 (消去 VBE)
-e^(VBE) = [qS * DE/LE * PEO + qS * DC/LE * PEO / e^(VBE)]^(-1) (IB + qS * DE/LE * PEO + qS * DC/LE * PEO)
-= qS (DB/LE * PEO + DB/LE * nBO * sh(W/LB)) (e^(VBE) - 1) (IB + qS * DE/LE * PEO + qS * DC/LE * PEO / e^(VBE))</p>
+  <p>$$ \Delta n_B(x) \approx \Delta n_B(0) + \big[\Delta n_B(W) - \Delta n_B(0)\big]\frac{x}{W} $$</p>
+  <p>$$ \therefore\quad \alpha_{dc} \approx \frac{1}{1 + \dfrac{D_E}{D_B}\cdot\dfrac{N_B}{N_E}\cdot\dfrac{W}{L_E} + \dfrac{1}{2}\left(\dfrac{W}{L_B}\right)^2} \approx \frac{1}{1 + \dfrac{D_E\,W\,N_B}{D_B\,L_E\,N_E}} \qquad (L_B \gg W) $$</p>
+  <p>$$ \beta_{dc} \approx \frac{1}{\dfrac{D_E}{D_B}\cdot\dfrac{N_B}{N_E}\cdot\dfrac{W}{L_E} + \dfrac{1}{2}\left(\dfrac{W}{L_B}\right)^2} \approx \frac{D_B\,L_E\,N_E}{D_E\,W\,N_B} $$</p>
+  <p>&mdash; that is, most of the minority carriers make it across the base.</p>
+  <table>
+  <thead><tr><th>Mode</th><th>Emitter&ndash;base</th><th>Collector&ndash;base</th><th>$V_{BE}$</th><th>$I_B$</th><th>$V_{CE} = V_{BE} + V_{CB}$</th><th>$I_C$</th><th>$I_E$</th></tr></thead>
+  <tbody>
+  <tr><td><strong>Active</strong></td><td>forward</td><td>reverse</td><td>$\sim 0.65$</td><td>$> 0$</td><td>$> V_{BE}$</td><td>$= I_B\beta$</td><td>$= I_C/\alpha$</td></tr>
+  <tr><td><strong>Saturated</strong></td><td>forward</td><td>forward</td><td>$> 0.7$</td><td>$> I_C/\beta$</td><td>$&lt; V_{BE}$ ($V_{CE}$ small, $\sim 0.2$)</td><td>set by the circuit, not by $I_B\beta$</td><td>set by the circuit, not by $I_C/\alpha$</td></tr>
+  <tr><td><strong>Cut off</strong></td><td>reverse</td><td>reverse</td><td>$&lt; 0$</td><td>$&lt; 0$</td><td>set by the circuit</td><td>$\sim 0$</td><td>$\sim 0$</td></tr>
+  <tr><td><strong>Inverted</strong></td><td>reverse</td><td>forward</td><td>$&lt; 0$</td><td colspan="4" style="text-align:center;">not normally used</td></tr>
+  </tbody>
+  </table>
+  <p><strong>&#9651; The common-emitter input characteristic</strong> ($V_{CE} = $ const).</p>
+  <p>$$ \begin{aligned} I_B = I_E - I_C &= q S\,\frac{D_E}{L_E}p_{E0}\left(e^{\,V_{BE}/V_T} - 1\right) + q S\,\frac{D_C}{L_C}p_{C0}\left(e^{\,V_{BC}/V_T} - 1\right) \\ &= q S\left[\frac{D_E}{L_E}p_{E0}\left(e^{\,V_{BE}/V_T} - 1\right) + \frac{D_C}{L_C}p_{C0}\left(e^{\,(V_{BE} - V_{CE})/V_T} - 1\right)\right] \end{aligned} $$</p>
+  <p><strong>&#9651; The common-emitter output characteristic</strong> ($V_{BE} = $ const).</p>
+  <p>$$ \begin{aligned} I_C &= q S\left[\left(\frac{D_B}{L_B}n_{B0}\frac{1}{\operatorname{sh}(W/L_B)}\right)\left(e^{\,V_{BE}/V_T} - 1\right) - \left(\frac{D_C}{L_C}p_{C0} + \frac{D_B}{L_B}n_{B0}\frac{\operatorname{ch}(W/L_B)}{\operatorname{sh}(W/L_B)}\right)\left(e^{\,(V_{BE} - V_{CE})/V_T} - 1\right)\right] \\[4pt] &\approx q S\,\frac{D_B}{L_B}n_{B0}\,\frac{1}{\operatorname{sh}(W/L_B)}\left(e^{\,V_{BE}/V_T} - 1\right)\left(1 + \frac{V_{CE}}{V_A}\right) \end{aligned} $$</p>
+  <p><strong>&#9651; The common-emitter output characteristic</strong> ($i_B = $ const).</p>
+  <p>Combining the two expressions above and eliminating $V_{BE}$,</p>
+  <p>$$ e^{\,V_{BE}/V_T} = \left[q S\frac{D_E}{L_E}p_{E0} + q S\frac{D_C}{L_C}p_{C0}\Big/ e^{\,V_{CE}/V_T}\right]^{-1}\left(I_B + q S\frac{D_E}{L_E}p_{E0} + q S\frac{D_C}{L_C}p_{C0}\right) $$</p>
+  <p>$$ \begin{aligned} \therefore\quad I_C =\;& q S\left(\frac{D_B}{L_B}n_{B0}\frac{1}{\operatorname{sh}(W/L_B)}\right)\left(\frac{I_B + q S\dfrac{D_E}{L_E}p_{E0} + q S\dfrac{D_C}{L_C}p_{C0}}{q S\dfrac{D_E}{L_E}p_{E0} + q S\dfrac{D_C}{L_C}p_{C0}\Big/e^{\,V_{CE}/V_T}} - 1\right) \\[4pt] &- q S\left(\frac{D_C}{L_C}p_{C0} + \frac{D_B}{L_B}n_{B0}\frac{1}{\operatorname{th}(W/L_B)}\right)\left(\frac{I_B + q S\dfrac{D_E}{L_E}p_{E0} + q S\dfrac{D_C}{L_C}p_{C0}}{q S\dfrac{D_E}{L_E}p_{E0}\,e^{\,V_{CE}/V_T} + q S\dfrac{D_C}{L_C}p_{C0}} - 1\right) \end{aligned} $$</p>
+  <p>$$ = \left[\frac{D_B}{L_B}n_{B0}\frac{e^{\,V_{CE}/V_T}}{\operatorname{sh}(W/L_B)} - \frac{D_C}{L_C}p_{C0} - \frac{D_B}{L_B}n_{B0}\frac{1}{\operatorname{th}(W/L_B)}\right]\cdot\frac{\dfrac{I_B}{qS} + \dfrac{D_C}{L_C}p_{C0} - \dfrac{D_C}{L_C}p_{C0}\Big/e^{\,V_{CE}/V_T}}{\dfrac{D_E}{L_E}p_{E0} + \dfrac{D_C}{L_C}p_{C0}\Big/e^{\,V_{CE}/V_T}} $$</p>
   </div>
   <hr />
 
