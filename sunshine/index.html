@@ -526,7 +526,10 @@
        reports put out is admitted by drawing finer. It stops at
        1&nbsp;arc-minute because the drawn line already scores 91/91 there,
        and 30&nbsp;arc-seconds would cost about ten times the payload to
-       change nothing. The standard throughout is
+       change nothing. The hover readout takes its verdict from the line
+       itself rather than re-scoring the criteria, so the two cannot drift
+       apart again; the four rows it shows are this 0.25° cell's own
+       readings, and where they disagree with the line it says so. The standard throughout is
        <i>unassisted</i> survival: irrigation is assumed, as everywhere
        here, but a stand that persists only because it is tended, wrapped
        or replanted does not count. That is why Matamoros is excluded, and
@@ -2105,6 +2108,39 @@ function scheduleBoundary(){
   if(!boundaryCanvasLayer)boundaryCanvasLayer=new BoundaryLayer().addTo(map);
   boundaryCanvasLayer._schedule();
 }
+// The hover verdict has to BE the line's verdict, or the page says one thing
+// and draws another. It did: the readout scores the four criteria on this
+// 0.25 deg cell, while the line is contoured on the 30 arc-sec field, and at
+// Medellin the cell's night minimum reads 14.0 and fails while the fine one
+// reads 16.4 and passes -- so hovering a city inside the green boundary
+// returned NOT VIABLE. Testing the point against the boundary the page has
+// already loaded makes the two agree by construction rather than by luck.
+// boundaryParts precomputed a bbox per part, so almost everything is culled
+// before any segment is touched.
+function ringCrosses(rings,x,y){
+  let inside=false;
+  for(const r of rings){
+    for(let a=0,b=r.length-1;a<r.length;b=a++){
+      const x1=r[a][0],y1=r[a][1],x2=r[b][0],y2=r[b][1];
+      if((y1>y)!==(y2>y)&&x<(x2-x1)*(y-y1)/(y2-y1)+x1)inside=!inside;
+    }
+  }
+  return inside;
+}
+function insideLine(lat,lon){
+  const B=TEMP_DATA&&TEMP_DATA.boundary;
+  if(!B||!B.s0||!B.s0.length)return null;   // nothing drawn yet: no verdict
+  const hit=parts=>{
+    let c=false;
+    for(const p of parts){
+      const b=p.bbox;
+      if(lon<b[0]||lon>b[2]||lat<b[1]||lat>b[3])continue;
+      if(ringCrosses(p.rings,lon,lat))c=!c;
+    }
+    return c;
+  };
+  return hit(B.s0)&&!hit(B.pockets||[]);
+}
 // View-independent sample: same arrays, same zoom rule, both views.
 function tempAt(lat,lon){
   lon=((lon+540)%360)-180;
@@ -2154,8 +2190,12 @@ function showTemp(lat,lon){
   const hasLand=land||TEMP_DATA.frac[wk]>0;
   let S=Math.min(l1-CRIT.l1,l2-l2f,l3-CRIT.l3,land?wqn-CRIT.wqn:99);
   if(gated)S=Math.min(S,-0.5);
-  const pass=!gated&&hasLand&&l1>=CRIT.l1&&l2>=l2f&&l3>=CRIT.l3
-             &&(!land||wqn>=CRIT.wqn);
+  // what this 0.25 deg cell says on its own, kept as the diagnostic behind
+  // the four rows below
+  const coarse=!gated&&hasLand&&l1>=CRIT.l1&&l2>=l2f&&l3>=CRIT.l3
+               &&(!land||wqn>=CRIT.wqn);
+  const onLine=insideLine(lat,lon);
+  const pass=onLine===null?coarse:onLine;
   const near=nearestCity(lat,lon);
   const mark=t=>tempLayer===t?'▶ ':'';
   const fruit=l3>=25?'well inside the heat-sum range':(l3>=CRIT.l3?'heat-sum ok':'below the heat-sum floor');
@@ -2187,11 +2227,23 @@ function showTemp(lat,lon){
     (land?`${mark('tL7')}Growing season: <b>${cqt.toFixed(1)} °C</b>, <b>${Math.round(cqp)} mm/mo</b> `+
       `(${gated?'✗ cool and wet — excluded':'✓ not cool-and-wet'}`+
       `; fails if below ${CRIT.cqt} °C and above ${CRIT.cqp} mm)<br>`:'')+
-    `<b>Coconut: ${pass?'VIABLE':'NOT VIABLE'}</b> · margin ${S>=0?'+':''}${S.toFixed(2)}`+
-    ` (${S>=0?'inside':'outside'} by the tightest criterion)`+
-    `<br><i>${prov} S=min(L1−${CRIT.l1}, L2cap−${l2f.toFixed(2)}, L3−${CRIT.l3}, `+
+    `<b>Coconut: ${pass?'VIABLE':'NOT VIABLE'}</b>`+
+    (onLine===null?` · margin ${S>=0?'+':''}${S.toFixed(2)}`+
+                   ` (${S>=0?'inside':'outside'} by the tightest criterion)`
+     :` — this point is ${onLine?'inside':'outside'} the drawn line`)+
+    (onLine!==null&&onLine!==coarse
+      ?`<br><b>The rows above disagree with it.</b> They score this 0.25° `+
+       `cell; the line is drawn from the 30&nbsp;arc-second field, which `+
+       `${onLine?'passes':'fails'} here. In steep terrain the two part `+
+       `company — a valley floor can clear the rule while the cell that `+
+       `averages it with the ridges around it does not. The line wins: it `+
+       `is what the map shows.`
+      :'')+
+    `<br><i>${prov} The four rows are this cell at 0.25°, `+
+    `S=min(L1−${CRIT.l1}, L2cap−${l2f.toFixed(2)}, L3−${CRIT.l3}, `+
     `WQn−${CRIT.wqn}; the last on land)`+
-    `${gated?', capped at −0.5 by the cool-wet growing-season gate':''}; viable where S ≥ 0. `+
+    `${gated?', capped at −0.5 by the cool-wet growing-season gate':''}`+
+    `, currently ${S>=0?'+':''}${S.toFixed(2)}. `+
     `Unassisted-survival limit: thermal envelope only, `+
     `adequate water assumed (rain or groundwater), so stands that persist `+
     `only when watered, wrapped or replanted do not count.</i>`;

@@ -378,6 +378,42 @@ catch (e) { console.error('top level threw:', e.constructor.name + ':', e.messag
     }
   }
 
+  // The readout used to score the four criteria on the 0.25 deg cell while
+  // the map drew a line contoured on the 30 arc-sec field, so hovering
+  // Medellin -- a city inside the green boundary -- returned NOT VIABLE.
+  // The verdict now comes from the boundary itself. Check both halves: the
+  // point test agrees with the field reports, and the words the user reads
+  // agree with the point test.
+  {
+    let html = '';
+    byId.readout = new Proxy(any('el'), {
+      get(t, k) { return k === 'innerHTML' ? html : t[k]; },
+      set(t, k, v) { if (k === 'innerHTML') html = String(v); return true; },
+    });
+    const sites = [[6.24, -75.58, 'Medellin', true], [3.44, -76.52, 'Cali', true],
+                   [23.35, 116.68, 'Shantou', true], [-15.955, -5.718, 'Saint Helena', true],
+                   [25.03, 121.57, 'Taipei', false], [25.13, 121.74, 'Keelung', false],
+                   [-22.68, 14.53, 'Swakopmund', false], [30.43, -9.60, 'Agadir', false]];
+    for (const [la, lo, nm, want] of sites) {
+      const got = vm.runInContext(`insideLine(${la},${lo})`, sandbox, { timeout: 5000 });
+      if (got !== want) {
+        console.error(`drawn line puts ${nm} ${got ? 'in' : 'out'}; field reports say ` +
+                      `${want ? 'in' : 'out'}`); bad++;
+      }
+      html = '';
+      try { vm.runInContext(`showTemp(${la},${lo})`, sandbox, { timeout: 5000 }); }
+      catch (e) { console.error(`readout threw at ${nm}: ${e.message}`); bad++; continue; }
+      const says = /<b>Coconut: VIABLE<\/b>/.test(html) ? true
+                 : /<b>Coconut: NOT VIABLE<\/b>/.test(html) ? false : null;
+      if (says === null) { console.error(`readout gives no verdict at ${nm}`); bad++; }
+      else if (says !== got) {
+        console.error(`readout says ${says ? 'VIABLE' : 'NOT VIABLE'} at ${nm} but the ` +
+                      `line puts it ${got ? 'inside' : 'outside'}; the page would ` +
+                      `contradict what it draws`); bad++;
+      }
+    }
+  }
+
   if (st.oceanLand !== 0) {
     console.error(`mid-Atlantic land mask ${st.oceanLand}, expected 0; the ` +
                   `warmest-quarter criterion would bind over open water again`); bad++;
