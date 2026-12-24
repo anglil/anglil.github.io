@@ -1230,144 +1230,136 @@
   
   <div class="page" id="page-33">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 33</div>
-  <p>4. State Variable Method</p>
-  <p>1. State Equation:
-$$\dot{\overline{X}} = A\overline{X} + B\overline{V}$$
-- $\overline{X}$: State variables - independent $U_c$ and $U_i$.
-- $\dot{\overline{X}}$: First-order derivative of state variables - $\dot{U_c}$ and $\dot{U_i}$.
-- $\overline{V}$: All excitation $U_s$ and $I_s$.</p>
-  <p>1) Can be used for linear networks and nonlinear networks.
-2) Similar to output equation $\overline{Y} = C\overline{X} + D\overline{V}$, where $\overline{Y}$ is the output vector.
-3) According to the superposition principle, replace $C$ with $-\Theta$ and $L$ with $-\Omega$. This results in a new circuit with $n$ (state variables) + $m$ (independent sources). Solve for each power source ($m+n$) individually and add them up, dividing by the corresponding $C$ or $L$. This yields $\overline{X}$, which can be used to derive the state equation $\dot{\overline{X}} = A\overline{X} + B\overline{V}$.</p>
-  <p>2. Solution Methods: Characteristic Value Method, Laplace Transform Method.</p>
-  <p>5. Example: Circuit Simulation of Differential Equation</p>
-<div class="figure"><img src="images/page_33_diag_1.png" class="diagram" alt="Page 33 Diagram 1" /></div>
-  <p>$$\ddot{y} + a\dot{y} + by = cE$$</p>
+  <p><strong>4. The state-variable method.</strong></p>
+  <p><strong>&#9312; The state equations.</strong></p>
+  <p>$$ \dot{\vec{X}} = A\,\vec{X} + B\,\vec{V} $$</p>
+  <ul>
+  <li>$\vec{X}$ &mdash; the <em>state variables</em>: the mutually independent $u_C$ and $i_L$;</li>
+  <li>$\dot{\vec{X}}$ &mdash; their first derivatives, $\dfrac{du_C}{dt}$, which goes with $i_C$, and $\dfrac{di_L}{dt}$, which goes with $u_L$;</li>
+  <li>$\vec{V}$ &mdash; all the excitations $u_s$, $i_s$, &hellip;</li>
+  </ul>
+  <p><strong>1)</strong> State equations may be written for non-linear networks just as well as for linear ones.</p>
+  <p><strong>2)</strong> In the same way there is an output equation</p>
+  <p>$$ \vec{Y} = C\,\vec{X} + D\,\vec{V} $$</p>
+  <p>in which $\vec{Y}$ is the column vector of the output quantities.</p>
+  <p><strong>3)</strong> By the superposition principle, replace every $C$ by a voltage source and every $L$ by a current source. This gives a new circuit carrying $n$ sources (one per state quantity) and $m$ independent sources. Find $i_C$ and $u_L$ under the action of each of the $(m+n)$ sources acting alone, superpose the results, and divide by the corresponding $C$ or $L$ to obtain $\dot{\vec{X}}$. Setting these side by side gives the system $\dot{\vec{X}} = A\vec{X} + B\vec{V}$.</p>
+  <p><strong>&#9313; Methods of solution:</strong> the eigenvalue method, and the Laplace-transform method.</p>
+  <p><strong>5. Example: solving a differential equation on an analogue computer.</strong></p>
+  <div class="figure"><img src="images/page_33_diag_1.png" class="diagram" alt="Analogue-computer circuit built from operational amplifiers with feedback capacitors C_1, C_2 and C_3, input resistances, a summing amplifier and the source E" /><div class="caption">Three operational-amplifier integrators with feedback capacitors $C_1$, $C_2$, $C_3$ in cascade, closed by a summing amplifier; $E$ is the driving source.</div></div>
+  <p>$$ \ddot{y} + a\,\dot{y} + b\,y = c\,E $$</p>
   </div>
   <hr />
 
   
   <div class="page" id="page-34">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 34</div>
-  <p><strong>Analysis of Dynamic Circuits under Sinusoidal Excitation</strong></p>
-  <p>1. <strong>Analysis Foundation (Sinusoidal Elements, Power) and Examples</strong></p>
-  <p>Theoretically, solving non-homogeneous differential equations can resolve the response under sinusoidal excitation. However, through the method of complex numbers, the solution of the differential equation is transformed into solving algebraic equations, simplifying the response under sinusoidal excitation. At the same time, the calculation of power is also simplified. After using the Fourier series, the response and power of dynamic circuits under any non-sinusoidal periodic excitation can be easily calculated.</p>
-  <p>Sinusoidal excitation: \( i = I_m \sin(\omega t + \varphi_i) \). The effective value \( I = \sqrt{\frac{1}{T} \int_0^T i^2 dt} = \frac{I_m}{\sqrt{2}} \).</p>
-  <p>The result of differentiation, integration, and addition of the same frequency is still a sinusoidal quantity. Therefore, the voltage and current in linear circuits are all sinusoidal quantities (all obtained through the above calculation).</p>
-  <p>When analyzing sinusoidal steady-state circuits, for sinusoidal elements, we can first not consider the frequency, only considering the amplitude and phase.</p>
-  <p>\[
-\begin{aligned}
-&\because e^{j(\omega t + \varphi)} = \cos(\omega t + \varphi) + j \sin(\omega t + \varphi) \\
-&\therefore \cos(\omega t + \varphi) = \text{Re}(e^{j(\omega t + \varphi)}) \\
-&\sin(\omega t + \varphi) = I_m e^{j(\omega t + \varphi)} \\
-&\therefore i = I_m \sin(\omega t + \varphi) = I_m I_m e^{j(\omega t + \varphi)} = I_m [I_m e^{j(\omega t + \varphi)}] \\
-&= I_m [I_m e^{j\varphi} e^{j\omega t}] \\
-&\therefore i = I e^{j\varphi} \quad \text{and} \quad I &lt; \varphi. \\
-&\therefore i = I_m [I e^{j\omega t}].
-\end{aligned}
-\]</p>
-  <p>In the determined frequency \(\frac{2\pi}{T}\), \(i\) and \(I\) have a one-to-one correspondence. The operation of \(i\) can be converted into the operation of \(I\).</p>
-  <p>(1) **Expression of \(i\)**</p>
-  <p>\(i\) has two expression methods: \(i = I e^{j\varphi}\) and \(i = I \cos\varphi + j I \sin\varphi\).</p>
-  <p>Where \(I > 0\), \(\varphi \in [-\pi, \pi]\), thus \(i\) can represent a complex number, and \(I\) represents a sinusoidal quantity.</p>
+  <h3>Steady-State Analysis of Dynamic Circuits under Sinusoidal Excitation</h3>
+  <p><strong>1. The basis of the analysis</strong> &mdash; the three elements of a sinusoid, and power &mdash; <strong>with examples.</strong></p>
+  <p>In principle the problem of the response under a sinusoidal excitation is solved by solving the inhomogeneous differential equation. But the phasor method turns the solution of a differential equation into the solution of an algebraic equation, and so simplifies the finding of that response; and the computation of power is simplified along with it. Once Fourier series are brought in, the steady-state response and the power of a dynamic circuit under <em>any</em> non-sinusoidal periodic excitation become easy to find as well.</p>
+  <p>Sinusoidal excitation:</p>
+  <p>$$ i = I_m \sin(\omega t + \varphi_i), \qquad I = \sqrt{\frac{1}{T}\int_0^T i^2\,dt} = \frac{I_m}{\sqrt{2}} $$</p>
+  <p>Differentiating such a quantity, integrating it, and adding or subtracting quantities of the same frequency all give sinusoidal quantities of that same frequency. Hence every voltage and every current in a linear circuit is a sinusoid of the same frequency, since all of them arise through those operations.</p>
+  <p>So when a sinusoidal steady-state circuit is analysed, of the three elements of a sinusoid the frequency may be left aside at first, and only the amplitude and the initial phase need be considered.</p>
+  <p>Since</p>
+  <p>$$ e^{\,j(\omega t + \varphi)} = \cos(\omega t + \varphi) + j\sin(\omega t + \varphi) $$</p>
+  <p>we have</p>
+  <p>$$ \cos(\omega t + \varphi) = \operatorname{Re} e^{\,j(\omega t + \varphi)}, \qquad \sin(\omega t + \varphi) = \operatorname{Im} e^{\,j(\omega t + \varphi)} $$</p>
+  <p>and therefore</p>
+  <p>$$ i = I_m \sin(\omega t + \varphi_i) = I_m \operatorname{Im}\!\left[e^{\,j(\omega t + \varphi_i)}\right] = \operatorname{Im}\!\left[I_m e^{\,j(\omega t + \varphi_i)}\right] = \operatorname{Im}\!\left[\sqrt{2}\,I\,e^{\,j\varphi_i}\,e^{\,j\omega t}\right] $$</p>
+  <p>Putting</p>
+  <p>$$ \dot{I} = I\,e^{\,j\varphi_i} \triangleq I\angle\varphi_i $$</p>
+  <p>gives</p>
+  <p>$$ i = \operatorname{Im}\!\left[\sqrt{2}\,\dot{I}\,e^{\,j\omega t}\right] $$</p>
+  <p>So at a fixed frequency $\dot{I}$ and $i$ stand in one-to-one correspondence, and operations on $i$ may be turned into operations on $\dot{I}$.</p>
+  <p><strong>&#9312; Representation of $\dot{I}$.</strong></p>
+  <p>There are two ways of writing it:</p>
+  <p>$$ \dot{I} = I\angle\varphi_i \qquad \text{and} \qquad \dot{I} = I\cos\varphi_i + j\,I\sin\varphi_i $$</p>
+  <p>with $I > 0$ and $\varphi_i \in [-\pi,\, \pi]$. Written this way each phasor is represented in one way only, and so stands for exactly one sinusoidal quantity.</p>
+  <p><strong>&#9313; The phasor diagram.</strong></p>
   </div>
   <hr />
 
   
   <div class="page" id="page-35">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 35</div>
-  <p>The note discusses complex numbers and their operations in the complex plane. It explains that complex numbers can be uniquely represented in the complex plane and that the phase of a complex number does not affect its operation. The note covers the following points:</p>
-  <p>1. <strong>Operations of Complex Numbers:</strong>
-   - <strong>Addition and Subtraction:</strong> Follows the rules of complex number operations.
-   - <strong>Multiplication:</strong> The product of two complex numbers in polar form is the product of their magnitudes and the sum of their phases.
-   - <strong>Division:</strong> The quotient of two complex numbers in polar form is the quotient of their magnitudes and the difference of their phases.
-   - <strong>Multiplication Example:</strong> $z_1 \cdot z_2 = z_1 &lt; \phi_1 \cdot z_2 &lt; \phi_2 = z_1 z_2 &lt; (\phi_1 + \phi_2)$.
-   - <strong>Division Example:</strong> $z_1 / z_2 = z_1 &lt; \phi_1 / z_2 &lt; \phi_2 = z_1 / z_2 &lt; (\phi_1 - \phi_2)$.
-   - <strong>Multiplication Formula:</strong> $z_1 \cdot z_2 = (z_1 \cos \phi_1 + j z_1 \sin \phi_1) \cdot (z_2 \cos \phi_2 + j z_2 \sin \phi_2)$.
-   - <strong>Division Formula:</strong> $z_1 / z_2 = z_1 / z_2 \cdot (\cos \phi_1 + j \sin \phi_1) \cdot (\cos \phi_2 - j \sin \phi_2) / 1$.
-   - <strong>Special Cases:</strong> $j \cdot z &lt; \phi = 1 \cdot z &lt; \phi = z &lt; (\phi + 90^\circ)$, $-j \cdot z &lt; \phi = 1 \cdot z &lt; \phi = z &lt; (\phi - 90^\circ)$, $-1 &lt; \phi = 1 \cdot z &lt; \phi = z &lt; (\phi + 180^\circ)$.</p>
-  <p>2. <strong>Derivative:</strong>
-   - The derivative of a complex function is the imaginary part of the derivative of the complex function.
-   - $\frac{d z}{dt} = \frac{d}{dt} \text{Im}[\sqrt{2} i e^{jwt}] = \text{Im}[\frac{d}{dt} (\sqrt{2} i e^{jwt})] = \text{Im}[\sqrt{2} j \omega i e^{jwt}]$.
-   - $\text{Im}[\sqrt{2} (\omega i) e^{j(\omega t + 90^\circ)}]$.</p>
-  <p>3. <strong>Integral:</strong>
-   - The integral of a complex function is the imaginary part of the integral of the complex function.
-   - $\int i dt = \text{Im}[\int \sqrt{2} i e^{jwt} dt] = \text{Im}[\int \frac{1}{j \omega} \cdot i e^{jwt}]$.
-   - $\text{Im}[\int \frac{1}{j \omega} (\omega i) e^{j(\omega t - 90^\circ)}]$.</p>
-  <p>4. <strong>Modulus:</strong>
-   - The modulus of the product of two complex numbers is the product of their moduli.
-   - $|a + j b| = \sqrt{a^2 + b^2}$.
-   - $|z_1 z_2| = |z_1| |z_2|$.
-   - $|z_1 / z_2| = \frac{|z_1|}{|z_2|}$.
-   - $|z_1 z_2| = \sqrt{a^2 + b^2} \cdot \sqrt{c^2 + d^2} = |a + j b| \cdot |c + j d|$.
-</p>
+  <p>Since $\dot{I}$ is a complex number, it can be drawn uniquely in the complex plane. At the same time, because of the rotating factor $e^{\,j\omega t}$, all the phasors of one and the same sinusoidal steady-state circuit rotate anticlockwise at the rate $\omega$ in that plane; but their configuration <em>relative to one another</em> does not change. So $e^{\,j\omega t}$ affects neither the operations carried out on $\dot{I}$ nor the process of restoring $\dot{I}$ to a sinusoidal quantity.</p>
+  <p><strong>&#9314; Operations on $\dot{I}$.</strong></p>
+  <p><strong>1)</strong> Addition, subtraction, multiplication and division of $\dot{I} = I\cos\varphi_i + j\,I\sin\varphi_i$ follow the ordinary rules of complex arithmetic.</p>
+  <p><strong>2)</strong> For $\dot{I} = I\angle\varphi_i$, addition and subtraction are not very convenient, but multiplication and division are extremely simple:</p>
+  <p>$$ \dot{I}_1 \cdot \dot{I}_2 = I_1\angle\varphi_1 \cdot I_2\angle\varphi_2 = I_1 I_2 \angle(\varphi_1 + \varphi_2) $$</p>
+  <p>$$ \frac{\dot{I}_1}{\dot{I}_2} = \frac{I_1\angle\varphi_1}{I_2\angle\varphi_2} = \frac{I_1}{I_2}\angle(\varphi_1 - \varphi_2) $$</p>
+  <p>To show this:</p>
+  <p>$$ \begin{aligned} \dot{I}_1 \cdot \dot{I}_2 &= (I_1\cos\varphi_1 + j I_1 \sin\varphi_1)(I_2\cos\varphi_2 + j I_2 \sin\varphi_2) \\ &= I_1 I_2\big[\cos\varphi_1\cos\varphi_2 - \sin\varphi_1\sin\varphi_2 + j(\sin\varphi_1\cos\varphi_2 + \sin\varphi_2\cos\varphi_1)\big] \\ &= I_1 I_2\big[\cos(\varphi_1 + \varphi_2) + j\sin(\varphi_1 + \varphi_2)\big] \end{aligned} $$</p>
+  <p>$$ \begin{aligned} \frac{\dot{I}_1}{\dot{I}_2} &= \frac{I_1}{I_2}\,(\cos\varphi_1 + j\sin\varphi_1)(\cos\varphi_2 - j\sin\varphi_2) \\ &= \frac{I_1}{I_2}\big[\cos\varphi_1\cos\varphi_2 + \sin\varphi_1\sin\varphi_2 + j(\sin\varphi_1\cos\varphi_2 - \sin\varphi_2\cos\varphi_1)\big] \\ &= \frac{I_1}{I_2}\big[\cos(\varphi_1 - \varphi_2) + j\sin(\varphi_1 - \varphi_2)\big] \end{aligned} $$</p>
+  <p>Particular cases:</p>
+  <p>$$ j\cdot I\angle\varphi = 1\angle 90^\circ \cdot I\angle\varphi = I\angle(\varphi + 90^\circ) $$</p>
+  <p>$$ -j\cdot I\angle\varphi = 1\angle{-90^\circ} \cdot I\angle\varphi = I\angle(\varphi - 90^\circ) $$</p>
+  <p>$$ -I\angle\varphi = 1\angle 180^\circ \cdot I\angle\varphi = I\angle(\varphi + 180^\circ) $$</p>
+  <p><strong>3) Differentiation.</strong></p>
+  <p>$$ \frac{di}{dt} = \frac{d}{dt}\operatorname{Im}\!\left[\sqrt{2}\,\dot{I}e^{\,j\omega t}\right] = \operatorname{Im}\!\left[\frac{d}{dt}\left(\sqrt{2}\,\dot{I}e^{\,j\omega t}\right)\right] = \operatorname{Im}\!\left[\sqrt{2}\,j\omega \dot{I}\,e^{\,j\omega t}\right] = \operatorname{Im}\!\left[\sqrt{2}\,(\omega\dot{I})\,e^{\,j(\omega t + 90^\circ)}\right] $$</p>
+  <p><strong>4) Integration.</strong></p>
+  <p>$$ \int i\,dt = \operatorname{Im}\!\left[\int \sqrt{2}\,\dot{I}e^{\,j\omega t}\,dt\right] = \operatorname{Im}\!\left[\sqrt{2}\,\frac{1}{j\omega}\,\dot{I}\,e^{\,j\omega t}\right] = \operatorname{Im}\!\left[\sqrt{2}\left(\frac{\dot{I}}{\omega}\right)e^{\,j(\omega t - 90^\circ)}\right] $$</p>
+  <p><strong>5) Taking the modulus.</strong></p>
+  <p>$$ \begin{aligned} |(a+jb)(c+jd)| &= |ac - bd + j(ad + bc)| = \sqrt{(ac-bd)^2 + (ad+bc)^2} \\ &= \sqrt{(a^2+b^2)(c^2+d^2)} = |a+jb|\cdot|c+jd| \end{aligned} $$</p>
+  <p>$$ \begin{aligned} \left|\frac{a+jb}{c+jd}\right| &= \frac{|(a+jb)(c-jd)|}{c^2+d^2} = \frac{1}{c^2+d^2}\sqrt{(ac+bd)^2 + (bc-ad)^2} \\ &= \frac{\sqrt{a^2+b^2}}{\sqrt{c^2+d^2}} = \frac{|a+jb|}{|c+jd|} \end{aligned} $$</p>
   </div>
   <hr />
 
   
   <div class="page" id="page-36">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 36</div>
-  <h3>Component Constraints</h3>
-  <p><strong>Resistance:</strong>
-$$ u = R i $$</p>
-  <p><strong>Capacitor:</strong>
-$$ u = \sqrt{2} U \sin(\omega t + \varphi) $$
-$$ i = C \frac{du}{dt} = \sqrt{2} \omega C U \sin(\omega t + \varphi + 90^\circ) $$
-$$ \therefore i = j \omega C u, u = j \left( -\frac{1}{\omega C} \right) i $$
-$$ X_{\text{capacitive}} = -\frac{1}{\omega C}, B_{\text{capacitive}} = \omega C $$</p>
-  <p><strong>Inductor:</strong>
-$$ i = \sqrt{2} I \sin(\omega t + \varphi) $$
-$$ \therefore u = L \frac{di}{dt} = \sqrt{2} \omega L I \sin(\omega t + \varphi + 90^\circ) $$
-$$ \therefore i = j \omega L i, i = j \left( \frac{1}{\omega L} \right) u $$
-$$ X_{\text{inductive}} = \omega L, B_{\text{inductive}} = -\frac{1}{\omega L} $$</p>
-  <p><strong>From the above derivation, it can be concluded that the voltage across the ends of the circuit is:</strong>
-$$ Z = \frac{U}{I} = \frac{U}{I} = (\varphi_u - \varphi_i) = |Z| \angle \varphi = R + jX $$
-$$ R \text{ is resistance, } X \text{ is reactance } \in \{X, X_C\}, Z \text{ is impedance, in a DC circuit, } R \text{ is equivalent to resistance. } $$
-**Herein, in mathematics, DC linear resistive circuits and AC steady-state linear circuits are completely equivalent. Kirchhoff's laws derived in AC steady-state can be expressed in complex form and are applicable.**</p>
-  <h3>Power</h3>
-  <p><strong>General:</strong>
-$$ P(t) = \sqrt{2} U \sin(\omega t + \varphi_u) \times \sqrt{2} I \sin(\omega t + \varphi_i) $$
-$$ = UI - 2 \sin(\omega t + \varphi_u) \sin(\omega t + \varphi_i) $$
-$$ = UI \cos(\varphi_u - \varphi_i) - UI \cos(2\omega t + \varphi_u + \varphi_i) $$
-$$ = UI \cos \varphi - UI \cos(2\omega t + \varphi_u + \varphi_i) $$
-<strong>Average power:</strong>
-$$ P = \frac{1}{T} \int_0^T P(t) dt = UI \cos \varphi $$
-<strong>This is the power consumed by the resistor, also known as active power.</strong>
-<strong>Power meter:</strong>
-$$ \Delta \text{measured voltage effective value, } \varphi = \varphi_u - \varphi_i \text{ is the phase angle. } $$</p>
+  <p><strong>&#9315; The element constraints.</strong></p>
+  <p><strong>Resistance.</strong></p>
+  <p>$$ \dot{U} = R\,\dot{I} $$</p>
+  <p><strong>Capacitance.</strong> With $u = \sqrt{2}\,U\sin(\omega t + \varphi)$,</p>
+  <p>$$ i = C\,\frac{du}{dt} = \sqrt{2}\,\omega C U \sin(\omega t + \varphi + 90^\circ) $$</p>
+  <p>$$ \therefore\quad \dot{I} = j\omega C\,\dot{U}, \qquad \dot{U} = j\left(-\frac{1}{\omega C}\right)\dot{I} $$</p>
+  <p>so the capacitive reactance is $X_C = -\dfrac{1}{\omega C}$ and the capacitive susceptance is $B_C = \omega C$.</p>
+  <p><strong>Inductance.</strong> With $i = \sqrt{2}\,I\sin(\omega t + \varphi)$,</p>
+  <p>$$ u = L\,\frac{di}{dt} = \sqrt{2}\,\omega L I \sin(\omega t + \varphi + 90^\circ) $$</p>
+  <p>$$ \therefore\quad \dot{U} = j\omega L\,\dot{I}, \qquad \dot{I} = j\left(-\frac{1}{\omega L}\right)\dot{U} $$</p>
+  <p>so the inductive reactance is $X_L = \omega L$ and the inductive susceptance is $B_L = -\dfrac{1}{\omega L}$.</p>
+  <p>From the derivations above it is easy to sum up that for a one-port network in the sinusoidal steady state there exists a $Z$ with</p>
+  <p>$$ Z = \frac{\dot{U}}{\dot{I}} = \frac{U}{I}\angle(\varphi_u - \varphi_i) = |Z|\angle\varphi = R + jX $$</p>
+  <p>where $R$ is the resistance and $X$ the reactance, $X \in \{X_L,\, X_C\}$. $Z$ is the <em>impedance</em>, and it plays in the sinusoidal steady state the part that resistance plays in a d.c. linear circuit.</p>
+  <p>At this point the d.c. linear resistive circuit and the sinusoidal steady-state linear circuit have become, mathematically, entirely alike: every law derived from Kirchhoff's laws exists in the sinusoidal steady state in complex form, and may be used there.</p>
+  <p><strong>&#9316; Power.</strong></p>
+  <p>In general,</p>
+  <p>$$ \begin{aligned} p(t) &= \sqrt{2}\,U\sin(\omega t + \varphi_u)\times\sqrt{2}\,I\sin(\omega t + \varphi_i) \\ &= U I \cdot 2\sin(\omega t + \varphi_u)\sin(\omega t + \varphi_i) \\ &= U I \cos(\varphi_u - \varphi_i) - U I \cos(2\omega t + \varphi_u + \varphi_i) \\ &= U I \cos\varphi - U I \cos(2\omega t + \varphi_u + \varphi_i) \end{aligned} $$</p>
+  <p>which is the instantaneous power of a passive one-port.</p>
+  <p>The average power is</p>
+  <p>$$ P = \frac{1}{T}\int_0^T p(t)\,dt = U I \cos\varphi $$</p>
+  <p>This is also the power dissipated in the resistance, and it is called the <em>active power</em>. What a wattmeter reads is precisely the active power.</p>
+  <div class="figure"><img src="images/page_36_diag_1.png" class="diagram" alt="Circuit symbol of the wattmeter, with the current coil and the voltage coil terminals marked" /><div class="caption">The wattmeter. One pair of terminals carries the current (RMS value); the other is connected across the voltage, whose RMS value it measures. The angle $\varphi = \varphi_u - \varphi_i$ is the power-factor angle.</div></div>
   </div>
   <hr />
 
   
   <div class="page" id="page-37">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 37</div>
-  <p>No.</p>
-  <p>Date</p>
-  <p>\textbf{Reactive Power}: \( Q = UI \sin \phi \) (var)</p>
-  <p>This represents the power exchanged between the circuit and the external circuit, caused by capacitors and inductors.</p>
-  <p>\textbf{Apparent Power}: \( S = UI \) V·A</p>
-  <p>When \( R \) is constant, \( \phi \in [-\frac{\pi}{2}, \frac{\pi}{2}] \).</p>
-  <p>\begin{cases}
-\text{Inductive: } \phi > 0, \text{ lagging power factor} \\
-\text{Capacitive: } \phi &lt; 0, \text{ leading power factor}
-\end{cases}</p>
-  <p>In practical electrical equipment, many are inductive loads. To improve the power factor, capacitors are connected in parallel to the inductive load to increase the overall power factor and improve power utilization.</p>
-  <p>\[
-\begin{aligned}
-&\text{Parallel capacitor does not affect active power: } UI \cos \phi_1 = UI \cos \phi_2 = P. \\
-&\therefore I_2 = \frac{P}{U \cos \phi_1}, \quad I = \frac{P}{U \cos \phi_2} \\
-&\therefore I_c = I - I_2 = I \cos \phi_2 + j I \sin \phi_2 - I_2 \cos \phi_1 - j I_2 \sin \phi_1 \\
-&= I \cos \phi_2 - I_2 \cos \phi_1 + j (I \sin \phi_2 - I_2 \sin \phi_1) \\
-&\therefore I_c = \sqrt{(I \cos \phi_2 - I_2 \cos \phi_1)^2 + (I \sin \phi_2 - I_2 \sin \phi_1)^2} \\
-&= \sqrt{I^2 + I_2^2 - 2 I I_2 \cos (\phi_2 - \phi_1)} \\
-&= \frac{P}{U} \sqrt{\frac{1}{\cos \phi_1} + \frac{1}{\cos \phi_2} - \frac{2 \cos (\phi_2 - \phi_1)}{\cos \phi_1 \cos \phi_2}} \\
-&= \frac{P}{U} (\tan \phi_1 - \tan \phi_2) = \omega C U \\
-&\therefore C = \frac{P}{\omega U^2} (\tan \phi_1 - \tan \phi_2)
-\end{aligned}
-\]</p>
-  <p>\textbf{Summary}: Power can be expressed as a complex number \( S = UI \) where \( I = I \cos \phi + j I \sin \phi \). Thus, \( S = UI \cos (\phi_1 - \phi_2) + j UI \sin (\phi_1 - \phi_2) = UI \cos \phi + j UI \sin \phi = P + j Q \) V·A</p>
-
-  <div class="figure"><img src="images/page_37_diag_1.png" class="diagram" alt="Page 37 Fallback Diagram" /></div>
+  <p><strong>Reactive power.</strong></p>
+  <p>$$ Q = U I \sin\varphi \qquad (\text{var}) $$</p>
+  <p>It stands for the power exchanged between the one-port and the circuit outside it, and it arises from $C$ and $L$.</p>
+  <p><strong>Apparent power.</strong></p>
+  <p>$$ S = U I \qquad (\text{V}\cdot\text{A}) $$</p>
+  <div class="figure"><img src="images/page_37_diag_1.png" class="diagram" alt="Power triangle with the active power along the horizontal side, the reactive power along the vertical side and the apparent power as the hypotenuse, with the angle phi at the origin" /><div class="caption">The power triangle: $P$ along the base, $Q$ up the side, $S$ as the hypotenuse, and the power-factor angle $\varphi$ between $S$ and $P$.</div></div>
+  <p>So long as $R$ remains positive, $\varphi \in \left[-\dfrac{\pi}{2},\, \dfrac{\pi}{2}\right]$, and</p>
+  <ul>
+  <li><strong>inductive:</strong> $\varphi > 0$, a lagging power factor;</li>
+  <li><strong>capacitive:</strong> $\varphi &lt; 0$, a leading power factor.</li>
+  </ul>
+  <p>Most practical electrical equipment is an inductive load, with a lagging power factor. A capacitor must then be put in parallel with the inductive load, to raise the power factor of the load as a whole and so make better use of the source.</p>
+  <div class="figure"><img src="images/page_37_diag_2.png" class="diagram" alt="A source feeding the load impedance Z with a compensating capacitor in parallel, the three currents marked" /><div class="caption">The load $Z$ with the compensating capacitor $1/(j\omega C)$ across it; $\dot{I}$ is the source current, $\dot{I}_Z$ the load current and $\dot{I}_C$ the capacitor current.</div></div>
+  <p>Let the power factor be raised from $\cos\varphi_1$ (lagging) to $\cos\varphi_2$ (lagging).</p>
+  <p>The capacitor in parallel has no effect on the active power, so</p>
+  <p>$$ U I_Z \cos\varphi_1 = U I \cos\varphi_2 = P $$</p>
+  <p>$$ \therefore\quad I_Z = \frac{P}{U\cos\varphi_1}, \qquad I = \frac{P}{U\cos\varphi_2} $$</p>
+  <p>$$ \begin{aligned} \therefore\quad \dot{I}_C &= \dot{I} - \dot{I}_Z = I\cos\varphi_2 + jI\sin\varphi_2 - I_Z\cos\varphi_1 - jI_Z\sin\varphi_1 \\ &= \big(I\cos\varphi_2 - I_Z\cos\varphi_1\big) + j\big(I\sin\varphi_2 - I_Z\sin\varphi_1\big) \end{aligned} $$</p>
+  <p>$$ \begin{aligned} \therefore\quad I_C &= \sqrt{\big(I\cos\varphi_2 - I_Z\cos\varphi_1\big)^2 + \big(I\sin\varphi_2 - I_Z\sin\varphi_1\big)^2} \\ &= \sqrt{I^2 + I_Z^2 - 2 I I_Z \cos(\varphi_2 - \varphi_1)} \\ &= \frac{P}{U}\sqrt{\frac{1}{\cos^2\varphi_1} + \frac{1}{\cos^2\varphi_2} - \frac{2\cos(\varphi_2 - \varphi_1)}{\cos\varphi_1\cos\varphi_2}} \\ &= \frac{P}{U}\big(\tan\varphi_1 - \tan\varphi_2\big) = \omega C U \end{aligned} $$</p>
+  <p>$$ \therefore\quad C = \frac{P}{\omega U^2}\big(\tan\varphi_1 - \tan\varphi_2\big) $$</p>
+  <p>which is the compensating capacitance that raises the power factor from $\cos\varphi_1$ to $\cos\varphi_2$.</p>
+  <p><strong>Summary.</strong> The powers can all be gathered into one complex quantity:</p>
+  <p>$$ \begin{aligned} \tilde{S} = \dot{U}\dot{I}^{\,*} &= \big(U\cos\varphi_u + jU\sin\varphi_u\big)\big(I\cos\varphi_i - jI\sin\varphi_i\big) \\ &= U I \cos(\varphi_u - \varphi_i) + j\,U I \sin(\varphi_u - \varphi_i) \\ &= U I \cos\varphi + j\,U I \sin\varphi = P + jQ \qquad (\text{V}\cdot\text{A}) \end{aligned} $$</p>
 
   </div>
   <hr />
