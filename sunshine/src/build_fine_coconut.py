@@ -189,6 +189,24 @@ def main():
         print(f"  {nm:14s} {wqn[r, c]:8.1f} {S[r, c]:+8.2f}   "
               f"{'IN' if viable[r, c] and land[r, c] else 'out'}", flush=True)
 
+    # How much headroom is left in the terrain? For a site that misses, the
+    # spread of the fine field inside its 0.25 deg cell says whether a finer
+    # source would cross the floor or whether the valley genuinely reads
+    # cool. Reported before the scoring so a failed build still shows it.
+    print("\n  within the enclosing 0.25 deg cell, warmest-quarter night minimum:")
+    print(f"  {'site':14s} {'at site':>8} {'cell max':>9} {'90th pct':>9} {'pass frac':>10}")
+    for nm, la, lo in SITES:
+        r = int((90.0-la)*FINE); c = int((lo+180.0)*FINE)
+        r0, c0 = (r//K)*K, (c//K)*K
+        blk = wqn[r0:r0+K, c0:c0+K]
+        lb = land[r0:r0+K, c0:c0+K]
+        vb = viable[r0:r0+K, c0:c0+K] & lb
+        if not lb.any():
+            continue
+        print(f"  {nm:14s} {wqn[r, c]:8.1f} {blk[lb].max():9.1f} "
+              f"{np.percentile(blk[lb], 90):9.1f} "
+              f"{vb.sum()/max(int(lb.sum()), 1)*100:9.0f}%", flush=True)
+
     # Score the full check list here and commit the result. The fine WQn is
     # far too large to ship, so this is the only place the fine rule can be
     # scored; check_sites.py reads this file rather than re-deriving a

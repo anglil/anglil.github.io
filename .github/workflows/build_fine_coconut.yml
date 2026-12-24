@@ -51,13 +51,26 @@ jobs:
           fi
           git commit -m "chore: build the 2.5 arc-min coconut grid and boundary [skip ci]"
           for attempt in 1 2 3; do
-            if git pull --rebase origin "$GITHUB_REF_NAME" \
-               && git push origin "HEAD:$GITHUB_REF_NAME"; then
+            # Rebasing a commit of generated binaries onto a branch that has
+            # moved conflicts every time and cannot be resolved by content.
+            # Move HEAD to the remote tip WITHOUT touching the working tree,
+            # which still holds this run's freshly built files, then commit
+            # on top: the newest build always wins, no merge required.
+            git fetch -q origin "$GITHUB_REF_NAME"
+            git reset -q --soft "origin/$GITHUB_REF_NAME"
+            git add sunshine/coconut_frac_025_v1.b64 \
+                    sunshine/coconut_boundary_v12.geojson.gz.b64 \
+                    sunshine/coconut_fine_sites.json
+            if git diff --staged --quiet; then
+              echo "fine products already current on the remote"
+              exit 0
+            fi
+            git commit -q -m "chore: build the 2.5 arc-min coconut grid and boundary [skip ci]"
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then
               echo "pushed on attempt $attempt"
               exit 0
             fi
             echo "push attempt $attempt lost the race, retrying"
-            git rebase --abort 2>/dev/null || true
             sleep $((attempt * 5))
           done
           echo "::error::could not push the fine products after 3 attempts"
