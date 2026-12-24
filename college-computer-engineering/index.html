@@ -2562,55 +2562,126 @@
     
   <div class="page" id="c-page-58">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 58</div>
-  <p>2. <strong>Dynamic Memory Allocation (calloc)</strong></p>
-  <p>- <strong>Mainly for arrays, takes parameters as element count and size of each element.</strong>
-   - <strong>Example:</strong></p>
-  <pre><code class="language-c">     int *p;
-     p = (int*)calloc(200, sizeof(int));
-     </code></pre>
-  <p>- <strong>Stack Heap</strong></p>
-  <p>3. <strong>Memory Re-allocation (realloc)</strong></p>
-  <p>- <strong>For memory allocated in the heap using malloc. realloc deletes or expands this space, changing the block size.</strong>
-   - <strong>Example:</strong></p>
-  <pre><code class="language-c">     p = realloc(original_address, n * sizeof(type));
-     </code></pre>
-  <p>- <strong>If original block size is m.</strong>
-     - If n > m, allocate n - m space.
-     - If n &lt; m, delete m - n space.</p>
-  <p>4. <strong>Freeing Allocated Memory (free)</strong></p>
-  <p>- <strong>free declaration:</strong></p>
-  <pre><code class="language-c">     void free(void *p); /* p is the address of the allocated memory */
-     </code></pre>
-  <p>- **free does not free the pointer, but free the memory in the heap. free does not change the pointer's value (address). After free, using the pointer will cause a logical error.**</p>
+      <p>&#9313; <strong>Contiguous allocation: <code>calloc</code>.</strong></p>
+      <p>It is chiefly for handing out memory for an array: its parameters are the number of elements and the number of bytes each element takes.</p>
+  <pre><code>int *p;
+  p = (int *) calloc(200, sizeof(int));</code></pre>
+      <figure>
+        <svg viewBox="0 0 440 156" style="width:100%;max-width:440px;height:auto" role="img" aria-label="The pointer p on the stack points at a block of 200 contiguous cells on the heap." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="h58" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 L6 0" stroke="#171719" stroke-width="1"/></pattern>
+            <marker id="c58h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="60" y="16" width="44" height="76"/>
+            <path d="M60 44 H104 M60 68 H104"/>
+            <rect x="60" y="16" width="44" height="28" fill="url(#h58)"/>
+            <path d="M132 30 H178" marker-end="url(#c58h)"/>
+            <ellipse cx="256" cy="60" rx="66" ry="56"/>
+            <rect x="232" y="16" width="44" height="28" fill="url(#h58)"/>
+            <rect x="232" y="16" width="44" height="88"/>
+            <path d="M232 44 H276 M232 76 H276"/>
+            <rect x="232" y="76" width="44" height="28" fill="url(#h58)"/>
+            <path d="M290 18 V102"/>
+            <path d="M290 18 H284 M290 102 H284"/>
+          </g>
+          <g font-family="inherit" font-size="14" fill="#171719">
+            <text x="110" y="36">p</text>
+            <text x="296" y="64">200</text>
+          </g>
+          <g font-family="inherit" font-size="12" fill="#171719" text-anchor="middle">
+            <text x="82" y="110">stack</text>
+            <text x="254" y="64">&#8942;</text>
+            <text x="256" y="132">heap</text>
+          </g>
+        </svg>
+      </figure>
+
+      <p>&#9314; <strong>Reallocation: <code>realloc</code>.</strong></p>
+      <p>Given a piece of storage already handed out on the heap by <code>malloc</code>, <code>realloc</code> cuts that piece back or stretches it out, so changing the size of the block &mdash; the new size being given afresh. If the piece cannot be stretched where it stands, <code>realloc</code> opens a new block elsewhere on the heap, copies the data of the old block into it, and deletes the old block.</p>
+      <p style="text-align:center;"><code>p = realloc(address of the old block, n * sizeof(type));</code></p>
+      <p>If the old block held $m$:</p>
+      <ul>
+        <li>$n &gt; m$ &mdash; $n-m$ further cells are opened;</li>
+        <li>$n &lt; m$ &mdash; the last $m-n$ cells are given up.</li>
+      </ul>
+
+      <p>&#9315; <strong>Giving the memory back: <code>free</code>.</strong></p>
+      <p style="text-align:center;"><code>void free(void *p);</code> &nbsp;&mdash;&nbsp; <code>p</code> being the first address of the storage that was asked for.</p>
+      <p>What <code>free</code> gives back is not the pointer but the contents of the heap that the pointer points at. <code>free</code> does not change the value held in the pointer &mdash; the address &mdash; so using the pointer after the memory has been given back leads to errors of logic.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-59">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 59</div>
-  <p>After releasing storage, it's best to set the pointer value to NULL to clear the pointer.</p>
-  <p>Application: Dynamic array.</p>
-  <p>Features: Stores irregular arrays, row width and column width are determined. After allocating row pointers (using `calloc`), the program queries the number of rows, then fills the table based on user input through the keyboard.</p>
-  <p>Structure: All arrays do not directly allocate space in the heap, because the data structure provided by the heap is limited by computer storage space.</p>
-  <p>Example 1: Create a pointer array, each pointer points to an integer array (one element).</p>
-  <p>Parameters: None</p>
-  <p>Return: Pointer array.</p>
-  <pre><code class="language-c">int ** build(void)
-{
-    int rn, cn, row; int ** table;
-    printf("\n Enter the number of rows in the table: ");
-    scanf("%d", &amp;rn); /* Enter the number of rows in the table. */
-    table = (int **) calloc(rn + 1, sizeof(int *)); /* Allocate a pointer array space */
-    for (row = 0; row &lt; rn; row++)
-    {
-        printf("Enter number of integers in row %d: ", row + 1);
-        scanf("%d", &amp;cn); /* Enter the number of integers in row. */
-        table[row] = (int *) calloc(cn + 1, sizeof(int)); /* Allocate a one-dimensional array for each row. */
-        table[row][0] = cn; /* Each row's first element is the column number. */
+      <p>Once the storage has been given back it is best to set the pointer to <code>NULL</code>, so as to empty it.</p>
+
+      <p><strong>What it is for: dynamic arrays.</strong></p>
+      <p><em>What marks them:</em> a ragged array can be kept, each row setting its own width. Once the row pointers have been handed out with <code>calloc</code>, the program asks how many entries each row is to hold, and then fills the table from what the user types at the keyboard.</p>
+      <figure>
+        <svg viewBox="0 0 540 190" style="width:100%;max-width:540px;height:auto" role="img" aria-label="A table pointer points at a column of row pointers; each row pointer points at its own row of elements, and the last cell of the column is NULL." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="t59h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="60" y="24" width="34" height="24"/>
+            <path d="M98 36 H126" marker-end="url(#t59h)"/>
+            <rect x="136" y="24" width="34" height="144"/>
+            <path d="M136 60 H170 M136 96 H170 M136 132 H170"/>
+            <path d="M174 42 H210" marker-end="url(#t59h)"/>
+            <path d="M174 78 H210" marker-end="url(#t59h)"/>
+            <path d="M174 114 H210" marker-end="url(#t59h)"/>
+            <rect x="216" y="28" width="130" height="28"/>
+            <path d="M248 28 V56"/>
+            <rect x="216" y="64" width="130" height="28"/>
+            <path d="M248 64 V92"/>
+            <rect x="216" y="100" width="130" height="28"/>
+            <path d="M248 100 V128"/>
+            <path d="M136 132 L170 168 M170 132 L136 168"/>
+          </g>
+          <g font-family="inherit" font-size="12" fill="#171719" text-anchor="middle">
+            <text x="77" y="66">table pointer</text>
+            <text x="300" y="47">&#183;&#183;&#183;&#183;</text>
+            <text x="300" y="83">&#183;&#183;&#183;&#183;</text>
+            <text x="300" y="119">&#183;&#183;&#183;&#183;</text>
+          </g>
+          <g font-family="inherit" font-size="12" fill="#171719" text-anchor="end">
+            <text x="130" y="154">NULL</text>
+          </g>
+        </svg>
+      </figure>
+      <p>None of these arrays takes its space straight off the heap, because a data structure handed out by the heap is held within the bounds of the machine's store.</p>
+
+      <p><strong>Function 1.</strong> Build an array of pointers, each pointer pointing at the first element of an integer array.</p>
+      <ul>
+        <li><em>parameters:</em> none;</li>
+        <li><em>returns:</em> the name of the array of pointers.</li>
+      </ul>
+  <pre><code>int **build(void)
+  { int rn, cn, row;  int **table;
+    printf("\nEnter the number of rows in the table: ");
+    scanf("%d", &amp;rn);                     /* the number of rows of the
+                                             dynamic array */
+    table = (int **) calloc(rn+1, sizeof(int *));
+                                          /* space for one array of pointers */
+    for (row=0; row&lt;rn; row++)
+    { printf("Enter number of integers in row %d: ", row+1);
+      scanf("%d", &amp;cn);                   /* the number of columns of row
+                                             number `row' */
+      table[row] = (int *) calloc(cn+1, sizeof(int));
+                                          /* one array for each row */
+      table[row][0] = cn;                 /* the first element of each row is
+                                             set to that row's column count */
     }
-    return table;
-}
-</code></pre>
+    table[row] = NULL;                    /* the last row points at NULL */
+    return table;                         /* hand back this one-dimensional
+                                             array */
+  }</code></pre>
   </div>
   <hr />
 
