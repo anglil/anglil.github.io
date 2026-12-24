@@ -2038,76 +2038,111 @@
     
   <div class="page" id="c-page-47">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 47</div>
-  <h3>Notes on Pointers</h3>
-  <p>Every computer contains addressable storage units.</p>
-  <p>1. Give identifiers to data, then use identifiers to operate on the data content.
-  2. Pointers provide a very efficient data access method by working directly with memory addresses.</p>
-  
-  <p><strong>Pointer Value:</strong> The address of a variable (retrieved via <code>&data</code>) is the memory address of its first byte.</p>
-  <p><strong>Pointer Variable:</strong> A variable specifically used to store the memory address of another variable.</p>
-  <p><strong>NULL:</strong> Defined in <code>stdio.h</code>. A special null pointer constant that does not point to any valid memory location.</p>
-  
-  <p><strong>1. Accessing Variables Through Pointers:</strong></p>
-  <p>C language provides the indirect/dereference operator (<code>*</code>), using the address stored in a pointer to access the variable it points to.</p>
-  <p>The indirect operator (<code>*</code>) is the opposite of the address-of operator (<code>&</code>). One references the address, while the other dereferences the pointer to retrieve the value.</p>
-  
-  <p><strong>2. Pointer Declaration and Definition:</strong></p>
-  <p>To declare a pointer variable, specify the base type of the variable it will point to, followed by the asterisk (<code>*</code>) and the pointer's name:</p>
-  <pre><code class="language-c">int *p; // Declares a pointer variable 'p' that points to an integer</code></pre>
+      <h3>XIV. Pointers</h3>
+      <p>Every machine holds storage cells that can be addressed.</p>
+      <p>1. Data is given to an identifier, and the content of that data is then worked on through the identifier.</p>
+      <p>2. A pointer, as a very efficient way of reaching data, holds an address by which the data can be reached.</p>
+
+      <p><strong>A pointer constant</strong> is taken from the set of addresses that the machine already has. It cannot be altered, only used. It answers, once and for all, to a particular storage cell of the machine.</p>
+      <p><strong>A pointer value.</strong> The address of a variable, <code>&amp;data</code>, is the place of the first byte that variable takes up; its pointer value is the address of that first byte.</p>
+      <p><strong>A pointer variable.</strong> The address of one variable may be kept inside another variable, by an assignment statement; that second variable is a pointer variable.</p>
+      <p><strong><code>NULL</code></strong> is defined in <code>stdio.h</code>. A pointer that points at no variable at all holds this special null pointer constant.</p>
+
+      <p>&#9312; <strong>Reaching a variable through a pointer.</strong></p>
+      <p>Given a variable and a pointer that points at it, how are the two to be joined up &mdash; that is, how is the pointer to be used?</p>
+      <p>C gives the <strong>indirection operator</strong> <code>*</code>, which uses the pointer value to reach the variable the pointer is at present pointing at.</p>
+      <p>The indirection operator <code>*</code> and the address operator <code>&amp;</code> are the opposite of one another: one finds the content, the other takes the address.</p>
+
+      <p>&#9313; <strong>Declaring and defining a pointer.</strong></p>
+      <table>
+        <tr><td>a data declaration</td><td><code>type</code> &nbsp; <code>identifier (the variable's name)</code></td></tr>
+        <tr><td>a pointer declaration</td><td><code>type *</code> &nbsp; <code>identifier (the pointer variable's name)</code></td></tr>
+      </table>
+      <p>The <code>*</code> is what declares a pointer variable. Used this way it is not an operator at all, but a mark the compiler reads.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-48">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 48</div>
-  <p><strong>Note:</strong> A pointer of a certain type can only point to variables of that type because the addresses of variables of different types are different.</p>
-  <p>(3) Initialize pointer variables.
-During the startup program, all uninitialized variables contain garbage.
-Similarly, uninitialized pointers will contain unknown memory addresses.</p>
-  <p><strong>Diagram:</strong></p>
-  <p>Unknown variable: a [???]</p>
-  <p>Pointer to unknown variable: p [???]</p>
-  <p>Therefore, just as we initialize variables, we should initialize pointers when declaring and defining them:</p>
-  <pre><code class="language-c">int a; int *p = &amp;a; // Then initialize a or input its value later.
-</code></pre>
-  <p>(4) A pointer can point to different variables at different times. A variable can be pointed to by multiple pointers:</p>
-  <pre><code class="language-c">#include &lt;stdio.h&gt;
-int main(void)
-{
-    int a, b, c; int *p;
-    p = &amp;a; printf("%d\n", *p);
-    p = &amp;b; printf("%d\n", *p);
-    p = &amp;c; printf("%d\n", *p);
+      <p><em>Mind:</em> a pointer of one type can only point at a variable of that same type, because the addresses of variables of different types have different characters.</p>
+
+      <p>&#9314; <strong>Giving a pointer variable its starting value.</strong></p>
+      <p>When a program starts up, every variable that has not been given a starting value holds nothing but rubbish. In the same way a pointer not given a starting value holds some storage cell nobody knows.</p>
+      <figure>
+        <svg viewBox="0 0 540 112" style="width:100%;max-width:540px;height:auto" role="img" aria-label="The variable a holds question marks, and the pointer p holds question marks too, its arrow running off to an unknown place." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="n48h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="248" y="14" width="70" height="26"/>
+            <rect x="248" y="68" width="70" height="26"/>
+            <path d="M322 78 L392 50" marker-end="url(#n48h)"/>
+          </g>
+          <g font-family="inherit" font-size="14" fill="#171719">
+            <text x="8" y="32">an unknown variable:</text>
+            <text x="226" y="32">a</text>
+            <text x="8" y="86">a pointer at an unknown place:</text>
+            <text x="226" y="86">p</text>
+            <text x="402" y="48">?</text>
+          </g>
+          <g font-family="inherit" font-size="14" fill="#171719" text-anchor="middle">
+            <text x="283" y="33">? ? ?</text>
+            <text x="283" y="87">? ? ?</text>
+          </g>
+        </svg>
+      </figure>
+      <p>So, just as it is best to give a variable its starting value, a pointer is given its starting value where it is declared and defined:</p>
+      <p style="text-align:center;"><code>int a;  int *p = &amp;a;</code></p>
+      <p>and <code>a</code> itself is then given its value at the proper moment, or typed in at the keyboard.</p>
+
+      <p>&#9315; <strong>One pointer at $n$ different variables at different moments / one variable with several pointers at it.</strong></p>
+      <table>
+        <tr>
+          <td><pre><code>#include &lt;stdio.h&gt;
+  int main(void)
+  { int a, b, c;  int *p;
+    scanf("%d %d %d", &amp;a, &amp;b, &amp;c);
+    p = &amp;a;
+    printf("%3d\n", *p);
+    p = &amp;b;
+    printf("%3d\n", *p);
+    p = &amp;c;
+    printf("%3d\n", *p);
     return 0;
-}
-</code></pre>
-  <pre><code class="language-c">#include &lt;stdio.h&gt;
-int main(void)
-{
-    int a; int *p = &amp;a, *q = &amp;a, *r = &amp;a;
-    p = &amp;a; printf("%d\n", *p);
-    p = &amp;b; printf("%d\n", *p);
-    p = &amp;c; printf("%d\n", *p);
+  }</code></pre></td>
+          <td><pre><code>#include &lt;stdio.h&gt;
+  int main(void)
+  { int a;  int *p=&amp;a, *q=&amp;a, *r=&amp;a;
+    scanf("%d", &amp;a);
+    printf("%d\n", *p);
+    printf("%d\n", *q);
+    printf("%d\n", *r);
     return 0;
-}
-</code></pre>
+  }</code></pre></td>
+        </tr>
+      </table>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-49">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 49</div>
-  <p>Pointer Applications:
-The most useful application of pointers is in functions. When a pointer is passed as a function parameter, the function can perform operations on the data pointed to by the pointer. These operations can be performed through the address, which is returned to the main function. Whether the pointer points to basic data types (int, char, double...), arrays, structures, functions, or even pointers. Otherwise, when only the same type (data type, address type...) of data is operated on in the called function, only the value is passed. That is, the change only occurs within the called function (reflected in the return value), and the variables defined in the main function do not change.</p>
-  <p>Pointer Size:
-All pointers have the same size. Each pointer variable includes a machine memory unit address (pointer constant).</p>
-  <p>However, the size of the variable pointed to by the pointer can vary. This is determined by the type of the data being pointed to. A pointer of type void can be assigned to any pointer type. A pointer of type void can also be assigned to any pointer type. However, since void pointers do not have a specific type, they cannot be indirectly referenced, except through forced type conversion.</p>
-  <p>Example:</p>
-  <pre><code class="language-c">void *p; int *q;
-q = (int *)p;
-</code></pre>
-  <p>Pointer Importance:
-As a general rule, if the value will change, it must be passed as a pointer. If it will not change, it can be passed as a value. This way, the data can be protected from accidental destruction.</p>
+      <p><strong>What pointers are for.</strong></p>
+      <p>The most useful place for a pointer is a function. When a pointer is given to a function as an argument, whatever the called function does to the thing the pointer points at can be carried back to the calling function through the address &mdash; and this holds whether the pointer points at data of a basic type (<code>int</code>, <code>char</code>, <code>double</code>, &hellip;) or at an array, a structure, a function, or even another pointer.</p>
+      <p>Otherwise &mdash; when only data of the same rank is worked on in the called function (data is rank one, an address rank two, the address of an address rank three, and so on) &mdash; the passing is by value alone. Any change then happens inside the called function (or shows only in its returned value), and the variable defined in the calling function is left as it was.</p>
+
+      <p><strong>How big a pointer is.</strong></p>
+      <p>All pointers are the same size: every pointer variable holds the address of one storage cell of the machine &mdash; a pointer constant. But the size of the variable a pointer refers to may of course differ, according to the type of the data referred to.</p>
+
+      <p><strong>Pointers to <code>void</code>.</strong> A pointer of any referenced type may be assigned to a pointer to <code>void</code>, and a pointer to <code>void</code> may be assigned to a pointer of any referenced type. But a <code>void</code> pointer has no type to answer to, so it cannot be dereferenced unless it is first cast:</p>
+  <pre><code>void *p;  int *q;
+  q = (int *) p;</code></pre>
+
+      <p><strong>Why pointers matter.</strong></p>
+      <p>As a general rule: if a value is going to be changed, it must be passed as a pointer; if it is not going to be changed, it may be passed as a value. Doing it this way guards the data against being damaged by accident.</p>
   </div>
   <hr />
 
