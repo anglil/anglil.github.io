@@ -6180,21 +6180,27 @@
     
   <div class="page" id="ant-page-6">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 6</div>
-  <p>The note discusses various aspects of antenna theory, including:</p>
-  <p>1. <strong>Solid Angles:</strong>
-   - <strong>Total Solid Angle:</strong> \( \Omega_T = \int_{4\pi} F_n(\theta, \phi) d\Omega \)
-   - <strong>Main Solid Angle:</strong> \( \Omega_M = \int_{\Omega} F_n(\theta, \phi) d\Omega \)
-   - <strong>Normal Solid Angle:</strong> \( \Omega_N = \int_{\Omega} F_n(\theta, \phi) d\Omega \)</p>
-  <p>2. <strong>Directionality:</strong>
-   - <strong>Radiation Power Density:</strong> \( D(\theta, \phi) = \frac{S_r(\theta, \phi)}{P_r / 4\pi r^2} \)
-   - <strong>Antenna Efficiency:</strong> \( \eta_e = \frac{P_e}{P_m} \)
-   - <strong>Maximum Directionality:</strong> \( D_0 = \frac{4\pi}{\Omega_T} \)</p>
-  <p>3. <strong>Gain:</strong>
-   - <strong>Efficiency:</strong> \( \eta_e = \frac{P_e}{P_m} \)</p>
-  <p>4. <strong>Antenna Polarization:</strong>
-   - <strong>Maximum Gain Direction:</strong> \( \frac{S_r(\theta, \phi)}{F_n(\theta, \phi)} \)</p>
-  <p>5. <strong>Antenna Input Impedance:</strong>
-   - <strong>Input Impedance:</strong> \( R_{in} \) depends on the radiation resistance and the resistance of the antenna.</p>
+    <p>$$ \begin{aligned} \text{the pattern's solid angle:} \;\; & \Omega_p = \int_{4\pi} F_n(\theta, \varphi)\, d\Omega \\[2pt] \text{the main lobe's:} \;\; & \Omega_M = \int_{\text{main}} F_n(\theta, \varphi)\, d\Omega \\[2pt] \text{the side lobes':} \;\; & \Omega_m = \int_{\text{side}} F_n(\theta, \varphi)\, d\Omega \end{aligned} $$</p>
+
+    <p><strong>3. Directivity.</strong></p>
+    <p>Let $P_T$ be the radiated power. Then</p>
+    <p>$$ \begin{aligned} D(\theta, \varphi) &= \frac{S_r(\theta, \varphi)}{P_T / 4\pi r^{2}} \\[4pt] &= \frac{4\pi S_r(\theta, \varphi)\, r^{2}}{P_T} && \text{(the antenna lossless)} \\[4pt] &= \frac{4\pi S_r(\theta, \varphi)\, r^{2}}{\displaystyle\int_{4\pi} S_r(\theta, \varphi)\, r^{2}\, d\Omega} && \text{(space lossless)} \\[4pt] &= 4\pi F(\theta, \varphi) \Big/ \int_{4\pi} F(\theta, \varphi)\, d\Omega \\[4pt] &= 4\pi F_n(\theta, \varphi) \Big/ \int_{4\pi} F_n(\theta, \varphi)\, d\Omega \\[4pt] &= \frac{4\pi F_n(\theta, \varphi)}{\Omega_p} \\[4pt] &= D_0\, F_n(\theta, \varphi) \end{aligned} $$</p>
+    <p>and the directivity at its greatest is</p>
+    <p>$$ D_0 = \frac{4\pi}{\Omega_p} \;\overset{F_n = 1}{=\!=\!=}\; D(\theta_0, \varphi_0) $$</p>
+    <p>For the electric dipole, $\Omega_p = 8.38 = \Omega_M$ and $D_0 = 1.5$.</p>
+
+    <p><strong>4. Gain.</strong></p>
+    <p>If the antenna loses nothing,</p>
+    <p>$$ \eta_e = \frac{P_T}{P_{in}} $$</p>
+    <p>where $P_{in}$ &mdash; the notebook writes $P_e$ on the line below &mdash; is the whole power fed to the antenna.</p>
+
+    <p><strong>5. The antenna's polarisation.</strong></p>
+    <p>The polarisation of the wave radiated in the direction of greatest radiation is the polarisation of the antenna.</p>
+
+    <p><strong>6. The antenna's input impedance.</strong></p>
+    <p>What it is for: matching the antenna to the characteristic impedance of the feeder.</p>
+    <p>The input resistance follows from the loss resistance and the radiation resistance.</p>
+    <p>The input reactance follows from the near field.</p>
   </div>
   <hr />
 
