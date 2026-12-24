@@ -3544,30 +3544,38 @@
     
   <div class="page" id="comm-page-12">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 12</div>
-  <p>2) CC-CB.</p>
-  <p>$$A_{V1} = \frac{(\beta+1)R_{C1}}{r_{be1} + (\beta+1)R_{C1}} \approx \frac{1}{2} (R_{C1} = \frac{r_{be1}}{\beta+1})$$</p>
-  <p>$$A_{V2} = \frac{\beta R_{C1}}{r_{be1}}$$</p>
-  <p>$$A_{V} = \frac{\beta R_{C1}}{2 r_{be1}}$$</p>
-  <p>CC, CB的高频响应良好.</p>
-  <p>3) CC-CE.</p>
-  <p>$$A_{V1} = \frac{(\beta+1) r_{be2}}{r_{be1} + (\beta+1) r_{be2}}$$</p>
-  <p>$$A_{V2} = -\frac{\beta R_{C}}{r_{be2}}$$</p>
-  <p>$$A_{V} = -\frac{\beta (\beta+1) R_{C}}{r_{be1} + (\beta+1) r_{be2}}$$</p>
-  <p>$$R_{i} = r_{be1} + (\beta+1) r_{be2}$$</p>
-  <p>$$R_{o} = R_{C}$$</p>
-  <p>CC的输出阻抗小($\approx \frac{R_{C}}{\beta+1}$), 即CE的等效信号源内阻小, 恒压激励, fH提高.</p>
-  <p>4) CE-CB差放.</p>
-  <p>$$V_{cc}$$</p>
-  <p>$$V_{0}$$</p>
-  <p>$$V_{cc}$$</p>
+    <p><strong>2) CC&ndash;CB.</strong></p>
+    <div class="figure"><img src="images/comm_page_12_diag_1.png" class="diagram" alt="Emitter follower with emitter resistor R_E driving the emitter of a common-base stage whose collector feeds R_C in parallel with R_L, giving the output V_o" /><div class="caption">An emitter follower driving a common-base stage.</div></div>
+    <p>$$ \text{first stage: } \dot{A}_{v1} = \frac{(\beta + 1) R_{L1}'}{r_{be} + (\beta + 1) R_{L1}'} \approx \tfrac{1}{2} \qquad \left( R_{L1}' = \frac{r_{be}}{\beta + 1} \right) $$</p>
+    <p>$$ \text{second stage: } \dot{A}_{v2} = \frac{\beta R_L'}{r_{be}}, \qquad \dot{A}_v = \frac{\beta R_L'}{2 r_{be}} $$</p>
+    <p>which is the same as a differential amplifier driven single-ended and taken single-ended. Its differential-amplifier equivalent:</p>
+    <div class="figure"><img src="images/comm_page_12_diag_2.png" class="diagram" alt="Differential pair with collector resistor R_C on one side feeding R_L, and the tail resistor R_E below, annotated R_E much greater than r_be over beta plus one" /><div class="caption">The same circuit read as a differential pair, provided $R_E \gg r_{be}/(\beta+1)$.</div></div>
+    <p>$$ R_i = r_{be} + (\beta + 1) R_{L1} \approx 2 r_{be}, \qquad R_o \approx R_C $$</p>
+    <p>Both the common-collector and the common-base stage have a good high-frequency response.</p>
 
-  <div class="figure"><img src="images/comm_page_12_diag_1.png" class="diagram" alt="Page 12 Fallback Diagram" /></div>
+    <p><strong>3) CC&ndash;CE.</strong></p>
+    <div class="figure"><img src="images/comm_page_12_diag_3.png" class="diagram" alt="Emitter follower with emitter resistor R_E driving the base of a common-emitter stage whose collector feeds R_C in parallel with R_L" /><div class="caption">An emitter follower driving a common-emitter stage.</div></div>
+    <p>$$ \text{first stage: } \dot{A}_{v1} = \frac{(\beta + 1)\, r_{be2}}{r_{be1} + (\beta + 1)\, r_{be2}}, \qquad \text{second stage: } \dot{A}_{v2} = -\frac{\beta R_L'}{r_{be2}} $$</p>
+    <p>$$ \dot{A}_v = -\frac{\beta (\beta + 1) R_L'}{r_{be1} + (\beta + 1)\, r_{be2}} $$</p>
+    <p>$$ R_i = r_{be1} + (\beta + 1)\, r_{be2} \;(\text{large}), \qquad R_o = R_C \;(\text{large}) $$</p>
+    <p>The common-collector stage has a small output impedance, about $r_{be}/(\beta+1)$, so the common-emitter stage behind it sees a small source resistance &mdash; it is driven from what is practically a constant-voltage source &mdash; and $f_H$ rises.</p>
 
+    <p><strong>4) The CE&ndash;CB differential amplifier.</strong></p>
+    <div class="figure"><img src="images/comm_page_12_diag_4.png" class="diagram" alt="Cascode differential amplifier: T1 and T2 in common emitter at the bottom, T3 and T4 in common base above them feeding R_C1 and R_C2 with the output V_o across the collectors, the pair T_A and T_B with a current source I_O from V_CC setting the common-base bases, and the tail current I_EE below" /><div class="caption">The common-emitter pair $T_1$, $T_2$ is cascoded by the common-base pair $T_3$, $T_4$; $I_O$ with $T_A$ and $T_B$ sets the voltage on the common bases.</div></div>
+    <p>On the common-mode side, $I_O$ together with $T_A$ and $T_B$ clamps $V_{CB}$ of $T_1$ and $T_2$ at $0\,\text{V}$. That does five things:</p>
+    <ul>
+      <li>it removes the effect of base-width modulation on them;</li>
+      <li>it removes the effect of an asymmetry in $V_A$ on $T_1$ and $T_2$;</li>
+      <li>it raises $K_{CMR}$;</li>
+      <li>with $I_{EE}$ fixed, a change in $V_{CC}$ falls across $T_3$ and $T_4$ instead;</li>
+      <li>with $V_{CB} \approx 0$, $I_{CBO} \approx 0$, so the temperature drift goes, and the BJTs are kept clear of breakdown.</li>
+    </ul>
 
-  <div class="figure"><img src="images/comm_page_12_diag_2.png" class="diagram" alt="Page 12 Fallback Diagram" /></div>
-
-
-  <div class="figure"><img src="images/comm_page_12_diag_3.png" class="diagram" alt="Page 12 Fallback Diagram" /></div>
+    <p><strong>5) The CC&ndash;CB differential amplifier.</strong></p>
+    <div class="figure"><img src="images/comm_page_12_diag_5.png" class="diagram" alt="CC-CB differential amplifier: inputs v_i1 and v_i2 at T1 and T2, followed by T3 and T4, with T7 between them, T5 and T6 over the resistors R_1, R_2 and R_3 to minus V_EE, T8 and T9 from V_CC, a current source at the output node and the output V_o" /><div class="caption">The common-collector pair feeds the common-base pair; $T_8$ and $T_9$ close a common-mode feedback loop back to the bases of $T_3$ and $T_4$.</div></div>
+    <p>The common-mode negative-feedback loop runs</p>
+    <p>$$ T \uparrow \;\rightarrow\; I_{C(T_1,T_2)} \uparrow \;\rightarrow\; I_{C(T_8)} \uparrow \;\rightarrow\; I_{C(T_9)} \uparrow \;\rightarrow\; I_{B(T_3,T_4)} \uparrow \;\rightarrow\; I_{CQ(T_1,T_2)} \downarrow $$</p>
+    <p>The differential-mode gain is high (half-circuit analysis), $R_i$ and $R_o$ are both large, and $V_{IDM}$ and $V_{ICM}$ are large too.</p>
 
   </div>
   <hr />
