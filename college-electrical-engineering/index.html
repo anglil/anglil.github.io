@@ -4526,40 +4526,47 @@
     
   <div class="page" id="comm-page-32">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 32</div>
-  <p>4.5.2 E/D; NMOS differential.</p>
-  <p>(1) Static operation. Directly calculate the static current. Then use the static input current to calculate the Vgs of T5.</p>
-  <p>(2) Dynamic performance. Half circuit method.
-$$A_{div1} = \frac{1}{2}A_{div} = \frac{1}{2} \frac{g_{m1}}{g_{ds1} + g_{ds3} + g_{mb3}}$$
-$$A_{div1} = \frac{1}{2} \cdot \frac{g_{m1}}{1 + (g_{m1} + g_{mb1}) (2R_{ds3})}$$
-$$\approx -\frac{1}{2(1 + \eta_1) \eta_3 g_{m3} R_{ds3}}$$</p>
-  <p>$$A_{div} \approx -\frac{1}{2} \frac{g_{m1}}{\eta_3 g_{m3}}; \quad \therefore K_{cm1} \approx (1 + \eta_1) g_{m1} R_{ds3}$$</p>
-  <p>4.5.3 CMOS differential; with load current source.</p>
-  <p>4.5.4 CMOS differential; single current source load (asymmetric).</p>
-  <p>4.5.5 CMOS differential; single current source load (asymmetric).</p>
-  <p>(1) Circuit composition: differential; single current source load (single-ended).</p>
-  <p>(2) Static operation. Static distribution circuit symmetric (due to current source load symmetry).</p>
-  <p>(3) Dynamic performance.
-$$A_{v} = g_{m1} (R_{ds1} // R_{ds3})$$
-$$R_{o} = R_{ds1} // R_{ds3}$$</p>
-  <p>(4) fH (neglecting interelectrode capacitance)
-$$f_{H} = \frac{1}{2 \pi R_{o} C_{L}}$$ (This is the pole, so ignore interelectrode capacitance)</p>
-  <p>4.5.6 CMOS differential; single current source load (asymmetric).</p>
-  <p>$$V_{o1} = -\frac{1}{2} \frac{g_{m2}}{g_{ds1} + g_{ds3} + g_{m4}} V_{i}$$
-$$V_{o} = -\frac{g_{m2}}{g_{ds1} + g_{ds3} + g_{m4}} V_{o1}$$</p>
-  <p>$$g_{ds2} = \frac{I}{V_{A}} > g_{ds1} = \frac{I}{V_{A}} > g_{m4} = \sqrt{x} I > g_{m2} = \sqrt{x} I$$
-$$g_{ds6} = \frac{k2}{V_{A}} > g_{ds8} = \frac{k2}{V_{A}} > g_{m8} = \sqrt{x} k2 > g_{m6} = \sqrt{x} k2$$
-$$\therefore V_{o} = \frac{1}{2} \left( \frac{2 \sqrt{x}}{\sqrt{x} + \sqrt{x}} \right)^2 V_{i}$$</p>
+    <p><strong>4.5.2 The E/D NMOS differential amplifier.</strong></p>
+    <div class="figure"><img src="images/comm_page_32_diag_1.png" class="diagram" alt="E/D NMOS differential pair: depletion loads T3 and T4 from V_DD, the input pair T1 and T2 taking v_i1 and v_i2, T5 as the tail current source down to minus V_SS, output v_o1 at the left drain" /><div class="caption">Depletion loads over the pair, with $T_5$ as the tail.</div></div>
+    <p><strong>(1) Quiescent point.</strong> $T_5$ gives the quiescent current straight off; then, using the fact that the quiescent input potential is zero, work out $T_5$'s own $V_{DSQ}$.</p>
+    <p><strong>(2) Dynamic behaviour</strong> &mdash; the half-circuit method.</p>
+    <p>$$ A_{dv1} = \tfrac{1}{2} A_{dv} = \frac{1}{2}\,\frac{g_{m1}}{g_{ds1} + g_{ds3} + g_{mb3}} $$</p>
+    <p>$$ A_{cv1} \approx -\frac{1}{2(1 + \eta_1)\,\eta_3\, g_{m3}\, r_{ds5}}, \qquad A_{dv1} \approx -\frac{1}{2}\,\frac{g_{m1}}{\eta_3\, g_{m3}} $$</p>
+    <p>so that</p>
+    <p>$$ K_{CMR} \approx (1 + \eta_1)\, g_{m1}\, r_{ds5} $$</p>
 
-  <div class="figure"><img src="images/comm_page_32_diag_1.png" class="diagram" alt="Page 32 Fallback Diagram" /></div>
+    <p><strong>4.5.3 The CMOS differential amplifier with symmetric current-source loads.</strong></p>
+    <div class="figure"><img src="images/comm_page_32_diag_2.png" class="diagram" alt="CMOS differential pair: PMOS current sources T3 and T4 from V_DD biased at V_G3 and V_G4, the NMOS pair T1 and T2 taking v_i1 and v_i2, the output v_o taken between the two drains, T5 as the tail to minus V_SS" /><div class="caption">Two matched PMOS current sources as loads, so the circuit stays symmetric.</div></div>
+    <p>By the half-circuit method,</p>
+    <p>$$ A_v = -\frac{g_{m1}}{g_{ds1} + g_{ds3}}, \qquad R_o = \big( g_{ds1} + g_{ds3} \big)^{-1} $$</p>
+    <p>and since the effect of $V_{DS}$ on $I_D$ is being neglected, $r_{ds} \approx V_A / I_D$.</p>
 
+    <p><strong>4.5.4 The CMOS differential amplifier with a single current-source load</strong> &mdash; which is not symmetric.</p>
+    <div class="figure"><img src="images/comm_page_32_diag_3.png" class="diagram" alt="CMOS differential pair with a PMOS mirror T3 and T4 as the load, the NMOS pair T1 and T2 below taking v_i1 and v_i2, the single-ended output v_o taken at the junction of T2 and T4, T5 as the tail" /><div class="caption">The mirror $T_3$&ndash;$T_4$ folds the left-hand signal current into the right-hand branch.</div></div>
+    <p>Argued from the concept: in the dynamic state</p>
+    <p>$$ i_{d2} \approx g_{m1}\,\frac{V_{i1} - V_{i2}}{2}, \qquad i_{d4} \approx -i_{d2} $$</p>
+    <p>so that</p>
+    <p>$$ i_o = i_{d2} - i_{d4} \approx g_{m1}(V_{i1} - V_{i2}) $$</p>
+    <p>$$ V_o = i_o\,(r_{ds2} \parallel r_{ds4}) = g_{m1}\,(r_{ds2} \parallel r_{ds4})(V_{i1} - V_{i2}) $$</p>
+    <p>$$ A_{vd} \approx g_{m1}\,(r_{ds2} \parallel r_{ds4}), \qquad R_o \approx r_{ds2} \parallel r_{ds4} $$</p>
 
-  <div class="figure"><img src="images/comm_page_32_diag_2.png" class="diagram" alt="Page 32 Fallback Diagram" /></div>
+    <p><strong>4.5.5 The CMOS differential amplifier with a single current-source load, again.</strong></p>
+    <p><strong>(1) What it is made of:</strong> the pair, a single current-source load (so a single-ended output), and a current-source bias.</p>
+    <p><strong>(2) Quiescent point:</strong> the quiescent currents come out roughly symmetric, because the current-source load is itself a mirror.</p>
+    <p><strong>(3) Dynamic behaviour.</strong></p>
+    <p>$$ \left\{ \begin{aligned} A_v &= g_{m1}\,(r_{ds2} \parallel r_{ds4}) \\ R_o &= r_{ds2} \parallel r_{ds4} \end{aligned} \right. $$</p>
+    <p><strong>(4) $f_H$,</strong> with the inter-electrode capacitances dropped:</p>
+    <p>$$ f_H = \frac{1}{2\pi R_o C_2} $$</p>
+    <p>This is the dominant pole, which is why the inter-electrode capacitances can be dropped.</p>
 
-
-  <div class="figure"><img src="images/comm_page_32_diag_3.png" class="diagram" alt="Page 32 Fallback Diagram" /></div>
-
-
-  <div class="figure"><img src="images/comm_page_32_diag_4.png" class="diagram" alt="Page 32 Fallback Diagram" /></div>
+    <p><strong>4.5.6 The CMOS differential amplifier with symmetric current-source loads and mirrored outputs.</strong></p>
+    <div class="figure"><img src="images/comm_page_32_diag_4.png" class="diagram" alt="Two-stage CMOS amplifier: a K to 1 PMOS mirror T5 and T3 on the left and a 1 to K mirror T4 and T6 on the right across V_DD, the input pair T1 and T2 taking v_i1 and v_i2 with a tail current source between them, the 1 to 1 NMOS mirror T7 and T8 at the bottom, output v_o on the right" /><div class="caption">The $K{:}1$ and $1{:}K$ mirrors scale the currents; $T_7$&ndash;$T_8$ mirror them back at the bottom.</div></div>
+    <p>$$ V_{o1} = -\frac{1}{2}\,\frac{g_{m2}}{g_{ds2} + g_{ds4} + g_{m4}}\, V_i, \qquad V_o = -\frac{g_{m6}}{g_{ds6} + g_{ds8} + g_{m8}}\, V_{o1} $$</p>
+    <p>With</p>
+    <p>$$ g_{ds2} = \frac{I}{V_A}, \quad g_{ds4} = \frac{I}{V_A}, \quad g_{m4} = \sqrt{x I}, \quad g_{m2} = \sqrt{x I} $$</p>
+    <p>$$ g_{ds6} = \frac{K I}{V_A}, \quad g_{ds8} = \frac{K I}{V_A}, \quad g_{m8} = \sqrt{x K I}, \quad g_{m6} = \sqrt{x K I} $$</p>
+    <p>both factors take the same form, and</p>
+    <p>$$ V_o = \frac{1}{2} \left( \frac{\sqrt{x}}{\dfrac{2\sqrt{I}}{V_A} + \sqrt{x}} \right)^{2} V_i $$</p>
 
   </div>
   <hr />
