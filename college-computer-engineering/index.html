@@ -2249,37 +2249,85 @@
     
   <div class="page" id="c-page-52">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 52</div>
-  <p><strong>4. Passing Arrays to Functions</strong></p>
-  <p>In C, when passing an array to a function, you can pass either the array name or a pointer to the array's first element. This passes the array by reference, meaning modifications to array elements inside the function will affect the original array.</p>
-  
-  <p><strong>2. Pointer Arrays</strong></p>
-  <p>A pointer array is an array whose elements are pointers pointing to other variables of a specific type.
-  The declaration is as follows:
-  <pre><code class="language-c">type *array_name[size]; // E.g., int *p[10];</code></pre>
-  </p>
+      <p>&#9315; <strong>Passing an array to a function.</strong> Here either the array's name or a pointer to the array will serve. So long as what the function works on is the array's elements, the binding is by address.</p>
 
-  <p><strong>3. String Constants and Pointers</strong></p>
-  <p>String constants in C are stored in memory as arrays of characters, and their value is the address of their first character. Therefore, a string constant can be accessed through a character pointer.</p>
-  <p>Example:
-  <pre><code class="language-c">char *p;
-p = "Hello"; // p now points to the first character 'H' of the string constant</code></pre>
-  </p>
+      <p><strong>2. Arrays of pointers.</strong></p>
+      <figure>
+        <svg viewBox="0 0 620 250" style="width:100%;max-width:620px;height:auto" role="img" aria-label="A column of cells a[0] to a[m], each one a pointer whose arrow runs to a row of elements b[i][0], b[i][1] up to b[i][n]." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="pa52" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <path d="M74 32 L116 62" marker-end="url(#pa52)"/>
+            <rect x="120" y="50" width="74" height="176"/>
+            <rect x="126" y="56" width="62" height="28"/>
+            <rect x="126" y="90" width="62" height="28"/>
+            <rect x="126" y="186" width="62" height="28"/>
+            <path d="M196 70 H246" marker-end="url(#pa52)"/>
+            <path d="M196 200 H246" marker-end="url(#pa52)"/>
+            <rect x="252" y="56" width="250" height="28"/>
+            <path d="M318 56 V84 M374 56 V84 M450 56 V84"/>
+            <rect x="252" y="186" width="250" height="28"/>
+            <path d="M318 186 V214 M374 186 V214 M450 186 V214"/>
+          </g>
+          <g font-family="inherit" font-size="12" fill="#171719" text-anchor="middle">
+            <text x="157" y="75">a[0]</text>
+            <text x="157" y="109">a[1]</text>
+            <text x="157" y="205">a[m]</text>
+            <text x="285" y="75">b[0][0]</text>
+            <text x="346" y="75">b[0][1]</text>
+            <text x="412" y="75">&#183;&#183;&#183;&#183;</text>
+            <text x="476" y="75">b[0][n]</text>
+            <text x="285" y="205">b[m][0]</text>
+            <text x="346" y="205">b[m][1]</text>
+            <text x="412" y="205">&#183;&#183;&#183;&#183;</text>
+            <text x="476" y="205">b[m][n]</text>
+            <text x="157" y="150">&#8942;</text>
+            <text x="376" y="150">&#8942;</text>
+          </g>
+          <g font-family="inherit" font-size="15" fill="#171719">
+            <text x="56" y="32">a</text>
+          </g>
+        </svg>
+      </figure>
+      <p>That is, every element of the array is itself a pointer. It is defined and declared like this:</p>
+      <p style="text-align:center;"><code>type * array-name[size];</code></p>
+
+      <p><strong>3. String constants and pointers.</strong></p>
+      <p>A string constant kept in memory has an address, needless to say, so a string constant can be reached through a pointer.</p>
+      <p>A string constant is a character array, and so it is itself a pointer constant that points at the string's first element. One may equally define a pointer variable and give it the string's first address:</p>
+  <pre><code>char *p;  p = "Hello";
+
+  "Hello"[0]  -->  'H'
+  "Hello"[1]  -->  'e'
+  "Hello"[5]  -->  '\0'</code></pre>
+      <p>A character <em>array</em>, on the other hand, cannot be assigned a string straight off; the string has to be copied into the array with <code>strcpy()</code>.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-53">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 53</div>
-  <p>1. String Declaration and Initialization:
-   - String Declaration: `char a[]` declares a character array, memory is automatically allocated, and data is read as needed.
-   - String Initialization: `char *a = "Good day";` allocates memory for the string but does not allocate space for the string itself. Memory must be allocated before using the string.</p>
-  <p>2. String Pointer Array Application: Print the seven days of the week.</p>
-  <pre><code class="language-c">#include &lt;stdio.h&gt;
+      <p>&#9312; <strong>Declaring a string, and giving it its starting value.</strong></p>
+      <table>
+        <tr><th colspan="2" style="text-align:left;">declaring</th></tr>
+        <tr><td><code>char a[];</code></td><td>declares a character array; memory is handed out by the system, and data can be read in as the need arises.</td></tr>
+        <tr><td><code>char *a;</code></td><td>hands out storage space for the pointer variable, but none for the string itself. Before the string is used, storage must be handed out for it.</td></tr>
+      </table>
+      <table>
+        <tr><th style="text-align:left;">giving a starting value</th></tr>
+        <tr><td><code>char a[] = "Good day";</code></td></tr>
+        <tr><td><code>char *a = "Good day";</code></td></tr>
+        <tr><td><code>char a[9] = {'G','o','o','d',' ','d','a','y','\0'};</code></td></tr>
+      </table>
 
-int main(void)
-{
-    char *day[7]; /* Define character pointer array */
-    char **last; int i;
+      <p>&#9313; <strong>An array of string pointers at work: printing the seven days of the week.</strong></p>
+  <pre><code>#include &lt;stdio.h&gt;
+  int main(void)
+  { char *day[7];        /* an array of string pointers, defined */
+    char **last;  int i;
 
     day[0] = "Sunday";
     day[1] = "Monday";
@@ -2288,16 +2336,13 @@ int main(void)
     day[4] = "Thursday";
     day[5] = "Friday";
     day[6] = "Saturday";
-
-    last = day + 6; /* The address of the last element in the array */
-
+    last = day+6;        /* the address of the last element of the
+                            array of string pointers */
     for (char **i = day; i &lt;= last; i++)
-    {
-        printf("%s\n", *i);
-    }
+      printf("%s\n", *i);
     return 0;
-}
-</code></pre>
+  }</code></pre>
+      <p style="font-size:0.9rem; color:var(--text-light);">The last line of the first table is written <code>'\n'</code> in the original where <code>'\0'</code> is meant: a nine-character array holding "Good day" is closed by the null terminator.</p>
   </div>
   <hr />
 
