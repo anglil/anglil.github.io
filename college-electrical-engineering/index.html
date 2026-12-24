@@ -3791,22 +3791,54 @@
     
   <div class="page" id="comm-page-17">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 17</div>
-  <p><strong>Mathematical Notation:</strong></p>
-  <p>$$
-\begin{aligned}
-&\text{① Mid-frequency: } \frac{dA_F}{A_F} = \frac{1}{1+A_F} \frac{dA}{A} \\
-&\text{② Mid-frequency: } R_{IF} = (1+A_F) R_i \\
-&\text{③ Mid-frequency: } R_{IF} = R_i/(1+A_F) \\
-&\text{④ Mid-frequency: } R_{IF} = R_0/(1+A_F) \\
-&\text{⑤ Mid-frequency: } R_{IF} = (1+A_F) R_0 \\
-&\text{⑥ Mid-frequency: } A = \frac{A_m}{1+j\beta/f_{HF}} \\
-&\text{⑦ Mid-frequency: } A_F = \frac{A}{1+A_F} \\
-&\text{⑧ Mid-frequency: } A_F = \frac{A_m}{1+A_mF} \\
-&\text{⑳ Mid-frequency: } A_F = \frac{A_m}{1+A_mF} \\</p>
-\end{aligned}
-$$
+    <h3>VI. Feedback Amplifiers</h3>
+    <div class="figure"><img src="images/comm_page_17_diag_1.png" class="diagram" alt="Feedback block diagram: the source X_s passes through the block K to give X_i, which meets the summing node; the difference X_id drives the forward block A to give the output X_o, and the feedback block F returns X_f to the summing node" /><div class="caption">The forward block $\dot{A}$ with the feedback block $\dot{F}$ around it; $K$ accounts for the loss between the source and the input.</div></div>
+    <p>$$ \dot{A} = \frac{\dot{X}_o}{\dot{X}_{id}} \qquad \text{the open-loop gain} $$</p>
+    <p>$$ \dot{A}_f = \frac{\dot{X}_o}{\dot{X}_i} = \frac{\dot{A}}{1 + \dot{A}\dot{F}} \qquad \text{the closed-loop gain}, \qquad \dot{F} = \frac{\dot{X}_f}{\dot{X}_o} \qquad \text{the feedback factor} $$</p>
+    <p>$$ \dot{A}_{sf} = \frac{\dot{X}_o}{\dot{X}_s} = K \dot{A}_f \qquad \text{the source gain}, \qquad \dot{A}\dot{F} = \frac{\dot{X}_f}{\dot{X}_{id}} \qquad \text{the loop gain} $$</p>
+    <p>$$ |D| = |1 + \dot{A}\dot{F}| \qquad \text{the depth of the feedback} $$</p>
+    <p>$$ |D| \left\{ \begin{aligned} &> 1 && \text{negative feedback} \\ &\gg 1 && \text{deep negative feedback} \\ &< 1 && \text{positive feedback} \\ &= 0 && \text{self-oscillation} \end{aligned} \right. $$</p>
 
-  <div class="figure"><img src="images/comm_page_17_diag_1.png" class="diagram" alt="Page 17 Fallback Diagram" /></div>
+    <p><strong>1. D.C. feedback.</strong> Feedback present in the d.c. path. It does not divide the signal, and it holds the operating point steady.</p>
+
+    <p><strong>2. A.C. feedback.</strong></p>
+    <table style="border-collapse:collapse; margin:1rem 0; font-size:0.95rem;">
+      <tr><td style="padding:0.3rem 1rem 0.3rem 0; white-space:nowrap;"><strong>series voltage</strong></td><td style="padding:0.3rem 0;">a voltage-controlled voltage source &mdash; suits constant-voltage drive</td></tr>
+      <tr><td style="padding:0.3rem 1rem 0.3rem 0; white-space:nowrap;"><strong>shunt current</strong></td><td style="padding:0.3rem 0;">a current-controlled current source &mdash; suits constant-current drive</td></tr>
+      <tr><td style="padding:0.3rem 1rem 0.3rem 0; white-space:nowrap;"><strong>shunt voltage</strong></td><td style="padding:0.3rem 0;">a current-controlled voltage source &mdash; suits constant-current drive</td></tr>
+      <tr><td style="padding:0.3rem 1rem 0.3rem 0; white-space:nowrap;"><strong>series current</strong></td><td style="padding:0.3rem 0;">a voltage-controlled current source &mdash; suits constant-voltage drive</td></tr>
+    </table>
+    <p>For series feedback the sign of the feedback is found by the instantaneous-polarity method; for shunt feedback, by the instantaneous-current-direction method.</p>
+
+    <p><strong>3. The frequency response with feedback.</strong></p>
+    <p>$$ \dot{A}_f = \frac{\dot{A}}{1 + \dot{A}\dot{F}} $$</p>
+    <p><strong>&#9312; Mid-band sensitivity.</strong></p>
+    <p>$$ \frac{d\dot{A}_f}{\dot{A}_f} = \frac{1}{1 + \dot{A}\dot{F}} \cdot \frac{d\dot{A}}{\dot{A}} $$</p>
+    <p><strong>&#9313; Mid-band input resistance.</strong></p>
+    <p>$$ \text{series: } R_{if} = (1 + \dot{A}\dot{F})\, R_i, \qquad \text{shunt: } R_{if} = \frac{R_i}{1 + \dot{A}\dot{F}} $$</p>
+    <p><strong>&#9314; Mid-band output resistance.</strong></p>
+    <p>$$ \text{voltage: } R_{of} = \frac{R_o}{1 + \dot{A}\dot{F}}, \qquad \text{current: } R_{of} = (1 + \dot{A}\dot{F})\, R_o $$</p>
+    <p><strong>&#9315; Bandwidth.</strong> For a basic amplifier with a single pole,</p>
+    <p>$$ \dot{A} = \frac{A_m}{1 + j f / f_H} $$</p>
+    <p>and once the feedback is applied,</p>
+    <p>$$ \dot{A}_f = \frac{\dot{A}}{1 + \dot{A}\dot{F}} = \frac{A_m}{1 + A_m \dot{F}} \cdot \frac{1}{1 + j f / f_{HF}} $$</p>
+    <p>$$ f_{HF} = (1 + A_m \dot{F})\, f_H, \qquad A_{mf} = \frac{A_m}{1 + A_m \dot{F}} $$</p>
+    <p>so the gain&ndash;bandwidth product is unchanged.</p>
+    <p><strong>&#9316; Distortion.</strong></p>
+    <p>$$ D_f = \frac{D}{|1 + \dot{A}\dot{F}|}, \qquad D \text{ being the non-linear distortion factor} $$</p>
+    <p>To compare two levels of distortion fairly, the output amplitudes must be made the same.</p>
+    <p><strong>&#9317; Self-oscillation.</strong> It occurs when $\dot{A}\dot{F} = -1$, that is when</p>
+    <p>$$ |\dot{A}\dot{F}| = 1 \quad\text{and}\quad \Delta\varphi_A + \Delta\varphi_F = \pm\pi $$</p>
+    <p>and the condition for oscillation to build up is $|\dot{A}\dot{F}| > 1$ with the same phase condition. What then holds the amplitude steady is the non-linearity of the devices, which settles the circuit into a constant-amplitude oscillation.</p>
+
+    <p><strong>4. The stability of a feedback loop</strong> (taking $\Delta\varphi_F = 0$, i.e. a purely resistive feedback network).</p>
+    <p><strong>&#9312;</strong> At the frequency where</p>
+    <p>$$ 20\lg|\dot{A}| - 20\lg\left|\frac{1}{\dot{F}}\right| = 0 $$</p>
+    <p>look at whether $\Delta\varphi_A$ has reached $-\pi$. Read off the Bode plot of $\dot{A}$, that settles whether the feedback circuit is stable.</p>
+    <p>$$ \left\{ \begin{aligned} \text{gain margin: } G_m &= \left. 20\lg|\dot{A}| - 20\lg\left|\tfrac{1}{\dot{F}}\right| \right|_{\Delta\varphi = -\pi} && \Longrightarrow \; \leq -10\,\text{dB} \\ \text{phase margin: } \varphi_m &= \Delta\varphi_A - (-\pi) && \Longrightarrow \; \geq 45^\circ \end{aligned} \right. $$</p>
+    <p><em>Drawing the Bode plot.</em> Amplitude: beyond $f_p$, $-20\,\text{dB}$ per decade (error $3\,\text{dB}$ at the corner). Phase: from $0.1 f_p$ to $10 f_p$, $-45^\circ$ per decade (error $5.7^\circ$ at the ends).</p>
+    <p><strong>&#9313; The exact method.</strong> From $\dot{A} = |A(j\omega)|\, e^{\,j\varphi(\omega)}$: at the $\omega_o$ where $\Delta\varphi_A = \varphi(\omega_o) = -\pi$, check whether</p>
+    <p>$$ |A(j\omega_o)| > \frac{1}{F} $$</p>
 
   </div>
   <hr />
