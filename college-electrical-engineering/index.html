@@ -6797,39 +6797,37 @@
     
   <div class="page" id="ant-page-27">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 27</div>
-  <p>Here's the extracted text and formulas from the handwritten note, with placeholders for the diagrams:</p>
-  <p>---</p>
-  <p><strong>φ = 90°:</strong></p>
-  <p>$$ f_{n,E} = S a\left(\frac{k b}{2} \sin \phi\right) \triangleq \frac{1}{\sqrt{2}} \quad 2 \theta_{0.5,E} \approx 51^{\circ} \cdot \frac{\lambda}{5} $$</p>
-  <p><strong>φ = 0°:</strong></p>
-  <p>$$ f_{n,H} = S a\left(\frac{k a}{2} \cos \phi\right) \triangleq \frac{1}{\sqrt{2}} \quad 2 \theta_{0.5,H} \approx 51^{\circ} \cdot \frac{\lambda}{a} $$</p>
-  <p>---</p>
-  <p><strong>② Rectangular Waveguide (Ez = Eo sin(π/αx))</strong></p>
-  <p>$$ 2 \theta_{0.5,E} = 68^{\circ} \cdot \frac{\lambda}{6} $$</p>
-  <p>$$ 2 \theta_{0.5,H} = 68^{\circ} \cdot \frac{\lambda}{a} $$</p>
-  <p>---</p>
-  <p><strong>③ Parabolic Reflector</strong></p>
-<div class="figure"><img src="images/ant_page_27_diag_1.png" class="diagram" alt="Page 27 Diagram 1" /></div>
-  <p>---</p>
-  <p><strong>④ Cardioid Array: Using "polarization" to achieve beamwidth reduction</strong></p>
-<div class="figure"><img src="images/ant_page_27_diag_2.png" class="diagram" alt="Page 27 Diagram 2" /></div>
-  <p>---</p>
-  <p><strong>6. Array</strong></p>
-  <p>---</p>
-  <p><strong>① Array</strong></p>
-  <p>1) Binary:</p>
-  <p>$$ E_{0} = j \frac{k n 2 d}{4 \pi} \frac{e^{j k r}}{r} \sin \phi \cdot 2 \cos \frac{k d \cos \phi + \beta}{2} $$</p>
-  <p>$$ = j \frac{k n 2 d}{4 \pi} \frac{e^{j k r}}{r} f_{e}(\theta, \phi) - f_{a}(\theta, \phi) $$</p>
-  <p>2) N-element:</p>
-  <p>$$ f_{n} = \sin \frac{N \beta}{2} / N \sin \frac{\beta}{2} \quad N \text{ is an integer, } \beta = k d \cos \phi + \beta $$</p>
-  <p>$$ \theta_{\max} = \cos^{-1} \left( \frac{\beta}{k d} \right), \phi = 0 $$</p>
-  <p>$$ \theta_{0} = \cos^{-1} \left( \frac{2 p \pi}{N k d} - \frac{\beta}{k d} \right), \phi = \frac{2 p \pi}{N}, p = \pm 1, \pm 2, \ldots $$</p>
-  <p>$$ \theta_{\max, \phi} = \cos^{-1} \left( \frac{2 p + \frac{1}{2} \pi}{N k d} - \frac{\beta}{k d} \right), \phi = \frac{2 p + \frac{1}{2} \pi}{2 N}, p = (1, -2), (2, -3), (3, -1), \ldots $$</p>
-  <p>---</p>
-  <p><strong>3) Microwave Array: Two-element array</strong></p>
-  <p>$$ f_{E, a} = S a\left(\frac{k b}{2} \sin \phi\right) \cdot 2 \cos \left( \frac{\beta}{2} \cos \phi \right) $$</p>
-  <p>$$ f_{H, a} = S a\left(\frac{k a}{2} \cos \phi\right) \cdot 2 \cos \left( \frac{\beta}{2} \cos \phi \right) $$</p>
-  <p>---</p>
+    <p>$$ \begin{aligned} \varphi = 90^{\circ}: \;\; & f_{n,E} = \mathrm{Sa}\!\left( \frac{kb}{2} \sin\theta \right) \triangleq \frac{1}{\sqrt{2}}, && 2\theta_{0.5,E} \approx 51^{\circ} \cdot \frac{\lambda}{b} \\ \varphi = 0^{\circ}: \;\; & f_{n,H} = \mathrm{Sa}\!\left( \frac{ka}{2} \sin\theta \right) \triangleq \frac{1}{\sqrt{2}}, && 2\theta_{0.5,H} \approx 51^{\circ} \cdot \frac{\lambda}{a} \end{aligned} $$</p>
+
+    <p><strong>&#9313; The mouth of a rectangular guide</strong> with $\vec{E}_y = \hat{y} E_0 \sin \dfrac{\pi x}{a}$.</p>
+    <p>$$ 2\theta_{0.5,E} = 68^{\circ} \cdot \frac{\lambda}{b}, \qquad 2\theta_{0.5,H} = 68^{\circ} \cdot \frac{\lambda}{a} $$</p>
+    <p style="font-size:0.9rem; color:var(--text-light);">The sine taper lies across $a$, so it is the $H$-plane beam that broadens to $68^{\circ}\lambda/a$; across $b$ the field is still uniform and the $E$-plane beam stays at $51^{\circ}\lambda/b$, as on the line above.</p>
+
+    <p><strong>&#9314; The parabolic antenna.</strong></p>
+    <p>$$ \left\{ \begin{aligned} \text{by the field over the mouth:} \;\; & \text{as for the rectangular guide &mdash; find } \vec{E}, \vec{H} \text{ over the mouth} \Rightarrow \text{the far field} \\ \text{by the current on the mirror:} \;\; & \text{from } \vec{J}_s \text{ on the paraboloid, work out } \vec{A} \end{aligned} \right. $$</p>
+    <p>A short focal length: the reverse-going parts cancel. A medium one: cross-polarisation. A long one: the one to choose.</p>
+    <div class="figure"><img src="images/ant_page_27_diag_1.png" class="diagram" alt="Three dishes of increasing focal length with the feed at F, and under each the field over its mouth" /><div class="caption">Short, medium and long focal length, and under each the field across the mouth. The axis keys at the right give $y$&ndash;$z$ above and $y$&ndash;$x$ below.</div></div>
+    <div class="figure"><img src="images/ant_page_27_diag_2.png" class="diagram" alt="A dish with two rays of lengths a and b from the focus to the mouth, marked a plus b equals twice the focal length" /><div class="caption">Every path from the focus to the plane of the mouth is $a + b = 2f$.</div></div>
+
+    <p><strong>&#9315; The Cassegrain antenna:</strong> the sub-reflector's blocking is got round by turning the polarisation through $90^{\circ}$, the path difference being $\lambda/2$.</p>
+    <div class="figure"><img src="images/ant_page_27_diag_3.png" class="diagram" alt="A Cassegrain with the twisting surface near the real focus and the virtual focus behind it" /><div class="caption">$F$ is the real focus, $F'$ the virtual one; the twisting surface sits between them.</div></div>
+    <p>Two ways of analysing it: by the virtual feed, or by the equivalent paraboloid.</p>
+
+    <p><strong>6. Antenna arrays.</strong></p>
+    <p>Far out,</p>
+    <p>$$ f(\theta, \varphi) = f_a(\theta, \varphi) \cdot f_e(\theta, \varphi) \approx f_a(\theta, \varphi) $$</p>
+    <p>the first factor being the array's and the second the element's, with</p>
+    <p>$$ \left\{ \begin{aligned} &\text{for the amplitude, } R \approx r \\ &\text{for the phase, } R \approx r \pm \tfrac{d}{2} \cos\theta \end{aligned} \right. $$</p>
+    <p><strong>&#9312; The linear array.</strong></p>
+    <p><strong>1) Two elements.</strong></p>
+    <p>$$ \begin{aligned} E_\theta &= j\, \frac{k \eta I_0 l}{4\pi}\, \frac{e^{-jkr}}{r} \sin\theta \cdot 2 \cos \frac{kd \cos\theta + \beta}{2} \\[4pt] &= j\, \frac{k \eta I_0 l}{4\pi}\, \frac{e^{-jkr}}{r}\, f_e(\theta, \varphi) \cdot f_a(\theta, \varphi) \end{aligned} $$</p>
+    <p><strong>2) $N$ elements.</strong></p>
+    <p>$$ f_{an} = \frac{\sin \frac{N\psi}{2}}{N \sin \frac{\psi}{2}}, \qquad \psi = kd \cos\theta + \beta $$</p>
+    <p>$$ \begin{aligned} \theta_{max} &= \cos^{-1}\!\left( -\frac{\beta}{kd} \right), && \psi = 0 \\[4pt] \theta_0 &= \cos^{-1}\!\left( \frac{2p\pi}{Nkd} - \frac{\beta}{kd} \right), && \psi = \frac{2p\pi}{N}, \quad p = \pm 1, \pm 2, \ldots \\[4pt] \theta_{max,\,\text{side}} &= \cos^{-1}\!\left( \frac{(2p + \frac{1}{2})\pi}{2Nkd} - \frac{\beta}{kd} \right), && \psi = \frac{(2p + \frac{1}{2})\pi}{2N} \end{aligned} $$</p>
+    <p>The visible region:</p>
+    <p>$$ \theta \in (0^{\circ}, 180^{\circ}), \qquad \psi \in \big( \beta - kd,\; \beta + kd \big), \qquad \frac{\psi}{2} \in \left( \frac{\beta - kd}{2},\; \frac{\beta + kd}{2} \right) $$</p>
+    <p><strong>3) The slot antenna:</strong> a two-element planar array.</p>
+    <p>$$ f_{E,a} = \mathrm{Sa}\!\left( \frac{kb}{2} \sin\theta \right) \cdot 2 \cos\!\left( \frac{kd}{2} \sin\theta \right), \qquad f_{H,a} = \mathrm{Sa}\!\left( \frac{ka}{2} \sin\theta \right) \cdot 2 \cos\theta $$</p>
   </div>
   <hr />
 
