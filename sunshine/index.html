@@ -477,16 +477,16 @@
        daytime rebound (27.2 against 23.2) and the higher annual mean (18.9
        against 18.1).</p>
     <p><b>Score against field reports.</b> On 89 sites with explicit
-       palmtalk.org reports the rule is 85/89, and every one of the 54
-       coconut sites is kept. All four misses are the other way — places
-       admitted that should not be. The fine grid cannot ship, so the
-       scoring runs where it is computed and
+       palmtalk.org reports the rule is 84/89, and every one of the 53
+       coconut sites is kept. All five misses are the other way — places
+       admitted that should not be. The standard is <i>unassisted</i>
+       survival: irrigation is assumed, as everywhere on this map, but a
+       stand that persists only because it is tended, wrapped or replanted
+       does not count. That is why Matamoros is excluded, and on the same
+       standard so are Taipei, Keelung and Yilan. The fine grid cannot ship,
+       so the scoring runs where it is computed and
        <code>coconut_fine_sites.json</code> records what the rule did;
-       <code>src/check_sites.py</code> holds the truth and joins the two, so
-       relabelling a site cannot quietly rewrite its own score. Neither
-       number is quoted from prose, because this sentence went stale once
-       already: when the freeze floor moved from 3.5 to 1.2, Tampa and
-       Brisbane changed hands and the text did not follow.</p>
+       <code>src/check_sites.py</code> holds the truth and joins the two.</p>
     <p><b>The annual-mean floor does almost nothing.</b> It stood at
        18&nbsp;°C and the only site it excluded was Tenerife, at 17.9.
        Every non-coconut site below 18 is independently held out by the
@@ -494,22 +494,31 @@
        the nearest at 17.80, by a decadal cold night of −2.0&nbsp;°C. So the
        floor was separating nothing and costing one real site; it now sits
        at 17.8, anywhere in 17.6–17.85 scoring identically.</p>
-    <p><b>Four admitted that should not be.</b> Baguio by 0.40 and
-       Swakopmund by 0.13, both marginal and both further out before the
-       grid tightened. Keelung and Yilan in northern Taiwan are the
-       interesting pair: they read <i>warmer</i> than Taipei at
-       30&nbsp;arc-seconds — night minimums of 24.5 and 24.4 against
-       Taipei's 24.2 — and Taipei and Keelung share a 0.25° cell, so their
-       coldest month is identical at 14.8 by construction. Taipei belongs
-       in, on isolated specimens its urban heat island carries through a
-       marginal winter. Since it is the coolest of the three on every axis
-       the data holds, no monotone thermal rule separates them, and an urban
-       heat island layer would not either: it would lift Taipei further in
-       without pushing two other cities below it. They are recorded as
-       misses rather than fitted away. The contrast with the genuinely cold
-       highlands stays sharp — Bogotá misses by 7.0, Mexico City by 5.3 and
-       Nairobi by 1.6, none of which any resolution will close. Do not
-       transfer these numbers to another dataset without recalibration.</p>
+    <p><b>Northern Taiwan cannot be excluded, and it is worth saying why.</b>
+       Taipei, Keelung and Yilan are admitted and should not be. The
+       deciding pair is not Taipei but Yilan against Hualien, 90&nbsp;km
+       apart down the same coast: Yilan should be out and Hualien in, yet
+       Yilan is the warmer of the two on the decadal cold night
+       (+5.5 against +4.4) and on the annual mean (22.3 against 21.7), and
+       trails only on the coldest month, 16.1 against 16.2, and on the night
+       minimum, 24.4 against 24.7. Separating them on the coldest month
+       needs a floor between 16.1 and 16.2 — which would also throw out
+       Shantou at 14.7, Taitung at 15.1, Tenerife at 15.0 and Funchal at
+       15.1, every one of them a real coconut site. Sliding that floor
+       steeply enough to spare Shantou would mean trading roughly
+       7&nbsp;°C of winter tolerance for each degree of growing-season night
+       warmth, which is not a climate rule but a curve drawn through four
+       points. Winter cloud does not help either: the obvious candidate,
+       since the north-east monsoon buries northern Taiwan in winter
+       overcast, fails on its own test — Hualien is the <i>cloudiest</i>
+       site of the group at 1.6 hours of winter sun a day, against Taipei's
+       2.4. These four stay recorded as misses. Baguio, admitted by 0.40,
+       and Swakopmund by 0.13 are the other two, both marginal and both
+       further out before the grid tightened. The contrast with the
+       genuinely cold highlands stays sharp — Bogotá misses by 7.0, Mexico
+       City by 5.3 and Nairobi by 1.6 — so the rule is excluding those for
+       the right reason. Do not transfer these numbers to another dataset
+       without recalibration.</p>
     <p><b>What the sliding floor fixed.</b> A flat 15&nbsp;°C coldest-month
        floor could not be right for both halves of its own margin. Shantou
        (14.7) and Taipei (14.8) carry coconut palms; Vila do Porto in the
