@@ -1971,64 +1971,53 @@
   
   <div class="page" id="page-60">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 60</div>
-  <h3>Four Modes of Transistor Operation</h3>
-  <p>1. <strong>Amplification State</strong>: The base is forward-biased, and the collector is reverse-biased. The base current controls the collector current, which is almost independent of the collector voltage.
-2. <strong>Saturation State</strong>: The base and collector are both forward-biased. The collector and base voltage drop is very small, almost like a closed switch.
-3. <strong>Cut-off State</strong>: The base and collector are both reverse-biased. There is only a small leakage current, almost like an open switch.
-4. <strong>Reversed State</strong>: The base is reverse-biased, and the collector is forward-biased. The collector and base voltage drop is different due to different doping concentrations in the two regions.</p>
-  <h3>Ebers-Moll Theoretical Analysis</h3>
-  <p>1. Ignore the resistance of the base and collector regions and the lead resistance. Assume the external voltage \( V_{EE} \) and \( V_{CC} \) are applied to the base and collector respectively.
-2. Small current injection, not considering the recombination of carriers within the base region.
-3. Do not consider the base width modulation effect, assuming the base width does not change with the base voltage.
-4. Do not consider reverse breakdown.</p>
-  <h3>Distribution of Minority Carriers in Emitter and Collector Regions</h3>
-  <p>\[
-P_{E}(x) - P_{E,0} = [P_{E}(-W_{E}) - P_{E,0}] \cdot e^{\frac{2x + W_{E}}{L_{B}}}
-\]</p>
-  <p>\[
-P_{C}(x) - P_{C,0} = [P_{C}(W_{C}) - P_{C,0}] \cdot e^{-\frac{x - W_{C}}{L_{C}}}
-\]</p>
-  <h3>Distribution of Minority Carriers in Base Region</h3>
-  <p>\[
-n_{B}(x) - n_{B,0} = \frac{n_{B}(0)}{sh \frac{W_{B}}{2L_{B}}} \left[ sh \frac{W_{B} - x}{2L_{B}} (e^{\frac{2x}{L_{B}}} - 1) - sh \frac{x}{2L_{B}} (e^{\frac{2x}{L_{B}}} - 1) \right]
-\]</p>
+  <p><strong>&#9315; The four working modes of the transistor.</strong></p>
+  <p><strong>1) The amplifying state.</strong> The emitter junction is forward biased and the collector junction reverse biased. The control is a forward one: the collector current and the emitter current are governed only by the voltage on the emitter junction $J_E$, and are almost independent of the voltage on the collector junction $J_C$.</p>
+  <p><strong>2) The saturation state.</strong> Both the emitter junction and the collector junction are forward biased. The drop between collector and emitter is then very small, and the transistor is nearly a closed switch.</p>
+  <p><strong>3) The cut-off state.</strong> Both junctions are reverse biased. Only a very small leakage current passes between the terminals, and the transistor is nearly an open switch.</p>
+  <p><strong>4) The reverse state.</strong> The emitter junction is reverse biased and the collector junction forward biased. This amounts to interchanging emitter and collector; and because the two regions are doped differently, $\bar{\alpha}$ and $\bar{\beta}$ come out different from their normal values.</p>
+  <p><strong>The Ebers&ndash;Moll analysis.</strong></p>
+  <p><strong>1)</strong> Neglect the bulk resistance of each region of the transistor and the resistance of the leads, so that the applied voltages $V_{BE}$ and $V_{BC}$ fall entirely across the emitter junction and the collector junction respectively.</p>
+  <p><strong>2)</strong> Take the injection to be at small currents, and leave out of account the recombination of carriers inside the barrier regions.</p>
+  <p><strong>3)</strong> Leave out of account the base-width modulation effect &mdash; that is, take the effective base width not to vary with voltage.</p>
+  <p><strong>4)</strong> Leave reverse breakdown out of account.</p>
+  <p>In the emitter region and in the collector region, the minority carriers $p_E(x)$ and $p_C(x)$ are distributed as</p>
+  <p>$$ p_E(x) - p_{E0} = \big[p_E(-W_E) - p_{E0}\big]\,e^{\,(x + W_E)/L_E} $$</p>
+  <p>$$ p_C(x) - p_{C0} = \big[p_C(W_C) - p_{C0}\big]\,e^{-(x - W_C)/L_C} $$</p>
+  <p>In the base region the minority-carrier distribution $n_B(x)$ follows from solving the diffusion equation with its boundary conditions:</p>
+  <p>$$ n_B(x) - n_{B0} = \frac{n_{B0}}{\operatorname{sh}\dfrac{W_B}{L_n}}\left[\operatorname{sh}\frac{W_B - x}{L_n}\left(e^{\,V_{BE}/V_T} - 1\right) + \operatorname{sh}\frac{x}{L_n}\left(e^{\,V_{BC}/V_T} - 1\right)\right] $$</p>
   </div>
   <hr />
 
   
   <div class="page" id="page-61">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 61</div>
-  <p>Here's the extracted text and formulas from the handwritten note, with placeholders for the diagrams:</p>
-  <p>---</p>
-  <p>$I_{E} = I_{En} + I_{Ep}$</p>
-  <p>$I_{En} = qD_{n}S \frac{dN_{n}(\infty)}{dx}$</p>
-  <p>$I_{Ep} = -qD_{p}S \frac{dP_{p}(\infty)}{dx}$</p>
-  <p>$I_{C} = -I_{En} - I_{Ep}$</p>
-  <p>$I_{En} = qD_{n}S \frac{dN_{n}(x)}{dx}$</p>
-  <p>$I_{Ep} = -qD_{p}S \frac{dP_{p}(\infty)}{dx}$</p>
-  <p>Solve to get $I_{E} = I_{Es}(e^{\frac{V_{B}}{V_{T}}}-1) - \alpha_{R}I_{Cs}(e^{\frac{V_{B}}{V_{T}}}-1)$</p>
-  <p>$I_{C} = \alpha_{F}I_{Es}(e^{\frac{V_{B}}{V_{T}}}-1) - I_{Cs}(e^{\frac{V_{B}}{V_{T}}}-1)$</p>
-  <p>Where, $I_{Es}$ is the reverse saturation current of the emitter junction ($V_{Bc}=0$) when the emitter is reverse biased.</p>
-  <p>$I_{Cs}$ is the reverse saturation current of the collector junction ($V_{Bc}=0$) when the collector is reverse biased.</p>
-  <p>$\alpha_{F} = \frac{I_{C}}{I_{E}}|_{V_{Bc}=0}$ is the forward short circuit current gain.</p>
-  <p>$\alpha_{R} = \frac{I_{E}}{I_{C}}|_{V_{Bc}=0}$ is the reverse short circuit current gain.</p>
-  <p>Solve equations ① and ② to find $\alpha_{F}I_{Es} = \alpha_{R}I_{Cs} = I_{S}$, which is the saturation current of the transistor.</p>
-  <p>The effect of $V_{B}$ on $I_{Es}$, $I_{Cs}$, $\alpha_{F}$, $\alpha_{R}$ is influenced by the structure of the transistor.</p>
-  <p>1) Current Injection Form Equivalent Circuit</p>
-  <p>Let $I_{F} = I_{Es}(e^{\frac{V_{B}}{V_{T}}}-1)$</p>
-  <p>$I_{R} = I_{Cs}(e^{\frac{V_{B}}{V_{T}}}-1)$</p>
-  <p>Then $I_{E} = I_{F} - \alpha_{R}I_{R}$</p>
-  <p>$I_{C} = \alpha_{F}I_{F} - I_{R}$</p>
-  <p>2) Current Transmission Form Equivalent Circuit</p>
-  <p>From ① - $\alpha_{R} \times$ ② we get $I_{E} - \alpha_{R}I_{C} = (1 - \alpha_{R}\alpha_{F})I_{Es}(e^{\frac{V_{B}}{V_{T}}}-1)$</p>
-  <p>That is, $I_{E} = \alpha_{F}I_{C} + (1 - \alpha_{R}\alpha_{F})I_{Es}(e^{\frac{V_{B}}{V_{T}}}-1)$.</p>
-  <p>Note $I_{Es} = (1 - \alpha_{F}\alpha_{R})I_{Es}$ is the reverse saturation current of the base junction when the base is open circuit ($I_{C} = 0$) and the emitter is reverse biased.</p>
-  <p>---</p>
-
-  <div class="figure"><img src="images/page_61_diag_1.png" class="diagram" alt="Page 61 Fallback Diagram" /></div>
-
-
-  <div class="figure"><img src="images/page_61_diag_2.png" class="diagram" alt="Page 61 Fallback Diagram" /></div>
+  <div class="figure"><img src="images/page_61_diag_1.png" class="diagram" alt="The three regions of the transistor laid out along the x axis, N plus for the emitter, P for the base and N for the collector, with the four component currents marked" /><div class="caption">The three regions laid out along $x$: the emitter runs from $-W_E$ to $0$, the base from $0$ to $W_B$, the collector from $W_B$ to $W_C$. The arrows are the component currents $I_{En}$, $I_{Ep}$, $I_{Cn}$ and $I_{Cp}$.</div></div>
+  <p>$$ I_E = I_{En} + I_{Ep} \qquad \left\{ \begin{aligned} I_{En} &= q D_n S\,\left.\frac{d\,n_B(x)}{dx}\right|_{x=0} \\[2pt] I_{Ep} &= -q D_p S\,\left.\frac{d\,p_E(x)}{dx}\right|_{x=-W_E} \end{aligned} \right. $$</p>
+  <p>$$ I_C = -I_{Cn} - I_{Cp} \qquad \left\{ \begin{aligned} I_{Cn} &= q D_n S\,\left.\frac{d\,n_B(x)}{dx}\right|_{x=W_B} \\[2pt] I_{Cp} &= -q D_p S\,\left.\frac{d\,p_C(x)}{dx}\right|_{x=W_C} \end{aligned} \right. $$</p>
+  <p>Solving gives</p>
+  <p>$$ I_E = I_{ES}\left(e^{\,V_{BE}/V_T} - 1\right) - \alpha_R I_{CS}\left(e^{\,V_{BC}/V_T} - 1\right) \tag{1} $$</p>
+  <p>$$ I_C = \alpha_F I_{ES}\left(e^{\,V_{BE}/V_T} - 1\right) - I_{CS}\left(e^{\,V_{BC}/V_T} - 1\right) \tag{2} $$</p>
+  <p>in which $I_{ES}$ is the reverse saturation current of the emitter junction when the collector junction is short-circuited ($V_{BC} = 0$), and $I_{CS}$ the reverse saturation current of the collector junction when the emitter junction is short-circuited ($V_{BE} = 0$), while</p>
+  <p>$$ \alpha_F = \left.\frac{I_C}{I_E}\right|_{V_{BC}=0} \quad \text{the forward short-circuit current amplification factor} $$</p>
+  <p>$$ \alpha_R = \left.\frac{I_E}{I_C}\right|_{V_{BE}=0} \quad \text{the reverse short-circuit current amplification factor} $$</p>
+  <p>On solving (1) and (2) one finds</p>
+  <p>$$ \alpha_F I_{ES} = \alpha_R I_{CS} = I_S $$</p>
+  <p>the saturation current of the transistor. Neglecting the influence of $W_B$ upon $I_{ES}$, $I_{CS}$, $\alpha_F$ and $\alpha_R$, these are taken to depend on the structure of the transistor alone.</p>
+  <p><strong>1) The current-injection form of the equivalent circuit.</strong></p>
+  <p>Put</p>
+  <p>$$ I_F = I_{ES}\left(e^{\,V_{BE}/V_T} - 1\right), \qquad I_R = I_{CS}\left(e^{\,V_{BC}/V_T} - 1\right) $$</p>
+  <p>Then</p>
+  <p>$$ \left\{ \begin{aligned} I_E &= I_F - \alpha_R I_R \\ I_C &= \alpha_F I_F - I_R \end{aligned} \right. $$</p>
+  <div class="figure"><img src="images/page_61_diag_2.png" class="diagram" alt="Equivalent circuit with a diode carrying I_F and a diode carrying I_R, and the two controlled current sources alpha_R I_R and alpha_F I_F between emitter and collector" /><div class="caption">The two junction diodes carry $I_F$ and $I_R$, and the two controlled sources $\alpha_R I_R$ and $\alpha_F I_F$ carry the transported fractions across to the opposite terminal.</div></div>
+  <p><strong>2) The current-transport form of the equivalent circuit.</strong></p>
+  <p>Taking $(1) - \alpha_R\times(2)$,</p>
+  <p>$$ I_E - \alpha_R I_C = \big(1 - \alpha_R\alpha_F\big)\,I_{ES}\left(e^{\,V_{BE}/V_T} - 1\right) $$</p>
+  <p>that is,</p>
+  <p>$$ I_E = \alpha_R I_C + \big(1 - \alpha_R\alpha_F\big)\,I_{ES}\left(e^{\,V_{BE}/V_T} - 1\right) $$</p>
+  <p>and</p>
+  <p>$$ I_{EO} = \big(1 - \alpha_F\alpha_R\big)\,I_{ES} $$</p>
+  <p>is called the reverse saturation current of the emitter junction with the collector open ($I_C = 0$).</p>
 
   </div>
   <hr />
