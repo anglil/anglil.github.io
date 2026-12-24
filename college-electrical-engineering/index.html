@@ -2610,38 +2610,66 @@
   
   <div class="page" id="page-85">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 85</div>
-  <p>Capacitance effect: Potential barrier, reverse voltage increases, space charge region W increases, Q+ and Q- increase → charging. Reverse voltage decreases, space charge region W decreases, Q+ and Q- decrease → discharging. C_T = dQ/dV = C_TO / (1 - V/V_T)^n = εS/W_0 (SS is proportional, W_0 is the initial width of the space charge region).</p>
-  <p>Diffusion capacitance, forward voltage increases, potential barrier两侧 minority carrier density increases (diffusion motion) → charging. Forward voltage decreases, potential barrier两侧 minority carrier density decreases (diffusion motion) → discharging. C_D = dQ/dV ≈ ∆Qn/∆V + ∆Qp/∆V.</p>
-  <p>C_T and C_D are in parallel. PN junction total capacitance C_J = C_T + C_D. The actual PN junction is an ideal PN junction C_J in parallel.</p>
-  <p>6. Semiconductor diode</p>
-  <p>In a diode, n_i is large, so V_F = kT/q * N_A * N_D / n_i is smaller than in a silicon diode; but because n_i is large, so I_S is larger than in a silicon diode; but because the diode V_F is small, so W is small, so the absolute value of V_F is small.</p>
-  <p>Static resistance: R_D = V_F / I_DQ</p>
-  <p>Dynamic resistance: r_d = dV / dI_D = V_F / I_DQ ≈ V_F / I_DQ ≈ 26(mV) / I_DQ(mA) (T = 300K)</p>
-  <p>Analysis method: Graphical method (find the intersection of the characteristic curve and the working characteristic line), equivalent circuit method (consider the situation of V_F and I_F), small signal method (find the static resistance at the working point, use dynamic resistance to find the small signal quantity, and remove the DC power supply).</p>
-  <p>Application example: Rectification (unidirectional conductivity), voltage stabilization (using the breakdown voltage V_0 = 6V, the voltage remains constant, I_min &lt; I_2 &lt; I_max).</p>
+  <p><strong>The capacitive effects.</strong></p>
+  <p><strong>The barrier capacitance.</strong> As the reverse voltage rises, the space-charge width $W$ rises and $Q_+$, $Q_-$ rise with it &mdash; the junction charges; as the reverse voltage falls, $W$ falls and $Q_+$, $Q_-$ fall &mdash; it discharges.</p>
+  <p>$$ C_T = \frac{dQ}{dV} = \frac{C_{T0}}{\left(1 - \dfrac{V}{V_\varphi}\right)^{\!n}} = \frac{\varepsilon S / W_0}{\left(1 - \dfrac{V}{V_\varphi}\right)^{\!n}} $$</p>
+  <p>so that $C_T$ grows with $\varepsilon S$ and falls as $W_0$ grows.</p>
+  <p><strong>The diffusion capacitance.</strong> As the forward voltage rises, the accumulation of minority carriers on the two sides of the barrier rises with the diffusion &mdash; the junction charges; as it falls, the accumulation falls &mdash; it discharges.</p>
+  <p>$$ C_D = \frac{dQ}{dV} \approx \frac{\Delta Q_n}{\Delta V} + \frac{\Delta Q_p}{\Delta V} $$</p>
+  <p>$C_T$ and $C_D$ are in parallel, so the total junction capacitance is</p>
+  <p>$$ C_j = C_T + C_D $$</p>
+  <p>and a real PN junction is an ideal PN junction with $C_j$ across it.</p>
+  <p><strong>6. The semiconductor diode.</strong></p>
+  <p>In a germanium device $n_i$ is large, so</p>
+  <p>$$ V_\varphi = \frac{kT}{q}\ln\frac{N_A N_D}{n_i^2} $$</p>
+  <p>is smaller than in a silicon device; and because $n_i$ is large, $I_s$ is larger than in silicon. Also, since $V_\varphi$ is smaller in germanium, $W$ is smaller, so $|V_{(BR)}|$ is smaller than in silicon too.</p>
+  <div class="figure"><img src="images/page_85_diag_1.png" class="diagram" alt="Diode characteristics of germanium and silicon compared: the germanium curve turns on at a lower forward voltage, carries the larger reverse current, and breaks down at the smaller reverse voltage" /><div class="caption">Germanium against silicon. The germanium curve turns on at the lower $V_{th}$, carries the larger reverse saturation current $I_S$, and breaks down at the smaller reverse voltage.</div></div>
+  <p><strong>Static resistance:</strong></p>
+  <p>$$ R_D = \frac{V_{DQ}}{I_{DQ}} $$</p>
+  <p><strong>Dynamic resistance:</strong></p>
+  <p>$$ r_d = \frac{dv_D}{di_D} = \frac{V_T}{I_s\,e^{\,V_D/V_T}} \approx \frac{V_T}{I_{DQ}} \approx \frac{26\ \text{mV}}{I_{DQ}\ (\text{mA})} \qquad (T = 300\ \text{K}) $$</p>
+  <p><strong>Methods of analysis.</strong></p>
+  <ul>
+  <li><strong>Graphical:</strong> find where the characteristic curve crosses the volt&ndash;ampere equation of the circuit.</li>
+  <li><strong>Equivalent circuit:</strong> neglect $V_{th}$ and $r_D$ as the case allows.</li>
+  <li><strong>Small signal:</strong> use the static resistance to find the operating point, the dynamic resistance for the small-signal quantities, with the d.c. sources removed.</li>
+  </ul>
+  <p><strong>Examples of application.</strong></p>
+  <ul>
+  <li><strong>Rectification</strong> &mdash; from the unidirectional conduction.</li>
+  <li><strong>Voltage regulation</strong> &mdash; after breakdown $V_o = V_z$ scarcely changes, so long as $I_{z\,\min} &lt; I_z &lt; I_{z\,\max}$.</li>
+  <li><strong>Limiting</strong> &mdash; using the model that drops $r_D$ but keeps $V_{th}$, the upper and lower threshold levels are $V_1 + V_{th}$ and $V_2 + V_{th}$.</li>
+  </ul>
   </div>
   <hr />
 
   
   <div class="page" id="page-86">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 86</div>
-  <h3>Bipolar Transistor</h3>
-  <p>1. <strong>NPN Example</strong>:
-   - <strong>Emitter Region</strong>: N-type, high doping, low base width.
-   - <strong>Collector Region</strong>: N-type, low doping, small base width.
-   - <strong>Base Region</strong>: P-type, small width.
-   - <strong>Assume B and E are forward biased, C and B are reverse biased</strong>:</p>
-  <p>$$ I_{E} = I_{E_{n}} + I_{E_{p}} $$
-   $$ I_{B} = I_{B_{p}} + I_{E_{p}} - I_{C_{B_{0}}} = I_{B_{p}} + I_{E_{p}} - I_{C_{B_{0}}} $$
-   $$ I_{C} = I_{C_{n}} + I_{C_{B_{0}}} = I_{C_{n}} + I_{C_{B_{0}}} $$
-   $$ I_{E} = I_{C} + I_{B} $$</p>
-  <p>- <strong>Current Definitions</strong>:
-     - $$ \alpha = \frac{I_{C_{n}}}{I_{E}} $$: Common base current amplification factor, typical value 0.95~0.995.
-     - $$ I_{C} = \alpha I_{E} + I_{C_{B_{0}}} \approx \alpha I_{E} $$
-     - $$ \beta = \frac{I_{C_{n}}}{I_{E} - I_{C_{n}}} $$: Common emitter current amplification factor, typical value several hundred.
-     - $$ I_{C} = \beta I_{B} + (\beta + 1) I_{C_{B_{0}}} = \beta I_{B} + I_{C_{B_{0}}} \approx \beta I_{B} $$
-     - <strong>Collector Current in Common Emitter Configuration</strong>:
-       $$ I_{E} = (\beta + 1) I_{B} + I_{C_{B_{0}}} = (\beta + 1) (I_{B} + I_{C_{B_{0}}}) $$</p>
+  <p><strong>II. The bipolar junction transistor.</strong></p>
+  <p><strong>1.</strong> Taking the NPN as the example: the emitter region is N and heavily doped; the base region is P and the collector region N, both of them lightly doped; and the base region is very narrow. (The more heavily a side is doped, the narrower the barrier region on that side, and the lower the equilibrium minority-carrier concentration there.)</p>
+  <p>Suppose the base&ndash;emitter junction is forward biased and the collector&ndash;base junction reverse biased.</p>
+  <div class="figure"><img src="images/page_86_diag_1.png" class="diagram" alt="Minority-carrier distributions across the heavily doped N emitter, the P base and the N collector, with the component currents marked" /><div class="caption">Minority-carrier distributions across the three regions. $I_{En}$ is the electron current injected into the base, $I_{Ep}$ the hole current injected back into the emitter, $I_{Cn}$ the electron current collected, $I_{Bp}$ the recombination current in the base, and $I_{CBO}$ the reverse current of the collector junction.</div></div>
+  <p>$J_E$ is forward biased, so its $V_\varphi$ falls and its $W$ falls; $J_C$ is reverse biased, so its $V_\varphi$ rises and its $W$ rises, $p_{C0}$ being comparatively large.</p>
+  <p>Since $n_E \gg p_B$, we have $I_{En} \gg I_{Ep}$; and since $W_B$ is very small, $I_{En} \sim I_{Cn} \gg I_{CBO}$. Therefore</p>
+  <p>$$ I_{Bp} = I_{En} - I_{Cn} $$</p>
+  <p>is very small &mdash; it is the current of electrons recombining with holes inside the base &mdash; because $W_B$ is very small and $p_B$ comparatively small.</p>
+  <p>$$ I_C = I_{Cn} + I_{CBO} = I_{Cn} + I_{Cp} $$</p>
+  <p>$$ I_E = I_{En} + I_{Ep} $$</p>
+  <p>$$ I_B = I_{Bp} + I_{Ep} - I_{CBO} = I_{Bp} + I_{Ep} - I_{Cp} $$</p>
+  <p>$$ \therefore\quad I_E = I_C + I_B $$</p>
+  <p>Define</p>
+  <p>$$ \bar{\alpha} = \frac{I_{Cn}}{I_E} $$</p>
+  <p>the common-base d.c. current amplification factor, typically $0.95$ to $0.995$. Then</p>
+  <p>$$ I_C = \bar{\alpha}\,I_E + I_{CBO} \approx \bar{\alpha}\,I_E $$</p>
+  <p>Define</p>
+  <p>$$ \bar{\beta} = \frac{I_{Cn}}{I_E - I_{Cn}} $$</p>
+  <p>the common-emitter d.c. current amplification factor, typically some tens to some hundreds. Then</p>
+  <p>$$ I_C = \bar{\beta}\,I_B + (\bar{\beta} + 1)\,I_{CBO} = \bar{\beta}\,I_B + I_{CEO} \approx \bar{\beta}\,I_B $$</p>
+  <p>and in the common-collector connection,</p>
+  <p>$$ I_E = (\bar{\beta} + 1)\,I_B + I_{CEO} = (\bar{\beta} + 1)\big(I_B + I_{CBO}\big) $$</p>
+  <p><strong>2. The characteristic curves of the transistor</strong>, taking the common-emitter connection as the example.</p>
+  <div class="figure"><img src="images/page_86_diag_2.png" class="diagram" alt="Common-emitter measuring circuit with the base current and base-emitter voltage at the input and the collector current and collector-emitter voltage at the output" /><div class="caption">The common-emitter measuring circuit.</div></div>
   </div>
   <hr />
 
