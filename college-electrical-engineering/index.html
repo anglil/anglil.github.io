@@ -1538,57 +1538,63 @@
   
   <div class="page" id="page-44">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 44</div>
-  <h3>Resonance Classification, Conditions, Equivalent Impedance, and Quality Factor</h3>
-  <h3># Network Function H(ω) = R / Z
-R: The excitation voltage in the circuit produces a stable steady-state response.</h3>
-  <h3># Series Resonance (Voltage Resonance):
-Z = R + j(ωL - 1/ωC), H(ω) = Uc / Us = R / (R + jωL + 1/jωC)
-∴ |Z| = √(R² + (ωL - 1/ωC)²), |H(ω)| = R / √(R² + (ωL - 1/ωC)²)
-φ(ω) = arctan(ωL - 1/ωC) - arctan(R) = arctan(ωL - 1/ωC)</h3>
-  <p>When ω₀ = √(1/LC), |Z| is minimum, |H(ω)| is maximum, φ(ω) is zero, Us is in phase.
-I(ω₀) = Ic / R, Ic(∞) = Is</p>
-  <h3># Parallel Resonance (Current Resonance):
-Y = G + j(ωC - 1/ωL), H(ω) = Ic / Is = 1 / (G + jωC + 1/jωL) = jωL / (1 - ω²LCjωL)
-∴ |Y| = √(G² + (ωC - 1/ωL)²), |H(ω)| = 1 / √(G² + (ωC - 1/ωL)²)
-φ(ω) = arctan[(ωC - 1/ωL) / G]</h3>
-  <p>When ω₀ = √(1/LC), |Y| is minimum, |H(ω)| is maximum, φ(ω) is zero, Us is in phase.
-Ic(ω₀) = Is / G, Ic(∞) = Is</p>
-  <h3># Parallel Resonance:
-When Z → ∞; series resonance when Z → 0. So the parallel resonance part can be considered as an open circuit, while the series resonance part is a short circuit. And the series resonance frequency is lower than the parallel resonance frequency (2πf₀ &lt; 2πf₀).</h3>
-  <h3># Quality Factor:
-1) The amplification factor of the output power during resonance.
-2) The circuit's corresponding damping coefficient α = ω₀ / 2Q.
-3) The ratio of the circuit's energy consumption per period during resonance to the energy stored in the circuit at ω₀.
-38) The ratio of the circuit's energy consumption per period during resonance to the energy stored in the circuit at</h3>
+  <p><strong>&#9312; $LCR$ resonance: its kinds, its condition, the equivalent impedance and the quality factor.</strong></p>
+  <p>The <em>network function</em> is</p>
+  <p>$$ H(\omega) = \frac{\dot{R}}{\dot{E}} $$</p>
+  <p>where $\dot{R}$ is the steady-state response produced somewhere in the circuit by the sinusoidal excitation $\dot{E}$.</p>
+  <p><strong>Series resonance (voltage resonance).</strong></p>
+  <p>$$ Z = R + j\left(\omega L - \frac{1}{\omega C}\right), \qquad H(\omega) = \frac{\dot{U}_R}{\dot{U}_s} = \frac{R}{R + j\omega L + \dfrac{1}{j\omega C}} $$</p>
+  <p>$$ \therefore\quad |Z| = \sqrt{R^2 + \left(\omega L - \frac{1}{\omega C}\right)^2}, \qquad |H(\omega)| = \frac{R}{\sqrt{R^2 + \left(\omega L - \dfrac{1}{\omega C}\right)^2}} $$</p>
+  <p>$$ \theta(\omega) = \arctan\frac{0}{R} - \arctan\frac{\omega L - \dfrac{1}{\omega C}}{R} = -\arctan\frac{\omega L - \dfrac{1}{\omega C}}{R} $$</p>
+  <p>When $\omega_0 = \dfrac{1}{\sqrt{LC}}$, $|Z|$ is least, $|H(\omega)|$ is greatest, $\theta(\omega)$ passes through zero, and $\dot{U}_R$ is in phase with $\dot{U}_s$:</p>
+  <p>$$ \dot{I}(\omega_0) = \frac{\dot{U}_s}{R}, \qquad \dot{U}_R(\omega_0) = \dot{U}_s $$</p>
+  <p><strong>Parallel resonance (current resonance).</strong></p>
+  <p>$$ Y = G + j\left(\omega C - \frac{1}{\omega L}\right), \qquad H(\omega) = \frac{\dot{U}}{\dot{I}_s} = \frac{1}{G + j\omega C + \dfrac{1}{j\omega L}} = \frac{j\omega L}{1 - \omega^2 LC + j\omega L G} $$</p>
+  <p>$$ \therefore\quad |Y| = \sqrt{G^2 + \left(\omega C - \frac{1}{\omega L}\right)^2}, \qquad |H(\omega)| = \frac{1}{\sqrt{G^2 + \left(\omega C - \dfrac{1}{\omega L}\right)^2}} $$</p>
+  <p>$$ \theta(\omega) = -\arctan\left[\left(\omega C - \frac{1}{\omega L}\right)\Big/ G\right] $$</p>
+  <p>When $\omega_0 = \dfrac{1}{\sqrt{LC}}$, $|Y|$ is least, $|H(\omega)|$ is greatest, $\theta(\omega)$ passes through zero, and $\dot{U}$ is in phase with $\dot{I}_s$:</p>
+  <p>$$ \dot{U}(\omega_0) = \frac{\dot{I}_s}{G}, \qquad \dot{I}_G(\omega_0) = \dot{I}_s $$</p>
+  <p>At parallel resonance the impedance is infinite; at series resonance it is zero. So a part of a circuit that is in parallel resonance may be treated as an open circuit, and a part in series resonance as a short circuit. Moreover the series-resonance frequency is lower than the parallel-resonance frequency, these being the roots of $\operatorname{Im} f(\omega) = 0$.</p>
+  <p><strong>The quality factor.</strong></p>
+  <p><strong>1)</strong> It is the factor by which the output quantity is magnified at resonance, and it fixes the damping coefficient of the second-order circuit's response,</p>
+  <p>$$ \alpha = \frac{\omega_0}{2Q} $$</p>
+  <p><strong>2)</strong></p>
+  <p>$$ Q = 2\pi\,\frac{\text{energy stored in the circuit over one period at resonance}}{\text{energy dissipated in the circuit over one period at resonance}} = 2\pi\,\frac{W_C + W_L}{W_R} $$</p>
+  <p><strong>3)</strong> It governs the band-pass filtering character of the circuit &mdash; that is, its selectivity:</p>
+  <p>$$ \frac{|H(\omega)|}{|H(\omega_0)|} = \frac{1}{\sqrt{1 + Q^2\left(\eta - \dfrac{1}{\eta}\right)^2}}, \qquad \eta = \frac{\omega}{\omega_0} $$</p>
+  <p>which gives the universal resonance curve.</p>
+  <p>Let the lower and upper limits of the 3&nbsp;dB passband be $\omega_1$ and $\omega_2$, with $\eta_1 = \omega_1/\omega_0$ and $\eta_2 = \omega_2/\omega_0$. Solving gives</p>
+  <p>$$ Q = \frac{\omega_0}{\omega_2 - \omega_1} $$</p>
+  <p>so that the larger $Q$ is, the narrower the band $\omega_2 - \omega_1$.</p>
   </div>
   <hr />
 
   
   <div class="page" id="page-45">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 45</div>
-  <p>2. Low-pass filter.</p>
-  <p>$$H(\omega) = \frac{U_C}{U_S} = \frac{\frac{1}{j\omega C}}{R + \frac{1}{j\omega C}} = \frac{1}{1 + j\omega RC}$$</p>
-  <p>$$|H(\omega)| = \frac{1}{\sqrt{1 + (\omega RC)^2}}$$</p>
-  <p>$$\theta(\omega) = \arctan\left(\frac{1}{\omega RC}\right) - \arctan\left(\frac{1}{\omega R}\right)$$</p>
-<div class="figure"><img src="images/page_45_diag_1.png" class="diagram" alt="Page 45 Diagram 1" /></div>
-  <p>$$\omega_C = \frac{1}{RC} = \frac{1}{T}$$</p>
-  <p>The range from 0 to ωC is called the passband.</p>
-  <p>ωC is called the cutoff frequency (or the power frequency), and in engineering, this is the boundary of the filter's passband and stopband.</p>
-  <p>3. High-pass filter.</p>
-  <p>$$H(\omega) = \frac{U_C}{U_S} = \frac{\frac{1}{j\omega L}}{R + \frac{1}{j\omega L}} = \frac{1}{1 - j\frac{\omega R}{L}}$$</p>
-  <p>$$|H(\omega)| = \frac{1}{\sqrt{1 + \left(\frac{\omega R}{L}\right)^2}}$$</p>
-  <p>When |H(ω)| = $\frac{\sqrt{2}}{2}$, ωL = $\frac{R}{L}$.</p>
-  <p>4. Band-pass filter, band-reject filter.</p>
-  <p>The cutoff frequency of the high-pass filter is less than the cutoff frequency of the low-pass filter, i.e., $\frac{1}{RC_1} &lt; \frac{1}{RC_2}$ is the passband, and $\frac{1}{RC_1} > \frac{1}{RC_2}$ is the stopband.</p>
-  <p>$$H(\omega) = \frac{U_C}{U_S} = \frac{U_C}{U_S} \times \frac{U_S}{U_I} = \frac{j\omega C_2 R_2}{1 + j\omega C_1 R_2} \times \frac{1}{1 + j\omega C_1 R_1} = \frac{j\omega C_2 R_2}{1 - \omega^2 R_2 R_1 C_1 C_2 + j\omega (C_1 R_1 + C_2 R_2)}$$</p>
-
-  <div class="figure"><img src="images/page_45_diag_2.png" class="diagram" alt="Page 45 Fallback Diagram" /></div>
-
-
-  <div class="figure"><img src="images/page_45_diag_3.png" class="diagram" alt="Page 45 Fallback Diagram" /></div>
-
-
-  <div class="figure"><img src="images/page_45_diag_4.png" class="diagram" alt="Page 45 Fallback Diagram" /></div>
+  <p><strong>&#9313; Low-pass filtering.</strong></p>
+  <div class="figure"><img src="images/page_45_diag_1.png" class="diagram" alt="RC low-pass section, and the same section followed by an operational-amplifier voltage follower" /><div class="caption">The $RC$ low-pass section; adding a voltage follower after it (right) makes the output more stable.</div></div>
+  <div class="figure"><img src="images/page_45_diag_2.png" class="diagram" alt="RL low-pass section with the inductance in series and the resistance across the output" /><div class="caption">The $RL$ form of the same filter, which is easier to integrate.</div></div>
+  <p>$$ H(\omega) = \frac{\dot{U}_C}{\dot{U}_s} = \frac{\dfrac{1}{j\omega C}}{R + \dfrac{1}{j\omega C}} = \frac{1}{1 + j\omega C R} $$</p>
+  <p>$$ |H(\omega)| = \frac{1}{\sqrt{1 + (\omega C R)^2}} $$</p>
+  <p>$$ \theta(\omega) = \arctan\!\left(\frac{-\dfrac{1}{\omega C}}{0}\right) - \arctan\!\left(\frac{-\dfrac{1}{\omega C}}{R}\right) = -\arctan(\omega C R) $$</p>
+  <div class="figure"><img src="images/page_45_diag_3.png" class="diagram" alt="Magnitude of the low-pass transfer function against frequency, flat at low frequency and falling through 0.707 at the cut-off frequency" /><div class="caption">The magnitude response: flat at low frequency, and down to $0.707$ at $\omega_c$.</div></div>
+  <p>$$ \omega_c = \frac{1}{RC} = \frac{1}{\tau} $$</p>
+  <p>and the range from $0$ to $\omega_c$ is called the <em>passband</em>. $\omega_c$ is also called the cut-off frequency, or half-power frequency; in engineering it is taken as the boundary between the filter's passing and its cutting off.</p>
+  <p><strong>&#9314; High-pass filtering.</strong></p>
+  <div class="figure"><img src="images/page_45_diag_4.png" class="diagram" alt="CR high-pass section beside the RL high-pass section" /><div class="caption">The $CR$ high-pass section, and the $RL$ form of it.</div></div>
+  <p>$$ H(\omega) = \frac{\dot{U}_L}{\dot{U}_s} = \frac{j\omega L}{R + j\omega L} = \frac{1}{1 - j\dfrac{R}{\omega L}} $$</p>
+  <p>$$ |H(\omega)| = \frac{1}{\sqrt{1 + \left(\dfrac{R}{\omega L}\right)^2}} $$</p>
+  <p>and $|H(\omega)| = \dfrac{1}{\sqrt{2}}$ when</p>
+  <p>$$ \omega_c = \frac{R}{L} $$</p>
+  <div class="figure"><img src="images/page_45_diag_5.png" class="diagram" alt="Magnitude of the high-pass transfer function against frequency, rising through 0.707 at the cut-off frequency and flat above it" /><div class="caption">The magnitude response of the high-pass section.</div></div>
+  <p><strong>&#9315; Band-pass and band-stop filtering.</strong></p>
+  <p><strong>1)</strong></p>
+  <div class="figure"><img src="images/page_45_diag_6.png" class="diagram" alt="A low-pass RC section, a voltage follower, and a high-pass CR section in cascade" /><div class="caption">A low-pass section ($R_1$, $C_1$), a voltage follower, and a high-pass section ($C_2$, $R_2$) in cascade.</div></div>
+  <p>When the cut-off frequency of the high-pass section lies below that of the low-pass section, that is when</p>
+  <p>$$ \frac{1}{R_2 C_2} &lt; \frac{1}{R_1 C_1} $$</p>
+  <p>the interval from $\dfrac{1}{R_2 C_2}$ to $\dfrac{1}{R_1 C_1}$ is the passband &mdash; whence the name <em>band-pass</em>.</p>
+  <p>$$ H(\omega) = \frac{\dot{U}_o}{\dot{U}_i} = \frac{\dot{U}_o}{\dot{U}_1}\times\frac{\dot{U}_1}{\dot{U}_i} = \frac{j\omega C_2 R_2}{1 + j\omega C_2 R_2}\cdot\frac{1}{1 + j\omega C_1 R_1} = \frac{j\omega C_2 R_2}{1 - \omega^2 R_1 R_2 C_1 C_2 + j\omega\big(C_1 R_1 + C_2 R_2\big)} $$</p>
 
   </div>
   <hr />
