@@ -3496,45 +3496,47 @@
     
   <div class="page" id="comm-page-11">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 11</div>
-  <p>6. Transistor low frequency response.</p>
-  <p>BJT internal capacitance small: Cbe 10 pF, Cbc 1 pF. Low frequency can be ignored. Generally, small capacitors are connected in series and parallel. Simplify the circuit: ignore bias resistor Rb, ignore Re. The emitter resistor is equivalent to the base circuit. Ignore Re. The base circuit combines C and the output circuit. The DC voltage source is ignored.</p>
-  <p>$$A_{vs} = A_{vs} \cdot \frac{jf/f_1}{1+jf/f_2} \cdot \frac{jf/f_2}{1+jf/f_2}$$</p>
-  <p>$$f_1 = \frac{1}{2\pi (R_S + R_{be})C} \cdot C \sim R_S + R_{be} (C \text{ very small})$$</p>
-  <p>$$f_2 = \frac{1}{2\pi (R_C + R_L)C} \cdot C \sim R_C + R_L$$</p>
-  <p>$$f_2 \approx \sqrt{f_1^2 + f_2^2} \text{. For small C1, C2, C3, f1 = 0 (direct coupling).}$$</p>
-  <p>Overall: Use superposition principle (resistive network) to determine the time constant. When the time constant is known, the other capacitors can be calculated one by one.</p>
-  <p>7. Multi-stage amplifier circuit frequency response</p>
-  <p>Low frequency response main factors: coupling capacitors, stray capacitance. High frequency response main factors: stray capacitance, distributed capacitance. Time constant method to analyze each capacitor's single action time constant T. If other T values are much different, it is a five-pole circuit, and the calculation is simplified. If other T values are similar, then T = √(Σf²). fH ≈ (1 - 1/Σf²)⁻¹</p>
-  <p>$$A_{V1} = -\frac{R_{R1}}{R_{be}} \approx -1 \text{ (R1' = Rbe/(β+1))}$$</p>
-  <p>$$A_{V2} = -\frac{R_{R2}}{R_{be}}$$</p>
-  <p>$$A_{V} = \frac{R_{R1}}{R_{be}}$$</p>
-  <p>$$R_1 = R_{be} \text{ (large)}$$</p>
-  <p>$$R_2 = R_{be} \text{ (large)}$$</p>
-  <p>$$R_0 = R_C$$</p>
-  <p>8. Multi-stage amplifier circuit</p>
-  <p>Capacitor coupling:</p>
-  <p>Not easy to integrate, low frequency response is poor; used as a coupling circuit.</p>
-  <p>Transformer coupling:</p>
-  <p>Large volume, low frequency response is poor. Used in high-power circuits.</p>
-  <p>Direct coupling:</p>
-  <p>Easy to integrate. f1 = 0; DC voltage offset problem, zero drift.</p>
-  <p>1. DC voltage offset problem.</p>
-  <p>① Base-emitter diode/constant current diode (static voltage drop small)</p>
-  <p>② Current source DC voltage shifting circuit (shifts 20R) high frequency point</p>
-  <p>③ NPN-PNP互补直流电压偏移电路.</p>
-  <p>2. Zero drift problem.</p>
-  <p>Zero point, working point.</p>
-  <p>Drift: Output voltage relative to the initial value randomly fluctuates.</p>
-  <p>Solution: Input offset compensation</p>
-  <p>3. Multi-stage amplifier circuit calculation method.</p>
-  <p>View the lower stage including the input resistance, view the upper stage including the output resistance.</p>
-  <p>1) CE-CB</p>
-  <p>$$R_0 = R_C$$</p>
-  <p>$$R_1 = R_{be} \text{ (large)}$$</p>
-  <p>$$R_2 = R_{be} \text{ (large)}$$</p>
-  <p>$$R_0 = R_C$$</p>
+    <p><strong>6. The low-frequency response of an amplifier.</strong></p>
+    <p>All the capacitances inside the BJT are small &mdash; $C_{b'e}$ of the order of $10\,\text{pF}$, $C_{b'c}$ of the order of $1\,\text{pF}$ &mdash; so at low frequency they are dropped. The general rule: a small capacitor counts as an open circuit, in series or in shunt.</p>
+    <p>The simplification runs: drop the bias resistor $R_B$ &rarr; drop $r_{ce}$ &rarr; refer the emitter impedance into the base loop &rarr; drop $R_E$ &rarr; combine the capacitors of the base loop, and replace the output loop by its equivalent voltage source.</p>
+    <div class="figure"><img src="images/comm_page_11_diag_1.png" class="diagram" alt="RC-coupled common-emitter stage: source V_s with internal resistance R_s through the coupling capacitor C_1 into the base, divider R_B1 and R_B2, collector resistor R_C to V_CC, emitter resistor R_E with bypass capacitor C_E, and the output through C_2 into R_L" /><div class="caption">The three capacitors that set the low-frequency end: the coupling capacitors $C_1$ and $C_2$ and the emitter bypass $C_E$.</div></div>
+    <p>$$ \dot{A}_{vs} = A_{vsm}\, \frac{j f / f_{L1}}{1 + j f / f_{L1}} \cdot \frac{j f / f_{L2}}{1 + j f / f_{L2}} $$</p>
+    <p>$$ f_{L1} = \frac{1}{2\pi (R_S + r_{be})\, C} \qquad (C \text{ seen against } R_S + r_{be}, \text{ with } C_E \text{ taken very large}) $$</p>
+    <p>$$ f_{L2} = \frac{1}{2\pi (R_C + R_L)\, C_2} \qquad (C_2 \text{ seen against } R_C + R_L) $$</p>
+    <p>$$ f_L \approx \sqrt{f_{L1}^2 + f_{L2}^2} $$</p>
+    <p>Without $C_1$, $C_2$ and $C_E$ &mdash; that is, with direct coupling &mdash; $f_L = 0$.</p>
+    <p><strong>Summary.</strong> By superposition, which holds because the network is linear: when finding a time constant, open or short the other capacitors of the main loop and count one capacitor at a time, working through them one by one.</p>
 
-  <div class="figure"><img src="images/comm_page_11_diag_1.png" class="diagram" alt="Page 11 Fallback Diagram" /></div>
+    <p><strong>7. The frequency response of a multistage amplifier.</strong></p>
+    <p>What sets the low-frequency end: the coupling capacitors and the bypass capacitors. What sets the high-frequency end: the junction capacitances and the stray capacitances.</p>
+    <p>The time-constant method takes each capacitor acting alone and finds its $\tau$. If one $\tau$ differs from the rest by a factor of four or more, it belongs to the dominant pole and $f_H$ or $f_L$ is read off it alone. If they are of comparable size, then</p>
+    <p>$$ f_L \approx 1.1 \sqrt{\sum f_{Li}^2}, \qquad f_H \approx \left( 1.1 \sqrt{\sum \frac{1}{f_{Hi}^2}} \right)^{-1} $$</p>
+    <p>As the gain goes up, the passband narrows.</p>
+
+    <h3>VIII. Multistage Amplifiers</h3>
+    <p><strong>RC coupling</strong> (the resistance being the next stage's input resistance): awkward to integrate, poor low-frequency response; used as an interface circuit.</p>
+    <div class="figure"><img src="images/comm_page_11_diag_2.png" class="diagram" alt="A series capacitor followed by a shunt resistor" /><div class="caption">RC coupling is a high-pass network.</div></div>
+    <p><strong>Transformer coupling:</strong> bulky, poor at low frequency; used in high-power circuits.</p>
+    <div class="figure"><img src="images/comm_page_11_diag_3.png" class="diagram" alt="A transformer winding feeding a shunt resistor" /><div class="caption">Transformer coupling is a high-pass network too.</div></div>
+    <p><strong>Direct coupling:</strong> easy to integrate, and $f_L = 0$; but it brings the problem of matching the d.c. levels between stages, and of zero drift.</p>
+
+    <p><strong>1. Matching the d.c. levels between stages.</strong></p>
+    <ol>
+      <li>a diode or a Zener in the emitter &mdash; a large static drop with a small dynamic one;</li>
+      <li>a current-source level shifter, equivalent to $I_O R$, which adds a high-frequency pole;</li>
+      <li>an NPN&ndash;PNP complementary level shifter.</li>
+    </ol>
+
+    <p><strong>2. Zero drift.</strong> The output voltage wanders at random about its starting value, which both buries the signal and can push the later stages out of their amplifying region. The remedy is to use a differential amplifier as the input stage.</p>
+
+    <p><strong>3. Calculating a cascade.</strong> Looking down into the next stage, include its input resistance; looking back at the previous stage, include its output resistance.</p>
+    <p><strong>1) CE&ndash;CB.</strong></p>
+    <div class="figure"><img src="images/comm_page_11_diag_4.png" class="diagram" alt="Cascode: the input drives the base of the first transistor, whose collector feeds the emitter of the second, whose collector feeds R_C in parallel with R_L to give the output" /><div class="caption">The common-emitter stage drives the common-base stage; the output is taken across $R_C \parallel R_L$.</div></div>
+    <p>$$ \text{first stage: } \dot{A}_{v1} = -\frac{\beta R_L'}{r_{be}} \approx -1 \qquad \left( R_L' = \frac{r_{be}}{\beta + 1} \right) $$</p>
+    <p>$$ \text{second stage: } \dot{A}_{v2} = -\frac{\beta R_L'}{r_{be}}, \qquad \dot{A}_v = \frac{\beta R_L'}{r_{be}} $$</p>
+    <p>$$ R_i = r_{be1} \;(\text{large}), \qquad R_o = R_C \;(\text{large}) $$</p>
+    <p>and because the Miller capacitance $C_M$ stays small, $f_H$ comes out large &mdash; which is the point of the arrangement.</p>
+    <p style="font-size:0.9rem; color:var(--text-light);">The signs are as the notebook has them. A common-base stage does not invert, so the second-stage gain is $+\beta R_L'/r_{be}$ and the cascade as a whole is inverting, $\dot{A}_v = -\beta R_L'/r_{be}$; the magnitudes are unaffected.</p>
 
   </div>
   <hr />
