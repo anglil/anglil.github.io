@@ -173,7 +173,8 @@ catch (e) { console.error('top level threw:', e.constructor.name + ':', e.messag
              verdicts: [[23.35,116.68,'Shantou',1],[23.98,121.60,'Hualien',1],
                         [25.03,121.57,'Taipei',0],[25.13,121.74,'Keelung',0],
                         [36.94,-25.14,'Vila do Porto',0],[30.43,-9.60,'Agadir',0],
-                        [-15.955,-5.718,'Saint Helena',1]]
+                        [-15.955,-5.718,'Saint Helena',1],
+                        [6.24,-75.58,'Medellin',1],[3.44,-76.52,'Cali',1]]
                .map(([la,lo,nm,want]) => {
                  const k = Math.floor((90-la)/0.25)*TEMP_COLS + Math.floor((lo+180)/0.25);
                  const P = TEMP_DATA.planes, B = TEMP_DATA.bio;
@@ -321,6 +322,46 @@ catch (e) { console.error('top level threw:', e.constructor.name + ':', e.messag
           console.error(`hover readout at ${nm} restates ${m[1]}−${m[2]}, but CRIT says ${want}`); bad++;
         }
       }
+    }
+  }
+
+  // The cool-wet gate is the one criterion with no single number behind it,
+  // so its layer builds its field from a conjunction rather than from a
+  // shipped plane. A wrong index or a dropped land test would tint a
+  // plausible-looking map that cuts the wrong continent, and no other check
+  // here would notice. Assert it fires where the rule says and nowhere else.
+  {
+    const gate = vm.runInContext(`(() => {
+      tempLayer = 'tL7'; buildTempPyramid();
+      const d = tempPyr[0], at = (la, lo) => {
+        const i = Math.min(TEMP_ROWS-1, Math.max(0, Math.floor((90-la)/0.25)));
+        const j = Math.min(TEMP_COLS-1, Math.max(0, Math.floor((lo+180)/0.25)));
+        return d.data[i*TEMP_COLS+j];
+      };
+      let cut = 0, land = 0;
+      const plane = TEMP_ROWS*TEMP_COLS;
+      for (let k = 0; k < plane; k++) {
+        if (TEMP_DATA.bio[plane+k] > 0.5) { land++; if (d.data[k] > 50) cut++; }
+      }
+      return { cut, land,
+               taipei: at(25.03,121.57), keelung: at(25.13,121.74),
+               shantou: at(23.35,116.68), medellin: at(6.24,-75.58),
+               funchal: at(32.65,-16.92), ocean: at(0,-30) };
+    })()`, sandbox, { timeout: 20000 });
+    const want = { taipei: 100, keelung: 100, shantou: 0, medellin: 0,
+                   funchal: 0, ocean: 0 };
+    for (const k of Object.keys(want)) {
+      if (gate[k] !== want[k]) {
+        console.error(`cool-wet gate layer at ${k}: ${gate[k]}, expected ${want[k]}`); bad++;
+      }
+    }
+    // it exists to remove northern Taiwan, not to redraw the tropics
+    const share = gate.land ? gate.cut/gate.land : 0;
+    if (!(gate.cut > 0)) { console.error('cool-wet gate layer cuts nothing at all'); bad++; }
+    if (share > 0.02) {
+      console.error(`cool-wet gate cuts ${(share*100).toFixed(1)}% of land cells; ` +
+                    `it is meant to be surgical, so this is a sign the ` +
+                    `conjunction has become a disjunction`); bad++;
     }
   }
 

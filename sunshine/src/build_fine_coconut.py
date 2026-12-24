@@ -26,6 +26,7 @@ to stay as they are.
 Runs in CI, where there is network. Outputs:
   sunshine/coconut_frac_025_v1.b64         one plane, percent of cell land passing
   sunshine/coconut_boundary_v13.geojson.gz.b64   the line, on 1 arc-min cells
+  sunshine/coconut_gate_fine_v1.b64              the cool-wet gate, 2.5 arc-min bitmask
 """
 import base64
 import gzip
@@ -677,6 +678,21 @@ def main():
             f.write(base64.b64encode(blobw).decode())
         print(f"  wrote {outw} ({os.path.getsize(outw)/1e3:.0f} kB): "
               f"coldest-quarter tavg (tenths) and precipitation (mm/month)", flush=True)
+
+        # Those two planes are a 0.25 deg MEAN, for display. They are not the
+        # gate, and recomputing the gate from them gives a different answer:
+        # Medellin's valley floor reads 20.4 C and is not gated, but its
+        # 0.25 deg cell averages in the ridges around it, drops under 17.7,
+        # and the page then cuts a city the line includes. The gate is decided
+        # per 2.5 arc-min cell, so ship that decision as a bitmask -- it is
+        # almost all zeros and costs little.
+        outg = os.path.join(SUNSHINE, "coconut_gate_fine_v1.b64")
+        bits = np.packbits(gate.astype(np.uint8).ravel())
+        with open(outg, "w") as f:
+            f.write(base64.b64encode(gzip.compress(bits.tobytes(), 9)).decode())
+        print(f"  wrote {outg} ({os.path.getsize(outg)/1e3:.0f} kB): "
+              f"{gate.shape[0]}x{gate.shape[1]} gate bitmask at {60//FINE} arc-min, "
+              f"{int(gate.sum()):,} cells cut", flush=True)
 
     # Contour with the shipped builder's own functions, pointed at the fine
     # grid. Reimplementing them drifted twice: the antimeridian padding and

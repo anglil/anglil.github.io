@@ -89,6 +89,7 @@
       <button data-t="tL2">Coconut: coldest month</button>
       <button data-t="tL3">Coconut: annual mean</button>
       <button data-t="tL6">Coconut: night minimum</button>
+      <button data-t="tL7">Coconut: cool-wet gate</button>
     </div>
     <div id="boundaryWrap"><label><input type="checkbox" id="boundaryToggle" checked>
       Coconut: survival boundary line</label></div>
@@ -1702,6 +1703,25 @@ const TEMP={
            'than a survival one and wrongly cut Hualien, Taipei, Taitung and '+
            'Yonaguni for having cloudy — not cold — winters. Land only. '+
            'Dark-green line = combined boundary (all four criteria met).'},
+ tL7:{wet:true,invert:true,title:'Coconut: cool-and-wet growing-season gate · WorldClim 2.1 coldest quarter, 10′ aggregated to 0.25°',
+      lo:0,hi:100,thr:50,band:null,
+      ticks:[0,25,50,75,100],
+      note:'The one criterion that is not a threshold on a single number. '+
+           'A cell is cut only where its coldest quarter is <b>both</b> '+
+           'colder than <b>17.7 °C</b> <b>and</b> wetter than '+
+           '<b>135 mm a month</b>. Shown as the share of the cell that '+
+           'is cut, so it reads 0 or 100 at native resolution and in '+
+           'between only where a coarser zoom has averaged it. '+
+           'Neither half works alone, which is the whole point: Shantou '+
+           'is <i>colder</i> than Taipei (14.8 against 15.6) and belongs '+
+           'in, because it is dry at 44 mm; Medellín is <i>wetter</i> '+
+           '(277 against Taipei\'s 178) and belongs in, because it is '+
+           'warm at 20.4. Only Taipei, Keelung and Yilan are cool and '+
+           'wet at once. Tenerife 16.2/45, Funchal 15.1/73 and Baguio '+
+           '18.4/17 all pass. This is what the north-east monsoon does '+
+           'to a winter that the temperature axes alone rank in the '+
+           'wrong order. Land only; it cannot admit a cell, only '+
+           'remove one. Dark-green line = combined boundary.'},
  tL3:{idx:2,title:'Coconut: annual mean °C · 1991–2020',
       lo:0,hi:30,thr:17.8,band:null,
       ticks:[0,10,15,18,22,26,30],
@@ -1885,7 +1905,16 @@ async function ensureTempLoaded(){
 function buildTempPyramid(){
   const d=TEMP[tempLayer],plane=TEMP_ROWS*TEMP_COLS;
   const base=new Float32Array(plane);
-  if(d.bio!==undefined){
+  if(d.wet){
+    // The gate is a conjunction of two coldest-quarter fields, so there is
+    // no single number to tint. Show where it actually fires: 100 where the
+    // cell is cut, 0 where it is not, which the pyramid then averages into
+    // a share at coarser zooms exactly as the viability tint does.
+    for(let k=0;k<plane;k++){
+      const t=TEMP_DATA.wet[k]/10,pr=TEMP_DATA.wet[plane+k];
+      base[k]=(TEMP_DATA.bio[plane+k]>0.5&&t<CRIT.cqt&&pr>CRIT.cqp)?100:0;
+    }
+  }else if(d.bio!==undefined){
     // the bioclim planes live in their own array
     const off=d.bio*plane;
     for(let k=0;k<plane;k++)base[k]=TEMP_DATA.bio[off+k]/10;
@@ -2131,7 +2160,7 @@ function showTemp(lat,lon){
     `${mark('tL6')}Night minimum: `+(land
       ?`<b>${wqn.toFixed(1)} °C</b> (${wqn>=CRIT.wqn?'✓':'✗'} ≥ ${CRIT.wqn} °C)`
       :`<i>n/a over water</i>`)+`<br>`+
-    (land?`Growing season: <b>${cqt.toFixed(1)} °C</b>, <b>${Math.round(cqp)} mm/mo</b> `+
+    (land?`${mark('tL7')}Growing season: <b>${cqt.toFixed(1)} °C</b>, <b>${Math.round(cqp)} mm/mo</b> `+
       `(${gated?'✗ cool and wet — excluded':'✓ not cool-and-wet'}`+
       `; fails if below ${CRIT.cqt} °C and above ${CRIT.cqp} mm)<br>`:'')+
     `<b>Coconut: ${pass?'VIABLE':'NOT VIABLE'}</b> · margin ${S>=0?'+':''}${S.toFixed(2)}`+
