@@ -4476,51 +4476,49 @@
     
   <div class="page" id="comm-page-31">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 31</div>
-  <p>(2) fH: Note the units given in the problem.
-$$ R_0 = \left( g_{m1} + g_{ds1} + g_{m2} \right)^{-1} $$
-$$ C_0 = C_{bs2} + C_{gs2} $$
-$$ f_{p1} = \frac{1}{2\pi R_S \left\{ C_{gb1} + C_{gs1} + \left[ 1 + g_{m1} \left( R_{ds1} // R_0 \right) \right] C_{gd1} \right\}} $$
-$$ f_{p2} = \frac{1}{2\pi \left( R_{ds1} // R_0 \right) \left( C_{di} + C_{gd1} + C_0 \right)} $$</p>
-  <p>4.4.3 CS; CMOS.
-(1) Dynamic performance.
-$$ V_{G12} = g_{ds1} $$
-$$ A_V = -g_{m1} / \left( g_{ds1} + g_{ds2} \right) $$
-$$ R_0 = \frac{1}{g_{ds2}} $$
-$$ C_0 = C_{bs2} + C_{gs2} $$
-$$ f_H = \sqrt{f_{p1}^2 + f_{p2}^2} $$</p>
-  <p>4.4.4 CMOS inverter (positive and negative CS) see 4.6.2 section.
-4.4.5 (a) CD; E/E; current source load.</p>
-  <p>(2) fH
-$$ R_0 = \frac{1}{g_{ds2}} $$
-$$ C_0 = C_{bs2} + C_{gs2} $$
-$$ f_H = \sqrt{f_{p1}^2 + f_{p2}^2} $$</p>
-  <p>(6) CD; E/E; has a resistor.
-$$ A_V = \frac{g_{m1}}{g_{m1} + g_{m2} + g_{ds1} + g_{ds2} + g_{ds3}} $$
-$$ R_0 = R_{ds1} // g_{m1} // g_{ds1} // g_{m2} // g_{ds2} $$
-$$ = \frac{1}{g_{m1} + g_{m2} + g_{ds1} + g_{ds2} + g_{ds3}} $$</p>
-  <p>4.4.6 CS-CG; common; NMOS.
-(1) Static operating point: According to the biasing method, directly calculate the operating point.
-(2) Dynamic performance: Ignore CG - the load resistor (parallel, too large)
-$$ A_V = -g_{m1} - g_{m1} R_D $$
-$$ R_0 = R_D $$</p>
-  <p>4.4.7 CS-CG; has a load resistor; add compensation transistor.
-$$ A_V = -g_{m1} / \left( g_{m3} + g_{ds3} \right) $$
-$$ R_0 = \left( g_{m3} + g_{ds3} \right)^{-1} $$
-$$ \text{After adding the compensation transistor, the current in T1 is n+1 times the original. So } g_{m1} = \frac{\sqrt{n+1}}{2} g_{m3}, \text{ other values remain unchanged.} $$</p>
-  <p>4.5.1 JFET differential; single JFET current biasing.
-(1) Static operating point
-(2) Dynamic performance (difference).
-$$ A_V = \frac{g_{m1} R_1}{1 + \left( g_{m1} + g_{m2} \right) R_2} $$
-$$ A_V = g_{m1} R_1 $$
-$$ R_1 = \frac{V_{ii} - V_{iz}}{Z} = R_1 + R_2 $$</p>
+    <p><strong>(2) $f_H$</strong> for the E/E stage &mdash; and mind the units the question gives.</p>
+    <p>$$ R_o = \big( g_{mb2} + g_{ds2} + g_{m2} \big)^{-1}, \qquad C_o = C_{bs2} + C_{gs2} $$</p>
+    <div class="figure"><img src="images/comm_page_31_diag_2.png" class="diagram" alt="High-frequency equivalent of the E/E common-source stage: the source and R_S at the left, the gate capacitances, the controlled source and conductances in the middle, and R_o with C_o at the output" /><div class="caption">The high-frequency equivalent, with the load reduced to $R_o$ and $C_o$.</div></div>
+    <p>$$ f_{p1} = \frac{1}{2\pi R_S \Big\{ C_{gb1} + C_{gs1} + \Big[ 1 + g_{m1}\big( r_{ds1} \parallel R_o \big) \Big] C_{gd1} \Big\}} $$</p>
+    <p>$$ f_{p2} = \frac{1}{2\pi \big( r_{ds1} \parallel R_o \big) \big( C_{bd1} + C_{gd1} + C_o \big)} \qquad \text{the dominant pole} $$</p>
 
-  <div class="figure"><img src="images/comm_page_31_diag_1.png" class="diagram" alt="Page 31 Fallback Diagram" /></div>
+    <p><strong>4.4.3 Common source, CMOS.</strong></p>
+    <p><strong>(1) Dynamic behaviour.</strong></p>
+    <div class="figure"><img src="images/comm_page_31_diag_1.png" class="diagram" alt="CMOS common-source stage: the PMOS T2 from V_DD with its gate at V_G2 and bulk and drain tied, the NMOS driver T1 below it fed through R_S, output V_o at their junction" /><div class="caption">A PMOS current source loading an NMOS driver.</div></div>
+    <p>$$ A_v = -\frac{g_{m1}}{g_{ds1} + g_{ds2}}, \qquad R_o = \frac{1}{g_{ds1} + g_{ds2}} $$</p>
+    <p><strong>(2) $f_H$.</strong></p>
+    <div class="figure"><img src="images/comm_page_31_diag_3.png" class="diagram" alt="High-frequency equivalent of the CMOS common-source stage, with R_o and C_o at the output" /><div class="caption">The same equivalent for the CMOS version.</div></div>
+    <p>$$ R_o = \frac{1}{g_{ds2}}, \qquad C_o = C_{bs2} + C_{gs2}, \qquad f_H = \left( \sqrt{f_{p1}^{-2} + f_{p2}^{-2}} \right)^{-1} $$</p>
 
+    <p><strong>4.4.4 The CMOS complementary output stage</strong> &mdash; common source on both half-cycles.</p>
 
-  <div class="figure"><img src="images/comm_page_31_diag_2.png" class="diagram" alt="Page 31 Fallback Diagram" /></div>
+    <p><strong>4.4.5 (a) Common drain, E/E, with a current-source load.</strong></p>
+    <div class="figure"><img src="images/comm_page_31_diag_4.png" class="diagram" alt="Common-drain stage: T1 with its drain at V_DD and its gate taking V_2, T2 below it biased at V_G2 as the current source, the output V_o at their junction" /><div class="caption">The source follower with a current-source tail.</div></div>
+    <p>$$ A_v = \frac{g_{m1} R_L}{1 + (g_{m1} + g_{mb1}) R_L} = \frac{g_{m1}}{g_{ds1} + g_{ds2} + g_{m1} + g_{mb1}} $$</p>
+    <p>$$ R_o = \frac{1}{g_{ds1} + g_{ds2} + g_{m1} + g_{mb1}} $$</p>
 
+    <p><strong>(b) Common drain, E/E, with an active resistor.</strong></p>
+    <div class="figure"><img src="images/comm_page_31_diag_5.png" class="diagram" alt="Common-drain stage with an active resistor below: T1 with its drain at V_DD and its gate taking V_2, T2 below it connected as an active resistor, output V_o at their junction" /><div class="caption">The same follower, now with an active resistor in place of the current source.</div></div>
+    <p>$$ A_v = \frac{g_{m1}}{g_{m1} + g_{mb1} + g_{ds1} + g_{m2} + g_{ds2}} $$</p>
+    <p>$$ R_o = R_{o2} \parallel \frac{1}{g_{m1}} \parallel \frac{1}{g_{mb1}} \parallel r_{ds1} = \frac{1}{g_{m1} + g_{mb1} + g_{ds1} + g_{m2} + g_{ds2}} $$</p>
 
-  <div class="figure"><img src="images/comm_page_31_diag_3.png" class="diagram" alt="Page 31 Fallback Diagram" /></div>
+    <p><strong>4.4.6 CS&ndash;CG, the plain version, NMOS.</strong></p>
+    <p><strong>(1) Quiescent point:</strong> read it straight off the gate-bias divider.</p>
+    <p><strong>(2) Dynamic behaviour:</strong> drop the resistance of the common-gate stage, which sits in parallel and is far too large to matter, and</p>
+    <p>$$ A_v = -g_{m1} R_D, \qquad R_o = R_D $$</p>
+
+    <p><strong>4.4.7 CS&ndash;CG with an active load and a compensating gain transistor.</strong></p>
+    <div class="figure"><img src="images/comm_page_31_diag_6.png" class="diagram" alt="Cascode with an active load: T4 at the left supplying extra current, T3 as the active load at the top right with the output V_o at its drain, T2 in common gate biased at V_G2, and T1 in common source taking V_2, all under V_DD" /><div class="caption">$T_4$ is the compensating transistor; $T_3$ is the active load.</div></div>
+    <p>$$ A_v = -\frac{g_{m1}}{g_{mb3} + g_{ds3}}, \qquad R_o = \big( g_{mb3} + g_{ds3} \big)^{-1} $$</p>
+    <p>Once $T_4$ is added, the current in $T_1$ is $n+1$ times what it was, so</p>
+    <p>$$ g_{m1} = \sqrt{2 K_p \frac{W}{L}\, I_{DS1}} $$</p>
+    <p>grows by a factor $\sqrt{n+1}$, while nothing else changes.</p>
+
+    <p><strong>4.5.1 The JFET differential amplifier, biased by a single-transistor JFET current source.</strong></p>
+    <p><strong>(1) Quiescent point.</strong> First find the current source's output current, from its current equation plus KVL; then use the fact that the quiescent potential at the inputs is zero to get the rest.</p>
+    <p><strong>(2) Dynamic behaviour (differential mode).</strong> $A_v$ is found the common-source way; for $R_i$,</p>
+    <div class="figure"><img src="images/comm_page_31_diag_7.png" class="diagram" alt="Input network: v_i1 feeding a current I through R_1 and v_i2 feeding the same current through R_2, the two meeting at the common node" /><div class="caption">The same current flows through both input resistors.</div></div>
+    <p>$$ \frac{V_{i1} - V_{i2}}{I} = R_1 + R_2 $$</p>
 
   </div>
   <hr />
