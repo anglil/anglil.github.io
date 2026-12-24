@@ -1029,116 +1029,194 @@
     
   <div class="page" id="c-page-24">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 24</div>
-  <p>4. Algorithm Examples.</p>
-  <p><strong>break statement:</strong>
-- Exit switch structure (after case (constant expression) statement).
-- Exit current loop structure. (A conditional structure should be included in the current loop to determine when to exit.)</p>
-  <p><strong>continue statement:</strong>
-- Ends the current loop execution but does not exit the loop structure.
-(similarly, an if unit determining when to "continue" the present circle is needed!)</p>
-  <p><strong>1. Listing Algorithm:</strong>
-- List all possible situations. Use the given conditions in the problem to verify which ones are needed.
-- Commonly used to solve "whether it exists" or "how many possibilities" types of problems.</p>
-  <p><strong>2. Trial Algorithm:</strong>
-- If the things to be listed are not known, start from the initial situation and gradually try until the given conditions are met.</p>
-  <p><strong>3. Cipher Problem:</strong>
-- Encryption: Each English letter in the text is replaced with the letter nine positions after it. Non-English letters remain unchanged.
-- If it exceeds 'z' or 'Z', it will cycle back to the beginning of the alphabet.
-- Decryption: The inverse operation of encryption.</p>
-  <pre><code class="language-c">#include &lt;stdio.h&gt;
+      <p><strong>4. Worked algorithms.</strong></p>
+      <p><strong>The <code>break</code> statement:</strong></p>
+      <ul>
+        <li>leaves a <code>switch</code> structure &mdash; it is put after the statements of a <code>case (constant expression):</code>;</li>
+        <li>leaves the loop structure it stands in. The loop must therefore hold a conditional structure of its own, to say when to break.</li>
+      </ul>
+      <p><strong>The <code>continue</code> statement:</strong> ends this one pass round the loop, but does not leave the loop structure.</p>
+      <p style="margin-left:1.5rem;"><em>(similarly, An "if" unit claring when to "continue the present circle" is needed!)</em></p>
 
-main()
-{
-    char c; int k; /* step size */
-    printf("input k: ");
+      <p>&#9312; <strong>Enumeration.</strong> Set out every case that could possibly arise, and use the conditions the problem gives to test which of them are the ones wanted. It is the usual way of answering questions of the form "does such a thing exist?" or "how many possibilities are there?".</p>
+
+      <p>&#9313; <strong>Trial and search.</strong> If the quantity to be enumerated is not known beforehand, there is nothing for it but to start from the opening situation and try step by step forward, until the given condition is met.</p>
+
+      <p>&#9314; <strong>The cipher problem.</strong></p>
+      <p><em>Encipher:</em> every English letter of the message is turned into the letter $k$ places after it. Anything that is not an English letter is left as it is; and if the shift runs past <code>'Z'</code> or <code>'z'</code> it wraps round to the beginning of the alphabet.</p>
+      <p><em>Decipher:</em> the inverse of enciphering.</p>
+  <pre><code>#include &lt;stdio.h&gt;
+  main()
+  { char c; int k;  /* the step */
+    printf("input k:");
     scanf("%d", &amp;k);
-    c = getchar(); /* read the input k character */
-    c = getchar(); /* read the input message (one line of characters) and read the first character */
-}
-</code></pre>
+    getchar();      /* swallow the &lt;Enter&gt; left over from typing k */
+    c = getchar();  /* type in the message, one line of characters,
+                       and take its first character */</code></pre>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-25">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 25</div>
-  <pre><code class="language-c">while (c != '\n') /*one line of characters not fully read*/
-{
-    if ((c &gt;= 'a' &amp;&amp; c &lt;= 'z') || (c &gt;= 'A' &amp;&amp; c &lt;= 'Z'))
-    {
-        c = c + k;
-        if (c &gt; 'z' || (c &gt; 'Z' &amp;&amp; c &lt;= 'Z' + k)) /*if upper limit exceeded, loop back to the start of the alphabet*/
+  <pre><code>  while (c != '\n')      /* the line of characters is not read out yet */
+    { if ((c &gt;= 'a' &amp;&amp; c &lt;= 'z') || (c &gt;= 'A' &amp;&amp; c &lt;= 'Z'))
+        { c = c + k;
+          if (c &gt; 'z' || (c &gt; 'Z' &amp;&amp; c &lt;= 'Z'+k))   /* past the top of the
+                                   alphabet, so wrap round to its start */
             c = c - 26;
-    }
-    printf("%c", c); /*output the encrypted character*/
-    c = getchar(); /*read the next character in sequence*/
-}
-</code></pre>
-  <pre><code class="language-c">#include &lt;stdio.h&gt;
-main()
-{
-    char c; int k; printf("input k:"); scanf("%d", &amp;k);
-    getchar(); c = getchar();
-    while (c != '\n')
-    {
-        if ((c &gt;= 'a' &amp;&amp; c &lt;= 'z') || (c &gt;= 'A' &amp;&amp; c &lt;= 'Z'))
-        {
-            c = c - k; if ((c &lt; 'a' &amp;&amp; c &gt;= 'a' - k) || c &lt; 'A') c = c + 26;
         }
-        printf("%c", c); c = getchar();
+      printf("%c", c);     /* print the enciphered character */
+      c = getchar();       /* take the next character in turn */
     }
-}
-</code></pre>
-  <p>4) bisection method to find the root of the equation.
-1) Take the midpoint of the interval [a, b] and assign it to x. (Given f(a) * f(b) &lt; 0.)
-2) If f(x) = 0, then x is the root. Output x.
-3) If f(a) * f(x) &lt; 0, then the root is in [a, x]. b = x; If f(x) * f(b) &lt; 0, then ... [x, b] is the interval, a = x.</p>
-  <pre><code class="language-c"></code></pre>
+  }</code></pre>
+      <p>And deciphering, the inverse:</p>
+  <pre><code>#include &lt;stdio.h&gt;
+  main()
+  { char c; int k;  printf("input k:");  scanf("%d", &amp;k);
+    getchar();  c = getchar();
+    while (c != '\n')
+    { if ((c &gt;= 'a' &amp;&amp; c &lt;= 'z') || c &gt;= 'A' &amp;&amp; c &lt;= 'Z')
+        { c = c - k;  if ((c &lt; 'a' &amp;&amp; c &gt;= 'a'-k) || c &lt; 'A')  c = c + 26; }
+      printf("%c", c);  c = getchar();
+    }
+  }</code></pre>
+
+      <p>&#9315; <strong>Finding a real root of an equation by halving the interval.</strong></p>
+      <figure>
+        <svg viewBox="0 0 250 200" style="width:250px;max-width:100%;height:auto" role="img" aria-label="A decreasing curve crossing the x-axis between a and b: f(a) lies above the axis and f(b) below it, so the root is bracketed." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="h25a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#171719" stroke-width="1.4">
+            <path d="M40 182 V24" marker-end="url(#h25a)"/>
+            <path d="M18 110 H236" marker-end="url(#h25a)"/>
+            <path d="M55 48 Q120 100 205 168" stroke-width="1.9"/>
+            <path d="M80 68 V110" stroke-dasharray="3 4"/>
+            <path d="M185 110 V152" stroke-dasharray="3 4"/>
+            <path d="M80 106 V114"/>
+            <path d="M185 106 V114"/>
+          </g>
+          <g fill="#171719">
+            <circle cx="80" cy="68" r="2.6"/>
+            <circle cx="185" cy="152" r="2.6"/>
+          </g>
+          <g font-family="inherit" font-size="12" fill="#171719">
+            <text x="70" y="64" text-anchor="end">f(a)</text>
+            <text x="196" y="156">f(b)</text>
+            <text x="76" y="126">a</text>
+            <text x="190" y="126">b</text>
+          </g>
+        </svg>
+      </figure>
+      <p>Given that $f(a)\,f(b) &lt; 0$:</p>
+      <p>1) Take the midpoint of the bracketing interval, $\dfrac{a+b}{2}$, and give it to $x$.</p>
+      <p>2) If $f(x) = 0$, then $x$ is the root; print $x$.</p>
+      <p>3) If $f(a)\,f(x) &lt; 0$, the root lies in $[a, x]$, so set $b = x$; if $f(x)\,f(b) &lt; 0$, the root lies in $[x, b]$, so set $a = x$.</p>
+      <p>4) If $|a - b| &lt; \varepsilon$, print the value of $a$ or of $b$; otherwise go back to 1) and repeat.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-26">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 26</div>
-  <p>Sometimes, in [a, b] there may be multiple real roots. At this time, we need to combine step-by-step search with bisection method. While:</p>
-  <p>1. Start from the left endpoint x=a, take h as the step size, and search step by step backward (sub-interval [x_k, x_{k+h} = x_k + h]). (x_k &lt;= b)
-2. If f(x_k) = 0, then x_k is a root. Print it and start searching from x_{k+h} + h.
-3. If f(x_{k+h}) = 0, then x_{k+h} is a root. Print it and start searching from x_{k+h} + h.
-4. If f(x_k) * f(x_{k+h}) > 0, then there is no root in the previous sub-interval or h is too large, discard this sub-interval (may cause loss of roots, so choose h reasonably). Start searching from x_{k+h}.
-5. If f(x_k) * f(x_{k+h}) &lt; 0, then there is a root in the current sub-interval. Use the bisection method to find it.</p>
-  <p>Function or macro:</p>
-  <p>Flowchart:</p>
-  <pre><code class="language-c">x1 = a, y1 = f(x1), x2 = x1 + h, y2 = f(x2)
-</code></pre>
-  <pre><code class="language-c">if x1 &lt;= b:
-    result = x1
-else:
-    result = None
-</code></pre>
-  <pre><code class="language-c">if x1 == x2 and y1 * y2 &gt; 0:
-    result = None
-else:
-    y1 = y2
-    x2 = x1 + h
-    y2 = f(x2)
-</code></pre>
-  <pre><code class="language-c">if |x1 - x2| &gt; ε:
-    x = (x1 + x2) / 2
-    y = f(x)
-</code></pre>
-  <pre><code class="language-c">if y1 * y &lt; 0:
-    x2 = x1
-    y2 = y1
-</code></pre>
-  <pre><code class="language-c">x1 = x2
-y1 = y2
-</code></pre>
-  <p>Iteration method to find the root of the equation:</p>
-  <p>1. Convert the equation to a format suitable for iteration: x = φ(x).
-2. Provide an initial value x0 for the root. The iteration formula is: xn+1 = φ(xn), n = 0, 1, 2, ...</p>
-  <p>Continue iterating until the condition |x_{n+1} - x_n| &lt; ε is met or the maximum number of iterations is reached.</p>
+      <p>Sometimes there may be several real roots inside $[a, b]$; then a step-by-step scan has to be married to the halving. Throughout, <code>while (x1 &lt;= b)</code>:</p>
+      <p>1) Start at the left end of the interval, $x = a$, and search forward step by step with step $h$ &mdash; the sub-interval being $[x_k,\; x_{k+1} = x_k + h]$.</p>
+      <p>2) If $f(x_k) = 0$, then $x_k$ is a real root; print it, and search on again from $x_k + \dfrac{h}{2}$.</p>
+      <p>3) If $f(x_{k+1}) = 0$, then $x_{k+1}$ is a real root; print it, and search on again from $x_{k+1} + \dfrac{h}{2}$.</p>
+      <p>4) If $f(x_k)\,f(x_{k+1}) &gt; 0$, there is no real root in this sub-interval &mdash; or else $h$ was chosen too large. Give the sub-interval up (which may lose a root, so the step must be chosen sensibly) and search on from $x_{k+1}$.</p>
+      <p>5) If $f(x_k)\,f(x_{k+1}) &lt; 0$, there is a real root in this interval; find it by halving.</p>
 
-  <div class="figure"><img src="images/c_page_26_diag_1.png" class="diagram" alt="Page 26 Fallback Diagram" /></div>
+      <p><em>The flowchart.</em> ($f$ is written as a function or as a macro.)</p>
+      <figure>
+        <svg viewBox="0 0 1000 600" style="width:100%;max-width:1000px;height:auto" role="img" aria-label="Flowchart combining a stepped scan with interval halving: the sub-interval [x1, x2] is advanced by h while y1*y2 is positive; once the signs differ the interval is halved until it is shorter than epsilon, the root is printed, and the scan starts again from x + h/2." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="s26h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="200" y="20" width="400" height="28"/>
+            <path d="M400 48 V70" marker-end="url(#s26h)"/>
+            <path d="M330 96 L400 70 L470 96 L400 122 z"/>
+            <path d="M470 96 H600" marker-end="url(#s26h)"/>
+            <rect x="608" y="82" width="186" height="28"/>
+            <path d="M701 110 V132" marker-end="url(#s26h)"/>
+            <path d="M400 122 V158" marker-end="url(#s26h)"/>
+            <path d="M320 186 L400 160 L480 186 L400 212 z"/>
+            <path d="M320 186 H180" marker-end="url(#s26h)"/>
+            <rect x="18" y="146" width="160" height="82"/>
+            <path d="M98 146 V96 H326" marker-end="url(#s26h)"/>
+            <path d="M400 212 V248" marker-end="url(#s26h)"/>
+            <path d="M310 276 L400 250 L490 276 L400 302 z"/>
+            <path d="M490 276 H598" marker-end="url(#s26h)"/>
+            <rect x="608" y="258" width="168" height="30"/>
+            <path d="M692 288 V318" marker-end="url(#s26h)"/>
+            <rect x="632" y="322" width="120" height="30"/>
+            <path d="M692 352 V420 H872" />
+            <path d="M880 420 V400" marker-end="url(#s26h)"/>
+            <path d="M880 378 V356" marker-end="url(#s26h)"/>
+            <path d="M880 334 V312" marker-end="url(#s26h)"/>
+            <path d="M880 290 V268" marker-end="url(#s26h)"/>
+            <path d="M880 246 V60 H402"/>
+            <path d="M400 302 V332" marker-end="url(#s26h)"/>
+            <rect x="286" y="336" width="228" height="42"/>
+            <path d="M400 378 V406" marker-end="url(#s26h)"/>
+            <path d="M320 434 L400 408 L480 434 L400 460 z"/>
+            <path d="M320 434 H240 V470" marker-end="url(#s26h)"/>
+            <path d="M480 434 H560 V470" marker-end="url(#s26h)"/>
+            <rect x="180" y="474" width="120" height="44"/>
+            <rect x="500" y="474" width="120" height="44"/>
+            <path d="M240 518 V556"/>
+            <path d="M560 518 V556"/>
+            <path d="M160 556 H560"/>
+            <path d="M160 556 V276 H306" marker-end="url(#s26h)"/>
+          </g>
+          <g font-family="inherit" font-size="14" fill="#171719" text-anchor="middle">
+            <text x="400" y="39">x1 = a,  y1 = f(x1),  x2 = x1 + h,  y2 = f(x2)</text>
+            <text x="400" y="101">x1 &#8804; b ?</text>
+            <text x="400" y="191">y1 * y2 &gt; 0 ?</text>
+            <text x="400" y="281">| x1 &#8722; x2 | &gt; &#949; ?</text>
+            <text x="400" y="439">y1 * y &lt; 0 ?</text>
+            <text x="700" y="97">no real root in [a, b]</text>
+            <text x="701" y="150">stop</text>
+            <text x="692" y="278">x = (x1 + x2) / 2</text>
+            <text x="692" y="342">print x</text>
+            <text x="400" y="353">x = (x1 + x2) / 2;</text>
+            <text x="400" y="371">y = f(x)</text>
+            <text x="240" y="492">x2 = x;</text>
+            <text x="240" y="510">y2 = y;</text>
+            <text x="560" y="492">x1 = x;</text>
+            <text x="560" y="510">y1 = y;</text>
+            <text x="98" y="167">x1 = x2;</text>
+            <text x="98" y="185">y1 = y2;</text>
+            <text x="98" y="203">x2 = x1 + h;</text>
+            <text x="98" y="221">y2 = f(x2);</text>
+            <text x="880" y="394">x1 = x + h/2;</text>
+            <text x="880" y="350">y1 = f(x1);</text>
+            <text x="880" y="306">x2 = x1 + h;</text>
+            <text x="880" y="262">y2 = f(x2);</text>
+          </g>
+          <g font-family="inherit" font-size="11.5" fill="#171719">
+            <text x="410" y="146">yes</text>
+            <text x="498" y="88">no</text>
+            <text x="312" y="176" text-anchor="end">yes</text>
+            <text x="410" y="238">no</text>
+            <text x="410" y="326">yes</text>
+            <text x="500" y="268">no</text>
+            <text x="312" y="426" text-anchor="end">yes</text>
+            <text x="490" y="426">no</text>
+          </g>
+        </svg>
+      </figure>
+
+      <p>&#9316; <strong>Finding a real root of an equation by iteration.</strong></p>
+      <p>1) Rewrite the equation whose real root is wanted in a form convenient for iterating, $x = \Phi(x)$.</p>
+      <p>2) Make a first rough estimate $x_0$ of a real root, and iterate thus:</p>
+      <p style="text-align:center;">$x_{n+1} = \Phi(x_n), \qquad n = 0, 1, 2, \ldots$</p>
+      <p>until either the condition $|x_{n+1} - x_n| &lt; \varepsilon$ is met, or the greatest allowed number of iterations is reached with the accuracy still not met.</p>
 
   </div>
   <hr />
@@ -1146,37 +1224,65 @@ y1 = y2
     
   <div class="page" id="c-page-27">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 27</div>
-  <pre><code class="language-plaintext">Input initial value, accuracy requirements
-↓
-Input maximum iterations
-↓
-x0 = x
-x = Φ(x)
-M = M - 1
-↓
-|x - x0| &lt; ε || M = 0?
-↓
-Yes
-Output "PAIL" is M=0? No: Output x
+      <figure>
+        <svg viewBox="0 0 700 400" style="width:100%;max-width:700px;height:auto" role="img" aria-label="Flowchart of the iteration: read the starting value, the accuracy and the iteration limit; repeat x0 = x, x = Phi(x0), M = M - 1 until either the step is smaller than epsilon or M reaches zero; then print FAIL if M is zero and x otherwise." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="i27h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="110" y="14" width="340" height="28"/>
+            <path d="M280 42 V64" marker-end="url(#i27h)"/>
+            <rect x="146" y="68" width="268" height="28"/>
+            <path d="M280 96 V124" marker-end="url(#i27h)"/>
+            <rect x="195" y="128" width="170" height="68"/>
+            <path d="M280 196 V220" marker-end="url(#i27h)"/>
+            <path d="M130 254 L280 222 L430 254 L280 286 z"/>
+            <path d="M430 254 H560 V112 H284"/>
+            <path d="M280 286 V316" marker-end="url(#i27h)"/>
+            <path d="M190 348 L280 320 L370 348 L280 376 z"/>
+            <path d="M190 348 H104" marker-end="url(#i27h)"/>
+            <rect x="4" y="334" width="96" height="28"/>
+            <path d="M370 348 H462" marker-end="url(#i27h)"/>
+            <rect x="466" y="334" width="86" height="28"/>
+          </g>
+          <g font-family="inherit" font-size="14" fill="#171719" text-anchor="middle">
+            <text x="280" y="33">read the starting value and the accuracy wanted</text>
+            <text x="280" y="87">read the greatest number of iterations</text>
+            <text x="280" y="150">x0 = x</text>
+            <text x="280" y="170">x = &#934;(x0)</text>
+            <text x="280" y="190">M = M &#8722; 1</text>
+            <text x="280" y="259">| x &#8722; x0 | &lt; &#949;  ||  M = 0 ?</text>
+            <text x="280" y="353">M = 0 ?</text>
+            <text x="52" y="353">print "FAIL"</text>
+            <text x="509" y="353">print x</text>
+          </g>
+          <g font-family="inherit" font-size="11.5" fill="#171719">
+            <text x="440" y="246">no</text>
+            <text x="290" y="308">yes</text>
+            <text x="184" y="340" text-anchor="end">yes</text>
+            <text x="378" y="340">no</text>
+          </g>
+        </svg>
+      </figure>
 
-12. Implementing modules using functions in C
-Standard library functions: functions from &lt;math.h>, &lt;stdio.h>, &lt;string.h>, &lt;stdlib.h>, etc.
-User-defined functions: written by the user to solve specific problems, stored in various files (.c).
-Function definition:
-Type_identifier Function_name(Parameter);
-Type_identifier Parameter_list;
-Declaration section
-Statement section
-return (return_value);
-</code></pre>
-  <pre><code class="language-plaintext">Note: 1. The form of the return statement in a function is return(expression) or return expression,
-its role is to return the value of the expression as the function value to the calling function. The expression's
-Data type (defined in declaration section) must match the function type; if the function is untyped (void)
-(void type), the expression after return can be omitted (does not return a value, just performs a function).
-2. Formal parameters: multiple parameters, separated by ",".
-3. In the parameter list, formal parameters can be directly typed, but each parameter must have a data type declaration before it!
-e.g., P(int n) without a ";" at the end!
-</code></pre>
+      <h3>XII. In C, modules are brought about by functions</h3>
+      <ul>
+        <li><strong>Standard library functions</strong> &mdash; the functions of the libraries <code>&lt;math.h&gt;</code>, <code>&lt;stdio.h&gt;</code>, <code>&lt;string.h&gt;</code>, <code>&lt;stdlib.h&gt;</code> and the rest.</li>
+        <li><strong>User-written functions</strong> &mdash; written by the user to settle some particular problem, and kept in source files of their own (<code>.c</code>).</li>
+      </ul>
+      <p><strong>Defining a function:</strong></p>
+  <pre><code>type-identifier  function-name(formal parameter list)
+  type-identifier  formal parameter i;
+  { declarations
+    statements
+    return(the returned value);
+  }</code></pre>
+      <p><em>Notes.</em></p>
+      <p>&#9312; A return statement in a function takes the form <code>return(expression)</code> or <code>return expression;</code>. What it does is hand the value of the expression back to the calling function as the value of this function. The data type of that expression &mdash; the type given in the declarations &mdash; must agree with the type of the function. If the function has no type (type <code>void</code>), the expression after <code>return</code> may be left out: no function value comes back, the function merely does something.</p>
+      <p>&#9313; There may be any number of formal parameters, parted from one another by commas.</p>
+      <p>&#9314; The formal parameters may be given their types right in the parameter list; but every one of them must have its data type declared! As in <code>P(int n)</code> &mdash; with no <code>;</code> after it!</p>
   </div>
   <hr />
 
