@@ -483,6 +483,20 @@ def main():
           f"cells fully viable {int((pct == 100).sum()):,}, "
           f"partly {int(((pct > 0) & (pct < 100)).sum()):,}", flush=True)
 
+    # Ship the gate's own fields at 0.25 deg so the page can show why a cell
+    # is gated. Without them the hover would have to recompute a rule it has
+    # no inputs for, and would disagree with the line.
+    if cq_tavg is not None:
+        cqt25 = cq_tavg.reshape(ROWS, K, COLS, K).mean(axis=(1, 3))
+        cqp25 = cq_prec.reshape(ROWS, K, COLS, K).mean(axis=(1, 3))
+        outw = os.path.join(SUNSHINE, "coconut_wet_025_v1.b64")
+        blobw = gzip.compress(encode_plane(np.rint(cqt25*10.0)) +
+                              encode_plane(np.rint(cqp25)), 9)
+        with open(outw, "w") as f:
+            f.write(base64.b64encode(blobw).decode())
+        print(f"  wrote {outw} ({os.path.getsize(outw)/1e3:.0f} kB): "
+              f"coldest-quarter tavg (tenths) and precipitation (mm/month)", flush=True)
+
     # Contour with the shipped builder's own functions, pointed at the fine
     # grid. Reimplementing them drifted twice: the antimeridian padding and
     # the cell-centre convention both have to match the ring classifier, and

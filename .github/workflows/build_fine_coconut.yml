@@ -44,7 +44,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add sunshine/coconut_frac_025_v1.b64 \
                   sunshine/coconut_boundary_v12.geojson.gz.b64 \
-                  sunshine/coconut_fine_sites.json
+                  sunshine/coconut_fine_sites.json \
+                  sunshine/coconut_wet_025_v1.b64
           if git diff --staged --quiet; then
             echo "Fine products unchanged; nothing to commit."
             exit 0
@@ -60,7 +61,8 @@ jobs:
             git reset -q --soft "origin/$GITHUB_REF_NAME"
             git add sunshine/coconut_frac_025_v1.b64 \
                     sunshine/coconut_boundary_v12.geojson.gz.b64 \
-                    sunshine/coconut_fine_sites.json
+                    sunshine/coconut_fine_sites.json \
+                  sunshine/coconut_wet_025_v1.b64
             if git diff --staged --quiet; then
               echo "fine products already current on the remote"
               exit 0
