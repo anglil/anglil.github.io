@@ -108,7 +108,7 @@
       <p style="margin: 0; font-weight: 600;">Power Calculation Rules (Under the Associated Reference Direction):</p>
       <ul style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.8;">
         <li>If calculated power is positive ($P_{\text{abs}} > 0$), the circuit element <strong>absorbs power</strong>.</li>
-        <li>If calculated power is negative ($P_{\text{del}} < 0$), the circuit element <strong>delivers (generates) power</strong>.</li>
+        <li>If calculated power is negative ($P_{\text{del}} &lt; 0$), the circuit element <strong>delivers (generates) power</strong>.</li>
       </ul>
     </div>
   </section>
@@ -164,7 +164,7 @@
   <p>The RMS voltage is: $$U = \frac{U_m}{\sqrt{2}}$$</p>
   <p>Linear circuit: $$ay_1 + by_2 = f(ax_1 + bx_2)$$</p>
   <p>Passive circuit: $$\int_{-\infty}^{t} u(\tau) v(\tau) d\tau \geq 0$$</p>
-  <p>Active circuit: $$\int_{-\infty}^{t} u(\tau) v(\tau) d\tau < 0$$</p>
+  <p>Active circuit: $$\int_{-\infty}^{t} u(\tau) v(\tau) d\tau &lt; 0$$</p>
   <p>Total parameter circuit: The current and voltage of the component are not functions of the component's spatial dimensions. The component model is an indivisible whole.</p>
   <p>Distributed parameter circuit: The current and voltage along the transmission line are functions of the spatial dimension. This is used when the spatial dimensions of the component and the wavelength of the electromagnetic wave are comparable.</p>
   <p>Another case is when considering leakage current. For example, in a distributed parameter model: parallel resistance (inter-wire energy leakage) → parallel capacitance (inter-wire electric field) → inductance (magnetic field) → resistance (loss).</p>
@@ -276,7 +276,7 @@ $$ i_{eq} = i_{s1} + \ldots + i_{sn} $$</p>
 - D: Drain</p>
   <p>Electrical characteristics: Ugs affects the I-V characteristics between D and S.
 1) When 0 ≤ Ugs ≤ U_T, D-S is open.
-2) When Ugs > U_T, Uds < Ugs - U_T, then the switch closes. D-S appears as a resistor, known as the MOSFET switch-resistor model.
+2) When Ugs > U_T, Uds &lt; Ugs - U_T, then the switch closes. D-S appears as a resistor, known as the MOSFET switch-resistor model.
 3) When Ugs > U_T, Uds > Ugs - U_T, then the switch closes. D-S appears as a voltage-controlled current source, id = K(Ugs - U_T)^2, known as the switch-current-source model.</p>
   </div>
   <hr />
@@ -297,9 +297,9 @@ U_{DS}/V & I_{DS}/A \\
   <p>$$U_{GS}=2V$$</p>
   <p>$$U_{GS}=0V$$</p>
   <p>$$U_{DS}/V$$</p>
-  <p>When \(U_{GS}=U_{IN}\), when \(0 < U_{IN} < U_{T}\), ① \(I_{DS}=0\), D-S does not conduct.</p>
+  <p>When \(U_{GS}=U_{IN}\), when \(0 &lt; U_{IN} &lt; U_{T}\), ① \(I_{DS}=0\), D-S does not conduct.</p>
   <p>When \(U_{GS}=U_{IN}\) and \(U_{IN}=0\), \(I_{DS}=0\), D-S does not conduct.</p>
-  <p>When \(U_{IN} > U_{T}\), when \(U_{IN} > 0\), ② then \(U_{DS} < U_{IN}\) when D-S is a resistor.</p>
+  <p>When \(U_{IN} > U_{T}\), when \(U_{IN} > 0\), ② then \(U_{DS} &lt; U_{IN}\) when D-S is a resistor.</p>
   <p>Resistance is \(R_{DS} = \frac{U_{DS}}{I_{DS}} = \frac{U_{IN} - U_{T}}{\frac{K}{2}(U_{IN} - U_{T})^2} = \frac{2}{K(U_{IN} - U_{T})} = \frac{2}{K} \cdot \frac{1}{U_{IN} - U_{T}}\)</p>
   <p>③ When \(U_{DS} > U_{IN}\), D-S is a voltage-controlled current source.</p>
   <p>$$I_{DS} = \frac{K}{2} \cdot (U_{IN} - U_{T})^2$$</p>
@@ -362,7 +362,7 @@ $$
 \end{aligned}
 $$</h3>
   <p>Since R1 and Rf are in the kΩ range, A is in the range of 10^5 to 10^8, so uo is approximately -Rf/R1 and independent of A.</p>
-  <p>1) Since -U_sat < uo < U_sat, -U_sat < uo/R1 < U_sat.
+  <p>1) Since -U_sat &lt; uo &lt; U_sat, -U_sat &lt; uo/R1 &lt; U_sat.
 The op-amp input voltage requirements are much lower than without feedback.</p>
   <p>2) Input voltage u_i and output voltage u_o are in the same order of magnitude (same).</p>
   <p>3) A is temperature-independent and needs to be sufficiently large.</p>
@@ -411,7 +411,7 @@ $$</p>
   <p>$$ u_{1} = u_{2} $$</p>
   <p>8) Voltage Comparator (No Feedback)</p>
   <p>$$ u_{o} > u_{ref} \text{, then output } -u_{in} $$</p>
-  <p>$$ u_{o} < u_{ref} \text{, then output } u_{sat} $$</p>
+  <p>$$ u_{o} &lt; u_{ref} \text{, then output } u_{sat} $$</p>
 
   <div class="figure"><img src="images/page_12_diag_1.png" class="diagram" alt="Page 12 Fallback Diagram" /></div>
 
@@ -436,7 +436,7 @@ $$</p>
   <p>Property ②: Since there is no \( u_+ = u_- \in [-U_{sat}, +U_{sat}] \) relationship, the virtual short circuit no longer holds.</p>
   <p>Property ③: \( A \to \infty \)</p>
   <h3>1. Feedback Comparator</h3>
-  <p>Assume a noise is generated. The operational amplifier's output becomes \( +U_{sat} \). According to the virtual short circuit, \( u_+ = \frac{R_1}{R_1 + R_2} U_{sat} \). When \( u_i < \frac{R_1}{R_1 + R_2} U_{sat} \), the operational amplifier's output is \( U_{sat} \). When \( u_i \) increases to exceed \( \frac{R_1}{R_1 + R_2} U_{sat} \), due to the positive feedback, the output becomes \( -U_{sat} \). According to the virtual short circuit, \( u_+ = -\frac{R_2}{R_1 + R_2} U_{sat} \). Once \( u_i \) decreases to below \( -\frac{R_2}{R_1 + R_2} U_{sat} \), the output reverts to \( -U_{sat} \).</p>
+  <p>Assume a noise is generated. The operational amplifier's output becomes \( +U_{sat} \). According to the virtual short circuit, \( u_+ = \frac{R_1}{R_1 + R_2} U_{sat} \). When \( u_i &lt; \frac{R_1}{R_1 + R_2} U_{sat} \), the operational amplifier's output is \( U_{sat} \). When \( u_i \) increases to exceed \( \frac{R_1}{R_1 + R_2} U_{sat} \), due to the positive feedback, the output becomes \( -U_{sat} \). According to the virtual short circuit, \( u_+ = -\frac{R_2}{R_1 + R_2} U_{sat} \). Once \( u_i \) decreases to below \( -\frac{R_2}{R_1 + R_2} U_{sat} \), the output reverts to \( -U_{sat} \).</p>
   <p>The feedback comparator increases to \( \frac{R_1}{R_1 + R_2} U_{sat} \) or decreases to \( -\frac{R_2}{R_1 + R_2} U_{sat} \). The output changes. This characteristic can be used in signal detection to some extent (within the feedback width) to eliminate noise interference.</p>
   <h3>2. Pulse Sequence Generator</h3>
   <p>Assume a small disturbance causes the output voltage \( u_o = -U_{sat} \). When \( u_+ = -0.5 U_{sat} \), the capacitor starts charging. The voltage across the capacitor \( u_C \) is given by:
@@ -507,7 +507,7 @@ I_2
 $$</p>
   <p>Given that \(U_2 = -R_2 I_2\), we find:</p>
   <p>$$
-R_1 = \frac{U_1}{I_1} = -\frac{R_1}{R_2} R < 0
+R_1 = \frac{U_1}{I_1} = -\frac{R_1}{R_2} R &lt; 0
 $$</p>
   <p>---</p>
   <h3>Bipolar Junction Transistor (BJT) Circuit Symbols and Small-Signal Circuit Model</h3>
@@ -934,28 +934,28 @@ i = I_s (e^{\frac{u}{nV}} - 1)
   <p>1. **Model 1.**
    \[
    \begin{cases}
-   i = 0, u < U_{sd} \\
+   i = 0, u &lt; U_{sd} \\
    u = U_{sd} + iR, i > 0.
    \end{cases}
    \]</p>
   <p>2. **Model 2. (External resistance >> diode resistance).**
    \[
    \begin{cases}
-   i = 0, u < U_{sd} \\
+   i = 0, u &lt; U_{sd} \\
    u = U_{sd}, i > 0.
    \end{cases}
    \]</p>
   <p>3. **Model 3. (U_{sd} is very small).**
    \[
    \begin{cases}
-   i = 0, u < 0 \\
+   i = 0, u &lt; 0 \\
    u = R_i i, i > 0.
    \end{cases}
    \]</p>
   <p>4. **Model 4. (Diode resistance and U_{sd} are very small).**
    \[
    \begin{cases}
-   i = 0, u < 0 \\
+   i = 0, u &lt; 0 \\
    u = 0, i > 0.
    \end{cases}
    \]</p>
@@ -1017,7 +1017,7 @@ $$u_{n2} \leq u$$</p>
 $$-I_{Z_{\text{min}}}$$
 $$+U_{Z}$$
 $$-I_{Z_{\text{max}}}$$</p>
-  <p>Do not allow reverse current in a certain range ($I_{Z_{\text{min}}} < |I| < I_{Z_{\text{max}}}$), the terminal voltage will always be at $U = -U_{Z}$.</p>
+  <p>Do not allow reverse current in a certain range ($I_{Z_{\text{min}}} &lt; |I| &lt; I_{Z_{\text{max}}}$), the terminal voltage will always be at $U = -U_{Z}$.</p>
   <p>5. Utilize non-linear resistance to produce new frequency components. Requires complex mathematical calculations.</p>
   <p>6. Use MOSFET to form an amplifier and gate circuit.</p>
   <p>2. Simplify MOSFET circuit model:
@@ -1026,8 +1026,8 @@ $$i_{DS} = \frac{1}{2}U_{DS}^{2}$$</p>
 $$S$$
 $$U_{T}, K$$</p>
   <p>$$U_{DS}$$</p>
-  <p>When $U_{GS} < U_{T}$, $i_{DS} = 0$, it is disconnected.
-When $U_{GS} > U_{T}$, it is conducting. At this point, $U_{DS} < U_{GS} - U_{T}$, D-S is a resistor. $R$ is constant.
+  <p>When $U_{GS} &lt; U_{T}$, $i_{DS} = 0$, it is disconnected.
+When $U_{GS} > U_{T}$, it is conducting. At this point, $U_{DS} &lt; U_{GS} - U_{T}$, D-S is a resistor. $R$ is constant.
 When $U_{DS} > U_{GS} - U_{T}$, D-S is a voltage-controlled current source:
 $$i_{DS} = \frac{1}{2}K(U_{GS} - U_{T})^{2}$$</p>
   <p>$$R = \frac{U_{DS}}{i_{DS}} = \frac{U_{GS} - U_{T}}{\frac{1}{2}K(U_{GS} - U_{T})^{2}} = \frac{2}{K} \cdot \frac{1}{U_{GS} - U_{T}} = \frac{2}{K} \cdot \frac{1}{U_{DS}}$$</p>
@@ -1141,7 +1141,7 @@ The following is the theory of second-order constant coefficient linear differen
   <p>$$u = te^{-\alpha t}$$</p>
   <p>The general solution is:</p>
   <p>$$u = (C_1 + C_2t)e^{-\alpha t}$$</p>
-  <p>When Δ < 0, there are two conjugate complex roots -α ± j√(ω_0^2 - α^2). The general solution is:</p>
+  <p>When Δ &lt; 0, there are two conjugate complex roots -α ± j√(ω_0^2 - α^2). The general solution is:</p>
   <p>$$u = C_1e^{-\alpha t}e^{j\sqrt{\omega_0^2 - \alpha^2}t} + C_2e^{-\alpha t}e^{-j\sqrt{\omega_0^2 - \alpha^2}t}$$</p>
   <p>$$= e^{-\alpha t}(C_1\cos(\sqrt{\omega_0^2 - \alpha^2}t) + C_2\sin(\sqrt{\omega_0^2 - \alpha^2}t))$$</p>
   <p>$$= (C_1\cos(\sqrt{\omega_0^2 - \alpha^2}t) + C_2\sin(\sqrt{\omega_0^2 - \alpha^2}t))$$</p>
@@ -1192,7 +1192,7 @@ Zero state can be obtained by decomposing any excitation into a linear combinati
   <p>Delay: δ(t - t_0) = 0 (t ≠ t_0), ∫_0^∞ δ(t - t_0)dt = 1.</p>
   <p>And kδ(t - t_0) represents a unit impulse function at t_0 with strength k.</p>
   <p>Properties:
-(1) ∫_0^t δ(τ - t_0)dτ = { 0 if t < t_0, 1 if t > t_0. }
+(1) ∫_0^t δ(τ - t_0)dτ = { 0 if t &lt; t_0, 1 if t > t_0. }
 Thus, d/dt δ(t - t_0) = δ(t - t_0).</p>
   <p>(2) Linearity: f(t) * δ(t - t_0) = f(t_0) * δ(t - t_0).
 ∫_0^∞ f(t) * δ(t - t_0)dt = f(t_0) * ∫_0^∞ δ(t - t_0)dt = f(t_0).</p>
@@ -1241,7 +1241,7 @@ $$\dot{\overline{X}} = A\overline{X} + B\overline{V}$$
 &\sin(\omega t + \varphi) = I_m e^{j(\omega t + \varphi)} \\
 &\therefore i = I_m \sin(\omega t + \varphi) = I_m I_m e^{j(\omega t + \varphi)} = I_m [I_m e^{j(\omega t + \varphi)}] \\
 &= I_m [I_m e^{j\varphi} e^{j\omega t}] \\
-&\therefore i = I e^{j\varphi} \quad \text{and} \quad I < \varphi. \\
+&\therefore i = I e^{j\varphi} \quad \text{and} \quad I &lt; \varphi. \\
 &\therefore i = I_m [I e^{j\omega t}].
 \end{aligned}
 \]</p>
@@ -1260,11 +1260,11 @@ $$\dot{\overline{X}} = A\overline{X} + B\overline{V}$$
    - **Addition and Subtraction:** Follows the rules of complex number operations.
    - **Multiplication:** The product of two complex numbers in polar form is the product of their magnitudes and the sum of their phases.
    - **Division:** The quotient of two complex numbers in polar form is the quotient of their magnitudes and the difference of their phases.
-   - **Multiplication Example:** $z_1 \cdot z_2 = z_1 < \phi_1 \cdot z_2 < \phi_2 = z_1 z_2 < (\phi_1 + \phi_2)$.
-   - **Division Example:** $z_1 / z_2 = z_1 < \phi_1 / z_2 < \phi_2 = z_1 / z_2 < (\phi_1 - \phi_2)$.
+   - **Multiplication Example:** $z_1 \cdot z_2 = z_1 &lt; \phi_1 \cdot z_2 &lt; \phi_2 = z_1 z_2 &lt; (\phi_1 + \phi_2)$.
+   - **Division Example:** $z_1 / z_2 = z_1 &lt; \phi_1 / z_2 &lt; \phi_2 = z_1 / z_2 &lt; (\phi_1 - \phi_2)$.
    - **Multiplication Formula:** $z_1 \cdot z_2 = (z_1 \cos \phi_1 + j z_1 \sin \phi_1) \cdot (z_2 \cos \phi_2 + j z_2 \sin \phi_2)$.
    - **Division Formula:** $z_1 / z_2 = z_1 / z_2 \cdot (\cos \phi_1 + j \sin \phi_1) \cdot (\cos \phi_2 - j \sin \phi_2) / 1$.
-   - **Special Cases:** $j \cdot z < \phi = 1 \cdot z < \phi = z < (\phi + 90^\circ)$, $-j \cdot z < \phi = 1 \cdot z < \phi = z < (\phi - 90^\circ)$, $-1 < \phi = 1 \cdot z < \phi = z < (\phi + 180^\circ)$.</p>
+   - **Special Cases:** $j \cdot z &lt; \phi = 1 \cdot z &lt; \phi = z &lt; (\phi + 90^\circ)$, $-j \cdot z &lt; \phi = 1 \cdot z &lt; \phi = z &lt; (\phi - 90^\circ)$, $-1 &lt; \phi = 1 \cdot z &lt; \phi = z &lt; (\phi + 180^\circ)$.</p>
   <p>2. **Derivative:**
    - The derivative of a complex function is the imaginary part of the derivative of the complex function.
    - $\frac{d z}{dt} = \frac{d}{dt} \text{Im}[\sqrt{2} i e^{jwt}] = \text{Im}[\frac{d}{dt} (\sqrt{2} i e^{jwt})] = \text{Im}[\sqrt{2} j \omega i e^{jwt}]$.
@@ -1339,7 +1339,7 @@ $$ \Delta \text{measured voltage effective value, } \varphi = \varphi_u - \varph
   <p>When \( R \) is constant, \( \phi \in [-\frac{\pi}{2}, \frac{\pi}{2}] \).</p>
   <p>\begin{cases}
 \text{Inductive: } \phi > 0, \text{ lagging power factor} \\
-\text{Capacitive: } \phi < 0, \text{ leading power factor}
+\text{Capacitive: } \phi &lt; 0, \text{ leading power factor}
 \end{cases}</p>
   <p>In practical electrical equipment, many are inductive loads. To improve the power factor, capacitors are connected in parallel to the inductive load to increase the overall power factor and improve power utilization.</p>
   <p>\[
@@ -1615,7 +1615,7 @@ Y = G + j(ωC - 1/ωL), H(ω) = Ic / Is = 1 / (G + jωC + 1/jωL) = jωL / (1 - 
   <p>When ω₀ = √(1/LC), |Y| is minimum, |H(ω)| is maximum, φ(ω) is zero, Us is in phase.
 Ic(ω₀) = Is / G, Ic(∞) = Is</p>
   <h3># Parallel Resonance:
-When Z → ∞; series resonance when Z → 0. So the parallel resonance part can be considered as an open circuit, while the series resonance part is a short circuit. And the series resonance frequency is lower than the parallel resonance frequency (2πf₀ < 2πf₀).</h3>
+When Z → ∞; series resonance when Z → 0. So the parallel resonance part can be considered as an open circuit, while the series resonance part is a short circuit. And the series resonance frequency is lower than the parallel resonance frequency (2πf₀ &lt; 2πf₀).</h3>
   <h3># Quality Factor:
 1) The amplification factor of the output power during resonance.
 2) The circuit's corresponding damping coefficient α = ω₀ / 2Q.
@@ -1674,7 +1674,7 @@ When Z → ∞; series resonance when Z → 0. So the parallel resonance part ca
   <p>$$|H(\omega)| = \frac{1}{\sqrt{1 + \left(\frac{\omega R}{L}\right)^2}}$$</p>
   <p>When |H(ω)| = $\frac{\sqrt{2}}{2}$, ωL = $\frac{R}{L}$.</p>
   <p>4. Band-pass filter, band-reject filter.</p>
-  <p>The cutoff frequency of the high-pass filter is less than the cutoff frequency of the low-pass filter, i.e., $\frac{1}{RC_1} < \frac{1}{RC_2}$ is the passband, and $\frac{1}{RC_1} > \frac{1}{RC_2}$ is the stopband.</p>
+  <p>The cutoff frequency of the high-pass filter is less than the cutoff frequency of the low-pass filter, i.e., $\frac{1}{RC_1} &lt; \frac{1}{RC_2}$ is the passband, and $\frac{1}{RC_1} > \frac{1}{RC_2}$ is the stopband.</p>
   <p>$$H(\omega) = \frac{U_C}{U_S} = \frac{U_C}{U_S} \times \frac{U_S}{U_I} = \frac{j\omega C_2 R_2}{1 + j\omega C_1 R_2} \times \frac{1}{1 + j\omega C_1 R_1} = \frac{j\omega C_2 R_2}{1 - \omega^2 R_2 R_1 C_1 C_2 + j\omega (C_1 R_1 + C_2 R_2)}$$</p>
 
   <div class="figure"><img src="images/page_45_diag_2.png" class="diagram" alt="Page 45 Fallback Diagram" /></div>
@@ -1848,7 +1848,7 @@ For intrinsic semiconductors, as temperature increases, mobility decreases, carr
   
   <div class="page" id="page-52">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 52</div>
-  <p>The minority carriers (electrons) in the P region diffuse toward the N region. Due to the concentration difference, the diffusion motion and the drift motion caused by the internal electric field reach a dynamic equilibrium, resulting in zero net current and zero net charge in the space charge region. The built-in electric field E is shown in the figure. The figure shows the low resistance region, high resistance region, low resistance region, potential barrier, and depletion layer. The depletion layer is also referred to as the depletion region. The contact potential difference is given by Vφ = kT/q * ln(NA/ND). The temperature voltage quantity is Vt = kT/q ≈ 26mV (at 300K). Vφ has a negative temperature coefficient. The potential barrier width is W0 = Wn + Wp = √(2ε/ε) * Vφ * (NA + ND) / (NA * ND) = Wn / Wp = NA / ND. W0 has a negative temperature coefficient. From the above two formulas, we get: {Wn = NA * √(2ε/ε) * Vφ / (NA * ND * (NA + ND))} {Wp = ND * √(2ε/ε) * Vφ / (NA * ND * (NA + ND))} The negative temperature coefficient is: {Q- = -qSWpNA} {Q+ = qSWnND = qSWpNA} The PN junction: Wn << Wp (ND >> NA) The P+ N junction: Wn >> Wp (ND << NA)</p>
+  <p>The minority carriers (electrons) in the P region diffuse toward the N region. Due to the concentration difference, the diffusion motion and the drift motion caused by the internal electric field reach a dynamic equilibrium, resulting in zero net current and zero net charge in the space charge region. The built-in electric field E is shown in the figure. The figure shows the low resistance region, high resistance region, low resistance region, potential barrier, and depletion layer. The depletion layer is also referred to as the depletion region. The contact potential difference is given by Vφ = kT/q * ln(NA/ND). The temperature voltage quantity is Vt = kT/q ≈ 26mV (at 300K). Vφ has a negative temperature coefficient. The potential barrier width is W0 = Wn + Wp = √(2ε/ε) * Vφ * (NA + ND) / (NA * ND) = Wn / Wp = NA / ND. W0 has a negative temperature coefficient. From the above two formulas, we get: {Wn = NA * √(2ε/ε) * Vφ / (NA * ND * (NA + ND))} {Wp = ND * √(2ε/ε) * Vφ / (NA * ND * (NA + ND))} The negative temperature coefficient is: {Q- = -qSWpNA} {Q+ = qSWnND = qSWpNA} The PN junction: Wn &lt;&lt; Wp (ND >> NA) The P+ N junction: Wn >> Wp (ND &lt;&lt; NA)</p>
   </div>
   <hr />
 
@@ -1870,7 +1870,7 @@ For intrinsic semiconductors, as temperature increases, mobility decreases, carr
   <p>∴ PN junction voltage remains constant, but as temperature increases, the forward current increases. The I-V characteristic shifts to the right. The I-V characteristic shifts downward (I_s increases).</p>
   <p>△ PN junction reverse breakdown characteristics.</p>
   <p>Reverse breakdown voltage V(br) is a limiting condition for PN junction reverse operation. In the breakdown region, the reverse current changes greatly, while the voltage changes little. This characteristic can be used to make a Zener diode.</p>
-  <p>1. Zener breakdown (<6V) (high impurity concentration, narrow space charge region).</p>
+  <p>1. Zener breakdown (&lt;6V) (high impurity concentration, narrow space charge region).</p>
   <p>Reverse bias voltage increases → valence electrons are ionized, covalent bonds are broken → space charge region produces a large number of electron-hole pairs → reverse current increases → field-induced breakdown.</p>
   <p>Temperature increases → valence electrons more easily break covalent bonds; W0 decreases → Zener breakdown decreases.</p>
   <p>2. Avalanche breakdown (>6V) (low impurity concentration, wide space charge region).</p>
@@ -1963,7 +1963,7 @@ $$\begin{aligned}
   <p>Delta Bipolar Transistor Applications:
 1. Rectifier Circuit
 2. Voltage Stabilization Circuit:
-$$I_{Z_{\min}} < I_Z < I_{Z_{\max}}; V_0 = V_Z; r_z = \frac{\Delta V}{\Delta I}$$
+$$I_{Z_{\min}} &lt; I_Z &lt; I_{Z_{\max}}; V_0 = V_Z; r_z = \frac{\Delta V}{\Delta I}$$
 3. Clamping Circuit:
 $$\begin{aligned}
 &\text{DC Analysis: } I_{DQ} \approx \frac{V_B - V_{BE}}{R + r_D} \\
@@ -2012,8 +2012,8 @@ Base - Emitter</p>
 Emission region doping concentration much higher than B and C regions</p>
   <p>VEB as forward bias on the emitter junction
 VCC as reverse bias on the base region</p>
-  <p>PEO << NBO. PEO << PCO (PEO * NBO = N^2)</p>
-  <p>1) Forward bias on the emitter junction, electrons enter the base region, forming IEN. Holes enter the emitter region, forming IEP. Due to PEO << NBO, NBO >> PBO; IEN >> IEP.
+  <p>PEO &lt;&lt; NBO. PEO &lt;&lt; PCO (PEO * NBO = N^2)</p>
+  <p>1) Forward bias on the emitter junction, electrons enter the base region, forming IEN. Holes enter the emitter region, forming IEP. Due to PEO &lt;&lt; NBO, NBO >> PBO; IEN >> IEP.
 IE = IEN + IEP.</p>
   <p>2) Due to the low doping concentration in the base region, electrons (IEN) in the diffusion process recombine with holes in small quantities. Most reach the collector junction Jc boundary, pulled back by the collector's reverse electric field towards the collector region.</p>
 
@@ -2142,7 +2142,7 @@ $$ I_E = \frac{I_{s}}{\alpha_F} (e^{\frac{V_{BE}}{V_T}} - 1) - I_{s} (e^{\frac{V
 $$ I_C = I_{s} (e^{\frac{V_{BE}}{V_T}} - 1) - \frac{I_{cs}}{\alpha_R} (e^{\frac{V_{CE}}{V_T}} - 1) = I_{cc} - \frac{I_{EE}}{\alpha_R} = I_{cc} - I_{EE} + I_{EE} - \frac{I_{EE}}{\alpha_R} = -\frac{I_{EE}}{\beta_R} + I_{cc} $$
 The equivalent circuit includes three elements and three parameters $I_{s}$, $\beta_F$, $\beta_R$, which is the most common model.</p>
   <p>4) According to Ebers-Moll's model, re-analyze the four working modes of the transistor.
-1) Amplification state (forward bias: $V_{BE} > 0$; reverse bias: $V_{BC} < 0$).
+1) Amplification state (forward bias: $V_{BE} > 0$; reverse bias: $V_{BC} &lt; 0$).
 $$ \therefore |V_{BC}| >> V_T \quad (\text{I}_{cs} \to 0, e^{\frac{V_{BC}}{V_T}} - 1 \to -1) $$
 $$ I_C \approx \alpha_F I_E + (1 - \alpha_F \alpha_F) I_{cs} \approx \alpha_F I_E $$
 $$ I_B = I_E - I_C \approx (1 - \alpha_F) I_{Es} (e^{\frac{V_{BE}}{V_T}} - 1) $$</p>
@@ -2153,7 +2153,7 @@ $$ I_B = I_E - I_C \approx (1 - \alpha_F) I_{Es} (e^{\frac{V_{BE}}{V_T}} - 1) $$
   <div class="page" id="page-63">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 63</div>
   <p>The note discusses the behavior of a transistor in different operating states. It starts by explaining the relationship between collector current (Ic), base current (Ib), and emitter current (Ie) under normal operating conditions. It notes that as the base-emitter voltage (VBE) increases, Ie, Ib, and Ic all increase. However, when VBE reaches a certain value, Ie, Ib, and Ic follow an exponential pattern of change.</p>
-  <p>2) Cut-off State (JE reverse biased: VBE < 0; JC reverse biased: VBC < 0):
+  <p>2) Cut-off State (JE reverse biased: VBE &lt; 0; JC reverse biased: VBC &lt; 0):
 - Since |VBC| >> Vt and |VBE| >> Vt,
 - IE ≈ -Ies + αF Ics
 - IC ≈ -αF Ies + Ics
@@ -2163,7 +2163,7 @@ $$ I_B = I_E - I_C \approx (1 - \alpha_F) I_{Es} (e^{\frac{V_{BE}}{V_T}} - 1) $$
 - From (1) and (2), it is known that VBC makes IB and IC smaller, while VBE makes IE and IC larger.
 - Therefore, under the same VBE, the saturation state's collector and base currents are smaller than in the amplification state.
 - Since both JE and JC are in the forward biased state, they are in a low resistance state, and CE is nearly short-circuited.</p>
-  <p>4) Reverse State (JE reverse biased: VBE < 0; JC forward biased: VBC > 0):
+  <p>4) Reverse State (JE reverse biased: VBE &lt; 0; JC forward biased: VBC > 0):
 - IE ≈ αF IC - (1 - αF) Ies = αF IC - Ies.
 - Due to αF being very small, IC's control over IE is weak.</p>
   <p>The note also mentions the transient model of a transistor and its non-linear characteristics.</p>
@@ -2184,7 +2184,7 @@ $$\because V_{CE} = 0 \text{ corresponds to the lowest point on the curve}$$
 $$\text{When } V_{CE} > 1V \text{, } I_B \text{ decreases as } V_{CE} \text{ increases, the characteristic curve shifts to the right.}$$
 $$\text{Because } V_{CE} \uparrow, W_B \downarrow \text{ so } I_B \downarrow. (\text{Base region becomes narrower, base resistance decreases, and the base current increases.})$$
 $$\text{This is the base width modulation effect.}$$
-$$\text{When } V_{BE} < 0 \text{, the base current is very small. When } |V_{CE}| \text{ increases to a certain extent, the base region becomes very narrow, and the base current increases.}$$</p>
+$$\text{When } V_{BE} &lt; 0 \text{, the base current is very small. When } |V_{CE}| \text{ increases to a certain extent, the base region becomes very narrow, and the base current increases.}$$</p>
   <p>2) Output Characteristics Curve
 $$i_C = f(V_{CE}) \mid V_{BE} = const$$</p>
   </div>
@@ -2224,7 +2224,7 @@ $$i_C = f(V_{CE}) \mid V_{BE} = const$$</p>
 - $i_{C} = \beta i_{B} + (\beta + 1) I_{CBO}$.
 - When $i_{E} = 0$, $i_{C} = I_{CBO} = -i_{B}$. This is the cutoff region. In engineering, it is often approximated as $i_{B} = 0$.
 - Below this region is the cutoff region. At this point, $I_{CBO}(\beta + \beta) = I_{C}$ (穿透电流).
-- Saturation region, $i_{C}$ remains constant. As $U_{CE}$ decreases, $i_{C}$ decreases rapidly. At this point, $i_{C} < \beta i_{B}$.
+- Saturation region, $i_{C}$ remains constant. As $U_{CE}$ decreases, $i_{C}$ decreases rapidly. At this point, $i_{C} &lt; \beta i_{B}$.
 - The reverse breakdown voltage $U_{BECBO}$ is the voltage at which the base is open and the collector and emitter are reverse biased.</p>
   <p>6) Temperature Impact on Transistor Characteristics</p>
   <p>For a PN junction, $I = I_{s}(e^{qU_{B}/kT} - 1)$. As temperature increases, $V_{T}$ increases ($V_{T} = \frac{kT}{q}$) and $I_{s}$ also increases. $I_{s} \approx 2.2^{T/10}$.
@@ -2295,7 +2295,7 @@ $$</p>
   <p>△ Collector maximum allowable power dissipation Pcm.
 $$Pc \propto Ic \cdot Ic$$
 In the amplification state, Vce is mostly dropped on the collector. The collector mainly dissipates power.
-$$\therefore CE mode, ensure Ic < Icm, Vce < V(BR)CEO, Pc < Pcm$$</p>
+$$\therefore CE mode, ensure Ic &lt; Icm, Vce &lt; V(BR)CEO, Pc &lt; Pcm$$</p>
   <p>△ Transistor application.
 When working in the amplification region, it has a positive control effect, equivalent to a controlled current source.
 When working in the saturation region and cutoff region, it has a switching characteristic, equivalent to a controlled switch.</p>
@@ -2508,7 +2508,7 @@ $$V_{cc</p>
 - Saturation: ic = (Vcc - Vce(sat)) / Rc ≈ Vcc / Rc
 - If ignoring saturation voltage, Vce(sat), Vo ≈ 0</p>
   <p>The note concludes with a summary of the transistor's operating state judgment method:
-- Cut-off: V1 < Vth
+- Cut-off: V1 &lt; Vth
 - Saturation/Amplification: When the transistor is in saturation, Vcb = 0, Vce = Vbe
 - In the saturation region, ic ≈ β ib, assuming ib = ibs, then ic = ibs = (Vcc - Vbe) / Rc.</p>
   </div>
@@ -2520,7 +2520,7 @@ $$V_{cc</p>
   <p>No.
 Date</p>
   <p>When \( i_B > I_{BS} \), it works in the saturation region (as shown in the figure), \( i_C = \frac{V_{CC} - V_{CE(sat)}}{R_C} \).</p>
-  <p>When \( 0 < i_B < I_{BS} \), it works in the amplification region (as shown in the figure), \( i_C = \beta i_B \).</p>
+  <p>When \( 0 &lt; i_B &lt; I_{BS} \), it works in the amplification region (as shown in the figure), \( i_C = \beta i_B \).</p>
   <p>\[
 i_C \quad \text{vs} \quad V_{CE}
 \]</p>
@@ -2613,9 +2613,9 @@ p_{B0} = p_{N0} = n^2 / N_E, \quad n_{B0} = n_{P0} = p^2 / N_B, \quad p_{C0} = p
   <p>Mode | Emitter-Base | Collector-Base | VBE | IB | VCE (VCE = VBE + VCB) | IC | IE
 -----|-------------|--------------|-----|----|-----------------------|-----|-----
 Active | Forward | Reverse | ~0.6V | >0 | >VBE | IB * β | IE / α
-Saturated | Forward | Forward | >0.7 | >IC/β | <VBE (VCE small no 2) | Controlled by circuit (not IC/β) | Controlled by circuit (not IE/α)
-Cutoff | Reverse | Reverse | <0 | <0 | Controlled by circuit | ~0 | ~0
-Inverted | Reverse | Forward | <0 | Not Normally Used. | Not Normally Used. | Not Normally Used. | Not Normally Used.</p>
+Saturated | Forward | Forward | >0.7 | >IC/β | &lt;VBE (VCE small no 2) | Controlled by circuit (not IC/β) | Controlled by circuit (not IE/α)
+Cutoff | Reverse | Reverse | &lt;0 | &lt;0 | Controlled by circuit | ~0 | ~0
+Inverted | Reverse | Forward | &lt;0 | Not Normally Used. | Not Normally Used. | Not Normally Used. | Not Normally Used.</p>
   <p>△共射极输入特性: (VCE = const)
 IB = IC - IC = qS * DE/LE * PEO (e^(VBE/VT) - 1) + qS * DC/LE * PEO (e^(VBE/VT) - 1)
 = qS [DE/LE * PEO (e^(VBE/VT) - 1) + DC/LE * PEO (e^(VBE/VT) - 1)]</p>
@@ -2672,7 +2672,7 @@ S - Source</p>
   <div class="page" id="page-75">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 75</div>
   <p>The drain-source voltage \(V_{DS}\) equals the gate-source voltage \(V_{GS}\) minus the threshold voltage \(V_{GS(\alpha)}\). When \(V_{DS} = V_{GS(\alpha)}\), the channel at the drain end just disappears, forming a pinch-off.</p>
-  <p>When \(V_{DS} > V_{GS} - V_{GS(\alpha)}\), i.e., \(V_{DS} < V_{GS(\alpha)}\), the pinch-off point extends towards the source, forming a pinched-off region (the depletion layer). The voltage between the pinch-off point and the source is \(V_{GS(\alpha)}\), and the voltage between the pinch-off point and the gate is \(V_{GS} - V_{GS(\alpha)}\). The rest of the \(V_{DS} - (V_{GS} - V_{GS(\alpha)})\) voltage drops on the pinched-off region, forming a strong electric field, which maintains the pinch-off after formation. The pinch-off point shifts to the left as \(V_{GS}\) increases, but the voltage between the pinch-off point and the source \(V_{GS} - V_{GS(\alpha)}\) remains constant. The channel length changes little, and the channel resistance changes little.</p>
+  <p>When \(V_{DS} > V_{GS} - V_{GS(\alpha)}\), i.e., \(V_{DS} &lt; V_{GS(\alpha)}\), the pinch-off point extends towards the source, forming a pinched-off region (the depletion layer). The voltage between the pinch-off point and the source is \(V_{GS(\alpha)}\), and the voltage between the pinch-off point and the gate is \(V_{GS} - V_{GS(\alpha)}\). The rest of the \(V_{DS} - (V_{GS} - V_{GS(\alpha)})\) voltage drops on the pinched-off region, forming a strong electric field, which maintains the pinch-off after formation. The pinch-off point shifts to the left as \(V_{GS}\) increases, but the voltage between the pinch-off point and the source \(V_{GS} - V_{GS(\alpha)}\) remains constant. The channel length changes little, and the channel resistance changes little.</p>
   <p>This means that after \(V_{DS} > V_{GS} - V_{GS(\alpha)}\), \(V_{GS}\) remains constant, and \(I_{D}\) increases with the increase of \(V_{DS}\). Near the pinch-off point, \(I_{D}\) is only related to \(V_{GS}\). The thicker the depletion layer, the smaller the channel resistance, and the larger the \(I_{D}\).</p>
   <p>The output characteristic curve shows the relationship between \(I_{D}\) and \(V_{DS}\) in the variable resistance region. When \(V_{GS} > V_{GS(\alpha)}\), the pinch-off point extends towards the source, forming a pinched-off region. The voltage between the pinch-off point and the source is \(V_{GS(\alpha)}\), and the voltage between the pinch-off point and the gate is \(V_{GS} - V_{GS(\alpha)}\).</p>
   <p>In the variable resistance region, \(I_{D} = \frac{k_{p}}{2} \frac{W}{L} \left[ 2 \left( V_{GS} - V_{GS(\alpha)} \right) V_{DS} - V_{DS}^{2} \right]\), where \(k_{p} = \mu_{n} C_{ox}\). \(\mu_{n}\) is the electron mobility in the channel, and \(C_{ox}\) is the oxide layer capacitance per unit area. \(W\) is the channel width, and \(L\) is the channel length.</p>
@@ -2705,8 +2705,8 @@ S - Source</p>
   <p>G and B are equivalent to a capacitor. When \( V_{BS} \) is constant, the thicker the depletion region in B, the more negative charges there are in the space charge region. This reduces the number of electrons in the channel, increasing the channel resistance and decreasing the current. Therefore, when the back gate is biased negatively, \( V_{BS} > V_{BS(off)} \).</p>
 <div class="figure"><img src="images/page_77_diag_1.png" class="diagram" alt="Page 77 Diagram 1" /></div>
   <p>The back gate is connected to the lowest voltage in the circuit. The back gate and source have a negative voltage \( V_{BS} \).</p>
-  <p>1. Cutoff region: \( V_{BS} < V_{BS(off)} \), \( I_D = 0 \).</p>
-  <p>2. Variable resistance region: \( V_{BS} > V_{BS(off)} \), \( 0 < V_{BS} < V_{BS} - V_{BS(off)} \).</p>
+  <p>1. Cutoff region: \( V_{BS} &lt; V_{BS(off)} \), \( I_D = 0 \).</p>
+  <p>2. Variable resistance region: \( V_{BS} > V_{BS(off)} \), \( 0 &lt; V_{BS} &lt; V_{BS} - V_{BS(off)} \).</p>
   <p>\[ I_D = \frac{K}{2} \frac{W}{L} \left[ 2 \left( V_{BS} - V_{BS(off)} \right) V_{BS} - V_{BS}^2 \right] \]</p>
   <p>3. Saturation region: \( V_{BS} > V_{BS(off)} \), \( V_{BS} \geq V_{BS} - V_{BS(off)} \).</p>
   <p>\[ I_D \approx \frac{K}{2} \frac{W}{L} \left[ V_{BS} - V_{BS(off)} \right]^2 \]</p>
@@ -2739,8 +2739,8 @@ S - Source</p>
   <h3># Output Characteristics:
 - \(V_{GS} = 0V\)
 - \(V_{DS} = -V_{GS(off)}\)</h3>
-  <h3># Off-State Region: \(V_{GS} < V_{GS(off)}\), \(0 < V_{DS} < V_{GS} - V_{GS(off)}\)</h3>
-  <h3># On-State Region: \(V_{GS} > V_{GS(off)}\), \(0 < V_{DS} < V_{GS} - V_{GS(off)}\)</h3>
+  <h3># Off-State Region: \(V_{GS} &lt; V_{GS(off)}\), \(0 &lt; V_{DS} &lt; V_{GS} - V_{GS(off)}\)</h3>
+  <h3># On-State Region: \(V_{GS} > V_{GS(off)}\), \(0 &lt; V_{DS} &lt; V_{GS} - V_{GS(off)}\)</h3>
   <h3># Drain Current: \(i_D = \frac{k}{2} \frac{W}{L} [2(V_{GS} - V_{GS(off)})V_{DS} - V_{DS}^2]\) or \(i_D = \frac{k}{2} \frac{W}{L} [2(V_{GS} - V_{GS(off)})V_{DS} - V_{DS}^2]\)</h3>
   <h3># Saturation Region: \(i_D = \frac{k}{2} \frac{W}{L} (V_{GS} - V_{GS(off)})^2 (1 + \frac{V_{DS}}{V_A})\) or \(i_D = \frac{k}{2} \frac{W}{L} (V_{GS} - V_{GS(off)})^2 (1 + \frac{V_{DS}}{V_A})\)</h3>
   </div>
@@ -2752,9 +2752,9 @@ S - Source</p>
   <p>No.</p>
   <p>Date</p>
   <p>When Vgs=0, S and D between the conducting channel is the widest, G and S between the PN junction space charge region is the narrowest. At this time, adding Vgs can make it conduct.</p>
-  <p>When Vgs<0, the two p+ N junction space charge regions widen (mainly expanding towards the N region), the channel becomes wider. The channel resistance increases. When Vgs increases to Vgs(off), the channel is cut off, and the channel resistance is very high. At this time, adding Vgs, I0 is 0.</p>
-  <p>When Vgs<Vgs(off), it is cut off.</p>
-  <p>When Vgs=0 (Vgs(off)<Vgs<0), I0=0.</p>
+  <p>When Vgs&lt;0, the two p+ N junction space charge regions widen (mainly expanding towards the N region), the channel becomes wider. The channel resistance increases. When Vgs increases to Vgs(off), the channel is cut off, and the channel resistance is very high. At this time, adding Vgs, I0 is 0.</p>
+  <p>When Vgs&lt;Vgs(off), it is cut off.</p>
+  <p>When Vgs=0 (Vgs(off)&lt;Vgs&lt;0), I0=0.</p>
   <p>When Vgs>0, a drain current ID is generated, flowing from the drain to the source. The voltage from the source to the drain is high. Therefore, the space charge region near the drain becomes wider, the channel becomes wedge-shaped, and the channel resistance increases.</p>
   <p>When Vgs>Vgs(off), from the pre-cut to the cut-off, the cut-off point moves towards the source.</p>
   <p>The voltage Vbc on the cut-off region is Vgs-(Vgs-Vgs(off)).</p>
@@ -2799,7 +2799,7 @@ $$</p>
 - Output AC signal voltage \( v_o = - g_m R_D V_{Sm} \sin \omega t \)
 - Voltage gain \( A_v = \frac{V_o}{V_S} = - g_m R_D \)</p>
   <h3># 2. FET Switching Circuit</h3>
-  <p>If the input signal \( V_S \) is a large amplitude pulse signal, with low level \( V_{L} < V_{GSQ} \), and high level \( V_{H} \) is sufficiently large, then the MOSFET will operate in the cutoff region and the variable resistance region.</p>
+  <p>If the input signal \( V_S \) is a large amplitude pulse signal, with low level \( V_{L} &lt; V_{GSQ} \), and high level \( V_{H} \) is sufficiently large, then the MOSFET will operate in the cutoff region and the variable resistance region.</p>
   </div>
   <hr />
 
@@ -2889,8 +2889,8 @@ Dp / μp = Dn / μn = kT / q.</p>
   <p>P^+ N junction with forward bias
 P^+ N junction with reverse bias</p>
   <p>Current equation: I = I_s (e^(qV/kt) - 1)</p>
-  <p>V >> V_0 when I ≈ I_s e^(qV/kt); V << -V_0 when I ≈ -I_s</p>
-  <p>Assume V > V_0 when PN junction is conducting; V < V_0 when PN junction is cut off
+  <p>V >> V_0 when I ≈ I_s e^(qV/kt); V &lt;&lt; -V_0 when I ≈ -I_s</p>
+  <p>Assume V > V_0 when PN junction is conducting; V &lt; V_0 when PN junction is cut off
 V_0: 0.6~0.7V; Reverse V_0: 0.2~0.3V</p>
   <p>Temperature characteristics: Forward bias, T increases, V decreases, diffusion increases, forward current increases (as described before)
 Or T increases, V decreases, I_s increases, forward current increases.
@@ -2898,7 +2898,7 @@ Or T increases, V decreases, I_s increases, forward current increases.
   <p>Reverse bias, T increases, minority carrier concentration increases, I_s increases (as described before)
 I - I_0 = log_2 (I / I_0)</p>
   <p>Reverse breakdown characteristics:齐穿, space charge region field strength increases → space charge region atoms' valence electrons are pulled out → field emission breakdown.
-{Doping concentration increases, space charge region W decreases, E increases (reverse voltage < 6V)
+{Doping concentration increases, space charge region W decreases, E increases (reverse voltage &lt; 6V)
 T decreases, space charge region W increases, V(BR) decreases
 Snow avalanche breakdown, space charge region field strength increases → space charge region atoms' valence electrons are pulled out → field emission breakdown.
 {Doping concentration decreases, space charge region W increases, E decreases (reverse voltage > 6V)
@@ -2918,7 +2918,7 @@ T increases, μ_n μ_p decreases, drift velocity decreases, V(BR) increases (rev
   <p>Static resistance: R_D = V_F / I_DQ</p>
   <p>Dynamic resistance: r_d = dV / dI_D = V_F / I_DQ ≈ V_F / I_DQ ≈ 26(mV) / I_DQ(mA) (T = 300K)</p>
   <p>Analysis method: Graphical method (find the intersection of the characteristic curve and the working characteristic line), equivalent circuit method (consider the situation of V_F and I_F), small signal method (find the static resistance at the working point, use dynamic resistance to find the small signal quantity, and remove the DC power supply).</p>
-  <p>Application example: Rectification (unidirectional conductivity), voltage stabilization (using the breakdown voltage V_0 = 6V, the voltage remains constant, I_min < I_2 < I_max).</p>
+  <p>Application example: Rectification (unidirectional conductivity), voltage stabilization (using the breakdown voltage V_0 = 6V, the voltage remains constant, I_min &lt; I_2 &lt; I_max).</p>
   </div>
   <hr />
 
@@ -2975,7 +2975,7 @@ $$</p>
   <p>4. Application Examples</p>
   <p>Amplification (properly set VBB, VEE bias to start in the amplification region. VBE, IB, IC, VCE (V0) waveforms are all composed of DC operating points and small signal components).</p>
   <p>Switching (input low level, V0 x Vcc; input high level, working in the saturation state, V0 = VCE(sat)).</p>
-  <p>Judgment method: IB > IC / β: saturation; IB < IC / β: amplification; IB = 0, VCE = VEE: cutoff.</p>
+  <p>Judgment method: IB > IC / β: saturation; IB &lt; IC / β: amplification; IB = 0, VCE = VEE: cutoff.</p>
   </div>
   <hr />
 
@@ -2986,8 +2986,8 @@ $$</p>
   <p>| Name | N-Channel | P-Channel |
 |------|----------|----------|
 | Circuit Symbol | $G_{n}$ | $G_{p}$ |
-| Variable Region Conditions | $V_{gs} > V_{gs(th)} > 0$ | $V_{gs} > V_{gs(th)}$ | $V_{gs} < V_{gs(th)} < 0$ | $V_{gs} < V_{gs(th)}$ |
-| | $0 < V_{ds} < V_{gs} - V_{ds}$ | $0 < V_{ds} < V_{gs} - V_{ds}$ | $V_{gs} - V_{ds} < V_{ds} < 0$ | $V_{gs} - V_{ds} < V_{ds} < 0$ |
+| Variable Region Conditions | $V_{gs} > V_{gs(th)} > 0$ | $V_{gs} > V_{gs(th)}$ | $V_{gs} &lt; V_{gs(th)} &lt; 0$ | $V_{gs} &lt; V_{gs(th)}$ |
+| | $0 &lt; V_{ds} &lt; V_{gs} - V_{ds}$ | $0 &lt; V_{ds} &lt; V_{gs} - V_{ds}$ | $V_{gs} - V_{ds} &lt; V_{ds} &lt; 0$ | $V_{gs} - V_{ds} &lt; V_{ds} &lt; 0$ |
 | | | | | |
 | | | | | |
 | | | | | |
@@ -3219,12 +3219,12 @@ $$</p>
 |------|----------------|---------------|
 | Circuit Symbol | $$G \rightarrow S$$ | $$G \leftarrow S$$ |
 | **Bias Region** | | |
-| | Bias Condition | $$0 > V_{gs} > V_{gs(off)}$$ | $$0 < V_{gs} < V_{gs(off)}$$ |
-| | | $$V_{gs} - V_{gs(off)} < V_{ds} < 0$$ |
+| | Bias Condition | $$0 > V_{gs} > V_{gs(off)}$$ | $$0 &lt; V_{gs} &lt; V_{gs(off)}$$ |
+| | | $$V_{gs} - V_{gs(off)} &lt; V_{ds} &lt; 0$$ |
 | | Current Equation | $$i_{d} = \frac{k}{2} \frac{W}{L} [2(V_{gs} - V_{gs(off)})V_{ds} - V_{ds}^2]$$ | $$i_{d} = \frac{k}{2} \frac{W}{L} [2(V_{gs} - V_{gs(off)})V_{ds} - V_{ds}^2]$$ |
 | **Saturation Region** | | |
-| | Bias Condition | $$0 > V_{gs} > V_{gs(off)}$$ | $$0 < V_{gs} < V_{gs(off)}$$ |
-| | | $$V_{ds} > V_{gs} - V_{gs(off)} > 0$$ | $$V_{ds} < V_{gs} - V_{gs(off)} < 0$$ |
+| | Bias Condition | $$0 > V_{gs} > V_{gs(off)}$$ | $$0 &lt; V_{gs} &lt; V_{gs(off)}$$ |
+| | | $$V_{ds} > V_{gs} - V_{gs(off)} > 0$$ | $$V_{ds} &lt; V_{gs} - V_{gs(off)} &lt; 0$$ |
 | | Current Equation | $$i_{d} = \frac{k}{2} \frac{W}{L} [V_{gs} - V_{gs(off)}]^2 (1 + \frac{V_{ds}}{V_{A}})$$ | $$i_{d} = \frac{k}{2} \frac{W}{L} [V_{gs} - V_{gs(off)}]^2 (1 + \frac{V_{ds}}{V_{A}})$$ |
 | **Transfer Characteristics** | | |
 | | | 
@@ -3251,7 +3251,7 @@ $$</p>
    - **Output**: \( R_o = \frac{V_{out}}{I_{out}} = \left( \frac{V_o}{V_i} - 1 \right) R_i \) \( R_i \) and \( R_o \) are close when the error is small.</p>
   <p>3. **Voltage Gain and Frequency Characteristics Measurement**</p>
   <p>- **Gain**: \( A_v = \frac{V_o}{V_i} \)
-   - **\( A_v(f) \) = \( A_v(f) \) < \( \varphi(f) \) , \( A_v(f) \): mid-frequency characteristic, \( \varphi(f) \): phase characteristic.**</p>
+   - **\( A_v(f) \) = \( A_v(f) \) &lt; \( \varphi(f) \) , \( A_v(f) \): mid-frequency characteristic, \( \varphi(f) \): phase characteristic.**</p>
   <p>**Amplitude-Frequency Characteristics Measurement**: \( A_v(f) \)</p>
   <p>- **\( A_v(f) \)**: \( A_v(f) \) is the amplitude-frequency characteristic curve.
    - **\( \varphi(f) \)**: \( \varphi(f) \) is the phase-frequency characteristic curve.</p>
@@ -3303,7 +3303,7 @@ $$</p>
 9. Trigger level selection (TRIG LEVEL): Trigger signal has no phase, waveform is stable.
 10. TV (Trigger level is not fixed) (Trigger signal is not fixed)
 11. Automatic scan (AUTO): Has a trigger signal, suitable for > 50Hz signals.
-12. Normal scan (NORM): No trigger signal, suitable for < 50Hz signals.
+12. Normal scan (NORM): No trigger signal, suitable for &lt; 50Hz signals.
 13. Single scan (SGL/RST): Scan once, trigger once.
 14. Normal display (X-T, A): Internal generated signal display. Horizontal time, AC and DC voltage.
 15. X-Y display (X-Y): CH1 to X-axis, CH1/CH2/CH1+CH2 to Y-axis.
@@ -3502,7 +3502,7 @@ B+ -> 2B
 $$V_{BE} V_{th} = \frac{1}{2B} V_{CE}$$</p>
   <p>5. Dynamic Model Analysis
 Mixed Model: BJT in saturation region;
-$$f < \frac{1}{3} f_T$$ Small signal
+$$f &lt; \frac{1}{3} f_T$$ Small signal
 $$g_m V_{be} = \beta I_C$$</p>
   <p>$$V_{be} r_{be} = C_{be}$$
 $$V_{be} r_{be} = C_{be}$$</p>
@@ -4056,7 +4056,7 @@ $$</p>
      - \( f_\beta \): Frequency at which \(\beta\) drops to 1/2.
      - \( f_T \): Frequency at which \(\beta = 1\), transistor characteristic frequency.
      - \( f_2 = (\beta_0 + 1) - f_\beta \).</p>
-  <p>- **Range of Application**: \( f_\beta < f < f_T \).</p>
+  <p>- **Range of Application**: \( f_\beta &lt; f &lt; f_T \).</p>
 <div class="figure"><img src="images/comm_page_9_diag_1.png" class="diagram" alt="Page 9 Diagram 1" /></div>
  shows a circuit diagram with labeled components such as \( V_{be} \), \( V_{re} \), \( C_{be} \), \( C_{re} \), \( r_{be} \), and \( r_{ce} \).
 <div class="figure"><img src="images/comm_page_9_diag_2.png" class="diagram" alt="Page 9 Diagram 2" /></div>
@@ -4421,7 +4421,7 @@ $$ A_{vs} = A_{vs} \frac{1}{1+j\frac{\omega}{\omega_{H}}} $$</p>
   <p>3. CMOS C/S
    $$V_{2} = V_{bs1} > V_{th1}$$
    $$V_{0} = V_{bs1} > V_{bs1} - V_{th1}$$
-   $$V_{bs1} - V_{DD} = V_{bs2} < V_{bs1} - V_{bs2}$$</p>
+   $$V_{bs1} - V_{DD} = V_{bs2} &lt; V_{bs1} - V_{bs2}$$</p>
   <p>4. Source Follower Amplifier Circuit</p>
   <p>1. Low Frequency:
    $$A_{V} = -g_{m1} \cdot (g_{ds1} + g_{ds2} + g_{mb2})^{-1} = -g_{m1} R_{o}$$</p>
@@ -4431,7 +4431,7 @@ $$ A_{vs} = A_{vs} \frac{1}{1+j\frac{\omega}{\omega_{H}}} $$</p>
   <p>1. Low Frequency:
    $$V_{2} = V_{bs1} > V_{th1}$$
    $$V_{0} = V_{bs1} > V_{bs1} - V_{th1}$$
-   $$V_{bs1} - V_{DD} = V_{bs2} < V_{bs1} - V_{bs2}$$</p>
+   $$V_{bs1} - V_{DD} = V_{bs2} &lt; V_{bs1} - V_{bs2}$$</p>
   <p>2. High Frequency:
    $$A_{V} = -g_{m1} \cdot (g_{ds1} + g_{ds2} + g_{mb2})^{-1} = -g_{m1} R_{o}$$</p>
   <p>6. Source Follower Amplifier Circuit</p>
@@ -4472,7 +4472,7 @@ $$i_{D2} = \frac{k_{p}}{2} \frac{W}{L} (V_{gs2} - V_{gs1})^{2}$$</p>
   <p>$$i_{D1} = \frac{2ss}{2} + \frac{k_{p}W}{2}V_{D1} \frac{2ss}{2} \left(\frac{k_{p}W}{2}\right)^{-1} - t_{ab}^{2}$$
 $$V_{D1} = \frac{2ss}{2} + \frac{k_{p}W}{2}V_{D1} \sqrt{\frac{2ss}{2} \left(\frac{k_{p}W}{2}\right)^{-1} - \left(\frac{V_{D1}}{2}\right)^{2}}$$
 $$i_{D2} = \frac{2ss}{2} - \frac{k_{p}W}{2}V_{D1} \sqrt{\frac{2ss}{2} \left(\frac{k_{p}W}{2}\right)^{-1} - \left(\frac{V_{D1}}{2}\right)^{2}}$$</p>
-  <p>(1) When $V_{D1} < \sqrt{\frac{4L}{k_{p}W}}$, small signal
+  <p>(1) When $V_{D1} &lt; \sqrt{\frac{4L}{k_{p}W}}$, small signal
 $$i_{in} = -i_{out} \approx \sqrt{\frac{k_{p}W}{4L}}V_{D1}$$</p>
   <p>(2) When $V_{D1} = \pm \sqrt{\frac{2L}{k_{p}W}}$, clipping region.</p>
   <p>1) Common MOSFET
@@ -5094,7 +5094,7 @@ R' is used: Due to β changing with Ic, so R' remains small to ensure β does no
     
   <div class="page" id="comm-page-24">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 24</div>
-  <p>3.6.1 Single-ended input dual-ended output differential amplifier. Draw output waveform: (1) Amplification region, no distortion. (2) Transition region, no distortion. (3) Saturation region, distortion. 3.6.5 With feedback differential amplifier. 3.6.6 Ratio current source bias, with load differential amplifier. (1) Differential mode voltage gain, common mode output resistance, differential input resistance. (2) With load differential amplifier, the output resistance of the transistor. (3) Vcm (Vcm < Vc, Vcm > Vce). 3.7.1 Class AB and Class B complementary output. (1) Static operating point: input static bias voltage makes Vo = 0. (2) Dynamic range. (3) Maximum output power.</p>
+  <p>3.6.1 Single-ended input dual-ended output differential amplifier. Draw output waveform: (1) Amplification region, no distortion. (2) Transition region, no distortion. (3) Saturation region, distortion. 3.6.5 With feedback differential amplifier. 3.6.6 Ratio current source bias, with load differential amplifier. (1) Differential mode voltage gain, common mode output resistance, differential input resistance. (2) With load differential amplifier, the output resistance of the transistor. (3) Vcm (Vcm &lt; Vc, Vcm > Vce). 3.7.1 Class AB and Class B complementary output. (1) Static operating point: input static bias voltage makes Vo = 0. (2) Dynamic range. (3) Maximum output power.</p>
   </div>
   <hr />
 
@@ -5298,7 +5298,7 @@ R' is used: Due to β changing with Ic, so R' remains small to ensure β does no
   <div class="page" id="comm-page-26">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 26</div>
   <p>3.8.5. From A_v, find parameters and Bode diagram. Two poles and one zero system.
-Mid-frequency voltage gain: f >> f_p1; f << f_p2 (zero is also f_p2).
+Mid-frequency voltage gain: f >> f_p1; f &lt;&lt; f_p2 (zero is also f_p2).
 Thus A_vmid = A_m.
 f_H = f_p2; f_L = f_p1. Note: there's a zero on the Bode diagram corresponding to f_p1.</p>
   <p>3.8.6. CE frequency response.
@@ -5622,7 +5622,7 @@ $$I_{DQ2} (乙级) \rightarrow V_{G2} \rightarrow V_{o}$$</p>
    - The notes include various formulas and equations related to electrical engineering, specifically focusing on phase relationships, frequency modulation, and phase-locked loops. There are also discussions on the stability of the system, the effect of different components on the phase shift, and the conditions for lock-in and phase noise.
    - The formulas include:
      - Phase shift calculations: $$\varphi(\omega) = \frac{\pi}{2} - \arctan(Q) \left(\frac{f_0}{f_c} - \frac{f_c}{f_0}\right) \approx \frac{\pi}{2} - \frac{2Q}{\omega_0} (\omega - \omega_0)$$
-     - Stability conditions: $$\frac{\partial \varphi}{\partial \omega} < 0, \frac{\partial^2 \varphi}{\partial \omega^2} < 0 \rightarrow g_m \downarrow \rightarrow \text{stability}$$
+     - Stability conditions: $$\frac{\partial \varphi}{\partial \omega} &lt; 0, \frac{\partial^2 \varphi}{\partial \omega^2} &lt; 0 \rightarrow g_m \downarrow \rightarrow \text{stability}$$
      - Lock-in condition: $$\left(\omega_0 - \omega_0\right)t + C_1 \sin(\omega t) \rightarrow \cos(\omega t + C_1 \sin(\omega t))$$
      - Phase noise calculation: $$\Delta f = \frac{K_p}{S} (\Delta \omega)$$
      - Phase noise spectrum: $$S = \frac{K_p}{S} (\Delta \omega)$$
@@ -5923,7 +5923,7 @@ L_p → 1 / B_w w_0 L_p and 4pBw / w_0, C_p → 1 / B_w w_0 C_p and C_pBw / w_0.
    $$ R_{m11} = \sqrt{\Delta} / 2a_{11} $$
    $$ \Delta = R_{m11}^2 (A^*D + B^*C) - |AD - BC|^2 $$</p>
   <p>2. Device basic state.
-   $$ \Delta < 0 $$</p>
+   $$ \Delta &lt; 0 $$</p>
   <p>3. CE state Miller effect:
    $$ \Delta > 0 $$</p>
   <p>4. In the unstable region, reduce C_f to neutralize the effect.
@@ -6094,13 +6094,13 @@ Gate-Drain Capacitance Noise:</p>
     - Odd harmonics depend only on odd harmonics.</p>
   <p>- **Power Compression:**
   $$ i_{c}(t) = \left( a_{1} + \frac{3}{4} a_{3} V_{m}^{2} \right) V_{i}(t) $$
-  $$ a_{3} < 0 $$
+  $$ a_{3} &lt; 0 $$
   $$ 10 \text{dB compression point: } V_{m} = \sqrt{0.145 \left| \frac{a_{3}}{a_{1}} \right|} $$</p>
   <p>- **Dual Frequency Input:**
   $$ V_{i}(t) = V_{m} \cos \omega t + V_{m} \cos \omega t $$
   $$ i_{c}(t) = \text{DC} + \text{First Harmonic} + \text{Second Harmonic} + \ldots $$</p>
   <p>- **Intermodulation Distortion:**
-    - When \( V_{m} \ll V_{2m} \), \( a_{3} < 0 \)
+    - When \( V_{m} \ll V_{2m} \), \( a_{3} &lt; 0 \)
     $$ i_{w1} = \left( a_{1} + \frac{3}{4} a_{3} V_{m}^{2} + \frac{3}{2} a_{3} V_{2m}^{2} \right) V_{m} \cos \omega t \approx \left( a_{1} + \frac{3}{2} a_{3} V_{m}^{2} \right) V_{m} \cos \omega t $$
     $$ i_{w1} = \left( a_{1} + \frac{3}{2} a_{3} V_{m}^{2} + \frac{3}{2} a_{3} V_{m}^{2} \cos^{2} \omega t + \frac{3}{2} a_{3} V_{m}^{2} \cos^{2} \omega t \right) V_{m} $$</p>
   <h3># 3. Intermodulation Distortion
@@ -6143,14 +6143,14 @@ Gate-Drain Capacitance Noise:</p>
   <div class="page" id="comm-page-43">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 43</div>
   <p>4. Power Amplifier
-① A class: θ = 180°, η < 50%
-② B class: θ = 90°, η < π/4 ≈ 79%
+① A class: θ = 180°, η &lt; 50%
+② B class: θ = 90°, η &lt; π/4 ≈ 79%
 I_m = Vp/Rc, Pout = Vp^2/2Rc
 Iavg = 2/π ∫_0^π Vp sin(ωt) dt = 2/π * Vp/Rc, Pdc = Iavg * Vp
-③ C class: θ < 90°, η = 1/2 α(θ) * θ < 100%
+③ C class: θ &lt; 90°, η = 1/2 α(θ) * θ &lt; 100%
 Pout = 1/2 Ie * Vom = 1/2 I_m * α(θ) * Vom
 Pdc = Ic * Vcc = 1/2 I_m * α(θ) * Vom * η
-④ D class: θ = 90°, η < 10%
+④ D class: θ = 90°, η &lt; 10%
 Circuit switching state.
 Vc = Vcc + (Vcc - 2Vcc) * switching function (kot)
 Vc = 2/π (Vcc - 2Vcc) cos(ωt)
@@ -6174,7 +6174,7 @@ Upconversion: Sum frequency}
 Control signal: Local oscillator (external input is a frequency multiplier)}
 1) Frequency conversion gain.
 Ap = 1/2 * Vcc^2 / 1/8 * Vcc^2 / Rc
-{Without source: Ap < 1: Large linear range, fast speed.
+{Without source: Ap &lt; 1: Large linear range, fast speed.
 With source: Ap > 1: Good noise performance}
 2) Noise factor.
 F_n = Sref / Nref
@@ -6249,18 +6249,18 @@ RF → Intermediate frequency: Due to LNA non-linearity, intermodulation interfe
   
   <h4>Left Column</h4>
   <p><strong>1. Mutual Coupling:</strong><br>
-  59953 F = \frac{1}{2} 59953</p>
+  $F = \frac{1}{2}$</p>
   
   <p><strong>2. Oscillation Conditions:</strong><br>
-  - Amplitude: 59953 |A(\omega_0)F(\omega_0)| > 1 59953<br>
-  - Phase: 59953 \varphi_A(\omega_0) + \varphi_F(\omega_0) = 0 59953</p>
+  - Amplitude: $|A(\omega_0)F(\omega_0)| > 1$<br>
+  - Phase: $\varphi_A(\omega_0) + \varphi_F(\omega_0) = 0$</p>
   
   <p><strong>3. Stability Conditions:</strong><br>
-  - Amplitude: 59953 \left| \frac{\partial T}{\partial V_i} \right|_{\text{equilibrium}} < 0, \quad T = A \cdot F 59953<br>
-  - Phase: 59953 \left| \frac{\partial \varphi}{\partial \omega} \right|_{\text{equilibrium}} < 0, \quad \varphi_F = \varphi_A + \varphi_F 59953</p>
+  - Amplitude: $\left| \frac{\partial T}{\partial V_i} \right|_{\text{equilibrium}} &lt; 0, \quad T = A \cdot F$<br>
+  - Phase: $\left| \frac{\partial \varphi}{\partial \omega} \right|_{\text{equilibrium}} &lt; 0, \quad \varphi_F = \varphi_A + \varphi_F$</p>
   
   <p><strong>4. Feedback:</strong><br>
-  - Self-Feedback: 59953 \frac{\partial T}{\partial V_i} \downarrow \quad \text{and} \quad \frac{\partial \varphi}{\partial \omega} \downarrow 59953</p>
+  - Self-Feedback: $\frac{\partial T}{\partial V_i} \downarrow \quad \text{and} \quad \frac{\partial \varphi}{\partial \omega} \downarrow$</p>
   
   <p><strong>5. Problem:</strong><br>
   - How to stabilize and prevent Q from decreasing.</p>
@@ -6273,27 +6273,27 @@ RF → Intermediate frequency: Due to LNA non-linearity, intermodulation interfe
   <div class="figure"><img src="images/comm_page_45_diag_1.png" class="diagram" alt="Page 45 Diagram 1" /></div>
   
   <p><strong>7. Circuit Diagram:</strong><br>
-  59953 V_{be} = E_b - I_b R_b - Z_e R_e 59953<br>
-  59953 \text{Positive Feedback} \rightarrow I_e \rightarrow I_b \rightarrow 59953<br>
-  59953 \text{Negative Feedback} \rightarrow g_m \downarrow 59953</p>
+  $V_{be} = E_b - I_b R_b - Z_e R_e$<br>
+  $\text{Positive Feedback} \rightarrow I_e \rightarrow I_b \rightarrow$<br>
+  $\text{Negative Feedback} \rightarrow g_m \downarrow$</p>
   
   <p><strong>8. Observation:</strong><br>
   - A Class to C Class: Pole: Right Half to Imaginary Axis</p>
 
   <h4>Right Column</h4>
   <p><strong>1. Mutual Coupling:</strong><br>
-  59953 F = \frac{1}{2} 59953</p>
+  $F = \frac{1}{2}$</p>
   
   <p><strong>2. Three-Point Formula:</strong><br>
-  59953 V_F = \frac{X_2}{X_2 + X_3} \quad V_{ce} = -\frac{X_2}{X_1} \left( g_m R_p V_{be} \right) = \left( \frac{X_2}{X_1} g_m R_p \right) V_i 59953</p>
+  $V_F = \frac{X_2}{X_2 + X_3} \quad V_{ce} = -\frac{X_2}{X_1} \left( g_m R_p V_{be} \right) = \left( \frac{X_2}{X_1} g_m R_p \right) V_i$</p>
   
   <p><strong>3. Compensation:</strong><br>
   1) Capacitive Compensation (Capacitive Three-Point Formula):<br>
   2) Inductive Compensation (Inductive Three-Point Formula):<br>
   3) Capacitive Compensation (Capacitive Compensation):<br>
-  59953 \frac{1}{C} = \frac{1}{C_3} + \frac{1}{C_1 + C_{ee}} + \frac{1}{C_2 + C_{ee}} 59953<br>
-  59953 C_3 \ll C_1 + C_{ee}, C_2 + C_{ee} 59953<br>
-  59953 f \approx \frac{1}{2 \pi \sqrt{L C_3}} \quad R_F = \left( \frac{C_3}{C_1 + C_3} \right)^2 R_P \quad (\text{partially inserted}) 59953</p>
+  $\frac{1}{C} = \frac{1}{C_3} + \frac{1}{C_1 + C_{ee}} + \frac{1}{C_2 + C_{ee}}$<br>
+  $C_3 \ll C_1 + C_{ee}, C_2 + C_{ee}$<br>
+  $f \approx \frac{1}{2 \pi \sqrt{L C_3}} \quad R_F = \left( \frac{C_3}{C_1 + C_3} \right)^2 R_P \quad (\text{partially inserted})$</p>
   
   <p><strong>4. Advantages:</strong><br>
   - Feedback adjustment (C/C_2) and frequency adjustment (C_3) are separated.</p>
@@ -6302,15 +6302,15 @@ RF → Intermediate frequency: Due to LNA non-linearity, intermodulation interfe
   - Frequency adjustment affects amplitude.</p>
   
   <p><strong>6. Capacitive Compensation:</strong><br>
-  59953 C \approx C_3 + C_{ee}, \text{adjust} C_3, \text{fixed oscillation frequency, stable amplitude} 59953<br>
-  59953 f \approx \frac{1}{2 \pi \sqrt{C_3 + C_{ee}}} 59953</p>
+  $C \approx C_3 + C_{ee}, \text{adjust} C_3, \text{fixed oscillation frequency, stable amplitude}$<br>
+  $f \approx \frac{1}{2 \pi \sqrt{C_3 + C_{ee}}}$</p>
   
   <p><strong>7. Capacitance Range:</strong><br>
-  - 59953 C_3 \text{ cannot be too large, } C_{ee} \text{ adjustment range is small.} 59953<br>
-  - 59953 C_3 \text{ cannot be too small, insertion coefficient is small, oscillation amplitude is small.} 59953</p>
+  - $C_3 \text{ cannot be too large, } C_{ee} \text{ adjustment range is small.}$<br>
+  - $C_3 \text{ cannot be too small, insertion coefficient is small, oscillation amplitude is small.}$</p>
   
-  <p><strong>8. Transformer Impedance Conversion:</strong><br>
-  59953 R_F \uparrow 59953
+  <p><strong>8. Transformer Impedance Conversion:</strong><br></p>
+  $R_F \uparrow$
 </div>
 <hr />
 
@@ -6329,12 +6329,12 @@ $$ f_1 \approx (1 + \frac{1}{2} \frac{1}{C_0} Q) f_0 $$
 $$ f_2 \approx (1 - \frac{1}{2} \frac{1}{C_0} Q) f_0 $$  
 $$ f_2 - f_1 \approx f_p - f_n \approx \frac{1}{2} C_0 \cdot f_0 \approx 0 $$</p>
   <p>1. Series crystal oscillator: crystal works at high Q short circuit (f = f_0)  
-2. Parallel crystal oscillator: crystal works at low Q (f_0 < f < f_p).</p>
+2. Parallel crystal oscillator: crystal works at low Q (f_0 &lt; f &lt; f_p).</p>
 <div class="figure"><img src="images/comm_page_46_diag_1.png" class="diagram" alt="Page 46 Diagram 1" /></div>
 <div class="figure"><img src="images/comm_page_46_diag_2.png" class="diagram" alt="Page 46 Diagram 2" /></div>
   <p>3. Quartz crystal oscillator (fundamental and odd harmonics).  
 $$ f_0 \in (2k-1) f, (2k+1) f $$  
-$$ f < f_0: \text{resonant frequency, no phase shift condition.} $$  
+$$ f &lt; f_0: \text{resonant frequency, no phase shift condition.} $$  
 $$ f > (2k+1) f: \text{feedback small, amplitude flat condition.} $$  
 $$ f = (2k+1) f: \text{resonant frequency.} $$</p>
   <p>6. Other Oscillator Forms.  
@@ -6363,7 +6363,7 @@ $$ f = (2k+1) f: \text{resonant frequency.} $$</p>
   <p>$$V_{am}(t) = [V_{cm} + V_{f}(t)]\cos(\omega t)$$
 $$= (V_{cm} + V_{cm}\cos(\omega t))\cos(\omega t)$$
 $$= V_{cm}(1 + m_a\cos(\omega t))\cos(\omega t)$$
-$$m_a < 1, \text{ otherwise overmodulation}$$</p>
+$$m_a &lt; 1, \text{ otherwise overmodulation}$$</p>
   <p>**Carrier Power:**
 $$P_c = \frac{1}{2}\frac{V_{cm}^2}{R_L}$$
 **Upper Sideband Power:**
@@ -6371,7 +6371,7 @@ $$P_u = \frac{1}{2}\left(\frac{1}{2}m_aV_{cm}\right)^2/R_L = \frac{1}{4}m_a^2P_c
 **Lower Sideband Power:**
 $$P_l = \frac{1}{2}\left(\frac{1}{2}m_aV_{cm}\right)^2/R_L = \frac{1}{4}m_a^2P_c$$
 **Total Power:**
-$$P = P_c(1 + \frac{m_a^2}{2}) < \frac{3}{2}P_c$$</p>
+$$P = P_c(1 + \frac{m_a^2}{2}) &lt; \frac{3}{2}P_c$$</p>
   <p>**Advantages:**
 - Large carrier power, convenient for demodulation</p>
   <p>**Disadvantages:**
@@ -6388,7 +6388,7 @@ $$P = P_c(1 + \frac{m_a^2}{2}) < \frac{3}{2}P_c$$</p>
   <p>- Frequency (local oscillator or phase-locked loop) + low-pass</p>
   <p>**b. Non-Coherent Demodulation:**</p>
   <p>- Small signal square-law detection: Power indicator
-- Large signal peak detection: $m_aC \ll R_LC < T_L$</p>
+- Large signal peak detection: $m_aC \ll R_LC &lt; T_L$</p>
   <p>**2.2 Demodulation:**</p>
   <p>- Local oscillator + low-pass (to prevent low and high frequencies)
 - Demodulation: Local oscillator + low-pass + frequency division</p>
@@ -6465,7 +6465,7 @@ $$C_j = \frac{C_0}{\left[1 + \left(\frac{V_B + V_{am} \cos \omega t}{\phi}\right
 $$= \frac{C_0}{\left[1 + \left(\frac{V_{am} \cos \omega t}{V_B + \phi}\right)^2\right]^2}$$
 $$= \frac{C_0}{\left(1 + m_c \cos \omega t\right)^2}$$
 $$C_0': \text{DC bias voltage } V_B \text{ under the capacitor}$$
-$$m_c = \frac{V_{am}}{V_B + \phi} < 1: \text{Capacitive modulation}$$</p>
+$$m_c = \frac{V_{am}}{V_B + \phi} &lt; 1: \text{Capacitive modulation}$$</p>
   <p>a. Variable capacitor fully connected.</p>
   <p>$$\begin{aligned}
 f &= \frac{1}{2\pi \sqrt{LC_j}} = \frac{1}{2\pi \sqrt{L \cdot C_0'/(1 + m_c \cos \omega t)^2}} \\
@@ -6504,7 +6504,7 @@ $$\text{The variable capacitor part is partially short-circuited. The resistance
 3. Using AFC: large frequency deviation.
 4. Using PLL: large frequency deviation, center frequency stable.</p>
   <p>4. Indirect Frequency Modulation Circuit. First integrate then phase shift.
-a. Variable Phase Shift Method. (m_p < π/6)</p>
+a. Variable Phase Shift Method. (m_p &lt; π/6)</p>
   <p>$$V_0(t) = V_{cm} \cos(\omega t + K_p \int u(t) dt)$$</p>
   <p>$$V_0(t) = V_{cm} \cos(\omega t + K_p \int u(t) dt)$$</p>
   <p>$$V_0(t) = V_{cm} \cos(\omega t + K_p \int u(t) dt)$$</p>
@@ -6572,12 +6572,12 @@ a. Variable Phase Shift Method. (m_p < π/6)</p>
    a. **Slope Demodulation**
       - $$ V_{FM}(t) = V_{cm} \cos(\omega_c t + K_F \int_0^t u(t) dt + \theta_0) $$
       - $$ \frac{d}{dt} V_{FM}(t) = V_{cm} (\omega_c + K_F u(t)) \cos(\omega_c t + K_F \int_0^t u(t) dt + \theta_0 + \frac{\pi}{2}) $$
-      - (Double Integrator) Differentiation + Envelope Detection (K_F V_m < ω_c).
+      - (Double Integrator) Differentiation + Envelope Detection (K_F V_m &lt; ω_c).
    
    b. **Orthogonal Demodulation** (Demodulation after delay)
       - $$ V_{FM}(t-T_0) = \cos(\omega_c t - T_0) + m_F \sin(\omega_c t - T_0) $$
       - $$ \approx \cos(\omega_c t + m_F \sin(\omega_c t - m_F \Omega T_0 \cos(\omega_c t - \omega_c T_0)) $$
-      - Where $$ \Omega T_0 < \frac{\pi}{12} $$, $$ \omega_c T_0 = \pm \frac{\pi}{2} $$.
+      - Where $$ \Omega T_0 &lt; \frac{\pi}{12} $$, $$ \omega_c T_0 = \pm \frac{\pi}{2} $$.
       - $$ \Delta \theta = -m_F \Omega T_0 \cos(\omega_c t - \omega_c T_0) $$
       - $$ = -\Delta \omega T_0 \cos(\omega_c t - \omega_c T_0) $$
       - $$ = -T_0 K_F V_m \cos(\omega_c t - \omega_c T_0) $$
@@ -6587,7 +6587,7 @@ a. Variable Phase Shift Method. (m_p < π/6)</p>
   - 
   <div class="figure"><img src="images/comm_page_51_diag_1.png" class="diagram" alt="Page 51 Diagram 1" /></div>
   <p>- $$ Q(\omega) = \frac{\pi}{2} - \alpha \omega \tan(\alpha (\omega - \omega_0)) $$
-  - $$ \approx \frac{\pi}{2} - \frac{2 \alpha}{\omega_0} (\omega - \omega_0) \quad (\alpha < \frac{\pi}{6} \cdot \frac{\omega_0}{2 \alpha \omega_0}) $$
+  - $$ \approx \frac{\pi}{2} - \frac{2 \alpha}{\omega_0} (\omega - \omega_0) \quad (\alpha &lt; \frac{\pi}{6} \cdot \frac{\omega_0}{2 \alpha \omega_0}) $$
   - $$ T_0 = \frac{2 \alpha}{\omega_0} $$</p>
   <h3># Section 3: Phase Detector Implementation</h3>
   <p>1. **Phase Detector Implementation 1: Phase Detector**
@@ -6598,7 +6598,7 @@ a. Variable Phase Shift Method. (m_p < π/6)</p>
    - Assuming $$ T_0 \leq 0.2 \Omega $$, after passing through a low-pass filter:
    - $$ V_{P}(t) = \frac{1}{2} V_{FM}^2 \cos(\omega_c t + m_F \Omega T_0 \cos(\omega_c t)) $$
    - $$ = -\frac{1}{2} V_{FM}^2 \sin(\omega_c T_0 \cos(\omega_c t)) \quad (\omega_c T_0 \neq 0) $$
-   - $$ \approx -\frac{1}{2} V_{FM}^2 m_F \Omega T_0 \cos(\omega_c t) \quad (m_F \Omega T_0 < 0.5) $$
+   - $$ \approx -\frac{1}{2} V_{FM}^2 m_F \Omega T_0 \cos(\omega_c t) \quad (m_F \Omega T_0 &lt; 0.5) $$
    - $$ = -\frac{1}{2} V_{FM}^2 K_F T_0 \cos(\omega_c t) $$</p>
   <p>2. **Phase Detector Implementation 2: Phase Detector**
    - [DIAGRAM 3]
@@ -6760,8 +6760,8 @@ $$\varphi_{IF}(s) = \varphi_{IF} = 0$$</p>
 - First-order loop stable. 90°
 - Second-order loop due to parasitic capacitance may not be stable. 180°</p>
   <p>6. PLL's noise characteristics.
-- Input noise < closed-loop transfer function. H(s)
-- VCO phase noise < open-loop transfer function. H(s)</p>
+- Input noise &lt; closed-loop transfer function. H(s)
+- VCO phase noise &lt; open-loop transfer function. H(s)</p>
   <p>4. PLL's nonlinearity analysis.
 - Tracking: lock → relock = linear (ωio = ωoo) → capture
 - Capture: unlock → lock = nonlinear. (ωio ≠ ωoo) → capture
@@ -6990,7 +6990,7 @@ A_\phi = 0
 \vec{E}_\phi = \vec{H}_\theta = \vec{H}_\phi = 0
 \end{equation}</p>
   <p>\begin{equation}
-\text{Near-field } kr < 1:
+\text{Near-field } kr &lt; 1:
 \end{equation}</p>
   <p>\begin{equation}
 \begin{cases}
@@ -7160,10 +7160,10 @@ $$</p>
 R_{c} \approx 120 \frac{\lambda}{W} \Omega \quad (W \geq 2\lambda)
 $$</p>
   <p>$$
-R_{c} \approx 90 \left(\frac{\lambda}{W}\right)^2 \Omega \quad (W < 0.35\lambda)
+R_{c} \approx 90 \left(\frac{\lambda}{W}\right)^2 \Omega \quad (W &lt; 0.35\lambda)
 $$</p>
   <p>$$
-R_{c} \approx \frac{W}{120\lambda - \frac{1}{60\pi^2}} \Omega \quad (0.35\lambda \leq W < 2\lambda)
+R_{c} \approx \frac{W}{120\lambda - \frac{1}{60\pi^2}} \Omega \quad (0.35\lambda \leq W &lt; 2\lambda)
 $$</p>
   <p>Changing \( R_{c} \) can adjust \( W \), thus adjusting the frequency.</p>
   <p>5. Transmission Line Types</p>
@@ -7239,12 +7239,12 @@ Stacking method for broadband:
   <p>Metal plate structure. E: vertical polarization or reflection. Wavelength shorter, hole smaller.</p>
   <p>$$\int |E| \propto e^{-\alpha l}$$
 $$P \propto e^{-2\alpha l}$$</p>
-  <p>Reduce wind resistance. $$\alpha < \frac{1}{2} \Rightarrow \alpha < \frac{1}{4} (\frac{1}{8} \sim \frac{1}{10})$$
-Drill holes. $$\alpha < \frac{1}{2} \Rightarrow \alpha < \frac{1}{4} (\frac{1}{8} \sim \frac{1}{10})$$</p>
+  <p>Reduce wind resistance. $$\alpha &lt; \frac{1}{2} \Rightarrow \alpha &lt; \frac{1}{4} (\frac{1}{8} \sim \frac{1}{10})$$
+Drill holes. $$\alpha &lt; \frac{1}{2} \Rightarrow \alpha &lt; \frac{1}{4} (\frac{1}{8} \sim \frac{1}{10})$$</p>
   <p>4. Different distances of parabolic reflector antenna.
 (a) Medium distance. $$\psi_0 = \frac{\pi}{2}, f/D = 0.25$$
-(b) Long distance. $$\psi_0 < \frac{\pi}{2}, f/D > 0.25$$
-(c) Short distance. $$\psi_0 > \frac{\pi}{2}, f/D < 0.25$$</p>
+(b) Long distance. $$\psi_0 &lt; \frac{\pi}{2}, f/D > 0.25$$
+(c) Short distance. $$\psi_0 > \frac{\pi}{2}, f/D &lt; 0.25$$</p>
   <p>5. Different distances of parabolic reflector antenna (polarization distribution).
 (a) Medium distance. Mainly linear polarization. Polarization: at the edge.
 (b) Long distance. Linear polarization less.
@@ -7406,13 +7406,13 @@ b. Parabolic Surface Method.</p>
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 16</div>
   <p>The page contains a series of diagrams and notes. Here's the extracted text and formulas:</p>
   <p>1. Diagram 1: 
-   - The diagram shows a circular object with a vertical line through its center. There are arrows pointing to different parts of the circle, indicating various measurements and angles. One of the arrows is labeled "α<π/2". There's also a smaller diagram within the main circle, showing a vertical line and a horizontal line intersecting at a right angle. The text next to this smaller diagram says "Plane: Polarization rotated 90°".</p>
+   - The diagram shows a circular object with a vertical line through its center. There are arrows pointing to different parts of the circle, indicating various measurements and angles. One of the arrows is labeled "α&lt;π/2". There's also a smaller diagram within the main circle, showing a vertical line and a horizontal line intersecting at a right angle. The text next to this smaller diagram says "Plane: Polarization rotated 90°".</p>
   <p>2. Diagram 2:
    - This diagram appears to be a 3D geometric figure, possibly a cube or a rectangular prism, with various lines and arrows indicating different planes and axes. The text next to it is partially obscured but seems to describe the relationships between the different planes and axes.</p>
   <p>3. Diagram 3:
    - This diagram shows a rectangular object with a curved line drawn on it. There are arrows pointing to different parts of the rectangle and the curved line. The text next to it is not fully legible but seems to describe the relationship between the rectangle and the curved line.</p>
   <p>4. Diagram 4:
-   - This diagram shows a circular object with a vertical line through its center. There are arrows pointing to different parts of the circle, indicating various measurements and angles. One of the arrows is labeled "α<π/2". There's also a smaller diagram within the main circle, showing a vertical line and a horizontal line intersecting at a right angle. The text next to this smaller diagram says "Plane: Polarization rotated 90°".</p>
+   - This diagram shows a circular object with a vertical line through its center. There are arrows pointing to different parts of the circle, indicating various measurements and angles. One of the arrows is labeled "α&lt;π/2". There's also a smaller diagram within the main circle, showing a vertical line and a horizontal line intersecting at a right angle. The text next to this smaller diagram says "Plane: Polarization rotated 90°".</p>
   <p>5. Diagram 5:
    - This diagram appears to be a 3D geometric figure, possibly a cube or a rectangular prism, with various lines and arrows indicating different planes and axes. The text next to it is partially obscured but seems to describe the relationships between the different planes and axes.</p>
 
@@ -7844,7 +7844,7 @@ $$\vec{H}_{mp} = -j \omega \epsilon_{0} \mu_{0} \vec{E}_{0} \cdot ab \sin \left(
   <div class="page" id="ant-page-28">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 28</div>
   <p>$$ Z_{in} = \frac{R_{r}}{2} $$</p>
-  <p>$$ R_{r} \approx \left\{ \begin{array}{ll} 120 \frac{\lambda}{W} & W \geq 2\lambda \\ R_{0} \left(\frac{\lambda}{W}\right)^2 & W < 0.35\lambda \\ \left[\frac{W}{120\lambda} - \frac{1}{60\pi}\right]^{-1} & 0.25\lambda \leq W < 2\lambda \end{array} \right. $$</p>
+  <p>$$ R_{r} \approx \left\{ \begin{array}{ll} 120 \frac{\lambda}{W} & W \geq 2\lambda \\ R_{0} \left(\frac{\lambda}{W}\right)^2 & W &lt; 0.35\lambda \\ \left[\frac{W}{120\lambda} - \frac{1}{60\pi}\right]^{-1} & 0.25\lambda \leq W &lt; 2\lambda \end{array} \right. $$</p>
   <p>4) Waveguide slot antenna: cutting the same direction current. Top figure:</p>
   <p>2) Face array: \( f_{a} = f_{ax} \cdot f_{ay} \)</p>
   <p>3) Body array: \( f_{a} = f_{ax} \cdot f_{ay} \cdot f_{az} \)</p>
@@ -7865,7 +7865,7 @@ $$ \bar{y} = \frac{1}{\bar{z}} $$</p>
 Resistance circle:
 $$ \Gamma = |\Gamma_{F}| e^{j(\phi_{F} - 2k\pi)} $$
 $$ \Gamma = -1 $$
-$$ r < 1 $$
+$$ r &lt; 1 $$
 $$ r > 1 $$
 $$ \Gamma = 1 $$
 $$ \Gamma = \infty $$
@@ -8151,7 +8151,7 @@ E_{z} \mid_{r=a} = E_{z} \mid_{r=b} = 0.
   <p>*TE10:*</p>
   <p>$$\lambda_{c} = 2 \sqrt{\left(\frac{m}{a}\right)^{2} + \left(\frac{n}{b}\right)^{2}}, \quad m=1, n=0 \sim m=2, n=0.$$</p>
   <p>*The single-mode TE10 works when*</p>
-  <p>$$a < \lambda_{c} < 2a, \quad \frac{\lambda_{c}}{2} < a < \lambda_{c}.$$</p>
+  <p>$$a &lt; \lambda_{c} &lt; 2a, \quad \frac{\lambda_{c}}{2} &lt; a &lt; \lambda_{c}.$$</p>
   <p>*General working frequency range*</p>
   <p>$$1.05a \leq \lambda_{c} \leq 0.8 \times 2a.$$</p>
   </div>
@@ -8170,7 +8170,7 @@ $$n=1, i=1 \rightarrow TE11$$
 $$\lambda_c = \frac{2\pi a}{V_{ni}}$$
 $$n=0, i=1 \rightarrow TM10$$</p>
   <p>The single mode working area for TE11 mode is:
-$$\frac{\lambda_c}{3.41} < a < \frac{\lambda_c}{2.61}$$
+$$\frac{\lambda_c}{3.41} &lt; a &lt; \frac{\lambda_c}{2.61}$$
 $$a \approx \frac{2}{3}$$</p>
   <p>Coaxial line:
 TEM mode:
@@ -8400,7 +8400,7 @@ z_{c_2} = \sqrt{z_{c_1} z_{c_3}}, l = \frac{\lambda}{4} & S_{11} = 0 \quad \text
   <p>2. **Antenna Directivity Coefficient D and Gain G**: What are they? What is the difference between them?</p>
   <p>Directivity Coefficient: $$D_n(\theta, \phi) = \left| \frac{S_{\mathrm{r}, \max}(\theta, \phi)}{P_r / 4 \pi r^2} \right|$$
 Gain: $$G_n(\theta, \phi) = \left| \frac{S_{\mathrm{r}, \max}(\theta, \phi)}{P_r / 4 \pi r^2} \right|$$</p>
-  <p>$$P_{\mathrm{r}} < P_{\mathrm{in}}$$</p>
+  <p>$$P_{\mathrm{r}} &lt; P_{\mathrm{in}}$$</p>
   <p>$$P_{\mathrm{in}}$$</p>
   <p>$$P_{\mathrm{r}} = P_{\mathrm{in}}$$</p>
   <p>3. **What is the polarization of an antenna, polarization matching, and polarization correction?**</p>
@@ -8843,7 +8843,7 @@ $$</p>
      - 2) Medium-Scale Integrated Multiplexer: 74153. Capacity expansion: hierarchical selection.
      - 3) Demultiplexer: Select data source by address code.</p>
   <p>- **④ Comparator**
-     - 1) Binary Comparison: \( (A > B) = AB, (A < B) = \overline{A}B, (A = B) = \overline{A} \overline{B} \)
+     - 1) Binary Comparison: \( (A > B) = AB, (A &lt; B) = \overline{A}B, (A = B) = \overline{A} \overline{B} \)
      - 2) Binary Comparison: Can be constructed using binary comparators and other combinational logic.
      - 3) Medium-Scale Integrated Comparator: 7485. Capacity expansion: between "L", "E", "G" connections.</p>
   <p>- **⑤ Adders**

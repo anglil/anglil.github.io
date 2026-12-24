@@ -55,11 +55,17 @@ jobs:
           for attempt in 1 2 3; do
             # Rebasing a commit of generated binaries onto a branch that has
             # moved conflicts every time and cannot be resolved by content.
-            # Move HEAD to the remote tip WITHOUT touching the working tree,
-            # which still holds this run's freshly built files, then commit
-            # on top: the newest build always wins, no merge required.
+            # Move HEAD *and the index* to the remote tip without touching the
+            # working tree, which still holds this run's freshly built files,
+            # then stage only those files and commit on top: the newest build
+            # always wins, no merge required.
+            #
+            # --mixed, not --soft: a soft reset leaves the index holding the
+            # whole tree as it was at checkout, so moving HEAD forward stages
+            # an old copy of every file anyone else pushed in the meantime and
+            # the commit below silently reverts their work.
             git fetch -q origin "$GITHUB_REF_NAME"
-            git reset -q --soft "origin/$GITHUB_REF_NAME"
+            git reset -q --mixed "origin/$GITHUB_REF_NAME"
             git add sunshine/coconut_frac_025_v1.b64 \
                     sunshine/coconut_boundary_v12.geojson.gz.b64 \
                   sunshine/coconut_boundary_v13.geojson.gz.b64 \

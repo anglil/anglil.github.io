@@ -101,7 +101,8 @@
   <div class="page-card" id="p1-pg1">
     <div class="page-number">Page 1</div>
     <div class="page-content">
-      <p>The note discusses data structures and algorithms. It mentions:</p>
+      <h3>Scope</h3>
+<p>Data structures and algorithms covered in this part:</p>
 <ul>
 <li>Linear and non-linear data structures</li>
 <li>Tables, trees, and graphs</li>
@@ -179,7 +180,7 @@
 </ul>
 <p>if (P is small enough) // Directly solve P;</p>
 <p>else</p>
-<p>for (i=1; i<=k; i++) y_i = Divide(P_i) // Solve sub-problems</p>
+<p>for (i=1; i&lt;=k; i++) y_i = Divide(P_i) // Solve sub-problems</p>
     </div>
   </div>
 
@@ -211,11 +212,11 @@
 <p>$$\text{Column: } k = \frac{(2n-i-j)}{2} + i - (j-1)$$</p>
 <p><strong>Triangular Matrix:</strong></p>
 <p>$$\text{Row: } k = i(i-1)/2 + j, i > j$$</p>
-<p>$$\text{Column: } k = (j-1)/2 + i, i < j$$</p>
+<p>$$\text{Column: } k = (j-1)/2 + i, i &lt; j$$</p>
 <p><strong>Triangular Matrix:</strong></p>
 <p>$$\text{Row: } eg: \text{Triangular } k = 5(i-1) - 3 + [j - (i-3)], a_{ij} =$$</p>
 <p>$$k = \left\{ \begin{array}{ll}</p>
-<p>1 & \text{if } i < j \text{ or } i > j \text{ and } i \leq j + \frac{1}{2} \\</p>
+<p>1 & \text{if } i &lt; j \text{ or } i > j \text{ and } i \leq j + \frac{1}{2} \\</p>
 <p>0 & \text{else}</p>
 <p>\end{array} \right.$$</p>
 <p><strong>3. Sparse Matrix in 3D Array Representation - 3D Array Sequential Table B(row, col, value)</strong></p>
@@ -366,8 +367,8 @@
   <div class="page-card" id="p1-pg8">
     <div class="page-number">Page 8</div>
     <div class="page-content">
-      <p>III. Binary Search Tree (BST) Height h: h < n < 2^n - 1</p>
-<p>Left < Right: In-order sequence, insert in in-order sequence. Time O(log n) ~ O(n), space: same</p>
+      <p>III. Binary Search Tree (BST) Height h: h &lt; n &lt; 2^n - 1</p>
+<p>Left &lt; Right: In-order sequence, insert in in-order sequence. Time O(log n) ~ O(n), space: same</p>
 <p>Delete:</p>
 <ul>
 <li>Leaf: Directly delete</li>
@@ -375,7 +376,7 @@
 <li>Double branch (degree 2): In-order predecessor replaces -> delete in-order predecessor (single branch: ...)</li>
 </ul>
 <p>IV. Heap (heap). Height h: 2^(n-1) ≤ n ≤ 2^n - 1</p>
-<p>Parent: Up > Down; Child: Up < Down => Complete binary tree stored in order. Level order numbering</p>
+<p>Parent: Up > Down; Child: Up &lt; Down => Complete binary tree stored in order. Level order numbering</p>
 <p>Recursion: Left child 2i+1, right child 2i+2, parent [(i-1)/2]</p>
 <p>Insert: Insert at tail (right end); for this element siftup: O(log n)</p>
 <p>Delete: Delete from tail; direct delete; delete from top; swap with tail element; sift down; clear</p>
@@ -603,7 +604,7 @@
     <div class="page-number">Page 11</div>
     <div class="page-content">
       <p><strong>Section 2: Shortest Path Algorithm (Floyd Algorithm): O(n³) Space: O(n²)</strong></p>
-<p>Initially, the distance matrix values represent the direct distance between vertices (not passing through other points). After adding each vertex V_k, if A[i][k] + A[k][j] < A[i][j], then update V_i -> V_j's shortest path. Continue until all vertices are considered. The distance matrix now shows the shortest paths.</p>
+<p>Initially, the distance matrix values represent the direct distance between vertices (not passing through other points). After adding each vertex V_k, if A[i][k] + A[k][j] &lt; A[i][j], then update V_i -> V_j's shortest path. Continue until all vertices are considered. The distance matrix now shows the shortest paths.</p>
 <p><strong>5.6 Critical Path</strong></p>
 <ul>
 <li><strong>Topological Sorting and AOV Network:</strong></li>
@@ -618,9 +619,9 @@
 <li>Critical activity: Activities on the critical path.</li>
 <li>Event: Early event Vi = max{Vi + weight(Vi -> Vj)}</li>
 <li>Event: Late event Vi = min{Vi - weight(Vi -> Vj)} = Vi - max{weight(Vi -> Vj)}</li>
-<li>Activity: Early e < Vi -> Vj > = Vi</li>
-<li>Late L < Vi -> Vj > = Vi - weight(Vi -> Vj)</li>
-<li>If < Vi -> Vj > = < Vj -> Vi > forms the critical path, it needs to be accelerated.</li>
+<li>Activity: Early e &lt; Vi -> Vj > = Vi</li>
+<li>Late L &lt; Vi -> Vj > = Vi - weight(Vi -> Vj)</li>
+<li>If &lt; Vi -> Vj > = &lt; Vj -> Vi > forms the critical path, it needs to be accelerated.</li>
 </ul>
 <p><strong>Chapter 6: Searching</strong></p>
 <p>6.1 Sequential Search</p>
@@ -898,15 +899,15 @@ if (p != NULL)
       <h3>Section 1: Binary Search Recursive and Non-Recursive Algorithms</h3>
 <ul>
 <li><strong>Recursive Implementation:</strong></li>
-<li>If left <= right, take the middle point.</li>
-<li>If middle point value < search value, middle point = recursive right half (middle + 1).</li>
+<li>If left &lt;= right, take the middle point.</li>
+<li>If middle point value &lt; search value, middle point = recursive right half (middle + 1).</li>
 <li>If middle point value > search value, middle point = recursive left half (middle - 1).</li>
 <li>If middle point value = search value, stop.</li>
 </ul>
 <ul>
 <li><strong>Non-Recursive Implementation:</strong></li>
-<li>If left <= right, take the middle point.</li>
-<li>If middle point value < search value, left = middle + 1.</li>
+<li>If left &lt;= right, take the middle point.</li>
+<li>If middle point value &lt; search value, left = middle + 1.</li>
 <li>If middle point value > search value, right = middle - 1.</li>
 <li>If middle point value = search value, stop.</li>
 </ul>
@@ -920,7 +921,7 @@ if (p != NULL)
 <li><strong>KMP:</strong></li>
 <li>int m = strlen(P); n[0] = 0;</li>
 <li>int i = 1, j = 0; // Initialize matching position.</li>
-<li>while (i < m) {</li>
+<li>while (i &lt; m) {</li>
 <li>if (pl[i] == pl[j]) {</li>
 <li>n[i] = j + 1; // Partial matching length increases.</li>
 <li>i++; j++;</li>
@@ -986,14 +987,14 @@ Improvement: flag records the position of the last exchange in a pass of compari
 <p>int i = left, j = right;</p>
 <p>while (i != j) // when i and j meet, this pass of partitioning is complete</p>
 <p>{</p>
-<p>while (a[j] >= a[k] && i < j) j--; // move j left until a[j] < a[k]</p>
-<p>if (i < j) // a[j] < a[k]</p>
+<p>while (a[j] >= a[k] && i &lt; j) j--; // move j left until a[j] &lt; a[k]</p>
+<p>if (i &lt; j) // a[j] &lt; a[k]</p>
 <p>{</p>
 <p>a[i] = a[j]; i++;</p>
 <p>// a[i] and a[j] swap</p>
 <p>}</p>
-<p>while (a[i] <= a[k] && i < j) i++; // move i right until a[i] > a[k]</p>
-<p>if (i < j) // a[i] > a[k]</p>
+<p>while (a[i] &lt;= a[k] && i &lt; j) i++; // move i right until a[i] > a[k]</p>
+<p>if (i &lt; j) // a[i] > a[k]</p>
 <p>{</p>
 <p>a[i] = a[j]; j--;</p>
 <p>// a[i] and a[j] swap</p>
@@ -1300,7 +1301,7 @@ void merge_sort(int *a, int left, int right) {
 <p>col: k = $\frac{[2n-(i-1)]j}{2} + i - (j-1)$</p>
 <p>- symmetric</p>
 <p>- lower-triangular:</p>
-<p>row: k = $\begin{cases} \frac{1}{2} i(i-1) + j & i \geq j \\ \frac{1}{2} j(j-1) + i & i < j \end{cases}$</p>
+<p>row: k = $\begin{cases} \frac{1}{2} i(i-1) + j & i \geq j \\ \frac{1}{2} j(j-1) + i & i &lt; j \end{cases}$</p>
 <p>- diagonal:</p>
 <p>row: k = $\begin{cases} (\lfloor \frac{m}{2} \rfloor + 1) \cdot i + j - \lfloor \frac{m}{2} \rfloor + 1 & else \\ 0 & if not (i \leq j \&\& j \leq i + \lfloor \frac{m}{2} \rfloor) \&\& (i \leq j) \end{cases}$</p>
 <p>c. sparse matrix: B(row, col, val)</p>
@@ -1420,9 +1421,9 @@ void merge_sort(int *a, int left, int right) {
     <div class="page-number">Page 7</div>
     <div class="page-content">
       <p>C. Binary search tree BST</p>
-<p>depth h: h < n < 2^h - 1</p>
+<p>depth h: h &lt; n &lt; 2^h - 1</p>
 <ul>
-<li>N_left < N_right : in order insertion, time, space:</li>
+<li>N_left &lt; N_right : in order insertion, time, space:</li>
 <li>deletion { leaf: delete directly (alogn) ~ O(n)</li>
 </ul>
 <p>degree 1 node: delete following child</p>
@@ -1430,7 +1431,7 @@ void merge_sort(int *a, int left, int right) {
 <p>d. Heap (binary sort) findmin/findmax in O(1)</p>
 <p>depth h: 2^(h-1) ≤ n ≤ 2^h - 1</p>
 <p>{ max-heap: parent > kid } list, complete binary tree</p>
-<p>{ min-heap: parent < kid } index by layer</p>
+<p>{ min-heap: parent &lt; kid } index by layer</p>
 <ul>
 <li>insertion: insert to rear (lower right), sift up the element: O(logn)</li>
 <li>deletion: { directly delete if at rear</li>
@@ -1491,7 +1492,7 @@ void merge_sort(int *a, int left, int right) {
       <p>5.5 Single source shortest path (all sinks)</p>
 <p>a. w/o negative weights: Dijkstra, based on priority queue O((V + E) log V) faster than iterative DFS's</p>
 <p>b. w/ negative weights: Bellman-Ford, slower than Dijkstra O(V * E)</p>
-<p>c. SPFA: Shortest path faster algorithm w/ negative weights O(k * E), k << V</p>
+<p>c. SPFA: Shortest path faster algorithm w/ negative weights O(k * E), k &lt;&lt; V</p>
 <p>5.6 acyclic shortest path, DAGs</p>
 <p>O(V + E)</p>
 <p>5.7 topological sorting, DAGs</p>
@@ -1761,237 +1762,53 @@ void merge_sort(int *a, int left, int right) {
   <div class="page-card" id="p3-pg4">
     <div class="page-number">Page 4</div>
     <div class="page-content">
-      <h3>Divide and Conquer Algorithms</h3>
-<h4>Recurrences (Master Theorem)</h4>
+<h3>Divide and Conquer Algorithms</h3>
+<h4>Recurrences and the Master Theorem</h4>
+<p>A divide-and-conquer algorithm that splits a problem of size $n$ into $a$ subproblems of size $n/b$ and spends $\Theta(n^k)$ on the split and the merge satisfies</p>
+<p>$$T(n) = a\,T\!\left(\frac{n}{b}\right) + \Theta(n^k)$$</p>
+<p>$$T(n) = \begin{cases} \Theta(n^{\log_b a}) & a > b^k \\ \Theta(n^k \log n) & a = b^k \\ \Theta(n^k) & a &lt; b^k \end{cases}$$</p>
+<h4>Merge Sort</h4>
 <ul>
-<li>Algorithms for sorting, multiplication, integer multiplication</li>
-<li>Finding closest pairs, matrix multiplication</li>
+<li>$T(n) = 2T(n/2) + \Theta(n) \implies T(n) = \Theta(n \log n)$ &nbsp; ($a = b^k$ with $a = b = 2$, $k = 1$)</li>
 </ul>
 <h4>Quick Sort</h4>
 <ul>
-<li>$T(n) = 2T(n/2) + \Theta(n)$</li>
+<li>Average case, a balanced split: $T(n) = 2T(n/2) + \Theta(n) = \Theta(n \log n)$</li>
+<li>Worst case, a maximally unbalanced split: $T(n) = T(n-1) + \Theta(n) = \Theta(n^2)$</li>
 </ul>
-<h4>Merge Sort</h4>
+<h4>Matrix Multiplication (naive divide and conquer)</h4>
 <ul>
-<li>$T(n) = T(n/2) + T(n/2) + \Theta(n)$</li>
+<li>Eight products of $\tfrac{n}{2} \times \tfrac{n}{2}$ blocks, plus $\Theta(n^2)$ of additions:
+$$T(n) = 8T(n/2) + \Theta(n^2) \implies T(n) = \Theta(n^{\log_2 8}) = \Theta(n^3)$$
+no better than the triple loop.</li>
 </ul>
 <h4>Strassen's Algorithm</h4>
 <ul>
-<li>$T(n) = 7T(n/2) + \Theta(n)$</li>
+<li>Seven products instead of eight, at the cost of more additions:
+$$T(n) = 7T(n/2) + \Theta(n^2) \implies T(n) = \Theta(n^{\log_2 7}) = \Theta(n^{2.807})$$</li>
 </ul>
-<h4>Integer Multiplication</h4>
+<h4>Integer Multiplication (Karatsuba)</h4>
 <ul>
-<li>$T(n) = 8T(n/2) + n^2$</li>
-</ul>
-<h4>Matrix Multiplication</h4>
-<ul>
-<li>$T(n) = n^3$</li>
+<li>Splitting each $n$-digit factor in half needs four half-size products; writing the middle one as a difference of products already computed leaves three:
+$$T(n) = 3T(n/2) + \Theta(n) \implies T(n) = \Theta(n^{\log_2 3}) = \Theta(n^{1.585})$$</li>
 </ul>
 <h4>Multiplication of Polynomials</h4>
 <ul>
-<li>$T(m) = aT(m/b) + cn^c$ (n > b)</li>
-<li>$= a(aT(n/b^2) + c(n/b))$ + cn</li>
-<li>$= a\log n + n^{1.584}$</li>
+<li>The same trick on coefficients gives $\Theta(n^{1.585})$; evaluating at the $n$ roots of unity, multiplying pointwise and interpolating (the FFT) gives
+$$T(n) = 2T(n/2) + \Theta(n) \implies T(n) = \Theta(n \log n)$$</li>
 </ul>
 <h4>Unbalanced Division</h4>
 <ul>
-<li>$T(n) = n\log n + n^{1.584}$</li>
+<li>A split in a fixed ratio is still $\Theta(n\log n)$, since the recursion tree keeps depth $\Theta(\log n)$ and every level costs $\Theta(n)$:
+$$T(n) = T(n/3) + T(2n/3) + \Theta(n) = \Theta(n \log n)$$</li>
 </ul>
-<h4>Adjacent</h4>
+<h4>Closest Pair of Points</h4>
 <ul>
-<li>$T(n) = 2T(n/2) + \Theta(n)$</li>
+<li><strong>1-D version:</strong> sort, then scan adjacent pairs &mdash; $\Theta(n \log n)$, and $\Theta(n)$ once the points are sorted.</li>
+<li><strong>2-D version:</strong> split by the median $x$, recurse on each half, and merge by examining only the points within $\delta$ of the dividing line, in order of $y$; each such point need be compared with at most the next seven:
+$$T(n) = 2T(n/2) + \Theta(n) \implies T(n) = \Theta(n \log n)$$
+(after an initial $\Theta(n\log n)$ presort by $x$ and by $y$).</li>
 </ul>
-<h4>1-D Version</h4>
-<ul>
-<li>$D(n) = \Theta(n)$</li>
-</ul>
-<h4>2-D Version</h4>
-<ul>
-<li>$T(n) = T(n/2) + T(n/2) + \Theta(n)$</li>
-</ul>
-<h4>Divide and Conquer</h4>
-<ul>
-<li>$T(n) = 2T(n/2) + \Theta(n)$</li>
-</ul>
-<h4>Strassen's Algorithm</h4>
-<ul>
-<li>$T(n) = 7T(n/2) + \Theta(n)$</li>
-</ul>
-<h4>Integer Multiplication</h4>
-<ul>
-<li>$T(n) = 8T(n/2) + n^2$</li>
-</ul>
-<h4>Matrix Multiplication</h4>
-<ul>
-<li>$T(n) = n^3$</li>
-</ul>
-<h4>Multiplication of Polynomials</h4>
-<ul>
-<li>$T(m) = aT(m/b) + cn^c$ (n > b)</li>
-<li>$= a(aT(n/b^2) + c(n/b))$ + cn</li>
-<li>$= a\log n + n^{1.584}$</li>
-</ul>
-<h4>Unbalanced Division</h4>
-<ul>
-<li>$T(n) = n\log n + n^{1.584}$</li>
-</ul>
-<h4>Adjacent</h4>
-<ul>
-<li>$T(n) = 2T(n/2) + \Theta(n)$</li>
-</ul>
-<h4>1-D Version</h4>
-<ul>
-<li>$D(n) = \Theta(n)$</li>
-</ul>
-<h4>2-D Version</h4>
-<ul>
-<li>$T(n) = T(n/2) + T(n/2) + \Theta(n)$</li>
-</ul>
-<h4>Divide and Conquer</h4>
-<ul>
-<li>$T(n) = 2T(n/2) + \Theta(n)$</li>
-</ul>
-<h4>Strassen's Algorithm</h4>
-<ul>
-<li>$T(n) = 7T(n/2) + \Theta(n)$</li>
-</ul>
-<h4>Integer Multiplication</h4>
-<ul>
-<li>$T(n) = 8T(n/2) + n^2$</li>
-</ul>
-<h4>Matrix Multiplication</h4>
-<ul>
-<li>$T(n) = n^3$</li>
-</ul>
-<h4>Multiplication of Polynomials</h4>
-<ul>
-<li>$T(m) = aT(m/b) + cn^c$ (n > b)</li>
-<li>$= a(aT(n/b^2) + c(n/b))$ + cn</li>
-<li>$= a\log n + n^{1.584}$</li>
-</ul>
-<h4>Unbalanced Division</h4>
-<ul>
-<li>$T(n) = n\log n + n^{1.584}$</li>
-</ul>
-<h4>Adjacent</h4>
-<ul>
-<li>$T(n) = 2T(n/2) + \Theta(n)$</li>
-</ul>
-<h4>1-D Version</h4>
-<ul>
-<li>$D(n) = \Theta(n)$</li>
-</ul>
-<h4>2-D Version</h4>
-<ul>
-<li>$T(n) = T(n/2) + T(n/2) + \Theta(n)$</li>
-</ul>
-<h4>Divide and Conquer</h4>
-<ul>
-<li>$T(n) = 2T(n/2) + \Theta(n)$</li>
-</ul>
-<h4>Strassen's Algorithm</h4>
-<ul>
-<li>$T(n) = 7T(n/2) + \Theta(n)$</li>
-</ul>
-<h4>Integer Multiplication</h4>
-<ul>
-<li>$T(n) = 8T(n/2) + n^2$</li>
-</ul>
-<h4>Matrix Multiplication</h4>
-<ul>
-<li>$T(n) = n^3$</li>
-</ul>
-<h4>Multiplication of Polynomials</h4>
-<ul>
-<li>$T(m) = aT(m/b) + cn^c$ (n > b)</li>
-<li>$= a(aT(n/b^2) + c(n/b))$ + cn</li>
-<li>$= a\log n + n^{1.584}$</li>
-</ul>
-<h4>Unbalanced Division</h4>
-<ul>
-<li>$T(n) = n\log n + n^{1.584}$</li>
-</ul>
-<h4>Adjacent</h4>
-<ul>
-<li>$T(n) = 2T(n/2) + \Theta(n)$</li>
-</ul>
-<h4>1-D Version</h4>
-<ul>
-<li>$D(n) = \Theta(n)$</li>
-</ul>
-<h4>2-D Version</h4>
-<ul>
-<li>$T(n) = T(n/2) + T(n/2) + \Theta(n)$</li>
-</ul>
-<h4>Divide and Conquer</h4>
-<ul>
-<li>$T(n) = 2T(n/2) + \Theta(n)$</li>
-</ul>
-<h4>Strassen's Algorithm</h4>
-<ul>
-<li>$T(n) = 7T(n/2) + \Theta(n)$</li>
-</ul>
-<h4>Integer Multiplication</h4>
-<ul>
-<li>$T(n) = 8T(n/2) + n^2$</li>
-</ul>
-<h4>Matrix Multiplication</h4>
-<ul>
-<li>$T(n) = n^3$</li>
-</ul>
-<h4>Multiplication of Polynomials</h4>
-<ul>
-<li>$T(m) = aT(m/b) + cn^c$ (n > b)</li>
-<li>$= a(aT(n/b^2) + c(n/b))$ + cn</li>
-<li>$= a\log n + n^{1.584}$</li>
-</ul>
-<h4>Unbalanced Division</h4>
-<ul>
-<li>$T(n) = n\log n + n^{1.584}$</li>
-</ul>
-<h4>Adjacent</h4>
-<ul>
-<li>$T(n) = 2T(n/2) + \Theta(n)$</li>
-</ul>
-<h4>1-D Version</h4>
-<ul>
-<li>$D(n) = \Theta(n)$</li>
-</ul>
-<h4>2-D Version</h4>
-<ul>
-<li>$T(n) = T(n/2) + T(n/2) + \Theta(n)$</li>
-</ul>
-<h4>Divide and Conquer</h4>
-<ul>
-<li>$T(n) = 2T(n/2) + \Theta(n)$</li>
-</ul>
-<h4>Strassen's Algorithm</h4>
-<ul>
-<li>$T(n) = 7T(n/2) + \Theta(n)$</li>
-</ul>
-<h4>Integer Multiplication</h4>
-<ul>
-<li>$T(n) = 8T(n/2) + n^2$</li>
-</ul>
-<h4>Matrix Multiplication</h4>
-<ul>
-<li>$T(n) = n^3$</li>
-</ul>
-<h4>Multiplication of Polynomials</h4>
-<ul>
-<li>$T(m) = aT(m/b) + cn^c$ (n > b)</li>
-<li>$= a(aT(n/b^2) + c(n/b))$ + cn</li>
-<li>$= a\log n + n^{1.584}$</li>
-</ul>
-<h4>Unbalanced Division</h4>
-<ul>
-<li>$T(n) = n\log n + n^{1.584}$</li>
-</ul>
-<h4>Adjacent</h4>
-<ul>
-<li>$T(n) = 2T(n/2) + \Theta(n)$</li>
-</ul>
-<h4>1-D Version</h4>
     </div>
   </div>
 
@@ -1999,71 +1816,22 @@ void merge_sort(int *a, int left, int right) {
   <div class="page-card" id="p3-pg5">
     <div class="page-number">Page 5</div>
     <div class="page-content">
-      <p>Dynamic Programming</p>
-<p>DP: overlapping sub-problems</p>
-<p>Design the recurrence using subproblems, then write the program</p>
-<p>Algorithms for sequencing related problems, edit distance, knapsack, weighted interval scheduling, and max weight subset of mutually compatible jobs.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d + OPT(i-1,j-1) otherwise.</p>
-<p>OPT(i,j) = ∑j=0^i d</p>
+<h3>Dynamic Programming</h3>
+<p>Dynamic programming applies where the subproblems <em>overlap</em>: design a recurrence over subproblems, then evaluate it bottom-up (or memoize it top-down) so that each subproblem is solved once.</p>
+<p>Typical problems: weighted interval scheduling (the maximum-weight subset of mutually compatible jobs), the knapsack problem, sequence alignment and edit distance, and shortest paths with negative edges.</p>
+<h4>Weighted Interval Scheduling</h4>
+<p>Sort the jobs by finishing time and let $p(j)$ be the largest index $i &lt; j$ with job $i$ compatible with job $j$. Either job $j$ is taken or it is not:</p>
+<p>$$\mathrm{OPT}(j) = \max\big\{\,v_j + \mathrm{OPT}(p(j)),\ \ \mathrm{OPT}(j-1)\,\big\}, \qquad \mathrm{OPT}(0) = 0$$</p>
+<p>$\Theta(n\log n)$ with the sort, $\Theta(n)$ afterwards.</p>
+<h4>Knapsack</h4>
+<p>With items $1,\dots,n$ of weight $w_i$ and value $v_i$ and a capacity $W$, let $\mathrm{OPT}(i, w)$ be the best value using only the first $i$ items within weight $w$:</p>
+<p>$$\mathrm{OPT}(i, w) = \begin{cases} \mathrm{OPT}(i-1,\, w) & w_i > w \\[2pt] \max\big\{\mathrm{OPT}(i-1,\, w),\ \ v_i + \mathrm{OPT}(i-1,\, w - w_i)\big\} & \text{otherwise} \end{cases}$$</p>
+<p>with $\mathrm{OPT}(0, w) = 0$. The table has $nW$ entries, so the running time is $\Theta(nW)$ &mdash; pseudo-polynomial, since $W$ is exponential in its own encoding length.</p>
+<h4>Sequence Alignment / Edit Distance</h4>
+<p>With gap penalty $\delta$ and mismatch cost $\alpha_{x_i y_j}$ (zero when the symbols agree), $\mathrm{OPT}(i,j)$ is the cost of the best alignment of $x_1\cdots x_i$ with $y_1\cdots y_j$:</p>
+<p>$$\mathrm{OPT}(i, j) = \min\big\{\,\alpha_{x_i y_j} + \mathrm{OPT}(i-1,\, j-1),\ \ \delta + \mathrm{OPT}(i-1,\, j),\ \ \delta + \mathrm{OPT}(i,\, j-1)\,\big\}$$</p>
+<p>$$\mathrm{OPT}(i, 0) = i\delta, \qquad \mathrm{OPT}(0, j) = j\delta$$</p>
+<p>Running time $\Theta(mn)$ and space $\Theta(mn)$; the space can be cut to $\Theta(m+n)$ by Hirschberg's divide-and-conquer on the alignment, keeping the $\Theta(mn)$ time.</p>
     </div>
   </div>
 
@@ -2071,196 +1839,23 @@ void merge_sort(int *a, int left, int right) {
   <div class="page-card" id="p3-pg6">
     <div class="page-number">Page 6</div>
     <div class="page-content">
-      <p><strong>Network Flows</strong></p>
+<p><strong>Network Flows</strong></p>
 <ul>
-<li>Directed graph, no parallel edges.</li>
-<li>Formulate as min-cut.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
-<li>Directed graph, no parallel edges.</li>
+<li>A flow network is a directed graph without parallel edges, with a capacity $c(e) &gt; 0$ on each edge, a source $s$ and a sink $t$.</li>
+<li>An $s$&ndash;$t$ flow satisfies the capacity constraint $0 \le f(e) \le c(e)$ on every edge and conservation $\sum_{e \text{ into } v} f(e) = \sum_{e \text{ out of } v} f(e)$ at every $v \neq s, t$. Its value is $v(f) = \sum_{e \text{ out of } s} f(e)$.</li>
+<li>An $s$&ndash;$t$ cut $(A, B)$ splits the vertices with $s \in A$, $t \in B$; its capacity is $c(A,B) = \sum_{e \text{ out of } A} c(e)$.</li>
 </ul>
+<p><strong>Weak duality.</strong> For any flow $f$ and any cut $(A,B)$, $v(f) = f^{\text{out}}(A) - f^{\text{in}}(A) \le c(A, B)$. Hence the maximum flow is at most the minimum cut, and a flow matching a cut certifies both are optimal.</p>
+<p><strong>Max-flow min-cut theorem.</strong> The value of a maximum flow equals the capacity of a minimum cut.</p>
+<ul>
+<li><strong>Residual graph $G_f$:</strong> each edge $e = (u,v)$ with $f(e) &lt; c(e)$ contributes a forward edge of residual capacity $c(e) - f(e)$, and each edge with $f(e) &gt; 0$ a backward edge $(v,u)$ of residual capacity $f(e)$.</li>
+<li><strong>Augmenting path:</strong> an $s$&ndash;$t$ path in $G_f$; pushing its bottleneck capacity along it raises $v(f)$ by that amount.</li>
+<li><strong>Ford&ndash;Fulkerson:</strong> augment while an augmenting path exists. It terminates with integral capacities, in $O(mC)$ time where $C$ is the total capacity out of $s$ &mdash; pseudo-polynomial, and with irrational capacities it need not terminate at all.</li>
+<li><strong>Edmonds&ndash;Karp</strong> (augment along a shortest path, found by BFS): $O(m^2 n)$, independent of the capacities. Choosing the <em>fattest</em> path instead gives $O(m \log C \cdot (m + n\log n))$.</li>
+<li>When no augmenting path remains, let $A$ be the set reachable from $s$ in $G_f$; then $(A, V \setminus A)$ is a minimum cut, which proves the theorem and formulates the problem as min-cut.</li>
+<li><strong>Integrality:</strong> with integer capacities some maximum flow is integral.</li>
+</ul>
+<p><strong>Applications:</strong> bipartite matching (unit capacities, by K&ouml;nig's theorem matching $=$ vertex cover), disjoint paths and Menger's theorem, circulation with demands and lower bounds, survey design, airline scheduling, image segmentation, project selection.</p>
     </div>
   </div>
 
@@ -2278,14 +1873,14 @@ void merge_sort(int *a, int left, int right) {
 <p>$$\text{s.t. } Ax \leq b$$</p>
 <p>$$x \geq 0$$</p>
 <p>$$\min y^T b$$</p>
-<p>$$\text{s.t. } y^T A x \geq c$$</p>
+<p>$$\text{s.t. } y^T A \geq c^T$$</p>
 <p>$$y \geq 0$$</p>
 <p>It doesn't matter whether the row-player or the column-player has to commit to a strategy first.</p>
 <p>$$\max c^T x$$</p>
 <p>$$\text{s.t. } Ax \leq b$$</p>
 <p>$$x \geq 0$$</p>
 <p>$$\min y^T b$$</p>
-<p>$$\text{s.t. } y^T A x \geq c$$</p>
+<p>$$\text{s.t. } y^T A \geq c^T$$</p>
 <p>$$y \geq 0$$</p>
 <p>$$B = c^T$$</p>
 <p>$$A = -A^T$$</p>

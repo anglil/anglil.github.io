@@ -245,7 +245,7 @@
       $$N_\delta[\varphi(t)] = \langle \delta(t), \varphi(t) \rangle = \varphi(0)$$
       <ul>
         <li><strong>Distribution (Generalized Function) $\delta(t)$:</strong> Assigns the value $\varphi(0)$ to $\varphi(t)$.</li>
-        <li><strong>Test Function $\varphi(t)$:</strong> Smooth function of compact support $\varphi(t) \in C^\infty(\mathbb{R})$ (i.e., $D(\mathbb{R})$), where $\varphi(t) \neq 0$ only on a bounded open interval $a < t < b$ ($-\infty < a, b < \infty$).</li>
+        <li><strong>Test Function $\varphi(t)$:</strong> Smooth function of compact support $\varphi(t) \in C^\infty(\mathbb{R})$ (i.e., $D(\mathbb{R})$), where $\varphi(t) \neq 0$ only on a bounded open interval $a &lt; t &lt; b$ ($-\infty &lt; a, b &lt; \infty$).</li>
       </ul>
       <p><strong>Fundamental Properties of $\delta(t)$:</strong></p>
       <ol>
@@ -270,7 +270,7 @@
       </ul>
 
       <h4>3. Riemann–Lebesgue Lemma in Distribution Sense</h4>
-      $$N_{e^{-j\omega t}}[\varphi(t)] = \lim_{\omega \to \infty} \int_a^b e^{-j\omega t} \varphi(t) \, dt = 0 \quad (-\infty < a, b < \infty)$$
+      $$N_{e^{-j\omega t}}[\varphi(t)] = \lim_{\omega \to \infty} \int_a^b e^{-j\omega t} \varphi(t) \, dt = 0 \quad (-\infty &lt; a, b &lt; \infty)$$
       <ul>
         <li>① As $\omega \to \infty$, in the distributional (weak) sense, $e^{-j\omega t} = e^{j\omega t} = \cos(\omega t) = \sin(\omega t) = 0$.</li>
       </ul>
@@ -328,11 +328,11 @@
       <h4>3. System Impulse Response $h(t)$ Properties</h4>
       <ul>
         <li>① <strong>Invertibility:</strong> $h(t) * \tilde{h}(t) = \delta(t)$</li>
-        <li>② <strong>Causality:</strong> $h(t) = h(t) u(t)$ (i.e., $h(t) = 0$ for $t < 0$)</li>
-        <li>③ <strong>Stability (BIBO):</strong> Suppose $|e(t)| \le B < \infty$:
+        <li>② <strong>Causality:</strong> $h(t) = h(t) u(t)$ (i.e., $h(t) = 0$ for $t &lt; 0$)</li>
+        <li>③ <strong>Stability (BIBO):</strong> Suppose $|e(t)| \le B &lt; \infty$:
           $$|r(t)| = \left|\int_{-\infty}^{\infty} h(\tau) e(t - \tau) \, d\tau\right| \le \int_{-\infty}^{\infty} |h(\tau)| \, |e(t - \tau)| \, d\tau \le B \int_{-\infty}^{\infty} |h(\tau)| \, d\tau$$
           Therefore, a necessary and sufficient condition for BIBO stability is absolute integrability:
-          $$\int_{-\infty}^{\infty} |h(\tau)| \, d\tau < \infty$$
+          $$\int_{-\infty}^{\infty} |h(\tau)| \, d\tau &lt; \infty$$
         </li>
       </ul>
     </div>
@@ -347,20 +347,20 @@
       <ul>
         <li>① <strong>Analysis Equation (Direct Transform):</strong>
           $$F(s) = \int_{-\infty}^{\infty} f(t) e^{-st} \, dt, \quad s = \sigma + j\omega$$
-          <strong>Region of Convergence (ROC):</strong> $\text{ROC} = \left\{ s \;\middle|\; \int_{-\infty}^{\infty} |f(t)| e^{-\sigma t} \, dt < \infty \right\}$, which forms a vertical strip in the $s$-plane:
+          <strong>Region of Convergence (ROC):</strong> $\text{ROC} = \left\{ s \;\middle|\; \int_{-\infty}^{\infty} |f(t)| e^{-\sigma t} \, dt &lt; \infty \right\}$, which forms a vertical strip in the $s$-plane:
           $$\begin{cases}
-          \text{Left-sided signal:} & \text{ROC} = \{ s \mid -\infty < \sigma < \sigma_r \} \\
-          \text{Right-sided signal:} & \text{ROC} = \{ s \mid \sigma_l < \sigma < \infty \} \\
-          \text{Two-sided signal:} & \text{ROC} = \{ s \mid \sigma_l < \sigma < \sigma_r \}
+          \text{Left-sided signal:} & \text{ROC} = \{ s \mid -\infty &lt; \sigma &lt; \sigma_r \} \\
+          \text{Right-sided signal:} & \text{ROC} = \{ s \mid \sigma_l &lt; \sigma &lt; \infty \} \\
+          \text{Two-sided signal:} & \text{ROC} = \{ s \mid \sigma_l &lt; \sigma &lt; \sigma_r \}
           \end{cases}$$
         </li>
         <li>② <strong>Synthesis Equation (Inverse Transform):</strong>
           $$f(t) = \frac{1}{2\pi j} \int_{\sigma - j\infty}^{\sigma + j\infty} F(s) e^{st} \, ds = \sum_{p_i} \text{Res}[F(s)e^{st}, p_i] \quad (\sigma \in \text{ROC})$$
           For the same algebraic expression $F(s)$, the time-domain signal depends on the ROC:
           $$\begin{cases}
-          \text{If } \text{ROC} = \{ s \mid -\infty < \sigma < \sigma_r \}, & f(t) = f(t) u(-t) \quad (\text{left-sided}) \\
-          \text{If } \text{ROC} = \{ s \mid \sigma_l < \sigma < \infty \}, & f(t) = f(t) u(t) \quad (\text{right-sided}) \\
-          \text{If } \text{ROC} = \{ s \mid \sigma_l < \sigma < \sigma_r \}, & f(t) = f_r(t) u(t) + f_l(t) u(-t) \quad (\text{two-sided})
+          \text{If } \text{ROC} = \{ s \mid -\infty &lt; \sigma &lt; \sigma_r \}, & f(t) = f(t) u(-t) \quad (\text{left-sided}) \\
+          \text{If } \text{ROC} = \{ s \mid \sigma_l &lt; \sigma &lt; \infty \}, & f(t) = f(t) u(t) \quad (\text{right-sided}) \\
+          \text{If } \text{ROC} = \{ s \mid \sigma_l &lt; \sigma &lt; \sigma_r \}, & f(t) = f_r(t) u(t) + f_l(t) u(-t) \quad (\text{two-sided})
           \end{cases}$$
         </li>
       </ul>
@@ -373,7 +373,7 @@
       <ul>
         <li>① <strong>Distinct Real Poles:</strong>
           $$\begin{cases}
-          m < n \text{ (Proper):} & \text{Partial fraction expansion with residues } K_i = \left.(s - p_i) H(s)\right|_{s=p_i} \\
+          m &lt; n \text{ (Proper):} & \text{Partial fraction expansion with residues } K_i = \left.(s - p_i) H(s)\right|_{s=p_i} \\
           m \ge n \text{ (Improper):} & \text{Long division first; note } \mathcal{L}^{-1}(s^k) = \delta^{(k)}(t)
           \end{cases}$$
         </li>
@@ -399,7 +399,7 @@
         <li>③ <strong>Stability:</strong>
           <ol>
             <li><strong>Stable $\Longleftrightarrow$ ROC contains the $j\omega$-axis ($\text{Re}(s) = 0$):</strong>
-              $$\int_{-\infty}^{\infty} |h(t)| \, dt < \infty \Longleftrightarrow \left.\int_{-\infty}^{\infty} |h(t) e^{-st}| \, dt\right|_{s=j\omega} < \infty \implies |H(s)|\Big|_{s=j\omega} < \infty$$
+              $$\int_{-\infty}^{\infty} |h(t)| \, dt &lt; \infty \Longleftrightarrow \left.\int_{-\infty}^{\infty} |h(t) e^{-st}| \, dt\right|_{s=j\omega} &lt; \infty \implies |H(s)|\Big|_{s=j\omega} &lt; \infty$$
             </li>
             <li><strong>Marginally Stable $\Longleftrightarrow$</strong> ROC has the $j\omega$-axis as its boundary (with only simple poles on the $j\omega$-axis).</li>
             <li><strong>Unstable $\Longleftrightarrow$</strong> ROC does not contain the $j\omega$-axis.</li>
@@ -678,11 +678,11 @@
       <h4>3. Discrete-Time System Impulse Response $h(n)$ Properties</h4>
       <ul>
         <li>① <strong>Invertibility:</strong> $h(n) * \tilde{h}(n) = \delta(n)$</li>
-        <li>② <strong>Causality:</strong> $h(n) = h(n) u(n)$ (i.e., $h(n) = 0$ for $n < 0$)</li>
-        <li>③ <strong>Stability (BIBO):</strong> For bounded input $|e(n)| \le B < \infty$:
+        <li>② <strong>Causality:</strong> $h(n) = h(n) u(n)$ (i.e., $h(n) = 0$ for $n &lt; 0$)</li>
+        <li>③ <strong>Stability (BIBO):</strong> For bounded input $|e(n)| \le B &lt; \infty$:
           $$|r(n)| = \left|\sum_{m=-\infty}^{\infty} h(m) e(n - m)\right| \le \sum_{m=-\infty}^{\infty} |h(m)| \, |e(n - m)| \le B \sum_{m=-\infty}^{\infty} |h(m)|$$
           Thus, BIBO stability holds if and only if $h(n)$ is absolutely summable:
-          $$\sum_{m=-\infty}^{\infty} |h(m)| < \infty$$
+          $$\sum_{m=-\infty}^{\infty} |h(m)| &lt; \infty$$
         </li>
       </ul>
     </div>
@@ -735,20 +735,20 @@
       <ul>
         <li>① <strong>Direct Transform:</strong>
           $$X(z) = \sum_{n=-\infty}^{\infty} x(n) z^{-n}, \quad z = r e^{j\omega}$$
-          <strong>Region of Convergence (ROC):</strong> $\text{ROC} = \left\{ z \;\middle|\; \sum_{n=-\infty}^{\infty} |x(n) z^{-n}| < \infty \right\}$, forming an annulus (ring) in the $z$-plane:
+          <strong>Region of Convergence (ROC):</strong> $\text{ROC} = \left\{ z \;\middle|\; \sum_{n=-\infty}^{\infty} |x(n) z^{-n}| &lt; \infty \right\}$, forming an annulus (ring) in the $z$-plane:
           $$\begin{cases}
-          \text{Left-sided sequence:} & \text{ROC} = \{ z \mid 0 \le |z| < r_o \} \quad (\text{may exclude } z = 0) \\
-          \text{Right-sided sequence:} & \text{ROC} = \{ z \mid r_i < |z| \le \infty \} \quad (\text{may exclude } z = \infty) \\
-          \text{Two-sided sequence:} & \text{ROC} = \{ z \mid r_i < |z| < r_o \}
+          \text{Left-sided sequence:} & \text{ROC} = \{ z \mid 0 \le |z| &lt; r_o \} \quad (\text{may exclude } z = 0) \\
+          \text{Right-sided sequence:} & \text{ROC} = \{ z \mid r_i &lt; |z| \le \infty \} \quad (\text{may exclude } z = \infty) \\
+          \text{Two-sided sequence:} & \text{ROC} = \{ z \mid r_i &lt; |z| &lt; r_o \}
           \end{cases}$$
         </li>
         <li>② <strong>Inverse $z$-Transform (Contour Integration &amp; Residue Theorem):</strong>
           $$x(n) = \frac{1}{2\pi j} \oint_C X(z) z^{n-1} \, dz = \sum_{p_i \text{ inside } C} \text{Res}[X(z) z^{n-1}, p_i] \quad (C \subset \text{ROC})$$
           For the same rational $X(z)$, the sequence depends on the ROC:
           $$\begin{cases}
-          \text{If } \text{ROC} = \{ z \mid 0 \le |z| < r_i \}, & x(n) = x(n) u(-n-1) \quad (\text{left-sided}) \\
+          \text{If } \text{ROC} = \{ z \mid 0 \le |z| &lt; r_i \}, & x(n) = x(n) u(-n-1) \quad (\text{left-sided}) \\
           \text{If } \text{ROC} = \{ z \mid |z| > r_o \}, & x(n) = x(n) u(n) \quad (\text{right-sided}) \\
-          \text{If } \text{ROC} = \{ z \mid r_i < |z| < r_o \}, & x(n) = x_r(n) u(n) + x_l(n) u(-n-1) \quad (\text{two-sided})
+          \text{If } \text{ROC} = \{ z \mid r_i &lt; |z| &lt; r_o \}, & x(n) = x_r(n) u(n) + x_l(n) u(-n-1) \quad (\text{two-sided})
           \end{cases}$$
         </li>
       </ul>
@@ -760,7 +760,7 @@
       <ul>
         <li>① <strong>Distinct Real Poles:</strong>
           $$\begin{cases}
-          m < n: & \text{Partial fractions on } \frac{H(z)}{z} \text{ with } K_i = \left.(z - p_i)\frac{H(z)}{z}\right|_{z=p_i} \\
+          m &lt; n: & \text{Partial fractions on } \frac{H(z)}{z} \text{ with } K_i = \left.(z - p_i)\frac{H(z)}{z}\right|_{z=p_i} \\
           m \ge n: & \text{Long division; note } \mathcal{Z}^{-1}(z^k) = \delta(n + k)
           \end{cases}$$
         </li>
@@ -785,7 +785,7 @@
         <li>③ <strong>Stability:</strong>
           <ol>
             <li><strong>Stable $\Longleftrightarrow$ ROC contains the unit circle $|z| = 1$:</strong>
-              $$\sum_{n=-\infty}^{\infty} |h(n)| < \infty \Longleftrightarrow \left.\sum_{n=-\infty}^{\infty} |h(n) z^{-n}|\right|_{|z|=1} < \infty \implies |H(z)|\Big|_{|z|=1} < \infty$$
+              $$\sum_{n=-\infty}^{\infty} |h(n)| &lt; \infty \Longleftrightarrow \left.\sum_{n=-\infty}^{\infty} |h(n) z^{-n}|\right|_{|z|=1} &lt; \infty \implies |H(z)|\Big|_{|z|=1} &lt; \infty$$
             </li>
             <li><strong>Marginally Stable $\Longleftrightarrow$</strong> ROC has the unit circle $|z| = 1$ as its boundary (with simple poles on $|z| = 1$).</li>
             <li><strong>Unstable $\Longleftrightarrow$</strong> ROC does not contain the unit circle $|z| = 1$.</li>
@@ -1065,7 +1065,7 @@
       $$X\left(k + \frac{N}{2}\right) = \sum_{r=0}^{\frac{N}{2}-1} x(2r) W_{N/2}^{rk} + W_N^{k + \frac{N}{2}} \sum_{r=0}^{\frac{N}{2}-1} x(2r + 1) W_{N/2}^{rk} = \sum_{r=0}^{\frac{N}{2}-1} x(2r) W_{N/2}^{rk} - W_N^k \sum_{r=0}^{\frac{N}{2}-1} x(2r + 1) W_{N/2}^{rk}$$
 
       <h4>② Radix-2 Decimation-in-Frequency (DIF) FFT</h4>
-      <p>Split the summation interval into first half ($0 \le n < N/2$) and second half ($n + N/2$), then evaluate at even ($k = 2r$) and odd ($k = 2r + 1$) frequencies:</p>
+      <p>Split the summation interval into first half ($0 \le n &lt; N/2$) and second half ($n + N/2$), then evaluate at even ($k = 2r$) and odd ($k = 2r + 1$) frequencies:</p>
       $$X(2r) = \sum_{n=0}^{N-1} x(n) W_N^{2rn} = \sum_{n=0}^{\frac{N}{2}-1} x(n) W_{N/2}^{rn} + \sum_{n=0}^{\frac{N}{2}-1} x\left(n + \frac{N}{2}\right) W_{N/2}^{r(n + \frac{N}{2})} = \sum_{n=0}^{\frac{N}{2}-1} \left[ x(n) + x\left(n + \frac{N}{2}\right) \right] W_{N/2}^{rn}$$
       $$X(2r + 1) = \sum_{n=0}^{N-1} x(n) W_N^{(2r + 1)n} = \sum_{n=0}^{\frac{N}{2}-1} x(n) W_N^n W_{N/2}^{rn} + \sum_{n=0}^{\frac{N}{2}-1} x\left(n + \frac{N}{2}\right) W_N^{(2r + 1)(n + \frac{N}{2})} = \sum_{n=0}^{\frac{N}{2}-1} \left\{ \left[ x(n) - x\left(n + \frac{N}{2}\right) \right] W_N^n \right\} W_{N/2}^{rn}$$
 
@@ -1465,7 +1465,7 @@
       <p>Mapping requirements from prototype $Z$-plane to target $z$-plane:</p>
       <ul>
         <li>① Unit circle of $Z$ maps to unit circle of $G(z)$: $|G(e^{j\omega})| = 1$.</li>
-        <li>② Interior/boundary/exterior preserved: $|z| \gtreqless 1 \implies |G(z)| \gtreqless 1$ (Wait: for $Z = g(z)$, $|z| < 1 \implies |G(z)| < 1$ so causal stable maps to causal stable).</li>
+        <li>② Interior/boundary/exterior preserved: $|z| \gtreqless 1 \implies |G(z)| \gtreqless 1$ (Wait: for $Z = g(z)$, $|z| &lt; 1 \implies |G(z)| &lt; 1$ so causal stable maps to causal stable).</li>
         <li>③ Rational $H(Z) \implies$ Rational $H(G(z))$.</li>
       </ul>
       <p>Therefore, $G(z)$ must be an all-pass function of order $N$ (where $N$ equals the number of passbands of the target filter as $z$ traverses the unit circle once):</p>

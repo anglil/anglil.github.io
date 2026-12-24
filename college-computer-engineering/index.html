@@ -314,8 +314,8 @@ char x; scanf("%c", &x);</p>
    - **Example**: `(int)(x - y)` converts the result of `x - y` to `int`.
    - **Example**: `(double)x / y` converts `x` to `double`.</p>
   <p>3. **Relational Operators**
-   - `<` (less than)
-   - `<=` (less than or equal to)
+   - `&lt;` (less than)
+   - `&lt;=` (less than or equal to)
    - `>` (greater than)
    - `>=` (greater than or equal to)</p>
   </div>
@@ -540,7 +540,7 @@ if A != 0 and B == 0 -&gt; Ax^2 + C = 0. if A*C &lt; 0, the equation has two rea
   <p>The page contains a flowchart and a C programming code snippet. Here's the extracted content:</p>
   <p>---</p>
   <p>$C=0$, $x_{1}=0$, $x_{2}=-\frac{B}{A}$ (and real roots)</p>
-  <p>$C\neq 0$, $D=B^{2}-4AC$. $\left\{\begin{array}{ll}D\geqslant 0, & x_{1}=\frac{-B-\operatorname{sgn}(B)\sqrt{D}}{2A}, x_{2}=\frac{C}{A x_{1}} \\ D<0, & x_{1,2}=\frac{-B\pm\mathrm{j}\sqrt{-D}}{2A} \text{. Conjugate complex roots.}\end{array}\right.$</p>
+  <p>$C\neq 0$, $D=B^{2}-4AC$. $\left\{\begin{array}{ll}D\geqslant 0, & x_{1}=\frac{-B-\operatorname{sgn}(B)\sqrt{D}}{2A}, x_{2}=\frac{C}{A x_{1}} \\ D&lt;0, & x_{1,2}=\frac{-B\pm\mathrm{j}\sqrt{-D}}{2A} \text{. Conjugate complex roots.}\end{array}\right.$</p>
   <p>**2. Flowchart**</p>
   <p>Input A B C</p>
   <p>- If A = 0?
@@ -553,7 +553,7 @@ if A != 0 and B == 0 -&gt; Ax^2 + C = 0. if A*C &lt; 0, the equation has two rea
   - Calculate D = B^2 - 4AC
   - If D >= 0?
     - $x_{1}=\frac{-B-\operatorname{sgn}(B)\sqrt{D}}{2A}$, $x_{2}=\frac{C}{A x_{1}}$
-  - If D < 0?
+  - If D &lt; 0?
     - $x_{1,2}=\frac{-B\pm\mathrm{j}\sqrt{-D}}{2A}$</p>
   <p>Output $x_{1}$, $x_{2}$</p>
   <p>**3. Source Code**</p>
@@ -1233,9 +1233,9 @@ main()
 }
 </code></pre>
   <p>4) bisection method to find the root of the equation.
-1) Take the midpoint of the interval [a, b] and assign it to x. (Given f(a) * f(b) < 0.)
+1) Take the midpoint of the interval [a, b] and assign it to x. (Given f(a) * f(b) &lt; 0.)
 2) If f(x) = 0, then x is the root. Output x.
-3) If f(a) * f(x) < 0, then the root is in [a, x]. b = x; If f(x) * f(b) < 0, then ... [x, b] is the interval, a = x.</p>
+3) If f(a) * f(x) &lt; 0, then the root is in [a, x]. b = x; If f(x) * f(b) &lt; 0, then ... [x, b] is the interval, a = x.</p>
   <pre><code class="language-c"></code></pre>
   </div>
   <hr />
@@ -1244,11 +1244,11 @@ main()
   <div class="page" id="c-page-26">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 26</div>
   <p>Sometimes, in [a, b] there may be multiple real roots. At this time, we need to combine step-by-step search with bisection method. While:</p>
-  <p>1. Start from the left endpoint x=a, take h as the step size, and search step by step backward (sub-interval [x_k, x_{k+h} = x_k + h]). (x_k <= b)
+  <p>1. Start from the left endpoint x=a, take h as the step size, and search step by step backward (sub-interval [x_k, x_{k+h} = x_k + h]). (x_k &lt;= b)
 2. If f(x_k) = 0, then x_k is a root. Print it and start searching from x_{k+h} + h.
 3. If f(x_{k+h}) = 0, then x_{k+h} is a root. Print it and start searching from x_{k+h} + h.
 4. If f(x_k) * f(x_{k+h}) > 0, then there is no root in the previous sub-interval or h is too large, discard this sub-interval (may cause loss of roots, so choose h reasonably). Start searching from x_{k+h}.
-5. If f(x_k) * f(x_{k+h}) < 0, then there is a root in the current sub-interval. Use the bisection method to find it.</p>
+5. If f(x_k) * f(x_{k+h}) &lt; 0, then there is a root in the current sub-interval. Use the bisection method to find it.</p>
   <p>Function or macro:</p>
   <p>Flowchart:</p>
   <pre><code class="language-c">x1 = a, y1 = f(x1), x2 = x1 + h, y2 = f(x2)
@@ -1279,7 +1279,7 @@ y1 = y2
   <p>Iteration method to find the root of the equation:</p>
   <p>1. Convert the equation to a format suitable for iteration: x = φ(x).
 2. Provide an initial value x0 for the root. The iteration formula is: xn+1 = φ(xn), n = 0, 1, 2, ...</p>
-  <p>Continue iterating until the condition |x_{n+1} - x_n| < ε is met or the maximum number of iterations is reached.</p>
+  <p>Continue iterating until the condition |x_{n+1} - x_n| &lt; ε is met or the maximum number of iterations is reached.</p>
 
   <div class="figure"><img src="images/c_page_26_diag_1.png" class="diagram" alt="Page 26 Fallback Diagram" /></div>
 
@@ -1303,7 +1303,7 @@ Yes
 Output "PAIL" is M=0? No: Output x
 
 12. Implementing modules using functions in C
-Standard library functions: functions from <math.h>, <stdio.h>, <string.h>, <stdlib.h>, etc.
+Standard library functions: functions from &lt;math.h>, &lt;stdio.h>, &lt;string.h>, &lt;stdlib.h>, etc.
 User-defined functions: written by the user to solve specific problems, stored in various files (.c).
 Function definition:
 Type_identifier Function_name(Parameter);
@@ -1485,7 +1485,7 @@ Form: static function type function name (parameters).</p>
   <p>External functions: Functions that can be called by other files. Can be written as extern.
 Form: extern function type function name (parameters).</p>
   <p>Summary: Modular program design:
-Header files: `<math.h>` double cos(double x) `<stdio.h>` int getc() double log(double x) int putc(char ch) ... User-defined files: `<xx.c>` function type function name (parameter type parameter1, parameter type parameter2 ...)</p>
+Header files: `&lt;math.h>` double cos(double x) `&lt;stdio.h>` int getc() double log(double x) int putc(char ch) ... User-defined files: `&lt;xx.c>` function type function name (parameter type parameter1, parameter type parameter2 ...)</p>
   <p>Workplace -> project1 -> file1(.c): main() { ... } xx() yy() ... project2 -> file2(.c): main() { ... } wv() zz() ...</p>
   <p>Example: In project1, there are many files (.c), and only one file contains the main() function. When calling functions in project1, directly specify the function prototype in the calling function.</p>
   </div>
@@ -1746,7 +1746,7 @@ void main(void)
   <div class="page" id="c-page-41">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 41</div>
   <p>**Note on String Input/Output Examples from Textbook P202-204**</p>
-  <p>4) String Processing Functions in `<string.h>`</p>
+  <p>4) String Processing Functions in `&lt;string.h>`</p>
   <p>- **puts(char *str):** Outputs a string to the screen. Stops at '\0'.
 - **Functionality similar to `printf("%s", str)` or `putchar(str[i])` (where `i` is the index of the character in the string).**</p>
   <p>- **gets(char *str):** Reads a string into a defined dynamic string array and returns the string address. Stops at '\n'.
@@ -1777,7 +1777,7 @@ strupr(string) // Convert to uppercase
   <p>3. Array name as function parameter
     - Declare and define arrays in both the calling and called functions. Array names can be different but types must match.
     - Formal parameters and actual parameters are value binding: formal parameters -> actual parameters -> return value, actual parameters not modified.
-    - Formal parameters and actual parameters are address binding: actual parameters <-> formal parameters -> return value, actual parameters and formal parameters are modified.
+    - Formal parameters and actual parameters are address binding: actual parameters &lt;-> formal parameters -> return value, actual parameters and formal parameters are modified.
     - Formal parameter definition: declare a formal parameter in the called function.
     - Array formal parameter: allocate storage space for the array.
     - In the called function's formal parameter: the address of the array's first element in the stack (the value of the first element in the array).</p>
@@ -2243,7 +2243,7 @@ Static memory allocation: `int x;`
      </code></pre>
   <p>- **If original block size is m.**
      - If n > m, allocate n - m space.
-     - If n < m, delete m - n space.</p>
+     - If n &lt; m, delete m - n space.</p>
   <p>4. **Freeing Allocated Memory (free)**</p>
   <p>- **free declaration:**</p>
   <pre><code class="language-c">     void free(void *p); /* p is the address of the allocated memory */
@@ -2339,7 +2339,7 @@ int main(void) {
     </code></pre>
   <p>- **Variable Declaration**: `enum color skyColor; enum color flagColor;`
   - **Assignment**: `skyColor = blue; flagColor = red;`
-  - **Comparison**: Enumerations can be compared using `==`, `>`, `<` relationships.
+  - **Comparison**: Enumerations can be compared using `==`, `>`, `&lt;` relationships.
   - **Switch Case**: Since enumeration constants correspond to integers, they can be used in any integer data operations.</p>
   <pre><code class="language-c">    enum day { Sun, Mon, Tue, Wed, Thu, Fri, Sat };
     enum state day date; // Define enumeration variable
@@ -2914,8 +2914,8 @@ int main(int argc, char *argv[])
 | ( ) | Type Casting | (int)ptr | N | Right to Left | 14 |
 | * / % | Multiplication, Division, Modulus | a*b | N | Left to Right | 13 |
 | + - | Addition, Subtraction | a+b | N | Left to Right | 12 |
-| << >> | Left Shift, Right Shift | a<<3 | N | Left to Right | 11 |
-| <= >= | Comparison | a<5 | N | Left to Right | 10 |
+| &lt;&lt; >> | Left Shift, Right Shift | a&lt;&lt;3 | N | Left to Right | 11 |
+| &lt;= >= | Comparison | a&lt;5 | N | Left to Right | 10 |
 | == != | Equality, Inequality | a==b | N | Left to Right | 9 |
 | & | Bitwise AND | a&b | N | Left to Right | 8 |
 | ^ | Bitwise XOR | a^b | N | Left to Right | 7 |</p>
@@ -2934,7 +2934,7 @@ int main(int argc, char *argv[])
 | ?:        | Conditional | a ? x : y | N            | Right to Left | 3          |
 | = += -=  | Assignment | a = 5  | N            | Left to Right | 2          |
 | *= /= %= | Arithmetic | a %= b  | N            | Right to Left | 2          |
-| >>= <<= | Bitwise Shift | a >>= 2 | N            | Left to Right | 2          |
+| >>= &lt;&lt;= | Bitwise Shift | a >>= 2 | N            | Left to Right | 2          |
 | &= ^= |= | Bitwise AND, XOR, OR | a &= b | N            | Left to Right | 1          |
 | ,        | Comma       | a, b, c | N            | Left to Right | 1          |</p>
   <h3>Bitwise Operations</h3>
@@ -2945,7 +2945,7 @@ int main(int argc, char *argv[])
    - **Bitwise NOT (~)**: ~2 = -3</p>
   <p>2. **Shift Operations**
    - **Right Shift (>>)**: Left operand is the number to be shifted, right operand is the number of positions to shift. Overflow is discarded, shifted to 0.
-   - **Left Shift (<<)**: Left operand is the number to be shifted, right operand is the number of positions to shift. Overflow is discarded, shifted to 0.</p>
+   - **Left Shift (&lt;&lt;)**: Left operand is the number to be shifted, right operand is the number of positions to shift. Overflow is discarded, shifted to 0.</p>
   <p>3. **Rotation Operation**
    - Rotate a number left or right by n positions.</p>
   </div>
@@ -3653,18 +3653,18 @@ void main()
     }
 }</p>
   <p>3. Function template:
-template<typename T>
+template&lt;typename T>
 typename FunctionName(Parameters) {
     // Implementation
 }</p>
   <p>T represents a generic type. It must be instantiated when called.</p>
   <p>2. Class template:
-template<typename T>
+template&lt;typename T>
 class ClassName {
     // Implementation
 };</p>
-  <p>template<typename T>
-typename ClassName<T>::FunctionName(Parameters) {
+  <p>template&lt;typename T>
+typename ClassName&lt;T>::FunctionName(Parameters) {
     // Implementation
 }</p>
   </div>
@@ -3716,7 +3716,7 @@ typename ClassName<T>::FunctionName(Parameters) {
   <p>`seekp(int)`.</p>
   <pre><code class="language-c">eof. (returns non-zero) Returns 0 if end-of-file has not been met.
 </code></pre>
-  <p>`<iostream>` input stream: `iostream` (base).</p>
+  <p>`&lt;iostream>` input stream: `iostream` (base).</p>
   <pre><code class="language-c">cin.
 </code></pre>
   <pre><code class="language-c">ifstream. open, close.
@@ -3995,7 +3995,7 @@ catch (...) {
    Cache Basic Structure: Cache memory, Cache address mapping and replacement mechanism, Cache replacement policy.
    ① Cache and Main Memory Address Format
    Main Memory: m bits block number, b bits block internal address, total m+b bits.
-   Cache: c bits block number, b bits block internal address, c < m.
+   Cache: c bits block number, b bits block internal address, c &lt; m.
    ② Cache Memory Structure
    Data Area: Stores Cache lines.
    Tag: Indicates the correspondence between Cache lines and main memory blocks.
@@ -4160,8 +4160,8 @@ catch (...) {
   <p>**Procedure Call:**</p>
   <p>- Near Call: call procedure name. (push IP)
 - Far Call: call far ptr procedure name (push CS, IP).
-- Return: sp <- sp + 2
-- Return n: sp <- sp + n + 2</p>
+- Return: sp &lt;- sp + 2
+- Return n: sp &lt;- sp + n + 2</p>
   <p>**Parameter Passing:**</p>
   <p>- Through registers, memory, stack.
 - Call stack protection: call before push call after pop.</p>
@@ -4396,7 +4396,7 @@ CRC: Error detection and correction.
 - M users, M time slots, time division. Listen and reserve within the time slot to determine whether to send.
 - Channel utilization rate: kδ / (N + kδ), k ∈ [1, N].
 2) Slotted reservation.
-- M users, <M time slots, time division. Each time slot is idle (0), busy (1), or collision (>1).
+- M users, &lt;M time slots, time division. Each time slot is idle (0), busy (1), or collision (>1).
 - CSMA-CD is a form of slotted reservation.
 3) Binary exponential backoff + reservation time slot reservation. (Ignore delay)
 - Reservation phase: address + address reservation. Channel utilization rate: α / (1 + log₂N * k)
@@ -5119,8 +5119,8 @@ Local DNS server cannot resolve when DNS server is not available, becomes upper 
 Resolution successful -> sends UDP resource record (RR) to client, local DNS server also stores it
 Email: SMTP protocol TCP connection
 SMTP server process: 25 port
-Message queue < as UDP proxy to target SMTP server
-Login receive -> mailbox < from client service to client proxy
+Message queue &lt; as UDP proxy to target SMTP server
+Login receive -> mailbox &lt; from client service to client proxy
 SPOP3: download
 LMAP: download
 MIME: support for graphics etc.
@@ -5282,11 +5282,11 @@ No connection, no handshake, no congestion control, no flow control</p>
    - (1) Wired Channels: Twisted Pair, Coaxial Cable, Fiber Optics
    - (2) Wireless Channels: Shortwave, Groundwave, Satellite</p>
   <p>**Problems:**
-   - 1) Fading (Multipath & Delay) <--- Direct, Reflection, Scattering, Diffraction
+   - 1) Fading (Multipath & Delay) &lt;--- Direct, Reflection, Scattering, Diffraction
      - Delay Spread: Selective Frequency Fading
      - Frequency Spread: Selective Time Fading
      - Angle Spread: Selective Space Fading
-   - 2) Time Variation (Time & Doppler) <--- Motion
+   - 2) Time Variation (Time & Doppler) &lt;--- Motion
      - Solution: Diversity (Orthogonal Space)!!</p>
   <p>3. **Protocol:** Automatic Repeat Request (ARQ)</p>
   <h3># II. Multiplexing & Multiple Access</h3>

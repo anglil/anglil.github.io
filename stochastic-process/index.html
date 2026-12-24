@@ -11,10 +11,10 @@
   <script>
       window.MathJax = {
           tex: {
-              inlineMath: [["$", "$"], ["\\\\(", "\\\\)"]],
-              displayMath: [["$$", "$$"], ["\\\\[", "\\\\]"]],
+              inlineMath: [["$", "$"], ["\\(", "\\)"]],
+              displayMath: [["$$", "$$"], ["\\[", "\\]"]],
               macros: {
-                  bm: ["\\\\boldsymbol{#1}", 1]
+                  bm: ["\\boldsymbol{#1}", 1]
               }
           }
       };
@@ -185,7 +185,7 @@
   <div class="page" id="part1-page-6">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 6: Gauss-Markov & Poisson Processes</div>
     <h3>8. Gauss-Markov Processes</h3>
-    <p>A Gaussian process $X(t)$ is Markov if and only if for any $t_1 < t_2 < t_3$, the correlation satisfies the relation:</p>
+    <p>A Gaussian process $X(t)$ is Markov if and only if for any $t_1 &lt; t_2 &lt; t_3$, the correlation satisfies the relation:</p>
     $$ C_X(t_1, t_3) = \frac{C_X(t_1, t_2) C_X(t_2, t_3)}{C_X(t_2, t_2)} $$
     <p>which implies the covariance factorizes as $C_X(t, s) = h(\min(t,s)) g(\max(t,s))$.</p>
 
@@ -260,10 +260,10 @@
       <li><strong>State Classification:</strong>
         <ul>
           <li><strong>Recurrent:</strong> A state is recurrent if the probability of eventually returning to it is 1 ($f_{ii} = 1$).
-            - If mean return time $\mu_i = E[T_{ii}] < \infty$, the state is <strong>positive recurrent</strong>.
+            - If mean return time $\mu_i = E[T_{ii}] &lt; \infty$, the state is <strong>positive recurrent</strong>.
             - If $\mu_i = \infty$, it is <strong>null recurrent</strong>.
           </li>
-          <li><strong>Transient:</strong> A state is transient if $f_{ii} < 1$, meaning $\sum_{n=1}^{\infty} P_{ii}^{(n)} < \infty$.</li>
+          <li><strong>Transient:</strong> A state is transient if $f_{ii} &lt; 1$, meaning $\sum_{n=1}^{\infty} P_{ii}^{(n)} &lt; \infty$.</li>
         </ul>
       </li>
       <li><strong>Stationary Distribution ($\bm{\pi}$):</strong>
@@ -417,8 +417,8 @@
           $$ H(s)H(-s) = \frac{-s^2 + 8}{-s^2 + 3} = \frac{s^2 - 8}{s^2 - 3} = \frac{(s - \sqrt{8})(s + \sqrt{8})}{(s - \sqrt{3})(s + \sqrt{3})} $$
         </li>
         <li>Group the poles and zeros to construct a stable and minimum-phase transfer function.
-          A system is stable if its poles lie in the left half of the s-plane ($\text{Re}(s) < 0$).
-          It is minimum-phase if its zeros also lie in the left half of the s-plane ($\text{Re}(s) < 0$).
+          A system is stable if its poles lie in the left half of the s-plane ($\text{Re}(s) &lt; 0$).
+          It is minimum-phase if its zeros also lie in the left half of the s-plane ($\text{Re}(s) &lt; 0$).
           Thus, we choose:
           $$ H(s) = \frac{s + \sqrt{8}}{s + \sqrt{3}} \Rightarrow H(\omega) = \frac{j\omega + \sqrt{8}}{j\omega + \sqrt{3}} $$
         </li>
