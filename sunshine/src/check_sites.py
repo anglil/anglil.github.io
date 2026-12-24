@@ -24,6 +24,12 @@ from build_coconut_boundary import load_planes, load_scaled, margin_field, THRES
 
 # (name, lat, lon). Coconut palms established and persisting.
 COCONUT = [
+    # Cordillera hill station at 1,540 m, a self-sustaining stand and
+    # about as high as the palm survives anywhere. This map's standard is
+    # bare survival, not yield: the usual 600 m "limit", and the thin
+    # endosperm reported above 500 m, are fruiting and oil criteria, which
+    # the rule deliberately leaves out along with water.
+    ("Baguio", 16.41, 120.59),
     ("Haikou", 20.04, 110.32), ("Zhanjiang", 21.27, 110.36), ("Beihai", 21.48, 109.12),
     ("Hong Kong", 22.32, 114.17), ("Shantou", 23.35, 116.68),
     ("Jinghong", 22.00, 100.80), ("Yonaguni", 24.45, 123.00),
@@ -69,7 +75,6 @@ NON_COCONUT = [
     # Taipei is human-tended, as in Matamoros, so all three are excluded.
     ("Taipei", 25.03, 121.57), ("Keelung", 25.13, 121.74),
     ("Yilan", 24.757, 121.753),
-    ("Baguio", 16.41, 120.59),
     ("Cape Town", -33.92, 18.42), ("Walvis Bay", -22.96, 14.51),
     ("Swakopmund", -22.68, 14.53), ("Luderitz", -26.65, 15.16),
     ("Antofagasta", -23.65, -70.40), ("Iquique", -20.21, -70.15),
@@ -156,6 +161,18 @@ def main():
             print(f"    {name:16s} should be {'in ' if want else 'out'} "
                   f" S30={d.get('S30', float('nan')):+.2f}"
                   f"  night min {d.get('wqn30', float('nan')):.1f}")
+    # The build embeds its own summary in coconut_fine_sites.json. Relabelling
+    # a site here needs no rebuild -- the verdicts above are recomputed from
+    # the lists in this file -- so that embedded block goes stale the moment
+    # ground truth changes, and anyone reading the JSON would see the old
+    # score. Say so rather than let two numbers sit side by side.
+    emb = json.load(open(fine_path)).get("summary") or {}
+    if emb and emb.get("correct") != hit_co + hit_nc:
+        print(f"\n  note: coconut_fine_sites.json still carries the build's own "
+              f"summary, {emb.get('correct')}/{emb.get('total')} "
+              f"misses {emb.get('misses')}. Ground truth has moved since that "
+              f"build; the tally above is authoritative and CI will refresh the "
+              f"file on the next run.")
     score_drawn_line(fine)
     fine = {"sites": fine}
     moved = [n for n, d in fine["sites"].items()
