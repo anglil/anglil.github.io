@@ -5570,57 +5570,102 @@
     
   <div class="page" id="comm-page-51">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 51</div>
-  <h3>Page Content</h3>
-  <h3># Section 1: FM Wave Demodulation Methods and Circuits</h3>
-  <p>1. <strong>Limit High Frequency</strong>
-   - <strong>Elimination of FM Wave Sidebands:</strong> The limiter removes the sidebands of the FM wave, improving the signal-to-noise ratio. The limiter and the amplifier together increase the signal-to-noise ratio.
-   
-2. <strong>Demodulator Performance Metrics (Demodulator Located After Limiter)</strong>
-   - <strong>Linearity:</strong> V-f; Linear Range > 2dfm.
-   - <strong>Demodulation Sensitivity:</strong> S = 1/2f; Intermediate Frequency = Intermediate Frequency.
-   
-3. <strong>Demodulation Methods and Principles</strong>
-   a. <strong>Slope Demodulation</strong>
-      - $$ V_{FM}(t) = V_{cm} \cos(\omega_c t + K_F \int_0^t u(t) dt + \theta_0) $$
-      - $$ \frac{d}{dt} V_{FM}(t) = V_{cm} (\omega_c + K_F u(t)) \cos(\omega_c t + K_F \int_0^t u(t) dt + \theta_0 + \frac{\pi}{2}) $$
-      - (Double Integrator) Differentiation + Envelope Detection (K_F V_m &lt; ω_c).
-   
-   b. <strong>Orthogonal Demodulation</strong> (Demodulation after delay)
-      - $$ V_{FM}(t-T_0) = \cos(\omega_c t - T_0) + m_F \sin(\omega_c t - T_0) $$
-      - $$ \approx \cos(\omega_c t + m_F \sin(\omega_c t - m_F \Omega T_0 \cos(\omega_c t - \omega_c T_0)) $$
-      - Where $$ \Omega T_0 &lt; \frac{\pi}{12} $$, $$ \omega_c T_0 = \pm \frac{\pi}{2} $$.
-      - $$ \Delta \theta = -m_F \Omega T_0 \cos(\omega_c t - \omega_c T_0) $$
-      - $$ = -\Delta \omega T_0 \cos(\omega_c t - \omega_c T_0) $$
-      - $$ = -T_0 K_F V_m \cos(\omega_c t - \omega_c T_0) $$
-      - <strong>Delay FM Wave Demodulation, Extract FM Signal Using Demodulator.</strong></p>
-  <h3># Section 2: Delay Circuit Implementation</h3>
-- <strong>Delay Circuit Implementation:</strong>
-  - 
-  <div class="figure"><img src="images/comm_page_51_diag_1.png" class="diagram" alt="Page 51 Diagram 1" /></div>
-  <p>- $$ Q(\omega) = \frac{\pi}{2} - \alpha \omega \tan(\alpha (\omega - \omega_0)) $$
-  - $$ \approx \frac{\pi}{2} - \frac{2 \alpha}{\omega_0} (\omega - \omega_0) \quad (\alpha &lt; \frac{\pi}{6} \cdot \frac{\omega_0}{2 \alpha \omega_0}) $$
-  - $$ T_0 = \frac{2 \alpha}{\omega_0} $$</p>
-  <h3># Section 3: Phase Detector Implementation</h3>
-  <p>1. <strong>Phase Detector Implementation 1: Phase Detector</strong>
-   - [DIAGRAM 2]
-   - $$ V_{FM}(t) \times V_{FM}(t - T_0) $$
-   - $$ V_{P}(t) = V_{FM}(t) V_{FM}(t - T_0) = $$
-   - $$ V_{FM}^2 \cos(\omega_c t + m_F \sin(\omega_c t - m_F \Omega T_0 \cos(\omega_c t - \omega_c T_0)) $$
-   - Assuming $$ T_0 \leq 0.2 \Omega $$, after passing through a low-pass filter:
-   - $$ V_{P}(t) = \frac{1}{2} V_{FM}^2 \cos(\omega_c t + m_F \Omega T_0 \cos(\omega_c t)) $$
-   - $$ = -\frac{1}{2} V_{FM}^2 \sin(\omega_c T_0 \cos(\omega_c t)) \quad (\omega_c T_0 \neq 0) $$
-   - $$ \approx -\frac{1}{2} V_{FM}^2 m_F \Omega T_0 \cos(\omega_c t) \quad (m_F \Omega T_0 &lt; 0.5) $$
-   - $$ = -\frac{1}{2} V_{FM}^2 K_F T_0 \cos(\omega_c t) $$</p>
-  <p>2. <strong>Phase Detector Implementation 2: Phase Detector</strong>
-   - [DIAGRAM 3]
-   - $$ V_{FM}(t) + V_{FM}(t - T_0) $$
-   - $$ V_{FM}(t - T_0) $$</p>
-  <h3># Section 4: Zero Crossing Detector</h3>
-  <p>- <strong>Zero Crossing Detector</strong>
-  - Utilizes the zero crossing of the FM wave to achieve frequency demodulation.
-  - Linear Range (f ~ V) is large, easy to integrate.
-  - <strong>Feedback Phase Detector:</strong> First phase detection, then differentiation.
-  - See PLL, PD output is a phase difference voltage.</p>
+    <p><strong>&#9315; Ways and circuits for demodulating a frequency-modulated wave.</strong></p>
+    <p><strong>1) Limiting, then discriminating.</strong></p>
+    <p>The limiter clears the stray amplitude modulation off the wave, so that the discriminator does not demodulate it by mistake; together with de-emphasis it lifts the signal-to-noise ratio.</p>
+    <p><strong>2) What is asked of a discriminator</strong> (it sits after the intermediate-frequency amplifier).</p>
+    <p>Linearity of $u$ against $f$; a linear range wider than $2\Delta f_m$; a discrimination sensitivity $S_D = \dfrac{\Delta u}{\Delta f}$; and a centre frequency equal to the intermediate frequency.</p>
+
+    <p><strong>3) Ways of discriminating, and how they work.</strong></p>
+    <p><strong>a. By the slope.</strong></p>
+    <p>$$ U_{FM}(t) = V_{cm} \cos \left( \omega_c t + K_F \int_0^t U_{\Omega}(\lambda)\, d\lambda + \theta_0 \right) $$</p>
+    <p>$$ \frac{d}{dt} U_{FM}(t) = V_{cm} \big( \omega_c + K_F U_{\Omega}(t) \big) \cos \left( \omega_c t + K_F \int_0^t U_{\Omega}(\lambda)\, d\lambda + \theta_0 + \frac{\pi}{2} \right) $$</p>
+    <p>A pair of circuits tuned off to either side does the differentiating, and an envelope detector follows &mdash; provided $K_F V_{\Omega m} < \omega_c$.</p>
+
+    <p><strong>b. Quadrature discrimination</strong> &mdash; delay first, then detect the phase.</p>
+    <p>$$ \begin{aligned} U_{FM}(t - \tau_0) &= \cos \big[ \omega_c (t - \tau_0) + m_F \sin \Omega (t - \tau_0) \big] \\ &\approx \cos \big( \omega_c t + m_F \sin \Omega t - m_F \Omega \tau_0 \cos \Omega t - \omega_c \tau_0 \big) \end{aligned} $$</p>
+    <p>with $\Omega \tau_0 < \dfrac{\pi}{2}$ and $\omega_c \tau_0 = \pm \dfrac{\pi}{2}$, so that</p>
+    <p>$$ \begin{aligned} \Delta \theta &= -m_F \Omega \tau_0 \cos \Omega t - \omega_c \tau_0 \\ &= -\Delta \omega\, \tau_0 \cos \Omega t - \omega_c \tau_0 \\ &= -\tau_0 K_F V_{\Omega m} \cos \Omega t - \omega_c \tau_0 \end{aligned} $$</p>
+    <p>The delay has turned the wave into one modulated in frequency and in phase at once, and a phase detector takes the modulating signal out of it.</p>
+    <div class="figure">
+    <svg viewBox="0 0 660 200" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="Quadrature discriminator: the frequency-modulated wave is delayed and compared in a phase detector with the undelayed wave"
+         style="max-width:100%; height:auto; color:inherit;">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 66 H110"/>
+        <path d="M110 66 H146"/><path d="M146 60 L158 66 L146 72 Z" fill="currentColor" stroke="none"/>
+        <rect x="158" y="42" width="126" height="48" rx="2"/>
+        <path d="M284 66 H370"/><path d="M370 60 L382 66 L370 72 Z" fill="currentColor" stroke="none"/>
+        <rect x="382" y="38" width="150" height="56" rx="2"/>
+        <path d="M532 66 H610"/><path d="M610 60 L622 66 L610 72 Z" fill="currentColor" stroke="none"/>
+        <circle cx="110" cy="66" r="3.4" fill="currentColor"/>
+        <path d="M110 66 V158 H457 V106"/><path d="M451 106 L457 94 L463 106 Z" fill="currentColor" stroke="none"/>
+      </g>
+      <g fill="currentColor" font-size="15" font-family="Georgia, 'Times New Roman', serif">
+        <text x="24" y="54">FM</text>
+        <text x="180" y="72">delay <tspan font-style="italic">&#964;</tspan><tspan font-size="10" dy="4">0</tspan></text>
+        <text x="296" y="54">FM&#8211;PM</text>
+        <text x="398" y="72">phase detector</text>
+      </g>
+    </svg>
+    <div class="caption">The delayed wave and the wave itself go into a phase detector.</div></div>
+
+    <p><strong>Making the delay.</strong></p>
+    <div class="figure"><img src="images/comm_page_51_diag_1.png" class="diagram" alt="A series capacitor feeding a parallel R, L and C tank, with the input on the left and the output across the tank" /><div class="caption">A series capacitor $C_1$ into a parallel $R$, $L$, $C$ tank.</div></div>
+    <p>$$ \begin{aligned} \varphi(\omega) &= \frac{\pi}{2} - \arctan Q \left( \frac{\omega}{\omega_0} - \frac{\omega_0}{\omega} \right) \\ &\approx \frac{\pi}{2} - \frac{2Q}{\omega_0} \big( \omega - \omega_0 \big), \qquad \left( Q < \frac{\pi}{6} \cdot \frac{\omega_0}{2 \Delta \omega_m} \right) \end{aligned} $$</p>
+    <p>$$ \tau_0 = \frac{2Q}{\omega_0} $$</p>
+
+    <p><strong>A phase detector, first way: by multiplying.</strong></p>
+    <div class="figure">
+    <svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="Multiplying phase detector: the wave and its delayed copy are multiplied together and passed through a low-pass filter"
+         style="max-width:100%; height:auto; color:inherit;">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 60 H140"/><path d="M140 54 L152 60 L140 66 Z" fill="currentColor" stroke="none"/>
+        <circle cx="172" cy="60" r="19"/><path d="M160 48 L184 72 M184 48 L160 72"/>
+        <path d="M172 150 V94"/><path d="M166 94 L172 82 L178 94 Z" fill="currentColor" stroke="none"/>
+        <path d="M191 60 H246"/><path d="M246 54 L258 60 L246 66 Z" fill="currentColor" stroke="none"/>
+        <rect x="258" y="36" width="96" height="48" rx="2"/>
+        <path d="M354 60 H442"/><path d="M442 54 L454 60 L442 66 Z" fill="currentColor" stroke="none"/>
+      </g>
+      <g fill="currentColor" font-size="15" font-family="Georgia, 'Times New Roman', serif">
+        <text x="24" y="48"><tspan font-style="italic">U</tspan><tspan font-size="10" dy="4">FM</tspan><tspan font-size="15" dy="-4" font-style="italic">(t)</tspan></text>
+        <text x="188" y="168"><tspan font-style="italic">U</tspan><tspan font-size="10" dy="4">FM</tspan><tspan font-size="15" dy="-4" font-style="italic">(t &#8722; &#964;</tspan><tspan font-size="10" dy="4">0</tspan><tspan font-size="15" dy="-4" font-style="italic">)</tspan></text>
+        <text x="284" y="66">LPF</text>
+      </g>
+    </svg>
+    <div class="caption">The wave multiplied by its delayed copy, then a low-pass filter.</div></div>
+    <p>$$ V_P(t) = U_{FM}(t)\, U_{FM}(t - \tau_0) = V_{cm}^{2} \cos \big( \omega_c t + m_F \sin \Omega t \big) \cos \big[ \omega_c (t - \tau_0) + m_F \sin \Omega (t - \tau_0) \big] $$</p>
+    <p>Take $\tau_0 \le \dfrac{0.2}{\Omega}$. Then, past the low-pass filter,</p>
+    <p>$$ \begin{aligned} V_0(t) &= \frac{1}{2} V_{cm}^{2} \cos \big( \omega_c \tau_0 + m_F \Omega \tau_0 \cos \Omega t \big) \\ &= -\frac{1}{2} V_{cm}^{2} \sin \big( m_F \Omega \tau_0 \cos \Omega t \big) && \left( \omega_c \tau_0 = \pm \frac{\pi}{2} \right) \\ &\approx -\frac{1}{2} V_{cm}^{2}\, m_F \Omega \tau_0 \cos \Omega t && \big( m_F \Omega \tau_0 < 0.5 \big) \\ &= -\frac{1}{2} V_{cm}^{3} K_F \tau_0 \cos \Omega t \end{aligned} $$</p>
+    <p style="font-size:0.9rem; color:var(--text-light);">The last line only follows from the one above it if $V_{\Omega m}$ is written as $V_{cm}$: since $m_F \Omega = K_F V_{\Omega m}$, the result is $-\frac{1}{2} V_{cm}^{2} V_{\Omega m} K_F \tau_0 \cos \Omega t$. The cube in the notebook comes of using the one amplitude for both.</p>
+
+    <p><strong>A phase detector, second way: by adding.</strong></p>
+    <div class="figure">
+    <svg viewBox="0 0 620 200" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="Adding phase detector: the wave and its delayed copy are added together and passed through an amplitude detector"
+         style="max-width:100%; height:auto; color:inherit;">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 60 H140"/><path d="M140 54 L152 60 L140 66 Z" fill="currentColor" stroke="none"/>
+        <circle cx="172" cy="60" r="19"/><path d="M158 60 H186 M172 46 V74"/>
+        <path d="M172 150 V94"/><path d="M166 94 L172 82 L178 94 Z" fill="currentColor" stroke="none"/>
+        <path d="M191 60 H246"/><path d="M246 54 L258 60 L246 66 Z" fill="currentColor" stroke="none"/>
+        <rect x="258" y="34" width="190" height="52" rx="2"/>
+        <path d="M448 60 H506"/><path d="M506 54 L518 60 L506 66 Z" fill="currentColor" stroke="none"/>
+      </g>
+      <g fill="currentColor" font-size="15" font-family="Georgia, 'Times New Roman', serif">
+        <text x="24" y="48"><tspan font-style="italic">U</tspan><tspan font-size="10" dy="4">FM</tspan><tspan font-size="15" dy="-4" font-style="italic">(t)</tspan></text>
+        <text x="188" y="168"><tspan font-style="italic">U</tspan><tspan font-size="10" dy="4">FM</tspan><tspan font-size="15" dy="-4" font-style="italic">(t &#8722; &#964;</tspan><tspan font-size="10" dy="4">0</tspan><tspan font-size="15" dy="-4" font-style="italic">)</tspan></text>
+        <text x="276" y="66">amplitude detector</text>
+      </g>
+    </svg>
+    <div class="caption">The wave added to its delayed copy, then an amplitude detector.</div></div>
+
+    <p><strong>c. By the zero crossings.</strong></p>
+    <p>The zero crossings of the frequency-modulated wave carry all that is needed to recover the frequency. The linear range in $f$ against $u$ is wide, and the circuit is easy to put on a chip.</p>
+
+    <p><strong>d. By a phase-locked loop</strong> &mdash; detect the phase first, then differentiate.</p>
+    <p>See the phase-locked loop: the phase detector's output is the error voltage. It performs well, and will take a frequency-modulated wave with a poorer signal-to-noise ratio than the others will.</p>
   </div>
   <hr />
 
