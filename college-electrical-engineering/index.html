@@ -6292,36 +6292,27 @@
     
   <div class="page" id="ant-page-10">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 10</div>
-  <p>4. Impedance Matching and Input Impedance</p>
-  <p>A. Impedance Matching Network and Its Input Impedance</p>
-  <p>$$
-\frac{R_{c}}{2} \quad \text{and} \quad \left(\frac{R_{c}}{2}\right)
-$$</p>
-  <p>$$
-\text{Input Impedance} \quad Z_{in} = \frac{R_{c}}{2} \quad (\because l = \frac{\lambda}{2}, \text{antenna resonant when } X_{in} = 0, \text{two } R_{c} \text{ in parallel})
-$$</p>
-  <p>$$
-R_{c} \approx 120 \frac{\lambda}{W} \Omega \quad (W \geq 2\lambda)
-$$</p>
-  <p>$$
-R_{c} \approx 90 \left(\frac{\lambda}{W}\right)^2 \Omega \quad (W &lt; 0.35\lambda)
-$$</p>
-  <p>$$
-R_{c} \approx \frac{W}{120\lambda - \frac{1}{60\pi^2}} \Omega \quad (0.35\lambda \leq W &lt; 2\lambda)
-$$</p>
-  <p>Changing \( R_{c} \) can adjust \( W \), thus adjusting the frequency.</p>
-  <p>5. Transmission Line Types</p>
-  <p>a) Sideband</p>
-  <p>$$
-Z_{c} = 50 \Omega \quad \text{and} \quad \text{antenna bandwidth}
-$$</p>
-  <p>b) Bottomband</p>
-  <p>$$
-Z_{c} = 50 \Omega \quad \text{and} \quad \text{antenna bandwidth}
-$$</p>
-  <p>6. Polarization Techniques</p>
-  <p>a) T-shaped branch line</p>
-  <p>b) Branch line bridge</p>
+    <p><strong>4. The equivalent circuit and the input impedance.</strong></p>
+    <p><strong>A. The equivalent circuit of a rectangular microstrip antenna, and what it makes of the input impedance.</strong></p>
+    <div class="figure"><img src="images/ant_page_10_diag_1.png" class="diagram" alt="Plan view of the patch: a feed line of characteristic impedance Z-c meeting a patch of width W and length l, the input impedance measured at the join" /><div class="caption">The patch seen from above: the feeder of impedance $(Z_c)$ meets the patch, itself a length $l$ of line of impedance $(Z_c')$ and width $W$; $Z_{in}$ is measured where they join.</div></div>
+    <div class="figure"><img src="images/ant_page_10_diag_2.png" class="diagram" alt="Equivalent circuit: a half-wavelength line of impedance Z-c-prime with a parallel R and C at each end" /><div class="caption">The same thing as a circuit: a half-wavelength line with a radiating conductance and capacitance, $R_r'$ in parallel with $C$, hung on each end.</div></div>
+    <p>$$ Z_{in} = \frac{R_r'}{2} $$</p>
+    <p>&mdash; because $l = \lambda/2$, so at resonance $X_{in} = 0$ and the two $R_r'$ stand in parallel.</p>
+    <p>For the radiation resistance of one edge:</p>
+    <p>$$ \left\{ \begin{aligned} R_r' &\approx 120\, \frac{\lambda}{W}\; \Omega && (W \ge 2\lambda) \\[4pt] R_r' &\approx 90 \left( \frac{\lambda}{W} \right)^{2} \Omega && (W < 0.35\lambda) \\[4pt] R_r' &\approx \frac{1}{\dfrac{W}{120\lambda} - \dfrac{1}{60\pi^{2}}}\; \Omega && (0.35\lambda \le W < 2\lambda) \end{aligned} \right. $$</p>
+    <p>So: to change $R_r'$, change $W$ &mdash; a wider patch gives a smaller $R_r'$; to change the working frequency, change $l$.</p>
+
+    <p><strong>5. How it is fed.</strong></p>
+    <p><strong>a) From the edge.</strong></p>
+    <div class="figure"><img src="images/ant_page_10_diag_3.png" class="diagram" alt="A fifty ohm line stepped through a matching section into the edge of the patch" /><div class="caption">A $50\,\Omega$ line, a stepped matching section, and then the edge of the patch.</div></div>
+    <p><strong>b) From behind.</strong></p>
+    <div class="figure"><img src="images/ant_page_10_diag_4.png" class="diagram" alt="Section through the antenna: a coaxial line brought up through the ground plane and the dielectric to a point on the patch" /><div class="caption">A section through it: the $50\,\Omega$ coaxial line comes up through the ground plane and the dielectric to the patch. Along the patch the resistance runs from $0\,\Omega$ at the shorted point to over $50\,\Omega$ at the edge, so one picks the point where it is $50\,\Omega$ and takes the coax to it.</div></div>
+
+    <p><strong>6. Getting circular polarisation.</strong></p>
+    <p><strong>a) A T-shaped branching feed.</strong></p>
+    <div class="figure"><img src="images/ant_page_10_diag_5.png" class="diagram" alt="A square patch fed at two adjacent edges through a T-junction with a quarter-wavelength difference in the two arms" /><div class="caption">A square patch, fed at two adjacent edges through arms differing by $\lambda/4$, so that the two feeds are $90^{\circ}$ apart in phase.</div></div>
+    <p><strong>b) A branch-line hybrid feed.</strong></p>
+    <div class="figure"><img src="images/ant_page_10_diag_6.png" class="diagram" alt="A square patch fed from a branch-line hybrid whose two outputs differ by ninety degrees" /><div class="caption">The same square patch, fed from a branch-line hybrid built of quarter-wave arms.</div></div>
   </div>
   <hr />
 
