@@ -3341,48 +3341,47 @@
     
   <div class="page" id="comm-page-8">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 8</div>
-  <p>The page contains a series of handwritten notes and diagrams related to electronic circuits. Here's a breakdown of the content:</p>
-  <p>---</p>
-  <p><strong>Solution 1:</strong></p>
-  <p>The circuit diagram shows a common-emitter amplifier with a base resistor and a collector resistor. The formulas provided describe the output voltage (Vo) in terms of the supply voltage (Vcc), the base-emitter voltage (VBE), and the resistors (R1 and R2). The formulas are:</p>
-  <p>$$
-V_{o} = V_{cc} - [R_{c}(i_{c3} + i_{B1}) + V_{BE1}]
-$$</p>
-  <p>$$
-V_{o} = V + R_{1}C_{1}R_{2}
-$$</p>
-  <p>The output voltage Vo is derived as:</p>
-  <p>$$
-V_{o} = \frac{V_{cc} - V_{BE1} - R_{c}i_{c3}}{1 + \frac{R_{c}}{(1 + \beta_{1})R_{2}}}
-$$</p>
-  <p>When iB1 approaches zero, Vo simplifies to:</p>
-  <p>$$
-V_{o} = \frac{V_{cc} - V_{BE1}}{1 + \frac{R_{c}}{(1 + \beta_{1})R_{2}}}
-$$</p>
-  <p>The text discusses the static and dynamic behavior of the circuit, including the base currents and collector currents. It also mentions the use of diodes in the circuit for biasing purposes.</p>
-  <p>---</p>
-  <p><strong>Solution 2:</strong></p>
-  <p>The circuit diagram shows a different configuration, possibly a voltage follower or buffer stage. The formulas provided describe the output voltage (Vo) in terms of the supply voltage (Vcc) and the resistors (R1 and R2). The formulas are:</p>
-  <p>$$
-V_{CEQ4} = V_{CEQ1} + V_{EBR2} \approx (1 + \frac{R_{1}}{R_{2}})V_{CEQ4}
-$$</p>
-  <p>The text discusses the static and dynamic behavior of the circuit, including the base currents and collector currents. It also mentions the use of diodes in the circuit for biasing purposes.</p>
-  <p>---</p>
-  <p><strong>Solution 3:</strong></p>
-  <p>The circuit diagram shows a common-emitter amplifier with a base resistor and a collector resistor. The formulas provided describe the output voltage (Vo) in terms of the supply voltage (Vcc), the base-emitter voltage (VBE), and the resistors (R1 and R2). The formulas are:</p>
-  <p>$$
-V_{o} = [R_{c}(i_{c3} + i_{B1}) + V_{BE1}] + V_{cc}
-$$</p>
-  <p>The text discusses the static and dynamic behavior of the circuit, including the base currents and collector currents. It also mentions the use of diodes in the circuit for biasing purposes.</p>
-  <p>---</p>
-  <p><strong>Solution 4:</strong></p>
-  <p>The circuit diagram shows a common-emitter amplifier with a base resistor and a collector resistor. The formulas provided describe the output voltage (Vo) in terms of the supply voltage (Vcc), the base-emitter voltage (VBE), and the resistors (R1 and R2). The formulas are:</p>
-  <p>$$
-V_{o} = [R_{c}(i_{c3} + i_{B1}) + V_{BE1}] + V_{cc}
-$$</p>
-  <p>The text discusses the static and dynamic behavior of the circuit, including the base currents and collector currents. It also mentions the use of diodes in the circuit for biasing purposes.</p>
+    <p><strong>Solution 1.</strong></p>
+    <div class="figure"><img src="images/comm_page_8_diag_1.png" class="diagram" alt="Driver and output stage: R_C from V_CC feeding the base of the NPN output transistor T1, the diode-connected pair T4 and T5 setting the bias between nodes A and B, the PNP output transistor T2 below, the driver T3 taking the input V_1, and the output V_o feeding R_L; the supplies are plus and minus V_CC" /><div class="caption">On the left of the dashed line the driver stage works in class A and inverts; on the right the output stage works in class AB and follows. $T_4$ and $T_5$ hold the bias between the two bases, $A$ and $B$.</div></div>
+    <p>On the positive half-cycle,</p>
+    <p>$$ \left\{ \begin{aligned} V_o &= V_{CC} - \big[ R_C (i_{C3} + i_{B1}) + V_{BE1} \big] \\ V_o &= (1 + \beta_1)\, i_{B1} R_L \end{aligned} \right. $$</p>
+    <p>so that</p>
+    <p>$$ V_o = \frac{V_{CC} - V_{BE1} - R_C i_{C3}}{1 + \dfrac{R_C}{(1 + \beta_1) R_L}} $$</p>
+    <p>and as $i_{C3} \rightarrow 0$,</p>
+    <p>$$ V_o = \frac{V_{CC} - V_{BE1}}{1 + \dfrac{R_C}{(1 + \beta_1) R_L}} $$</p>
+    <p>(in the OTL form, $V_{CC}/2$ takes the place of $V_{CC}$).</p>
+    <p><strong>Quiescent.</strong> Since</p>
+    <p>$$ I_{CQ5} \propto I_{ES5}\, e^{V_{BEQ5}/V_T}, \quad I_{CQ2} \propto I_{ES2}\, e^{V_{BEQ2}/V_T}, \quad I_{CQ4} \propto I_{ES4}\, e^{V_{BEQ4}/V_T}, \quad I_{CQ1} \propto I_{ES1}\, e^{V_{BEQ1}/V_T} $$</p>
+    <p>there is no crossover distortion. Neglecting the base current of the lower transistor $T_2$, $V_2 = V_{CEQ3}$, and</p>
+    <p>$$ \left. \begin{aligned} I_{CQ1} &\approx I_{CQ3}\,(I_{ES1}/I_{ES4}), & V_{BEQ4} &\approx V_{BEQ1} \\ I_{CQ2} &\approx I_{CQ3}\,(I_{ES2}/I_{ES5}), & V_{BEQ5} &\approx V_{BEQ2} \end{aligned} \right\} \text{slightly conducting} $$</p>
+    <p style="font-size:0.9rem; color:var(--text-light);">The third of the four exponential relations is written $I_{CQ3}$ in the notebook, against $I_{ES4}$ and $V_{BEQ4}$ on the other side; the index is read as $4$ here so that the line is about one transistor.</p>
+    <p>So the ratio of the emitter areas of $T_1$, $T_4$ and of $T_2$, $T_5$ must also be chosen, and $I_{CQ3}$ adjusted, to land on a suitable quiescent operating point &mdash; which is what <em>Solution 1</em> was for ($V_A = V_B = 0$).</p>
+    <p><strong>Dynamic.</strong> $T_4$ and $T_5$ behave as diodes with a very small dynamic resistance, so the signal drop between the bases of $T_1$ and $T_2$ can be ignored, and the drive amplitudes reaching $T_1$ and $T_2$ are equal &mdash; which is what <em>Solution 2</em> was for.</p>
+    <p>$$ \left\{ \begin{aligned} &\text{negative half-cycle, } T_3 \text{ saturated:} && V_{CC} - V_{EB2} - V_{CE(\text{sat})3} \\ &\text{positive half-cycle, } T_3 \text{ cut off:} && V_{CC} - R_C i_{B1} - V_{BE1} \end{aligned} \right. $$</p>
+    <p>$$ V_o = -\big[ R_C (i_{C3} + i_{B1}) + V_{BE1} \big] + V_{CC} $$</p>
+    <p>A large signal amplitude calls for a large $i_{B1}$ and hence a large $V_{CB1}$. Driven to the limit, with $T_3$ held in class A so that $i_{C3\,\min} \rightarrow 0$, the expression above is reached.</p>
+    <p><strong>Advantages.</strong> No crossover distortion; a clean output waveform.</p>
+    <p><strong>Drawbacks.</strong> The positive half-cycle has the smaller dynamic range &mdash; the remedy is an active load at the collector. The output transistor's $\beta$ is finite, so $i_{B1}$ is large, and that limits $P_{o\,\max}$. And the upper and lower transistors of the output stage are hard to match.</p>
 
-  <div class="figure"><img src="images/comm_page_8_diag_1.png" class="diagram" alt="Page 8 Fallback Diagram" /></div>
+    <p><strong>Solution 2: the $V_{BE}$ multiplier.</strong></p>
+    <div class="figure"><img src="images/comm_page_8_diag_2.png" class="diagram" alt="Output stage biased by a V_BE multiplier: R_C from V_CC to the base of the NPN output transistor T1, the transistor T4 with its divider R_1 and R_2 bridging the two output bases, the PNP output transistor T2, the driver T3 taking V_1, and the output V_o into R_L" /><div class="caption">$T_4$ with its divider $R_1$, $R_2$ sets the voltage between the two output bases. The driver stage is class A, the output stage class AB.</div></div>
+    <p><strong>Quiescent.</strong> Neglecting the base current of $T_4$,</p>
+    <p>$$ V_{CEQ4} = V_{BEQ1} + V_{EBQ2} \approx \left( 1 + \frac{R_1}{R_2} \right) V_{BEQ4} $$</p>
+    <p>so adjusting $R_1/R_2$ gives suitable $I_{CQ1}$ and $I_{CQ2}$ &mdash; <em>Solution 1</em>.</p>
+    <p><strong>Dynamic.</strong> The output stage is class AB in the common-collector connection; the driver stage is class A in the common-emitter connection, working into</p>
+    <p>$$ R_L' \approx R_C \parallel R_{i2} $$</p>
+    <p>The dynamic resistance between the collector and emitter of $T_4$ is small, so $V_{CEQ4}$ holds steady and $T_4$ acts very nearly as a constant-voltage source. That keeps the drive-signal amplitudes at the two complementary bases the same &mdash; <em>Solution 2</em>.</p>
+
+    <p><strong>3. The quasi-complementary output stage.</strong></p>
+    <p><strong>Solution 1: direct coupling &mdash; OCL.</strong></p>
+    <div class="figure"><img src="images/comm_page_8_diag_3.png" class="diagram" alt="OCL quasi-complementary stage: a current source I_O at the top feeding a string of three diodes D1, D2, D3 that bias the output devices; T5 and T6 with R_3 above, T7, T8 and T9 with R_4 below, the driver pair T3 and T4 with R_2 taking the input V_1, and the output V_2 into R_L between plus and minus V_CC" /><div class="caption">$T_3$, $T_4$ are the class-A driver stage; $T_5$, $T_6$ and $T_7$, $T_8$, $T_9$ form the class-AB complementary output stage. $D_1$, $D_2$, $D_3$ supply the d.c. bias, $I_O$ is the active load, and $R_5$, $R_6$ bleed off $I_{CBO}$.</div></div>
+    <p>Statically, what is calculated is $I_{CQ3}$ and $I_{CQ4}$; dynamically, $P_{om}$, $V_{om}$ and the dynamic range.</p>
+    <p><strong>Solution 2: RC coupling &mdash; OTL.</strong></p>
+    <div class="figure"><img src="images/comm_page_8_diag_4.png" class="diagram" alt="OTL quasi-complementary stage: a current source and diode string biasing T1 and T2, the output node K coupled through the large capacitor C_2 to R_L, with the driver T3 and its divider R_1 setting the voltage at K" /><div class="caption">The single supply is split by the coupling capacitor $C_2$: the node $K$ sits at $\tfrac{1}{2} V_{CC}$ and $C_2$ carries the output to $R_L$.</div></div>
+    <p><strong>Quiescent.</strong> $R_1$ is adjusted so that, through $T_3$ and $T_2$, $V_K$ reaches $\tfrac{1}{2} V_{CC}$.</p>
+    <p><strong>Dynamic.</strong> $C_2$ is large, so the voltage across it stays at $V_K \approx \tfrac{1}{2} V_{CC}$: on the positive half-cycle $C_2$ charges, and on the negative half-cycle it acts as a $\tfrac{1}{2} V_{CC}$ constant-voltage source. Each of the two transistors therefore has an effective supply of $\tfrac{1}{2} V_{CC}$.</p>
+    <p>Negative feedback holds the operating point:</p>
+    <p>$$ V_K \uparrow \;\rightarrow\; V_{B3} \downarrow \;\rightarrow\; V_3 \downarrow \;\rightarrow\; V_K \downarrow $$</p>
 
   </div>
   <hr />
