@@ -797,146 +797,191 @@
   
   <div class="page" id="page-21">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 21</div>
-  <p>1. When performing mesh analysis, the relative direction of current and voltage must remain consistent (either all consistent or all opposite).</p>
-  <p>2. Combine the superposition theorem and mesh theorem to apply to multiple voltage sources (current sources) and only solve the current (voltage) of a branch when it is convenient.</p>
-  <h3>Circuit Theory - Duality Principle</h3>
-  <p>Graph: {nodes, branches}; Directed graph: all branch currents have a reference direction (voltage is associated).</p>
-  <p>Connected graph: all nodes and branches are connected; Subgraph: G' (nodes, branches) ⊂ G (nodes, branches)</p>
-  <p>Tree: connected, includes all nodes, no loops. (Of course, tree T is a subgraph of G).</p>
-  <p>Tree branches: branches in T; Branches: branches not in T.</p>
-  <p>It is easy to know that a graph with n nodes needs to add n-1 branches to form a tree.</p>
-  <p>In a graph G with n nodes and b branches, the tree branches: n-1, the loop branches: b-(n-1)</p>
-  <p>1. <strong>Adjacency Matrix A</strong></p>
-  <p>Use an n×b matrix to represent the branch-node adjacency relationship. Let
-$$a_{ij} = \begin{cases} 
-1 & \text{branch } j \text{ is connected to node } i, branch leaves node} \\
--1 & \text{branch } j \text{ is connected to node } i, branch points to node} \\
-0 & \text{branch } j \text{ is not related to node } i.
-\end{cases}$$</p>
-  <p>The augmented adjacency matrix Aa ∈ Mn×b. It is known that Aa has n-1 linearly independent rows (nodes).</p>
-  <p>We can delete one row to form an (n-1)×b adjacency matrix A, deleting the row (node) as the reference node.</p>
-  <p>Let branch currents $\vec{I} = (i_1, ..., i_b)^T$, branch voltages $\vec{U} = (u_1, ..., u_b)^T$,</p>
-  <p>Node voltages $\vec{U}_n = (u_{n1}, ..., u_{nn})^T$, u_{nx} = 0 (reference node)</p>
-  <p>Then Aa$\vec{I}$ = 0 $\Rightarrow$ A$\vec{I}$ = 0</p>
-  <p>And $\vec{U}$ = A^T$\vec{U}_n$ $\Rightarrow$ Rank A = n-1. In a loop network with n nodes and b branches, the number of independent KCL equations is n-1.</p>
+  <p><strong>&#9312;</strong> When reciprocity is applied, the relative directions of current and voltage must be left unchanged &mdash; either associated at both ports, or opposed at both.</p>
+  <p><strong>&#9313;</strong> Combining the superposition theorem with the reciprocity theorem is extremely convenient when several voltage sources (or current sources) act and only the current (or the voltage) of one particular branch is wanted.</p>
+  <h3>Circuit Graph Theory and the Duality Principle</h3>
+  <p><strong>Graph:</strong> $\{\text{nodes},\ \text{branches}\}$. <strong>Directed graph:</strong> one in which the reference direction of every branch current has been marked, the branch voltage being taken as associated with it.</p>
+  <p><strong>Connected graph:</strong> one in which every two nodes are joined through branches. <strong>Subgraph:</strong> $G'(\text{nodes},\ \text{branches}) \subset G(\text{nodes},\ \text{branches})$.</p>
+  <p><strong>Tree:</strong> connected, containing every node of $G$, and containing no loop. (A tree $T$ is of course a subgraph of the graph $G$.)</p>
+  <p><strong>Twig:</strong> a branch of $G$ belonging to $T$. <strong>Link:</strong> a branch of $G$ not belonging to $T$.</p>
+  <p>It is easily seen that a graph with $n$ nodes needs $n-1$ branches added to it before a tree can be formed. Hence in a graph $G$ with $n$ nodes and $b$ branches there are</p>
+  <p>$$ \text{twigs: } n - 1, \qquad \text{links: } b - (n-1) $$</p>
+  <p><strong>&#9312; The incidence matrix $A$.</strong></p>
+  <p>An $n \times b$ matrix records how the branches are incident on the nodes. Put</p>
+  <p>$$ a_{ij} = \left\{ \begin{aligned} &1 && \text{branch } j \text{ meets node } i \text{ and leaves it,} \\ -&1 && \text{branch } j \text{ meets node } i \text{ and enters it,} \\ &0 && \text{branch } j \text{ and node } i \text{ are unrelated,} \end{aligned} \right. \qquad j = 1,\ldots,b;\ \ i = 1,\ldots,n $$</p>
+
+  <div class="figure">
+  <svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" role="img"
+       aria-label="Schematic of the incidence matrix: its rows are the nodes and its columns are the branches"
+       style="max-width:320px; height:auto; color:inherit;">
+    <g fill="none" stroke="currentColor" stroke-width="1.2">
+      <path d="M90 45 H250"/><path d="M90 70 H250"/><path d="M90 95 H250"/><path d="M90 120 H250"/>
+      <path d="M110 30 V140"/><path d="M135 30 V140"/><path d="M160 30 V140"/><path d="M185 30 V140"/><path d="M210 30 V140"/>
+      <path d="M80 22 H268 V150 H80 Z" stroke-dasharray="4 3" opacity="0.6"/>
+    </g>
+    <g fill="currentColor" font-size="14" font-family="Georgia, 'Times New Roman', serif">
+      <text x="174" y="14" text-anchor="middle">branches</text>
+      <text x="40" y="90" text-anchor="middle">nodes</text>
+      <text x="252" y="138" font-size="13">&#8943;</text>
+      <text x="96" y="148" font-size="13">&#8942;</text>
+    </g>
+  </svg>
+  <div class="caption">The incidence matrix: one row per node, one column per branch.</div>
+  </div>
+
+  <p>This gives the augmented incidence matrix $A_a \in M_{n\times b}$. Only $n-1$ of its row vectors (nodes) are linearly independent, so any one row may be struck out to leave the $(n-1)\times b$ incidence matrix $A$; the row (node) struck out is the reference node.</p>
+  <p>Let the branch currents be $\vec{\imath} = (i_1,\ldots,i_b)^{\mathsf T}$, the branch voltages $\vec{u} = (u_1,\ldots,u_b)^{\mathsf T}$, and the node potentials $\vec{u}_n = (u_{n1},\ldots,u_{nn})^{\mathsf T}$ with $u_{nn} = 0$ at the reference node. Then</p>
+  <p>$$ A_a\,\vec{\imath} = \vec{0} \quad \Longrightarrow \quad A\,\vec{\imath} = \vec{0} $$</p>
+  <p>$$ \vec{u} = A^{\mathsf T}\vec{u}_n \quad \Longrightarrow \quad \operatorname{Rank} A = n - 1 $$</p>
+  <p>that is, in a circuit of $n$ nodes and $b$ branches the number of independent KCL equations is $n-1$.</p>
+  <p><strong>&#9313; The fundamental loop matrix $B_f$.</strong></p>
+  <p>Suppose there are $l$ loops, and set up the loop matrix $B \in \mathbb{R}^{\,l \times b}$. Put &hellip;</p>
   </div>
   <hr />
 
   
   <div class="page" id="page-22">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 22</div>
-  <p>The note discusses network theory, specifically focusing on loops and branches in a network. It defines a loop as a closed path in the network, and a branch as a line segment between two nodes. The note explains that each loop must contain at least one branch, and each branch must be part of at least one loop. It also mentions that each loop must contain at least two branches. The rank of the fundamental loop matrix is defined as the number of non-zero elements in each row, which is equal to the number of branches minus the number of nodes plus one. The note also discusses the relationship between branch currents and voltages, and how to derive the loop equations from the branch equations. The final part of the note discusses the relationship between the loop matrix and the branch matrix, and how to derive the loop equations from the branch equations.</p>
+  <p>$$ b_{ij} = \left\{ \begin{aligned} &1 && \text{loop } i \text{ contains branch } j, \text{ the directions agreeing,} \\ -&1 && \text{loop } i \text{ contains branch } j, \text{ the directions opposed,} \\ &0 && \text{branch } j \text{ is not contained in loop } i. \end{aligned} \right. $$</p>
+  <p><strong>Properties.</strong></p>
+  <ul>
+  <li>$B$ has no all-zero column &mdash; every branch is contained in at least one loop.</li>
+  <li>Every row of $B$ has at least two non-zero elements &mdash; every loop is made up of at least two branches.</li>
+  </ul>
+  <p>Let the graph $G$ have $n$ nodes and $b$ branches, so $n-1$ twigs and $b-(n-1)$ links. A tree forms no loop; but adding the $b-(n-1)$ links one at a time yields $b-n+1$ independent loops, that is,</p>
+  <p>$$ B_f = [\,B_l,\ B_t\,], \qquad \operatorname{Rank} B_f = \text{number of non-zero rows} = b - n + 1 $$</p>
+
+  <div class="figure">
+  <svg viewBox="0 0 420 180" xmlns="http://www.w3.org/2000/svg" role="img"
+       aria-label="Schematic of the fundamental loop matrix: a block of columns for the links beside a block of columns for the twigs, with b minus n plus one rows"
+       style="max-width:420px; height:auto; color:inherit;">
+    <g fill="none" stroke="currentColor" stroke-width="1.2">
+      <rect x="60" y="40" width="110" height="90"/>
+      <rect x="180" y="40" width="130" height="90"/>
+      <path d="M88 40 V130"/><path d="M116 40 V130"/><path d="M144 40 V130"/>
+      <path d="M212 40 V130"/><path d="M244 40 V130"/><path d="M276 40 V130"/>
+      <path d="M60 70 H170"/><path d="M60 100 H170"/>
+      <path d="M180 70 H310"/><path d="M180 100 H310"/>
+      <path d="M326 40 V130"/><path d="M322 40 H330"/><path d="M322 130 H330"/>
+    </g>
+    <g fill="currentColor" font-size="14" font-family="Georgia, 'Times New Roman', serif">
+      <text x="115" y="152" text-anchor="middle">links</text>
+      <text x="245" y="152" text-anchor="middle">twigs</text>
+      <text x="115" y="28" text-anchor="middle" font-style="italic">B<tspan font-size="10" dy="4">l</tspan></text>
+      <text x="245" y="28" text-anchor="middle" font-style="italic">B<tspan font-size="10" dy="4">t</tspan></text>
+      <text x="340" y="90" font-size="13">b &#8722; n + 1</text>
+    </g>
+  </svg>
+  <div class="caption">The fundamental loop matrix $B_f = [\,B_l,\ B_t\,]$: the link columns come first, the twig columns after, and there are $b - n + 1$ rows.</div>
+  </div>
+
+  <p>Let the branch currents be $\vec{\imath} = (i_1,\ldots,i_b)^{\mathsf T}$, the branch voltages $\vec{u} = (u_1,\ldots,u_b)^{\mathsf T}$, and the loop currents $\vec{\imath}_l = (i_{l1},\ldots,i_{l(b-n+1)})^{\mathsf T}$. Then</p>
+  <p>$$ \vec{\imath} = B_f^{\mathsf T}\,\vec{\imath}_l \quad \Longrightarrow \quad \vec{\imath}_t = B_t^{\mathsf T}\,\vec{\imath}_l \qquad \sim \text{KCL} $$</p>
+  <p>$$ B_f\,\vec{u} = \vec{0} \quad \Longrightarrow \quad \vec{u}_l = -B_t\,\vec{u}_t \qquad \sim \text{KVL} $$</p>
+  <p><strong>&#9314; Matrix form of the branch voltage&ndash;current relations.</strong></p>
+  <p>$$ \vec{u} = R\,\vec{\imath} + R\,\vec{\imath}_s - \vec{u}_s $$</p>
+  <p>$$ \vec{\imath} = G\,\vec{u} + G\,\vec{u}_s - \vec{\imath}_s $$</p>
+  <p><strong>&#9315; The node equations.</strong></p>
+  <p>From &#9314;,</p>
+  <p>$$ A\,\vec{\imath} = A\,(G\vec{u} + G\vec{u}_s - \vec{\imath}_s) = A G \vec{u} + A G \vec{u}_s - A\vec{\imath}_s $$</p>
+  <p>where $A$ is the incidence matrix. From &#9312; we know $A\vec{\imath} = \vec{0}$, so</p>
+  <p>$$ A G \vec{u} + A G \vec{u}_s - A \vec{\imath}_s = \vec{0} $$</p>
+  <p>and since $\vec{u} = A^{\mathsf T}\vec{u}_n$, where $\vec{u}_n$ holds the node potentials,</p>
+  <p>$$ A G A^{\mathsf T}\,\vec{u}_n = A\,\vec{\imath}_s - A G\,\vec{u}_s $$</p>
+  <p><strong>&#9316; The loop equations.</strong></p>
+  <p>Following the same derivation,</p>
+  <p>$$ B_f R B_f^{\mathsf T}\,\vec{\imath}_l = B_f\,\vec{u}_s - B_f R\,\vec{\imath}_s $$</p>
   </div>
   <hr />
 
   
   <div class="page" id="page-23">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 23</div>
-  <h3>Network Theory</h3>
-  <h3># Terminology
-- <strong>Node</strong>: Branch
-- <strong>Mesh</strong>: Loop
-- <strong>Open Circuit</strong>: Short Circuit
-- <strong>Voltage</strong>: Current
-- <strong>Current</strong>: Voltage</h3>
-  <h3># Variables
-- <strong>Node Voltage</strong>: Mesh Current
-- <strong>Mesh Voltage</strong>: Branch Current</h3>
-  <h3># Components
-- <strong>Resistance R</strong>: Conductance G
-- <strong>Inductance L</strong>: Capacitance C
-- <strong>Voltage Source Us</strong>: Current Source Is</h3>
-  <h3># Connections
-- <strong>Series</strong>: Parallel
-- <strong>Star (Y)</strong>: Delta (Δ)
-- <strong>Kirchhoff's Current Law (KCL)</strong>: Kirchhoff's Voltage Law (KVL)</h3>
-  <h3># Theorems
-- <strong>Thevenin's Theorem</strong>: Norton's Theorem
-- <strong>Superposition</strong>: Superposition Theorem</h3>
+  <p><strong>&#9317; The duality principle.</strong></p>
+  <table>
+  <thead><tr><th></th><th></th><th></th></tr></thead>
+  <tbody>
+  <tr><td rowspan="3"><strong>Terminology</strong></td><td>node</td><td>mesh</td></tr>
+  <tr><td>twig &nbsp; $n-1$</td><td>link &nbsp; $b-n+1$</td></tr>
+  <tr><td>open circuit</td><td>short circuit</td></tr>
+  <tr><td rowspan="3"><strong>Variables</strong></td><td>voltage $u$</td><td>current $i$</td></tr>
+  <tr><td>node voltage $\vec{u}_n$</td><td>mesh current $\vec{\imath}_m$</td></tr>
+  <tr><td>twig voltage $\vec{u}_t$</td><td>link current $\vec{\imath}_l$</td></tr>
+  <tr><td rowspan="3"><strong>Elements</strong></td><td>resistance $R$</td><td>conductance $G$</td></tr>
+  <tr><td>inductance $L$</td><td>capacitance $C$</td></tr>
+  <tr><td>voltage source $u_s$</td><td>current source $i_s$</td></tr>
+  <tr><td rowspan="2"><strong>Connection</strong></td><td>series</td><td>parallel</td></tr>
+  <tr><td>star &nbsp; Y</td><td>delta &nbsp; $\Delta$</td></tr>
+  <tr><td><strong>Kirchhoff</strong></td><td>KCL</td><td>KVL</td></tr>
+  <tr><td rowspan="2"><strong>Theorems</strong></td><td>Th&eacute;venin</td><td>Norton</td></tr>
+  <tr><td>reciprocity, first form</td><td>reciprocity, second form</td></tr>
+  </tbody>
+  </table>
   </div>
   <hr />
 
   
   <div class="page" id="page-24">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 24</div>
-  <h3>Nonlinear Resistance Circuit Analysis</h3>
-  <p><strong>Definition:</strong> \( u = f(i) \) or \( i = g(u) \)</p>
-  <p><strong>Example:</strong> Diode: \( i = I_s (e^{\frac{u}{nV}} - 1) \)</p>
-  <p><strong>Properties:</strong>
-1. \( u-i \) relationship is non-linear and non-additive.
-2. \( u-i \) relationship can be expanded in a Taylor series. Higher-order terms can be neglected (\( \geq 2 \)), then the small perturbations and their effects are linear.
-3. May have multiple solutions or no solution.</p>
-  <p>1. <strong>Direct Method</strong>
-   - <strong>Voltage-Controlled Nonlinear Resistance - Node Voltage Method.</strong>
-   - <strong>Current-Controlled Nonlinear Resistance - Mesh Current Method.</strong></p>
-  <p>2. <strong>Graphical Method</strong>
-   - Element ends and load ends/branch ends meet at the intersection point.</p>
-  <p>3. <strong>Segment Linearization Method</strong>
-   - "Assumption-Verification Method."
-   - Example: Diode four models.</p>
-  <p>\[
-i = I_s (e^{\frac{u}{nV}} - 1)
-\]</p>
-  <p>1. <strong>Model 1.</strong>
-   \[
-   \begin{cases}
-   i = 0, u &lt; U_{sd} \\
-   u = U_{sd} + iR, i > 0.
-   \end{cases}
-   \]</p>
-  <p>2. <strong>Model 2. (External resistance >> diode resistance).</strong>
-   \[
-   \begin{cases}
-   i = 0, u &lt; U_{sd} \\
-   u = U_{sd}, i > 0.
-   \end{cases}
-   \]</p>
-  <p>3. <strong>Model 3. (U_{sd} is very small).</strong>
-   \[
-   \begin{cases}
-   i = 0, u &lt; 0 \\
-   u = R_i i, i > 0.
-   \end{cases}
-   \]</p>
-  <p>4. <strong>Model 4. (Diode resistance and U_{sd} are very small).</strong>
-   \[
-   \begin{cases}
-   i = 0, u &lt; 0 \\
-   u = 0, i > 0.
-   \end{cases}
-   \]</p>
-  <p>From Model 1 to Model 4, the difference is getting larger and larger.</p>
+  <h3>Analysis of Non-Linear Resistive Circuits</h3>
+  <p><strong>Definition.</strong> $u = f(i)$, or $i = g(u)$. For example, the rectifier diode:</p>
+  <p>$$ i = I_s\left(e^{\,u/U_T} - 1\right) $$</p>
+  <p><strong>Properties.</strong></p>
+  <p><strong>&#9312;</strong> The $u$&ndash;$i$ relation possesses neither homogeneity nor additivity.</p>
+  <p><strong>&#9313;</strong> Expand the $u$&ndash;$i$ relation in a Taylor series about some point. If the derivative terms of order $\ge 2$ may be neglected, then small disturbances about that point, and the responses to them, behave linearly.</p>
+  <p><strong>&#9314;</strong> There may be several solutions, and there may be none.</p>
+  <p><strong>1. Writing the equations directly.</strong></p>
+  <ul>
+  <li>voltage-controlled non-linear resistance &mdash; the node-voltage method;</li>
+  <li>current-controlled non-linear resistance &mdash; the loop-current method.</li>
+  </ul>
+  <p><strong>2. The graphical method.</strong></p>
+  <p>The solution is the point of intersection of the element constraint with the Th&eacute;venin (or Norton) constraint seen at the port.</p>
+  <p><strong>3. The piecewise-linear method</strong> &mdash; that is, &ldquo;assume, then verify&rdquo;.</p>
+  <p><em>Example: four models of the rectifier diode.</em></p>
+  <div class="figure"><img src="images/page_24_diag_1.png" class="diagram" alt="Exponential current-voltage characteristic of the rectifier diode" /><div class="caption">The true characteristic, $i = I_s\left(e^{\,u/U_T} - 1\right)$.</div></div>
+  <p><strong>&#9312; Model 1.</strong></p>
+  <div class="figure"><img src="images/page_24_diag_2.png" class="diagram" alt="Piecewise-linear model 1: zero current below the cut-in voltage, then a straight line of finite slope" /><div class="caption">Model 1: a cut-in voltage $U_{sd}$ followed by a finite on-resistance $R$.</div></div>
+  <p>$$ \left\{ \begin{aligned} i &= 0, && u &lt; U_{sd} \\ u &= U_{sd} + i R, && i > 0 \end{aligned} \right. $$</p>
+  <p><strong>&#9313; Model 2</strong> (external resistance $\gg$ on-resistance).</p>
+  <div class="figure"><img src="images/page_24_diag_3.png" class="diagram" alt="Piecewise-linear model 2: zero current below the cut-in voltage, then a vertical line at that voltage" /><div class="caption">Model 2: the on-resistance is dropped, so the characteristic is vertical at $u = U_{sd}$.</div></div>
+  <p>$$ \left\{ \begin{aligned} i &= 0, && u &lt; U_{sd} \\ u &= U_{sd}, && i > 0 \end{aligned} \right. $$</p>
+  <p><strong>&#9314; Model 3</strong> ($U_{sd}$ comparatively very small).</p>
+  <div class="figure"><img src="images/page_24_diag_4.png" class="diagram" alt="Piecewise-linear model 3: zero current for negative voltage, then a straight line of finite slope through the origin" /><div class="caption">Model 3: the cut-in voltage is dropped, so the on-branch is a straight line through the origin.</div></div>
+  <p>$$ \left\{ \begin{aligned} i &= 0, && u &lt; 0 \\ u &= R\,i, && i > 0 \end{aligned} \right. $$</p>
+  <p><strong>&#9315; Model 4</strong> (both the on-resistance and $U_{sd}$ very small).</p>
+  <div class="figure"><img src="images/page_24_diag_5.png" class="diagram" alt="Piecewise-linear model 4: the ideal switch, zero current for negative voltage and zero voltage for positive current" /><div class="caption">Model 4, the ideal switch.</div></div>
+  <p>$$ \left\{ \begin{aligned} i &= 0, && u &lt; 0 \\ u &= 0, && i > 0 \end{aligned} \right. $$</p>
+  <p>From &#9312; to &#9315; the error grows larger and larger.</p>
   </div>
   <hr />
 
   
   <div class="page" id="page-25">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 25</div>
-  <p>4. Small Signal Method</p>
-  <p>Background: Steady-state excitation: U_s; Small perturbation ΔU_s(t)</p>
-  <p>1. Only consider DC excitation, solve for the nonlinear resistor operating point (U_0, I_0)</p>
-  <p>2. For a nonlinear resistor u=f(i), using Taylor expansion, we have:
-   u = u_0 + f'(i_0)(i - i_0) + f''(i_0)(i - i_0)^2 + ...
-   ≈ u_0 + f'(i_0)(i - i_0)</p>
-  <p>Thus, Δu = ∂u/∂i * Δi (both are functions of time)</p>
-  <p>At this point, for the entire circuit, when only Δu excitation is present, it is linear. According to linear circuit analysis methods, by Δu, we can find ΔU, and then Δi = ∂u/∂u * Δu.</p>
-  <p>3. Superposition of two excitations:
-   $$\left\{\begin{array}{l}
-   u = u_0 + \Delta u(t) \\
-   i = I_0 + \Delta i(t)
-   \end{array}\right.$$</p>
-  <p>5. Examples</p>
-  <p>1. Half-wave rectifier - using diode model 4:
-   $$\overline{U} = \frac{1}{T} \int_0^T U_m \sin \omega t \, dt = \frac{U_m}{\pi}$$
-   Effective value U = $$\frac{1}{T} \int_0^T U_m^2 \sin^2 \omega t \, dt = \frac{U_m}{2\sqrt{2}}$$</p>
-  <p>2. Full-wave rectifier:
-   $$\overline{U} = \frac{2}{\pi} \int_0^T U_m \sin \omega t \, dt = \frac{2U_m}{\pi}$$
-   Effective value U = $$\frac{2}{T} \int_0^T U_m^2 \sin^2 \omega t \, dt = \frac{U_m}{\sqrt{2}}$$</p>
-2. Clipping (U_S = U_m sin ωt):
-   
-  <div class="figure"><img src="images/page_25_diag_1.png" class="diagram" alt="Page 25 Diagram 1" /></div>
-<div class="figure"><img src="images/page_25_diag_2.png" class="diagram" alt="Page 25 Diagram 2" /></div>
-<div class="figure"><img src="images/page_25_diag_3.png" class="diagram" alt="Page 25 Diagram 3" /></div>
+  <p><strong>4. The small-signal method.</strong></p>
+  <p><em>Setting:</em> a steady excitation $U_s$ together with a small disturbance $\Delta u_s(t)$.</p>
+  <p><strong>&#9312;</strong> Consider the d.c. excitation alone and solve for the operating point $(U_0,\, I_0)$ of the non-linear resistance.</p>
+  <p><strong>&#9313;</strong> For the non-linear resistance $u = f(i)$, a Taylor expansion about that point gives</p>
+  <p>$$ u = u_0 + f'(i_0)\,(i - i_0) + \frac{f''(i_0)}{2}\,(i - i_0)^2 + \cdots \;\approx\; u_0 + f'(i_0)\,(i - i_0) $$</p>
+  <p>that is,</p>
+  <p>$$ \Delta u = \left.\frac{du}{di}\right|_{0}\,\Delta i $$</p>
+  <p>both sides being functions of $t$.</p>
+  <p>For the circuit as a whole, then, when the only excitation is $\Delta u_s$ the circuit is linear. By the methods of linear resistive-circuit analysis one finds $\Delta u$ from $\Delta u_s$, and thence</p>
+  <p>$$ \Delta i = \left.\frac{di}{du}\right|_{0}\,\Delta u $$</p>
+  <p><strong>&#9314;</strong> Superposing the two excitations,</p>
+  <p>$$ \left\{ \begin{aligned} u &= U_0 + \Delta u(t) \\ i &= I_0 + \Delta i(t) \end{aligned} \right. $$</p>
+  <p><strong>5. Examples.</strong></p>
+  <p><strong>&#9312; Half-wave rectification</strong>, using diode model 4.</p>
+  <p>$$ \bar{u} = \frac{1}{T}\int_0^{T/2} U_m \sin\omega t\;dt = \frac{U_m}{\pi} $$</p>
+  <p>and the RMS value is</p>
+  <p>$$ U = \sqrt{\frac{1}{T}\int_0^{T/2} U_m^2 \sin^2\omega t\;dt} = \frac{U_m}{2} $$</p>
+  <p><strong>Full-wave rectification.</strong></p>
+  <p>$$ \bar{u} = \frac{2}{T}\int_0^{T/2} U_m \sin\omega t\;dt = \frac{2 U_m}{\pi} $$</p>
+  <p>$$ U = \sqrt{\frac{2}{T}\int_0^{T/2} U_m^2 \sin^2\omega t\;dt} = \frac{U_m}{\sqrt{2}} $$</p>
+  <p><strong>&#9313; Limiting (clipping)</strong>, with $u_i = U_m \sin\omega t$.</p>
+  <div class="figure"><img src="images/page_25_diag_1.png" class="diagram" alt="Series-diode limiter with a reference source in the shunt branch, and its output waveform in which the top of the positive half-cycle is held flat and the negative half-cycle is absent" /><div class="caption">The diode in the series arm, with $R$ and the reference source in the shunt arm. The output follows the input until the reference level is reached and is then held flat; the dashed curve is the part of the input that does not appear at the output.</div></div>
+  <div class="figure"><img src="images/page_25_diag_2.png" class="diagram" alt="Shunt-diode limiter with a reference source, and its output waveform in which the positive half-cycle is clipped flat while the negative half-cycle passes unchanged" /><div class="caption">With $R$ in the series arm and the diode and reference source in the shunt arm, the positive half-cycle is clipped flat over the interval marked, while the negative half-cycle passes unchanged; the dashed arc is the part removed.</div></div>
   </div>
   <hr />
 
