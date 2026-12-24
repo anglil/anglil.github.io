@@ -58,6 +58,7 @@ URLS = {"tavg": BASE + "wc2.1_2.5m_tavg.zip", "tmin": BASE + "wc2.1_2.5m_tmin.zi
 URL_TMIN_30S = BASE + "wc2.1_30s_tmin.zip"
 SUB30 = 5                      # 30 arc-sec cells per 2.5 arc-min cell
 BAND_ROWS = 2160               # rows of the 30s grid processed at a time
+PROBE_R = 5                    # 30s cells to search for land around a site
 
 THRESHOLDS = {"L1": 1.2, "L2": 15.0, "L3": 18.0, "WQN": 16.2,
               "WQ0": 20.0, "WREL": 0.10}
@@ -246,11 +247,32 @@ def refine_wqn_30s(start_25, land_25, probes=None):
             np.where(ln, wqn-THRESHOLDS["WQN"], NO_CONSTRAINT)])
         wqn_keep = wqn
         del era, floor
+        # A coastal or island site's exact 30 arc-sec cell is often water --
+        # Miami, Bermuda and Florianopolis all landed on one -- and WorldClim
+        # has no night minimum there, so a bare point sample reads them as
+        # not-land and marks them excluded while their whole cell passes.
+        # Snap to the nearest land cell within PROBE_R (about 5 km), keeping
+        # the closest candidate seen across bands so a window split at a band
+        # edge still resolves.
         for nm, (pr, pc) in probe_rc.items():
-            if r0 <= pr < r0+nr and 0 <= pc < W30:
-                probe_out[nm] = {"wqn30": round(float(wqn_keep[pr-r0, pc]), 1),
-                                 "S30": round(float(Sb[pr-r0, pc]), 2),
-                                 "land": bool(ln[pr-r0, pc])}
+            rlo, rhi = max(pr-PROBE_R, r0), min(pr+PROBE_R, r0+nr-1)
+            if rhi < rlo:
+                continue
+            clo, chi = max(pc-PROBE_R, 0), min(pc+PROBE_R, W30-1)
+            sub = ln[rlo-r0:rhi-r0+1, clo:chi+1]
+            if not sub.any():
+                continue
+            rr_i, cc_i = np.nonzero(sub)
+            d2 = (rr_i+rlo-pr)**2 + (cc_i+clo-pc)**2
+            k = int(np.argmin(d2))
+            best = probe_out.get(nm)
+            if best is not None and best["dist2"] <= int(d2[k]):
+                continue
+            br, bc = rr_i[k]+rlo-r0, cc_i[k]+clo
+            probe_out[nm] = {"wqn30": round(float(wqn_keep[br, bc]), 1),
+                             "S30": round(float(Sb[br, bc]), 2),
+                             "land": True, "dist2": int(d2[k]),
+                             "snapped_km": round(float(np.sqrt(d2[k]))*0.927, 1)}
         vb = (Sb >= 0) & ln
         del Sb
         rows25 = nr//SUB30

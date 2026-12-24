@@ -74,6 +74,7 @@ function elementsFor(sel) {
 }
 
 const missing = [];
+const TEMP_ROWS_EXPECTED = 720 * 1440;
 const byId = {};
 const sandbox = {
   console: { log() {}, warn() {}, error() {} },
@@ -152,6 +153,19 @@ catch (e) { console.error('top level threw:', e.constructor.name + ':', e.messag
              // open Atlantic: WorldClim has no data here, and the criterion
              // must stay inert or the false southward indent comes back
              oceanLand: raw(33.0,-20.0,1),
+             // the viability tint now reads the shipped pass-fraction plane
+             // instead of recomputing S at 0.25 deg; a bad decode would tint
+             // the whole map rather than fail, so check its range and that
+             // partial cells actually exist
+             frac: (() => {
+               const F = TEMP_DATA.frac; let lo = 1e9, hi = -1e9, partial = 0;
+               for (let i = 0; i < F.length; i++) {
+                 if (F[i] < lo) lo = F[i];
+                 if (F[i] > hi) hi = F[i];
+                 if (F[i] > 0 && F[i] < 100) partial++;
+               }
+               return { lo, hi, partial, n: F.length };
+             })(),
              // The page recomputes S itself for the tint and the hover
              // verdict, so it can drift from the line the builder drew.
              // Score the page's own rule at four sites that pin the sliding
@@ -216,6 +230,16 @@ catch (e) { console.error('top level threw:', e.constructor.name + ':', e.messag
       console.error(`period controls still hidden in Bay view (display=${scope.bay.period})`); bad++; }
     if (scope.world.display === 'none') {
       console.error('coconut box did not come back in World view'); bad++; }
+  }
+  if (!st.frac || st.frac.n !== TEMP_ROWS_EXPECTED) {
+    console.error('pass-fraction plane missing or wrong size'); bad++;
+  } else {
+    if (st.frac.lo < 0 || st.frac.hi > 100) {
+      console.error(`pass fraction out of range: ${st.frac.lo}..${st.frac.hi}, expected 0..100`); bad++;
+    }
+    if (st.frac.partial < 100) {
+      console.error(`only ${st.frac.partial} partially-passing cells; the fine grid should leave thousands`); bad++;
+    }
   }
   for (const v of st.verdicts || []) {
     if (v.got !== v.want) {
