@@ -4599,27 +4599,95 @@
     
   <div class="page" id="comm-page-34">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 34</div>
-  <p>The page contains a mix of circuit diagrams and mathematical notes. Here's a breakdown:</p>
-  <p>1. <strong>Circuit Diagram 1:</strong>
-   - The diagram shows a basic electronic circuit with a voltage source, a capacitor, and a resistor. There's a feedback loop with a phase shifter and a comparator. The circuit appears to be part of a phase-locked loop (PLL) or a similar frequency control system. The text next to the diagram discusses the phase relationship between the input and output signals, and how the phase shifter adjusts the phase of the output to match the input.</p>
-  <p>2. <strong>Mathematical Notes:</strong>
-   - The notes include various formulas and equations related to electrical engineering, specifically focusing on phase relationships, frequency modulation, and phase-locked loops. There are also discussions on the stability of the system, the effect of different components on the phase shift, and the conditions for lock-in and phase noise.
-   - The formulas include:
-     - Phase shift calculations: $$\varphi(\omega) = \frac{\pi}{2} - \arctan(Q) \left(\frac{f_0}{f_c} - \frac{f_c}{f_0}\right) \approx \frac{\pi}{2} - \frac{2Q}{\omega_0} (\omega - \omega_0)$$
-     - Stability conditions: $$\frac{\partial \varphi}{\partial \omega} &lt; 0, \frac{\partial^2 \varphi}{\partial \omega^2} &lt; 0 \rightarrow g_m \downarrow \rightarrow \text{stability}$$
-     - Lock-in condition: $$\left(\omega_0 - \omega_0\right)t + C_1 \sin(\omega t) \rightarrow \cos(\omega t + C_1 \sin(\omega t))$$
-     - Phase noise calculation: $$\Delta f = \frac{K_p}{S} (\Delta \omega)$$
-     - Phase noise spectrum: $$S = \frac{K_p}{S} (\Delta \omega)$$
-     - Phase noise density: $$\frac{S}{\Delta f} = \frac{K_p}{S} (\Delta \omega)$$
-     - Phase noise power spectral density: $$S = \frac{K_p}{S} (\Delta \omega)$$
-     - Phase noise power density: $$\frac{S}{\Delta f} = \frac{K_p}{S} (\Delta \omega)$$
-     - Phase noise power density spectrum: $$S = \frac{K_p}{S} (\Delta \omega)$$
-     - Phase noise power density spectrum: $$\frac{S}{\Delta f} = \frac{K_p}{S} (\Delta \omega)$$</p>
+    <h3>Revision Sheet &mdash; Modulation, Mixing and Matching</h3>
+    <p style="font-size:0.9rem; color:var(--text-light);">This page and the ones that follow are condensed revision sheets, written in two columns and heavily annotated in red. They are set out here column by column.</p>
 
-  <div class="figure"><img src="images/comm_page_34_diag_1.png" class="diagram" alt="Page 34 Fallback Diagram" /></div>
+    <p><strong>Frequency modulation by a variable phase shift.</strong></p>
+    <div class="figure"><img src="images/comm_page_34_diag_1.png" class="diagram" alt="Block diagram: the modulating signal V_f through an amplifier gives m_p cos Omega t, which multiplies the carrier; the product is summed with the carrier through an integrating block to give v_i of t" /><div class="caption">The phase-shift modulator: the modulating term $m_p \cos \Omega t$ is multiplied with $\cos \omega_c t$ and summed back.</div></div>
+    <p>The variable-phase method, with $m_p &lt; \pi/2$: to increase $m_p$, cascade several stages.</p>
+    <div class="figure"><img src="images/comm_page_34_diag_2.png" class="diagram" alt="A small tuned circuit: an inductor and capacitor in parallel with a varactor, driven from a current source" /><div class="caption">The tuned circuit whose phase slope does the work.</div></div>
+    <p>$$ i_{cm} \big| Z_0(j\omega_c) \big| \cos\big( \omega_c t + \varphi_{z0}(\omega_c) \big) $$</p>
+    <p>$$ \varphi_{z0}(\omega_c) = -\arctan Q\left( \frac{f_0}{f_c} - \frac{f_c}{f_0} \right) \approx 2 Q\, \frac{f_0 - f_c}{f_c} $$</p>
+    <p>and since $f_0 \approx f_c\left(1 + \tfrac{1}{2} m_c \cos \Omega t\right)$,</p>
+    <p>$$ \varphi_{zd}(\omega_c) = Q\, \gamma\, m_c \cos \Omega t = m_p \cos \Omega t $$</p>
+    <p>By the variable-delay method, for large $m_p$,</p>
+    <p>$$ V_o(t) = V_{cm} \cos\big( \omega_c t - k V_f(t) \big) $$</p>
 
+    <p><strong>The modulator circuit.</strong></p>
+    <p>$$ \left\{ \begin{aligned} &\text{RFC:} && \text{blocks the carrier, passes the modulation} \\ &\text{bypass capacitor:} && \text{shorts the carrier, blocks the modulation} \\ &\text{coupling capacitor:} && \text{passes the carrier, blocks the modulation} \end{aligned} \right. $$</p>
+    <div class="figure"><img src="images/comm_page_34_diag_3.png" class="diagram" alt="Modulator circuit: a transistor with its d.c. bias network at the left, the modulation entering at its base, a tuned amplifier with an RF choke and tank at the collector, a supply filter along the V_CC rail, and the amplitude-modulated output taken through a coupling capacitor at the right" /><div class="caption">The notebook's red labels, translated in place: where the d.c. bias sits, where the modulation enters, the tuned amplifier, the supply filter, and the amplitude-modulated output.</div></div>
 
-  <div class="figure"><img src="images/comm_page_34_diag_2.png" class="diagram" alt="Page 34 Fallback Diagram" /></div>
+    <p><strong>Demodulating an FM signal.</strong></p>
+    <p><strong>Slope detection:</strong> differentiate first, with a pair of detuned circuits, then detect the envelope.</p>
+    <p><strong>Quadrature detection:</strong> delay first, then detect the phase. The delay comes from a resonant LC:</p>
+    <p>$$ \varphi(\omega) = \frac{\pi}{2} - \arctan Q\left( \frac{\omega}{\omega_0} - \frac{\omega_0}{\omega} \right) \approx \frac{\pi}{2} - \frac{2Q}{\omega_0}(\omega - \omega_0) $$</p>
+    <p>$$ \tau_0 = \frac{2Q}{\omega_0} \qquad \left( Q < \frac{\pi}{2}\,\frac{\omega_0}{2 \Delta\omega_m} \right) $$</p>
+    <p>and for the phase detector, multiply &mdash; with $\tau_0 \leq 0.2/\Omega$ &mdash; or else add and detect the envelope.</p>
+    <p><strong>Phase-locked detection:</strong> detect the phase first, then differentiate &mdash; a modulation-tracking loop.</p>
+    <div class="figure"><img src="images/comm_page_34_diag_5.png" class="diagram" alt="Phase-locked loop block diagram: input into a phase detector PD, then a loop filter LF, with a VCO fed back to the phase detector, and the output taken through a filter" /><div class="caption">The loop: phase detector, loop filter, VCO in the feedback path, and a filter on the output.</div></div>
+
+    <p><strong>Mixing.</strong> A mixer can be made from a square-law device, from a switch, or from an analogue multiplier &mdash; and for the multiplier the conversion transconductance is half the amplifying transconductance.</p>
+    <div class="figure"><img src="images/comm_page_34_diag_4.png" class="diagram" alt="Sketches of a sine wave and a square wave with their harmonic series written beside them" /><div class="caption">The switching waveforms and their harmonic coefficients.</div></div>
+    <p>$$ \text{unipolar switching } 0101: \;\; \frac{2}{\pi} - \frac{2}{3\pi} + \cdots, \qquad \text{bipolar } {-}1\,1\,{-}1\,1: \;\; \frac{4}{\pi} - \frac{4}{3\pi} + \cdots $$</p>
+    <p>$$ \left\{ \begin{aligned} &\text{local oscillator} \rightarrow \text{RF:} && \text{radiated by the antenna} \\ &\text{RF} \rightarrow \text{local oscillator:} && \text{frequency pulling} \\ &\text{local oscillator} \rightarrow \text{IF:} && \text{IF noise} \end{aligned} \right. $$</p>
+    <p><strong>Choosing the operating point.</strong> For an amplifier, where the transconductance is largest. For a mixer, where the second derivative of the transconductance is zero, which is where the transconductance itself changes fastest. For a mixer driven by a large local-oscillator signal, where the small-signal amplification is most linear.</p>
+    <p><strong>The kinds of interference.</strong></p>
+    <ul>
+      <li><strong>IF and image-channel interference</strong> &mdash; from harmonics of the interfering signal and of the local oscillator: $p f_1 \pm q f_n \approx f_2$, with $p = 0$, $q = 1$ giving IF interference and $p = 1$, $q = 1$ giving image interference;</li>
+      <li><strong>combination-frequency interference</strong> &mdash; from harmonics of the input and of the local oscillator: $p f_1 \pm q f_s = f_2$;</li>
+      <li><strong>cross modulation</strong> &mdash; the amplitude modulation of one input appearing on another, caused by the non-linearity of the RF amplifier and the mixer stage;</li>
+      <li><strong>intermodulation</strong> &mdash; harmonics of two interfering signals together with those of the local oscillator: $M f_2 \pm p f_{n1} \pm q f_{n2} = f_2$.</li>
+    </ul>
+
+    <h3>Matching, Power Amplifiers and Oscillators</h3>
+    <p><strong>The L-match.</strong></p>
+    <div class="figure"><img src="images/comm_page_34_diag_6.png" class="diagram" alt="L network: source resistance R_S, series element Z_1, shunt element Z_2 and load R_L" /><div class="caption">The L-section matching network.</div></div>
+    <p>$$ Z_1 = \pm j R_S \sqrt{\frac{R_L}{R_S} - 1}, \qquad Z_2 = \mp j \frac{R_L}{\sqrt{\dfrac{R_L}{R_S} - 1}}, \qquad Q = \sqrt{\frac{R_L}{R_S} - 1} $$</p>
+    <p><strong>Series-to-parallel conversion.</strong></p>
+    <p>$$ \text{inductive: } R_S = \frac{R_P}{1 + Q^2}, \quad L_S = \frac{L_P}{1 + Q^2}, \quad Q = \frac{\omega L_S}{R_S} = \frac{R_P}{\omega L_P} $$</p>
+    <p>$$ \text{capacitive: } R_S = \frac{R_P}{1 + Q^2}, \quad C_S = \left(1 + Q^{-2}\right) C_P, \quad Q = \frac{1}{\omega C_S R_S} = \omega C_P R_P $$</p>
+    <p><strong>Tapping.</strong></p>
+    <p>$$ \text{capacitive tap: } R_L' \approx \left( \frac{C_1 + C_2}{C_1} \right)^{2} R_L, \qquad \text{inductive tap: } R_L' \approx \left( \frac{L_1 + L_2}{L_1} \right)^{2} R_L $$</p>
+    <p>with $C_2$, respectively $L_2$, in parallel with $R_L$.</p>
+
+    <p><strong>The classes of power amplifier.</strong></p>
+    <p>$$ \text{class A: } \theta = 180^\circ,\; \eta < 50\%; \qquad \text{class B: } \theta = 90^\circ,\; \eta < \tfrac{\pi}{4} \approx 78\%; \qquad \text{class C: } \theta \rightarrow 0^\circ,\; \eta \rightarrow 100\% $$</p>
+    <p>$$ \eta = \frac{1}{2}\,\frac{\alpha_1(\theta)}{\alpha_0(\theta)}\,\frac{V_{cm}}{V_{CC}} = \frac{\theta - \sin\theta\cos\theta}{2(\sin\theta - \theta\cos\theta)} $$</p>
+    <div class="figure"><img src="images/comm_page_34_diag_7.png" class="diagram" alt="Collector current against output voltage with the optimum load line drawn from V_CC up to i_max" /><div class="caption">The optimum load line.</div></div>
+    <p>$$ i(t) = \left\{ \begin{aligned} & g\,(V_b - V_{im} \cos \omega t - V_{th}) && V > V_{th} \\ & 0 && V < V_{th} \end{aligned} \right. $$</p>
+    <p>The conduction angle and the peak follow from</p>
+    <p>$$ \cos\theta = \frac{V_{th} - V_b}{V_{im}}, \qquad i_m = g V_{im}(1 - \cos\theta) $$</p>
+    <p>$$ i(t) = \left\{ \begin{aligned} & i_m\,\frac{\cos\omega t - \cos\theta}{1 - \cos\theta} && |\omega t| < \theta \\ & 0 && |\omega t| > \theta \end{aligned} \right. $$</p>
+    <p>$$ = i_m \alpha_0(\theta) + i_m \alpha_1(\theta) \cos \omega t + i_m \alpha_2(\theta) \cos 2\omega t + \cdots $$</p>
+    <p>and $\alpha_n(\theta)$ peaks at $180^\circ$ for $n = 0$ and at $120^\circ / n$ otherwise.</p>
+
+    <p><strong>Oscillators.</strong> Draw the feedback path and the tapping point: CE feeds B&nbsp;&rarr;&nbsp;C, CB feeds E&nbsp;&rarr;&nbsp;C, CC feeds B&nbsp;&rarr;&nbsp;E.</p>
+    <p>$$ \left\{ \begin{aligned} &\text{an amplifier with a positive-feedback path, or a negative-resistance device, to convert energy and} \\ &\text{make up what the components lose;} \\ &\text{an element or loop that fixes the frequency &mdash; resonant selection, phase shift or delay;} \\ &\text{a supply, for the d.c. bias and the d.c. energy the oscillator runs on.} \end{aligned} \right. $$</p>
+    <p>$$ \left\{ \begin{aligned} \text{starting:} \;\; & |T| > 1, && \varphi_T = 2n\pi \\ \text{balance:} \;\; & |T| = 1, && \varphi_T = 2n\pi \\ \text{stability:} \;\; & \left.\frac{\partial |T|}{\partial V}\right|_{V_0} < 0, && \left.\frac{\partial \varphi_T}{\partial \omega}\right|_{\omega_0} < 0 \end{aligned} \right. $$</p>
+    <p>Self-bias: $V_{BE} = E_b - I_b R_b - I_e R_e$, and the loop</p>
+    <p>$$ \text{positive feedback} \rightarrow I_o \uparrow \rightarrow I_b \uparrow \rightarrow V_{be} \downarrow \rightarrow g_m \downarrow $$</p>
+    <p>is what holds the amplitude steady.</p>
+    <p><strong>The oscillator families.</strong></p>
+    <ul>
+      <li><strong>Clapp:</strong> $C_1$ and $C_2$ set the feedback, $C_3$ sets the frequency; separating them means the amplitude wanders when the frequency is tuned, because the feedback ratio moves with it.</li>
+      <li><strong>Seiler:</strong> $C_1$ and $C_2$ set the feedback, $C_3 + C_0$ sets the frequency, and the frequency is tuned with $C_0$ alone.</li>
+      <li><strong>Emitter follower in the loop:</strong> raises the impedance presented to the tank, so $Q$ goes up.</li>
+      <li><strong>Crystal:</strong> $C_q$ small and $L_q$ large, so $Q$ is very high. In the series mode the crystal is a high-$Q$ short; in the parallel mode, a high-$Q$ capacitance. For overtone working, below $f_0$ the loop does not satisfy the oscillation condition, and above the $(2k+1)$-th overtone there is not enough feedback.</li>
+    </ul>
+
+    <p><strong>The phase-locked loop.</strong></p>
+    <p>$$ (\omega_{i0} - \omega_{o0})\, t + 	heta_{im} \sin\Omega t \;\longrightarrow\; arphi_{e\infty} + T(\Omega)\, 	heta_{im} \sinig(\Omega t + arphi_T(\Omega)ig) $$</p>
+    <p>The phase detector gives $V_d(t) = fig[arphi_e(t)ig]$, for instance $K_d \sin arphi_e(t)$; the VCO gives $\omega_o(t) = \omega_{o0} + gig[V(t)ig]$, for instance $\omega_{o0} + K_\omega V_c(t)$. It is $K_p$ together with the VCO's range that fixes the capture band.</p>
+    <p>$$ rac{darphi_e(t)}{dt} + K_\omega \int_{-\infty}^{t} h(t - 	au)\, fig[arphi_e(	au)ig]\, d	au = (\omega_{i0} - \omega_{o0}) + rac{d	heta_i(t)}{dt} $$</p>
+    <p>for example</p>
+    <p>$$ rac{darphi_e(t)}{dt} + K_p \sin arphi_e(t) = \omega_{i0} - \omega_{o0} + rac{d	heta_i}{dt}, \qquad rac{darphi_e(t)}{dt} + K_p 	an arphi_e(t) = \omega_{i0} - \omega_{o0} + rac{d	heta_i}{dt} $$</p>
+    <p>For the first-order loop,</p>
+    <p>$$ T(s) = rac{K_p}{s + K_p}, \qquad T_e(s) = rac{s}{s + K_p} \qquad \left( \Deltaarphi < 	frac{\pi}{2} ight) $$</p>
+    <p>and for the frequency response, with $V_i = V_{im} \sin(\omega_{i0} t + 	heta_{im} \sin\Omega t)$ the output is $V_o = V_{om} \cosig(\omega_{i0} t + 	heta_{om} \sin(\Omega t + arphi)ig)$.</p>
+    <p>The capture range is $\pm K_p$ about $\omega_{o0}$; the synchronisation band is $\pm \Delta\omega_m \pm \omega_c$, with $m_f \Omega = \Delta\omega_m$.</p>
+    <p><strong>Frequency synthesis.</strong> With a mixer in front, $f_c + N f_r$; with a prescaler, $P N f_r$; with pulse swallowing, $ig[(P+1)A + P(N - A)ig] f_r$. With several loops, $ig(N_1 + 	ext{weight} \cdot N_2ig)$. A wide tracking range puts the filter $F$ outside $K_p$; a narrow one puts it inside.</p>
+    <p><strong>Where each LC element does its work</strong> (the notebook's closing red summary): slope detection tunes the detuned circuits; quadrature detection tunes the delay; direct frequency modulation tunes the resonator; indirect frequency modulation through phase detection tunes the phase shifter; the overtone crystal oscillator tunes the phase shift in the feedback path; a class-C stage tunes the match; a crystal oscillator tunes $C_0$; and an L-section tunes the impedance match. Round the loop,</p>
+    <p>$$ arphi_T = arphi_eta + arphi_z - arphi_c + arphi_F + \pi $$</p>
 
   </div>
   <hr />
