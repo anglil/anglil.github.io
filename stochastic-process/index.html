@@ -58,7 +58,7 @@
       <li><strong>1.2. Joint Autocorrelation and Cross-Correlation</strong>
         <p>The cross-correlation between two random processes $X(t)$ and $Y(t)$ is defined as $R_{XY}(t, s) = E[X(t)Y(s)]$. If they are jointly wide-sense stationary, it depends only on the time difference $\tau = t - s$:</p>
         $$ R_{XY}(t, s) = R_{XY}(t - s) $$
-        <p>Cross-correlation satisfies the symmetry property: $R_{XY}(\tau) = R_{YX}(-\tau)$. If the processes are real-valued, $R_{XY}(\tau) = R_{YX}(-\tau)$.</p>
+        <p>Cross-correlation satisfies the symmetry property $R_{XY}(\tau) = \overline{R_{YX}(-\tau)}$; if the processes are real-valued this reduces to $R_{XY}(\tau) = R_{YX}(-\tau)$.</p>
       </li>
       <li><strong>1.3. Stationary Processes (Strict-sense and Wide-sense)</strong>
         <ul>
@@ -72,7 +72,7 @@
       </li>
       <li><strong>1.4. Properties of the Autocorrelation Function</strong>
         <ol>
-          <li><strong>Symmetry:</strong> $R_X(\tau) = R_X(-\tau)$.</li>
+          <li><strong>Symmetry:</strong> $R_X(\tau) = \overline{R_X(-\tau)}$, which for a real process is $R_X(\tau) = R_X(-\tau)$.</li>
           <li><strong>Boundedness:</strong> $|R_X(\tau)| \le R_X(0) = E[X^2(t)]$.</li>
           <li><strong>Relation to Autocovariance:</strong>
             $$ C_X(t, s) = R_X(t, s) - E[X(t)]E[X(s)] $$
@@ -366,7 +366,7 @@
         <li>Compute the autocorrelation of $Y(t)$:
           $$ R_Y(t, s) = E[Y(t)Y(s)] = E[(X(t) + X'(t))(X(s) + X'(s))] $$
           $$ R_Y(t, s) = E[X(t)X(s)] + E[X(t)X'(s)] + E[X'(t)X(s)] + E[X'(t)X'(s)] $$
-          $$ R_Y(\tau) = R_X(\tau) + R_X'(\tau) - R_X'(\tau) - R_X''(\tau) = R_X(\tau) - R_X''(\tau) $$
+          $$ R_Y(\tau) = R_X(\tau) - R_X'(\tau) + R_X'(\tau) - R_X''(\tau) = R_X(\tau) - R_X''(\tau) $$
           Differentiating $R_X'(\tau) = -2\tau e^{-\tau^2}$:
           $$ R_X''(\tau) = -2 e^{-\tau^2} + 4\tau^2 e^{-\tau^2} $$
           Thus:
@@ -381,7 +381,7 @@
   <div class="page" id="part2-page-3">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 13: Linear Systems and Filtering Problems</div>
     <div class="theorem">
-      <strong>Problem 3:</strong> Let $X(t)$ be a WSS process passing through an LTI system with transfer function $H(\omega)$. Let $Z(t) = Y(t) - X(t)$ be the output tracking error, where $Y(t) = H(\omega) * X(t)$. Show that the PSD of the error is:
+      <strong>Problem 3:</strong> Let $X(t)$ be a WSS process passing through an LTI system with transfer function $H(\omega)$. Let $Z(t) = Y(t) - X(t)$ be the output tracking error, where $Y(t) = h(t) * X(t)$. Show that the PSD of the error is:
       $$ S_Z(\omega) = |H(\omega) - 1|^2 S_X(\omega) $$
     </div>
     <div class="proof">
