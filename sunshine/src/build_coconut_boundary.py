@@ -164,7 +164,7 @@ ROWS, COLS = 720, 1440
 RES = 0.25
 SIMPLIFY_TOL = 0.012        # deg; max distance the drawn line may leave the contour
 
-THRESHOLDS = {"L1": 1.2, "L2": 15.0, "L3": 18.0, "WQN": 16.2,
+THRESHOLDS = {"L1": 1.2, "L2": 15.0, "L3": 17.8, "WQN": 16.2,
               "WQ0": 20.0, "WREL": 0.10}
 NO_CONSTRAINT = 99.0   # margin used where a land-only criterion does not apply
 

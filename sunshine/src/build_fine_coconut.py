@@ -60,7 +60,7 @@ SUB30 = 5                      # 30 arc-sec cells per 2.5 arc-min cell
 BAND_ROWS = 2160               # rows of the 30s grid processed at a time
 PROBE_R = 5                    # 30s cells to search for land around a site
 
-THRESHOLDS = {"L1": 1.2, "L2": 15.0, "L3": 18.0, "WQN": 16.2,
+THRESHOLDS = {"L1": 1.2, "L2": 15.0, "L3": 17.8, "WQN": 16.2,
               "WQ0": 20.0, "WREL": 0.10}
 NO_CONSTRAINT = 99.0
 SIMPLIFY_TOL = 0.006           # deg; half a fine cell

@@ -27,7 +27,7 @@ COCONUT = [
     ("Haikou", 20.04, 110.32), ("Zhanjiang", 21.27, 110.36), ("Beihai", 21.48, 109.12),
     ("Hong Kong", 22.32, 114.17), ("Shantou", 23.35, 116.68),
     ("Jinghong", 22.00, 100.80), ("Yonaguni", 24.45, 123.00),
-    ("Hualien", 23.98, 121.60), ("Taitung", 22.76, 121.14), ("Taipei", 25.03, 121.57),
+    ("Hualien", 23.98, 121.60), ("Taitung", 22.76, 121.14),
     ("Chennai", 13.08, 80.27), ("Kochi", 9.93, 76.27), ("Mumbai", 19.08, 72.88),
     ("Colombo", 6.93, 79.86), ("Yangon", 16.87, 96.20), ("Manila", 14.60, 120.98),
     ("Jakarta", -6.21, 106.85), ("Singapore", 1.35, 103.82),
@@ -61,6 +61,9 @@ NON_COCONUT = [
     ("Mexicali", 32.65, -115.47), ("Orlando", 28.54, -81.38),
     ("San Diego", 32.72, -117.16), ("Los Angeles", 34.05, -118.24),
     ("Xiamen", 24.48, 118.09), ("Kunming", 25.04, 102.72), ("Dalat", 11.94, 108.44),
+    # northern Taiwan: reported as not supporting survival, unlike Hualien and
+    # Taitung down the east coast. Taipei and Keelung share one 0.25 deg cell.
+    ("Taipei", 25.03, 121.57), ("Keelung", 25.13, 121.74), ("Yilan", 24.76, 121.75),
     ("Baguio", 16.41, 120.59),
     ("Cape Town", -33.92, 18.42), ("Walvis Bay", -22.96, 14.51),
     ("Swakopmund", -22.68, 14.53), ("Luderitz", -26.65, 15.16),
