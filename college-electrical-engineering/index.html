@@ -5277,61 +5277,119 @@
     
   <div class="page" id="comm-page-47">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 47</div>
-  <p><strong>Subject:</strong> Mathematics Homework Paper</p>
-  <p><strong>Page:</strong> 12</p>
-  <p><strong>Section:</strong> Modulation and Demodulation</p>
-  <p><strong>Modulation Causes:</strong>
-- Antenna Size Constraints
-- Channel Reuse
-- Reducing Interference Signal Impact</p>
-  <p><strong>1. Amplitude Modulation:</strong></p>
-  <p><strong>1.1 Standard Amplitude Modulation:</strong></p>
-  <p>$$V_{am}(t) = [V_{cm} + V_{f}(t)]\cos(\omega t)$$
-$$= (V_{cm} + V_{cm}\cos(\omega t))\cos(\omega t)$$
-$$= V_{cm}(1 + m_a\cos(\omega t))\cos(\omega t)$$
-$$m_a &lt; 1, \text{ otherwise overmodulation}$$</p>
-  <p><strong>Carrier Power:</strong>
-$$P_c = \frac{1}{2}\frac{V_{cm}^2}{R_L}$$
-<strong>Upper Sideband Power:</strong>
-$$P_u = \frac{1}{2}\left(\frac{1}{2}m_aV_{cm}\right)^2/R_L = \frac{1}{4}m_a^2P_c$$
-<strong>Lower Sideband Power:</strong>
-$$P_l = \frac{1}{2}\left(\frac{1}{2}m_aV_{cm}\right)^2/R_L = \frac{1}{4}m_a^2P_c$$
-<strong>Total Power:</strong>
-$$P = P_c(1 + \frac{m_a^2}{2}) &lt; \frac{3}{2}P_c$$</p>
-  <p><strong>Advantages:</strong>
-- Large carrier power, convenient for demodulation</p>
-  <p><strong>Disadvantages:</strong>
-- More than half of the power is used by the carrier</p>
-  <p><strong>Time Domain:</strong>
-- Includes amplitude modulation signal waveform
-- Frequency domain: Linear frequency shift, half redundant</p>
-  <p><strong>1.2 Modulation:</strong>
-- Modulator (mixer)</p>
-  <p>$$V_{am}(t) = \frac{V_{cm}}{m_a}\cos(\omega t)$$</p>
-  <p><strong>2. Demodulation:</strong></p>
-  <p><strong>2.1 Demodulation:</strong></p>
-  <p><strong>a. Coherent Demodulation:</strong></p>
-  <p>- Frequency (local oscillator or phase-locked loop) + low-pass</p>
-  <p><strong>b. Non-Coherent Demodulation:</strong></p>
-  <p>- Small signal square-law detection: Power indicator
-- Large signal peak detection: $m_aC \ll R_LC &lt; T_L$</p>
-  <p><strong>2.2 Demodulation:</strong></p>
-  <p>- Local oscillator + low-pass (to prevent low and high frequencies)
-- Demodulation: Local oscillator + low-pass + frequency division</p>
-  <p><strong>3. Single Sideband:</strong></p>
-  <p>$$V_{SSB_R} = \frac{1}{2}V_{f}(t)\cos(\omega t) - \frac{1}{2}V_{f}^{'(t)}\sin(\omega t)$$
-$$V_{SSB_L} = \frac{1}{2}V_{f}(t)\cos(\omega t) + \frac{1}{2}V_{f}^{'(t)}\sin(\omega t)$$
-- Where, $V_{f}^{'(t)} = IFT\left(jU_{f}(j\omega)sgn(\omega)\right)$</p>
-  <p><strong>a. Demodulation:</strong></p>
-  <p>- <strong>a. Superheterodyne Method:</strong> Reduces Q value requirements</p>
-<div class="figure"><img src="images/comm_page_47_diag_1.png" class="diagram" alt="Page 47 Diagram 1" /></div>
-  <p><strong>b. Hartley Method:</strong></p>
-<div class="figure"><img src="images/comm_page_47_diag_2.png" class="diagram" alt="Page 47 Diagram 2" /></div>
-  <p><strong>c. Weaver Method:</strong></p>
-<div class="figure"><img src="images/comm_page_47_diag_3.png" class="diagram" alt="Page 47 Diagram 3" /></div>
-  <p><strong>2. Demodulation:</strong></p>
-  <p>- <strong>a. Superheterodyne Method:</strong> Reduces Q value requirements</p>
-<div class="figure"><img src="images/comm_page_47_diag_4.png" class="diagram" alt="Page 47 Diagram 4" /></div>
+    <h3>VI. Modulation and Demodulation</h3>
+    <p><strong>Why one modulates at all.</strong></p>
+    <p>$$ \left\{ \begin{aligned} &\text{the size an antenna would otherwise have to be} \\ &\text{putting several signals down one channel} \\ &\text{cutting down what interference does to the signal} \end{aligned} \right. $$</p>
+
+    <p><strong>1. Amplitude modulation.</strong></p>
+    <p><strong>&#9312; Ordinary amplitude modulation.</strong></p>
+    <p>$$ \begin{aligned} V_{AM}(t) &= \big[\, V_{cm} + U_{\Omega}(t) \,\big] \cos \omega_c t \\ &= \big( V_{cm} + V_{\Omega m} \cos \Omega t \big) \cos \omega_c t \\ &= V_{cm} \big( 1 + m_a \cos \Omega t \big) \cos \omega_c t \end{aligned} $$</p>
+    <p>$m_a < 1$, or the carrier is over-modulated.</p>
+    <p>$$ \left\{ \begin{aligned} \text{the power in the carrier:} \;\; & P_c = \frac{1}{2}\, \frac{V_{cm}^{2}}{R_L} \\ \text{the power in the upper sideband:} \;\; & P_u = \frac{1}{2} \left( \frac{1}{2} m_a V_{cm} \right)^{2} \Big/ R_L = \frac{1}{4}\, m_a^{2} P_c \\ \text{the power in the lower sideband:} \;\; & P_l = \frac{1}{2} \left( \frac{1}{2} m_a V_{cm} \right)^{2} \Big/ R_L = \frac{1}{4}\, m_a^{2} P_c \\ \text{the power altogether:} \;\; & P = P_c \left( 1 + \frac{m_a^{2}}{2} \right) < \frac{3}{2} P_c \end{aligned} \right. $$</p>
+    <p>$$ \left\{ \begin{aligned} \text{in its favour:} \;\; & \text{the carrier is large, which makes demodulation easy} \\ \text{against it:} \;\; & \text{more than half the power is spent on the carrier} \end{aligned} \right. $$</p>
+    <p>$$ \left\{ \begin{aligned} \text{in time:} \;\; & \text{the envelope is the modulating signal, waveform and all} \\ \text{in frequency:} \;\; & \text{a linear shift, half of which is redundant} \end{aligned} \right. $$</p>
+
+    <p><strong>1) Modulating</strong> &mdash; a frequency changer, which is to say a mixer.</p>
+    <div class="figure"><img src="images/comm_page_47_diag_1.png" class="diagram" alt="Amplitude modulator: the modulating signal and the carrier amplitude are added, and the sum is multiplied by the carrier" /><div class="caption">Add first, then multiply: $U_{\Omega}(t)$ and $V_{cm}$ are summed and the sum is multiplied by $\cos \omega_c t$. Here $m_a$ is easy to hold where one wants it.</div></div>
+    <div class="figure"><img src="images/comm_page_47_diag_2.png" class="diagram" alt="Amplitude modulator: the carrier is multiplied by the modulating signal and the carrier itself is then added back through an amplifier" /><div class="caption">Multiply first, then add the carrier back. The multiplier here is a differentially balanced one.</div></div>
+
+    <p><strong>2) Demodulating.</strong></p>
+    <p>$$ \text{the detection efficiency} \quad K_D = \frac{V_{\Omega}}{m_a V_{cm}} = \frac{V_{\Omega}}{V_{\Omega m}} $$</p>
+    <p><strong>a. Coherent detection:</strong> a frequency change &mdash; the local carrier taken from a filter or from a phase-locked loop &mdash; and then a low-pass filter.</p>
+    <p><strong>b. Incoherent detection.</strong></p>
+    <p>$$ \left\{ \begin{aligned} &\text{small-signal square-law detection: it serves as a power indicator} \\ &\text{large-signal peak-envelope detection: } r_d C \ll R_L C < \frac{1}{\Omega} \end{aligned} \right. $$</p>
+
+    <p><strong>&#9313; Suppressed-carrier amplitude modulation.</strong></p>
+    <p>$$ V_{DSB}(t) = U_{\Omega}(t) \cos \omega_c t $$</p>
+    <p><strong>1) Modulating:</strong> a frequency changer and a band-pass filter, which keep the carrier and the audio from leaking through.</p>
+    <p><strong>2) Demodulating:</strong> the local carrier is made with a squarer, a band-pass filter and a frequency divider.</p>
+
+    <p><strong>&#9314; Single-sideband amplitude modulation.</strong></p>
+    <p>$$ \left\{ \begin{aligned} V_{SSBu} &= \frac{1}{2} U_{\Omega}(t) \cos \omega_c t - \frac{1}{2} U'_{\Omega}(t) \sin \omega_c t \\ V_{SSBl} &= \frac{1}{2} U_{\Omega}(t) \cos \omega_c t + \frac{1}{2} U'_{\Omega}(t) \sin \omega_c t \end{aligned} \right. $$</p>
+    <p>where $U'_{\Omega}(t) = \mathrm{IFT}\big( j\, U_{\Omega}(j\omega)\, \operatorname{sgn} \omega \big)$.</p>
+    <p style="font-size:0.9rem; color:var(--text-light);">Taken literally, these three lines do not agree with one another. Under the usual convention the Hilbert transform is $\hat U(j\omega) = -j \operatorname{sgn}(\omega)\, U(j\omega)$, so the notebook's $U'_{\Omega}$, built with $+j \operatorname{sgn} \omega$, is its negative. Substituting it back shows that the line labelled $V_{SSBu}$ is in fact the <em>lower</em> sideband and the one labelled $V_{SSBl}$ the upper. Flipping the sign in the definition of $U'_{\Omega}$ &mdash; or exchanging the two subscripts &mdash; puts it right; the expressions themselves are the standard pair.</p>
+    <p><strong>1) Modulating.</strong></p>
+    <p><strong>a. The method of filtering in stages</strong> &mdash; it lowers what is asked of the $Q$ of any one filter.</p>
+    <div class="figure">
+    <svg viewBox="0 0 700 210" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="Single-sideband generation by repeated mixing and filtering: three mixers at f1, f2 and f3, each followed by a filter that keeps the image out"
+         style="max-width:100%; height:auto; color:inherit;">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 70 H56"/><path d="M56 64 L68 70 L56 76 Z" fill="currentColor" stroke="none"/>
+        <circle cx="82" cy="70" r="17"/><path d="M71 59 L93 81 M93 59 L71 81"/>
+        <path d="M99 70 H128"/><path d="M128 64 L140 70 L128 76 Z" fill="currentColor" stroke="none"/>
+        <rect x="140" y="46" width="62" height="48" rx="2"/>
+        <path d="M202 70 H232"/><path d="M232 64 L244 70 L232 76 Z" fill="currentColor" stroke="none"/>
+        <circle cx="264" cy="70" r="17"/><path d="M253 59 L275 81 M275 59 L253 81"/>
+        <path d="M281 70 H310"/><path d="M310 64 L322 70 L310 76 Z" fill="currentColor" stroke="none"/>
+        <rect x="322" y="46" width="62" height="48" rx="2"/>
+        <path d="M384 70 H414"/><path d="M414 64 L426 70 L414 76 Z" fill="currentColor" stroke="none"/>
+        <circle cx="446" cy="70" r="17"/><path d="M435 59 L457 81 M457 59 L435 81"/>
+        <path d="M463 70 H492"/><path d="M492 64 L504 70 L492 76 Z" fill="currentColor" stroke="none"/>
+        <rect x="504" y="46" width="62" height="48" rx="2"/>
+        <path d="M566 70 H614"/><path d="M614 64 L626 70 L614 76 Z" fill="currentColor" stroke="none"/>
+        <path d="M82 120 V99"/><path d="M76 99 L82 87 L88 99 Z" fill="currentColor" stroke="none"/>
+        <path d="M264 120 V99"/><path d="M258 99 L264 87 L270 99 Z" fill="currentColor" stroke="none"/>
+        <path d="M446 120 V99"/><path d="M440 99 L446 87 L452 99 Z" fill="currentColor" stroke="none"/>
+        <g stroke-width="1.3">
+          <path d="M252 173 C 212 163, 180 140, 172 112"/><path d="M166 114 L171 100 L178 112 Z" fill="currentColor" stroke="none"/>
+          <path d="M330 170 C 340 150, 348 134, 352 112"/><path d="M346 114 L353 100 L358 113 Z" fill="currentColor" stroke="none"/>
+          <path d="M404 178 C 468 170, 518 142, 532 112"/><path d="M526 112 L537 101 L538 115 Z" fill="currentColor" stroke="none"/>
+        </g>
+      </g>
+      <g fill="currentColor" font-size="15" font-family="Georgia, 'Times New Roman', serif">
+        <text x="74" y="140" font-style="italic">f<tspan font-size="10" dy="4" font-style="normal">1</tspan></text>
+        <text x="256" y="140" font-style="italic">f<tspan font-size="10" dy="4" font-style="normal">2</tspan></text>
+        <text x="438" y="140" font-style="italic">f<tspan font-size="10" dy="4" font-style="normal">3</tspan></text>
+        <text x="156" y="76" font-style="italic">F<tspan font-size="10" dy="4" font-style="normal">1</tspan></text>
+        <text x="338" y="76" font-style="italic">F<tspan font-size="10" dy="4" font-style="normal">2</tspan></text>
+        <text x="520" y="76" font-style="italic">F<tspan font-size="10" dy="4" font-style="normal">3</tspan></text>
+        <text x="256" y="192">keeping the image out</text>
+      </g>
+    </svg>
+    <div class="caption">Each mixer is followed by a filter, and every one of them is there to keep the image out.</div></div>
+    <p><strong>b. The phase-shift method:</strong> Hartley's, met earlier.</p>
+    <p><strong>c. Weaver's method.</strong></p>
+    <div class="figure">
+    <svg viewBox="0 0 760 290" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="Weaver single-sideband modulator: the input is split into two quadrature mixers, each followed by a low-pass filter and a second quadrature mixer, and the two paths are then added"
+         style="max-width:100%; height:auto; color:inherit;">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M28 145 H86"/><path d="M86 139 L98 145 L86 151 Z" fill="currentColor" stroke="none"/>
+        <path d="M118 60 V230"/>
+        <path d="M118 60 H172"/><path d="M118 230 H172"/>
+        <circle cx="190" cy="60" r="17"/><path d="M179 49 L201 71 M201 49 L179 71"/>
+        <circle cx="190" cy="230" r="17"/><path d="M179 219 L201 241 M201 219 L179 241"/>
+        <path d="M190 84 V116"/><rect x="159" y="116" width="62" height="34" rx="2"/>
+        <path d="M190 150 V194"/><path d="M184 194 L190 206 L196 194 Z" fill="currentColor" stroke="none"/>
+        <path d="M207 60 H246"/><path d="M246 54 L258 60 L246 66 Z" fill="currentColor" stroke="none"/>
+        <path d="M207 230 H246"/><path d="M246 224 L258 230 L246 236 Z" fill="currentColor" stroke="none"/>
+        <rect x="258" y="36" width="84" height="48" rx="2"/>
+        <rect x="258" y="206" width="84" height="48" rx="2"/>
+        <path d="M342 60 H394"/><path d="M394 54 L406 60 L394 66 Z" fill="currentColor" stroke="none"/>
+        <path d="M342 230 H394"/><path d="M394 224 L406 230 L394 236 Z" fill="currentColor" stroke="none"/>
+        <circle cx="424" cy="60" r="17"/><path d="M413 49 L435 71 M435 49 L413 71"/>
+        <circle cx="424" cy="230" r="17"/><path d="M413 219 L435 241 M435 219 L413 241"/>
+        <path d="M424 84 V116"/><rect x="393" y="116" width="62" height="34" rx="2"/>
+        <path d="M424 150 V194"/><path d="M418 194 L424 206 L430 194 Z" fill="currentColor" stroke="none"/>
+        <path d="M441 60 H540 V127"/>
+        <path d="M441 230 H540 V163"/>
+        <circle cx="540" cy="145" r="18"/><path d="M527 145 H553 M540 132 V158"/>
+        <path d="M558 145 H612"/><path d="M612 139 L624 145 L612 151 Z" fill="currentColor" stroke="none"/>
+      </g>
+      <g fill="currentColor" font-size="15" font-family="Georgia, 'Times New Roman', serif">
+        <text x="22" y="136">cos&#8201;<tspan font-style="italic">&#937;t</tspan></text>
+        <text x="212" y="100">cos&#8201;<tspan font-style="italic">&#969;</tspan><tspan font-size="10" dy="4">1</tspan><tspan font-size="15" dy="-4" font-style="italic">t</tspan></text>
+        <text x="167" y="139">&#8722;&#960;/2</text>
+        <text x="446" y="100">cos&#8201;<tspan font-style="italic">&#969;</tspan><tspan font-size="10" dy="4">2</tspan><tspan font-size="15" dy="-4" font-style="italic">t</tspan></text>
+        <text x="401" y="139">&#8722;&#960;/2</text>
+        <text x="275" y="66">LPF</text>
+        <text x="275" y="236">LPF</text>
+        <text x="566" y="182">&#8723;</text>
+        <text x="632" y="151" font-style="italic">V<tspan font-size="10" dy="4" font-style="normal">SSB</tspan></text>
+      </g>
+    </svg>
+    <div class="caption">Weaver's modulator: two quadrature mixers, a low-pass filter in each arm, a second pair of quadrature mixers, and the two arms added or subtracted to pick the sideband.</div></div>
   </div>
   <hr />
 
