@@ -3088,41 +3088,58 @@
     
   <div class="page" id="comm-page-3">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 3</div>
-  <p><strong>II. Common Emitter Amplifier Circuit</strong></p>
-  <p>Output voltage from emitter - emitter follower. $I_{o} = \frac{1}{1+2\beta} I_{R}$. $I_{R} = \frac{V_{cc} - V_{BE}}{R_{e}}$. $R_{o} = R_{ce2}$.</p>
-  <p>$I_{o} \rightarrow 1$, $I_{R} \approx V_{i}$ - emitter follower. $\Delta$ Consider base width modulation:</p>
-  <p>$I_{o} = \frac{V_{i} + V_{ce2}}{V_{A} + V_{ce1}}$.</p>
-  <p>$\therefore I_{R} = 2I_{1} + 2I_{B1}$, ignore $I_{B3}$.</p>
-  <p>$\therefore \frac{I_{o}}{I_{R}} \approx \frac{V_{A} + V_{ce2}}{V_{A} + V_{ce1}}$.</p>
-  <p>Advantages: Simple, fewer components.</p>
-  <p>Disadvantages: The circuit's $R_{o}$ is not large, so $I_{o}$ is not small; $I_{o}$ is greatly influenced by $V_{cc}$; $R_{o}$ is not large enough; $V_{BE}$ and $R_{e}$ are sensitive to temperature.</p>
-  <p>Dynamic range analysis: $\because I_{E} \sim I_{C}$, $V_{cc} \sim V_{ce}$</p>
-  <p>$\because$ Using emitter output characteristic curve analysis.</p>
-  <p>Disadvantages: Pulse waveform distortion; self-oscillation.</p>
-  <p><strong>III. Common Base Amplifier Circuit</strong></p>
-  <p>Characteristics: Voltage gain (same phase), with base equal value. Input resistance low, output resistance high.</p>
-  <p><strong>IV. Current Source Circuit</strong></p>
-  <p>Using BJT as a current source:</p>
-  <p>$I_{o} = \frac{1}{1+2\beta R_{1}(\beta_{3}+1)} I_{R}$, $I_{R} = \frac{V_{cc} - 2V_{BE}}{R_{e}}$.</p>
-  <p>$R_{o} = R_{ce2}$</p>
-  <p>1. Basic Mirror Current Source</p>
-  <p>$I_{C1} = I_{C2}$, $\beta_{B1} = \beta_{B2}$.</p>
-  <p>$I_{C1} > I_{C2}$.</p>
-  <p>$\Delta$ Neglect base region width modulation:</p>
-  <p>$V_{BE1} = V_{BE2}$.</p>
-  <p>$I_{B1} = I_{B2} \rightarrow \beta_{B1} = \beta_{B2}$.</p>
-  <p>$R_{B1} = R_{B2}$.</p>
-  <p>$I_{B1} = I_{B2}$.</p>
-  <p>$R_{B1} = R_{B2}$.</p>
-  <p>$I_{B1} = I_{B2</p>
+    <h3>II. The Common-Collector Amplifier</h3>
+    <p>The output voltage is taken from the emitter &mdash; hence the name <em>emitter-output stage</em>. Since $|\dot{A}_v| \rightarrow 1$ and $\dot{V}_o \approx \dot{V}_i$, it is also called the <em>emitter follower</em>.</p>
+    <p><strong>Features.</strong> High input resistance; low output resistance; input and output in phase; good high-frequency response.</p>
+    <p><strong>Uses.</strong></p>
+    <ul>
+      <li>as the input stage of a multistage amplifier;</li>
+      <li>as the output stage of a multistage amplifier;</li>
+      <li>as the buffer stage between two stages.</li>
+    </ul>
+    <p><strong>Dynamic-range analysis.</strong> Because $i_E \sim i_C$ and $V_{EC} \sim V_{CE}$, the common-emitter output characteristics can be used for the analysis.</p>
+    <p><strong>Drawbacks.</strong> Distortion of pulse waveforms; negative-resistance self-oscillation.</p>
 
-  <div class="figure"><img src="images/comm_page_3_diag_1.png" class="diagram" alt="Page 3 Fallback Diagram" /></div>
+    <h3>III. The Common-Base Amplifier</h3>
+    <p><strong>Features.</strong> It amplifies voltage without inverting it, by the same factor as the common-emitter stage; its input resistance is low and its output resistance is high.</p>
 
+    <h3>IV. Current-Source Circuits</h3>
+    <p>A current source built from a BJT is biased on the flat part of its output characteristic, where</p>
+    <p>$$ \left\{ \begin{aligned} &\text{the d.c. resistance is small} \\ &\text{the a.c. resistance is large} \end{aligned} \right. $$</p>
+    <div class="figure"><img src="images/comm_page_3_diag_1.png" class="diagram" alt="Output characteristic i_C against V_CE with the operating point Q on the flat part, V_CE(sat) marked near the knee, a chord from the origin to Q and the tangent at Q drawn as dashed lines" /><div class="caption">The operating point $Q$ sits well past $V_{CE(\text{sat})}$. The chord from the origin to $Q$ gives the small d.c. resistance; the tangent at $Q$ gives the large a.c. resistance.</div></div>
 
-  <div class="figure"><img src="images/comm_page_3_diag_2.png" class="diagram" alt="Page 3 Fallback Diagram" /></div>
+    <p><strong>1. The basic current mirror.</strong></p>
+    <div class="figure"><img src="images/comm_page_3_diag_2.png" class="diagram" alt="Basic current mirror: resistor R from the supply into the diode-connected transistor T1, whose base is tied to the base of T2; the reference current I_R flows through R and the output current I_O flows in the collector of T2" /><div class="caption">$T_1$ is diode-connected and carries the reference current $I_R$; $T_2$ copies it as $I_O$. $T_1$ and $T_2$ are assumed to have identical characteristics.</div></div>
+    <p>Neglecting base-width modulation,</p>
+    <p>$$ \left\{ \begin{aligned} V_{BE1} &= V_{BE2} \\ I_{B1} &= I_{B2} \;\longrightarrow\; \beta I_{B1} = \beta I_{B2} \\ I_{C1} &= I_{C2} \end{aligned} \right. $$</p>
+    <p style="font-size:0.9rem; color:var(--text-light);">The notebook closes this brace with $I_{C1} > I_{C2}$, which contradicts the line above it: equal base currents and equal $\beta$ give equal collector currents. The equality is restored here.</p>
+    <p>$$ I_O = \frac{1}{1 + 2/\beta}\, I_R, \qquad I_R = \frac{V_{CC} - V_{BE}}{R}, \qquad R_O = r_{ce2} $$</p>
+    <p>Taking base-width modulation into account,</p>
+    <p>$$ \frac{I_O}{I_{C1}} = \frac{V_A + V_{CE2}}{V_A + V_{CE1}} $$</p>
+    <p>and since $I_R = I_{C1} + 2 I_{B1}$, neglecting $I_B$,</p>
+    <p>$$ \frac{I_O}{I_R} \approx \frac{V_A + V_{CE2}}{V_A + V_{CE1}} $$</p>
+    <p><strong>Advantages.</strong> Simple; few components.</p>
+    <p><strong>Drawbacks.</strong></p>
+    <ul>
+      <li>in an integrated circuit $R$ cannot be made large, so $I_O$ cannot be made small;</li>
+      <li>$I_O$ depends strongly on $V_{CC}$;</li>
+      <li>$R_O$ is not large enough;</li>
+      <li>$V_{BE}$ and $\beta$ are both sensitive to temperature.</li>
+    </ul>
 
+    <p><strong>1) Improvement 1: add a buffer transistor.</strong></p>
+    <div class="figure"><img src="images/comm_page_3_diag_3.png" class="diagram" alt="Current mirror with a third transistor T3 inserted as an emitter follower between the collector of the reference transistor and the common base node; R carries I_R from V_CC and I_O flows in the output collector" /><div class="caption">$T_3$ supplies the base current of the pair, so far less is stolen from $I_R$.</div></div>
+    <p>$T_3$ draws much less away from $I_R$, because</p>
+    <p>$$ I_{B3} = \frac{2 I_B}{\beta_3 + 1} $$</p>
+    <p>so the mirror is more accurate:</p>
+    <p>$$ I_O = \frac{1}{1 + 2/\big[\beta_1 (\beta_3 + 1)\big]}\, I_R, \qquad I_R = \frac{V_{CC} - 2 V_{BE}}{R}, \qquad R_O = r_{ce2} $$</p>
 
-  <div class="figure"><img src="images/comm_page_3_diag_3.png" class="diagram" alt="Page 3 Fallback Diagram" /></div>
+    <p><strong>2) Improvement 2: negative-feedback resistors in the emitters.</strong></p>
+    <div class="figure"><img src="images/comm_page_3_diag_4.png" class="diagram" alt="Current mirror with emitter degeneration: T1 with R_E1 and T2 with R_E2 in their emitters, R from V_CC into the diode-connected side, output current I_O from the collector of T2" /><div class="caption">Equal emitter resistors $R_{E1}$ and $R_{E2}$ add local negative feedback to each half of the mirror.</div></div>
+    <p>$$ \left\{ \begin{aligned} R_{E1} &= R_{E2} \\ V_{BE1} &= V_{BE2} \\ I_{B1} &= I_{B2} \\ I_{C1} &= I_{C2} \end{aligned} \right. $$</p>
+    <p>$$ I_O = \frac{1}{1 + 2/\beta}\, I_R, \qquad I_R \approx \frac{V_{CC} - V_{BE}}{R + R_{E1}} $$</p>
+    <p>$$ R_O = r_{ce2} \left( 1 + \frac{\beta R_{E2}}{r_{be} + R_B + R_{E2}} \right) \qquad (r_d \ll R_{E1},\; r_{ce} \gg R_{E2}) $$</p>
+    <p>To raise $R_O$, make $R_B$ smaller, where $R_B = R \parallel (r_d + R_{E1}) \approx R \parallel R_{E1}$.</p>
 
   </div>
   <hr />
