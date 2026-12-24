@@ -84,7 +84,9 @@
   <p>Reflects the influence of non-monochromaticity on interference fringes. The wave train length (coherence length) is $\delta_{max} = \frac{\lambda^2}{\Delta\lambda}$, where $\Delta\lambda$ is the spectral line width. The coherence time is $\tau = \frac{\delta_{max}}{c}$.</p>
 
   <p><strong>3. Spatial Coherence</strong></p>
-  <p>Reflects the influence of the light source size on fringes. The fringe spacing is $d_0 = \frac{D}{d} \lambda$. Let $b$ be the light source width, and $R$ be the distance from the primary source to the screen. The coherence aperture is $\theta_0 = \frac{d_0}{R} = \frac{\lambda}{b}$, which is the angle subtended by the fringe spacing at the center of the source. For measuring instruments, the angle subtended by the source at the secondary source point is $\varphi = \frac{b}{R} = \frac{\lambda}{d_0}$.</p>
+  <p>Reflects the influence of the light source size on fringes. The <strong>coherence interval</strong> is</p>
+  $$ d_0 = \frac{R}{b}\lambda $$
+  <p>where $d_0$ is the separation of the secondary sources, $b$ the width of the light source, and $R$ the distance from the source to the secondary sources. The <strong>coherence aperture</strong> is $\theta_0 = \frac{d_0}{R} = \frac{\lambda}{b}$, the angle the coherence interval subtends at the centre of the source. And $\varphi = \frac{b}{R} = \frac{\lambda}{d_0}$ is the angular diameter the source subtends at the secondary sources &mdash; used in measuring instruments.</p>
 
   <p><strong>4. Obtaining Coherent Light</strong></p>
   <p>Atomic spontaneous emission consists of discontinuous wave trains, making emissions from different atoms independent. Thus, ordinary light sources produce non-coherent superposition ($\overline{\cos\Delta\varphi} = 0$). To achieve interference, divide the light from the same point on the source into two parts, ensuring they are emitted by the same atom in the same emission event.</p>
@@ -92,8 +94,9 @@
   <p><strong>5. Wavefront Splitting Method</strong></p>
   <ul>
     <li><strong>Young's double slit:</strong> Path difference $\delta \approx d \sin\theta$.
-      <br>Constructive: $d \sin\theta = k\lambda$. Destructive: $d \sin\theta = (2k-1)\frac{\lambda}{2}$.
-      <br>Fringe spacing $\Delta x = \frac{D}{d}\lambda$, angular separation $\Delta\theta = \frac{\lambda}{d \cos\theta}$.
+      <br>Constructive: $d \sin\theta = k\lambda$ ($k = 0, 1, 2, \dots$). Destructive: $d \sin\theta = (2k-1)\frac{\lambda}{2}$ ($k = 1, 2, 3, \dots$).
+      <br>Angular separation of two bright (or dark) fringes $\Delta\theta = \frac{\lambda}{d \cos\theta}$.
+      <br>On the screen, $x = D\tan\theta \approx D\sin\theta$, so constructive at $x = k\frac{D}{d}\lambda$ and destructive at $x = (2k-1)\frac{D}{2d}\lambda$, giving a fringe spacing $\Delta x = \frac{D}{d}\lambda$.
     </li>
     <li><strong>Fresnel biprism</strong></li>
     <li><strong>Lloyd's mirror:</strong> The central fringe is dark due to a half-wave loss (reflection from optically thinner to denser medium).</li>
@@ -109,15 +112,18 @@
       <br>Constructive radius: $r = \sqrt{\frac{(2k-1)R\lambda}{2}}$. Destructive radius: $r = \sqrt{kR\lambda}$.
       <br>Difference of squared radii: $\Delta r^2 = R\lambda$.
     </li>
-    <li><strong>Thin film equal inclination fringes:</strong> Path difference $\delta = 2h\sqrt{n^2 - \sin^2 i} + \frac{\lambda}{2} = 2nh \cos r + \frac{\lambda}{2}$.
+    <li><strong>Thin film equal inclination fringes:</strong> Path difference $\delta = 2h\sqrt{n^2 - \sin^2 i} + \frac{\lambda}{2}$, and with $\sin i = n \sin r$, $\delta = 2nh \cos r + \frac{\lambda}{2}$.
+      <br>Constructive: $\delta = k\lambda$ ($k = 1, 2, 3, \dots$). Destructive: $\delta = (2k+1)\frac{\lambda}{2}$ ($k = 0, 1, 2, \dots$).
+      <br>$\Delta h = \frac{\lambda}{2n}$ is the change in film thickness that adds or removes one fringe at the centre; $-\Delta r = \frac{\lambda}{2nh\sin r}$ is the angular spacing of two bright (or dark) rings.
       <br>Fringes of transmitted and reflected light are complementary.
     </li>
     <li><strong>Anti-reflective coating:</strong> Reflected light destructive $2n_c h = (2k-1)\frac{\lambda}{2} \implies h_{min} = \frac{\lambda}{4n_c}$.
       <br><strong>Highly reflective coating:</strong> Reflected light constructive $2n_c h = k\lambda \implies h_{min} = \frac{\lambda}{2n_c}$ (requires $n_0 < n_c < n$).
     </li>
-    <li><strong>Michelson interferometer:</strong> 
-      <br>Equal inclination: Mirrors $M_1, M_2'$ strictly perpendicular (parallel air film).
-      <br>Equal thickness: Mirrors $M_1, M_2'$ slightly tilted (air wedge).
+    <li><strong>Michelson interferometer</strong> (beam splitter and compensator plate), equal inclination and equal thickness:
+      <br>Equal inclination: $M_1, M_2'$ strictly perpendicular &rarr; parallel-plane air film.
+      <br>Equal thickness: $M_1, M_2'$ not strictly perpendicular &rarr; air wedge.
+      <br>Used to measure length and refractive index, and to check the quality of optical components.
     </li>
   </ul>
 
@@ -127,13 +133,18 @@
   <p><strong>1. Huygens-Fresnel Principle</strong></p>
   <p>Interference is the superposition of discrete beams, whereas diffraction is the continuous superposition of infinite secondary waves from a wavefront.</p>
 
-  <p><strong>2. Far-field (Fraunhofer) Diffraction</strong></p>
+  <p><strong>2. Near field (Fresnel diffraction) &rarr; far field (Fraunhofer diffraction)</strong></p>
+  <p>In the far field the source and the observation screen are both infinitely far away.</p>
   <ul>
-    <li><strong>Single Slit:</strong> Divide the wavefront into $N$ equal zones. Using the synthesis of $N$ simple harmonic motions:
-      $$ I_\theta = I_0 \left(\frac{\sin\beta}{\beta}\right)^2, \quad \text{where } \beta = \frac{\pi a \sin\theta}{\lambda} $$
-      Using the half-period zone method, dark fringes occur at $a \sin\theta = k\lambda$, and the central bright fringe width is $\Delta x = \frac{2f\lambda}{a}$.
+    <li><strong>Single Slit:</strong> Divide the wavefront $AB$ at the slit into $N$ equal-width zones, each of width $ds = a/N$ and with a phase step $\delta = \frac{2\pi}{\lambda}\cdot\frac{a\sin\theta}{N}$. Each contributes an amplitude $\Delta A$, so by the synthesis of $N$ simple harmonic motions:
+      $$ A_\theta = \Delta A \frac{\sin(N\delta/2)}{\sin(\delta/2)} \approx \Delta A \frac{\sin(N\delta/2)}{\delta/2} = N\Delta A \frac{\sin(N\delta/2)}{N\delta/2} $$
+      <p>Letting $\beta = \frac{N\delta}{2} = \frac{\pi a \sin\theta}{\lambda}$:</p>
+      $$ A_\theta = (N\Delta A)\frac{\sin\beta}{\beta}, \qquad I_\theta = I_0 \left(\frac{\sin\beta}{\beta}\right)^2 $$
+      <p>By the half-period zone method:</p>
+      $$ \begin{cases} a\sin\theta = k\lambda & \text{dark fringe, } k = \pm 1, \pm 2, \dots \\ a\sin\theta = (2k \pm 1)\frac{\lambda}{2} & \text{bright fringe (approx.), } k = \pm 1, \pm 2, \dots \\ \theta = 0 & \text{centre of the central fringe} \end{cases} $$
+      Off-axis bright fringes have width $\Delta x \approx \frac{f\lambda}{a}$; the central bright fringe has width $\Delta x = 2f\tan\theta \approx 2f\sin\theta = \frac{2f\lambda}{a}$.
     </li>
-    <li><strong>Circular Aperture:</strong> The first minimum occurs at $\sin\theta = 1.22 \frac{\lambda}{D}$. The Rayleigh criterion for resolving power is $\delta\theta = 1.22 \frac{\lambda}{D}$. Large diameter objective lenses (telescopes) or short wavelength light (electron microscopes) increase resolving power.</li>
+    <li><strong>Circular Aperture:</strong> The first minimum occurs at $\sin\theta = 1.22 \frac{\lambda}{D}$. By the Rayleigh criterion the two diffraction patterns are just resolved when their angular separation equals their angular radius, so the minimum resolvable angle is $\delta\theta = 1.22\frac{\lambda}{D}$ and the resolving power is $R = \frac{1}{\delta\theta}$ (the two patterns add incoherently). Large diameter objective lenses (telescopes) or short wavelength light (electron microscopes) increase resolving power.</li>
     <li><strong>Grating (N slits):</strong> The intensity distribution is:
       $$ I_\theta = I_0 \left(\frac{\sin\beta}{\beta}\right)^2 \left(\frac{\sin N\gamma}{\sin\gamma}\right)^2, \quad \gamma = \frac{\pi d \sin\theta}{\lambda} $$
       <ul>
@@ -141,7 +152,12 @@
         <li>Dark fringes: $Nd \sin\theta = k'\lambda$ (where $k'$ is not a multiple of $N$). Between two principal maxima, there are $N-1$ dark fringes and $N-2$ secondary maxima.</li>
         <li>Missing orders: Occur when $k = \pm \frac{d}{a} k''$.</li>
       </ul>
-      For a grating spectrum, the angular dispersion is $\delta\theta = \frac{k\delta\lambda}{d\cos\theta}$, and resolving power $R = \frac{\lambda}{\delta\lambda} = kN$.
+      <p>Grating spectrum: under polychromatic illumination the spectrum consists of a number of narrow, tall lines of different colours.</p>
+      <ul>
+        <li>Angular separation: $d\cos\theta \, \delta\theta = k \, \delta\lambda \implies \delta\theta = \frac{k\,\delta\lambda}{d\cos\theta}$.</li>
+        <li>Half angular width: from $Nd\sin(\theta + \Delta\theta) = Nk\lambda + \lambda$, $\Delta\theta = \frac{\lambda}{Nd\cos\theta}$.</li>
+        <li>Just resolvable when $\delta\theta = \Delta\theta$, giving the grating resolving power $R = \frac{\lambda}{\delta\lambda} = kN$.</li>
+      </ul>
     </li>
     <li><strong>3D Grating (X-ray diffraction):</strong> Bragg's law $\delta = 2d \sin\varphi$. Used in Laue method (continuous spectrum on single crystal) and Debye-Scherrer method (monochromatic X-ray on polycrystalline powder).</li>
   </ul>
@@ -152,12 +168,17 @@
   <p><strong>1. Polarization States</strong></p>
   <ul>
     <li><strong>Natural light:</strong> Isotropic transverse vibrations. Intensity after a polarizer is $\frac{1}{2} I_0$.</li>
-    <li><strong>Linearly polarized light:</strong> Follows Malus's law $I_\theta = I_0 \cos^2\theta$. Obtained via dichroism, crystal prisms, reflection at Brewster angle, or a pile of plates.</li>
-    <li><strong>Circularly/Elliptically polarized light:</strong> $\frac{x^2}{A_x^2} + \frac{y^2}{A_y^2} - \frac{2xy}{A_x A_y} \cos\varphi = \sin^2\varphi$.</li>
+    <li><strong>Linearly polarized light:</strong> $A_\theta = A_0\cos\theta$, so by Malus's law $I_\theta = I_0 \cos^2\theta$. Obtained from the dichroism of a crystal (polarizing film), the optical-path anisotropy of a crystal (crystal prisms), or reflection and refraction (Brewster angle, a pile of transmitting glass plates).</li>
+    <li><strong>Circularly polarized light:</strong> $\vec{E} = E_x\hat{x} + E_y\hat{y} = A\cos\omega t \,\hat{x} + A\cos(\omega t \pm \frac{\pi}{2})\,\hat{y}$, with $I_0 = A_x^2 + A_y^2 = 2A^2$; intensity after a polarizer is $\frac{1}{2}I_0$.</li>
+    <li><strong>Elliptically polarized light:</strong> $\vec{E} = A_x\cos\omega t\,\hat{x} + A_y\cos(\omega t + \varphi)\,\hat{y}$; eliminating $t$,
+      $$ \frac{x^2}{A_x^2} + \frac{y^2}{A_y^2} - \frac{2xy}{A_x A_y} \cos\varphi = \sin^2\varphi $$
+    </li>
+    <li><strong>Partially polarized light:</strong> natural light plus linearly polarized light. Degree of polarization $P = \frac{I_{max} - I_{min}}{I_{max} + I_{min}}$.</li>
   </ul>
 
   <p><strong>2. Polarization during Reflection and Refraction</strong></p>
-  <p>At the Brewster angle ($i_0 + r = 90^\circ \implies \tan i_0 = n_2/n_1$), reflected light is completely linearly polarized perpendicular to the plane of incidence.</p>
+  <p>Natural light reflected or refracted at an interface between two media becomes partially polarized: in the reflected beam $\perp \, > \, \parallel$, and in the refracted beam $\parallel \, > \, \perp$.</p>
+  <p>When $i_0 + r = 90^\circ$, i.e. $\tan i_0 = \frac{n_2}{n_1}$ (the Brewster angle), the reflected light is purely $\perp$ (completely linearly polarized perpendicular to the plane of incidence), while the refracted light still contains both $\parallel$ and $\perp$.</p>
 
   <div style="display: flex; gap: 20px; align-items: flex-start; margin-top: 10px;">
     <div style="flex: 1;">
@@ -173,13 +194,19 @@
     </div>
   </div>
 
-  <p><strong>4. Passing through a Waveplate</strong></p>
+  <p><strong>Passing through a waveplate</strong></p>
   <div style="display: flex; gap: 20px; align-items: flex-start; margin-top: 10px;">
     <div style="flex: 1;">
+      <p><strong>Principal plane:</strong> the plane containing the propagation direction of a ray in the crystal and the direction of the optical axis. The <em>ordinary</em> ray vibrates perpendicular to its principal plane; the <em>extraordinary</em> ray vibrates within its principal plane. In the special case where the o- and e- principal planes coincide, Huygens' construction can be used. Take the optical axis parallel to the crystal face, with the light incident normal to that face.</p>
       <p>A waveplate introduces a phase difference $\Delta\varphi = \frac{2\pi}{\lambda}(n_o - n_e)d$ between the o-ray and e-ray.</p>
       <ul>
-        <li>If linearly polarized light is incident, it generally becomes elliptically polarized light upon exiting.</li>
-        <li>If elliptically polarized light is incident, it can be projected onto the optical axis and remains elliptically polarized after passing through.</li>
+        <li>Linearly polarized light in at angle $\alpha$ to the axis:
+          $$ \vec{A} = A\cos\alpha \cos\omega t \,\hat{e} + A\sin\alpha \cos(\omega t + \Delta\varphi)\,\hat{o} $$
+          which is in general elliptically polarized.</li>
+        <li>Elliptically polarized light in: project $\vec{A}_x = A_x\cos\omega t$ and $\vec{A}_y = A_y\cos(\omega t + \varphi)$ onto the axis frame,
+          $$ \vec{A}_e = \left[-A_x\sin\alpha\cos\omega t + A_y\cos\alpha\cos(\omega t + \varphi)\right]\hat{e} = A_e'\cos(\omega t + \varphi_1)\,\hat{e} $$
+          $$ \vec{A}_o = \left[A_x\cos\alpha\cos\omega t + A_y\sin\alpha\cos(\omega t + \varphi)\right]\hat{o} = A_o'\cos(\omega t + \varphi_2)\,\hat{o} $$
+          After the plate the extra phase difference $\Delta\varphi$ is added, and $A_e\hat{e} + A_o\hat{o}$ is still elliptically polarized.</li>
         <li>Natural light remains natural light.</li>
       </ul>
     </div>
@@ -189,58 +216,191 @@
     </div>
   </div>
 
-  <p><strong>5. Testing Polarized Light</strong></p>
-  <p>First, observe transmission through a rotating polarizer. If intensity is constant, it's natural or circularly polarized; if it varies but doesn't extinguish, it's partially or elliptically polarized; if it extinguishes, it's linearly polarized. To distinguish further, insert a quarter-waveplate before the polarizer.</p>
+  <p><strong>Testing polarized light</strong></p>
+  <table>
+    <tr><th></th><th colspan="3">Step 1: send the incident light through polarizer $z_1$ and rotate $z_1$ to change the transmission direction</th></tr>
+    <tr><th>Observation</th><td>Extinction occurs</td><td>Intensity does not change</td><td>Intensity changes but never extinguishes</td></tr>
+    <tr><th>Conclusion</th><td><strong>Linearly polarized</strong></td><td>Natural or circularly polarized</td><td>Partially or elliptically polarized</td></tr>
+    <tr><th>Step 2</th><td>&mdash;</td><td>$\frac{\lambda}{4}$ plate + polarizer $z_2$</td><td>$\frac{\lambda}{4}$ plate + polarizer $z_3$ (at a definite orientation)</td></tr>
+    <tr><th>Observation</th><td>&mdash;</td><td>Extinction&nbsp;/ No extinction</td><td>Extinction&nbsp;/ No extinction</td></tr>
+    <tr><th>Conclusion</th><td>&mdash;</td><td><strong>Circularly polarized</strong>&nbsp;/ <strong>Natural light</strong></td><td><strong>Elliptically polarized</strong>&nbsp;/ <strong>Partially polarized</strong></td></tr>
+  </table>
 
-  <p><strong>6. Rotatory Polarization</strong></p>
-  <p>Optically active substances rotate the plane of polarization. The rotation angle is $\theta = \frac{\pi}{\lambda} (n_L - n_R) l$. Specific rotation $\alpha = \theta/l$.</p>
+  <p><strong>Interference of polarized light</strong></p>
+  <p>Polarizer + crystal plate + polarizer: $\Delta\varphi = \frac{2\pi}{\lambda}(n_o - n_e)d$, with an additional phase difference of $\pi$ where applicable.</p>
+  <ul>
+    <li>Plate of non-uniform thickness, monochromatic natural light incident: interference fringes.</li>
+    <li>Plate of fixed thickness, white light incident: chromatic polarization.</li>
+    <li>Plate of non-uniform thickness, white light incident: coloured fringes.</li>
+  </ul>
+
+  <p><strong>4. Rotatory Polarization</strong></p>
+  <p>Optically active substances rotate the plane of polarization:</p>
+  $$ \theta = \frac{\varphi_L - \varphi_R}{2} = \frac{\omega}{2}\left(\frac{l}{v_L} - \frac{l}{v_R}\right) = \frac{\omega l}{2c}\left(\frac{c}{v_L} - \frac{c}{v_R}\right) = \frac{\pi}{\lambda}(n_L - n_R)\, l $$
+  <p>Specific rotation $\alpha = \frac{\theta}{l} = \frac{\pi}{\lambda}(n_L - n_R)$.</p>
 
   <hr>
 
   <h3>VI. Particle Nature of Radiation</h3>
-  <p><strong>1. Blackbody Radiation</strong></p>
-  <p>Thermal radiation energy density $u(T) = \int u(\nu, T) d\nu$. Spectral radiant emittance is $r_0(\nu, T) = \frac{1}{4} c u(\nu, T)$.</p>
-  <p>Planck's law models the density of photon states in a 3D box, yielding the number of states per unit volume per unit frequency as $n_0(\nu) = \frac{8\pi\nu^2}{c^3}$. Using Boltzmann statistics for photon energies $\varepsilon = nh\nu$, the average energy is $\bar{\varepsilon} = \frac{h\nu}{e^{h\nu/kT} - 1}$.</p>
-  <p>The energy spectral density is $u(\nu, T) = n_0(\nu) \bar{\varepsilon} = \frac{8\pi\nu^2}{c^3} \frac{h\nu}{e^{h\nu/kT} - 1}$. Total emittance is $R_0(T) = \sigma T^4$ (Stefan-Boltzmann), and the peak wavelength is $\lambda_m = b/T$ (Wien's displacement).</p>
-
-  <p><strong>2. Photoelectric & Compton Effects</strong></p>
+  <p><strong>1. Blackbody Radiation</strong> (uniform, steady, isotropic)</p>
   <ul>
-    <li><strong>Photoelectric effect:</strong> Energy conservation $h\nu = A + \frac{1}{2}mv^2$. Stopping potential $e U_0 = \frac{1}{2}mv_{max}^2$.</li>
-    <li><strong>Compton effect:</strong> Photon-electron energy and momentum conservation. Wavelength shift $\Delta\lambda = \frac{h}{m_0 c}(1 - \cos\varphi)$.</li>
+    <li>$u(\nu, T)$: the thermal radiation energy density per unit frequency near $\nu$ &mdash; the thermal radiation energy spectrum. $u(T) = \int u(\nu, T) d\nu$ is the thermal radiation energy density.</li>
+    <li>$e(\nu, T) = \frac{1}{\Delta S}\int c\,\Delta t \cos\theta \, u(\nu, T)\frac{d\Omega}{4\pi} = \frac{c\,u(\nu,T)}{4\pi}\int_0^{2\pi}\!\!d\varphi \int_0^{\pi/2}\!\! \sin\theta\cos\theta \, d\theta = \frac{1}{4} c\, u(\nu, T)$: the radiant flux spectrum falling on unit surface area of a body.</li>
+    <li>Absorptivity $a(\nu, T) = $ (flux spectrum the body absorbs) / (flux spectrum incident on it, $e(\nu, T)$).</li>
+    <li>Emissivity $r(\nu, T) = $ the radiant flux spectrum emitted from unit surface of the body.</li>
+  </ul>
+  <p>1) Thermal equilibrium requires $r_i(\nu, T) = a_i(\nu, T) \, e_0(\nu, T)$ for every body $i$ (absorption = emission), so</p>
+  $$ \frac{r_i(\nu, T)}{a_i(\nu, T)} = e_0(\nu, T) = \frac{1}{4} c\, u(\nu, T) $$
+  <p>which depends only on the energy spectrum of the radiation field.</p>
+  <p>2) For a blackbody $a_i(\nu, T) = 1$ (what falls on it is absorbed), so its emissivity is $r_0(\nu, T) = \frac{1}{4} c\, u(\nu, T)$.</p>
+
+  <p><strong>Planck's blackbody radiation law</strong></p>
+  <p>1) <em>Density of photon states.</em> In a box $A \times B \times C$ the radiation $\vec{A}e^{i(\vec{k}\cdot\vec{r} - \omega t)}$ satisfies $k_x A = l\pi$, $k_y B = m\pi$, $k_z C = n\pi$, so</p>
+  $$ k^2 = k_x^2 + k_y^2 + k_z^2 = \pi^2\left[\left(\frac{l}{A}\right)^2 + \left(\frac{m}{B}\right)^2 + \left(\frac{n}{C}\right)^2\right] = \left(\frac{2\pi\nu}{c}\right)^2 $$
+  $$ \therefore \quad \frac{l^2}{\left(\frac{2A\nu}{c}\right)^2} + \frac{m^2}{\left(\frac{2B\nu}{c}\right)^2} + \frac{n^2}{\left(\frac{2C\nu}{c}\right)^2} = 1 $$
+  <p>Since $l, m, n$ take only $0$ and positive integers, the number of possible states is</p>
+  $$ N(\nu) = \frac{1}{8} \cdot \frac{4\pi}{3} \left(\frac{2A\nu}{c}\right)\left(\frac{2B\nu}{c}\right)\left(\frac{2C\nu}{c}\right) = \frac{4\pi V \nu^3}{3c^3} $$
+  <p>and, per unit volume per unit frequency (the factor $2$ because the wave has two polarization directions),</p>
+  $$ n_0(\nu) = \frac{2}{V} \frac{dN(\nu)}{d\nu} = \frac{8\pi\nu^2}{c^3} $$
+  <p>2) <em>Mean photon energy.</em> The photon energy takes the values $\varepsilon = h\nu, 2h\nu, 3h\nu, \dots$, and at statistical equilibrium the population is proportional to the Boltzmann factor $e^{-\varepsilon/kT}$, so</p>
+  $$ \bar{\varepsilon} = \frac{\sum_{n=0}^\infty n\varepsilon_0 e^{-n\varepsilon_0/kT}}{\sum_{n=0}^\infty e^{-n\varepsilon_0/kT}} = \frac{h\nu}{e^{h\nu/kT} - 1} $$
+  <p>Hence the thermal radiation energy spectral density is</p>
+  $$ u(\nu, T) = n_0(\nu)\,\bar{\varepsilon} = \frac{8\pi\nu^2}{c^3}\cdot\frac{h\nu}{e^{h\nu/kT} - 1} $$
+  <p>and the blackbody emissivity is</p>
+  $$ r_0(\nu, T) = \frac{2\pi\nu^2}{c^2}\cdot\frac{h\nu}{e^{h\nu/kT} - 1} $$
+  <p>Since $r_0(\nu, T)d\nu = r_0(\lambda, T)d\lambda$ with $\lambda\nu = c$,</p>
+  $$ r_0(\lambda, T) = \frac{2\pi c}{\lambda^4}\cdot\frac{hc/\lambda}{e^{hc/\lambda kT} - 1} $$
+  <ul>
+    <li>Low frequency, $h\nu \ll kT$: $r_0(\nu, T) \to \frac{2\pi\nu^2}{c^2}kT$.</li>
+    <li>High frequency, $h\nu \gg kT$: $r_0(\nu, T) \to \frac{2\pi\nu^2}{c^2}\cdot h\nu\, e^{-h\nu/kT}$.</li>
+  </ul>
+  <p>Total blackbody emissivity: $R_0(T) = \int_0^\infty r_0(\nu, T)d\nu = \sigma T^4$ (Stefan-Boltzmann).</p>
+  <p>Peak of the blackbody radiation spectrum: $\nu_m = C \cdot T$, from $\frac{dr_0}{d\nu} = 0$ (Wien's displacement law).</p>
+
+  <p><strong>2. Photoelectric effect</strong></p>
+  <p>Ultraviolet light; energy conservation between photon and electron: $h\nu = A + \frac{1}{2}mv^2$, with stopping potential $eU_0 = \frac{1}{2}mv_m^2$.</p>
+
+  <p><strong>3. Compton effect</strong></p>
+  <p>X-rays; energy <em>and</em> momentum conservation between photon and electron: $\Delta\lambda = \frac{h}{m_0 c}(1 - \cos\varphi)$. The original wavelength is still present in the scattered radiation.</p>
+
+  <hr>
+
+  <h3>VII. Wavefunction and Born's Statistical Interpretation</h3>
+  <p>The wavefunction $\Psi(\vec{r}, t)$:</p>
+  <ul>
+    <li>Probability density: $|\Psi(\vec{r}, t)|^2 = \Psi^*(\vec{r}, t)\Psi(\vec{r}, t)$.</li>
+    <li>Probability: $\int_\Omega |\Psi(\vec{r}, t)|^2 dV$; normalization: $\int_\infty |\Psi(\vec{r}, t)|^2 dV = 1$.</li>
+    <li>Standard conditions: single-valued, finite and continuous; and where the potential energy is not infinite, the first derivative of the wavefunction is continuous too.</li>
+    <li>Superposition principle:
+      $$ \Psi = \sum_n C_n \Psi_n \quad \text{(discrete spectrum)}, \qquad \Psi = \int C_\lambda \Psi_\lambda \, d\lambda \quad \text{(continuous spectrum)} $$
+    </li>
   </ul>
 
   <hr>
 
-  <h3>VII. Fundamentals of Quantum Mechanics</h3>
-  <p><strong>1. Wavefunction & Born Statistical Interpretation</strong></p>
-  <p>Probability density: $|\Psi(\vec{r}, t)|^2$. Normalization: $\int |\Psi|^2 dV = 1$. The wavefunction must be single-valued, finite, and continuous. Follows the superposition principle.</p>
+  <h3>VIII. Mechanical Quantities and Operators</h3>
+  <p>Hermitian operator: $\int \Psi^* \hat{F} \phi \, dx = \int (\hat{F}\Psi)^* \phi \, dx$. Eigenvalue equation: $\hat{F}\Psi = \lambda\Psi$, and the eigenvalues of $\hat{F}$ are real.</p>
+  <ol>
+    <li><strong>Coordinate:</strong> $\hat{\vec{r}} = \vec{r}$. Eigenvalue $\vec{r}'$, eigenfunction $\delta(\vec{r} - \vec{r}_0)$.</li>
+    <li><strong>Momentum:</strong> $\hat{\vec{p}} = -i\hbar\nabla$. Eigenvalue $\vec{p}$, eigenfunction $Ae^{\frac{i}{\hbar}\vec{p}\cdot\vec{r}}$, with $A = \frac{1}{(2\pi\hbar)^{3/2}}$ on normalization, or $A = \frac{1}{\sqrt{L^3}}$ on box normalization.</li>
+    <li><strong>Orbital angular momentum:</strong> $\hat{\vec{L}} = \hat{\vec{r}} \times \hat{\vec{p}}$.
+      $$ \hat{L}^2 = -\hbar^2\left[\frac{1}{\sin\theta}\frac{\partial}{\partial\theta}\left(\sin\theta\frac{\partial}{\partial\theta}\right) + \frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\varphi^2}\right] $$
+      Eigenvalue $l(l+1)\hbar^2$, eigenfunction $Y_{lm}(\theta, \varphi)$, with $l = 0, 1, 2, \dots$ the orbital quantum number.
+      $$ \hat{L}_z = -i\hbar\frac{\partial}{\partial\varphi} $$
+      Eigenvalue $m_l\hbar$, eigenfunction $Y_{lm}(\theta, \varphi)$, with $m = -l, \dots, 0, \dots, +l$.
+    </li>
+    <li><strong>Energy:</strong> $\hat{H} = \frac{\hat{p}^2}{2m} + U(\vec{r}) = -\frac{\hbar^2}{2m}\nabla^2 + U(\vec{r})$.
+      <ul>
+        <li><strong>Free particle:</strong> $\hat{H} = -\frac{\hbar^2}{2m}\nabla^2$. Eigenvalue $E$, eigenfunction $Ae^{\frac{i}{\hbar}\vec{p}\cdot\vec{r}}$.</li>
+        <li><strong>1D infinite square well</strong> ($0 < x < L$): $\hat{H} = -\frac{\hbar^2}{2m}\frac{d^2}{dx^2}$. Eigenvalue $E_n = \frac{n^2\pi^2\hbar^2}{2mL^2}$, eigenfunction $\sin\frac{n\pi x}{L}$.</li>
+        <li><strong>1D harmonic oscillator:</strong> $\hat{H} = -\frac{\hbar^2}{2m}\frac{d^2}{dx^2} + \frac{1}{2}m\omega^2x^2$. Eigenvalue $E_n = \left(\frac{1}{2} + n\right)\hbar\omega$, eigenfunction $\left(\frac{m\omega}{2^n\sqrt{\pi}\,\hbar\, n!}\right)^{1/2} H_n\!\left(\sqrt{\frac{m\omega}{\hbar}}\,x\right) e^{-\frac{m\omega}{2\hbar}x^2}$.</li>
+        <li><strong>Rotation of a diatomic molecule:</strong> $\hat{H} = \frac{\hat{L}^2}{2I}$. Eigenvalue $E_L = \frac{l(l+1)\hbar^2}{2I}$, $l = 0, 1, 2, \dots$, eigenfunction $Y_{lm}(\theta, \varphi)$.</li>
+        <li><strong>Coulomb field:</strong>
+          $$ \hat{H} = -\frac{\hbar^2}{2m}\nabla^2 - \frac{e^2}{4\pi\varepsilon_0 r} = -\frac{\hbar^2}{2mr^2}\frac{\partial}{\partial r}r^2\frac{\partial}{\partial r} - \frac{e^2}{4\pi\varepsilon_0 r} + \frac{\hat{L}^2}{2mr^2} $$
+          Eigenvalues and eigenfunctions are given in section X below.</li>
+        <li><strong>Barrier penetration</strong> ($0 < x < a$): $\hat{H} = -\frac{\hbar^2}{2m}\frac{d^2}{dx^2} + U_0$. Transmission coefficient
+          $$ T \propto e^{-\frac{2a}{\hbar}\sqrt{2m(U_0 - E)}}, \qquad \text{in general } T \propto e^{-\frac{2}{\hbar}\int\sqrt{2m(U(x) - E)}\,dx} $$
+        </li>
+      </ul>
+    </li>
+  </ol>
 
-  <p><strong>2. Mechanical Quantities and Operators</strong></p>
-  <p>Physical observables correspond to Hermitian operators satisfying $\hat{F}\Psi = \lambda\Psi$.</p>
+  <p><strong>Orthogonality of eigenfunctions</strong></p>
+  $$ \text{discrete spectrum } \lambda_k: \int \phi_k^* \phi_l \, d\tau = \delta_{kl}, \qquad \text{continuous spectrum } \lambda: \int \phi_\lambda^* \phi_{\lambda'} \, d\tau = \delta(\lambda - \lambda') $$
+  <p>Degenerate eigenfunctions can also be made orthogonal by an orthogonal transformation.</p>
+
+  <p><strong>Completeness of eigenfunctions</strong></p>
+  $$ \Psi(x) = \sum_n C_n \phi_n(x), \qquad C_n = \frac{\int \phi_n^* \Psi(x) dx}{\int \phi_n^* \phi_n \, dx} $$
+  <p>($|C_n|^2$ is the probability density / distribution.) If $\{\phi_n\}$ is normalized then $C_n = \int \phi_n^* \Psi(x) dx$, and if $\Psi(x)$ is normalized too then</p>
+  $$ \sum_n |C_n|^2 = \sum_{mn} C_m^* C_n \delta_{mn} = \sum_{mn} C_m^* C_n \int \phi_m^*(x)\phi_n(x) dx = \int \Psi^*(x)\Psi(x) dx = 1 $$
+
+  <p><strong>Average value of a mechanical quantity</strong></p>
+  $$ \bar{F} = \sum_n \lambda_n |C_n|^2 = \frac{\int \Psi^*(x)\hat{F}\Psi(x) dx}{\int \Psi^*(x)\Psi(x) dx} $$
+  <p>Proof:</p>
+  $$ \int \Psi^*(x)\hat{F}\Psi(x) dx = \sum_{mn} C_m^* C_n \int \phi_m^*(x) \hat{F}\phi_n(x) dx = \sum_{mn} C_m^* C_n \lambda_n \int \phi_m^*(x)\phi_n(x) dx $$
+  <p>If $\{\phi_n\}$ is normalized, this is $\sum_{mn} C_m^* C_n \lambda_n \delta_{mn} = \sum_n \lambda_n |C_n|^2$; and if $\Psi(x)$ is normalized too, $\bar{F} = \sum_n \lambda_n |C_n|^2 = \int \Psi^*(x)\hat{F}\Psi(x) dx$.</p>
+  <p>Each measurement collapses the measured state onto the eigenstate corresponding to the eigenvalue obtained.</p>
+
+  <p><strong>Uncertainty relation and the commutation of operators</strong></p>
   <ul>
-    <li><strong>Coordinate:</strong> $\hat{\vec{r}} = \vec{r}$.</li>
-    <li><strong>Momentum:</strong> $\hat{\vec{p}} = -i\hbar\nabla$.</li>
-    <li><strong>Orbital angular momentum:</strong> $\hat{\vec{L}} = \hat{\vec{r}} \times \hat{\vec{p}}$. Eigenvalues of $\hat{L}^2$ are $l(l+1)\hbar^2$, and for $\hat{L}_z$ are $m_l\hbar$.</li>
-    <li><strong>Hamiltonian (Energy):</strong> $\hat{H} = \frac{\hat{p}^2}{2m} + U(\vec{r}) = -\frac{\hbar^2}{2m}\nabla^2 + U(\vec{r})$.</li>
+    <li>Two operators have common eigenfunctions forming a complete set if and only if they commute pairwise.</li>
+    <li>If two operators do not commute, $\hat{F}\hat{G} - \hat{G}\hat{F} = i\hat{K}$, and with $\Delta\hat{F} = \hat{F} - \bar{F}$, $\Delta\hat{G} = \hat{G} - \bar{G}$:
+      $$ \overline{(\Delta\hat{F})^2}\cdot\overline{(\Delta\hat{G})^2} \ge \frac{\bar{K}^2}{4} $$
+    </li>
   </ul>
-
-  <p><strong>3. Eigenfunction Properties</strong></p>
-  <p>Eigenfunctions are orthogonal and form a complete set. The average value is $\bar{F} = \int \Psi^* \hat{F} \Psi dx$. Non-commuting operators share an uncertainty relation, e.g., $\Delta x \cdot \Delta p_x \ge \frac{\hbar}{2}$, while commuting operators (like $\hat{L}^2$ and $\hat{L}_z$) can have zero uncertainty product.</p>
-
-  <p><strong>4. Schrödinger Equation</strong></p>
-  <p>$i\hbar \frac{\partial}{\partial t}\Psi(\vec{r}, t) = \hat{H} \Psi(\vec{r}, t)$. For stationary states, $\Psi(\vec{r}, t) = \phi(\vec{r}) e^{-i\frac{E}{\hbar}t}$.</p>
+  <p>For example $\Delta x \cdot \Delta p_x \ge \frac{\hbar}{2}$ but $\Delta x \cdot \Delta p_y = 0$; and $\Delta E \cdot \Delta t \ge \frac{\hbar}{2}$ but $\Delta \hat{L}^2 \cdot \Delta L_z = 0$.</p>
 
   <hr>
 
-  <h3>VIII. Atomic Models</h3>
-  <p><strong>1. Hydrogen Atom</strong></p>
-  <p>Solving the Schrödinger equation in a Coulomb field yields energy levels $E_n = -\frac{m_e e^4}{2(4\pi\varepsilon_0)^2 \hbar^2} \frac{1}{n^2}$. The wavefunction involves radial $R_{nl}(r)$ and spherical harmonics $Y_{lm}(\theta, \varphi)$.</p>
+  <h3>IX. Schrödinger Equation</h3>
+  $$ i\hbar\frac{\partial}{\partial t}\Psi(\vec{r}, t) = \hat{H}\Psi(\vec{r}, t) $$
+  <p>If $U$ is time-independent, $\hat{H} = -\frac{\hbar^2}{2m}\nabla^2 + U(\vec{r})$, and separating variables gives $\Psi(\vec{r}, t) = \phi(\vec{r})\, e^{-\frac{i}{\hbar}Et}$, so $|\Psi(\vec{r}, t)| = |\phi(\vec{r})|$.</p>
 
-  <p><strong>2. Electron Spin and Spin-Orbit Coupling</strong></p>
-  <p>Total angular momentum $\vec{J} = \vec{L} + \vec{S}$. Spin magnetic moment $\mu_{sz} = \pm \mu_B$. In an external magnetic field, $E_S = \mp \mu_B B$. The Stern-Gerlach experiment separates silver atoms based on the force $F_m = \pm \mu_B \frac{\partial B}{\partial z}$, proving space quantization of spin.</p>
+  <hr>
 
-  <p><strong>3. Alkali Metal Energy Levels</strong></p>
-  <p>Due to orbit penetration and atomic core polarization, the energy levels are modified by a quantum defect $\Delta_{nl}$: $E_{nl} = \frac{-13.6 \text{eV}}{(n - \Delta_{nl})^2}$. Including spin, the fine structure levels are determined by quantum numbers $n, l, j, m_j$. Under a magnetic field, $E = E_{nlj} + m_j \mu_B B$.</p>
+  <h3>X. Hydrogen Atom</h3>
+  <p>To a good approximation the proton is at rest and the electron moves around it, so the electron's energy represents the whole energy.</p>
+
+  <p><strong>1. Electron energy eigen-equation, with the nucleus as the origin</strong></p>
+  $$ \left(-\frac{\hbar^2}{2mr^2}\frac{\partial}{\partial r}r^2\frac{\partial}{\partial r} - \frac{e^2}{4\pi\varepsilon_0 r}\right)\Psi + \frac{\hat{L}^2}{2mr^2}\Psi = E\Psi $$
+  <p>Solving gives $\Psi_{nlm}(r, \theta, \varphi) = R_{nl}(r) Y_{lm}(\theta, \varphi)$ with</p>
+  $$ E_n = -\frac{m_e e^4}{2(4\pi\varepsilon_0)^2\hbar^2}\frac{1}{n^2}, \quad n = 1, 2, 3, \dots \quad \text{(principal quantum number)} $$
+  $$ L_l = \sqrt{l(l+1)}\,\hbar, \quad l = 0, 1, \dots, n-1 \quad \text{(orbital quantum number)} $$
+  $$ L_{z, m_l} = m_l \hbar, \quad m_l = -l, \dots, 0, \dots, +l \quad \text{(magnetic quantum number)} $$
+  <p>Hence</p>
+  $$ dP = |\Psi_{nlm}(r, \theta, \varphi)|^2 dV = |R_{nl}(r)|^2 |Y_{lm}(\theta, \varphi)|^2 r^2 dr \sin\theta \, d\theta \, d\varphi $$
+  <ul>
+    <li>Radial probability density: $W_{nl}(r) = |R_{nl}(r)|^2 r^2$.</li>
+    <li>Angular probability density: $W_{lm}(\theta, \varphi) = |Y_{lm}(\theta, \varphi)|^2$.</li>
+  </ul>
+
+  <p><strong>2. Electron spin and spin-orbit coupling</strong></p>
+  $$ S = \sqrt{s(s+1)}\,\hbar, \quad s = \tfrac{1}{2} \quad \text{(spin quantum number)} $$
+  $$ S_{z, m_s} = m_s \hbar, \quad m_s = \pm\tfrac{1}{2} \quad \text{(spin magnetic quantum number)} $$
+  <p>Total angular momentum $\vec{J} = \vec{L} + \vec{S}$, with $J = \sqrt{j(j+1)}\,\hbar$:</p>
+  <ul>
+    <li>When $l = 0$: $\vec{J} = \vec{S}$ and $j = s = \frac{1}{2}$.</li>
+    <li>When $l \neq 0$: $j = l + s = l + \frac{1}{2}$ or $j = l - s = l - \frac{1}{2}$. The law of cosines then relates $\vec{J}, \vec{S}, \vec{L}$.</li>
+  </ul>
+  <p>Spin magnetic moment $\vec{\mu}_s = -\frac{e}{m_e}\vec{S}$, whose projection on the $z$ direction is</p>
+  $$ \mu_{s,z} = \frac{e}{m_e}S_z = \frac{e}{m_e}m_s\hbar = \pm\frac{e\hbar}{2m_e} = \pm\mu_B $$
+  $$ \therefore \; E_S = -\vec{\mu}_s \cdot \vec{B} = -\mu_{s,z}B = \mp\mu_B B \sim 10^{-5}\,\text{eV} $$
+  <p>For the hydrogen atom, $E_{n,l,s} = E_{n,l} + E_S = E_{n,l} \pm \mu_B B$; the lowest-energy principle and the Pauli exclusion principle then fix the level structure, and the spin $s$ is a half-integer.</p>
+  <p><strong>Stern-Gerlach experiment</strong> (for Ag, $\vec{L} = 0$, so $\vec{J} = \vec{S}$):</p>
+  $$ F_m = -\frac{\partial E_S}{\partial z} = \pm\mu_B \frac{dB}{dz}, \qquad \frac{1}{2}mv^2 = \frac{3}{2}kT $$
+  $$ \therefore \; \Delta z = 2 \times \frac{1}{2}|a|\left(\frac{d}{v}\right)^2 = \left|\frac{F_m}{m}\right|\left(\frac{d}{\sqrt{3kT/m}}\right)^2 = \frac{\mu_B}{m}\frac{dB}{dz}\cdot\frac{d^2}{3kT/m} = \frac{\mu_B d^2}{3kT}\frac{dB}{dz} $$
+  <p>which is the separation of the two traces on the screen.</p>
+
+  <p><strong>3. Alkali metal energy levels</strong></p>
+  <ul>
+    <li><strong>Orbit penetration:</strong> on an orbit of small $l$, the electron can enter the atomic core.</li>
+    <li><strong>Core polarization:</strong> the charge centre inside the core shifts towards the far-away electron.</li>
+  </ul>
+  $$ E_{nl} = \frac{-13.6\,\text{eV}}{(n - \Delta_{nl})^2}, \qquad \Delta_{nl}: \text{the quantum defect} $$
+  <p>In an external magnetic field, the valence electron's energy level also depends on the orbital magnetic quantum number:</p>
+  $$ L_z = m_l\hbar, \quad \mu_{l,z} = -m_l \mu_B \implies E_B = -\vec{\mu}\cdot\vec{B} = -\mu_{l,z}B = m_l \mu_B B, \quad m_l = -l, \dots, 0, \dots, +l $$
+  <p>Taking spin into account, $J = \sqrt{j(j+1)}\,\hbar$ with $j = l \pm \frac{1}{2}$, and $E_{n,l,j} = E_{nl} + \Delta E_{ls}$. So the alkali-metal valence electron's energy level is fixed by $n, l, j, m_j$:</p>
+  $$ E = E_{nlj} + m_j \mu_B B $$
 
 </main>
 </body>
