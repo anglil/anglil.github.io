@@ -43,156 +43,207 @@
     <h2>1. Kinematics, Dynamics</h2>
 
     <p><strong>① Linear quantities:</strong></p>
-    $$ \begin{cases} v = \frac{ds}{dt} \\ a = \frac{dv}{dt} = \frac{d^2s}{dt^2} \end{cases} $$
-    $$ \vec{v} = v_x \vec{i} + v_y \vec{j} + v_z \vec{k} $$
-    $$ \vec{a} = a_x \vec{i} + a_y \vec{j} + a_z \vec{k} $$
+    $$ \vec{s} = \vec{r}_2 - \vec{r}_1, \qquad \vec{v} = \frac{d\vec{s}}{dt}, \qquad \vec{a} = \frac{d\vec{v}}{dt} = \frac{d^2\vec{s}}{dt^2} $$
+    <p>(In the natural / intrinsic frame: )</p>
+    $$ \vec{a} = \frac{dv}{dt}\hat{\tau} + \frac{v^2}{\rho}\hat{n} $$
 
     <p><strong>② Angular quantities:</strong></p>
-    $$ \begin{cases} \omega = \frac{d\theta}{dt} \\ \beta = \frac{d\omega}{dt} = \frac{d^2\theta}{dt^2} \end{cases} $$
+    $$ \theta = \varphi_2 - \varphi_1, \qquad \omega = \frac{d\theta}{dt}, \qquad \beta = \frac{d\omega}{dt} = \frac{d^2\theta}{dt^2}, \qquad \vec{v} = \vec{\omega} \times \vec{\rho} $$
 
-    <p><strong>③ Common Motions:</strong></p>
+    <p><strong>Finding the radius of curvature:</strong></p>
+    <img src="images/ch01_curvature.png" alt="Velocity decomposition on a plane curve" style="max-width: 40%; display: block; margin: 1em auto;">
+    <p>1)</p>
+    $$ \rho = \frac{ds}{d\theta} = \frac{|\vec{v}|^3}{|\vec{a} \times \vec{v}|} = \frac{v^2}{a_n} $$
+    <p>2)</p>
+    $$ v = \frac{\sqrt{(dx)^2 + (dy)^2}}{dt} $$
+    $$ a_n = a_x\sin\theta - a_y\cos\theta
+       = \frac{d^2x}{dt^2}\frac{\frac{dy}{dx}}{\sqrt{1+\left(\frac{dy}{dx}\right)^2}}
+       - \frac{d^2y}{dt^2}\frac{1}{\sqrt{1+\left(\frac{dy}{dx}\right)^2}} $$
+    $$ = \frac{d\left(\frac{dx}{dt}\right)}{dt}\frac{dy}{\sqrt{(dx)^2+(dy)^2}}
+       - \frac{d\left(\frac{dy}{dt}\right)}{dt}\frac{dx}{\sqrt{(dx)^2+(dy)^2}} $$
+    $$ \therefore \rho = \frac{v^2}{a_n}
+       = \frac{\left[(dx)^2+(dy)^2\right]^{3/2}}{d\left(\frac{dy}{dx}\right)(dx)^2} $$
 
-    <p><strong>1) Uniform linear motion:</strong> $\vec{s} = \vec{v} t$</p>
+    <p>Also, for the ellipse $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$:</p>
+    $$ \rho = \frac{\left[(dx)^2 + \frac{b^2}{a^2}\frac{x^2 (dx)^2}{a^2-x^2}\right]^{3/2}}
+                   {\frac{b}{a}\left(\sqrt{a^2-x^2} + \frac{x^2}{\sqrt{a^2-x^2}}\right)\frac{dx\,(dx)^2}{a^2-x^2}} $$
+    $$ \begin{cases} \text{at } x=0: & \rho_0 = \dfrac{a^2}{b} \\[4pt] \text{at } x=a: & \rho_0 = \dfrac{b^2}{a} \end{cases} $$
+
+    <p><strong>③ Typical cases:</strong></p>
+
+    <p><strong>1) Uniform linear motion:</strong> $\vec{s} = \vec{v}t$</p>
 
     <p><strong>2) Uniformly accelerated linear motion:</strong></p>
-    $$ \begin{cases} v_t = v_0 + at \\ s = v_0 t + \frac{1}{2} at^2 \\ v_t^2 - v_0^2 = 2as \\ s = \frac{v_0 + v_t}{2} t \\ \Delta s = aT^2 \quad (T \text{ is equal time interval}) \end{cases} $$
+    $$ \vec{v} = \vec{a}t + \vec{v}_0, \qquad \vec{s} = \int \vec{v}\,dt = \vec{s}_0 + \vec{v}_0 t + \tfrac{1}{2}\vec{a}t^2 $$
 
-    <p><strong>3) Uniform circular motion:</strong></p>
+    <p><strong>3) Circular motion:</strong></p>
     <img src="images/ch01_circle.png" alt="Circular motion diagram" style="max-width: 30%; display: block; margin: 1em auto;">
-    <p>Magnitude of velocity does not change, only direction changes. The change in velocity acts as centripetal acceleration.</p>
-    $$ a_n = \frac{v^2}{R} = \omega^2 R = \omega v = \frac{4\pi^2}{T^2} R $$
+    $$ \vec{a}_n = \frac{d\vec{v}}{dt}, \qquad \text{and by similar triangles } \frac{dv}{v} = \frac{v\,dt}{R} $$
+    $$ \therefore \vec{a}_n = \frac{v^2}{R}\hat{n} $$
+    <p>If $|\vec{a}|$ is constant, then</p>
+    $$ \omega = \beta t + \omega_0, \qquad \theta = \theta_0 + \omega_0 t + \tfrac{1}{2}\beta t^2 $$
 
-    <p><strong>4) General circular motion:</strong></p>
-    $$ a = \sqrt{a_t^2 + a_n^2} $$
-    $$ \begin{cases} a_t = \frac{dv}{dt} = \beta R \\ a_n = \frac{v^2}{R} = \omega^2 R \end{cases} $$
+    <p><strong>4) The ellipse under $F = \dfrac{GMm}{r^2}$:</strong></p>
+    <img src="images/ch01_ellipse.png" alt="Elliptical orbit with apsides A, B and point C" style="max-width: 50%; display: block; margin: 1em auto;">
+    <p>Let $v_0$ be the transverse velocity component and $v'$ the radial component.</p>
+    $$ \begin{cases} L = m v_0 r \\[4pt] E = \tfrac{1}{2}mv^2 - \dfrac{GMm}{r} = \tfrac{1}{2}m\left(v_0^2 + v'^2\right) - \dfrac{GMm}{r} \end{cases} $$
+    <p>At the two apsides $A$ and $B$, $v_0 = v$, so $v = \dfrac{L}{mr_0}$.</p>
+    $$ \therefore E = \frac{1}{2}m\frac{L^2}{m^2 r_0^2} - \frac{GMm}{r_0}
+       \quad\Longrightarrow\quad r_0^2 + \frac{GMm}{E}r_0 - \frac{L^2}{2mE} = 0 $$
+    <p>Also, at $A$ and $B$ we have $r_0 = a+c$ or $a-c$, so by Vieta's formulas:</p>
+    $$ \begin{cases} r_{01} + r_{02} = 2a = -\dfrac{GMm}{E} \\[6pt]
+                     r_{01} \cdot r_{02} = a^2 - c^2 = b^2 = -\dfrac{L^2}{2mE} \end{cases} $$
+    <p>Solving gives</p>
+    $$ \begin{cases} E = -\dfrac{GMm}{2a} \\[6pt] L = mb\sqrt{\dfrac{GM}{a}} \end{cases}
+       \Longrightarrow
+       \begin{cases} a = -\dfrac{GMm}{2E} \\[6pt] b = \sqrt{-\dfrac{L^2}{2mE}} \end{cases} $$
+    <p>so the equation of the ellipse is</p>
+    $$ \frac{x^2}{\left(-\frac{GMm}{2E}\right)^2} + \frac{y^2}{\left(\sqrt{-\frac{L^2}{2mE}}\right)^2} = 1 $$
 
-    <p><strong>5) General curvilinear motion (e.g. Ellipse):</strong></p>
-    <img src="images/ch01_ellipse.png" alt="Ellipse orbit diagram" style="max-width: 50%; display: block; margin: 1em auto;">
-    <p>Velocity vectors $v_\theta$ and $v_r$,</p>
-    $$ v = \sqrt{v_\theta^2 + v_r^2} $$
-    $$ \begin{cases} a_\theta = \frac{v_\theta^2}{r} = \omega^2 r = \omega v_\theta \\ a_r = \frac{dv_r}{dt} \end{cases} \quad \text{Then } a = \sqrt{a_\theta^2 + a_r^2} $$
+    <p><strong>Radius of curvature of the orbit.</strong> From $\dfrac{GMm}{r^2}\cos\theta = m\dfrac{v^2}{\rho}$ and $mvr\cos\theta = mb\sqrt{\dfrac{GM}{a}}$, so $\cos\theta = \dfrac{b}{vr}\sqrt{\dfrac{GM}{a}}$:</p>
+    $$ \rho = \frac{r^2v^2}{GM\cos\theta} = \frac{r^2v^3}{GM\,b\sqrt{\frac{GM}{a}}} $$
+    <p>And since $\tfrac{1}{2}mv^2 - \dfrac{GMm}{r} = -\dfrac{GMm}{2a}$, we get $v = \sqrt{GM}\sqrt{\dfrac{2}{r} - \dfrac{1}{a}}$, hence</p>
+    $$ \rho = \frac{r^2}{b}\sqrt{\left(\frac{2}{r}-\frac{1}{a}\right)^3 a} $$
+    $$ \begin{cases}
+        \text{at } A: & \rho_A = \dfrac{(a-c)^3}{b}\sqrt{\left(\dfrac{2}{a-c}-\dfrac{1}{a}\right)^3 a} = \dfrac{b^2}{a} \\[8pt]
+        \text{at } B: & \rho_B = \dfrac{(a+c)^3}{b}\sqrt{\left(\dfrac{2}{a+c}-\dfrac{1}{a}\right)^3 a} = \dfrac{b^2}{a} \\[8pt]
+        \text{at } C: & \rho_C = \dfrac{a^3}{b}\sqrt{\left(\dfrac{2}{a}-\dfrac{1}{a}\right)^3 a} = \dfrac{a^2}{b}
+       \end{cases} $$
 
-    <p><strong>6) Projectile motion:</strong></p>
+    <p><strong>Period.</strong> Since the area swept by the radius vector per unit time is</p>
+    $$ \frac{dS}{dt} = \frac{1}{2}\left|\vec{r} \times \vec{v}\right| = \frac{1}{2}rv_0 = \frac{1}{2}rv\cos\theta $$
+    <p>and $\cos\theta = \dfrac{b}{vr}\sqrt{\dfrac{GM}{a}}$,</p>
+    $$ \frac{dS}{dt} = \frac{1}{2}rv \cdot \frac{b}{vr}\sqrt{\frac{GM}{a}} = \frac{b}{2}\sqrt{\frac{GM}{a}} $$
+    $$ \therefore \pi ab = \frac{b}{2}\sqrt{\frac{GM}{a}}\,T
+       \qquad \therefore \boxed{\,T = 2\pi\sqrt{\frac{a^3}{GM}}\,} $$
+
+    <p><strong>5) Projectile motion:</strong></p>
     <img src="images/ch01_parabola.png" alt="Projectile motion parabola" style="max-width: 50%; display: block; margin: 1em auto;">
-    <p>Projectile motion equation:</p>
-    $$ \begin{cases} x = v_0 \cos\theta \cdot t \\ y = v_0 \sin\theta \cdot t - \frac{1}{2} gt^2 \end{cases} $$
-    $$ \therefore y = x \tan\theta - \frac{g}{2v_0^2 \cos^2\theta} x^2 $$
-    $$ v = \sqrt{v_x^2 + v_y^2} = \sqrt{(v_0\cos\theta)^2 + (v_0\sin\theta - gt)^2} = \sqrt{v_0^2 - 2v_0gt\sin\theta + g^2t^2} $$
-    <p>Apex of motion trajectory:</p>
-    $$ \begin{cases} H_{max} = \frac{(v_0\sin\theta)^2}{2g} \\ L = \frac{v_0^2\sin2\theta}{g} \end{cases} $$
+    $$ v_x = v_0\cos\theta, \qquad v_y = v_0\sin\theta - gt $$
+    $$ x = v_0\cos\theta \cdot t, \qquad y = v_0\sin\theta \cdot t - \tfrac{1}{2}gt^2 $$
+    <p>Range and maximum height:</p>
+    $$ x = \frac{v_0^2\sin 2\theta}{g}, \qquad y = \frac{v_0^2\sin^2\theta}{2g} $$
+    <p>Eliminating $t$ from the two parametric equations gives the trajectory:</p>
+    $$ y = -\frac{g}{2v_0^2\cos^2\theta}x^2 + \tan\theta \cdot x
+         = -\frac{g(1+\tan^2\theta)}{2v_0^2}x^2 + \tan\theta \cdot x $$
+    <p>The parameters appearing in this equation are $x$, $y$, $v_0$, $\tan\theta$: given three you can find the fourth; given two you can only find an extremum.</p>
+    $$ v = \sqrt{v_x^2 + v_y^2} = \sqrt{v_0^2 - 2v_0gt\sin\theta + g^2t^2} $$
+    <p>Radius of curvature of the trajectory:</p>
+    $$ \rho = \frac{v^2}{a_n} = \frac{\left(v_0^2 - 2v_0gt\sin\theta + g^2t^2\right)^{3/2}}{g\,v_0\cos\theta} $$
 
-    <p><strong>7) Simple harmonic motion:</strong></p>
-    <p>Definition: The restoring force on an object is proportional to the displacement from the equilibrium position and points opposite to the displacement.</p>
-    $$ F = -kx \Rightarrow m \frac{d^2x}{dt^2} = -kx \Rightarrow \frac{d^2x}{dt^2} + \frac{k}{m}x = 0 $$
-    <p>Let $\omega^2 = \frac{k}{m}$, we get $\frac{d^2x}{dt^2} + \omega^2 x = 0$. Solving the differential equation gives:</p>
-    $$ x(t) = A\cos(\omega t + \varphi_0) $$
-    <p>where $\omega = \sqrt{\frac{k}{m}}$ is the angular frequency. $T = \frac{2\pi}{\omega} = 2\pi\sqrt{\frac{m}{k}}$ is the period. $\varphi_0$ is the initial phase.</p>
+    <p><strong>Envelope 1 — same initial speed, all directions.</strong> The apex of each trajectory satisfies</p>
+    $$ \begin{cases} x = \dfrac{v_0^2\sin 2\theta}{2g} \\[6pt]
+                     y = \dfrac{v_0^2\sin^2\theta}{2g} = \dfrac{v_0^2}{4g}\left(1-\cos 2\theta\right) \end{cases} $$
+    <p>Eliminating $\theta$:</p>
+    $$ \left(\frac{2g}{v_0^2}x\right)^2 + \left(1 - \frac{4g}{v_0^2}y\right)^2 = 1 $$
+    <p>which rearranges to</p>
+    $$ \frac{x^2}{\left(\frac{v_0^2}{2g}\right)^2} + \frac{\left(y - \frac{v_0^2}{4g}\right)^2}{\left(\frac{v_0^2}{4g}\right)^2} = 1 $$
+    <p>an ellipse with centre $\left(0,\ \dfrac{v_0^2}{4g}\right)$, $a = \dfrac{v_0^2}{2g}$, $b = \dfrac{v_0^2}{4g}$.</p>
 
+    <p><strong>Envelope 2 — same direction, all initial speeds.</strong> With the same apex coordinates, eliminating $v_0$ instead:</p>
+    $$ \frac{y}{x} = \frac{1}{2}\cdot\frac{1-\cos 2\theta}{\sin 2\theta} = \frac{1}{2}\tan\theta $$
+
+    <p><strong>6) Simple harmonic motion:</strong></p>
     <p><strong>&lt;1&gt; Spring oscillator:</strong></p>
     <img src="images/ch01_spring.png" alt="Spring oscillator" style="max-width: 40%; display: block; margin: 1em auto;">
-    $$ \begin{cases} \text{Spring constant: } k \\ \text{Angular frequency: } \omega = \sqrt{\frac{k}{m}} \\ \text{Period: } T = 2\pi\sqrt{\frac{m}{k}} \end{cases} $$
-    <p>When two springs are connected in series:</p>
-    $$ \Delta x = \Delta x_1 + \Delta x_2 = \frac{F}{k_1} + \frac{F}{k_2} = F\left(\frac{1}{k_1} + \frac{1}{k_2}\right) \therefore k = \frac{k_1 k_2}{k_1 + k_2} $$
-    <p>When two springs are connected in parallel: $k = k_1 + k_2$</p>
+    $$ F = -kx = m\frac{d^2x}{dt^2} \qquad \therefore kx + m\frac{d^2x}{dt^2} = 0 $$
+    <p>Multiplying through by $dx$ and integrating:</p>
+    $$ kx\,dx + m\,d\!\left(\frac{dx}{dt}\right)\frac{dx}{dt} = 0
+       \quad\Longrightarrow\quad \tfrac{1}{2}kx^2 - \tfrac{1}{2}kA^2 + \tfrac{1}{2}m\left(\frac{dx}{dt}\right)^2 = 0 $$
+    $$ \therefore \frac{dx}{\sqrt{A^2-x^2}} = \sqrt{\frac{k}{m}}\,dt $$
+    <p>Letting $x = A\cos\vartheta$ and substituting gives $\vartheta = \sqrt{\dfrac{k}{m}}\,t$, hence</p>
+    $$ x = A\cos\left(\sqrt{\frac{k}{m}}\,t\right) \qquad\Longrightarrow\qquad T = 2\pi\sqrt{\frac{m}{k}} $$
+    $$ \begin{cases} v = \dfrac{dx}{dt} = -A\sqrt{\dfrac{k}{m}}\,\sin\left(\sqrt{\dfrac{k}{m}}\,t\right) \\[8pt]
+                     a = \dfrac{dv}{dt} = -A\dfrac{k}{m}\cos\left(\sqrt{\dfrac{k}{m}}\,t\right) \end{cases} $$
+    <p>Springs in series: $\Delta x = \dfrac{F}{k_1} + \dfrac{F}{k_2} \therefore k = \dfrac{k_1k_2}{k_1+k_2}$. &nbsp; In parallel: $k = k_1 + k_2$.</p>
 
     <p><strong>&lt;2&gt; Simple pendulum:</strong></p>
     <img src="images/ch01_simple_pendulum.png" alt="Simple pendulum" style="max-width: 30%; display: block; margin: 1em auto;">
-    $$ F_\tau = -mg\sin\theta $$
-    <p>Since $\theta$ is very small, $\sin\theta \approx \theta = \frac{s}{l}$.</p>
-    $$ \therefore F_\tau = -mg \frac{s}{l} = -\left(\frac{mg}{l}\right)s $$
-    $$ \therefore \begin{cases} \omega = \sqrt{\frac{mg/l}{m}} = \sqrt{\frac{g}{l}} \\ T = 2\pi\sqrt{\frac{l}{g}} \end{cases} $$
+    $$ \begin{cases} F = -mg\sin\theta \approx -mg\theta = m\dfrac{d^2s}{dt^2} \\[6pt]
+                     mgl(1-\cos\varphi) = \tfrac{1}{2}mv^2 + mgl(1-\cos\theta) \end{cases} $$
+    $$ \therefore v = \sqrt{2gl(\cos\theta - \cos\varphi)} \approx \sqrt{gl\left(\varphi^2-\theta^2\right)} $$
+    <p>Letting $\theta = \varphi\cos\alpha$ and substituting gives $v = \sqrt{gl}\,\varphi\sin\alpha$, and since $l\,d\theta = -g\theta\,dt$,</p>
+    $$ dt = \sqrt{\frac{l}{g}}\frac{d\theta}{\sqrt{\varphi^2-\theta^2}}
+          = \sqrt{\frac{l}{g}}\frac{-\varphi\sin\alpha\,d\alpha}{\varphi\sin\alpha}
+          = -\sqrt{\frac{l}{g}}\,d\alpha $$
+    $$ \therefore \alpha = -\sqrt{\frac{g}{l}}\,t \quad\Longrightarrow\quad
+       \begin{cases} \theta = \varphi\cos\left(\sqrt{\frac{g}{l}}t\right) \\[6pt]
+                     v = -\varphi\sqrt{gl}\,\sin\left(\sqrt{\frac{g}{l}}t\right) \\[6pt]
+                     a = -\varphi g\cos\left(\sqrt{\frac{g}{l}}t\right) \end{cases}
+       \qquad T = 2\pi\sqrt{\frac{l}{g}} $$
 
     <p><strong>&lt;3&gt; Compound pendulum:</strong></p>
     <img src="images/ch01_compound_pendulum.png" alt="Compound pendulum" style="max-width: 30%; display: block; margin: 1em auto;">
-    <p>Applying the law of rotation: $M = I\beta$</p>
-    $$ -mg h \sin\theta = I \frac{d^2\theta}{dt^2} \Rightarrow \frac{d^2\theta}{dt^2} = -\frac{mg h}{I} \sin\theta $$
-    <p>When $\theta$ is very small, $\sin\theta \approx \theta$.</p>
-    $$ \therefore \frac{d^2\theta}{dt^2} + \frac{mg h}{I} \theta = 0 $$
-    $$ \therefore \omega = \sqrt{\frac{mg h}{I}}, \quad T = 2\pi\sqrt{\frac{I}{mg h}} $$
+    $$ \begin{cases} M = -mgh\,\theta = I\dfrac{d\omega}{dt} \\[6pt]
+                     mgh(1-\cos\varphi) = \tfrac{1}{2}I\omega^2 + mgh(1-\cos\theta) \end{cases} $$
+    <p>By the same reasoning,</p>
+    $$ T = 2\pi\sqrt{\frac{I}{mgh}} $$
 
-    <p><strong>&lt;4&gt; Cycloid motion:</strong></p>
-    <img src="images/ch01_cycloid.png" alt="Cycloid motion" style="max-width: 50%; display: block; margin: 1em auto;">
-    $$ \begin{cases} x = R(\varphi - \sin\varphi) \\ y = R(1 - \cos\varphi) \end{cases} $$
-    <p>Since it's uniformly accelerated from rest at highest point $A$, the velocity at any point $P$ is:</p>
-    $$ v = \sqrt{2g y} = \sqrt{2g R(1 - \cos\varphi)} = 2\sqrt{g R} \sin\frac{\varphi}{2} $$
-    <p>Also:</p>
-    $$ \begin{cases} dx = R(1 - \cos\varphi)d\varphi = 2R\sin^2\frac{\varphi}{2} d\varphi \\ dy = R\sin\varphi d\varphi = 2R\sin\frac{\varphi}{2}\cos\frac{\varphi}{2} d\varphi \end{cases} $$
-    $$ ds = \sqrt{dx^2 + dy^2} = 2R\sin\frac{\varphi}{2} d\varphi $$
-    $$ v = \frac{ds}{dt} = 2R\sin\frac{\varphi}{2} \frac{d\varphi}{dt} $$
-    $$ \therefore \frac{d\varphi}{dt} = \sqrt{\frac{g}{R}}, \quad \text{Time elapsed } t = \int_0^\pi dt = \int_0^\pi \sqrt{\frac{R}{g}} d\varphi = \pi\sqrt{\frac{R}{g}} $$
+    <p><strong>7) Motion of a rolling wheel (pure rolling):</strong></p>
+    <img src="images/ch01_cycloid.png" alt="Cycloid traced by a point on a rolling wheel" style="max-width: 50%; display: block; margin: 1em auto;">
+    <p>In trapezium $ABP'P$: &nbsp; $AB = x = PP' - R\sin\varphi = R(\varphi - \sin\varphi)$</p>
+    <p>In trapezium $BCO'P$: &nbsp; $BC = y = PO' - R\cos\varphi = R(1 - \cos\varphi)$</p>
+    <p>Radius of curvature: the resultant speed satisfies $v_{\text{res}}^2 = 2v^2(1+\cos\varphi)$, and the centripetal acceleration is $\dfrac{v^2}{R}$, so</p>
+    $$ \rho = \frac{2v^2(1+\cos\varphi)}{\frac{v^2}{R}\sin\frac{\varphi}{2}}
+            = 4R\frac{\cos^2\frac{\varphi}{2}}{\sin\frac{\varphi}{2}} $$
 
-    <p><strong>8) Combination of Gravity and Magnetic Fields:</strong></p>
+    <p><strong>8) Combined gravitational and magnetic field problem:</strong></p>
     <img src="images/ch01_bg_field.png" alt="Gravity and magnetic field coordinate system" style="max-width: 40%; display: block; margin: 1em auto;">
-    $$ \begin{cases} mg - qv_x B = m \frac{dv_y}{dt} \quad \text{①} \\ qv_y B = m \frac{dv_x}{dt} \quad \text{②} \end{cases} $$
-    <p>Differentiating ① with respect to $t$:</p>
-    $$ -q B \frac{dv_x}{dt} = m \frac{d^2v_y}{dt^2} \Rightarrow \frac{d^2v_y}{dt^2} = -\frac{qB}{m}\left(\frac{qB}{m}v_y\right) = -\left(\frac{qB}{m}\right)^2 v_y $$
-    <p>Let $\omega = \frac{qB}{m}$, then $\frac{d^2v_y}{dt^2} + \omega^2 v_y = 0$,</p>
-    $$ v_y = A\cos(\omega t + \varphi) $$
-    <p>Using initial condition $t=0, v_y=0 \Rightarrow v_y = v_{y0}\sin(\omega t)$.</p>
-    <p>Substitute $v_y$ into ②: $m \frac{dv_x}{dt} = qB v_{y0} \sin(\omega t) = m\omega v_{y0} \sin(\omega t)$</p>
-    $$ \therefore v_x = -v_{y0}\cos(\omega t) + C $$
-    <p>From initial condition $t=0, v_x=0 \Rightarrow C = v_{y0}$,</p>
-    $$ \therefore v_x = v_{y0}(1 - \cos\omega t) $$
-    <p>Substitute $v_x$ into ①:</p>
-    $$ mg - qB v_{y0}(1 - \cos\omega t) = m\omega v_{y0} \cos\omega t $$
-    $$ \Rightarrow mg = qB v_{y0} = m\omega v_{y0} \Rightarrow v_{y0} = \frac{g}{\omega} $$
-    $$ \therefore \begin{cases} v_x = \frac{g}{\omega}(1 - \cos\omega t) \\ v_y = \frac{g}{\omega}\sin\omega t \end{cases} \Rightarrow \begin{cases} x = \frac{g}{\omega}\left(t - \frac{\sin\omega t}{\omega}\right) \\ y = \frac{g}{\omega^2}(1 - \cos\omega t) \end{cases} $$
-    <p>This is a cycloid. Let $R = \frac{g}{\omega^2} = \frac{m^2 g}{q^2 B^2}$, $\varphi = \omega t$, then:</p>
-    $$ \begin{cases} x = R(\varphi - \sin\varphi) \\ y = R(1 - \cos\varphi) \end{cases} $$
+    <p>A particle of mass $m$ and charge $+q$ is released from the origin with zero initial velocity.</p>
+    <p>Add to the particle a pair of equal and opposite velocities $v$ along the $x$ axis, chosen so that $qvB = mg$:</p>
+    $$ \therefore v = \frac{mg}{qB}, \qquad R = \frac{mv}{qB} = \frac{m^2g}{q^2B^2} $$
+    <p>The particle then performs a uniform rightward translation superposed on uniform circular motion:</p>
+    $$ x = vt - R\sin\omega t, \qquad y = R - R\cos\omega t $$
+    <p>Since $v = \dfrac{mg}{qB} = \dfrac{qBR}{m}$, we have $\omega = \dfrac{v}{R} = \dfrac{qB}{m}$, hence</p>
+    $$ \begin{cases} x = \dfrac{mg}{qB}t - \dfrac{m^2g}{q^2B^2}\sin\left(\dfrac{qB}{m}t\right) \\[8pt]
+                     y = \dfrac{m^2g}{q^2B^2} - \dfrac{m^2g}{q^2B^2}\cos\left(\dfrac{qB}{m}t\right) \end{cases} $$
 
-    <p><strong>9) Kinematics of Mechanical Waves:</strong></p>
-    <p><strong>&lt;1&gt; Mechanical wave equation:</strong></p>
-    <p>A harmonic wave propagates along the $+x$ axis. The oscillator at the origin performs simple harmonic motion: $y(0,t) = A\cos(\omega t + \varphi)$.</p>
-    <p>The time it takes for the wave to travel distance $x$ is $t' = \frac{x}{v}$.</p>
-    $$ \therefore y(x,t) = y(0, t - t') = A\cos\left(\omega\left(t - \frac{x}{v}\right) + \varphi\right) = A\cos\left(\omega t - \frac{\omega}{v}x + \varphi\right) $$
-    <p>This is the standard form of a simple harmonic wave equation. Wave speed $v = \lambda \nu = \frac{\lambda}{T}$, wave number $k = \frac{2\pi}{\lambda} = \frac{\omega}{v}$.</p>
-    <p>Equation can be written as $y(x,t) = A\cos(\omega t - kx + \varphi)$.</p>
-    <p>Differential form of the wave equation:</p>
+    <p><strong>9) Waves:</strong></p>
+    $$ \begin{cases} \text{Transverse wave: oscillation perpendicular to propagation (propagates in solids)} \\
+                     \text{Longitudinal wave: oscillation parallel to propagation (propagates in solids, liquids and gases)} \end{cases} $$
+    $$ y(x,t) = A\cos\left(\omega t - \frac{\omega}{v}x + \varphi\right)
+              = A\cos\left(\omega t - kx + \varphi\right)
+              = A\cos 2\pi\left(\frac{t}{T} - \frac{x}{\lambda} + \frac{\varphi}{2\pi}\right) $$
+    <p>where $k$ is the wave vector.</p>
+    <p>When $x = x_0$, the equation gives the oscillation of that point:</p>
+    $$ y(t) = A\cos\left(\omega t - \frac{\omega}{v}x_0 + \varphi\right) $$
+    <p>When $t = t_0$, the equation gives the waveform at that instant:</p>
+    $$ y(x) = A\cos\left(\omega t_0 - \frac{\omega}{v}x + \varphi\right) $$
+
+    <p><strong>&lt;1&gt; Wave speed:</strong></p>
     $$ \frac{\partial^2 y(x,t)}{\partial t^2} = -\omega^2 A\cos\left(\omega t - \frac{\omega}{v}x + \varphi\right) $$
     $$ \frac{\partial^2 y(x,t)}{\partial x^2} = -\frac{\omega^2}{v^2} A\cos\left(\omega t - \frac{\omega}{v}x + \varphi\right) $$
     $$ \therefore \frac{\partial^2 y}{\partial t^2} = v^2 \frac{\partial^2 y}{\partial x^2} $$
 
-    <p><strong>Transverse wave equation of a light flexible string:</strong></p>
-    <img src="images/ch01_string_wave.png" alt="Transverse wave of a string" style="max-width: 40%; display: block; margin: 1em auto;">
-    $$ \begin{cases} T_2 \sin\alpha_2 - T_1 \sin\alpha_1 = \rho \, ds \frac{\partial^2 y}{\partial t^2} \\ T_2 \cos\alpha_2 - T_1 \cos\alpha_1 = 0 \end{cases} $$
-    $$ \because \begin{cases} \cos\alpha_1 \approx \cos\alpha_2 \approx 1 \\ \sin\alpha_1 \approx \tan\alpha_1 = \left.\frac{\partial y}{\partial x}\right|_x, \quad \sin\alpha_2 \approx \tan\alpha_2 = \left.\frac{\partial y}{\partial x}\right|_{x+dx} \end{cases} $$
-    $$ \therefore \frac{\partial^2 y}{\partial t^2} = \frac{T}{\rho} \frac{\partial^2 y}{\partial x^2} $$
-    $$ \therefore v = \sqrt{\frac{T}{\rho}} $$
+<!--
+  From here the existing file is faithful to original pages 9-20.
+  Keep it unchanged, starting at:
 
-    <p><strong>Speed of sound in a dilute gas:</strong></p>
-    <p>The gas undergoes an adiabatic process during propagation, $PV^\gamma = C$</p>
-    $$ \therefore V^\gamma dp + \gamma PV^{\gamma-1} dV = 0 \Rightarrow \frac{dp}{dV} = -\gamma \frac{P}{V} $$
-    <p>From the definition of bulk modulus: $dp = -B \frac{dV}{V} \therefore B = -V \frac{dp}{dV} = \gamma P$</p>
-    $$ \therefore v = \sqrt{\frac{B}{\rho}} = \sqrt{\frac{\gamma P}{\rho}} = \sqrt{\frac{\gamma RT}{M}} $$
+      <p><strong>Transverse wave equation of a light flexible string:</strong></p>
 
-    <p><strong>&lt;2&gt; Wave energy and energy flux:</strong></p>
-    $$ \begin{cases} \text{Kinetic energy: } dE_k = \frac{1}{2} dm \cdot v^2 = \frac{1}{2} \rho \, dV \left(\frac{\partial y}{\partial t}\right)^2 = \frac{1}{2} \rho \, dV \, \omega^2 A^2 \sin^2\left(\omega t - \frac{\omega}{v}x\right) \\ \text{Potential energy: } \frac{F}{S} = Y \frac{dy}{dx} \Rightarrow F = \frac{YS}{dx} dy = k \, dy \end{cases} $$
-    $$ dE_p = \frac{1}{2}k(dy)^2 = \frac{1}{2}\frac{YS}{dx}(dy)^2 = \frac{1}{2}\left(\frac{\partial y}{\partial x}\right)^2(S \, dx) \cdot Y = \frac{1}{2}\left(\frac{\partial y}{\partial x}\right)^2 \cdot Y \, dV $$
-    $$ = \frac{1}{2} \rho \, dV \, \omega^2 A^2 \sin^2\left(\omega t - \frac{\omega}{v}x\right) $$
-    $$ \therefore dE = dE_k + dE_p = \rho \, dV \, \omega^2 A^2 \sin^2\left(\omega t - \frac{\omega}{v}x\right) $$
-    <p>For a plane harmonic wave:</p>
-    <p>Energy density $\varepsilon = \frac{dE}{dV} = \rho \, \omega^2 A^2 \sin^2(\omega t - \frac{\omega}{v}x)$</p>
-    <p>Energy flux density $\vec{I} = \varepsilon \vec{v}$, $\bar{I} = \bar{\varepsilon}v = \frac{1}{2} \rho A^2 \omega^2 v$</p>
-    <p>For a spherical wave:</p>
-    $$ \bar{I}_1 4\pi r_1^2 = \bar{I}_2 4\pi r_2^2 \therefore \frac{\bar{I}_1}{\bar{I}_2} = \frac{r_2^2}{r_1^2} = \frac{A_1^2}{A_2^2} \therefore y = \frac{A_0 r_0}{r}\cos(\omega t - kr) $$
+  NOTE ON IMAGES
+  - images/ch01_curvature.png is NEW: crop the y-x axis figure from the middle
+    of original page 3 (the curve with v, v_x, v_y and the angle theta).
+  - images/ch01_ellipse.png should be re-cropped from original page 4, where the
+    ellipse carries the labels A, B, C, P with v and v_0. It is currently
+    attached to substituted polar-coordinate text.
+  - images/ch01_cycloid.png should be the two-circle rolling figure on original
+    page 7 (labels P, A, B, O, C, O', P'), not a sliding-bead figure.
 
-    <p><strong>&lt;3&gt; Wave interference:</strong></p>
-    $$ y_1(x,t) = A_1\cos\left(\omega t - \frac{\omega}{v}x_1 + \varphi_1\right) $$
-    $$ y_2(x,t) = A_2\cos\left(\omega t - \frac{\omega}{v}x_2 + \varphi_2\right) $$
-    <p>At a point P, the superposition of two waves is still a simple harmonic motion,</p>
-    $$ y(t) = y_1(x_1, t) + y_2(x_2, t) = A\cos(\omega t + \varphi) $$
-    <img src="images/ch01_wave_interference.png" alt="Wave interference vector diagram" style="max-width: 40%; display: block; margin: 1em auto;">
-    $$ \Delta \varphi = (\varphi_1 - \varphi_2) - \frac{2\pi}{\lambda}(x_1 - x_2) $$
-    $$ A = \sqrt{A_1^2 + A_2^2 + 2A_1 A_2 \cos\Delta\varphi} $$
-    <p>When $\Delta\varphi = 2k\pi$, constructive interference occurs, $A = A_1 + A_2$</p>
-    <p>When $\Delta\varphi = (2k+1)\pi$, destructive interference occurs, $A = |A_1 - A_2|$</p>
-
-    <p><strong>&lt;4&gt; Standing waves: Essentially wave interference</strong></p>
-    <p>Left-traveling wave $y_1(x,t) = A\cos\left(\omega t + \frac{2\pi}{\lambda}x\right)$</p>
-    <p>Right-traveling wave $y_2(x,t) = A\cos\left(\omega t - \frac{2\pi}{\lambda}x\right)$</p>
-    $$ \therefore y(x,t) = y_1(x,t) + y_2(x,t) = 2A\cos\left(\frac{2\pi}{\lambda}x\right) \cos\omega t $$
-    $$ \begin{cases} \text{When } \frac{2\pi}{\lambda}x = k\pi \text{, i.e., } x = k\frac{\lambda}{2} \text{, the amplitude is maximum, it is an antinode.} \\ \text{When } \frac{2\pi}{\lambda}x = (2k+1)\frac{\pi}{2} \text{, i.e., } x = (2k+1)\frac{\lambda}{4} \text{, the amplitude is zero, it is a node.} \end{cases} $$
-    $$ \begin{cases} \text{Both endpoints of a string wave must be standing wave nodes, thus string length } L = k\cdot\frac{\lambda}{2} \\ \text{The motion of an extranuclear electron around the nucleus is a matter wave, the orbital circumference satisfies } 2\pi R = k\lambda \end{cases} $$
+  REMOVED, because they are not in the original notebook:
+  - "4) General circular motion" (a_t = beta*R etc.) - invented; it displaced
+    the Kepler ellipse, which is item 4) in the original.
+  - "5) General curvilinear motion (e.g. Ellipse)" with v_theta, v_r, a_theta,
+    a_r - substituted boilerplate; replaced above by the actual item 4).
+  - The four extra scalar kinematic equations under "2) Uniformly accelerated"
+    (v_t^2 - v_0^2 = 2as, s = (v_0+v_t)t/2, delta-s = aT^2) - not on page 4.
+  - "a_n = v^2/R = omega^2 R = omega v = 4 pi^2 R / T^2" extras under circular
+    motion - only v^2/R n-hat is on the page, with the similar-triangle argument.
+  - The Cartesian component expansions of v and a under "① Linear quantities".
+  - The cycloid tautochrone material (v = sqrt(2gy), t = pi sqrt(R/g)) that was
+    filed under simple harmonic motion - original page 7 derives the rolling
+    wheel instead.
+-->
 
     <p><strong>④ Particle Dynamics:</strong></p>
     <p>Instantaneous effect: $\vec{F} = m\vec{a} = m\frac{d\vec{v}}{dt}$</p>

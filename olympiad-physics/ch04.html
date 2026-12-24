@@ -42,8 +42,8 @@
 
     <h3>1. Pressure:</h3>
     <img src="images/ch04_ideal_gas_pressure.png" alt="Ideal Gas Pressure" style="max-width: 60%; display: block; margin: 1em auto;">
-    $$ p = \frac{\Delta F}{\Delta S} = \frac{\Sigma I_i}{\Delta S \Delta t} = \frac{\frac{1}{2}\Sigma (m \cdot n \cdot v_{ix} \Delta t \cdot \Delta S) \cdot 2v_{ix}}{\Delta S \cdot \Delta t} $$
-    <p>In the above equation, $m(n v_{ix} \Delta t \Delta S)$ is the mass of the molecules in a cuboid hitting the container wall in time $\Delta t$.</p>
+    $$ p = \frac{\Delta F}{\Delta S} = \frac{\Sigma I_i}{\Delta S \Delta t} = \frac{\frac{1}{2}\Sigma (m \cdot n_i \cdot v_{ix} \Delta t \cdot \Delta S) \cdot 2v_{ix}}{\Delta S \cdot \Delta t} $$
+    <p>In the above equation, $m(n_i v_{ix} \Delta t \Delta S)$ is the mass of the molecules in a cuboid hitting the container wall in time $\Delta t$.</p>
     <p>$\frac{1}{2}$ represents that the probability of $v_{ix}$ in the $\pm x$ directions are both $\frac{1}{2}$. Since we only study the case of molecules hitting the right wall, we only take $\frac{1}{2}$.</p>
     $$ \therefore p = n m \frac{\Sigma v_{ix}^2 \cdot n_i}{n} $$
     $$ \because \overline{v_x^2} = \frac{\Sigma v_{ix}^2 n_i}{n} = \frac{1}{3}\overline{v^2} $$
@@ -81,10 +81,10 @@
     <p><strong>① Thermodynamic processes:</strong> The process of the system state changing with time (state variables: $P, T, V$).</p>
     $$ \begin{cases} \text{Quasi-static: } \text{every intermediate state is approximately an equilibrium state.} \\ \text{Non-quasi-static: } \text{intermediate states cannot be considered equilibrium states (cannot be represented on a P-V diagram).} \end{cases} $$
     <p>1) Work: $dW = F dl = PS dl = P dV$.</p>
-    <p>2) Heat: $dQ = \nu C dT \quad (C: \text{molar heat capacity. For solids } C \text{ is constant. For gases } C \text{ can vary})$.</p>
+    <p>2) Heat: $dQ = \nu C dT \quad (C: \text{molar heat capacity. For solids and liquids } C \text{ is constant. For gases } C \text{ can vary})$.</p>
     <p>3) Internal energy: $dU = \frac{i}{2}\nu R dT$ (Molecular thermal motion: translation, rotation, vibration + potential energy between atoms in molecule).</p>
     <p>$i = t + r + 2s \quad (t: \text{translational degrees of freedom} = 3; r: \text{rotational degrees of freedom} = 2, 1, 0; s: \text{vibrational degrees of freedom} = 3N-6)$.</p>
-    <p>For monoatomic molecules: $U = N \cdot \left(\frac{1}{2}m\overline{v^2}\right) = N \cdot \frac{3}{2}BT = \frac{3}{2}\nu RT$.</p>
+    <p>For monoatomic molecules: $U = N \cdot \left(\frac{1}{2}m\overline{v^2}\right) = N \cdot \frac{3R}{2N_A} T = \frac{3}{2}\nu RT$.</p>
     <p>First Law of Thermodynamics: $U_0 + Q - W = U_t, \quad dQ = dU + dW$.</p>
     <p>(Heat absorbed $Q$ is positive, work done by system on surroundings $W$ is positive).</p>
 
@@ -100,9 +100,12 @@
 
     <p><strong>4) Adiabatic process:</strong> $PV^\gamma = P_0 V_0^\gamma$.</p>
     <p>From $P dV + V dP = \nu R dT$ and $\nu C_V dT + P dV = dU + dW = 0$, we get:</p>
-    $$ \frac{C_V}{R} (P dV + V dP) + P dV = 0 \implies \frac{R+C_V}{C_V} \frac{dV}{V} = -\frac{dP}{P}. $$
+    $$ \frac{C_V}{R} (P dV + V dP) + P dV = 0 \implies C_P \frac{dV}{V} = -C_V \frac{dP}{P}. $$
     <p>Integrating gives $\ln\frac{V}{V_0} = -\frac{C_V}{C_P} \ln\frac{P}{P_0} \dots \implies PV^{\frac{C_P}{C_V}} = P_0 V_0^{\frac{C_P}{C_V}} \implies PV^\gamma = P_0 V_0^\gamma$.</p>
-    $$ \begin{cases} \text{Work done by system: } W = \int_{V_1}^{V_2} P dV = \int_{V_1}^{V_2} \frac{P_0 V_0^\gamma}{V^\gamma} dV = \left. P_0 V_0^\gamma \frac{1}{1-\gamma} V^{1-\gamma} \right|_{V_1}^{V_2} \\ \quad = -\frac{C_V}{R} P_0 V_0^\gamma (V_2^{-\frac{R}{C_V}} - V_1^{-\frac{R}{C_V}}) = \dots \\ \quad = \frac{C_V}{R} (P_1 V_1 - P_2 V_2) = \frac{C_V}{R} (\nu R T_1 - \nu R T_2) = \nu C_V (T_1 - T_2). \\ \text{Internal energy change: } \Delta U = \nu C_V (T_2 - T_1) = \nu C_V \Delta T. \\ \text{Heat absorbed: } Q = 0. \end{cases} $$
+    $$ \begin{cases} \text{Work done by system: } W = \int_{V_1}^{V_2} P dV = \int_{V_1}^{V_2} \frac{P_0 V_0^\gamma}{V^\gamma} dV = \left. P_0 V_0^\gamma \frac{1}{1-\gamma} V^{1-\gamma} \right|_{V_1}^{V_2} \\ \quad = -\frac{C_V}{R} P_0 V_0^\gamma \left(V_2^{-\frac{R}{C_V}} - V_1^{-\frac{R}{C_V}}\right) \\
+\quad = \begin{cases} \frac{C_V}{R} P_1 V_1^\gamma \left(V_1^{-\frac{R}{C_V}} - V_2^{-\frac{R}{C_V}}\right) = \frac{C_V}{R} P_1 V_1 \left[1 - \left(\frac{V_1}{V_2}\right)^{\frac{R}{C_V}}\right] \\ \frac{C_V}{R} P_2 V_2^\gamma \left(V_1^{-\frac{R}{C_V}} - V_2^{-\frac{R}{C_V}}\right) = \frac{C_V}{R} P_2 V_2 \left[\left(\frac{V_2}{V_1}\right)^{\frac{R}{C_V}} - 1\right] \end{cases} \\
+\therefore P_1 V_1 \left[1 - \left(\frac{V_1}{V_2}\right)^{\frac{R}{C_V}}\right] = P_2 V_2 \left[\left(\frac{V_2}{V_1}\right)^{\frac{R}{C_V}} - 1\right], \text{ giving } \left(\frac{V_2}{V_1}\right)^{\frac{R}{C_V}} = \frac{P_1 V_1}{P_2 V_2} \\
+\therefore W = \frac{C_V}{R} P_1 V_1 \left(1 - \frac{P_2 V_2}{P_1 V_1}\right) = \frac{C_V}{R} (P_1 V_1 - P_2 V_2) = \frac{C_V}{R}(\nu R T_1 - \nu R T_2) = \nu C_V (T_1 - T_2). \\ \text{Internal energy change: } \Delta U = \nu C_V (T_2 - T_1) = \nu C_V \Delta T. \\ \text{Heat absorbed: } Q = 0. \end{cases} $$
 
     <p><strong>5) Carnot cycle of ideal gas:</strong></p>
     <img src="images/ch04_carnot_cycle.png" alt="Carnot Cycle" style="max-width: 40%; display: block; margin: 1em auto;">
@@ -137,9 +140,9 @@
     $$ F = \sigma L \quad (\text{Direction: normal to the drawn line, tangent to the liquid surface}) $$
     <p><strong>Property:</strong> For a non-planar liquid surface, surface tension will cause a pressure difference between inside and outside. As shown in the figure:</p>
     <img src="images/ch04_surface_tension.png" alt="Surface Tension on Curved Surface" style="max-width: 50%; display: block; margin: 1em auto;">
-    <p>Let $\widehat{AB} = \widehat{EF} = \widehat{HG} = \Delta l_1$, $\widehat{A_1B_1} = \widehat{HE} = \widehat{GF} = \Delta l_2$.</p>
+    <p>Let $\widehat{A_1B_1} = \widehat{EF} = \widehat{HG} = \Delta l_2$, $\widehat{A_2B_2} = \widehat{HE} = \widehat{GF} = \Delta l_1$.</p>
     <p>Because the horizontal components of $\Delta f_1$ and $\Delta f_2$ cancel each other,</p>
-    $$ \therefore \text{The combined effect of } \Delta f_1 \text{ and } \Delta f_2 \text{ is } (\Delta f_1 + \Delta f_2)\Delta\varphi = 2\sigma \Delta l_2 \Delta\varphi = 2\sigma \Delta l_2 \cdot \frac{A_1B_1}{2R_1} = \frac{\sigma}{R_1} \Delta l_1 \Delta l_2 = \frac{\sigma}{R_1} \Delta S. $$
+    $$ \therefore \text{The combined effect of } \Delta f_1 \text{ and } \Delta f_2 \text{ is } (\Delta f_1 + \Delta f_2)\Delta\varphi = 2\sigma \Delta l_1 \Delta\varphi = 2\sigma \Delta l_1 \cdot \frac{A_1B_1}{2R_1} = \frac{\sigma}{R_1} \Delta l_1 \Delta l_2 = \frac{\sigma}{R_1} \Delta S. $$
     <p>Similarly, for $\widehat{A_2B_2}$ there is a combined force $\frac{\sigma}{R_2}\Delta S$.</p>
     $$ \therefore \Delta f_{\text{total}} = \sigma\left(\frac{1}{R_1} + \frac{1}{R_2}\right)\Delta S $$
     <p>$\therefore$ The pressure difference caused by the curved surface is $p = \frac{\Delta f_{\text{total}}}{\Delta S} = \sigma\left(\frac{1}{R_1} + \frac{1}{R_2}\right)$.</p>

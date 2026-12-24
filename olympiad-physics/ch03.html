@@ -76,14 +76,14 @@
     <h3>1. Theoretical Foundation</h3>
     $$ E = h\nu, \quad P = \frac{h\nu}{c} = \frac{h}{\lambda} $$
     $$ \because E^2 = P^2 c^2 + m_0^2 c^4 \text{, and } m_0 = 0 \quad \therefore P = \frac{E}{c} $$
-    $$ \because m = \frac{m_0}{\sqrt{1-v^2/c^2}} = \sqrt{\frac{E^2-P^2c^2}{c^4}}{\frac{c^2-v^2}{c^2}} = \frac{\sqrt{E^2-P^2c^2}}{c\sqrt{c^2-v^2}} = \frac{\sqrt{h^2\nu^2-P^2c^2}}{c\sqrt{c^2-v^2}} $$
+    $$ \because m = \frac{m_0}{\sqrt{1-v^2/c^2}} = \sqrt{\frac{\frac{E^2-P^2c^2}{c^4}}{\frac{c^2-v^2}{c^2}}} = \frac{\sqrt{E^2-P^2c^2}}{c\sqrt{c^2-v^2}} = \frac{\sqrt{h^2\nu^2-P^2c^2}}{c\sqrt{c^2-v^2}} $$
     $$ = \sqrt{\frac{\frac{h^2c^2}{\lambda^2}-m^2c^4}{c^2(c^2-v^2)}} = \sqrt{\frac{\frac{h^2}{\lambda^2}-m^2c^2}{c^2-v^2}} $$
     $$ \therefore m^2(c^2-v^2) = \frac{h^2}{\lambda^2} - m^2c^2 \quad \therefore m^2(2c^2-v^2) = \frac{h^2}{\lambda^2} $$
     $$ \because v = c, \quad \therefore m = \frac{h}{c\lambda} = \frac{h\nu}{c^2} \quad \text{This is the dynamic mass of the photon.} $$
 
     <h3>2. Light Pressure</h3>
     <p>Momentum of a group of photons $P = \frac{Nh\nu}{c} = \frac{\Phi}{c}$</p>
-    <p>If the reflection coefficient of the wall is $\rho$, then $\Delta I_1 = P\frac{\Phi}{c} - (-P\frac{\Phi}{c}) = 2\rho\frac{\Phi}{c}$.</p>
+    <p>If the reflection coefficient of the wall is $\rho$, then $\Delta I_1 = \rho\frac{\Phi}{c} - (-\rho\frac{\Phi}{c}) = 2\rho\frac{\Phi}{c}$.</p>
     <p>The remaining $(1-\rho)N$ photons are absorbed by the wall, then $\Delta I_2 = (1-\rho)\frac{\Phi}{c}$.</p>
     $$ \therefore \text{Light Pressure } = \Delta I_1 + \Delta I_2 = (1+\rho)\frac{\Phi}{c} $$
 
@@ -150,7 +150,7 @@
     <p>Sign Convention: Object is in front of the mirror (the side that can reflect light), $u > 0$; object is behind the mirror, $u < 0$.</p>
     <p>Real image, $v > 0$; Virtual image, $v < 0$ (Do not add signs when calculating, determine the sign after solving).</p>
     <p>Concave mirror $f > 0$; Convex mirror $f < 0$.</p>
-    <p>Magnification: Magnification of an upright image</p>
+    <p>Magnification: taking the height of an inverted image as negative</p>
     $$ K = \frac{y'}{y} = \frac{v-R}{u-R} = \frac{v - \frac{2uv}{u+v}}{u - \frac{2uv}{u+v}} = \frac{v^2-uv}{u^2-uv} = -\frac{v}{u} $$
     $$ \text{i.e. } K = -\frac{v}{u} $$
 
@@ -158,12 +158,12 @@
     <p><strong>① Single Spherical Surface Refraction</strong></p>
     <img src="images/ch03_single_spherical_refraction.png" alt="Single Spherical Surface Refraction" style="max-width: 60%; display: block; margin: 1em auto;">
     <p>According to Fermat's principle, the optical path of ray $QMQ'$ is equal to that of $QAHCQ'$.</p>
-    $$ \therefore QU \cdot n + MQ \cdot n' = QA \cdot n + AQ' \cdot n' $$
+    $$ \therefore QM \cdot n + MQ' \cdot n' = QA \cdot n + AQ' \cdot n' $$
     $$ \because QH \approx QP, \quad Q'H \approx Q'O $$
     $$ \therefore QP \cdot n + PM \cdot n + MO \cdot n' = QA \cdot n + AH \cdot n' = (QH-AH)n + AH \cdot n' $$
     $$ \therefore PM \cdot n + MO \cdot n' = AH(n'-n) \quad (1) $$
     <p>According to the paraxial approximation formula in geometry, for the paraxial ray $QMQ'$:</p>
-    $$ PM \approx \frac{h^2}{2u}, \quad MO \approx \frac{h^2}{2v} \quad (2) $$
+    $$ PM \approx \frac{h^2}{2s}, \quad MO \approx \frac{h^2}{2s'} \quad (2) $$
     <p>And from the intersecting chords theorem $AH(2R-AH) = h^2 \approx AH \cdot 2R$</p>
     $$ \therefore AH = \frac{h^2}{2R} \quad (3) $$
     <p>Substituting (2) and (3) into (1) gives $\frac{h^2}{2u} n + \frac{h^2}{2v} n' = \frac{h^2}{2R}(n'-n)$</p>
@@ -177,8 +177,8 @@
     <p><strong>② Thin Lens Imaging</strong></p>
     <img src="images/ch03_thin_lens.png" alt="Thin Lens Imaging" style="max-width: 60%; display: block; margin: 1em auto;">
     <p>For the left spherical surface: $\frac{n_1}{u} + \frac{n}{v_1} = \frac{n-n_1}{R_1}$</p>
-    <p>For the right spherical surface: $-\frac{n}{v_1} + \frac{n_2}{v} = \frac{n_2-n}{R_2}$</p>
-    $$ \therefore \frac{n_1}{u} + \frac{n_2}{v} = (n-1)\left(\frac{1}{R_1} + \frac{1}{R_2}\right) \quad (\text{Special case: } n_1 = n_2 = 1, f = \frac{1}{(n-1)(\frac{1}{R_1}+\frac{1}{R_2})}) $$
+    <p>For the right spherical surface: $-\frac{n}{v_1} + \frac{n_2}{v} = \frac{n_2-n}{-R_2}$</p>
+    $$ \text{Simple case } (n_1 = n_2 = 1): \quad \frac{1}{u} + \frac{1}{v} = (n-1)\left(\frac{1}{R_1} + \frac{1}{R_2}\right), \qquad f = \frac{1}{(n-1)\left(\frac{1}{R_1}+\frac{1}{R_2}\right)} $$
     <p>For the general case: $\frac{n_1}{u} + \frac{n_2}{v} = \frac{n-n_1}{R_1} - \frac{n_2-n}{-R_2}$</p>
     $$ \therefore \frac{n_1}{u} + \frac{n_2}{v} = \frac{n-n_1}{R_1} + \frac{n-n_2}{R_2} $$
     <p>When $\frac{n-n_1}{R_1} + \frac{n-n_2}{R_2} > 0$, it is a converging lens, conversely a diverging lens.</p>
@@ -194,7 +194,7 @@
     <img src="images/ch03_paraxial_proof.png" alt="Paraxial Rays Proof" style="max-width: 50%; display: block; margin: 1em auto;">
     $$ \Delta(PAA'P') - \Delta(POO'P') = (PA + n \cdot AA' + A'P') - (PO + n \cdot OO' + O'P') $$
     $$ = (PE + EA + n \cdot AA' + A'F + FP') - [PM - OM + n(OM + MN + NO) + NP' - NO'] $$
-    <p>$\because P'A' \approx MN = b, \quad PE \approx PM, \quad P'F \approx P'N$</p>
+    <p>$\because AA' \approx MN = b, \quad PE \approx PM, \quad P'F \approx P'N$</p>
     $$ \text{Original expression } = EA + A'F + OM + NO' - n \cdot OM - n \cdot NO' $$
     $$ \approx \frac{h^2}{2 \cdot PA} + \frac{h^2}{2 \cdot P'A'} + \frac{h^2}{2r_1} + \frac{h^2}{2r_2} - n\frac{h^2}{2r_1} - n\frac{h^2}{2r_2} $$
     $$ = \frac{h^2}{2} \left[ \frac{1}{u} + \frac{1}{v} + (1-n)\left(\frac{1}{r_1} + \frac{1}{r_2}\right) \right] = \frac{h^2}{2} \left( \frac{1}{u} + \frac{1}{v} - \frac{1}{f} \right) = 0 $$
@@ -214,7 +214,7 @@
 
     <h2>Special Topic: Silvered Lenses</h2>
 
-    <h3>1. Plano-Convex Thin Lens (Radius $R$, Refractive Index $n$)</h3>
+    <h3>1. Convex-Plano Thin Lens, Plane Face Silvered (Radius $R$, Refractive Index $n$)</h3>
     <img src="images/ch03_silvered_plano_convex.png" alt="Silvered Plano-Convex" style="max-width: 60%; display: block; margin: 1em auto;">
     <p>(The diagram shows the plane surface silvered, and the ray enters from the convex surface).</p>
     $$ \frac{1}{u} + \frac{n}{v_1} = \frac{n-1}{R}, \text{ after reflection } u' = -v_1 \implies -\frac{n}{v_1} + \frac{1}{v} = \frac{1-n}{-R} \text{ (positive direction reversed)} $$
@@ -223,7 +223,7 @@
     <p>Focal length: When parallel light enters:</p>
     $$ \begin{cases} \frac{1}{\infty} + \frac{n}{v_1} = \frac{n-1}{R} \\ -\frac{n}{v_1} + \frac{1}{f} = \frac{1-n}{-R} \end{cases} \implies f = \frac{R}{2(n-1)} $$
 
-    <h3>2. Plano-Concave Thin Lens (Radius $R$, Refractive Index $n$)</h3>
+    <h3>2. Concave-Plano Thin Lens, Plane Face Silvered (Radius $R$, Refractive Index $n$)</h3>
     <img src="images/ch03_silvered_plano_concave.png" alt="Silvered Plano-Concave" style="max-width: 60%; display: block; margin: 1em auto;">
     $$ \frac{1}{u} + \frac{n}{v_1} = \frac{n-1}{-R}, \text{ after reflection } u' = -v_1 \implies -\frac{n}{v_1} + \frac{1}{v} = \frac{1-n}{R} \text{ (positive direction reversed)} $$
     $$ \text{Solving yields } v = \frac{1}{-\frac{1}{u} - \frac{2(n-1)}{R}} $$
@@ -235,7 +235,7 @@
     <img src="images/ch03_silvered_4.png" alt="Silvered Curved Plano-Convex" style="max-width: 60%; display: block; margin: 1em auto;">
     $$ \because \frac{v_1}{u} \approx \frac{v_1/n}{u/1} = n \implies u' = nu $$
     $$ \text{Or: } \frac{1}{u} + \frac{n}{v_1} = \frac{n-1}{\infty} = 0 \implies v_1 = -nu, \quad \therefore u' = -v_1 = nu $$
-    $$ \because \frac{n}{u'} + \frac{n}{v''} = -\frac{2n}{-R} \implies \frac{1}{v''} = -\frac{2}{R} - \frac{1}{u'} $$
+    $$ \because \frac{n}{u'} + \frac{n}{v''} = -\frac{2n}{R} \implies \frac{1}{v''} = -\frac{2}{R} - \frac{1}{u'} $$
     $$ \because v = \frac{v''}{n} = \frac{1}{n} \left( -\frac{2}{R} - \frac{1}{nu} \right)^{-1} $$
     $$ \text{Focal length: } \frac{1}{f} \approx n\left(-\frac{2}{R}\right) \implies f = -\frac{R}{2n} $$
     $$ \text{Magnification: } K = -\frac{v''}{u'} = \frac{nv}{nu} \dots \implies K = -\frac{v}{u} $$
@@ -284,7 +284,7 @@
     <h3>1. Interference of Light: Same frequency, same direction of vibration, fixed phase difference.</h3>
     <p><strong>① Young's Double Slit Interference</strong></p>
     <img src="images/ch03_youngs_double_slit.png" alt="Young's Double Slit" style="max-width: 60%; display: block; margin: 1em auto;">
-    <p>For point P, $\varphi_1 = A_1 \cos(\omega t - \frac{r_1}{v}) + \varphi_{01}, \quad \varphi_2 = A_2 \cos(\omega t - \frac{r_2}{v}) + \varphi_{02}$</p>
+    <p>For point P, $\varphi_1 = A_1 \cos\left(\omega t - \frac{r_1}{v} + \varphi_{01}\right), \quad \varphi_2 = A_2 \cos\left(\omega t - \frac{r_2}{v} + \varphi_{02}\right)$</p>
     $$ \therefore \Delta\varphi = \omega \frac{r_2-r_1}{v} + \varphi_{01} - \varphi_{02} $$
     $$ \because \varphi_{01} = \varphi_{02} \quad \therefore \Delta\varphi = \frac{\omega}{v}(r_2-r_1) = \frac{2\pi}{\lambda}(r_2-r_1) = \frac{2\pi}{\lambda}\delta $$
     $$ \therefore \delta = \frac{\Delta\varphi}{2\pi}\lambda $$
@@ -320,7 +320,7 @@
     $$ \therefore \begin{cases} 2h - \frac{\lambda}{2} = 2k \cdot \frac{\lambda}{2}, \text{ i.e. } h = (2k+1)\frac{\lambda}{4}, \text{ constructive interference.} \\ \quad \text{At this time } r^2 = h(2R-h) \approx 2Rh, \quad r = \sqrt{2R(2k+1)\frac{\lambda}{4}} \\ 2h - \frac{\lambda}{2} = (2k-1)\frac{\lambda}{2}, \text{ i.e. } h = (2k)\frac{\lambda}{4}, \text{ destructive interference.} \\ \quad \text{At this time } r = \sqrt{2R \cdot 2k \frac{\lambda}{4}} = \sqrt{Rk\lambda} \end{cases} $$
 
     <p><strong>④ Thin Film Interference</strong></p>
-    <p>1) Equal Inclination Interference (Parallel light obliquely incident on a glass plate with parallel faces)</p>
+    <p>1) Equal Inclination Interference (Non-parallel light obliquely incident on a plane-parallel glass plate)</p>
     <img src="images/ch03_equal_inclination.png" alt="Equal Inclination Interference" style="max-width: 60%; display: block; margin: 1em auto;">
     $$ \delta = n \cdot \frac{2h}{\cos\theta_2} - 2h\tan\theta_2\sin\theta_1 - \frac{\lambda}{2} \quad \text{(Light reflecting on the upper surface undergoes half-wave loss)} $$
     $$ \because \sin\theta_1 = n\sin\theta_2 $$
@@ -342,15 +342,15 @@
     $$ B_{s1} = B_{s1}' - B_{s2}, \quad B_{p1}\cos\alpha = -B_{p1}'\cos\alpha + B_{p2}\cos\beta \quad (2) $$
     $$ \text{Also } \because B_{s1} = \sqrt{\epsilon_1\mu_1} E_{p1}, \quad B_{s1}' = \sqrt{\epsilon_1\mu_1} E_{p1}', \quad B_{s2} = \sqrt{\epsilon_2\mu_2} E_{p2}. \quad \text{For light waves, } \mu_1 = \mu_2 = \mu_0. $$
     $$ \therefore \sqrt{\epsilon_1} E_{p1} = \sqrt{\epsilon_1} E_{p1}' - \sqrt{\epsilon_2} E_{p2} \implies n_1 E_{p1} = n_1 E_{p1}' - n_2 E_{p2} $$
-    $$ \text{Also } \because n_1 \sin\alpha = n_2 \sin\beta \quad \therefore E_{p1} = E_{p1}' - \frac{\sin\beta}{\sin\alpha} E_{p2} \quad (3) $$
+    $$ \text{Also } \because n_1 \sin\alpha = n_2 \sin\beta \quad \therefore E_{p1} = E_{p1}' - \frac{\sin\alpha}{\sin\beta} E_{p2} \quad (3) $$
     <p>Combining (1) and (3) yields $E_{p1}\cos\alpha = -\cos\alpha\left(E_{p1} + \frac{\sin\beta}{\sin\alpha} E_{p2}\right) - E_{p2}\cos\beta$</p>
     $$ \therefore \frac{E_{p2}}{E_{p1}} = -\frac{2\cos\alpha \sin\beta}{\sin\alpha\cos\alpha + \sin\beta\cos\beta} = -\frac{2\cos\alpha \sin\beta}{\frac{1}{2}(\sin 2\alpha + \sin 2\beta)} = -\frac{2\cos\alpha \sin\beta}{\sin(\alpha+\beta)\cos(\alpha-\beta)} $$
     <p>Similarly, $E_{p1}\cos\alpha = -E_{p1}'\cos\alpha - \frac{\sin\alpha}{\sin\beta}(E_{p1} - E_{p1}')\cos\beta$</p>
-    $$ \therefore \frac{E_{p1}'}{E_{p1}} = \frac{\sin\alpha\cos\beta - \cos\alpha\sin\beta}{\sin\alpha\cos\beta + \cos\alpha\sin\beta} = \frac{\tan(\alpha-\beta)}{\tan(\alpha+\beta)} $$
+    $$ \therefore \frac{E_{p1}'}{E_{p1}} = \frac{\sin\alpha\cos\alpha - \sin\beta\cos\beta}{\sin\alpha\cos\alpha + \sin\beta\cos\beta} = \frac{\tan(\alpha-\beta)}{\tan(\alpha+\beta)} $$
     <p>Also it can be proven:</p>
     $$ \frac{E_{s1}'}{E_{s1}} = -\frac{\sin(\alpha-\beta)}{\sin(\alpha+\beta)} $$
     $$ \frac{E_{s2}}{E_{s1}} = \frac{2\sin\beta\cos\alpha}{\sin(\alpha+\beta)} $$
-    <p>This explains the half-wave loss when light reflecting from an optically denser medium.</p>
+    <p>This explains the half-wave loss on reflection when light travels from an optically rarer medium toward a denser one.</p>
 
     <h3>2. Diffraction of Light</h3>
     <p>According to Huygens' principle, every point on the wavefront of light emitted by a source becomes a wavelet source emitting spherical wavelets. For the localized wavefront, these wavelets are coherent, and the amplitude vector of the light wave at a certain point in front of the wavefront is the superposition of the amplitude vectors of these wavelets at that point.</p>
@@ -362,7 +362,7 @@
     <p><strong>① Fraunhofer Single Slit Diffraction</strong></p>
     <img src="images/ch03_fraunhofer_single_slit.png" alt="Fraunhofer Single Slit Diffraction" style="max-width: 60%; display: block; margin: 1em auto;">
     <p>Intensity at point P: $I = I_0 \left(\frac{\sin\beta}{\beta}\right)^2, \quad \beta = \frac{\pi a}{\lambda}\sin\theta \implies \sin\theta = \frac{\beta}{\pi}\frac{\lambda}{a}$. (Can be derived using Fresnel zones)</p>
-    $$ \begin{cases} \text{Dark fringes: } \sin\beta = 0, \text{ taking } \beta = \pm\pi, \pm 2\pi \dots \\ \quad \text{Yields } \sin\theta = 0 \text{ (central maximum)}, \quad \sin\theta = \pm 1.43\frac{\lambda}{a}, \pm 2.46\frac{\lambda}{a}, \pm 3.47\frac{\lambda}{a} \dots \\ \text{Bright fringes: } \beta = \pm n\pi, \text{ giving } I = 0 \\ \quad \text{Yields } \sin\theta = \pm n\frac{\lambda}{a} \end{cases} $$
+    $$ \begin{cases} \text{Bright fringes: } \frac{d}{d\beta}\left(\frac{\sin\beta}{\beta}\right)^2 = 0, \text{ i.e. } \tan\beta = \beta \\ \quad \text{Yields } \sin\theta = 0 \text{ (central maximum)}, \quad \sin\theta = \pm 1.43\frac{\lambda}{a}, \pm 2.46\frac{\lambda}{a}, \pm 3.47\frac{\lambda}{a} \dots \\ \text{Dark fringes: } \beta = \pm n\pi, \text{ giving } I = 0 \\ \quad \text{Yields } \sin\theta = \pm n\frac{\lambda}{a} \end{cases} $$
     <p>Define central bright fringe width as the distance between the centers of the two adjacent first-order dark fringes. Then $\Delta x \approx 2f \cdot \theta \approx 2f \cdot \frac{\lambda}{a}$ (when $n=1$).</p>
 
     <p><strong>② Diffraction Grating</strong></p>
@@ -416,7 +416,7 @@
     $$ \therefore E = \frac{p^2}{2m} - \frac{ke^2}{r} = \frac{1}{2m}\frac{n^2\hbar^2}{r^2} - \frac{ke^2}{r} = \frac{n^2\hbar^2}{2m}\left(\frac{1}{r^2} - \frac{2mke^2}{n^2\hbar^2}\frac{1}{r} + \frac{m^2 k^2 e^4}{n^4\hbar^4}\right) - \frac{mk^2 e^4}{2n^2\hbar^2} \ge -\frac{k^2 me^4}{2n^2\hbar^2}. $$
 
     <p>4) Matter wave condition: $2\pi r = n\lambda$.</p>
-    $$ \therefore r = \frac{n\lambda}{2\pi} = \frac{n\hbar}{p} \implies pr = \frac{n\hbar}{2\pi} \times 2\pi = n\hbar. $$
+    $$ \therefore r = \frac{n\lambda}{2\pi} = \frac{n\hbar}{p} \implies pr = \frac{nh}{2\pi} = n\hbar. $$
     <p>(Matter wave: de Broglie wave $E = mc^2 = h\nu, p = \frac{h\nu}{c} = \frac{h}{\lambda} = mv$).</p>
     <img src="images/ch03_matter_wave.png" alt="Matter Wave Standing Wave" style="max-width: 40%; display: block; margin: 1em auto;">
 
@@ -503,7 +503,34 @@
     $$ \therefore \Delta N_{\text{opt}} = \left(\frac{1}{\lambda_0} - \frac{1}{\lambda}\right) \cdot \frac{a}{\cos\theta} = \frac{2m^2 g a^2 \lambda_0 \tan\theta \sin\varphi}{h^2} $$
     <hr style="margin: 2em 0;">
 
-    <h3>Special Topic: Methods for Determining the Speed of Light in the Laboratory</h3>
+<h3>Special Topic: The Michelson-Morley Experiment</h3>
+
+<p><strong>1. Optical path and principle of interference:</strong></p>
+<img src="images/topic_michelson_morley_paths.png" alt="Michelson interferometer light paths" style="max-width: 60%; display: block; margin: 1em auto;">
+<p>In the absence of an &ldquo;ether wind&rdquo;, the two coherent beams produce equal-thickness interference fringes arising from the plate $G$.</p>
+
+<p><strong>2. The null result:</strong></p>
+<img src="images/topic_michelson_morley_null.png" alt="Michelson-Morley experiment: arms displaced by the ether wind" style="max-width: 60%; display: block; margin: 1em auto;">
+<p>If an &ldquo;ether wind&rdquo; existed, the light in arms $GM_1$ and $GM_2$ would take different round-trip times, producing an extra path difference and hence a shift of the interference fringes.</p>
+
+<p>The time for light to travel back and forth once along the arm $GM_2$, which is parallel to $\vec{v}$:</p>
+$$ t_1 = \frac{L}{c-v} + \frac{L}{c+v} = \frac{L[(c+v)+(c-v)]}{c^2-v^2} = \frac{2L}{c}\cdot\frac{1}{1-v^2/c^2} \approx \frac{2L}{c}\left(1+\frac{v^2}{c^2}\right) $$
+
+<p>Along the arm $GM_1$, which is perpendicular to $\vec{v}$, the actual path travelled is $GM_1'G'$. Letting $t_2$ be the time taken from $G$ to $G'$:</p>
+$$ \left(c\cdot\frac{t_2}{2}\right)^2 = L^2 + \left(v\cdot\frac{t_2}{2}\right)^2 $$
+$$ \therefore t_2 = \frac{2L}{c}\cdot\frac{1}{\sqrt{1-v^2/c^2}} \approx \frac{2L}{c}\left(1+\frac{v^2}{2c^2}\right) $$
+
+<p>From the expressions for $t_1$ and $t_2$, the additional path difference is</p>
+$$ \delta' = c(t_1 - t_2) = L\cdot\frac{v^2}{c^2} $$
+
+<p>If the whole apparatus is rotated through $90^\circ$, the change in optical path difference is twice the above, namely $\frac{2Lv^2}{c^2}$. The total number of fringes through which the pattern shifts is therefore</p>
+$$ x = \frac{2Lv^2}{c^2}\Big/\lambda $$
+
+<p>Experiment gives $x = 0$: there is no &ldquo;ether wind&rdquo;.</p>
+
+<hr style="margin: 2em 0;">
+
+<h3>Special Topic: Methods for Determining the Speed of Light in the Laboratory</h3>
 
     <h4>1. Rotating Toothed Wheel Method (1849, Fizeau)</h4>
     <div style="text-align: center; margin: 1em 0;">
@@ -522,8 +549,8 @@
     <div style="text-align: center; margin: 1em 0;">
         <img src="images/topic_foucault_mirror.png" alt="Foucault's rotating mirror apparatus" style="max-width: 80%; display: block; margin: 1em auto;">
     </div>
-    <p>Let the angle the mirror $M_1$ rotated in time $\Delta t$ be $\Delta\alpha$; the reflected light will rotate by $2\Delta\alpha$. Therefore, the displacement of the image is $\Delta s = 2\Delta\alpha \cdot l$ (where $l$ is the distance from the lens $L$ to $S$ or $S'$).</p>
-    <p>Also, the light has traveled back and forth once between $M_2$ and $M_1$, so $\Delta t = \frac{2l_0}{c}$ (where $l_0$ is the distance between $M_2$ and $M_1$).</p>
+    <p>Let the angle the mirror $M_2$ rotated in time $\Delta t$ be $\Delta\alpha$; the reflected light will rotate by $2\Delta\alpha$. Therefore, the displacement of the image is $\Delta s = 2\Delta\alpha \cdot l$ (where $l$ is the distance from the lens $L$ to $S$ or $S'$).</p>
+    <p>Also, the light has traveled back and forth once between $M_2$ and $M_3$, so $\Delta t = \frac{2l_0}{c}$ (where $l_0$ is the distance between $M_2$ and $M_3$).</p>
     $$ \text{And } \because \Delta\alpha = \omega \Delta t $$
     $$ \therefore \Delta s = 2\Delta\alpha \cdot l = 2\omega l \Delta t = \frac{4\omega l l_0}{c} $$
     $$ \therefore c = \frac{4\omega l l_0}{\Delta s} $$
