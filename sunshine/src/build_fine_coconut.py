@@ -154,12 +154,17 @@ def encode_plane(plane):
     return bytes(out)
 
 
-def refine_wqn_30s(start_25, land_25):
+def refine_wqn_30s(start_25, land_25, probes=None):
     """Warmest-quarter night minimum on the 30 arc-sec grid, banded.
 
     Returns (viable_count, land_count) summed into 2.5 arc-min cells, so the
     caller never holds a 933M-cell plane. The quarter index comes from the
     2.5 arc-min tavg and is repeated into each 30s cell.
+
+    probes maps a name to (lat, lon); each is sampled at its own 30 arc-sec
+    cell as the band holding it goes past. A site is a point, so its verdict
+    belongs at point resolution -- the surrounding cell's pass fraction
+    answers a different question and, for a valley town, a colder one.
     """
     import rasterio
     H30, W30 = H*SUB30, W*SUB30
@@ -202,6 +207,10 @@ def refine_wqn_30s(start_25, land_25):
     print(f"  extracted 12 months, {sum(os.path.getsize(t) for t in tifs)/1e9:.1f} GB",
           flush=True)
 
+    probe_rc = {}
+    for nm, (la, lo) in (probes or {}).items():
+        probe_rc[nm] = (int((90.0-la)*60*60/30), int((lo+180.0)*60*60/30))
+    probe_out = {}
     srcs = [rasterio.open(t) for t in tifs]
     assert srcs[0].height == H30 and srcs[0].width == W30, (srcs[0].shape, (H30, W30))
     vcount = np.zeros((H, W), dtype=np.int16)
@@ -235,7 +244,13 @@ def refine_wqn_30s(start_25, land_25):
         Sb = np.minimum.reduce([
             era[0]-THRESHOLDS["L1"], era[1]-floor, era[2]-THRESHOLDS["L3"],
             np.where(ln, wqn-THRESHOLDS["WQN"], NO_CONSTRAINT)])
-        del era, floor, wqn
+        wqn_keep = wqn
+        del era, floor
+        for nm, (pr, pc) in probe_rc.items():
+            if r0 <= pr < r0+nr and 0 <= pc < W30:
+                probe_out[nm] = {"wqn30": round(float(wqn_keep[pr-r0, pc]), 1),
+                                 "S30": round(float(Sb[pr-r0, pc]), 2),
+                                 "land": bool(ln[pr-r0, pc])}
         vb = (Sb >= 0) & ln
         del Sb
         rows25 = nr//SUB30
@@ -243,13 +258,13 @@ def refine_wqn_30s(start_25, land_25):
             vb.reshape(rows25, SUB30, W, SUB30).sum(axis=(1, 3)).astype(np.int16)
         lcount[r0//SUB30:r0//SUB30+rows25] += \
             ln.reshape(rows25, SUB30, W, SUB30).sum(axis=(1, 3)).astype(np.int16)
-        del vb, ln
+        del vb, ln, wqn, wqn_keep
         print(f"  band {r0//BAND_ROWS+1}/{-(-H30//BAND_ROWS)} done", flush=True)
     for src in srcs:
         src.close()
     for t in tifs:
         os.remove(t)
-    return vcount, lcount
+    return vcount, lcount, probe_out
 
 
 def main():
@@ -289,12 +304,15 @@ def main():
           f"viable land {int((viable & land).sum()):,}", flush=True)
 
     frac25 = None
+    probe30 = {}
     if not selftest and "--arcsec30" in sys.argv:
         # Decide on the 30 arc-sec grid instead, and carry the answer up as
         # the share of each 2.5 arc-min cell that passes. Medellin's cell
         # already reaches 16.3 at its warmest 2.5 arc-min subcell against a
         # 16.2 floor, so the Aburra valley is only just unresolved here.
-        vcount, lcount = refine_wqn_30s(start_25, land)
+        from check_sites import COCONUT as _CO, NON_COCONUT as _NC
+        probes = {n: (la, lo) for n, la, lo in list(_CO)+list(_NC)+SITES}
+        vcount, lcount, probe30 = refine_wqn_30s(start_25, land, probes)
         frac25 = np.where(lcount > 0, vcount/np.maximum(lcount, 1), 0.0)
         land = lcount > 0
         viable = frac25 >= 0.5
@@ -336,10 +354,20 @@ def main():
     for want, group in ((True, COCONUT), (False, NON_COCONUT)):
         for nm, la, lo in group:
             r = int((90.0-la)*FINE); c = int((lo+180.0)*FINE)
-            got = bool(viable[r, c] and land[r, c])
-            scored[nm] = {"lat": la, "lon": lo, "expected": want, "got": got,
-                          "wqn": round(float(wqn[r, c]), 1),
-                          "S": round(float(S[r, c]), 2)}
+            p = probe30.get(nm)
+            if p is not None:
+                # point verdict at 30 arc-sec; the enclosing cell's pass
+                # fraction is kept alongside it as context, not as the answer
+                got = bool(p["S30"] >= 0 and p["land"])
+                scored[nm] = {"lat": la, "lon": lo, "expected": want, "got": got,
+                              "wqn30": p["wqn30"], "S30": p["S30"],
+                              "cell_pass_fraction": round(float(
+                                  frac25[r, c]) if frac25 is not None else 0.0, 2)}
+            else:
+                got = bool(viable[r, c] and land[r, c])
+                scored[nm] = {"lat": la, "lon": lo, "expected": want, "got": got,
+                              "wqn": round(float(wqn[r, c]), 1),
+                              "S": round(float(S[r, c]), 2)}
             if got != want:
                 misses.append(nm)
     n_co = sum(1 for n, _, _ in COCONUT if scored[n]["got"])
