@@ -3846,33 +3846,54 @@
     
   <div class="page" id="comm-page-18">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 18</div>
-  <p>2. Pole Compensation:
-- Auxiliary: DC offset, DC offset compensation, zero adjustment, overcurrent protection.
-- Known: Increasing F in the middle improves electrical performance.
-- Known: Increasing F at high frequencies can cause self-oscillation.
-- Pole compensation can be introduced to make F larger while still avoiding self-oscillation.
-a. Capacitor lag compensation:
-1) At the pole point, add a ground capacitor, left shift fp1.
-If F=1, then need to shift fp1, so 2lg|A| |fp1=fp2=0.
-2) At the pole point, add a capacitor (split pole capacitor).
-BJT: Produces positive zero fp2 >> BW0. No problem.
-MOSFET: Produces positive zero fp2 ~ fp1. Use C/R compensation.
-If F=1, need to achieve unit gain compensation.
-b. Capacitor-resistor lag compensation (pole-zero compensation):
-1) At the pole point, add a ground RC, shift fp1.
-If F=1, then need to shift fp1, so 2lg|A| |fp1=fp3=0.
-2) Same as a.
-c. Lead compensation:
-Near the self-oscillation frequency, introduce a lead capacitor.
-Note: The lead capacitor compensation introduces a positive zero with lag compensation, so it needs to be eliminated.</p>
-  <p>7. Differential Input Stage (Vid, Iin, Iout, R1 small, R2 large, R3 small, R4 large, K1 small):
-- Intermediate stage (A1 large, R1 large, DC offset compensation).
-- Differential characteristics parameters:
-fH: Upper limit frequency fH = BW.
-BW: Bandwidth unit gain BW = A1 * fH when single-ended.
-SR: Conversion rate (speed): SR = dW/dt |max
-Ric: Input resistance of each input terminal when common-emitter dynamic resistance.
-BNP: Differential bandwidth BNP = 2πVom</p>
+    <p><strong>&#9314; Phase compensation.</strong></p>
+    <p>From &#9314; above, raising $F$ improves what the circuit does in the mid-band; from &#9315;, raising $F$ makes self-oscillation at high frequency more likely. Phase compensation is what lets $F$ be raised while the circuit stays well clear of oscillating.</p>
+
+    <p><strong>a. Capacitive lag compensation.</strong></p>
+    <p><strong>1)</strong> Hang a capacitor to ground on the node that produces the dominant pole, which moves $f_{p1}$ to the left. If $F = 1$, $f_{p1}$ must be moved far enough left that</p>
+    <p>$$ \left. 20\lg|A| \right|_{f = f_{p2}} = 0 $$</p>
+    <p><strong>2)</strong> Put a Miller capacitor between the input and the output of the inverting device that produces the dominant pole &mdash; a pole-splitting capacitance.</p>
+    <p>$$ \left\{ \begin{aligned} \text{BJT:} \;\; & \text{a positive zero appears at } f_z \gg BW_G, \text{ which does no harm} \\ \text{MOS:} \;\; & \text{the zero lands near } f_{p1}, \text{ and is dealt with by putting a } C \text{ or an } R \text{ in series} \end{aligned} \right. $$</p>
+    <p>If $F = 1$, unity-gain compensation has to be achieved here too.</p>
+
+    <p><strong>b. Lag compensation with a capacitor and a resistor</strong> (pole&ndash;zero cancellation).</p>
+    <p><strong>1)</strong> Hang a grounded $RC$ on the node that produces the dominant pole: it cancels $f_{p2}$ and moves $f_{p1}$ left. If $F = 1$, $f_{p1}$ must be moved far enough left that</p>
+    <p>$$ \left. 20\lg|A| \right|_{f = f_{p3}} = 0 $$</p>
+    <p><strong>2)</strong> Miller-capacitor compensation, exactly as in <strong>a</strong>.</p>
+
+    <p><strong>c. Lead compensation.</strong> Introduce a phase-lead capacitor near the frequency at which the loop is apt to oscillate.</p>
+    <p><em>Note.</em> The positive zero that Miller-capacitor compensation brings with it carries a phase lag of its own, so it has to be cancelled.</p>
+
+    <h3>VII. The Integrated Operational Amplifier and its Basic Applications</h3>
+    <p><strong>1. What it is made of.</strong></p>
+    <p><strong>Main path:</strong></p>
+    <ul>
+      <li>the differential input stage &mdash; $V_{IO}$, $I_{IO}$ and $I_{IB}$ small, $R_{id}$ small, $R_{ic}$ large, $K_{CMR}$ large;</li>
+      <li>the intermediate stage &mdash; $A_v$ large, $R_i$ large, with level shifting;</li>
+      <li>the output stage &mdash; $P_o$ large, $R_o$ small, a wide dynamic range.</li>
+    </ul>
+    <p style="font-size:0.9rem; color:var(--text-light);">The notebook writes $R_{id}$ <em>small</em> in that first line, between two entries it marks <em>large</em>. A differential input stage is wanted with a large $R_{id}$, so this reads as a slip of the pen; it is left as written here.</p>
+    <p><strong>Auxiliary:</strong> d.c. biasing, level shifting, phase compensation, the null-adjust terminal, over-current protection.</p>
+
+    <p><strong>2. The differential-mode and common-mode transfer characteristics.</strong></p>
+    <p>$$ V_o(V_{id}) = \left\{ \begin{aligned} & A_{vd} V_{id} = A_{vd}(V_P - V_N) && \left( \frac{V_{oL}}{A_{vd}},\; \frac{V_{oH}}{A_{vd}} \right) \\ & V_{oL} && \left( -\infty,\; \frac{V_{oL}}{A_{vd}} \right) \\ & V_{oH} && \left( \frac{V_{oH}}{A_{vd}},\; \infty \right) \end{aligned} \right. $$</p>
+    <p>$$ V_o(V_{ic}) = 0 $$</p>
+
+    <p><strong>3. The parameters.</strong></p>
+    <p><strong>&#9312; Offset parameters.</strong></p>
+    <p>$V_{IO}$, the <em>input offset voltage</em>: the voltage that has to be applied to bring $V_o$ to zero at quiescence. It is a measure of how symmetric the circuit inside the op-amp is and how well its levels are matched.</p>
+    <p>$I_{IB}$, the <em>input bias current</em>:</p>
+    <p>$$ I_{IB} = \frac{I_{BN} + I_{BP}}{2} \qquad \text{at quiescence} $$</p>
+    <p>which reflects the $\beta$ of the input pair and the size of the input resistance.</p>
+    <p>$I_{IO}$, the <em>input offset current</em>:</p>
+    <p>$$ I_{IO} = \left| I_{BP} - I_{BN} \right| \qquad \text{at quiescence} $$</p>
+    <p>which reflects how unequal the $\beta$s of the input pair are.</p>
+    <p><em>Note.</em> One needs $V_{id} \gg V_{IO} + R_S I_{IO}$.</p>
+    <p><strong>&#9313; Differential-mode parameters.</strong> $f_H$, the upper cut-off frequency, with $f_H = BW$; and $BW_G$, the unity-gain bandwidth, with</p>
+    <p>$$ BW_G \approx A_{vd}\, f_H \qquad \text{when there is a single pole} $$</p>
+    <p><strong>&#9314; Common-mode parameters.</strong> $R_{ic}$, the common-mode dynamic resistance looking into each input terminal.</p>
+    <p><strong>&#9315; Large-signal parameters.</strong> $S_R$, the slew rate, and $BW_P$, the full-power bandwidth:</p>
+    <p>$$ S_R = \left. \frac{dV_o}{dt} \right|_{\max}, \qquad BW_P = \frac{S_R}{2\pi V_{om}} $$</p>
   </div>
   <hr />
 
