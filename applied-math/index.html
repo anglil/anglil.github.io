@@ -86,7 +86,7 @@
     </li>
     <li>
       <p><strong>Numerical characteristics of a distribution</strong></p>
-      <p>$[\mu,\sigma] =$ <code>…stat(params)</code>; random numbers $=$ <code>…rnd(params, count)</code><br>
+      <p>$[\mu,\ \sigma^2] =$ <code>…stat(params)</code>; random numbers $=$ <code>…rnd(params, count)</code><br>
       $f(x_0) =$ <code>…pdf(x₀, params)</code>; $F(x_0) =$ <code>…cdf(x₀, params)</code>; $x_0 =$ <code>…inv(F(x₀), params)</code></p>
     </li>
     <li>
@@ -384,7 +384,7 @@
     <li>
       <p><strong>Quadratic programming</strong></p>
       <p>$$\min z = \tfrac{1}{2}x^{T}Hx + c^{T}x$$</p>
-      <p class="brace-note">Diagonal entries are entered into $H$ directly; off-diagonal entries are entered multiplied by $2$.</p>
+      <p class="brace-note">Off-diagonal coefficients are entered into $H$ directly; main-diagonal coefficients are entered multiplied by $2$.</p>
       <p>subject to &nbsp; $A_1 x \le b_1$, &nbsp; $A_2 x = b_2$, &nbsp; $v_1 \le x \le v_2$</p>
       <p><code>[x, fv, ~, ~, λ] = quadprog(H, c, A₁, b₁, A₂, b₂, v₁, v₂, x₀, opt, params)</code></p>
       <p>Trust-region method, active-set method.</p>
