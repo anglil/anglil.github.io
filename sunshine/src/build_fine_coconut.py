@@ -279,6 +279,14 @@ def refine_wqn_30s(start_25, land_25, probes=None, gate_25=None):
             np.where(ln, wqn-THRESHOLDS["WQN"], NO_CONSTRAINT)])
         wqn_keep = wqn
         del era, floor
+        # Gate BEFORE the verdict and before the probes read Sb. Applying it
+        # afterwards is a silent no-op: vb is already fixed, so the gate
+        # changes nothing on the map and nothing in the scorecard.
+        if gate_25 is not None:
+            g = np.repeat(np.repeat(gate_25[r0//SUB30:(r0+nr)//SUB30], SUB30, 0),
+                          SUB30, 1)[:nr]
+            Sb = np.where(g, np.minimum(Sb, -0.5), Sb)
+            del g
         vb = (Sb >= 0) & ln
 
         # A coastal or island site's exact 30 arc-sec cell is often water --
@@ -307,11 +315,6 @@ def refine_wqn_30s(start_25, land_25, probes=None, gate_25=None):
                              "S30": round(float(Sb[br, bc]), 2),
                              "land": True, "dist2": int(d2[k]),
                              "snapped_km": round(float(np.sqrt(d2[k]))*0.927, 1)}
-        if gate_25 is not None:
-            g = np.repeat(np.repeat(gate_25[r0//SUB30:(r0+nr)//SUB30], SUB30, 0),
-                          SUB30, 1)[:nr]
-            Sb = np.where(g, np.minimum(Sb, -0.5), Sb)
-            del g
         del Sb
         rows25 = nr//SUB30
         vcount[r0//SUB30:r0//SUB30+rows25] += \
@@ -389,6 +392,15 @@ def main():
               f"partly-passing cells "
               f"{int(((frac25 > 0) & (frac25 < 1) & land).sum()):,}", flush=True)
 
+    if cq_tavg is not None:
+        print("\n  cool-wet gate inputs (coldest quarter):")
+        print(f"  {'site':14s} {'tavg':>7} {'prec mm':>9} {'cool':>6} {'wet':>5} {'gated':>6}")
+        for nm, la, lo in SITES:
+            r = int((90.0-la)*FINE); c = int((lo+180.0)*FINE)
+            t, pr = float(cq_tavg[r, c]), float(cq_prec[r, c])
+            print(f"  {nm:14s} {t:7.1f} {pr:9.0f} "
+                  f"{str(t < THRESHOLDS['CQT']):>6} {str(pr > THRESHOLDS['CQP']):>5} "
+                  f"{str(bool(gate[r, c])):>6}", flush=True)
     print("\n  site           fine WQn   fine S   verdict")
     for nm, la, lo in SITES:
         r = int((90.0-la)*FINE); c = int((lo+180.0)*FINE)
