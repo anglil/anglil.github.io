@@ -1453,60 +1453,25 @@
   
   <div class="page" id="page-41">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 41</div>
-  <p>Also, through adding a common terminal wire to the coupled branches, we can obtain a T-shaped equivalent circuit.</p>
-  <p>$$
-\begin{aligned}
-& \therefore \left\{\begin{array}{l}
-R_{1} i_{1}+j \omega\left(R_{1}-M\right) i_{1}+j \omega\left(Z_{2}+i_{2}\right) M=u_{1} \\
-j \omega\left(Z_{2}+i_{2}\right) M+\left(R_{2}+Z_{2}\right) i_{2}+j \omega\left(Z_{2}-M\right) i_{2}=0 .
-\end{array}\right.
-\end{aligned}
-$$</p>
-  <p>Example 2: Coupled Transformer. (k=1, M=√L1L2, R1=R2=0)</p>
-  <p>$$
-\begin{aligned}
-& \left\{\begin{array}{l}
-u_{1}=j \omega L_{1} i_{1}+j \omega \sqrt{L_{1} L_{2}} i_{2} \\
-u_{2}=j \omega \sqrt{L_{2}} i_{1}+j \omega L_{2} i_{2}
-\end{array}\right. \Rightarrow \left\{\begin{array}{l}
-\frac{u_{1}}{u_{2}}=\sqrt{\frac{L_{1}}{L_{2}}} \triangleq n \\
-i_{1}=\frac{u_{1}}{j \omega L_{1}}-\frac{1}{n} i_{2}
-\end{array}\right.
-\end{aligned}
-$$</p>
-  <p>Example 3: Ideal Transformer. (L1, L2, M→∞, √L1/L2=n, on full coupling)</p>
-  <p>$$
-\begin{aligned}
-& \left\{\begin{array}{l}
-u_{1}=n u_{2} \\
-i_{1}=-\frac{1}{n} i_{2}
-\end{array}\right. \sim \frac{u_{1}}{u_{2}} \sim P=u_{1} i_{1}+u_{2} i_{2}=n u_{2}+\left(\frac{1}{n} i_{2}\right)+u_{2} i_{2}=0 .
-\end{aligned}
-$$</p>
-  <p>$$
-\sim T=\left[\begin{array}{cc}
-n & 0 \\
-0 & \frac{1}{n}
-\end{array}\right] \text { 互易. }
-$$</p>
-  <p>The ideal transformer can be seen as a voltage-controlled voltage source. The control quantity u1 is the controlled quantity u2.</p>
-  <p>Example 4: Intermediate Tap Transformer</p>
-  <p>$$
-\begin{aligned}
-& u_{1}: \text { Full-wave rectifier; phase shifter; two-phase conversion. }
-\end{aligned}
-$$</p>
-
-  <div class="figure"><img src="images/page_41_diag_1.png" class="diagram" alt="Page 41 Fallback Diagram" /></div>
-
-
-  <div class="figure"><img src="images/page_41_diag_2.png" class="diagram" alt="Page 41 Fallback Diagram" /></div>
-
-
-  <div class="figure"><img src="images/page_41_diag_3.png" class="diagram" alt="Page 41 Fallback Diagram" /></div>
-
-
-  <div class="figure"><img src="images/page_41_diag_4.png" class="diagram" alt="Page 41 Fallback Diagram" /></div>
+  <p>The T-form equivalent circuit can also be reached by the other device &mdash; adding a wire to make a common terminal, and decoupling there.</p>
+  <div class="figure"><img src="images/page_41_diag_1.png" class="diagram" alt="Three stages: the coupled transformer, the same circuit with a common-terminal wire added, and the resulting T-form equivalent" /><div class="caption">Left to right: the coupled circuit; the same circuit after a common-terminal wire is added; and the T-form equivalent that results.</div></div>
+  <p>$$ \therefore\quad \left\{ \begin{aligned} R_1\dot{I}_1 + j\omega(L_1 - M)\dot{I}_1 + j\omega(\dot{I}_1 + \dot{I}_2)M &= \dot{U}_1 \\ j\omega(\dot{I}_1 + \dot{I}_2)M + (R_2 + Z_L)\dot{I}_2 + j\omega(L_2 - M)\dot{I}_2 &= 0 \end{aligned} \right. $$</p>
+  <p><strong>Example 2 &mdash; the perfectly coupled transformer</strong> ($k = 1$, $M = \sqrt{L_1 L_2}$, $R_1 = R_2 = 0$).</p>
+  <p>$$ \left\{ \begin{aligned} \dot{U}_1 &= j\omega L_1 \dot{I}_1 + j\omega\sqrt{L_1 L_2}\,\dot{I}_2 \\ \dot{U}_2 &= j\omega\sqrt{L_1 L_2}\,\dot{I}_1 + j\omega L_2 \dot{I}_2 \end{aligned} \right. \qquad \Longrightarrow \qquad \left\{ \begin{aligned} \frac{\dot{U}_1}{\dot{U}_2} &= \sqrt{\frac{L_1}{L_2}} \triangleq n \\[4pt] \dot{I}_1 &= \frac{\dot{U}_1}{j\omega L_1} - \frac{1}{n}\dot{I}_2 \end{aligned} \right. $$</p>
+  <p><strong>Example 3 &mdash; the ideal transformer</strong> ($L_1,\, L_2,\, M \rightarrow \infty$, $\sqrt{L_1/L_2} = n$, and perfectly coupled).</p>
+  <p>$$ \left\{ \begin{aligned} \dot{U}_1 &= n\,\dot{U}_2 \\ \dot{I}_1 &= -\frac{1}{n}\,\dot{I}_2 \end{aligned} \right. $$</p>
+  <div class="figure"><img src="images/page_41_diag_2.png" class="diagram" alt="Ideal transformer symbol with the load impedance Z on the secondary" /><div class="caption">The ideal transformer with the load $Z$ on its secondary.</div></div>
+  <p>It absorbs no power at all:</p>
+  <p>$$ P = u_1 i_1 + u_2 i_2 = n u_2\left(-\frac{1}{n}i_2\right) + u_2 i_2 = 0 $$</p>
+  <p>Its transmission matrix is</p>
+  <p>$$ T = \begin{bmatrix} n & 0 \\[2pt] 0 & \dfrac{1}{n} \end{bmatrix} $$</p>
+  <p>so it is reciprocal, since $T_{11}T_{22} - T_{12}T_{21} = 1$.</p>
+  <p>The equivalent impedance seen looking in from $\dot{U}_1$ is</p>
+  <p>$$ Z_{eq} = \frac{\dot{U}_1}{\dot{I}_1} = n^2\left(-\frac{\dot{U}_2}{\dot{I}_2}\right) = n^2 Z $$</p>
+  <p>So the ideal transformer may be regarded as a voltage-controlled voltage source, with $\dot{U}_1$ the controlling quantity and $\dot{U}_2$ the controlled one.</p>
+  <p><strong>Example 4 &mdash; the centre-tapped transformer.</strong></p>
+  <div class="figure"><img src="images/page_41_diag_3.png" class="diagram" alt="Transformer with a centre-tapped secondary giving two equal output voltages" /><div class="caption">The centre tap divides the secondary into two equal windings.</div></div>
+  <p>Its uses: full-wave rectification; phase shifting; two-wire to four-wire conversion.</p>
 
   </div>
   <hr />
@@ -1514,113 +1479,58 @@ $$</p>
   
   <div class="page" id="page-42">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 42</div>
-  <p>2. Analysis Extension - Non-Periodic Steady-State</p>
-  <p>1. Decomposition of Periodic Non-Periodic Signals into Components
-$$ f(t) = a_0 + \sum_{k=1}^{\infty} [a_k \cos(k\omega_1 t) + b_k \sin(k\omega_1 t)] $$
-$$ = a_0 + \sum_{k=1}^{\infty} c_k \sin(k\omega_1 t + \phi_k) $$
-$$ = a_0 + c_1 \sin(\omega_1 t + \phi_1) + \sum_{k=2}^{\infty} c_k \sin(k\omega_1 t + \phi_k) $$
-$$ \downarrow \text{DC Component (Average Value)} \quad \downarrow \text{Fundamental Component} (\omega_1 = \frac{2\pi}{T}) \quad \downarrow \text{Higher Harmonics} (k \geq 2), \text{Decay}</p>
-  <p>2. Effective Value and Average (Effective) Power Calculation
-$$ i = I_0 + \sum_{k=1}^{\infty} I_km \sin(k\omega_1 t + \phi_k) \quad (\omega_1 = \frac{2\pi}{T}) $$
-$$ \therefore I = \sqrt{\frac{1}{T} \int_0^T [I_0 + \sum_{k=1}^{\infty} I_km \sin(k\omega_1 t + \phi_k)]^2 dt} $$
-$$ \text{Since} \quad \frac{1}{T} \int_0^T I_0^2 dt = I_0^2, \quad \frac{1}{T} \int_0^T I_km^2 \sin^2(k\omega_1 t + \phi_k) dt = \frac{2I_km^2}{2} = I_k^2 $$
-$$ \frac{1}{T} \int_0^T 2I_0 I_km \sin(k\omega_1 t + \phi_k) dt = \frac{1}{T} \int_0^T 2I_km \sin(k\omega_1 t + \phi_k) \cdot I_km \sin(k\omega_1 t + \phi_k) dt $$
-$$ = 0 $$
-$$ \therefore I = \sqrt{I_0^2 + \sum_{k=1}^{\infty} I_k^2}, \quad I_0 \text{ is the DC component, } I_k \text{ is the AC effective value, and the AC component is zero.} $$</p>
-  <p>3. Steady-State Response to Periodic Non-Periodic Excitation
-$$ p = u_i = [U_0 + \sum_{k=1}^{\infty} \sqrt{2}U_k \sin(k\omega_1 t + \phi_{uk})] \cdot [I_0 + \sum_{k=1}^{\infty} \sqrt{2}I_k \sin(k\omega_1 t + \phi_{ik})] $$
-$$ \therefore p = \frac{1}{T} \int_0^T p dt = U_0 I_0 + \sum_{k=1}^{\infty} U_k I_k \cos(\phi_{uk} - \phi_{ik}) $$
-$$ = U_0 I_0 + \sum_{k=1}^{\infty} U_k I_k \cos\phi_k, \quad U_0 I_0 \text{ is the DC power, } U_k I_k \cos\phi_k \text{ is the AC component.} $$</p>
-  <p>4. Steady-State Response to Periodic Non-Periodic Excitation
-$$ \text{The response of each component (DC, AC components of different frequencies) is calculated separately. The AC component is zero.} $$
-$$ \text{The total steady-state response is obtained by summing the responses of each component.} $$
-$$ \text{Note that at a certain frequency, the circuit may produce a steady-state response due to the excitation.} $$</p>
-$$
+  <p><strong>2. Extending the analysis &mdash; the periodic non-sinusoidal steady state.</strong></p>
+  <p><strong>&#9312; Fourier decomposition of a periodic non-sinusoidal signal.</strong></p>
+  <p>$$ \begin{aligned} f(t) &= a_0 + \sum_{k=1}^{\infty}\big[a_k\cos(k\omega_1 t) + b_k\sin(k\omega_1 t)\big] \\ &= a_0 + \sum_{k=1}^{\infty} C_k \sin(k\omega_1 t + \varphi_k) \\ &= \underbrace{a_0}_{\text{d.c. component (the mean)}} + \underbrace{C_1\sin(\omega_1 t + \varphi_1)}_{\text{fundamental, } \omega_1 = 2\pi/T} + \underbrace{\sum_{k=2}^{\infty} C_k\sin(k\omega_1 t + \varphi_k)}_{k\text{-th harmonics } (k \ge 2),\ \text{convergent}} \end{aligned} $$</p>
+  <p><strong>&#9313; Computing the RMS value and the average (active) power.</strong></p>
+  <p>Let</p>
+  <p>$$ i = I_0 + \sum_{k=1}^{\infty} I_{km}\sin(k\omega_1 t + \varphi_k), \qquad \omega_1 = \frac{2\pi}{T} $$</p>
+  <p>$$ \therefore\quad I = \sqrt{\frac{1}{T}\int_0^T\left[I_0 + \sum_{k=1}^{\infty} I_{km}\sin(k\omega_1 t + \varphi_k)\right]^2 dt} $$</p>
+  <p>Now</p>
+  <p>$$ \frac{1}{T}\int_0^T I_0^2\,dt = I_0^2, \qquad \frac{1}{T}\int_0^T I_{km}^2\sin^2(k\omega_1 t + \varphi_k)\,dt = \frac{I_{km}^2}{2} = I_k^2 $$</p>
+  <p>while the cross terms vanish:</p>
+  <p>$$ \frac{1}{T}\int_0^T 2 I_0 I_{km}\sin(k\omega_1 t + \varphi_k)\,dt = 0, \qquad \frac{1}{T}\int_0^T 2 I_{km}\sin(k\omega_1 t + \varphi_k)\,I_{k'm}\sin(k'\omega_1 t + \varphi_{k'})\,dt = 0 $$</p>
+  <p>$$ \therefore\quad I = \sqrt{I_0^2 + \sum_{k=1}^{\infty} I_k^2} $$</p>
+  <p>where $I_0$ is the d.c. component and $I_k$ the RMS value of the $k$-th a.c. component. The same holds for voltage.</p>
+  <p>For the power,</p>
+  <p>$$ p = u i = \left[U_0 + \sum_{k=1}^{\infty}\sqrt{2}\,U_k\sin(k\omega_1 t + \varphi_{uk})\right]\cdot\left[I_0 + \sum_{k=1}^{\infty}\sqrt{2}\,I_k\sin(k\omega_1 t + \varphi_{ik})\right] $$</p>
+  <p>$$ \therefore\quad P = \frac{1}{T}\int_0^T p\,dt = U_0 I_0 + \sum_{k=1}^{\infty} U_k I_k \cos(\varphi_{uk} - \varphi_{ik}) = U_0 I_0 + \sum_{k=1}^{\infty} U_k I_k \cos\varphi_k $$</p>
+  <p>Here $U_0 I_0$ is the d.c. power, and $U_k I_k \cos\varphi_k$ the average power of the $k$-th harmonic.</p>
+  <p><strong>&#9314; The steady-state response under a periodic non-sinusoidal excitation.</strong></p>
+  <p>Decompose the excitation by Fourier series, and find the response to each term separately &mdash; the d.c. term and the a.c. terms of each frequency &mdash; the a.c. responses by the phasor method. Restore each response to its instantaneous expression and add them by the superposition principle; that gives the total steady-state response. While doing so, watch for the simplification that becomes possible when some part of the circuit resonates at one of the frequencies.</p>
   </div>
   <hr />
 
   
   <div class="page" id="page-43">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 43</div>
-  <p>3. Frequency response → oscillation → filter.</p>
-  <p>For dynamic components, the impedance (amplitude, phase) at the output is a function of frequency.</p>
-  <p>Example: MOSFET parasitic capacitance's impact on transient and steady-state response.</p>
-  <p>\begin{equation}
-U_{in} \xrightarrow{G_1} D \xrightarrow{G_2} U_{out}
-\end{equation}</p>
-  <p>\begin{tabular}{|c|c|}
-\hline
-\textbf{Transient response (rectangular pulse excitation)} & \textbf{Steady-state response (small signal excitation)} \\
-\hline
-\begin{equation}
-\Delta U_{in} = 0
-\end{equation} & \begin{equation}
-\Delta U_{in} = \Delta U_{GS1} G_1
-\end{equation} \\
-\begin{equation}
-U_{in1} = U_{in2}
-\end{equation} & \begin{equation}
-U_{in1} = U_{in2}
-\end{equation} \\
-\begin{equation}
-R_1 C_{as1} \frac{dU_{in1}}{dt} = 0
-\end{equation} & \begin{equation}
-R_1 C_{as1} \frac{dU_{in1}}{dt} = -\Delta U_{GS1} G_1
-\end{equation} \\
-\begin{equation}
-U_{in1}(0^+) = U_{in}
-\end{equation} & \begin{equation}
-U_{in1}(0^+) = 0
-\end{equation} \\
-\begin{equation}
-U_{in1}(\infty) \approx 0
-\end{equation} & \begin{equation}
-U_{in1}(\infty) = U_{in}
-\end{equation} \\
-\begin{equation}
-\tau = R_1 C_{as1}
-\end{equation} & \begin{equation}
-\tau = R_1 C_{as1}
-\end{equation} \\
-\begin{equation}
-x R_1 C_{as1}
-\end{equation} & \begin{equation}
-x R_1 C_{as1}
-\end{equation} \\
-\begin{equation}
-U_{in1}(t) \approx U_{in} e^{-\frac{t}{\tau}}
-\end{equation} & \begin{equation}
-U_{in1}(t) \approx U_{in} e^{-\frac{t}{\tau}}
-\end{equation} \\
-\begin{equation}
-U_{in1}(t) = U_{in1} e^{-\frac{t}{\tau}}
-\end{equation} & \begin{equation}
-U_{in1}(t) = U_{in1} e^{-\frac{t}{\tau}}
-\end{equation} \\
-\begin{equation}
-t_{rise} = \tau \ln \left( \frac{U_{in1}(t) - U_{in1}(0^+)}{U_{in1}(t) - U_{in1}(\infty)} \right)
-\end{equation} & \begin{equation}
-t_{rise} = \tau \ln \left( \frac{U_{in1}(t) - U_{in1}(0^+)}{U_{in1}(t) - U_{in1}(\infty)} \right)
-\end{equation} \\
-\hline
-\end{tabular}</p>
-  <p>\begin{equation}
-H = \frac{\Delta U_{in}}{\Delta U_{GS1}} = \frac{\Delta U_{DS1}}{\Delta U_{GS1}}
-\end{equation}</p>
-  <p>\begin{equation}
-H = -g_m R_L = -\frac{\Delta U_{DS1}}{\Delta U_{GS1}}
-\end{equation}</p>
-  <p>\begin{equation}
-H = g_m R_L \cdot \frac{R_L}{1 + j \omega C_{as2} R_L} \cdot \Delta \dot{U}_{DS1}
-\end{equation}</p>
-  <p>\begin{equation}
-H = \frac{g_m^2 R_L^2}{1 + j \omega C_{as2} R_L} \cdot \Delta \dot{U}_{DS1}
-\end{equation}</p>
-  <p>\begin{equation}
-H = \frac{g_m^2 R_L^2}{\sqrt{1 + (\omega C_{as2} R_L)^2}} \cdot \Delta \dot{U}_{DS1}
-\end{equation}</p>
-
-  <div class="figure"><img src="images/page_43_diag_1.png" class="diagram" alt="Page 43 Fallback Diagram" /></div>
+  <p><strong>3. Frequency response &rarr; resonance &rarr; filters.</strong></p>
+  <p>For the dynamic elements the impedance seen at the port &mdash; both its magnitude and its phase &mdash; is a function of frequency.</p>
+  <p><em>Example: the effect of the parasitic capacitances of a MOSFET on the transient response and on the steady-state response.</em></p>
+  <div class="figure"><img src="images/page_43_diag_1.png" class="diagram" alt="Two MOSFET inverter stages in cascade, each with a load resistance to the supply" /><div class="caption">Two MOSFET inverter stages in cascade, each with its load resistance $R_L$ to the supply $U_s$.</div></div>
+  <h4>Transient response &mdash; rectangular-pulse excitation, switching region</h4>
+  <p><strong>&#9651; When the input $U_{i1}$ is 0.</strong></p>
+  <div class="figure"><img src="images/page_43_diag_2.png" class="diagram" alt="The cascade with the gate capacitances C_gs1 and C_gs2 shown, the second transistor represented by its on-resistance" /><div class="caption">The first transistor is cut off, so $U_{o1}$ is pulled up through $R_L$; the second transistor, conducting, is represented by $R_{on}$.</div></div>
+  <div class="figure"><img src="images/page_43_diag_3.png" class="diagram" alt="Two equivalent circuits for the charging and discharging of C_gs2, one with R_L in parallel with R_on and one with R_L alone" /><div class="caption">Equivalent circuits for the discharge and the charge of $C_{gs2}$: on the left $R_L$ in parallel with $R_{on}$, with the initial value $U_s$; on the right $R_L$ alone, with the initial value $0$.</div></div>
+  <p>For the falling edge:</p>
+  <p>$$ \left\{ \begin{aligned} U_{o1}(0^+) &= U_s \\ U_{o1}(\infty) &\approx 0 \\ \tau &= \frac{R_L R_{on}}{R_L + R_{on}}\,C_{gs2} \approx R_{on}C_{gs2} \end{aligned} \right. \qquad \therefore\quad U_{o1}(t) \approx U_s\,e^{-t/\tau} $$</p>
+  <p>Setting $U_{o1}(t) = U_{o2}$ gives the falling-edge delay</p>
+  <p>$$ t_{d\,\text{(fall)}} = \tau\big(\ln U_s - \ln U_{o2}\big) $$</p>
+  <p>For the rising edge:</p>
+  <p>$$ \left\{ \begin{aligned} U_{o1}(0^+) &\approx 0 \\ U_{o1}(\infty) &= U_s \\ \tau &= R_L C_{gs2} \end{aligned} \right. \qquad \therefore\quad U_{o1}(t) \approx U_s\left(1 - e^{-t/\tau}\right) $$</p>
+  <p>Setting $U_{o1}(t) = U_{oH}$ gives the rising-edge delay</p>
+  <p>$$ t_{d\,\text{(rise)}} = \tau\Big(\ln U_s - \ln\big(U_s - U_{oH}\big)\Big) $$</p>
+  <p><strong>&#9651; When the input $U_{i1}$ is 1.</strong></p>
+  <div class="figure"><img src="images/page_43_diag_4.png" class="diagram" alt="The same cascade with the first transistor conducting, represented by its on-resistance, and the second cut off" /><div class="caption">Now the first transistor conducts and is represented by $R_{on}$, so that $C_{gs2}$ is discharged through it.</div></div>
+  <h4>Steady-state response &mdash; small-signal excitation, saturation region</h4>
+  <div class="figure"><img src="images/page_43_diag_5.png" class="diagram" alt="Small-signal model of the two stages: each transistor a voltage-controlled current source g_m times delta u_GS, loaded by R_L in parallel with the next gate capacitance" /><div class="caption">Small-signal model: each transistor is the controlled current source $\Delta i_{DS} = g_m\,\Delta u_{GS}$, loaded by $R_L$ in parallel with the gate capacitance of the following stage.</div></div>
+  <p>Let the excitation be $\Delta u_i = \Delta u_{GS1}$ and the response $\Delta u_o = \Delta u_{GS2}$. The voltage gain is then</p>
+  <p>$$ H = \frac{\Delta u_o}{\Delta u_i} = \frac{\Delta u_{DS2}}{\Delta u_{GS1}} = \frac{-\Delta i_{DS2}\,R_L}{\Delta u_{GS1}} = \frac{-g_m\,\Delta u_{GS2}\,R_L}{\Delta u_{GS1}} = \frac{-g_m\,\Delta u_{DS1}\,R_L}{\Delta u_{GS1}} $$</p>
+  <p>and since</p>
+  <p>$$ \Delta u_{DS1} = -\Delta i_{DS1}\cdot\frac{R_L\cdot\dfrac{1}{j\omega C_{gs2}}}{R_L + \dfrac{1}{j\omega C_{gs2}}} = -\Delta i_{DS1}\cdot\frac{R_L}{1 + j\omega C_{gs2}R_L} $$</p>
+  <p>we obtain</p>
+  <p>$$ H = \frac{g_m R_L}{\Delta u_{GS1}}\cdot\frac{R_L}{1 + j\omega C_{gs2}R_L}\cdot \Delta i_{DS1} = \frac{g_m R_L}{\Delta u_{GS1}}\cdot\frac{R_L}{1 + j\omega C_{gs2}R_L}\cdot g_m \Delta u_{GS1} = \frac{g_m^2 R_L^2}{1 + j\omega C_{gs2}R_L} $$</p>
+  <p>$$ \therefore\quad |H| = \frac{g_m^2 R_L^2}{\sqrt{1 + \big(\omega C_{gs2}R_L\big)^2}} $$</p>
 
   </div>
   <hr />
