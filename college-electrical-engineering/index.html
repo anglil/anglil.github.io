@@ -6266,30 +6266,26 @@
     
   <div class="page" id="ant-page-9">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 9</div>
-  <h3>Chapter 13. Microwave Antennas</h3>
-  <h3># 1. Rectangular Microstrip Structure</h3>
-  <p>- <strong>Resonant Frequency</strong>: 
-  $$ f_{res} = \frac{c}{2\pi\sqrt{\epsilon_r} \cdot w} $$
-  Where \( c \) is the speed of light, \( \epsilon_r \) is the relative permittivity of the substrate, and \( w \) is the width of the microstrip line.</p>
-  <p>- <strong>Substrate</strong>: 
-  $$ \epsilon_r > 1 $$</p>
-  <p>- <strong>Ground Plane</strong>: 
-  $$ \Delta \phi = 0^\circ $$</p>
-  <h3># 2. Advantages</h3>
-  <p>- a. Has a planar structure, suitable for missiles, satellites, and other flat objects.
-- b. Suitable for printed circuit board production.
-- c. Suitable for forming antenna arrays.
-- d. Wide bandwidth, low power density, low radiation efficiency.</p>
-  <h3># 3. Analysis Methods and Radiation Patterns</h3>
-  <p>- <strong>Transmission Line Model</strong>: 
-  - Treats the microstrip as a single antenna (half-wave dipole).
-  - Radiation efficiency is low.</p>
-  <p>- <strong>Electric Field Distribution</strong>: 
-  - For \( \theta = 90^\circ \), the electric field distribution is:
-    $$ E = \frac{1}{2} \cos\left(\frac{\pi b}{2} \sin\theta\right) - 2 \cos\left(\frac{\pi d}{2} \sin\theta\right) $$</p>
-  <p>- <strong>Radiation Pattern</strong>: 
-  - For \( \theta = 90^\circ \), the radiation pattern is:
-    $$ f_{rad} = f_{rad}(0) \cdot 2 = S \cos\left(\frac{\pi b}{2} \sin\theta\right) - 2 \cos\left(\frac{\pi d}{2} \sin\theta\right) $$</p>
+    <h3>VIII. Microstrip Antennas</h3>
+    <p><strong>1. How a rectangular microstrip antenna is built.</strong></p>
+    <div class="figure"><img src="images/ant_page_9_diag_1.png" class="diagram" alt="A rectangular metal patch of length lambda over two on a dielectric slab over a ground plane, fed from the edge" /><div class="caption">The feed enters at the left edge; under the patch lies the dielectric, $\varepsilon_r > 1$, and under that the ground plane. The substrate is thin, $h \ll \lambda$.</div></div>
+
+    <p><strong>2. What is good and bad about it.</strong></p>
+    <p><strong>a.</strong> It is flat, so it takes the shape of the surface it sits on &mdash; a missile, a satellite, any flying body.</p>
+    <p><strong>b.</strong> Printed-circuit methods make it in quantity.</p>
+    <p><strong>c.</strong> It goes together into arrays easily.</p>
+    <p><strong>d.</strong> Its band is narrow, it will not take much power, and it radiates inefficiently.</p>
+
+    <p><strong>3. How a rectangular microstrip antenna is analysed, and its pattern function: the transmission-line model.</strong></p>
+    <p>One need only take the single slot as the radiating element &mdash; a rectangular aperture &mdash; and then put two of them together as a two-element array. (A slot radiates inefficiently, as the note in red beside it says.)</p>
+    <div class="figure"><img src="images/ant_page_9_diag_2.png" class="diagram" alt="The patch seen from above with the electric field standing on the two radiating edges and fringing outwards" /><div class="caption">With $l = \lambda/2$, the field across the patch: open at both ends, a standing wave.</div></div>
+    <div class="figure"><img src="images/ant_page_9_diag_3.png" class="diagram" alt="The patch drawn as two radiating slots with the resulting broadside lobe above it, the planes phi equals zero and phi equals ninety degrees marked" /><div class="caption">What the other field components leave behind: their radiation towards $+z$ cancels, and the two edges act as slots of width $a$ and $b$.</div></div>
+
+    <p><strong>&#9651; $\varphi = 90^{\circ}$, the $E$ plane</strong> &mdash; there is a path difference, hence the $\sin\theta$.</p>
+    <div class="figure"><img src="images/ant_page_9_diag_4.png" class="diagram" alt="Geometry for the E plane: two slots a half wavelength apart on the y axis, with rays r1 and r2 to a distant point and the extra path l over two times sine theta" /><div class="caption">The two slots lie $l = \lambda/2$ apart; the extra path to the far point is $\frac{l}{2} \sin\theta$.</div></div>
+    <p>$$ \begin{aligned} f_{E,\,\text{total}} &= f_{E,\,\text{slot}}(\theta) \cdot f_{a,\,2} = \mathrm{Sa}\!\left( \frac{kb}{2} \sin\theta \right) \cdot 2 \cos\!\left( \frac{kl}{2} \sin\theta \right) \\[4pt] &= \mathrm{Sa}\!\left( \frac{kb}{2} \sin\theta \right) \cdot 2 \cos\!\left( \frac{\pi}{2} \sin\theta \right) \end{aligned} $$</p>
+    <p>$$ f_{H,\,\text{total}} = f_{H,\,\text{slot}}(\theta) \cdot 2 = \mathrm{Sa}\!\left( \frac{ka}{2} \sin\theta \right) \cdot 2 \cos\theta $$</p>
+    <p><strong>&#9651; $\varphi = 0^{\circ}$, the $H$ plane</strong> &mdash; there is no path difference, so the field simply doubles.</p>
   </div>
   <hr />
 
