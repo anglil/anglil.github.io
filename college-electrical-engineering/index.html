@@ -2121,44 +2121,54 @@
   
   <div class="page" id="page-66">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 66</div>
-  <p>3) Output Characteristics Curve $i_{C} = f(U_{CE})|_{i_{B} = const}$</p>
-  <p>- The output resistance $r_{o}$ when $i_{B}$ is constant is less than the output resistance $r_{o}$ when $U_{CE}$ is constant.
-- $i_{C} = \beta i_{B} + (\beta + 1) I_{CBO} = \beta i_{B} + I_{CEO}$.
-- With the emitter open ($i_{E} = 0$), $i_{C} = I_{CBO} = -i_{B}$. This is the cutoff region. In engineering, it is often approximated as $i_{B} = 0$.
-- Below it the transistor is cut off; with the base open ($i_{B} = 0$) the residual collector current is $I_{CEO} = (1 + \beta) I_{CBO}$ (穿透电流).
-- Saturation region, $i_{C}$ remains constant. As $U_{CE}$ decreases, $i_{C}$ decreases rapidly. At this point, $i_{C} &lt; \beta i_{B}$.
-- The reverse breakdown voltage $U_{BECBO}$ is the voltage at which the base is open and the collector and emitter are reverse biased.</p>
-  <p>6) Temperature Impact on Transistor Characteristics</p>
-  <p>For a PN junction, $I = I_{s}(e^{qU_{B}/kT} - 1)$. As temperature increases, $V_{T}$ increases ($V_{T} = \frac{kT}{q}$) and $I_{s}$ also increases. $I_{s} \approx 2.2^{T/10}$.
-- The input characteristic curve shifts left as temperature increases.
-- Experimentally, if $I_{B}$ remains constant, for every 1°C increase in temperature, $U_{BE}$ decreases by 2-2.5 mV. Thus, $\frac{\Delta U_{BE}}{\Delta T}|_{I_{B} = const} = -(2-2.5) mV$.</p>
-  <p>Due to:
-1. When temperature increases, the reverse current $I_{CBO}$ increases.
-2. When temperature increases, the current amplification factor $\beta$ increases. The base region carrier recombination decreases. Thus, $\alpha = \alpha_{F} = \frac{I_{C}}{I_{E}}$ increases. Therefore, $\beta = \frac{1}{1-\alpha}$ increases.
-- In engineering, $\frac{1}{\beta} \frac{dB}{dT} = (0.5\% - 1\%)/^{\circ}C$.
-- Overall, as temperature increases $I_{CBO}$ and $\beta$ both increase, so the family of $i_{C}$&ndash;$U_{CE}$ output curves shifts upward and its spacing widens, while the input curve shifts left.</p>
+  <p><strong>3) The output characteristic with $i_B$ held constant</strong></p>
+  <p>$$ i_C = f(V_{CE})\big|_{i_B = \text{const}} $$</p>
+  <div class="figure"><img src="images/page_66_diag_1.png" class="diagram" alt="Common-emitter circuit with the base current as the input variable and the collector current and collector-emitter voltage as the output" /><div class="caption">The same circuit, now with $i_B$ as the parameter.</div></div>
+  <p><strong>&#9651;</strong> The output resistance taken with $i_B$ as parameter, $r_{ce}\big|_{i_B=\text{const}}$, is smaller than the one taken with $V_{BE}$ as parameter, $r_{ce}\big|_{V_{BE}=\text{const}}$.</p>
+  <p>$$ i_C = \bar{\beta}\,i_B + (\bar{\beta} + 1)\,I_{CBO} $$</p>
+  <p><strong>&#9651;</strong> When $i_E = 0$ we have $i_C = I_{CBO} = -i_B$, and this is the cut-off region strictly speaking. In engineering practice the whole region below $i_B = 0$ is taken as the cut-off region, and there</p>
+  <p>$$ I_{CBO}\,(1 + \bar{\beta}) = I_C $$</p>
+  <p>the penetration current.</p>
+  <p><strong>&#9651;</strong> In the saturation region $i_C$ keeps its direction but falls rapidly as $V_{CE}$ decreases, and there $i_C &lt; \bar{\beta}\,i_B$.</p>
+  <p><strong>&#9651;</strong> The breakdown voltage belonging to $i_B = 0$ is written $V_{(BR)CEO}$: the breakdown voltage between collector and emitter with the base left open.</p>
+  <p><strong>&#9317; The effect of temperature on the transistor's characteristics.</strong></p>
+  <p>For a PN junction, $I = I_s\left(e^{\,V/V_T} - 1\right)$. As the temperature rises, $V_T = kT/q$ grows, and $I_s$ grows too:</p>
+  <p>$$ I_s \approx I_0\cdot 2^{\,\Delta T/10} $$</p>
+  <p>So $I$ grows with $T$: the transistor's input characteristic shifts to the left.</p>
+  <p>Experiment shows that at constant $I_B$, for every $1\,^\circ$C of rise $V_{BE}$ falls by about $2$ to $2.5\,$mV:</p>
+  <p>$$ \left.\frac{\Delta V_{BE}}{\Delta T}\right|_{I_B = \text{const}} = -(2 \sim 2.5)\ \text{mV}/^\circ\text{C} $$</p>
+  <p>This happens because</p>
+  <p><strong>1)</strong> as $T$ rises the transistor's reverse current $I_{CBO}$ rises; and</p>
+  <p><strong>2)</strong> as $T$ rises the carrier diffusion coefficient $D_n$ grows, so that recombination inside the base falls off, and therefore</p>
+  <p>$$ \bar{\alpha} = \alpha_F = \frac{I_{Cn}}{I_E} \quad \text{grows}, \qquad \bar{\beta} = \frac{\bar{\alpha}}{1 - \bar{\alpha}} \quad \text{grows with it} $$</p>
+  <p>In engineering practice,</p>
+  <p>$$ \frac{1}{\bar{\beta}}\cdot\frac{\Delta\bar{\beta}}{\Delta T} = (0.5\% \sim 1\%)/^\circ\text{C} $$</p>
+  <p>Also</p>
+  <p>$$ I_C = \bar{\beta}\,I_B + (\bar{\beta} + 1)\,I_{CBO} = \bar{\beta}\,I_B + I_{CEO}, \qquad I_B = I_{Bp} + I_{Ep} - I_{CBO} $$</p>
+  <div class="figure"><img src="images/page_66_diag_2.png" class="diagram" alt="Family of output characteristics for base currents of 0, 10, 20, 30, 40 and 50 microamps, the dashed curves lying above the solid ones" /><div class="caption">The family of output characteristics for $i_B = 0,\ 10,\ 20,\ 30,\ 40,\ 50\,$&micro;A. The dashed curves, taken at the higher temperature, lie above the solid ones.</div></div>
+  <p>In sum: as $T$ rises, $I_{CEO}$ and $\bar{\beta}$ both increase and the input characteristic shifts to the left; and with $I_B$ as the parameter, every one of these effects increases the collector current $I_C$.</p>
   </div>
   <hr />
 
   
   <div class="page" id="page-67">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 67</div>
-  <p>7. Bipolar Transistor Main Parameters</p>
-  <p>1. DC Parameters</p>
-  <p>△ Common Emitter DC Current Gain β:
-When VCE is constant, β = $$\frac{Ic - IcEo}{Ie} \approx \frac{Ic}{Ie}$$</p>
-  <p>△ Common Base DC Current Gain α:
-When VCB is constant, α = $$\frac{Ic - IcBo}{Ie} \approx \frac{Ic}{Ie}$$</p>
-  <p>△ Emitter Open Circuit Collector Reverse Saturation Current IcBo
-Test Circuit:</p>
-<div class="figure"><img src="images/page_67_diag_1.png" class="diagram" alt="Page 67 Diagram 1" /></div>
-  <p>△ Collector Open Circuit Emitter Reverse Saturation Current IeBo
-Test Circuit:</p>
-<div class="figure"><img src="images/page_67_diag_2.png" class="diagram" alt="Page 67 Diagram 2" /></div>
-  <p>△ Base Open Circuit Collector and Emitter Current IcEo
-Test Circuit:
-[DIAGRAM 3]</p>
-  <p>IcEo = ($\overline{\beta}$ + 1) IcBo. This forms a parasitic amplification effect, much greater than IcBo, IeBo.</p>
+  <p><strong>&#9318; The main parameters of the transistor.</strong></p>
+  <p><strong>1) The d.c. parameters.</strong></p>
+  <p><strong>&#9651; The common-emitter d.c. current amplification factor $\bar{\beta}$.</strong> At a fixed $V_{CE}$,</p>
+  <p>$$ \bar{\beta} = \frac{I_C - I_{CEO}}{I_B} \approx \frac{I_C}{I_B} $$</p>
+  <div class="figure"><img src="images/page_67_diag_1.png" class="diagram" alt="Common-emitter measuring circuit with V_BE at the input and V_CE at the output" /><div class="caption">The common-emitter measuring circuit.</div></div>
+  <p><strong>&#9651; The common-base d.c. amplification factor $\bar{\alpha}$.</strong> At a fixed $V_{CB}$,</p>
+  <p>$$ \bar{\alpha} = \frac{I_C - I_{CBO}}{I_E} \approx \frac{I_C}{I_E} $$</p>
+  <div class="figure"><img src="images/page_67_diag_2.png" class="diagram" alt="Common-base measuring circuit with V_EB at the input and V_CB at the output" /><div class="caption">The common-base measuring circuit.</div></div>
+  <p><strong>&#9651; The reverse saturation current of the collector junction with the emitter open, $I_{CBO}$.</strong></p>
+  <div class="figure"><img src="images/page_67_diag_3.png" class="diagram" alt="Test circuit for I_CBO: a microammeter in the collector-base loop with the emitter left open" /><div class="caption">Test circuit for $I_{CBO}$: the microammeter is in the collector&ndash;base loop and the emitter is left open.</div></div>
+  <p><strong>&#9651; The reverse saturation current of the emitter junction with the collector open, $I_{EBO}$.</strong></p>
+  <div class="figure"><img src="images/page_67_diag_4.png" class="diagram" alt="Test circuit for I_EBO: a microammeter in the emitter-base loop with the collector left open" /><div class="caption">Test circuit for $I_{EBO}$: the microammeter is in the emitter&ndash;base loop and the collector is left open.</div></div>
+  <p><strong>&#9651; The penetration current between collector and emitter with the base open, $I_{CEO}$.</strong></p>
+  <div class="figure"><img src="images/page_67_diag_5.png" class="diagram" alt="Test circuit for I_CEO: a microammeter in the collector-emitter loop with the base left open" /><div class="caption">Test circuit for $I_{CEO}$: the microammeter is in the collector&ndash;emitter loop and the base is left open.</div></div>
+  <p>$$ I_{CEO} = (\bar{\beta} + 1)\,I_{CBO} $$</p>
+  <p>Its formation is accompanied by amplification, which is why it is far larger than either $I_{CBO}$ or $I_{EBO}$.</p>
   </div>
   <hr />
 
