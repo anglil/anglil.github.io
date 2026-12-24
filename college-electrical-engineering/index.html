@@ -6672,38 +6672,27 @@
     
   <div class="page" id="ant-page-23">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 23</div>
-  <p>Here's the extracted text and formulas from the handwritten note, with placeholders for the diagrams:</p>
-  <p>---</p>
-  <p><strong>2. Pure Reflection State</strong></p>
-  <p>1) End Short Circuit:
-$$\overline{Z_F} \triangleq \infty / \overline{Y_F} \triangleq 0 \Rightarrow \Gamma_F = +1$$
-$$V(z) = 2V_0 + \cos(k_2z) \quad |V(z)| = 2|V_0| |\cos(k_2z)|$$
-$$I(z) = 2j\frac{V_0}{Z_0} \sin(k_2z) \quad |I(z)| = 2\left|\frac{V_0}{Z_0}\right| |\sin(k_2z)|$$
-$$\Gamma(z) = +e^{-j2k_2z}$$
-$$\overline{Z_1}(z) = -j\cot(k_2z) \quad \overline{y_1}(z) = j\tan(k_2z)$$</p>
-  <p>2) End Open Circuit:
-$$\overline{Z_F} \triangleq 0 / \overline{Y_F} \triangleq \infty \Rightarrow \Gamma_F = -1$$
-$$V(z) = j2V_0 + \sin(k_2z) \quad |V(z)| = 2|V_0| |\sin(k_2z)|$$
-$$I(z) = 2j\frac{V_0}{Z_0} \cos(k_2z) \quad |I(z)| = 2\left|\frac{V_0}{Z_0}\right| |\cos(k_2z)|$$
-$$\Gamma(z) = -e^{-j2k_2z}$$
-$$\overline{Z_1}(z) = j\tan(k_2z) \quad \overline{y_1}(z) = -j\cot(k_2z)$$</p>
-  <p>3) End Impedance:
-$$\overline{Z_F} \triangleq jx \quad \overline{y_F} \triangleq jb \quad |\Gamma_F| = 1 \quad (\Gamma_F = e^{j\phi_F})$$
-$$V(z) = 2V_0 + e^{j\phi_F} \cos(k_2z - \frac{\phi_F}{2}) \quad |V(z)| = 2|V_0| |\cos(k_2z - \frac{\phi_F}{2})|$$
-$$I(z) = 2j\frac{V_0}{Z_0} e^{j\frac{\phi_F}{2}} \sin(k_2z - \frac{\phi_F}{2}) \quad |I(z)| = 2\left|\frac{V_0}{Z_0}\right| |\sin(k_2z - \frac{\phi_F}{2})|$$
-$$\Gamma(z) = e^{j(\phi_F - 2k_2z)}$$
-$$\overline{Z_1}(z) = -j\cot(k_2z - \frac{\phi_F}{2}) \quad \overline{y_1}(z) = j\tan(k_2z - \frac{\phi_F}{2})$$</p>
-  <p><strong>3. Mixed Reflection State</strong></p>
-  <p>$$V(z) = V_0(1 + \Gamma_F e^{-j2k_2z}) \quad |V(z)| = |V_0| (1 + |\Gamma_F| e^{j(\phi_F - 2k_2z)})$$
-$$I(z) = \frac{V_0}{Z_0} (1 - \Gamma_F e^{-j2k_2z}) \quad |I(z)| = \left|\frac{V_0}{Z_0}\right| (1 - |\Gamma_F| e^{j(\phi_F - 2k_2z)})$$
-$$\Gamma(z) = |\Gamma_F| e^{j(\phi_F - 2k_2z)}$$
-$$\overline{Z_1}(z) = \frac{1 - \Gamma_F e^{-j2k_2z}}{1 + \Gamma_F e^{-j2k_2z}} \quad \overline{y_1}(z) = \frac{1 - \Gamma_F e^{-j2k_2z}}{1 + \Gamma_F e^{-j2k_2z}}$$</p>
-  <p>---</p>
+    <p><em>Two diagrams in red across the top of the page set out the order in which the quantities are worked out. In the first: from $\bar{z}_F$ or $\bar{y}_F$ to $\Gamma_F$, from $\Gamma_F$ to $\Gamma$, and from there to $V$, $I$, $\bar{z}_i$ and $\bar{y}_i$. The second is the same chain laid out as the Smith chart takes it.</em></p>
 
-  <div class="figure"><img src="images/ant_page_23_diag_1.png" class="diagram" alt="Page 23 Fallback Diagram" /></div>
+    <p><strong>&#9313; The complete standing-wave state.</strong></p>
+    <p><strong>1) The far end open.</strong> $\bar{z}_F \triangleq \infty$, $\bar{y}_F \triangleq 0$, $\Gamma_F = +1$.</p>
+    <p>$$ \left\{ \begin{aligned} V(z) &= 2 V_{0+} \cos k_z z, && |V(z)| = 2 |V_{0+}|\, |\cos k_z z| \\ I(z) &= 2j\, \frac{V_{0+}}{Z_c} \sin k_z z, && |I(z)| = 2 \left| \frac{V_{0+}}{Z_c} \right| |\sin k_z z| \\ \Gamma(z) &= + e^{-j 2 k_z z} \\ \bar{z}_i(z) &= -j \cot k_z z, && \bar{y}_i(z) = j \tan k_z z \end{aligned} \right. $$</p>
+    <div class="figure"><img src="images/ant_page_23_diag_4.png" class="diagram" alt="Standing wave patterns of the voltage and current magnitudes along the line, a quarter wavelength out of step with one another" /><div class="caption">$|V|$ and $|I|$ along the line, each a half wavelength apart and a quarter wavelength out of step.</div></div>
+    <div class="figure"><img src="images/ant_page_23_diag_1.png" class="diagram" alt="The real part of the reflection coefficient and the imaginary part of the normalised impedance plotted along the line" /><div class="caption">$\operatorname{Re}\Gamma$ and $\operatorname{Im} \bar{z}_i$ along the line for the same case.</div></div>
 
+    <p><strong>2) The far end shorted.</strong> $\bar{z}_F \triangleq 0$, $\bar{y}_F \triangleq \infty$, $\Gamma_F = -1$.</p>
+    <p>$$ \left\{ \begin{aligned} V(z) &= j\, 2 V_{0+} \sin k_z z, && |V(z)| = 2 |V_{0+}|\, |\sin k_z z| \\ I(z) &= \frac{2 V_{0+}}{Z_c} \cos k_z z, && |I(z)| = 2 \left| \frac{V_{0+}}{Z_c} \right| |\cos k_z z| \\ \Gamma(z) &= - e^{-j 2 k_z z} \\ \bar{z}_i(z) &= j \tan k_z z, && \bar{y}_i(z) = -j \cot k_z z \end{aligned} \right. $$</p>
+    <div class="figure"><img src="images/ant_page_23_diag_5.png" class="diagram" alt="Standing wave patterns of voltage and current for a shorted line, with the voltage zero at the short" /><div class="caption">$|V|$ and $|I|$ for the shorted line &mdash; the pattern of the open line shifted by a quarter wavelength.</div></div>
+    <div class="figure"><img src="images/ant_page_23_diag_2.png" class="diagram" alt="The real part of the reflection coefficient and the imaginary part of the normalised impedance for a shorted line" /><div class="caption">$\operatorname{Re}\Gamma$ and $\operatorname{Im} \bar{z}_i$ for the shorted line.</div></div>
 
-  <div class="figure"><img src="images/ant_page_23_diag_2.png" class="diagram" alt="Page 23 Fallback Diagram" /></div>
+    <p><strong>3) The far end a pure reactance.</strong> $\bar{z}_F \triangleq jx$, $\bar{y}_F \triangleq jb$, $|\Gamma_F| = 1$ with $\Gamma_F = e^{\,j\varphi_F}$.</p>
+    <p>$$ \left\{ \begin{aligned} V(z) &= 2 V_{0+} e^{\,j\varphi_F/2} \cos\!\left( k_z z - \frac{\varphi_F}{2} \right), && |V(z)| = 2 |V_{0+}| \left| \cos\!\left( k_z z - \frac{\varphi_F}{2} \right) \right| \\ I(z) &= 2j\, \frac{V_{0+}}{Z_c} e^{\,j\varphi_F/2} \sin\!\left( k_z z - \frac{\varphi_F}{2} \right), && |I(z)| = 2 \left| \frac{V_{0+}}{Z_c} \right| \left| \sin\!\left( k_z z - \frac{\varphi_F}{2} \right) \right| \\ \Gamma(z) &= e^{\,j(\varphi_F - 2 k_z z)} \\ \bar{z}_i(z) &= -j \cot\!\left( k_z z - \frac{\varphi_F}{2} \right), && \bar{y}_i(z) = j \tan\!\left( k_z z - \frac{\varphi_F}{2} \right) \end{aligned} \right. $$</p>
+    <div class="figure"><img src="images/ant_page_23_diag_6.png" class="diagram" alt="Standing wave patterns for a reactive termination, shifted along the line by half the reflection phase" /><div class="caption">The same patterns, shifted along the line by $\varphi_F / 2k_z$.</div></div>
+    <div class="figure"><img src="images/ant_page_23_diag_3.png" class="diagram" alt="The real part of the reflection coefficient and the imaginary part of the normalised impedance for a reactive termination" /><div class="caption">$\operatorname{Re}\Gamma$ and $\operatorname{Im}\bar{z}_i$ for the reactive end.</div></div>
+
+    <p><strong>&#9314; The partly standing-wave state.</strong></p>
+    <p>$$ \left\{ \begin{aligned} V(z) &= V_{0+} \left( 1 + \Gamma_F e^{-j 2 k_z z} \right), && |V(z)| = |V_{0+}| \left| 1 + |\Gamma_F| e^{\,j(\varphi_F - 2k_z z)} \right| \\ I(z) &= \frac{V_{0+}}{Z_c} \left( 1 - \Gamma_F e^{-j 2 k_z z} \right), && |I(z)| = \left| \frac{V_{0+}}{Z_c} \right| \left| 1 - |\Gamma_F| e^{\,j(\varphi_F - 2k_z z)} \right| \\ \Gamma(z) &= |\Gamma_F|\, e^{\,j(\varphi_F - 2 k_z z)} \\ \bar{z}_i(z) &= \frac{1 + \Gamma_F e^{-j 2 k_z z}}{1 - \Gamma_F e^{-j 2 k_z z}}, && \bar{y}_i(z) = \frac{1 - \Gamma_F e^{-j 2 k_z z}}{1 + \Gamma_F e^{-j 2 k_z z}} \end{aligned} \right. $$</p>
+    <div class="figure"><img src="images/ant_page_23_diag_7.png" class="diagram" alt="Voltage and current magnitudes that ripple along the line without reaching zero, and the reflection coefficient's real part below them" /><div class="caption">Now $|V|$ and $|I|$ ripple without ever falling to zero; the depth of the ripple measures $|\Gamma_F|$.</div></div>
 
   </div>
   <hr />
