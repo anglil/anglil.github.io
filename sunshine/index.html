@@ -1721,7 +1721,10 @@ const TEMP={
            '18.4/17 all pass. This is what the north-east monsoon does '+
            'to a winter that the temperature axes alone rank in the '+
            'wrong order. Land only; it cannot admit a cell, only '+
-           'remove one. Dark-green line = combined boundary.'},
+           'remove one. The gate is decided per 2.5 arc-min cell and this '+
+           'tint is the share of each 0.25° cell it cuts, so a valley '+
+           'floor can sit ungated inside a cell that is mostly cut — '+
+           'Medellín is exactly that. Dark-green line = combined boundary.'},
  tL3:{idx:2,title:'Coconut: annual mean °C · 1991–2020',
       lo:0,hi:30,thr:17.8,band:null,
       ticks:[0,10,15,18,22,26,30],
@@ -1747,6 +1750,14 @@ for(const b of document.querySelectorAll('#tempMetric button'))
 // position on the colour ramp. d.invert flips it for layers where a lower
 // value is the favourable one, so warm colours always mean "good for
 // coconuts" whichever layer is showing. No current layer sets it.
+const GATE_FINE=24,GATE_ROWS=180*GATE_FINE,GATE_COLS=360*GATE_FINE,
+      GATE_K=GATE_FINE/4;   // 2.5 arc-min subcells per 0.25 deg cell, per axis
+function gatedAt(lat,lon){
+  const g=TEMP_DATA&&TEMP_DATA.gateBits;if(!g)return false;
+  const r=Math.min(GATE_ROWS-1,Math.max(0,Math.floor((90-lat)*GATE_FINE)));
+  const c=Math.min(GATE_COLS-1,Math.max(0,Math.floor((lon+180)*GATE_FINE)));
+  const k=r*GATE_COLS+c;return ((g[k>>3]>>(7-(k&7)))&1)===1;
+}
 const rampPos=(d,v)=>{const x=(v-d.lo)/(d.hi-d.lo);return d.invert?1-x:x;};
 let TEMP_DATA=null,tempLoading=null,tempPyr=null,tempPyrLayer=null;
 let tempCanvasLayer=null,boundaryCanvasLayer=null,boundaryOn=true;
@@ -1849,13 +1860,14 @@ async function ensureTempLoaded(){
   if(TEMP_DATA||tempLoading)return;
   document.getElementById('readout').textContent='Loading temperature layers…';
   tempLoading=(async()=>{
-    const [natBuf,deepBuf,bndBuf,bioBuf,fracBuf,wetBuf]=await Promise.all([
+    const [natBuf,deepBuf,bndBuf,bioBuf,fracBuf,wetBuf,gateBuf]=await Promise.all([
       fetchGzB64('coconut_temp_025_v3.b64'),
       fetchGzB64('coconut_deep_bay_v1.b64'),
       fetchGzB64('coconut_boundary_v13.geojson.gz.b64'),
       fetchGzB64('coconut_bio_025_v3.b64'),
       fetchGzB64('coconut_frac_025_v1.b64'),
-      fetchGzB64('coconut_wet_025_v1.b64')]);
+      fetchGzB64('coconut_wet_025_v1.b64'),
+      fetchGzB64('coconut_gate_fine_v1.b64')]);
     const planes=new Int16Array(4*TEMP_ROWS*TEMP_COLS);
     let pos=0;
     for(let p=0;p<4;p++)
@@ -1886,7 +1898,12 @@ async function ensureTempLoaded(){
     const wet=new Int16Array(2*TEMP_ROWS*TEMP_COLS);
     {let wp=0;for(let p=0;p<2;p++)
        wp=decodeTempPlane(wetBuf,wp,TEMP_ROWS,TEMP_COLS,wet,p*TEMP_ROWS*TEMP_COLS);}
-    TEMP_DATA={planes,bio,deep,landBits,frac,wet,
+    // The gate's own decision, one bit per 2.5 arc-min cell, packed
+    // MSB-first. The two wet planes above are 0.25 deg MEANS for display:
+    // recomputing the gate from them gates Medellin, whose valley floor
+    // is not gated but whose cell averages in the ridges around it.
+    const gateBits=gateBuf;
+    TEMP_DATA={planes,bio,deep,landBits,frac,wet,gateBits,
                boundary:{s0:byName.boundary_S0||[],
                          pockets:byName.boundary_S0_pockets||[],
                          // thresholds the line was built with, so a check can
@@ -1906,13 +1923,19 @@ function buildTempPyramid(){
   const d=TEMP[tempLayer],plane=TEMP_ROWS*TEMP_COLS;
   const base=new Float32Array(plane);
   if(d.wet){
-    // The gate is a conjunction of two coldest-quarter fields, so there is
-    // no single number to tint. Show where it actually fires: 100 where the
-    // cell is cut, 0 where it is not, which the pyramid then averages into
-    // a share at coarser zooms exactly as the viability tint does.
-    for(let k=0;k<plane;k++){
-      const t=TEMP_DATA.wet[k]/10,pr=TEMP_DATA.wet[plane+k];
-      base[k]=(TEMP_DATA.bio[plane+k]>0.5&&t<CRIT.cqt&&pr>CRIT.cqp)?100:0;
+    // The gate is a conjunction of two fields, so there is no single number
+    // to tint, and it is decided on a 2.5 arc-min cell rather than this
+    // 0.25 deg one. Show the share of each display cell that the gate cuts,
+    // read from the shipped decision -- recomputing it from the 0.25 deg
+    // means would cut Medellin, which the line includes.
+    const g=TEMP_DATA.gateBits;
+    for(let i=0;i<TEMP_ROWS;i++)for(let j=0;j<TEMP_COLS;j++){
+      let n=0;
+      for(let a=0;a<GATE_K;a++)for(let b=0;b<GATE_K;b++){
+        const k=(i*GATE_K+a)*GATE_COLS+(j*GATE_K+b);
+        n+=(g[k>>3]>>(7-(k&7)))&1;
+      }
+      base[i*TEMP_COLS+j]=n*100/(GATE_K*GATE_K);
     }
   }else if(d.bio!==undefined){
     // the bioclim planes live in their own array
@@ -2121,7 +2144,8 @@ function showTemp(lat,lon){
         wj=Math.min(TEMP_COLS-1,Math.max(0,Math.floor((lon+180)/0.25)));
   const wplane=TEMP_ROWS*TEMP_COLS,wk=wi*TEMP_COLS+wj;
   const cqt=TEMP_DATA.wet[wk]/10,cqp=TEMP_DATA.wet[wplane+wk];
-  const gated=land&&cqt<CRIT.cqt&&cqp>CRIT.cqp;
+  // the shipped decision, not a recomputation from the 0.25 deg means
+  const gated=gatedAt(lat,lon);
   // Land for the verdict is the build's union, not WorldClim's mask alone:
   // Saint Helena is absent from WorldClim entirely, so testing `land` here
   // would call it not-viable while the map draws it green. A non-zero pass

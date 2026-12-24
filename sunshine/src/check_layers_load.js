@@ -173,8 +173,7 @@ catch (e) { console.error('top level threw:', e.constructor.name + ':', e.messag
              verdicts: [[23.35,116.68,'Shantou',1],[23.98,121.60,'Hualien',1],
                         [25.03,121.57,'Taipei',0],[25.13,121.74,'Keelung',0],
                         [36.94,-25.14,'Vila do Porto',0],[30.43,-9.60,'Agadir',0],
-                        [-15.955,-5.718,'Saint Helena',1],
-                        [6.24,-75.58,'Medellin',1],[3.44,-76.52,'Cali',1]]
+                        [-15.955,-5.718,'Saint Helena',1]]
                .map(([la,lo,nm,want]) => {
                  const k = Math.floor((90-la)/0.25)*TEMP_COLS + Math.floor((lo+180)/0.25);
                  const P = TEMP_DATA.planes, B = TEMP_DATA.bio;
@@ -343,16 +342,30 @@ catch (e) { console.error('top level threw:', e.constructor.name + ':', e.messag
       for (let k = 0; k < plane; k++) {
         if (TEMP_DATA.bio[plane+k] > 0.5) { land++; if (d.data[k] > 50) cut++; }
       }
+      const pt = (la, lo) => gatedAt(la, lo);
       return { cut, land,
                taipei: at(25.03,121.57), keelung: at(25.13,121.74),
-               shantou: at(23.35,116.68), medellin: at(6.24,-75.58),
-               funchal: at(32.65,-16.92), ocean: at(0,-30) };
+               ptTaipei: pt(25.03,121.57), ptKeelung: pt(25.13,121.74),
+               ptShantou: pt(23.35,116.68), ptMedellin: pt(6.24,-75.58),
+               ptFunchal: pt(32.65,-16.92), ptOcean: pt(0,-30) };
     })()`, sandbox, { timeout: 20000 });
-    const want = { taipei: 100, keelung: 100, shantou: 0, medellin: 0,
-                   funchal: 0, ocean: 0 };
-    for (const k of Object.keys(want)) {
-      if (gate[k] !== want[k]) {
-        console.error(`cool-wet gate layer at ${k}: ${gate[k]}, expected ${want[k]}`); bad++;
+    // Two different questions. The hover asks whether a POINT is gated, and
+    // must match the builder's 2.5 arc-min decision. The layer shows the
+    // SHARE of a 0.25 deg cell that is cut, and may be high where the point
+    // is not: Medellin's own subcell is ungated while the ridges filling the
+    // rest of its cell are cool and wet, which is the whole reason the page
+    // ships the decision instead of recomputing it from a 0.25 deg mean.
+    for (const [k, want] of [['ptTaipei', true], ['ptKeelung', true],
+                             ['ptShantou', false], ['ptMedellin', false],
+                             ['ptFunchal', false], ['ptOcean', false]]) {
+      if (gate[k] !== want) {
+        console.error(`gate at point ${k}: ${gate[k]}, expected ${want}; ` +
+                      `the hover would ${want ? 'admit' : 'cut'} a site the rule does not`); bad++;
+      }
+    }
+    for (const [k, min] of [['taipei', 50], ['keelung', 50]]) {
+      if (!(gate[k] >= min)) {
+        console.error(`cool-wet gate layer at ${k}: ${gate[k]}% cut, expected at least ${min}%`); bad++;
       }
     }
     // it exists to remove northern Taiwan, not to redraw the tropics

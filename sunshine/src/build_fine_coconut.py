@@ -691,7 +691,7 @@ def main():
         with open(outg, "w") as f:
             f.write(base64.b64encode(gzip.compress(bits.tobytes(), 9)).decode())
         print(f"  wrote {outg} ({os.path.getsize(outg)/1e3:.0f} kB): "
-              f"{gate.shape[0]}x{gate.shape[1]} gate bitmask at {60//FINE} arc-min, "
+              f"{gate.shape[0]}x{gate.shape[1]} gate bitmask at {60/FINE:g} arc-min, "
               f"{int(gate.sum()):,} cells cut", flush=True)
 
     # Contour with the shipped builder's own functions, pointed at the fine
