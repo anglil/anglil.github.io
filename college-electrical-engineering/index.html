@@ -3178,7 +3178,7 @@
     <p>$$ \left\{ \begin{aligned} V_{BE1} &= V_{BE2} \\ I_{B1} &= I_{B2} \\ I_{C1} &= I_{C2} \\ I_O &\approx I_{E3} \end{aligned} \right. $$</p>
     <p>$$ I_O = \left( 1 - \frac{2}{\beta^2 + 2\beta + 2} \right) I_R, \qquad I_R = \frac{V_{CC} - 2 V_{BE}}{R}, \qquad R_O \approx \tfrac{1}{2}(\beta + 1)\, r_{ce3} $$</p>
 
-    <h3>V. The Main Uses of Current Sources</h3>
+    <h3>The Main Uses of Current Sources</h3>
     <p><strong>1) As a d.c. bias circuit</strong> &mdash; for the common-collector stage and for the differential amplifier.</p>
     <p><strong>2) As an active load resistance.</strong> For a common-emitter stage the ideal load is one whose d.c. resistance is small and whose a.c. resistance is large, because the two requirements pull in opposite directions:</p>
     <p>$$ \left\{ \begin{aligned} A_v &= \frac{\beta R_C}{r_{be}} && \text{a large } R_C \text{ gives a large } A_v && \text{(dynamic)} \\ V_{CC} &= I_C R_C + V_{CEQ} && \text{a small } R_C \text{ allows a small } V_{CC} && \text{(static)} \end{aligned} \right. $$</p>
@@ -3291,40 +3291,50 @@
     
   <div class="page" id="comm-page-7">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 7</div>
-  <p><strong>Six. Push-Pull Output Stage (Large Signal Analysis)</strong></p>
-  <p><strong>B. Class AB</strong></p>
-  <p><strong>Conduction Angle:</strong> Half of the conduction angle of the transistor in one period of the signal.
-- Class B: θ = 90°
-- Class A: θ = 180°
-- Class AB: θ ∈ (90°, 180°)</p>
-  <p><strong>C. Push-Pull Output Stage Output Power and Efficiency</strong></p>
-  <p><strong>Vom:</strong> Output Voltage Amplitude
-<strong>Iom:</strong> Output Current Amplitude</p>
-  <p><strong>Load Average Power:</strong>
-$$ P_0 = \frac{1}{2} \int_{0}^{2\pi} \left(\frac{V_{om} \sin(\omega t)}{R}\right)^2 d(\omega t) = \frac{1}{2} V_{om} I_{om} $$</p>
-  <p><strong>Power Supply Average Power:</strong>
-$$ P_{dc} = 2 \cdot \frac{1}{2\pi} \int_{0}^{\pi} V_{cc} I_{om} \sin(\omega t) d(\omega t) = \frac{2V_{cc}}{\pi} \frac{V_{om}}{R} $$</p>
-  <p><strong>Efficiency:</strong>
-$$ \eta = \frac{P_0}{P_{dc}} = \frac{\pi}{4} \frac{V_{om}}{V_{cc}} $$</p>
-  <p><strong>Transistor Total Power Consumption:</strong>
-$$ P_{dc} - P_0 = \frac{2V_{cc} V_{om}}{\pi R} - \frac{1}{2} \frac{V_{om}^2}{R} $$</p>
-  <p>If V_{o} can reach $\frac{2}{\pi} V_{cc}$, then the efficiency reaches its maximum value:
-$$ P_{Tmax} = \frac{2}{\pi^2} \frac{V_{cc}^2}{R} $$</p>
-  <p><strong>D. Composite Transistor</strong></p>
-  <p><strong>Four Types of Connections:</strong>
-- NNEB
-- PPEB
-- NPEB
-- PNEB</p>
-  <p><strong>Current Gain Factor:</strong>
-$$ \beta + \beta_1 (1 + \beta_1) (\alpha_1 + \beta_1 (\alpha_1) + \alpha_1 (\beta_1) - \alpha_1 (\beta_1 + 1)) $$</p>
-  <p><strong>Current Gain Factor:</strong>
-- NNEB: Same as input
-- PPEB: Same as input
-- NPEB: Same as input
-- PNEB: Same as input</p>
-  <p><strong>Input Resistance:</strong>
-$$ R_{se1} + R_1 + R_{be2} + \ldots + R_{be1} + \ldots $$</p>
+    <h3>VI. The Complementary Output Stage</h3>
+    <p>A large-signal stage, so it is treated graphically.</p>
+    <p><strong>What makes the last stage of a circuit different.</strong> It drives a comparatively heavy load, and it has to deliver enough signal power into it.</p>
+    <p><strong>What is asked of an output stage.</strong> A small $R_o$, a large $P_o$, a high $\eta$, a wide dynamic range and little distortion.</p>
+
+    <p><strong>1. The class-B complementary output stage.</strong></p>
+    <div class="figure"><img src="images/comm_page_7_diag_1.png" class="diagram" alt="Complementary output stage: an NPN and a PNP transistor with their bases joined to the input v_i and their emitters joined to the output, the NPN collector at plus V_CC and the PNP collector at minus V_CC, the load R_L from the output to ground" /><div class="caption">The two transistors conduct on opposite half-cycles, each working as an emitter follower into $R_L$.</div></div>
+    <p><strong>Quiescent:</strong> $v_i = 0$, $V_O = 0$, $I_O = 0$.</p>
+    <p><strong>Driven:</strong> on the positive half-cycle the NPN acts as an emitter follower and the output reaches about $V_{CC} - V_{CE(\text{sat})}$; on the negative half-cycle the PNP does the same and the output reaches about $-(V_{CC} - V_{CE(\text{sat})})$.</p>
+    <p>Quiescent power: $P_o = P_{DC} = 0$. Driven,</p>
+    <p>$$ P_{o\,\max} = \frac{1}{2}\,\frac{\big(V_{CC} - V_{CE(\text{sat})}\big)^2}{R_L} \approx \frac{1}{2}\,\frac{V_{CC}^2}{R_L} $$</p>
+    <p>$$ P_{DC\,\max} = \frac{2 V_{CC}}{\pi}\,\frac{V_{CC} - V_{CE(\text{sat})}}{R_L} \approx \frac{2}{\pi}\,\frac{V_{CC}^2}{R_L} $$</p>
+    <p>$$ \eta_{\max} \approx \frac{\pi}{4} \qquad \text{(driven to the limit)} $$</p>
+    <p><strong>Limiting ratings.</strong></p>
+    <p>$$ I_{CM} \geq \frac{V_{CC}}{R_L}, \qquad V_{(BR)CEO} \geq 2 V_{CC}, \qquad P_{CM} \geq \tfrac{1}{2} P_{T\,\max} = \frac{1}{\pi^2}\,\frac{V_{CC}^2}{R_L} $$</p>
+    <p><strong>Advantage.</strong> The positive-going and negative-going dynamic ranges come out nearly equal, each half behaving as an emitter follower.</p>
+    <p><strong>Drawback.</strong> Because each BJT has a threshold voltage $V_{th}$, there is crossover distortion.</p>
+
+    <p><strong>2. The class-AB complementary output stage.</strong></p>
+    <p><strong>Purpose 1:</strong> to get rid of the crossover distortion, by giving the two transistors a suitable quiescent operating point.</p>
+    <p><strong>Purpose 2:</strong> to make sure the drive amplitudes at the two bases are equal.</p>
+    <div class="figure"><img src="images/comm_page_7_diag_2.png" class="diagram" alt="Transfer characteristic v_o against v_i with a flat dead band straddling the origin, and beneath it the input sine wave drawn against the same v_i axis with time running downwards" /><div class="caption">The dead band in the transfer characteristic, and the input swinging through it.</div></div>
+    <div class="figure"><img src="images/comm_page_7_diag_3.png" class="diagram" alt="Output waveform: the solid curve is flattened either side of each zero crossing while the dashed curve shows the undistorted sine" /><div class="caption">Crossover distortion: the solid output against the dashed undistorted sine.</div></div>
+
+    <p><strong>B. Class AB.</strong> The conduction angle is half the angle, within one cycle of the signal, over which a transistor conducts:</p>
+    <p>$$ \text{class B: } \theta = 90^\circ, \qquad \text{class A: } \theta = 180^\circ, \qquad \text{class AB: } \theta \in (90^\circ,\, 180^\circ) $$</p>
+
+    <p><strong>C. The output power and efficiency of the complementary stage.</strong></p>
+    <p>$V_{om}$ is the amplitude of the output voltage and $I_{om}$ that of the output current. The average power in the load is</p>
+    <p>$$ P_o = \frac{1}{2\pi} \int_0^{2\pi} \frac{(V_{om} \sin \omega t)^2}{R}\, d(\omega t) = \tfrac{1}{2} V_{om} I_{om} $$</p>
+    <p>and the average power drawn from the supply is</p>
+    <p>$$ P_{DC} = 2 \cdot \frac{1}{2\pi} \int_0^{\pi} V_{CC} I_{om} \sin \omega t \; d(\omega t) = \frac{2 V_{CC}}{\pi}\,\frac{V_{om}}{R_L} $$</p>
+    <p>so the efficiency is</p>
+    <p>$$ \eta = \frac{P_o}{P_{DC}} = \frac{\pi}{4}\,\frac{V_{om}}{V_{CC}} $$</p>
+    <p>and the power dissipated in the transistors is</p>
+    <p>$$ P_{DC} - P_o = \frac{2 V_{CC}}{\pi}\,\frac{V_{om}}{R_L} - \frac{1}{2}\,\frac{V_{om}^2}{R_L} $$</p>
+    <p>If $V_o$ can reach $\dfrac{2}{\pi} V_{CC}$, that dissipation takes its largest value,</p>
+    <p>$$ P_{T\,\max} = \frac{2}{\pi^2}\,\frac{V_{CC}^2}{R_L} $$</p>
+
+    <p><strong>D. The composite transistor.</strong></p>
+    <p>There are four ways of connecting the pair: <strong>NNEB</strong>, <strong>PPEB</strong>, <strong>NPCB</strong>, <strong>PNCB</strong>.</p>
+    <p>$$ \text{current gain: } \beta_1 + \beta_2(1 + \beta_1), \quad \beta_1 + \beta_2(\beta_1 + 1), \quad \beta_1(1 + \beta_2), \quad \beta_1(\beta_2 + 1) $$</p>
+    <p>The composite behaves as the same type as the input transistor, and its input resistance is</p>
+    <p>$$ r_{be1} + (\beta_1 + 1)\, r_{be2} \quad \text{for the first two}, \qquad r_{be1} \quad \text{for the last two} $$</p>
   </div>
   <hr />
 
