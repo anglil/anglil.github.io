@@ -2559,7 +2559,7 @@
     $$ = [(I-I_1) + (I-I_1-I_2) + \dots + I_{n+1}] R $$
     $$ \therefore 2U_{CB} = n I R $$
     <p>Also, from the loop equations:</p>
-    $$ \begin{cases} I_k R + i_k' R = i_{k-1}' R + I_k R \\ I_k R + i_k'' R = i_k' R + I_{k+1} R \end{cases} \implies \begin{cases} i_{k-1}' + I_k = i_k'' \\ i_k' = I_k + i_k'' \end{cases} $$
+    $$ \begin{cases} I_{k-1} R + i_{k-1}' R = i_{k-1} R + I_k R \\ I_k R + i_k' R = i_k R + I_{k+1} R \end{cases} \implies \begin{cases} i_{k-1}' + I_k = i_k' \\ i_{k-1}' = I_k + i_k \end{cases} $$
     <p>Solving this yields $4I_k = I_{k+1} + I_{k-1}$. Transforming this recurrence relation:</p>
     $$ I_{n+1} - (2-\sqrt{3})I_n = (2+\sqrt{3}) [I_n - (2-\sqrt{3})I_{n-1}] $$
     <p>Because of conjugate symmetry, $I_{n+1} = I_1$, $I_n = I_2$. Solving gives:</p>
@@ -2586,9 +2586,10 @@
     $$ \frac{(R_{n-1} + 2r) r}{R_{n-1} + 3r} = R_n $$
     $$ \frac{(2-\sqrt{3})r[R_{n-1} + (1-\sqrt{3})r]}{R_{n-1} + 3r} = R_n + (1-\sqrt{3})r $$
     <p>Rearranging the terms gives:</p>
-    $$ \frac{1}{R_n + (1-\sqrt{3})r} - \frac{2+\sqrt{3}}{R_{n-1} + (1-\sqrt{3})r} = \frac{1}{(2-\sqrt{3})r} = 2+\sqrt{3} $$
+    $$ \frac{1}{R_n + (1-\sqrt{3})r} = \frac{1}{(2-\sqrt{3})r} + \frac{(2+\sqrt{3})r}{(2-\sqrt{3})r\left[R_{n-1} + (1-\sqrt{3})r\right]} $$
+    $$ \therefore \frac{\dfrac{1}{R_n + (1-\sqrt{3})r} + \dfrac{1}{2\sqrt{3}r}}{\dfrac{1}{R_{n-1} + (1-\sqrt{3})r} + \dfrac{1}{2\sqrt{3}r}} = 7 + 4\sqrt{3} $$
     <p>Solving the recurrence relation:</p>
-    $$ R_n = -\frac{1}{2\sqrt{3}}r + \left[ \frac{1}{R_1 + (1-\sqrt{3})r} + \frac{1}{2\sqrt{3}r} \right] (7+4\sqrt{3})^{n-1} + (\sqrt{3}-1)r $$
+    $$ R_n = \frac{1}{\left[ \dfrac{1}{R_1 + (1-\sqrt{3})r} + \dfrac{1}{2\sqrt{3}r} \right](7+4\sqrt{3})^{n-1} - \dfrac{1}{2\sqrt{3}r}} + (\sqrt{3}-1)r $$
     <p>When $n \to \infty$:</p>
     $$ R_\infty = (\sqrt{3}-1)r $$
     </div>
@@ -2623,11 +2624,10 @@
     <img src="images/ch06_cross_grid.png" alt="Cross grid" style="max-width: 25%; display: block; margin: 1em auto;">
     <div style="overflow: hidden;">
     <p>Find equivalent resistance between A and B.</p>
-    <p>Assume $I$ flows into A and out of O. Solving yields $I_1' = \frac{7}{24} I, I_2' = \frac{1}{8} I$.</p>
-    <p>Assume $I$ flows into O and out of B. Solving yields $I_1'' = \frac{7}{24} I, I_2'' = \frac{5}{24} I$.</p>
-    $$ \therefore I_1 = \frac{7}{24}I + \frac{7}{24}I = \frac{14}{24} I, \quad I_2 = \frac{1}{8}I + \frac{5}{24}I = \frac{1}{3} I $$
-    $$ \therefore U_{AB} = I_1 r + I_2 \cdot 2r \implies R_{AB} = \frac{U_{AB}}{I} = \left(\frac{14}{24} + \frac{2}{3}\right)r = \frac{30}{24} r = \frac{5}{4} r $$
-    <p>(Note: The manuscript calculation is approximated as $\frac{29}{24} r$ based on the diagram labels).</p>
+    <p>Assume $I$ flows into A and out of O. Solving yields $I_1' = \frac{I}{2}, I_2' = \frac{I}{8}$.</p>
+    <p>Assume $I$ flows into O and out of B. Solving yields $I_1'' = \frac{I}{24}, I_2'' = \frac{5}{24} I$.</p>
+    $$ \therefore I_1 = \frac{I}{2} + \frac{I}{24} = \frac{13}{24} I, \quad I_2 = \frac{I}{8} + \frac{5}{24}I = \frac{1}{3} I $$
+    $$ \therefore U_{AB} = I_1 r + I_2 \cdot 2r \implies R_{AB} = \frac{U_{AB}}{I} = \left(\frac{13}{24} + \frac{2}{3}\right)r = \frac{29}{24} r $$
     </div>
     <div style="clear: both;"></div>
 
@@ -2709,7 +2709,7 @@
 
     <p><strong>1) Parallel plate capacitor (ignoring edge effects):</strong></p>
     <img src="images/ch06_parallel_plate.png" alt="Parallel plate capacitor" style="max-width: 40%; display: block; margin: 1em auto;">
-    $$ E_{\Delta S} = \frac{\sigma \Delta S}{\varepsilon_0} \implies E = \frac{Q}{\varepsilon_0 S} \implies U = E d = \frac{Q d}{\varepsilon_0 S} $$
+    $$ E \Delta S = \frac{\sigma \Delta S}{\varepsilon_0} \implies E = \frac{\sigma}{\varepsilon_0} = \frac{Q}{\varepsilon_0 S} \implies U = E d = \frac{Q d}{\varepsilon_0 S} $$
     $$ \therefore C = \frac{Q}{U} = \frac{\varepsilon_0 S}{d} $$
 
     <p><strong>2) Tilted parallel plate capacitor ($h \ll d$):</strong></p>
