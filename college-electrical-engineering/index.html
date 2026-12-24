@@ -6759,24 +6759,38 @@
     
   <div class="page" id="ant-page-26">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 26</div>
-  <p>2. Folded dipole
-$$\rho_{r} \approx 2 \times 73 \Omega$$
-$$Z_{in} \approx 4 \times 73 \Omega$$</p>
-  <p>3. Monopole antenna
-$$D = 2D_{folded}$$
-$$\lambda = \frac{\lambda}{4}$$</p>
-  <p>4. Inverted L antenna
-$$\Delta R_{end}$$</p>
-  <p>5. Dipole antenna - Yagi-Uda</p>
-  <p>6. Planar antenna
-Far field: Conductors/ferromagnetic materials + image principle.
-$$\vec{J}_{ms} = -\hat{n} \times \vec{E}$$
-$$\vec{J}_{es} = \hat{n} \times \vec{H}$$</p>
-  <p>1. Guided wave. ($\vec{E}_{y} = \hat{y} E_{0}$)
-$$\vec{J}_{ms} = \hat{x} \vec{J}_{m} = \hat{x} \cdot 2 \vec{E}_{0}$$
-$$\vec{H}_{mo} = -j \omega \epsilon_{0} \mu_{0} \vec{E}_{0} \cdot ab \sin \left(\frac{\pi a}{2} \cos \phi \right) \sin \left(\frac{\pi b}{2} \cos \phi \right)$$
-$$\vec{H}_{mp} = -j \omega \epsilon_{0} \mu_{0} \vec{E}_{0} \cdot ab \sin \left(\frac{\pi a}{2} \cos \phi \right) \sin \left(\frac{\pi b}{2} \cos \phi \right)$$
-$$\vec{H}_{mp} = -j \omega \epsilon_{0} \mu_{0} \vec{E}_{0} \cdot ab \sin \left(\frac{\pi a}{2} \cos \phi \right) \sin \left(\frac{\pi b}{2} \cos \phi \right)$$</p>
+    <p><strong>&#9313; The folded dipole.</strong></p>
+    <div class="figure"><img src="images/ant_page_26_diag_1.png" class="diagram" alt="A folded dipole: a loop of wire half a wavelength long, fed at the middle of one side" /><div class="caption">The folded dipole, $\lambda/2$ long.</div></div>
+    <p>$$ R_r \approx 2 \times 73\,\Omega, \qquad Z_{in} \approx 4 \times 73\,\Omega $$</p>
+
+    <p><strong>&#9314; The monopole.</strong></p>
+    <div class="figure"><img src="images/ant_page_26_diag_2.png" class="diagram" alt="A quarter-wave rod standing on a ground plane, with its image shown dashed below" /><div class="caption">A rod of length $l$ on a ground plane; the dashed part is its image.</div></div>
+    <p>$$ D = 2 D_{\text{symmetric dipole}} $$</p>
+    <p>and for $l = \dfrac{\lambda}{4}$, $D = 2 \times 1.64 = 3.4 = 5.16\ \text{dB}$.</p>
+
+    <p><strong>&#9315; The inverted-L and inverted-F antennas:</strong> a monopole bent over.</p>
+    <div class="figure"><img src="images/ant_page_26_diag_3.png" class="diagram" alt="A monopole bent into an L, and below it the same with a short extra leg to earth making an F" /><div class="caption">Bent over into an L; adding the short leg makes the F.</div></div>
+    <p>The extra leg of the inverted F is there to raise $R_{rad}$.</p>
+
+    <p><strong>&#9651;</strong> &#9312; to &#9315; are standing-wave antennas: the far end is open.</p>
+
+    <p><strong>&#9316; The travelling-wave antenna</strong> &mdash; Yagi and Uda.</p>
+    <div class="figure"><img src="images/ant_page_26_diag_4.png" class="diagram" alt="Three parallel elements a quarter wavelength apart, the middle one fed, with the beam drawn off to one side" /><div class="caption">The elements stand $\lambda/4$ apart; only the middle one is fed, and the beam goes to the right.</div></div>
+    <p>$$ \begin{aligned} \text{element 1, a little longer than } \tfrac{\lambda}{2}: \;\; & Z_{in,B} \text{ is inductive} \\ \text{element 2, equal to } \tfrac{\lambda}{2}: \;\; & \text{it induces a field in 1 and in 3 (nearly the far field)} \\ \text{element 3, a little shorter than } \tfrac{\lambda}{2}: \;\; & Z_{in,C} \text{ is capacitive} \end{aligned} $$</p>
+    <p>So 1 with 2, or 3 with 2, add in the $\hat{x}$ direction and cancel in the $-\hat{x}$ direction. Element 1 is the reflector, 2 the driven element, 3 the director.</p>
+
+    <p><strong>5. Aperture antennas.</strong></p>
+    <p>Far out, the conductor &mdash; electric or magnetic &mdash; is replaced by its equivalent and images are used:</p>
+    <p>$$ \vec{J}_{ms} = -\hat{n} \times \vec{E}, \qquad \vec{J}_{es} = \hat{n} \times \vec{H} $$</p>
+    <p><strong>&#9312; The mouth of a rectangular waveguide,</strong> with $\vec{E}_y = \hat{y} E_0$.</p>
+    <div class="figure"><img src="images/ant_page_26_diag_5.png" class="diagram" alt="The mouth of the guide in the x-y plane, with the magnetic surface current across it and the field E-y, the wave going out along z" /><div class="caption">The mouth seen edge on: $\vec{E}_y$ across it and $\vec{J}_{ms}$ along $\hat{x}$, the wave leaving along $z$.</div></div>
+    <p>$$ \vec{J}_{ms} = \hat{x}\, J_m = \hat{x} \cdot 2 E_0 \qquad \left\{ \begin{aligned} &\text{for the amplitude, } R \approx r \\ &\text{for the phase, } R \approx r - r' \cos\psi \end{aligned} \right. $$</p>
+    <p>$$ \vec{A}_m = \hat{x} \cdot \frac{\varepsilon\, e^{-jkr}}{2\pi r}\, E_0\, ab\, \mathrm{Sa}\!\left( \frac{k \sin\theta \cos\varphi}{2}\, a \right) \mathrm{Sa}\!\left( \frac{k \sin\theta \sin\varphi}{2}\, b \right) $$</p>
+    <p>$$ A_{mr} = \sin\theta \cos\varphi\, A_m, \qquad A_{m\theta} = \cos\theta \cos\varphi\, A_m, \qquad A_{m\varphi} = -\sin\varphi\, A_m $$</p>
+    <p>$$ H_{m\theta} \approx -j\omega A_{m\theta}, \qquad H_{m\varphi} \approx -j\omega A_{m\varphi} $$</p>
+    <p>$$ E_{m\theta} \approx \eta H_{m\varphi}, \qquad E_{m\varphi} \approx -\eta H_{m\theta} $$</p>
+    <div class="figure"><img src="images/ant_page_26_diag_6.png" class="diagram" alt="A single forward lobe along z in the E plane" /><div class="caption">The $E$ plane: one lobe along $z$.</div></div>
+    <div class="figure"><img src="images/ant_page_26_diag_7.png" class="diagram" alt="A single forward lobe along z in the H plane, broader than in the E plane" /><div class="caption">The $H$ plane: one lobe again, broader.</div></div>
   </div>
   <hr />
 
