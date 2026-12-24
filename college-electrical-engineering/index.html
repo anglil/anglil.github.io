@@ -481,21 +481,36 @@
   
   <div class="page" id="page-13">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 13</div>
-  <h3>Positive and Negative Feedback Operational Amplifier Circuit</h3>
-  <p>Assume a small positive noise is suddenly generated at the output end. Thus, the voltage at the + input increases slightly. Since \( u_+ = A(u_+ - u_-) \), and \( A \) is very large, \( u_+ \) exceeds the linear region. Hence, \( u_+ \) directly becomes \( +U_{sat} \). Conversely, if a small negative noise is generated at the output end, \( u_- \) will become \( -U_{sat} \).</p>
-  <p>Property ①: Due to the input resistance being infinitely large, the virtual short circuit still holds.</p>
-  <p>Property ②: Since there is no \( u_+ = u_- \in [-U_{sat}, +U_{sat}] \) relationship, the virtual short circuit no longer holds.</p>
-  <p>Property ③: \( A \to \infty \)</p>
-  <h3>1. Feedback Comparator</h3>
-  <p>Assume a noise is generated. The operational amplifier's output becomes \( +U_{sat} \). According to the virtual short circuit, \( u_+ = \frac{R_1}{R_1 + R_2} U_{sat} \). When \( u_i &lt; \frac{R_1}{R_1 + R_2} U_{sat} \), the operational amplifier's output is \( U_{sat} \). When \( u_i \) increases to exceed \( \frac{R_1}{R_1 + R_2} U_{sat} \), due to the positive feedback, the output becomes \( -U_{sat} \). According to the virtual short circuit, \( u_+ = -\frac{R_2}{R_1 + R_2} U_{sat} \). Once \( u_i \) decreases to below \( -\frac{R_2}{R_1 + R_2} U_{sat} \), the output reverts to \( -U_{sat} \).</p>
-  <p>The feedback comparator increases to \( \frac{R_1}{R_1 + R_2} U_{sat} \) or decreases to \( -\frac{R_2}{R_1 + R_2} U_{sat} \). The output changes. This characteristic can be used in signal detection to some extent (within the feedback width) to eliminate noise interference.</p>
-  <h3>2. Pulse Sequence Generator</h3>
-  <p>Assume a small disturbance causes the output voltage \( u_o = -U_{sat} \). When \( u_+ = -0.5 U_{sat} \), the capacitor starts charging. The voltage across the capacitor \( u_C \) is given by:
-$$ u_C = -U_{sat} + [0.5U_{sat} - (-U_{sat})] e^{-\frac{t}{RC}} $$</p>
-  <p>When \( u_C \) reaches \( -0.5 U_{sat} \), \( u_0 \) jumps to \( U_{sat} \). At this point, \( u_+ = 0.5 U_{sat} \). The capacitor starts discharging:
-$$ u_C = U_{sat} + [0.5U_{sat} - (-U_{sat})] e^{-\frac{t}{RC}} $$</p>
-
-  <div class="figure"><img src="images/page_13_diag_1.png" class="diagram" alt="Page 13 Fallback Diagram" /></div>
+  <p><strong>&#9651; The positive-feedback operational-amplifier circuit.</strong></p>
+  <div class="figure"><img src="images/page_13_diag_1.png" class="diagram" alt="Positive-feedback operational-amplifier circuit: the source reaches the non-inverting input through R_1 and R_f returns the output to the same terminal" /><div class="caption">Here the feedback resistance $R_f$ returns the output to the <em>non-inverting</em> input.</div></div>
+  <p>Suppose a small positive noise suddenly appears at the output terminal. The voltage at the $u_+$ terminal then rises slightly; and since</p>
+  <p>$$ u_o = A\,(u_+ - u_-) $$</p>
+  <p>with $A$ very large, $u_d$ is driven out of the linear region, so $u_o$ goes straight to $+U_{sat}$. Conversely, if a small negative noise appears at the output terminal, $u_o$ goes to $-U_{sat}$.</p>
+  <p><strong>Properties.</strong></p>
+  <p><strong>&#9312;</strong> The input resistance is still infinitely large, so the virtual open circuit still holds.</p>
+  <p><strong>&#9313;</strong> The relation $\infty\,(u_+ - u_-) = u_o \in [-U_{sat},\, +U_{sat}]$ no longer exists, so the virtual short circuit no longer holds.</p>
+  <p><strong>&#9314;</strong> $A \rightarrow \infty$.</p>
+  <p><strong>1) The hysteresis comparator.</strong></p>
+  <div class="figure"><img src="images/page_13_diag_2.png" class="diagram" alt="Hysteresis comparator: u_i at the inverting input, R_1 from the non-inverting input to the common terminal and R_2 from the output back to the non-inverting input" /><div class="caption">$u_i$ drives the inverting input; $R_1$ and $R_2$ form the positive-feedback divider at the non-inverting input.</div></div>
+  <p>Suppose that because of noise the output of the operational amplifier has become $+U_{sat}$. By the virtual open circuit,</p>
+  <p>$$ u_+ = \frac{R_1}{R_1 + R_2}\,U_{sat} $$</p>
+  <p>So long as</p>
+  <p>$$ u_i &lt; \frac{R_1}{R_1 + R_2}\,U_{sat} $$</p>
+  <p>the output of the amplifier stays at $U_{sat}$. When $u_i$ grows past $\dfrac{R_1}{R_1 + R_2}U_{sat}$, the positive feedback drives the output to $-U_{sat}$, and by the virtual open circuit</p>
+  <p>$$ u_+ = -\frac{R_1}{R_1 + R_2}\,U_{sat} $$</p>
+  <p>Once $u_i$ falls below $-\dfrac{R_1}{R_1 + R_2}U_{sat}$, the output changes back to $+U_{sat}$.</p>
+  <div class="figure"><img src="images/page_13_diag_3.png" class="diagram" alt="Hysteresis transfer characteristic: output jumps between plus and minus U_sat at two different thresholds, leaving a rectangular loop" /><div class="caption">The transfer characteristic $u_o$ against $u_i$. The width of the rectangle is the <em>hysteresis window</em>.</div></div>
+  <p>The output of the hysteresis comparator changes only when $u_i$ rises to $\dfrac{R_1}{R_1 + R_2}U_{sat}$ or falls to $-\dfrac{R_1}{R_1 + R_2}U_{sat}$. This property can, to a certain extent &mdash; within the hysteresis width &mdash; remove the interference of noise when a signal is being detected.</p>
+  <p><strong>2) The pulse-train generator.</strong></p>
+  <div class="figure"><img src="images/page_13_diag_4.png" class="diagram" alt="Pulse-train generator: capacitor C at the inverting input with R_2 in feedback, and two equal resistors R_1 forming the positive-feedback divider at the non-inverting input" /><div class="caption">The capacitor $C$ sits at the inverting input with $R_2$ in feedback, while two equal resistances $R_1$ form the positive-feedback divider at the non-inverting input, so that $u_+ = 0.5\,u_o$.</div></div>
+  <p>Suppose a small disturbance makes the output voltage $u_o = -U_{sat}$; at that moment $u_+ = -0.5\,U_{sat}$.</p>
+  <p>The capacitor begins to charge:</p>
+  <p>$$ u_C = -U_{sat} + \big[\,0 - (-U_{sat})\,\big]\,e^{-t/\tau} $$</p>
+  <p>When $u_C$ falls to $-0.5\,U_{sat}$, $u_o$ jumps to $U_{sat}$; at that moment $u_+ = 0.5\,U_{sat}$.</p>
+  <p>The capacitor begins to charge the other way:</p>
+  <p>$$ u_C = U_{sat} + \big[\,-0.5\,U_{sat} - U_{sat}\,\big]\,e^{-t/\tau} $$</p>
+  <p>When $u_C$ rises to $0.5\,U_{sat}$, $u_o$ jumps to $-U_{sat}$, and from here on the circuit is in its periodic steady state:</p>
+  <p>$$ u_C = -U_{sat} + \big[\,0.5\,U_{sat} - (-U_{sat})\,\big]\,e^{-t/\tau} $$</p>
 
   </div>
   <hr />
@@ -503,24 +518,117 @@ $$ u_C = U_{sat} + [0.5U_{sat} - (-U_{sat})] e^{-\frac{t}{RC}} $$</p>
   
   <div class="page" id="page-14">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 14</div>
-  <h3>Three-Port Network</h3>
-  <h3># Table 1:
-| Parameters | Conductance Parameters | Resistance Parameters | Transmission Parameters | Mixed Parameters |
-|------------|------------------------|-----------------------|-------------------------|------------------|
-| <strong>Equations</strong> | $$\left(\begin{array}{l}I_{1} \\ I_{2}\end{array}\right)=\left(\begin{array}{cc}G_{11} & G_{12} \\ G_{21} & G_{22}\end{array}\right)\left(\begin{array}{l}U_{1} \\ U_{2}\end{array}\right)$$ | $$\left(\begin{array}{l}U_{1} \\ U_{2}\end{array}\right)=\left(\begin{array}{cc}R_{11} & R_{12} \\ R_{21} & R_{22}\end{array}\right)\left(\begin{array}{l}I_{1} \\ I_{2}\end{array}\right)$$ | $$\left(\begin{array}{l}U_{1} \\ I_{1}\end{array}\right)=\left(\begin{array}{cc}T_{11} & T_{12} \\ T_{21} & T_{22}\end{array}\right)\left(\begin{array}{l}U_{2} \\ -I_{2}\end{array}\right)$$ | $$\left(\begin{array}{l}U_{1} \\ I_{2}\end{array}\right)=\left(\begin{array}{cc}H_{11} & H_{12} \\ H_{21} & H_{22}\end{array}\right)\left(\begin{array}{l}I_{1} \\ U_{2}\end{array}\right)$$ |
-| <strong>Symmetry Conditions</strong> | $$G_{12}=G_{21}$$ | $$R_{12}=R_{21}$$ | $$T_{11}T_{22}-T_{12}T_{21}=1$$ | $$H_{12}=-H_{21}$$ |
-| <strong>Symmetry Conditions</strong> | $$G_{11}=G_{22}$$ | $$R_{11}=R_{22}$$ | $$T_{11}=T_{22}$$ | $$H_{11}H_{22}-H_{12}H_{21}=1$$ |</h3>
-  <h3># Table 2:
-| Parameters | Conductance Parameters | Resistance Parameters | Transmission Parameters | Mixed Parameters |
-|------------|------------------------|-----------------------|-------------------------|------------------|
-| <strong>Resistance Parameters</strong> | $$\frac{R_{22}}{R_{21}}-\frac{R_{21}}{R_{22}}$$ | $$\frac{T_{12}}{T_{11}}-\frac{\Delta T}{T_{11}}$$ | $$\frac{1}{T_{21}}$$ | $$\frac{H_{12}}{H_{22}}$$ |
-| <strong>Conductance Parameters</strong> | $$\frac{R_{22}}{R_{21}}-\frac{R_{21}}{R_{22}}$$ | $$\frac{T_{12}}{T_{11}}-\frac{\Delta T}{T_{11}}$$ | $$\frac{1}{T_{21}}$$ | $$\frac{H_{12}}{H_{22}}$$ |
-| <strong>Transmission Parameters</strong> | $$\frac{1}{R_{21}}$$ | $$\frac{R_{22}}{R_{21}}-\frac{R_{21}}{R_{22}}$$ | $$\frac{T_{12}}{T_{11}}-\frac{\Delta T}{T_{11}}$$ | $$\frac{1}{H_{21}}$$ |
-| <strong>Mixed Parameters</strong> | $$\frac{1}{R_{21}}$$ | $$\frac{R_{22}}{R_{21}}-\frac{R_{21}}{R_{22}}$$ | $$\frac{T_{12}}{T_{11}}-\frac{\Delta T}{T_{11}}$$ | $$\frac{1}{H_{21}}$$ |</h3>
-  <h3># From R Parameters and G Parameters Viewpoint:
-$$\left\{\begin{array}{l}i_{1}=\left(G_{11}+G_{12}\right)u_{1}-G_{12}u_{2} \\ u_{1}=\left(R_{1}+R_{2}\right)i_{1}+R_{3}i_{2}\end{array}\right.$$</h3>
+  <h3>Two-Port Networks</h3>
 
-  <div class="figure"><img src="images/page_14_diag_1.png" class="diagram" alt="Page 14 Fallback Diagram" /></div>
+  <div class="figure">
+  <svg viewBox="0 0 980 215" xmlns="http://www.w3.org/2000/svg" role="img"
+       aria-label="A four-terminal network between network one and network two, and the same arrangement with a three-terminal network whose lower terminals are a single common terminal"
+       style="max-width:100%; height:auto; color:inherit;">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <!-- four-terminal -->
+      <rect x="150" y="50" width="150" height="75" rx="2"/>
+      <path d="M84 65 H150"/><path d="M84 110 H150"/>
+      <circle cx="80" cy="65" r="4"/><circle cx="80" cy="110" r="4"/>
+      <path d="M300 65 H366"/><path d="M300 110 H366"/>
+      <circle cx="370" cy="65" r="4"/><circle cx="370" cy="110" r="4"/>
+      <path d="M104 65 H126"/><path d="M120 60 L130 65 L120 70 Z" fill="currentColor"/>
+      <path d="M126 110 H104"/><path d="M110 105 L100 110 L110 115 Z" fill="currentColor"/>
+      <path d="M346 65 H324"/><path d="M330 60 L320 65 L330 70 Z" fill="currentColor"/>
+      <path d="M324 110 H346"/><path d="M340 105 L350 110 L340 115 Z" fill="currentColor"/>
+      <!-- three-terminal -->
+      <rect x="650" y="50" width="150" height="62" rx="2"/>
+      <path d="M584 65 H650"/><circle cx="580" cy="65" r="4"/>
+      <path d="M800 65 H866"/><circle cx="870" cy="65" r="4"/>
+      <path d="M725 112 V145"/><path d="M584 145 H866"/>
+      <circle cx="580" cy="145" r="4"/><circle cx="870" cy="145" r="4"/>
+      <path d="M604 65 H626"/><path d="M620 60 L630 65 L620 70 Z" fill="currentColor"/>
+      <path d="M846 65 H824"/><path d="M830 60 L820 65 L830 70 Z" fill="currentColor"/>
+      <path d="M725 180 V158"/><path d="M720 166 L725 156 L730 166 Z" fill="currentColor"/>
+    </g>
+    <g fill="currentColor" font-size="14" font-family="Georgia, 'Times New Roman', serif">
+      <text x="225" y="83" text-anchor="middle" font-size="13">four-terminal</text>
+      <text x="225" y="101" text-anchor="middle" font-size="13">network 3</text>
+      <text x="725" y="78" text-anchor="middle" font-size="13">three-terminal</text>
+      <text x="725" y="96" text-anchor="middle" font-size="13">network 3</text>
+      <text x="725" y="196" text-anchor="middle" font-size="12">common terminal</text>
+      <text x="80" y="165" text-anchor="middle" font-size="13">network 1</text>
+      <text x="372" y="165" text-anchor="middle" font-size="13">network 2</text>
+      <text x="580" y="196" text-anchor="middle" font-size="13">network 1</text>
+      <text x="870" y="196" text-anchor="middle" font-size="13">network 2</text>
+      <text x="70" y="78">+</text><text x="70" y="108">&#8722;</text>
+      <text x="52" y="95" font-style="italic">u<tspan font-size="10" dy="4">1</tspan></text>
+      <text x="380" y="78">+</text><text x="380" y="108">&#8722;</text>
+      <text x="398" y="95" font-style="italic">u<tspan font-size="10" dy="4">2</tspan></text>
+      <text x="570" y="78">+</text><text x="570" y="140">&#8722;</text>
+      <text x="548" y="112" font-style="italic">u<tspan font-size="10" dy="4">1</tspan></text>
+      <text x="880" y="78">+</text><text x="880" y="140">&#8722;</text><text x="898" y="112" font-style="italic">u<tspan font-size="10" dy="4">2</tspan></text>
+      <text x="115" y="52" text-anchor="middle" font-style="italic" font-size="12">i<tspan font-size="9" dy="3">1</tspan></text>
+      <text x="115" y="132" text-anchor="middle" font-style="italic" font-size="12">i<tspan font-size="9" dy="3">1</tspan></text>
+      <text x="335" y="52" text-anchor="middle" font-style="italic" font-size="12">i<tspan font-size="9" dy="3">2</tspan></text>
+      <text x="335" y="132" text-anchor="middle" font-style="italic" font-size="12">i<tspan font-size="9" dy="3">2</tspan></text>
+      <text x="615" y="52" text-anchor="middle" font-style="italic" font-size="12">i<tspan font-size="9" dy="3">1</tspan></text>
+      <text x="835" y="52" text-anchor="middle" font-style="italic" font-size="12">i<tspan font-size="9" dy="3">2</tspan></text>
+    </g>
+  </svg>
+  <div class="caption">Left: a four-terminal network 3 inserted between network 1 and network 2. Right: the same arrangement when network 3 has only three terminals, the lower terminals of the two ports being one and the same &mdash; the common terminal.</div>
+  </div>
+
+  <p>A two-port admits $C_4^2 = 6$ kinds of $u$&ndash;$i$ relation. We analyse four of them here: the conductance ($G$) parameters, the resistance ($R$) parameters, the transmission ($T$) parameters and the hybrid ($H$) parameters.</p>
+  <p><strong>Table 1 &mdash; the four parameter sets.</strong></p>
+
+  <table>
+  <thead><tr><th></th><th>Conductance parameters</th><th>Resistance parameters</th><th>Transmission parameters</th><th>Hybrid parameters</th></tr></thead>
+  <tbody>
+  <tr><td><strong>Parameter equations</strong></td>
+  <td>$\begin{pmatrix} I_1 \\ I_2 \end{pmatrix} = \begin{pmatrix} G_{11} & G_{12} \\ G_{21} & G_{22} \end{pmatrix}\begin{pmatrix} U_1 \\ U_2 \end{pmatrix}$</td>
+  <td>$\begin{pmatrix} U_1 \\ U_2 \end{pmatrix} = \begin{pmatrix} R_{11} & R_{12} \\ R_{21} & R_{22} \end{pmatrix}\begin{pmatrix} I_1 \\ I_2 \end{pmatrix}$</td>
+  <td>$\begin{pmatrix} U_1 \\ I_1 \end{pmatrix} = \begin{pmatrix} T_{11} & T_{12} \\ T_{21} & T_{22} \end{pmatrix}\begin{pmatrix} U_2 \\ -I_2 \end{pmatrix}$</td>
+  <td>$\begin{pmatrix} U_1 \\ I_2 \end{pmatrix} = \begin{pmatrix} H_{11} & H_{12} \\ H_{21} & H_{22} \end{pmatrix}\begin{pmatrix} I_1 \\ U_2 \end{pmatrix}$</td></tr>
+  <tr><td><strong>Reciprocity condition</strong></td>
+  <td>$G_{12} = G_{21}$</td><td>$R_{12} = R_{21}$</td>
+  <td>$T_{11}T_{22} - T_{12}T_{21} = 1$</td><td>$H_{12} = -H_{21}$</td></tr>
+  <tr><td><strong>Symmetry condition</strong></td>
+  <td>$G_{12} = G_{21}$<br />$G_{11} = G_{22}$</td>
+  <td>$R_{12} = R_{21}$<br />$R_{11} = R_{22}$</td>
+  <td>$T_{11}T_{22} - T_{12}T_{21} = 1$<br />$T_{11} = T_{22}$</td>
+  <td>$H_{12} = -H_{21}$<br />$H_{11}H_{22} - H_{12}H_{21} = 1$</td></tr>
+  </tbody>
+  </table>
+
+  <p><strong>Table 2 &mdash; conversion between the parameter sets.</strong> Each entry gives the matrix of the parameter set named on the left, written in the parameters named at the head of the column; $\Delta G$, $\Delta R$, $\Delta T$ and $\Delta H$ denote the determinants of the corresponding matrices.</p>
+
+  <table>
+  <thead><tr><th>expressed in terms of &#8594;</th><th>Conductance parameters</th><th>Resistance parameters</th><th>Transmission parameters</th><th>Hybrid parameters</th></tr></thead>
+  <tbody>
+  <tr><td><strong>Conductance parameters</strong></td>
+  <td>&mdash;</td>
+  <td>$\begin{pmatrix} \dfrac{R_{22}}{\Delta R} & -\dfrac{R_{12}}{\Delta R} \\[6pt] -\dfrac{R_{21}}{\Delta R} & \dfrac{R_{11}}{\Delta R} \end{pmatrix}$</td>
+  <td>$\begin{pmatrix} \dfrac{T_{22}}{T_{12}} & -\dfrac{\Delta T}{T_{12}} \\[6pt] -\dfrac{1}{T_{12}} & \dfrac{T_{11}}{T_{12}} \end{pmatrix}$</td>
+  <td>$\begin{pmatrix} \dfrac{1}{H_{11}} & -\dfrac{H_{12}}{H_{11}} \\[6pt] \dfrac{H_{21}}{H_{11}} & \dfrac{\Delta H}{H_{11}} \end{pmatrix}$</td></tr>
+  <tr><td><strong>Resistance parameters</strong></td>
+  <td>$\begin{pmatrix} \dfrac{G_{22}}{\Delta G} & -\dfrac{G_{12}}{\Delta G} \\[6pt] -\dfrac{G_{21}}{\Delta G} & \dfrac{G_{11}}{\Delta G} \end{pmatrix}$</td>
+  <td>&mdash;</td>
+  <td>$\begin{pmatrix} \dfrac{T_{11}}{T_{21}} & \dfrac{\Delta T}{T_{21}} \\[6pt] \dfrac{1}{T_{21}} & \dfrac{T_{22}}{T_{21}} \end{pmatrix}$</td>
+  <td>$\begin{pmatrix} \dfrac{\Delta H}{H_{22}} & \dfrac{H_{12}}{H_{22}} \\[6pt] -\dfrac{H_{21}}{H_{22}} & \dfrac{1}{H_{22}} \end{pmatrix}$</td></tr>
+  <tr><td><strong>Transmission parameters</strong></td>
+  <td>$\begin{pmatrix} -\dfrac{G_{22}}{G_{21}} & -\dfrac{1}{G_{21}} \\[6pt] -\dfrac{\Delta G}{G_{21}} & -\dfrac{G_{11}}{G_{21}} \end{pmatrix}$</td>
+  <td>$\begin{pmatrix} \dfrac{R_{11}}{R_{21}} & \dfrac{\Delta R}{R_{21}} \\[6pt] \dfrac{1}{R_{21}} & \dfrac{R_{22}}{R_{21}} \end{pmatrix}$</td>
+  <td>&mdash;</td>
+  <td>$\begin{pmatrix} -\dfrac{\Delta H}{H_{21}} & -\dfrac{H_{11}}{H_{21}} \\[6pt] -\dfrac{H_{22}}{H_{21}} & -\dfrac{1}{H_{21}} \end{pmatrix}$</td></tr>
+  <tr><td><strong>Hybrid parameters</strong></td>
+  <td>$\begin{pmatrix} \dfrac{1}{G_{11}} & -\dfrac{G_{12}}{G_{11}} \\[6pt] \dfrac{G_{21}}{G_{11}} & \dfrac{\Delta G}{G_{11}} \end{pmatrix}$</td>
+  <td>$\begin{pmatrix} \dfrac{\Delta R}{R_{22}} & \dfrac{R_{12}}{R_{22}} \\[6pt] -\dfrac{R_{21}}{R_{22}} & \dfrac{1}{R_{22}} \end{pmatrix}$</td>
+  <td>$\begin{pmatrix} \dfrac{T_{12}}{T_{22}} & \dfrac{\Delta T}{T_{22}} \\[6pt] -\dfrac{1}{T_{22}} & \dfrac{T_{21}}{T_{22}} \end{pmatrix}$</td>
+  <td>&mdash;</td></tr>
+  </tbody>
+  </table>
+
+  <p><strong>1) The Y&ndash;&Delta; transformation of resistances, seen from the standpoint of the $R$ parameters and the $G$ parameters.</strong></p>
+  <div class="figure"><img src="images/page_14_diag_1.png" class="diagram" alt="Pi network: shunt conductance G_13 at port one, shunt conductance G_23 at port two and bridging conductance G_12 between them" /><div class="caption">The $\Delta$ (&pi;) connection, written in conductances.</div></div>
+  <p>$$ \left\{ \begin{aligned} i_1 &= (G_{13} + G_{12})\,u_1 - G_{12}\,u_2 \\ i_2 &= -G_{12}\,u_1 + (G_{12} + G_{23})\,u_2 \end{aligned} \right. $$</p>
+  <div class="figure"><img src="images/page_14_diag_2.png" class="diagram" alt="T network: series resistance R_1 in the port-one arm, series resistance R_2 in the port-two arm and shunt resistance R_3 between them" /><div class="caption">The Y (T) connection, written in resistances.</div></div>
+  <p>$$ \left\{ \begin{aligned} u_1 &= (R_1 + R_3)\,i_1 + R_3\,i_2 \\ u_2 &= R_3\,i_1 + (R_3 + R_2)\,i_2 \end{aligned} \right. $$</p>
+  <p>The two sets of equations describe the same two-port, which is the Y&ndash;$\Delta$ transformation written in parameter form.</p>
 
   </div>
   <hr />
@@ -528,156 +636,57 @@ $$\left\{\begin{array}{l}i_{1}=\left(G_{11}+G_{12}\right)u_{1}-G_{12}u_{2} \\ u_
   
   <div class="page" id="page-15">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 15</div>
-  <p>The page contains handwritten notes on electrical circuits, specifically focusing on negative resistance circuits, bipolar junction transistors (BJTs), and equivalent circuits for two-terminal networks. Here's a breakdown of the content:</p>
-  <p>---</p>
-  <h3>Negative Resistance Circuit Analysis</h3>
-Given the circuit shown in 
-  <div class="figure"><img src="images/page_15_diag_1.png" class="diagram" alt="Page 15 Diagram 1" /></div>
-, we can analyze the following relationships:
-  <p>$$
-T_{11} = \frac{U_1}{U_2} = 1, \quad T_{12} = \frac{U_1}{I_2} = 0
-$$</p>
-  <p>$$
-T_{21} = \frac{I_1}{U_2} = 0, \quad T_{22} = \frac{I_1}{I_2} = -\frac{R_2}{R_1}
-$$</p>
-  <p>From these, we can write the voltage and current relationships:</p>
-  <p>$$
-\begin{pmatrix}
-U_1 \\
-I_1
-\end{pmatrix}
-=
-\begin{pmatrix}
-1 & 0 \\
-0 & -\frac{R_2}{R_1}
-\end{pmatrix}
-\begin{pmatrix}
-U_2 \\
-I_2
-\end{pmatrix}
-$$</p>
-  <p>Given that \(U_2 = -R_2 I_2\), we find:</p>
-  <p>$$
-R_1 = \frac{U_1}{I_1} = -\frac{R_1}{R_2} R &lt; 0
-$$</p>
-  <p>---</p>
-  <h3>Bipolar Junction Transistor (BJT) Circuit Symbols and Small-Signal Circuit Model</h3>
-The circuit symbol for a BJT is shown in 
-  <div class="figure"><img src="images/page_15_diag_2.png" class="diagram" alt="Page 15 Diagram 2" /></div>
-. The small-signal model of a BJT can be represented as:
-  <p>$$
-\begin{pmatrix}
-\Delta U_{be} \\
-\Delta I_{c}
-\end{pmatrix}
-=
-\begin{pmatrix}
-R_{be} & \mu \\
-\beta & \frac{1}{R_{ce}}
-\end{pmatrix}
-\begin{pmatrix}
-\Delta I_{b} \\
-\Delta U_{ce}
-\end{pmatrix}
-$$</p>
-  <p>---</p>
-  <h3>Equivalent Circuits for Two-Terminal Networks</h3>
-The equivalent circuits for a two-terminal network are shown in 
-  <div class="figure"><img src="images/page_15_diag_3.png" class="diagram" alt="Page 15 Diagram 3" /></div>
-. The formulas for the resistances and conductances are:
-  <p>$$
-R_{11} = \frac{U_1}{I_1} = R_a + R_b
-$$</p>
-  <p>$$
-G_{11} = \frac{I_1}{U_1} = G_a + G_b
-$$</p>
-  <p>$$
-T_{11} = \frac{U_1}{I_2} = R_a + R_b
-$$</p>
-  <p>$$
-R_{12} = \frac{U_1}{I_2} = R_b
-$$</p>
-  <p>$$
-G_{12} = \frac{I_1}{U_2} = -G_b
-$$</p>
-  <p>$$
-T_{12} = -\frac{U_1}{I_2} = \frac{R_a R_b + R_b R_c + R_c R_a}{R_2}
-$$</p>
-  <p>$$
-R_{21} = \frac{U_2}{I_1} = R_b
-$$</p>
-  <p>$$
-G_{21} = \frac{I_2}{U_1} = -G_b
-$$</p>
-  <p>$$
-T_{21} = \frac{I_2}{U_1} = \frac{1}{R_2}
-$$</p>
-  <p>$$
-R_{22} = \frac{U_2}{I_2} = R_b + R_c
-$$</p>
-  <p>$$
-G_{22} = \frac{I_2}{U_2} = G_b + G_c
-$$</p>
-  <p>$$
-T_{22} = -\frac{I_2}{I_2} = 1 + \frac{R_2}{R_1}
-$$</p>
-  <p>The resistances and conductances can be expressed as:</p>
-  <p>$$
-\begin{cases}
-R_b = R_{12} = R_{21} \\
-R_a = R_{11} - R_{12} \\
-R_c = R_{22} - R_{21}
-\end{cases}
-$$</p>
-  <p>$$
-\begin{cases}
-G_{1b} = -G_{12} = -G_{21} \\
-G_{a} = G_{11} + G_{12} \\
-G_{c} = G_{22} + G_{21}
-\end{cases}
-$$</p>
-  <p>$$
-\begin{cases}
-R_1 = \frac{I_1}{T_{21}} \\
-R_2 = \frac{1}{T_{21}}
-\end{cases}
-$$</p>
+  <p><strong>2) The negative-resistance circuit seen from the standpoint of the $T$ parameters.</strong></p>
+  <div class="figure"><img src="images/page_15_diag_1.png" class="diagram" alt="The negative-resistance converter drawn as a two-port, with R_1 and R_2 inside the box and the load R connected across port two" /><div class="caption">The negative-resistance converter enclosed as a two-port; $R$ is the load hung on port 2.</div></div>
+  <p>Since $u_1 = u_2$,</p>
+  <p>$$ T_{11} = \frac{u_1}{u_2} = 1, \qquad T_{12} = -\frac{u_1}{i_2} = 0, \qquad T_{21} = \frac{i_1}{u_2} = 0, \qquad T_{22} = -\frac{i_1}{i_2} = -\frac{R_2}{R_1} $$</p>
+  <p>$$ \therefore\quad \begin{pmatrix} u_1 \\ i_1 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & -\dfrac{R_2}{R_1} \end{pmatrix} \begin{pmatrix} u_2 \\ -i_2 \end{pmatrix} $$</p>
+  <p>and since $u_2 = -R\,i_2$,</p>
+  <p>$$ R_i = \frac{u_1}{i_1} = -\frac{R_1}{R_2}\,R &lt; 0 $$</p>
+  <p><strong>3) Circuit symbol of the bipolar transistor and its small-signal circuit model.</strong></p>
+  <div class="figure"><img src="images/page_15_diag_2.png" class="diagram" alt="Circuit symbol of the bipolar transistor, with base b, collector c and emitter e" /><div class="caption">Circuit symbol, with base $b$, collector $c$ and emitter $e$.</div></div>
+  <div class="figure"><img src="images/page_15_diag_3.png" class="diagram" alt="Small-signal model: R_be and the controlled source mu times delta u_ce in the base loop, and the current source beta times delta i_b in parallel with R_ce in the collector loop" /><div class="caption">Small-signal model: $R_{be}$ in series with the controlled source $\mu\,\Delta u_{ce}$ in the base loop, and the controlled current source $\beta\,\Delta i_b$ in parallel with $R_{ce}$ in the collector loop. These are the hybrid parameters of the two-port.</div></div>
+  <p>$$ \begin{pmatrix} \Delta u_{be} \\ \Delta i_c \end{pmatrix} = \begin{pmatrix} R_{be} & \mu \\[4pt] \beta & \dfrac{1}{R_{ce}} \end{pmatrix} \begin{pmatrix} \Delta i_b \\ \Delta u_{ce} \end{pmatrix} $$</p>
+  <h3>Equivalent Circuits of Two-Port Networks</h3>
+  <p><strong>T-form equivalent of a reciprocal two-port, in $R$ parameters.</strong></p>
+  <div class="figure"><img src="images/page_15_diag_4.png" class="diagram" alt="T network with series resistances R_a and R_c and shunt resistance R_b" /><div class="caption">T-form equivalent: $R_a$ and $R_c$ in the two series arms, $R_b$ in the shunt arm.</div></div>
+  <p>$$ R_{11} = \frac{u_1}{i_1} = R_a + R_b, \qquad R_{12} = \frac{u_1}{i_2} = R_b, \qquad R_{21} = \frac{u_2}{i_1} = R_b, \qquad R_{22} = \frac{u_2}{i_2} = R_b + R_c $$</p>
+  <p>$$ \therefore\quad \left\{ \begin{aligned} R_b &= R_{12} = R_{21} \\ R_a &= R_{11} - R_{12} \\ R_c &= R_{22} - R_{21} \end{aligned} \right. $$</p>
+  <p><strong>&Pi;-form equivalent of a reciprocal two-port, in $G$ parameters.</strong></p>
+  <div class="figure"><img src="images/page_15_diag_5.png" class="diagram" alt="Pi network with shunt conductances G_a and G_c and bridging conductance G_b" /><div class="caption">&Pi;-form equivalent: $G_a$ and $G_c$ in the two shunt arms, $G_b$ bridging them.</div></div>
+  <p>$$ G_{11} = \frac{i_1}{u_1} = G_a + G_b, \qquad G_{12} = \frac{i_1}{u_2} = -G_b, \qquad G_{21} = \frac{i_2}{u_1} = -G_b, \qquad G_{22} = \frac{i_2}{u_2} = G_b + G_c $$</p>
+  <p>$$ \therefore\quad \left\{ \begin{aligned} G_b &= -G_{12} = -G_{21} \\ G_a &= G_{11} + G_{12} \\ G_c &= G_{22} + G_{21} \end{aligned} \right. $$</p>
+  <p><strong>T-form equivalent of a reciprocal two-port, in $T$ parameters.</strong></p>
+  <div class="figure"><img src="images/page_15_diag_6.png" class="diagram" alt="T network with series resistances R_1 and R_3 and shunt resistance R_2" /><div class="caption">T-form equivalent written for the transmission parameters: $R_1$ and $R_3$ in the series arms, $R_2$ in the shunt arm.</div></div>
+  <p>$$ T_{11} = \frac{u_1}{u_2} = \frac{R_1 + R_2}{R_2}, \qquad T_{12} = -\frac{u_1}{i_2} = \frac{R_1 R_2 + R_2 R_3 + R_3 R_1}{R_2} $$</p>
+  <p>$$ T_{21} = \frac{i_1}{u_2} = \frac{1}{R_2}, \qquad T_{22} = -\frac{i_1}{i_2} = 1 + \frac{R_3}{R_2} $$</p>
+  <p>$$ \therefore\quad \left\{ \begin{aligned} R_1 &= \frac{T_{11} - 1}{T_{21}} \\[2pt] R_2 &= \frac{1}{T_{21}} \\[2pt] R_3 &= \frac{T_{22} - 1}{T_{21}} \end{aligned} \right. $$</p>
   </div>
   <hr />
 
   
   <div class="page" id="page-16">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 16</div>
-  <p>2. Two-Port Network Connections</p>
-  <p>1. Series Connection</p>
-  <p>$$
-\begin{aligned}
-& \text{By } [u_1] = T_1 [-i_1], \quad [u_2] = T_2 [-i_2] \\
-& \therefore [u_1] = T_1 T_2 [-i_2] \quad \therefore T = T_1 T_2
-\end{aligned}
-$$</p>
-  <p>2. Parallel Connection</p>
-  <p>$$
-\begin{aligned}
-& \text{By } u_1 = u_1' = u_1'', \quad u_2 = u_2' = u_2'' \\
-& \therefore i_1 = i_1' + i_1'', \quad i_2 = i_2' + i_2''
-\end{aligned}
-$$</p>
-  <p>$$
-\begin{aligned}
-& \therefore [u] = [u'] + [u''] = (G' + G'') [u] \\
-& \therefore G = G' + G''
-\end{aligned}
-$$</p>
-  <p>3. Parallel Connection</p>
-  <p>$$
-\begin{aligned}
-& \text{Since the two ports have a common terminal, connecting them in parallel does not violate the two-port condition.} \\
-& \therefore R = R' + R''
-\end{aligned}
-$$</p>
-<div class="figure"><img src="images/page_16_diag_1.png" class="diagram" alt="Page 16 Diagram 1" /></div>
-<div class="figure"><img src="images/page_16_diag_2.png" class="diagram" alt="Page 16 Diagram 2" /></div>
+  <h3>Connections of Two-Port Networks</h3>
+  <p><strong>&#9312; Cascade connection.</strong></p>
+  <div class="figure"><img src="images/page_16_diag_1.png" class="diagram" alt="Cascade connection: port two of the first two-port feeds port one of the second" /><div class="caption">Cascade: port 2 of the first two-port is joined to port 1 of the second.</div></div>
+  <p>From</p>
+  <p>$$ \begin{bmatrix} u_1 \\ i_1 \end{bmatrix} = T_1 \begin{bmatrix} u_2 \\ -i_2 \end{bmatrix}, \qquad \begin{bmatrix} u_2 \\ -i_2 \end{bmatrix} = T_2 \begin{bmatrix} u_3 \\ -i_3 \end{bmatrix} $$</p>
+  <p>we get</p>
+  <p>$$ \begin{bmatrix} u_1 \\ i_1 \end{bmatrix} = T_1 T_2 \begin{bmatrix} u_3 \\ -i_3 \end{bmatrix} \qquad \therefore\quad T = T_1 T_2 $$</p>
+  <p><strong>&#9313; Parallel connection.</strong></p>
+  <div class="figure"><img src="images/page_16_diag_2.png" class="diagram" alt="Parallel connection: the two input terminals of both two-ports are joined together, and so are the two output terminals" /><div class="caption">Parallel: the input terminals of the two two-ports are joined together, and so are the output terminals.</div></div>
+  <p>$$ \begin{bmatrix} i_1' \\ i_2' \end{bmatrix} = G' \begin{bmatrix} u_1' \\ u_2' \end{bmatrix}, \qquad \begin{bmatrix} i_1'' \\ i_2'' \end{bmatrix} = G'' \begin{bmatrix} u_1'' \\ u_2'' \end{bmatrix} $$</p>
+  <p>From $u_1 = u_1' = u_1''$ and $u_2 = u_2' = u_2''$ it follows that</p>
+  <p>$$ i_1 = i_1' + i_1'', \qquad i_2 = i_2' + i_2'' $$</p>
+  <p>$$ \therefore\quad \begin{bmatrix} i_1 \\ i_2 \end{bmatrix} = \begin{bmatrix} i_1' \\ i_2' \end{bmatrix} + \begin{bmatrix} i_1'' \\ i_2'' \end{bmatrix} = (G' + G'')\begin{bmatrix} u_1 \\ u_2 \end{bmatrix} \qquad \therefore\quad G = G' + G'' $$</p>
+  <p>For two-ports that possess a common terminal, paralleling the common terminals does not destroy the port condition.</p>
+  <p><strong>&#9314; Series connection.</strong></p>
+  <div class="figure"><img src="images/page_16_diag_3.png" class="diagram" alt="Series connection: the input ports of the two two-ports are in series and so are the output ports" /><div class="caption">Series: the input ports of the two two-ports are placed in series, and so are the output ports.</div></div>
+  <p>$$ \begin{bmatrix} u_1' \\ u_2' \end{bmatrix} = R' \begin{bmatrix} i_1' \\ i_2' \end{bmatrix}, \qquad \begin{bmatrix} u_1'' \\ u_2'' \end{bmatrix} = R'' \begin{bmatrix} i_1'' \\ i_2'' \end{bmatrix} $$</p>
+  <p>$$ \begin{bmatrix} u_1 \\ u_2 \end{bmatrix} = \begin{bmatrix} u_1' \\ u_2' \end{bmatrix} + \begin{bmatrix} u_1'' \\ u_2'' \end{bmatrix} = (R' + R'')\begin{bmatrix} i_1 \\ i_2 \end{bmatrix} $$</p>
+  <p>$$ \therefore\quad R = R' + R'' $$</p>
+  <p>For two-ports that possess a common terminal, connecting them in series at the common terminal does not destroy the port condition.</p>
   </div>
   <hr />
 
