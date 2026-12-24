@@ -47,157 +47,171 @@
     
   <div class="page" id="c-page-3">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 3</div>
-  <h3>Electronic Components' Two Stable Convertible Physical States</h3>
-  <h3># Binary (0/1): Integer, Real, Character, and Instruction Storage, Processing, and Transmission Forms</h3>
-  <h3># Octal (0-7) / Hexadecimal (0-9, A-F) ↔ Daily Life: Decimal (0-9)</h3>
-  <p>1. <strong>Binary to Decimal:</strong>
-   Each digit according to the weight × 2^i, i ∈ N</p>
-  <p>2. <strong>Decimal to Binary:</strong>
-   - Integer part: Divide by 2 and take the remainder (exact) + fractional part: Multiply by 2 and take the integer part (certain precision)</p>
-  <p>2. <strong>Hexadecimal to Decimal:</strong>
-   Each digit according to the weight × 16^i, i ∈ N</p>
-  <p>3. <strong>Decimal to Hexadecimal:</strong>
-   - Integer part: Divide by 16 and take the remainder (exact) + fractional part: Multiply by 16 and take the integer part (certain precision)
-   - Octal and decimal conversion similar</p>
-  <p>3. <strong>Hexadecimal, Octal ↔ Binary:</strong>
-   Since 16 = 2^4, 8 = 2^3, so binary (2) = -1111(16), ternary (3) = -1111(8)
-   Note: When converting from binary to hexadecimal or octal, center around the decimal point and expand by four digits (bits) as units. Not enough units are padded with 0.</p>
+      <h3>I. The two stable, switchable physical states of an electronic device</h3>
+      <p>$$ \text{two states} \;\Updownarrow\; \text{binary } 0/1 $$</p>
+      <p>Binary $0/1$ is the form in which integers, reals, characters and instructions are stored, worked on and sent.</p>
+      <p>$$ \text{binary} \;\Updownarrow\; \text{octal } 0\!-\!7 \;/\; \text{hexadecimal } 0\!-\!9,\, A\!-\!F \qquad\Longleftrightarrow\qquad \text{everyday life: decimal } 0\!-\!9 $$</p>
+
+      <p><strong>1. Binary &rarr; decimal.</strong> Take each digit against its place value, $\times\, 2^{i}$, $i \in \mathbb{N}$.</p>
+      <p><strong>Decimal &rarr; binary.</strong> The whole part: divide by 2 and keep the remainders (exact). The fractional part: multiply by 2 and keep the carries (to whatever precision you want).</p>
+
+      <p><strong>2. Hexadecimal &rarr; decimal.</strong> Each digit against its place value, $\times\, 16^{i}$, $i \in \mathbb{N}$.</p>
+      <p><strong>Decimal &rarr; hexadecimal.</strong> The whole part: divide by 16 and keep the remainders (exact). The fractional part: multiply by 16 and keep the carries (to whatever precision you want). Octal and decimal go the same way.</p>
+
+      <p><strong>3. Hexadecimal and octal $\Longleftrightarrow$ binary.</strong></p>
+      <p>$$ \text{since } 16 = 2^{4} \text{ and } 8 = 2^{3}: \qquad \text{four binary digits} = \text{one hex digit}, \qquad \text{three binary digits} = \text{one octal digit} $$</p>
+      <p><strong>Mind this:</strong> when turning binary into hex or octal, work outwards from the point in both directions, in groups of four digits (or three); pad any short group with zeros.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-4">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 4</div>
-  <h3>Binary Arithmetic and Logical Operations</h3>
-  <p>1. Addition: 
-   - 0 + 0 = 0
-   - 0 + 1 = 1 + 0 = 1
-   - 1 + 1 = 10 (carry 1 to the next higher bit)</p>
-  <p>2. Subtraction:
-   - 0 - 0 = 1 - 1 = 0
-   - 1 - 0 = 1
-   - 0 - 1 = 1 (borrow 1 from the next higher bit)</p>
-  <p>3. Multiplication:
-   - 0 x 0 = 0
-   - 0 x 1 = 1 x 0 = 0
-   - 1 x 1 = 1</p>
-  <p>4. OR (Logical OR):
-   - 0 OR 0 = 0
-   - 0 OR 1 = 1 OR 0 = 1 OR 1 = 1
-   - ... (parallel, series)</p>
-  <p>5. AND (Logical AND):
-   - 1 AND 1 = 1
-   - 0 AND 1 = 1 AND 0 = 0 AND 0 = 0
-   - ... (series, parallel)</p>
-  <p>6. NOT (Logical NOT):
-   - 1 = 0
-   - 0 = 1
-   - ... (complement)</p>
-  <p>7. XOR (Exclusive OR):
-   - 0 XOR 0 = 1 XOR 1 = 0
-   - 0 XOR 1 = 1 XOR 0 = 1</p>
-  <h3>Representation of Numbers in Computers - Fixed Point and Floating Point</h3>
-  <p>1. Fixed Point:
-   - Integer: Fixed-point integer
-   - Fraction: Fixed-point fraction
-   - Generally has 8 k bits, k ∈ Z = k bytes = 2k hexadecimal bits.
-   - Due to fixed-point fractions, the default position of the decimal point is after the sign bit, not in the integer part. Thus, fixed-point integers and fractions in binary fixed-point representation are the same. At this time, the sign bit should be determined based on the specific situation.
-   - Original code: The above fixed-point number representation method, sign bit + number, cannot be directly used for calculation (same sign bit).
-   - Complement code: The complement code of a positive number is the same as the original code of the original code. The complement code of a negative number is the original code of the original code except for the sign bit. The complement code is used in the two's complement representation.</p>
-  <p>2. Floating Point:
-   - The floating-point number is represented in the form of a normalized floating-point number.</p>
+      <h3>II. Arithmetic and logic on binary numbers</h3>
+
+      <p><strong>1. Addition.</strong></p>
+      <p>$$ 0 + 0 = 0, \qquad 0 + 1 = 1 + 0 = 1, \qquad 1 + 1 = 10 $$</p>
+      <p>&mdash; two makes one, carried into the next place up.</p>
+
+      <p><strong>2. Subtraction.</strong></p>
+      <p>$$ 0 - 0 = 1 - 1 = 0, \qquad 1 - 0 = 1, \qquad 0 - 1 = 1 $$</p>
+      <p>&mdash; the last with a 1 borrowed from the next place up.</p>
+
+      <p><strong>3. Multiplication.</strong></p>
+      <p>$$ 0 \times 0 = 0, \qquad 0 \times 1 = 1 \times 0 = 0, \qquad 1 \times 1 = 1 $$</p>
+      <p><strong>Division:</strong> long division, using the multiplication and subtraction above.</p>
+
+      <p><strong>4. OR</strong> (logical addition): $0 \vee 0 = 0$, $\;0 \vee 1 = 1 \vee 0 = 1 \vee 1 = 1$ &nbsp;&mdash;&nbsp; parallel connection, union.</p>
+      <p><strong>5. AND</strong> (logical multiplication): $1 \wedge 1 = 1$, $\;0 \wedge 1 = 1 \wedge 0 = 0 \wedge 0 = 0$ &nbsp;&mdash;&nbsp; series connection, intersection.</p>
+      <p><strong>6. NOT</strong> (logical negation): $\bar{1} = 0$, $\;\bar{0} = 1$ &nbsp;&mdash;&nbsp; complement.</p>
+      <p><strong>7. Exclusive OR:</strong> $0 \oplus 0 = 1 \oplus 1 = 0$, $\;0 \oplus 1 = 1 \oplus 0 = 1$.</p>
+
+      <h3>III. How numbers are held in a computer &mdash; fixed point and floating point</h3>
+
+      <p><strong>1. Fixed point.</strong></p>
+      <p>$$ \left\{ \begin{aligned} &\text{whole numbers:} && \text{fixed-point integers} \\ &\text{pure fractions:} && \text{fixed-point fractions} \end{aligned} \right. $$</p>
+      <p>The top bit is the sign bit, 0 for positive and 1 for negative. A word is usually $8k$ bits, $k \in \mathbb{Z}$, that is $k$ bytes, or $2k$ hexadecimal digits.</p>
+      <p>Because the point in a fixed-point fraction is taken to sit just after the sign bit and so occupies no bit of its own, there is always a fixed-point integer whose binary pattern is exactly the same; which of the two is meant has to be settled by the context.</p>
+
+      <p><strong>1) Sign and magnitude.</strong> Just the counting notation above: sign bit plus magnitude. It cannot be used for arithmetic directly &mdash; two numbers of like sign cannot simply be subtracted.</p>
+      <p>With $n$ bits to a word it covers the integers within</p>
+      <p>$$ \pm\left( 2^{0} + 2^{1} + \cdots + 2^{\,n-2} \right) = \pm\left( 2^{\,n-1} - 1 \right) $$</p>
+      <p style="font-size:0.9rem; color:var(--text-light);">The original writes the series as ending at $2^{\,n-1}$, which would sum to $2^{n} - 1$; the answer beside it, $\pm(2^{\,n-1} - 1)$, is the right one, since one of the $n$ bits goes to the sign.</p>
+
+      <p><strong>2) Ones' complement.</strong></p>
+      <p>$$ \left\{ \begin{aligned} &\text{positive:} && \text{the same as sign and magnitude} \\ &\text{negative:} && \text{every bit of the magnitude inverted, the sign bit left alone} \end{aligned} \right. $$</p>
+      <p>Its use is as the stepping stone from sign-and-magnitude to two's complement, or to a biased code.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-5">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 5</div>
-  <p>$\downarrow$ positive number's two's complement representation = one's complement representation = original sign-magnitude representation</p>
-  <p>3) negative number's two's complement representation = one's complement representation last bit + 1</p>
-  <p>Using $n$ binary bits to store a two's complement representation, which can represent $+ (2^0 + \dots + 2^{n-1}) = +2^{n-1} - 1$ and $- (2^0 + 2^1 + 2^2 + \dots + 2^{n-1}) - 1 = -2^{n-1}$ numbers within.</p>
-  <p>In computers, all addition and subtraction operations are converted to two's complement addition, and the sign bit participates in the operation. The calculation result is two's complement representation, which can be converted back to original sign-magnitude representation.</p>
-  <p>4) Offset binary representation: two's complement representation's sign bit is inverted (0 for negative, 1 for positive).</p>
-  <p>Using $n$ binary bits to store an offset binary representation, which can represent the integer range $-2^{n-1}$ to $2^{n-1} - 1$. Offset binary representation addition/subtraction and then taking the offset binary representation is the result in offset binary representation format.</p>
-  
-  <h3>2. Floating Point Numbers</h3>
-  <p>Binary number $P = S \times 2^N$, where $S$: fixed-point fraction, $N$: fixed-point integer.</p>
-  <p style="text-align: center;">(mantissa) (exponent)</p>
-  <p>Mantissa $S$ (fixed-point fraction original sign-magnitude representation or two's complement representation) + Exponent $N$ (fixed-point integer two's complement representation or biased offset binary representation).</p>
-  <p>Highest bit of base / representation.</p>
-  
-  <p>$$P = S \times 2^N, \quad S: \text{fixed-point fraction}, \quad N: \text{fixed-point integer}$$</p>
+      <p><strong>3) Two's complement.</strong></p>
+      <p>$$ \left\{ \begin{aligned} &\text{positive:} && \text{two's complement} = \text{ones' complement} = \text{sign and magnitude} \\ &\text{negative:} && \text{two's complement} = \text{ones' complement} + 1 \text{ in the last place} \end{aligned} \right. $$</p>
+      <p>With $n$ bits to a word it covers</p>
+      <p>$$ +\left( 2^{0} + \cdots + 2^{\,n-2} \right) = +2^{\,n-1} - 1 \qquad\text{down to}\qquad -\left( 2^{0} + 2^{1} + 2^{2} + \cdots + 2^{\,n-2} \right) - 1 = -2^{\,n-1} $$</p>
+      <p style="font-size:0.9rem; color:var(--text-light);">As on the page before, the original writes the series as running to $2^{\,n-1}$; the two answers, $+2^{\,n-1}-1$ and $-2^{\,n-1}$, are right, and the series should stop at $2^{\,n-2}$.</p>
+      <p>In a computer every addition and subtraction is turned into an addition of two's complements, the sign bit taking part in the sum like any other; the answer comes out in two's complement and can be turned back into sign and magnitude.</p>
+
+      <p><strong>4) Biased (excess) code.</strong> The two's complement with its sign bit inverted &mdash; so here 0 means negative and 1 means positive. With $n$ bits it covers the integers from $-2^{\,n-1}$ to $2^{\,n-1} - 1$. Add or subtract first, then take the bias again: only then is the answer in biased form.</p>
+
+      <p><strong>2. Floating point.</strong></p>
+      <p>$$ P = S \times 2^{N} $$</p>
+      <p>with $S$ a fixed-point fraction (the <em>mantissa</em>) and $N$ a fixed-point integer (the <em>exponent</em>).</p>
+
+      <table>
+        <tr><th>mantissa $S$</th><th>exponent $N$</th></tr>
+        <tr><td>a fixed-point fraction, in sign-and-magnitude or two's complement</td><td>a fixed-point integer, in two's complement or biased code</td></tr>
+        <tr><td style="color:var(--text-light); font-size:0.9rem;">&uarr; the top bit of the word</td><td style="color:var(--text-light); font-size:0.9rem;">the bottom bit of the word &uarr;</td></tr>
+      </table>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-6">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 6</div>
-  <h3>Basic Data Types and Constants:</h3>
-  <p><strong>Constants:</strong> Values that do not change during program execution. Represented in various forms.</p>
-  <p>**Compiler classifies constants based on their representation forms. Different data types of constants occupy different bytes in the computer (char type: 1B; integer type: 4B; real type: 8B).**</p>
-  <h3># 1. Integer Constants</h3>
-  <p><strong>1.1. Basic Integer Constants:</strong>
-- <strong>Two's Complement Representation:</strong> Represents signed integers.
-- <strong>Range:</strong> -2^15 to 2^15 - 1.
-- <strong>Input Format:</strong>
-  - Decimal: 0-9, + or - (positive integers can be written without a +).
-  - Long integer constants end with an "L", but if not explicitly written, they are considered as long integers.
-  - Hexadecimal: 0-9, a-f (starting with 0x).
-  - Octal: 0-7 (starting with 0).
-  - Note: The sign in hexadecimal or octal constants is not part of the number itself; it is a prefix. Therefore, hexadecimal and octal are generally used for unsigned integer constants.</p>
-  <p><strong>1.2. Floating Point (Real) Constants:</strong>
-- <strong>Decimal Representation:</strong> 0-9, + or - and decimal point (must be present).
-- <strong>Scientific Notation:</strong> A.eB, where A is an integer and can be positive or negative. B can be a decimal number.
-- <strong>Formula:</strong> P = S * 2^N.
-  - S: Mantissa
-  - N: Exponent</p>
+      <h3>IV. Constants of the basic data types</h3>
+      <p>A <strong>constant</strong> is a quantity whose value does not change while the program runs. The compiler tells a constant's data type from the <em>form</em> it is written in, and constants of different types take up different numbers of bytes: character 1 B, integer 2 B or 4 B, real 8 B.</p>
+
+      <p><strong>1. Integer constants.</strong> In the machine they are held as binary two's complement:</p>
+
+      <table>
+        <tr><th></th><th>size</th><th>signed</th><th>unsigned</th></tr>
+        <tr><td>plain integer, signed or unsigned</td><td>2 B, 16 bits</td><td>$-2^{15} \sim 2^{15} - 1$</td><td>$0 \sim 2^{16} - 1$</td></tr>
+        <tr><td>short integer, signed or unsigned</td><td>2 B, 16 bits</td><td>$-2^{15} \sim 2^{15} - 1$</td><td>$0 \sim 2^{16} - 1$</td></tr>
+        <tr><td>long integer, signed or unsigned</td><td>4 B, 32 bits</td><td>$-2^{31} \sim 2^{31} - 1$</td><td>$0 \sim 2^{32} - 1$</td></tr>
+      </table>
+
+      <p><strong>How they are written going in:</strong></p>
+      <p>1) <strong>Decimal:</strong> digits $0\!-\!9$ with $+$ or $-$ in front (a positive integer needs no $+$). A long constant takes an &ldquo;L&rdquo; after it; one written without the L but too big for a plain integer is taken as an L as well.</p>
+      <p>2) <strong>Hexadecimal:</strong> $0\!-\!9$ and $a\!-\!f$, beginning <code>0x</code>. A $+$ or $-$ may be put in front.</p>
+      <p>3) <strong>Octal:</strong> $0\!-\!7$, beginning <code>0</code>. A $+$ or $-$ may be put in front &mdash; but here the sign bit of the constant is already part of the hex or octal digits themselves, so a hex or octal number with a $+$ or $-$ in front of it is not necessarily positive or negative. That is why hex and octal are usually kept for <em>unsigned</em> integer constants.</p>
+
+      <p><strong>2. Real (floating-point) constants.</strong></p>
+      <p>1) <strong>Decimal:</strong> digits $0\!-\!9$, a $+$ or $-$, and a decimal point (which must be there).</p>
+      <p>2) <strong>Scientific notation:</strong> $A$e$B$, where $B$ is an integer, positive or negative, and $A$ may be any decimal fraction &mdash; that is how it goes in.</p>
+      <p>Inside the machine a real constant is</p>
+      <p>$$ P = S \times 2^{N} $$</p>
+      <p>with $S$ the mantissa and $N$ the exponent; that is,</p>
+      <p>$$ P = 0.1\ldots\ldots \times 2^{N} $$</p>
+      <p>the first two places being fixed.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-7">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 7</div>
-  <p><strong>Example: Decimal Real Number 97.6875</strong></p>
-  <p>$$(97.6875)_{10} = (1100001.1011)_2$$
-$$= (0.11000011011)_2 \times 2^7$$</p>
-  <p>| 63 62 | 52 51 | 0 |
-| --- | --- | --- |
-| 1 | 1 | 0 |</p>
-  <p><strong>Note:</strong>
-1. The sign bit of the mantissa is in the first bit of the 64 bits (bit 63).
-2. The original code of the mantissa after removing the sign bit is always "1" (any number can be normalized), so we can remove this bit and add it back during calculation.
-3. The exponent is converted to binary original code, then subtracted by 10 (2^10), so the 11 bits are then biased by 10.
-4. A real constant can be accurate to 13 decimal places (excluding the first digit), but there is still an error.</p>
-  <p><strong>3. Character Constants:</strong></p>
-  <p>- A single character enclosed in single quotes (single quotes) or a backslash followed by a character (escape character)
-  - Examples: 'a', '*', '\n', '\x'</p>
-  <p>- A character constant is stored in 1B (8 bits), storing the ASCII code value of the character (2^8 types).
-- Example: '6' is an integer constant, occupying 2B, in the computer it is (110)_2 = 0000 0000 0000 0110.
-- '6L' is a long integer constant, occupying 4B, in the computer it is (0...0 0110)_2.
-- '0.6e1' is a real constant, occupying 8B, in the computer it is (0.10...0110)_2.
-- '6' is a digit character, occupying 1B, in the computer it is the ASCII code value 54 = (110110)_2.</p>
+      <p><strong>Example: the decimal real number 97.6875.</strong></p>
+      <p>$$ (97.6875)_{10} = (1100001.1011)_{2} = (0.11000011011)_{2} \times 2^{7} $$</p>
+
+      <table>
+        <tr><th>bit 63</th><th>bits 62&ndash;52</th><th>bits 51&ndash;0</th></tr>
+        <tr><td>sign of the mantissa $S$</td><td>the biased code of $N - 2$</td><td>52 bits: the mantissa with its leading &ldquo;0.1&rdquo; cut off</td></tr>
+      </table>
+      <p>Bits 0 to 63, sixty-four in all: a real constant takes 8 B, or 16 hexadecimal digits.</p>
+
+      <p><strong>Notes.</strong></p>
+      <p>&#9312; The mantissa's sign bit goes in the very first of the 64 bits, bit 63.</p>
+      <p>&#9313; After the sign bit, the first bit of the mantissa must be a 1 &mdash; any number can be normalised so &mdash; so that bit is left out and put back when the number is used.</p>
+      <p>&#9314; The exponent is first written as a binary sign-and-magnitude number, then $(10)_{2}$, that is $(2)_{10}$, is subtracted from it, and the 11-bit result is taken in biased code.</p>
+      <p>&#9315; A real constant is good to 53 places (counting the 1 that was left out), and even then there is error in it.</p>
+
+      <p><strong>3. Character constants.</strong></p>
+      <p>A single character inside a pair of single quotes, or an escape beginning with a backslash: <code>'a'</code>, <code>'*'</code>, <code>'\n'</code>, <code>'\''</code>.</p>
+      <p>A character constant is held in 1 B (eight bits), and what is held is the character's ASCII value &mdash; $2^{8}$ of them.</p>
+
+      <p><strong>Examples.</strong></p>
+      <p>$$ \begin{aligned} 6 \quad & \text{an integer constant, 2 B:} && (110)_{\text{2's cpl}} = 0000\;0000\;0000\;0110 \\[4pt] 6L \quad & \text{a long integer constant, 4 B:} && 0 \cdots 0\;0110 \\[4pt] 0.6e1 \quad & \text{a real constant, 8 B:} && 0.110 \times 2^{3} \;\rightarrow\; 0 \,\big|\, 1 0 \cdots 0 1 \,\big|\, 1 0 \cdots 0 \\[4pt] \text{'6'} \quad & \text{a digit character, 1 B:} && \text{its ASCII value } 54 = (110110)_{2} = (0011\;0110)_{2} \end{aligned} $$</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-8">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 8</div>
-  <p>C language data types: integer, real, character, enumeration, structure, pointer.
-Basic data types.</p>
-  <h3>5. Basic Data Types Variables</h3>
-  <p><strong>Variable:</strong> A variable is a memory location in the computer's memory that can hold a value that can change during the execution of the program. When declaring a variable, you specify the data type of the variable (variable name) to tell the system how much memory to allocate for the variable. Different variables can occupy different amounts of memory. The variable name must start with a letter (case-sensitive) or an underscore, followed by letters, digits, and underscores. In general, the number of characters in the variable name should not exceed 8; otherwise, it will not be recognized.</p>
-  <h3># 1. Integer Variables</h3>
-  <p>- <strong>Short Integer (2B):</strong> `short` or `short int` (signed) has a range of -2^15 to 2^15 - 1 (with sign).
-- <strong>Unsigned Short Integer (2B):</strong> `unsigned short` or `unsigned short int` (unsigned) has a range of 0 to 2^16 - 1.
-- <strong>Basic Integer (2B):</strong> `int` (signed) has a range of -2^15 to 2^15 - 1.
-- <strong>Unsigned Integer (2B):</strong> `unsigned int` or `unsigned` has a range of 0 to 2^16 - 1.
-- <strong>Long Integer (4B):</strong> `long` or `long int` (signed) has a range of -2^31 to 2^31 - 1.
-- <strong>Unsigned Long Integer (4B):</strong> `unsigned long` or `unsigned long int` (unsigned) has a range of 0 to 2^32 - 1.</p>
-  <p><strong>Note:</strong>
-1. A type declaration statement can define multiple variables, with variables separated by commas.
-2. When declaring variables, you can also initialize them (initialize) in the declaration. The values of these variables can be changed later in the program.
-3. For integer variables, if no input data is entered, the values are taken from the rightmost bits (i.e., from the least significant bit to the most significant bit).
-4. If the highest bit is filled with a number, it is considered a negative number.</p>
+      <p><strong>The data types of C:</strong> integer, real, character, enumerated &mdash; the <em>basic</em> data types &mdash; and then the constructed types and the pointer types.</p>
+
+      <h3>V. Variables of the basic data types</h3>
+      <p>A <strong>variable</strong> is a quantity whose value may change as the program runs; it answers to some piece of memory in the machine. Different variables take up different numbers of bytes, so a variable's data type is given when it is declared (along with its name), to let the system set aside the right number of bytes for it. Different compilers give different numbers of bytes to the same type.</p>
+      <p><strong>Variable names</strong> begin with a letter &mdash; upper and lower case count as different &mdash; or an underscore, and carry on with any number of letters, digits or underscores. On most systems a name of more than 8 characters is not told apart beyond the eighth.</p>
+
+      <p><strong>1. Integer variables.</strong></p>
+
+      <table>
+        <tr><th></th><th>declared as</th><th>range</th></tr>
+        <tr><td rowspan="2">short, 2 B</td><td><code>short</code> or <code>short int</code></td><td>signed, $-2^{15} \sim 2^{15} - 1$ (there is a sign bit)</td></tr>
+        <tr><td><code>unsigned short</code> or <code>unsigned short int</code></td><td>unsigned, $0 \sim 2^{16} - 1$</td></tr>
+        <tr><td rowspan="2">plain, 2 B</td><td><code>int</code></td><td>signed, $-2^{15} \sim 2^{15} - 1$</td></tr>
+        <tr><td><code>unsigned int</code> or <code>unsigned</code></td><td>unsigned, $0 \sim 2^{16} - 1$</td></tr>
+        <tr><td rowspan="2">long, 4 B</td><td><code>long</code> or <code>long int</code></td><td>signed, $-2^{31} \sim 2^{31} - 1$</td></tr>
+        <tr><td><code>unsigned long</code> or <code>unsigned long int</code></td><td>unsigned, $0 \sim 2^{32} - 1$</td></tr>
+      </table>
+
+      <p><strong>Mind this.</strong></p>
+      <p>&#9312; One declaration may define several variables at once, separated by commas; a variable may be given its starting value in the declaration (initialised), and that value may be changed later by assigning to it again.</p>
+      <p>&#9313; Until a variable is assigned to, whatever is in it is anybody's guess.</p>
+      <p>&#9314; When the data going in will not fit the integer type, the digits are taken from the back &mdash; that is, counted outwards from the point, left and right.</p>
+      <p>&#9315; Any number that does not exactly fill its word is still read as a two's complement, the top bit being filled by the value itself.</p>
   </div>
   <hr />
 
