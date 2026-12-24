@@ -1602,22 +1602,26 @@
   
   <div class="page" id="page-46">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 46</div>
-  <p>No.</p>
-  <p>Data</p>
-  <p>2) RLC resonant circuit forms a band-pass filter</p>
-  <p>$$H(\omega) = \frac{U_R}{U_S} = \frac{R}{R+j\omega L+\frac{1}{j\omega C}} = \frac{j\omega CR}{1-\omega^2LC+j\omega CR}$$</p>
-  <p>$$|H(\omega)| = \frac{R}{\sqrt{R^2+(\omega L-\frac{1}{\omega C})^2}}. \quad \varphi(\omega) = \arctan \frac{\omega L-\frac{1}{\omega C}}{R}$$</p>
-  <p>$$\dot{I}(\omega) = \frac{\dot{U}}{R+j(\omega L-\frac{1}{\omega C})} = \frac{\dot{I}(\omega_0)}{1+j(\frac{\omega L}{R}-\frac{1}{\omega CR})}$$</p>
-  <p>$$\dot{I}(\omega) = \frac{\dot{I}(\omega_0)}{\sqrt{1+(\frac{\omega L}{R}-\frac{1}{\omega CR})^2}}, \quad I(\omega) = \frac{1}{\sqrt{1+(\frac{\omega L}{R}\cdot\frac{\omega}{\omega_0}-\frac{1}{\omega_0CR}\cdot\frac{\omega}{\omega})^2}}, \quad \frac{Z(\omega)}{Z(\omega_0)} = \frac{1}{\sqrt{1+Q^2(\eta-\eta_1)^2}}$$</p>
-  <p>$$\therefore Q = \frac{1}{\eta_2-\eta_1} = \frac{\omega_0}{\omega_2-\omega_1}. \quad Q \text{越大, 通频带越窄, 曲线在谐振频率附近尖锐}$$</p>
-  <p>3) Band-stop filter</p>
-  <p>High-pass cutoff frequency is greater than low-pass cutoff frequency, i.e.</p>
-  <p>$$\frac{1}{R_1C_1} > \frac{1}{R_2C_2} \text{ when } (\frac{1}{R_1C_1}-\frac{1}{R_2C_2}) \text{ is disconnected.}$$</p>
-  <p>4) RLC resonant circuit forms a band-stop filter</p>
-  <p>$$U_{Z_1} = \frac{Z_1}{Z_1+R+j\omega L+\frac{1}{j\omega C}} \cdot I_S$$</p>
-  <p>$$U_{Z_1} = \frac{\sqrt{(R+j(\frac{\omega_0}{\omega}-\omega L))^2+(jR\omega C+\omega R_L L-\frac{R_L^2}{\omega C})^2}}{(R+j(\frac{\omega_0}{\omega}-\omega L))^2+(jR\omega C+\omega R_L L-\frac{R_L^2}{\omega C})^2} \cdot I_S$$</p>
-
-  <div class="figure"><img src="images/page_46_diag_1.png" class="diagram" alt="Page 46 Fallback Diagram" /></div>
+  <div class="figure"><img src="images/page_46_diag_1.png" class="diagram" alt="Band-pass magnitude response peaking at the centre frequency with the half-power points marked, beside the phase response falling through zero at that frequency" /><div class="caption">Left: the magnitude $|H(\omega)|$, peaking at $H_m$ with the half-power points $\omega_1$ and $\omega_2$ either side of $\omega_0$. Right: the phase $\theta(\omega)$, falling through zero at $\omega_0$.</div></div>
+  <p><strong>2) A band-pass filter built from an $RLC$ resonant circuit.</strong></p>
+  <p>$$ H(\omega) = \frac{\dot{U}_R}{\dot{U}_s} = \frac{R}{R + j\omega L + \dfrac{1}{j\omega C}} = \frac{j\omega C R}{1 - \omega^2 L C + j\omega C R} $$</p>
+  <p>$$ |H(\omega)| = \frac{R}{\sqrt{R^2 + \left(\omega L - \dfrac{1}{\omega C}\right)^2}}, \qquad \theta(\omega) = -\arctan\frac{\omega L - \dfrac{1}{\omega C}}{R} $$</p>
+  <p>$$ \dot{I}(\omega) = \frac{\dot{U}}{R + j\left(\omega L - \dfrac{1}{\omega C}\right)} = \frac{\dot{I}(\omega_0)}{1 + j\left(\dfrac{\omega L}{R} - \dfrac{1}{\omega C R}\right)} $$</p>
+  <p>$$ I(\omega) = \frac{I(\omega_0)}{\sqrt{1 + \left(\dfrac{\omega L}{R} - \dfrac{1}{\omega C R}\right)^2}}, \qquad \frac{I(\omega)}{I(\omega_0)} = \frac{1}{\sqrt{1 + \left(\dfrac{\omega_0 L}{R}\cdot\dfrac{\omega}{\omega_0} - \dfrac{1}{\omega_0 C R}\cdot\dfrac{\omega_0}{\omega}\right)^2}} = \frac{1}{\sqrt{1 + Q^2\left(\eta - \dfrac{1}{\eta}\right)^2}} $$</p>
+  <p>Setting $\dfrac{I(\omega)}{I(\omega_0)} = \dfrac{1}{\sqrt{2}}$ and solving gives</p>
+  <p>$$ \eta_1 = -\frac{1}{2Q} + \sqrt{\frac{1}{4Q^2} + 1}, \qquad \eta_2 = \frac{1}{2Q} + \sqrt{\frac{1}{4Q^2} + 1} $$</p>
+  <p>$$ \therefore\quad Q = \frac{1}{\eta_2 - \eta_1} = \frac{\omega_0}{\omega_2 - \omega_1} $$</p>
+  <p>The larger $Q$ is, the narrower the passband, and the steeper the curve near the resonant frequency.</p>
+  <p><strong>3) The band-stop filter.</strong></p>
+  <div class="figure"><img src="images/page_46_diag_2.png" class="diagram" alt="Band-stop network drawn as a lattice, with R_1 and C_1 in one pair of arms and C_2 and R_2 in the other" /><div class="caption">The band-stop network: $R_1$ with $C_1$ in one pair of arms, $C_2$ with $R_2$ in the other.</div></div>
+  <p>When the cut-off frequency of the high-pass part lies above that of the low-pass part, that is when</p>
+  <p>$$ \frac{1}{R_2 C_2} > \frac{1}{R_1 C_1} $$</p>
+  <p>the band from $\dfrac{1}{R_1 C_1}$ to $\dfrac{1}{R_2 C_2}$ is blocked.</p>
+  <p><strong>4) A band-stop filter built from an $RLC$ resonant circuit.</strong></p>
+  <div class="figure"><img src="images/page_46_diag_3.png" class="diagram" alt="Current source feeding a series R L C branch in parallel with the load impedance Z_L" /><div class="caption">The current source $\dot{I}_s$ feeds the series $R$&ndash;$L$&ndash;$C$ branch in parallel with the load $Z_L$.</div></div>
+  <p>$$ \dot{U}_{Z_L} = Z_L\,\frac{R + j\omega L + \dfrac{1}{j\omega C}}{Z_L + R + j\omega L + \dfrac{1}{j\omega C}}\cdot \dot{I}_s $$</p>
+  <p>so that, writing $Z_L = R_L + jX_L$,</p>
+  <p>$$ U_{Z_L} = \sqrt{\frac{\left[R_L R + X_L\left(\dfrac{1}{\omega C} - \omega L\right)\right]^2 + \left(R X_L + \omega R_L L - \dfrac{R_L}{\omega C}\right)^2}{(R_L + R)^2 + \left(X_L + \omega L - \dfrac{1}{\omega C}\right)^2}}\;\; I_s $$</p>
 
   </div>
   <hr />
@@ -1625,29 +1629,25 @@
   
   <div class="page" id="page-47">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 47</div>
-  <p>5. Full-wave bridge rectifier:</p>
-  <p>$$U_{C} = \frac{1}{j\omega C}U_{S} = \frac{1}{1+j\omega CR_{0}}U_{S}$$
-$$U_{AB} = U_{S} - U_{C} = \frac{1}{2}U_{S} - \frac{1}{1+j\omega CR_{0}}U_{S} = \frac{j\omega CR_{0} - 1}{2(1+j\omega CR_{0})}U_{S}$$
-$$\therefore H(\omega) = \frac{U_{AB}}{U_{S}} = \frac{j\omega CR_{0} - 1}{2(1+j\omega CR_{0})}$$
-$$|H(\omega)| = 0.5, \varphi(\omega) = \pi - 2\arctan(\omega CR_{0})$$</p>
-<div class="figure"><img src="images/page_47_diag_1.png" class="diagram" alt="Page 47 Diagram 1" /></div>
-  <p>6. Full-wave bridge rectifier:</p>
-  <p>$$U_{AB} + U_{1} + iR = 0$$
-$$U_{AB} = U_{S} + i\frac{1}{j\omega C}$$
-$$\therefore H(\omega) = \frac{U_{AB}}{U_{1}} = \frac{1 + \frac{i}{j\omega C}}{1 - \frac{i}{\omega CR}}$$
-$$\therefore |H(\omega)| = 1, \varphi(\omega) = \arctan(2\omega CR)$$</p>
-<div class="figure"><img src="images/page_47_diag_2.png" class="diagram" alt="Page 47 Diagram 2" /></div>
-  <p>4. Three-phase circuit: three-phase power source, three-phase load, three-phase transmission lines.</p>
-  <p>1. Symmetrical three-phase circuit:</p>
-  <p>$$U_{A} = \sqrt{2}U_{S}\sin(\omega t + \varphi)$$
-$$U_{B} = \sqrt{2}U_{S}\sin(\omega t + \varphi - 120^\circ)$$
-$$U_{C} = \sqrt{2}U_{S}\sin(\omega t + \varphi + 120^\circ)$$
-$$U_{A} + U_{B} + U_{C} = i_{A} + i_{B} + i_{C} = 0$$</p>
-<div class="figure"><img src="images/page_47_diag_3.png" class="diagram" alt="Page 47 Diagram 3" /></div>
-  <p>$$U_{AB} = U_{A} - U_{B} - 120^\circ = \sqrt{3}U_{A} \angle 30^\circ$$
-$$i_{A} + i_{B} + i_{C} = 0 \therefore i_{N}$$
-$$i_{A} = i_{AB} - i_{CA} = \sqrt{3}i_{AB} \angle -30^\circ$$
-$$U_{AB} = U_{A}, U_{BC} = U_{B}, U_{CA} = U_{C}$$</p>
+  <p><strong>&#9316; All-pass filtering.</strong></p>
+  <p><strong>Phase-shift bridge 1.</strong></p>
+  <div class="figure"><img src="images/page_47_diag_1.png" class="diagram" alt="Bridge with two equal resistances in one arm pair and R_0 with a capacitor in the other, the output taken between the two midpoints a and b" /><div class="caption">Two equal resistances $R$ form one half of the bridge, $R_0$ and $C$ the other; the output is taken between the midpoints $a$ and $b$.</div></div>
+  <p>$$ \dot{U}_C = \frac{\dfrac{1}{j\omega C}}{R_0 + \dfrac{1}{j\omega C}}\,\dot{U}_s = \frac{1}{1 + j\omega C R_0}\,\dot{U}_s $$</p>
+  <p>$$ \dot{U}_{ab} = \dot{U}_2 - \dot{U}_C = \frac{1}{2}\dot{U}_s - \frac{1}{1 + j\omega C R_0}\dot{U}_s = \frac{j\omega C R_0 - 1}{2\big(1 + j\omega C R_0\big)}\,\dot{U}_s $$</p>
+  <p>$$ \therefore\quad H(\omega) = \frac{\dot{U}_{ab}}{\dot{U}_s} = \frac{j\omega C R_0 - 1}{2\big(1 + j\omega C R_0\big)}, \qquad |H(\omega)| = 0.5, \qquad \varphi(\omega) = \pi - 2\arctan(\omega C R_0) $$</p>
+  <p><strong>Phase-shift bridge 2.</strong></p>
+  <div class="figure"><img src="images/page_47_diag_2.png" class="diagram" alt="Centre-tapped transformer feeding a resistance and a capacitance in series, the output taken between the centre tap and the junction of R and C" /><div class="caption">The centre-tapped transformer supplies $\dot{U}_1 = \dot{U}_2 = \dot{U}$; $R$ and $C$ are in series across the whole winding, and the output is taken between the tap and their junction.</div></div>
+  <p>$$ \left\{ \begin{aligned} \dot{U}_{ab} + \dot{U}_1 + \dot{I}R &= 0 \\ \dot{U}_{ab} &= \dot{U}_2 + \dot{I}\,\frac{1}{j\omega C} \\ \dot{U} &= \dot{U}_1 = \dot{U}_2 \end{aligned} \right. \qquad \Longrightarrow \qquad H(\omega) = \frac{\dot{U}_{ab}}{\dot{U}} = \frac{1 + \dfrac{j}{\omega C R}}{1 - \dfrac{j}{\omega C R}} $$</p>
+  <p>$$ \therefore\quad |H(\omega)| = 1, \qquad \varphi(\omega) = 2\arctan\!\left(\frac{1}{\omega C R}\right) = \pi - 2\arctan(\omega C R) $$</p>
+  <p><strong>4. Three-phase circuits: three-phase sources, three-phase loads, three-phase transmission lines.</strong></p>
+  <p><strong>&#9312; The symmetrical three-phase circuit.</strong></p>
+  <p>$$ \left\{ \begin{aligned} u_A &= \sqrt{2}\,U\sin(\omega t + \varphi) \\ u_B &= \sqrt{2}\,U\sin(\omega t + \varphi - 120^\circ) \\ u_C &= \sqrt{2}\,U\sin(\omega t + \varphi + 120^\circ) \end{aligned} \right. \qquad u_A + u_B + u_C = \dot{U}_A + \dot{U}_B + \dot{U}_C = 0 $$</p>
+  <div class="figure"><img src="images/page_47_diag_3.png" class="diagram" alt="Star-connected three-phase source with the three phase windings meeting at a common point and four wires leaving it" /><div class="caption">The star-connected source. The three outgoing wires are the A, B and C phase lines (the live wires); the fourth, from the star point, is the neutral. The voltage of a winding is the <em>phase voltage</em>; the voltage between two lines is the <em>line voltage</em>.</div></div>
+  <p>$$ \dot{U}_{AB} = \dot{U}_A - \dot{U}_B = \dot{U}_A - \dot{U}_A\angle{-120^\circ} = \sqrt{3}\,\dot{U}_A\angle 30^\circ $$</p>
+  <p>$$ \dot{I}_A + \dot{I}_B + \dot{I}_C = 0 = \dot{I}_N $$</p>
+  <div class="figure"><img src="images/page_47_diag_4.png" class="diagram" alt="Delta-connected three-phase source with the three windings forming a closed triangle and three lines leaving its corners" /><div class="caption">The delta-connected source. The three windings form a closed triangle with no neutral; the currents in the windings are the <em>phase currents</em> and those in the outgoing wires the <em>line currents</em>.</div></div>
+  <p>$$ \dot{I}_A = \dot{I}_{ab} - \dot{I}_{ca} = \sqrt{3}\,\dot{I}_{ab}\angle{-30^\circ} $$</p>
+  <p>$$ \dot{U}_{AB} = \dot{U}_A, \qquad \dot{U}_{BC} = \dot{U}_B, \qquad \dot{U}_{CA} = \dot{U}_C $$</p>
   </div>
   <hr />
 
