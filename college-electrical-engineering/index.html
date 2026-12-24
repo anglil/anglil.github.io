@@ -8479,30 +8479,94 @@
     
   <div class="page" id="ant-page-36">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 36</div>
-  <p>5. Impedance Matching Methods and Rules.</p>
-  <p>Excitation Methods: Electric Field Excitation, Magnetic Field Excitation, Electromagnetic Excitation
-Equivalent J_e Equivalent J_m Equivalent J_e J_m</p>
-<div class="figure"><img src="images/ant_page_36_diag_1.png" class="diagram" alt="Page 36 Diagram 1" /></div>
-  <p>Excitation Rule: ∫(E·J_e + H·J_m) dV ≠ 0 Excitation (field and source interaction)
-(Condition) Voltage frequency and current zero condition! ∫ = 0 Not excitable (field and source no interaction).</p>
-  <p>III. Microwave Network.</p>
-  <p>1. S-parameters Definition, Properties, Physical Meaning?</p>
-  <p>Definition: S_ij = b_i / a_j | a_k ≠ i = 0; According to this, S_ii = Γ_i
-[b_1] = [S_11 ... S_1n] [a_1]
-[b_n] = [S_n1 ... S_nn] [a_n]
-a = I + √2c = V_+ / √2c.
-b = -I - √2c = V_- / √2c</p>
-  <p>Properties: N-ports:
-Symmetry: S_ij = S_ji, [S] = [S]^T.
-Non-reciprocity: [S]^H [S] = I, ∴ Symmetric [S] [S]^H [S] = I</p>
-  <p>2. Endports:
-Symmetry: S_12 = S_21 (unknown)
-Non-reciprocity: |S_12| = |S_21|, |S_11| = |S_22|, |S_11|^2 + |S_22|^2 = 1, |S_12|^2 + |S_22|^2 = 1 (unknown).
-(Values: unknown)
-(Magnitudes: unknown)</p>
-  <p>Physical Meaning: S_ii: Port connected to the source, other port connected to the load or load, i-port reflection coefficient.</p>
+      <p><strong>5. How a guide is excited, and the rule for it.</strong></p>
+      <p>Ways of exciting it: by the electric field, by the magnetic field, by a current &mdash; equivalent to $\vec{J}_e$, to $\vec{J}_M$, and to $\vec{J}_e$ and $\vec{J}_M$ together.</p>
 
-  <div class="figure"><img src="images/ant_page_36_diag_2.png" class="diagram" alt="Page 36 Fallback Diagram" /></div>
+      <div class="figure">
+        <svg viewBox="16 24 430 178" xmlns="http://www.w3.org/2000/svg" role="img"
+             aria-label="Two ways of driving a guide: on the left a short electric current element with a minus charge at its top and a plus charge at its foot, its red electric field lines leaving the plus charge, arching out and returning to the minus charge; on the right a magnetic current element with its black magnetic field lines closing in loops round it"
+             style="max-width:100%; height:auto; color:inherit;">
+          <defs>
+            <marker id="p36e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#c0392b"/></marker>
+            <marker id="p36h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0,1.5 L9,5 L0,8.5 z" fill="#1a1a1a"/></marker>
+            <marker id="p36s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1a1a1a"/></marker>
+          </defs>
+          <g stroke="#c0392b" stroke-width="1.25" fill="none">
+            <path d="M127.7,140.8 L123.6,123.9 L122.4,112.0 L123.6,100.1 L127.7,83.2" />
+            <path d="M128.3,140.8 L132.4,123.9 L133.6,112.0 L132.4,100.1 L128.3,83.2" />
+            <path d="M127.4,141.0 L121.6,131.2 L118.2,124.1 L116.3,117.8 L115.8,111.8 L116.4,105.9 L118.3,99.6 L127.2,83.3" />
+            <path d="M128.6,141.0 L134.4,131.2 L137.8,124.1 L139.7,117.8 L140.2,111.8 L139.6,105.9 L137.7,99.6 L128.8,83.3" />
+            <path d="M127.1,141.2 L117.9,132.6 L112.5,126.2 L109.0,119.2 L107.8,112.2 L108.9,105.1 L112.3,98.1 L117.6,91.6 L126.8,83.0" />
+            <path d="M128.9,141.2 L138.1,132.6 L143.5,126.2 L147.0,119.2 L148.2,112.2 L147.1,105.1 L143.7,98.1 L138.4,91.6 L129.2,83.0" />
+            <path d="M126.9,141.5 L114.0,135.2 L105.4,128.7 L102.2,125.1 L99.7,121.0 L98.2,116.5 L97.7,112.3 L98.0,108.1 L99.5,103.6 L101.9,99.4 L104.9,95.7 L113.5,89.2 L126.4,82.7" />
+            <path d="M129.1,141.5 L142.0,135.2 L150.6,128.7 L153.8,125.1 L156.3,121.0 L157.8,116.5 L158.3,112.3 L158.0,108.1 L156.5,103.6 L154.1,99.4 L151.1,95.7 L142.5,89.2 L129.6,82.7" />
+            <path d="M126.8,141.9 L108.5,138.6 L101.2,135.9 L95.5,132.6 L90.4,128.4 L86.8,123.6 L84.4,118.2 L83.5,112.2 L84.3,106.3 L86.6,100.8 L90.1,96.0 L95.1,91.6 L100.8,88.3 L108.1,85.5 L115.7,83.7 L126.3,82.2" />
+            <path d="M129.2,141.9 L147.5,138.6 L154.8,135.9 L160.5,132.6 L165.6,128.4 L169.2,123.6 L171.6,118.2 L172.5,112.2 L171.7,106.3 L169.4,100.8 L165.9,96.0 L160.9,91.6 L155.2,88.3 L147.9,85.5 L140.3,83.7 L129.7,82.2" />
+            <path d="M126.8,142.3 L112.7,144.8 L100.7,145.5 L89.4,144.3 L79.7,141.3 L70.9,136.1 L64.1,129.3 L59.7,120.9 L58.2,112.0 L59.7,103.2 L64.1,94.7 L70.8,87.9 L79.6,82.8 L89.3,79.7 L100.6,78.5 L112.6,79.2 L126.8,81.7" />
+            <path d="M129.2,142.3 L143.3,144.8 L155.3,145.5 L166.6,144.3 L176.3,141.3 L185.1,136.1 L191.9,129.3 L196.3,120.9 L197.8,112.0 L196.3,103.2 L191.9,94.7 L185.2,87.9 L176.4,82.8 L166.7,79.7 L155.4,78.5 L143.4,79.2 L129.2,81.7" />
+          </g>
+          <g stroke="#c0392b" stroke-width="1.25" fill="none" marker-end="url(#p36e)">
+            <path d="M123.6,123.9 L123.4,121.9" />
+            <path d="M132.4,123.9 L132.6,121.9" />
+            <path d="M116.3,117.8 L116.1,115.8" />
+            <path d="M139.7,117.8 L139.9,115.8" />
+            <path d="M109.0,119.2 L108.7,117.3" />
+            <path d="M147.0,119.2 L147.3,117.3" />
+            <path d="M98.2,116.5 L97.9,114.5" />
+            <path d="M157.8,116.5 L158.1,114.5" />
+            <path d="M83.5,112.2 L83.8,110.3" />
+            <path d="M172.5,112.2 L172.2,110.3" />
+            <path d="M59.7,120.9 L59.4,118.9" />
+            <path d="M196.3,120.9 L196.6,118.9" />
+          </g>
+          <path d="M128.0,139.0 L128.0,85.0" stroke="#1a1a1a" stroke-width="2" fill="none" marker-end="url(#p36s)" />
+          <circle cx="128.0" cy="82.0" r="6.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.4" />
+          <text x="128.0" y="85.8" font-family="Georgia, serif" font-size="11" text-anchor="middle" fill="#1a1a1a">&#8722;</text>
+          <circle cx="128.0" cy="142.0" r="6.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.4" />
+          <text x="128.0" y="145.8" font-family="Georgia, serif" font-size="11" text-anchor="middle" fill="#1a1a1a">+</text>
+          <text x="138.0" y="110.0" font-family="Georgia, serif" font-style="italic" font-size="13" fill="#1a1a1a">J<tspan baseline-shift="sub" font-size="9">e</tspan></text>
+          <text x="46.0" y="116.0" font-family="Georgia, serif" font-style="italic" font-size="13" fill="#c0392b">E</text>
+          <g stroke="#1a1a1a" stroke-width="1.1" fill="none" opacity="0.9">
+            <path d="M348.0,112.0 L349.3,108.9 L352.1,106.1 L355.7,104.3 L360.0,103.6 L363.9,104.3 L367.1,106.2 L369.2,109.0 L369.8,112.0 L369.2,115.0 L367.1,117.8 L363.9,119.7 L360.0,120.4 L355.7,119.7 L352.1,117.9 L349.3,115.1 L348.0,112.0" />
+            <path d="M348.0,112.0 L346.7,108.9 L343.9,106.1 L340.3,104.3 L336.0,103.6 L332.1,104.3 L328.9,106.2 L326.8,109.0 L326.2,112.0 L326.8,115.0 L328.9,117.8 L332.1,119.7 L336.0,120.4 L340.3,119.7 L343.9,117.9 L346.7,115.1 L348.0,112.0" />
+            <path d="M348.0,112.0 L350.2,106.7 L355.1,101.9 L361.2,98.8 L368.6,97.6 L375.2,98.7 L380.7,102.0 L384.4,106.9 L385.4,112.0 L384.4,117.1 L380.7,122.0 L375.2,125.3 L368.6,126.4 L361.2,125.2 L355.1,122.1 L350.2,117.3 L348.0,112.0" />
+            <path d="M348.0,112.0 L345.8,106.7 L340.9,101.9 L334.8,98.8 L327.4,97.6 L320.8,98.7 L315.3,102.0 L311.6,106.9 L310.6,112.0 L311.6,117.1 L315.3,122.0 L320.8,125.3 L327.4,126.4 L334.8,125.2 L340.9,122.1 L345.8,117.3 L348.0,112.0" />
+            <path d="M348.0,112.0 L348.9,108.6 L351.1,104.7 L357.8,98.0 L366.4,93.6 L371.4,92.4 L376.6,92.0 L385.8,93.6 L390.3,95.8 L393.5,98.1 L396.7,101.7 L398.5,104.9 L400.0,112.0 L398.5,119.1 L396.7,122.3 L393.5,125.9 L390.3,128.2 L385.8,130.4 L376.6,132.0 L371.4,131.6 L366.4,130.4 L357.8,126.0 L351.1,119.3 L348.9,115.4 L348.0,112.0" />
+            <path d="M348.0,112.0 L347.1,108.6 L344.9,104.7 L338.2,98.0 L329.6,93.6 L324.6,92.4 L319.4,92.0 L310.2,93.6 L305.7,95.8 L302.5,98.1 L299.3,101.7 L297.5,104.9 L296.0,112.0 L297.5,119.1 L299.3,122.3 L302.5,125.9 L305.7,128.2 L310.2,130.4 L319.4,132.0 L324.6,131.6 L329.6,130.4 L338.2,126.0 L344.9,119.3 L347.1,115.4 L348.0,112.0" />
+          </g>
+          <g stroke="#1a1a1a" stroke-width="1.1" fill="none" marker-end="url(#p36h)">
+            <path d="M369.8,112.0 L369.4,114.0" />
+            <path d="M326.2,112.0 L326.6,110.0" />
+            <path d="M385.4,112.0 L385.0,114.0" />
+            <path d="M310.6,112.0 L311.0,110.0" />
+            <path d="M400.0,112.0 L399.6,114.0" />
+            <path d="M296.0,112.0 L296.4,110.0" />
+          </g>
+          <path d="M348.0,129.0 L348.0,95.0" stroke="#1a1a1a" stroke-width="2" fill="none" marker-end="url(#p36s)" />
+          <text x="357.0" y="88.0" font-family="Georgia, serif" font-style="italic" font-size="13" fill="#1a1a1a">J<tspan baseline-shift="sub" font-size="9">M</tspan></text>
+          <text x="274.0" y="116.0" font-family="Georgia, serif" font-style="italic" font-size="13" fill="#1a1a1a">H</text>
+        </svg>
+        <div class="caption">The two elementary sources. A short electric current element $\vec{J}_e$ carries its charge to the ends, and $\vec{E}$ runs from the one to the other; a magnetic current element $\vec{J}_M$ &mdash; in practice a small loop of electric current &mdash; has $\vec{H}$ closing round it. A probe set along $\vec{E}$ excites by the first, a loop laid across $\vec{H}$ by the second.</div>
+      </div>
+
+      <p><strong>The rule (the condition):</strong></p>
+      <p>$$ \int_V \left( \vec{E} \cdot \vec{J}_e + \vec{H} \cdot \vec{J}_m \right) dV \;\; \left\{ \begin{aligned} &\ne 0 && \text{can be excited (field and source act on each other)} \\ &= 0 && \text{cannot be excited (field and source do not act on each other)} \end{aligned} \right. $$</p>
+      <p>Mind the conditions on frequency, placement and size.</p>
+
+      <p><strong>III. Microwave Networks.</strong></p>
+
+      <p><strong>1. The scattering parameters: definition, properties, physical meaning.</strong></p>
+      <p><strong>Definition:</strong></p>
+      <p>$$ S_{ij} = \left. \frac{b_i}{a_j} \right|_{a_k = 0,\; k \ne j}, \qquad \text{so that} \qquad S_{ii} = \Gamma_i $$</p>
+      <p>$$ \begin{bmatrix} b_1 \\ \vdots \\ b_n \end{bmatrix} = \begin{bmatrix} S_{11} & \cdots & S_{1n} \\ \vdots & \ddots & \vdots \\ S_{n1} & \cdots & S_{nn} \end{bmatrix} \begin{bmatrix} a_1 \\ \vdots \\ a_n \end{bmatrix} \qquad\qquad \left\{ \begin{aligned} a &= I_+ \sqrt{Z_c} = V_+ / \sqrt{Z_c} \\[3pt] b &= -I_- \sqrt{Z_c} = V_- / \sqrt{Z_c} \end{aligned} \right. $$</p>
+
+      <p><strong>Properties.</strong> For an $n$-port:</p>
+      <p>$$ \begin{aligned} \text{reciprocal:} \quad & S_{ij} = S_{ji}, && [S] = [S]^{T} \\[4pt] \text{lossless:} \quad & [S]^{H} [S] = I, && \text{so reciprocal and lossless together give } [S]^{*} [S] = I \end{aligned} $$</p>
+      <p>For a 2-port:</p>
+      <p>$$ \begin{aligned} \text{reciprocal:} \quad & S_{12} = S_{21} && (\text{three unknowns}) \\[4pt] \text{lossless:} \quad & |S_{12}| = |S_{21}|, \quad |S_{11}| = |S_{22}|, && |S_{11}|^{2} + |S_{21}|^{2} = 1, \quad |S_{12}|^{2} + |S_{22}|^{2} = 1 \\[2pt] & && (\text{values: four unknowns; magnitudes: one}) \\[4pt] \text{symmetric:} \quad & S_{12} = S_{21}, \quad S_{11} = S_{22} && (\text{two unknowns}) \end{aligned} $$</p>
+
+      <p><strong>Physical meaning.</strong></p>
+      <p>$$ \begin{aligned} S_{ii} &: \text{ drive port } i, \text{ match every other port, and } S_{ii} \text{ is the reflection coefficient seen at } i \\[4pt] S_{ij} &: \text{ drive port } j, \text{ match every other port, and } S_{ij} \text{ is the voltage transmission coefficient from } j \text{ to } i \end{aligned} $$</p>
 
   </div>
   <hr />
