@@ -2222,88 +2222,58 @@
   
   <div class="page" id="page-70">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 70</div>
-  <p>The note discusses the static operating point of a transistor and the behavior of a transistor switch circuit. It explains how to calculate the base-emitter voltage (Vbe), the base-collector voltage (Vbc), and the collector current (ic) in a common-emitter configuration. The formulas include:</p>
-  <p>- Total input voltage: V1 = Vbb + Vb
-- Base-emitter voltage: Vbe = Vbeq + Vbe
-- Base-collector voltage: Vbc = Vbcq + Vbc
-- Collector current: ic = Ic + ic = Ic + Icm sin(ωt)
-- Output voltage: Vo = Vcc - Rc ic = Vcc - Rc Ic - Rc Icm sin(ωt) = Vceq + Vcm sin(ωt + 180°)
-- Where Vceq = Vcc - Rc Ic and Vcm = Rc Icm</p>
-  <p>The note also discusses the transistor switch circuit, where the transistor is either cut-off or saturated. It provides formulas for the collector current in both states:</p>
-  <p>- Cut-off: ic ≈ 0, ic ≈ 0
-- Saturation: ic = (Vcc - Vce(sat)) / Rc ≈ Vcc / Rc
-- If ignoring saturation voltage, Vce(sat), Vo ≈ 0</p>
-  <p>The note concludes with a summary of the transistor's operating state judgment method:
-- Cut-off: V1 &lt; Vth
-- Saturation/Amplification: When the transistor is in saturation, Vcb = 0, Vce = Vbe
-- In the saturation region, ic ≈ β ib, assuming ib = ibs, then ic = ibs = (Vcc - Vbe) / Rc.</p>
+  <p style="color:var(--accent-bright);">It is usual to write $I_{BQ}$, $I_{CQ}$, $V_{BEQ}$ and $V_{CEQ}$ for the currents and voltages at the transistor's quiescent operating point.</p>
+  <p>The total input voltage is</p>
+  <p>$$ v_I = V_{BB} + v_s $$</p>
+  <p>and the emitter-junction voltage</p>
+  <p>$$ v_{BE} = V_{BEQ} + v_{be} $$</p>
+  <p>To a small a.c. signal the emitter junction of the transistor is equivalent to a linear resistance $r_{be}$, in series with $R_B$, so</p>
+  <p>$$ v_{be} = \frac{r_{be}}{R_B + r_{be}}\,v_s $$</p>
+  <p>$$ \therefore\quad v_{BE} = V_{BEQ} + v_{be} = V_{BEQ} + V_{bem}\sin\omega t $$</p>
+  <p>The collector current is</p>
+  <p>$$ i_C = I_{CQ} + i_c = I_{CQ} + I_{cm}\cos\omega t $$</p>
+  <p>$$ \therefore\quad v_o = V_{CC} - R_C\,i_C = V_{CC} - R_C I_{CQ} - R_C I_{cm}\cos\omega t = V_{CEQ} + V_{om}\cos(\omega t + 180^\circ) $$</p>
+  <p>where</p>
+  <p>$$ V_{CEQ} = V_{CC} - R_C I_{CQ}, \qquad V_{om} = R_C I_{cm} $$</p>
+  <p>So provided $R_C$ is large enough, the amplitude $V_{om}$ of the output signal can be made greater than the amplitude $V_{sm}$ of the input signal.</p>
+  <p><strong>2) The transistor switching circuit.</strong></p>
+  <div class="figure"><img src="images/page_70_diag_1.png" class="diagram" alt="Transistor switch: the input drives the base through R_B, the collector is loaded by R_C to the supply, and the output is taken at the collector" /><div class="caption">The input $v_I$ drives the base through $R_B$; the collector carries $R_C$ to the supply $V_{CC}$, and the output $v_o$ is taken at the collector. In saturation both junctions are forward biased.</div></div>
+  <p>When $v_I &lt; V_{th}$ the transistor is cut off, $i_B \approx 0$ and $i_C \approx 0$, so</p>
+  <p>$$ v_o \approx V_{CC} $$</p>
+  <p>which appears across the collector junction.</p>
+  <p>When $v_I > V_{th}$ it saturates, $i_B$ and $i_C$ both being large enough ($i_C \approx \beta i_B$), so</p>
+  <p>$$ v_o = v_{CE} = V_{CE(sat)}, \qquad i_C = \frac{V_{CC} - V_{CE(sat)}}{R_C} \approx \frac{V_{CC}}{R_C} $$</p>
+  <p>and if the saturation drop $V_{CE(sat)}$ is neglected, $v_o \approx 0$.</p>
+  <p><strong>Summary &mdash; how to tell which state the transistor is in.</strong></p>
+  <p><strong>Cut off:</strong> $v_I &lt; V_{th}$.</p>
+  <p><strong>Saturated or amplifying:</strong> at the edge of saturation $V_{CB} = 0$ and $V_{CE} = V_{BE}$, so</p>
+  <p>$$ I_C = I_{CS} = \frac{V_{CC} - V_{BE}}{R_C} $$</p>
+  <p>At that edge $i_C \approx \beta i_B$; writing $I_B = I_{BS}$ there,</p>
+  <p>$$ I_{BS} \approx \frac{V_{CC} - V_{BE}}{\beta R_C}, \qquad \text{while} \qquad i_B = \frac{v_I - V_{BE}}{R_B} $$</p>
   </div>
   <hr />
 
   
   <div class="page" id="page-71">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 71</div>
-  <p>No.
-Date</p>
-  <p>When \( i_B > I_{BS} \), it works in the saturation region (as shown in the figure), \( i_C = \frac{V_{CC} - V_{CE(sat)}}{R_C} \).</p>
-  <p>When \( 0 &lt; i_B &lt; I_{BS} \), it works in the amplification region (as shown in the figure), \( i_C = \beta i_B \).</p>
-  <p>\[
-i_C \quad \text{vs} \quad V_{CE}
-\]</p>
-  <p>\[
-V_{CE} = 0 \quad i_C \text{max}
-\]</p>
-  <p>\[
-i_C \text{min}
-\]</p>
-  <p>Bipolar Junction Transistor Quantitative Solution</p>
-  <p>\[
-\begin{array}{ccc}
-\text{Emitter} & \text{Base} & \text{Collector} \\
-N^+ & N & P \\
-\end{array}
-\]</p>
-  <p>\[
-\begin{array}{ccc}
-x_1 & + & x_2 \\
-\end{array}
-\]</p>
-  <p>\[
-\begin{array}{ccc}
-+ & W & x_3 \\
-\end{array}
-\]</p>
-  <p>The Definitions ...</p>
-  <p>\[
-N_E = N_{BE}, \quad N_B = N_{AB}, \quad N_C = N_{PC}
-\]</p>
-  <p>\[
-D_E = D_P, \quad D_B = -D_N, \quad D_C = D_P
-\]</p>
-  <p>\[
-L_E = L_P, \quad L_B = L_N, \quad L_C = L_P, \quad \tau_E = \tau_P, \quad \tau_B = \tau_N, \quad \tau_C = \tau_P
-\]</p>
-  <p>\[
-p_{B0} = p_{N0} = n^2 / N_E, \quad n_{B0} = n_{P0} = p^2 / N_B, \quad p_{C0} = p_{N0} = n^2 / N_C
-\]</p>
-  <p>Emitter Region:</p>
-  <p>\[
-\begin{aligned}
-0 &= D_E \left. \frac{d^2 \Delta p_E}{dx_1^2} - \frac{\Delta p_E}{\tau_P} \right|_{\Delta p_E(x_1 \to \infty) = 0, \Delta p_E(x_1 = 0) = p_{E0} (e^{\frac{V_{BE}}{T}} - 1)} \\
-\end{aligned}
-\]</p>
-  <p>Base Region:</p>
-  <p>\[
-\begin{aligned}
-0 &= D_B \left. \frac{d^2 \Delta n_B}{dx_2^2} - \frac{\Delta n_B}{\tau_B} \right|_{\Delta n_B(0) = n_{B0} (e^{\frac{V_{BE}}{T}} - 1), \Delta n_B(W) = n_{B0} (e^{\frac{V_{BC}}{T}} - 1)} \\
-\end{aligned}
-\]</p>
-  <p>Collector Region:</p>
-  <p>\[
-\begin{aligned}
-0 &= D_C \left. \frac{d^2 \Delta p_C}{dx_3^2} - \frac{\Delta p_C}{\tau_C} \right|_{\Delta p_C(x_3 \to \infty) = 0, \Delta p_C(x_3 = 0) = p_{C0} (e^{\frac{V_{BC}}{T}} - 1)} \\
-\end{aligned}
-\]</p>
+  <p>When $i_B > I_{BS}$ the transistor works in the saturation region, and</p>
+  <p>$$ i_C = \frac{V_{CC} - V_{CE(sat)}}{R_C} $$</p>
+  <p>When $0 &lt; i_B &lt; I_{BS}$ it works in the amplifying region, and</p>
+  <p>$$ i_C = \beta\,i_B $$</p>
+  <div class="figure"><img src="images/page_71_diag_1.png" class="diagram" alt="Output characteristics with the line V_CB equals zero separating the steep saturation region from the flat region, drawn for a large and a small base current" /><div class="caption">The line $V_{CB} = 0$ divides the steep saturation region from the flat amplifying region; the upper curve is for the larger $i_B$, the lower for the smaller.</div></div>
+  <h4>Bipolar junction transistor: the quantitative solution</h4>
+  <div class="figure"><img src="images/page_71_diag_2.png" class="diagram" alt="The three regions of the NPN transistor with their own coordinates, x_1 measured into the emitter, x_2 across the base of width W, and x_3 into the collector" /><div class="caption">The emitter ($\mathrm{N^+}$), the base (P, of width $W$) and the collector (N), each with its own coordinate: $x_1$ measured into the emitter, $x_2$ across the base, $x_3$ into the collector. (The base and collector are labelled P and N here; the doping definitions below &mdash; $N_B = N_{AB}$, $N_C = N_{DC}$ &mdash; make that the only consistent reading.)</div></div>
+  <p><strong>The definitions.</strong></p>
+  <p>$$ N_E = N_{DE}, \qquad N_B = N_{AB}, \qquad N_C = N_{DC} $$</p>
+  <p>$$ D_E = D_p, \qquad D_B = D_n, \qquad D_C = D_p $$</p>
+  <p>$$ L_E = L_p, \quad L_B = L_n, \quad L_C = L_p, \qquad \tau_E = \tau_p, \quad \tau_B = \tau_n, \quad \tau_C = \tau_p $$</p>
+  <p>$$ p_{E0} = p_{n0} = \frac{n_i^2}{N_E}, \qquad n_{B0} = n_{p0} = \frac{n_i^2}{N_B}, \qquad p_{C0} = p_{n0} = \frac{n_i^2}{N_C} $$</p>
+  <p><strong>Emitter region.</strong></p>
+  <p>$$ 0 = D_E\,\frac{d^2 \Delta p_E}{dx_1^2} - \frac{\Delta p_E}{\tau_E} \qquad \left\{ \begin{aligned} \Delta p_E(x_1 \rightarrow \infty) &= 0 \\ \Delta p_E(x_1 = 0) &= p_{E0}\left(e^{\,V_{BE}/V_T} - 1\right) \end{aligned} \right. $$</p>
+  <p><strong>Base region.</strong></p>
+  <p>$$ 0 = D_B\,\frac{d^2 \Delta n_B}{dx_2^2} - \frac{\Delta n_B}{\tau_B} \qquad \left\{ \begin{aligned} \Delta n_B(0) &= n_{B0}\left(e^{\,V_{BE}/V_T} - 1\right) \\ \Delta n_B(W) &= n_{B0}\left(e^{\,V_{BC}/V_T} - 1\right) \end{aligned} \right. $$</p>
+  <p><strong>Collector region.</strong></p>
+  <p>$$ 0 = D_C\,\frac{d^2 \Delta p_C}{dx_3^2} - \frac{\Delta p_C}{\tau_C} \qquad \left\{ \begin{aligned} \Delta p_C(x_3 \rightarrow \infty) &= 0 \\ \Delta p_C(x_3 = 0) &= p_{C0}\left(e^{\,V_{BC}/V_T} - 1\right) \end{aligned} \right. $$</p>
   </div>
   <hr />
 
