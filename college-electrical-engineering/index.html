@@ -1367,60 +1367,86 @@
   
   <div class="page" id="page-38">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 38</div>
-  <p>Maximum Power Transfer: Load impedance from a given power supply to obtain maximum real power condition.</p>
-  <p>$$ i = \frac{U_S}{Z_S + Z} = \frac{U_S}{(R_S + R) + j(X_S + X)} \quad \therefore Z = \sqrt{(R_S + R)^2 + (X_S + X)^2} $$</p>
-  <p>$$ \therefore P = I^2 R = \frac{U_S^2 R}{(R + R_S)^2 + (X + X_S)^2} \quad \text{Variables are } R \text{ and } X, R > 0. $$</p>
-  <p>1) Only Z's imaginary part can vary.
-   $$ \text{When } X + X_S = 0 \text{, i.e., } X = -X_S \text{, } P_{\max} = \frac{U_S^2 R}{(R + R_S)^2}. $$</p>
-  <p>2) R and X can vary.
-   $$ \because P > 0, \therefore X + X_S = 0 \text{ when } P \text{ can reach maximum, } \frac{\partial}{\partial R} \left[ \frac{U_S^2 R}{(R + R_S)^2} \right] = 0 \quad \therefore R = R_S $$
-   $$ \therefore Z = Z_S^* \text{ (conjugate)} $$
-   $$ \therefore P_{\max} = \frac{U_S^2}{4R_S}, \quad \eta = 50\%. $$</p>
-  <p>3) Z's magnitude can vary, but the resistance remains constant.
-   $$ P = \frac{U_S^2 |Z| \cos \phi}{(|Z| \cos \phi + R_S)^2 + (|Z| \sin \phi + X_S)^2} = \frac{U_S^2 \cos \phi |Z|}{|Z|^2 + 2(R_S \cos \phi + X_S \sin \phi) |Z| + R_S^2 + X_S^2} $$
-   $$ = \frac{U_S^2 \cos \phi}{|Z| + \frac{R_S^2 + X_S^2}{|Z|} + 2(R_S \cos \phi + X_S \sin \phi)} \leq \frac{U_S^2 \cos \phi}{2\sqrt{R_S^2 + X_S^2} + 2(R_S \cos \phi + X_S \sin \phi)} $$
-   $$ \text{At this time, } |Z| = \sqrt{R_S^2 + X_S^2}. $$</p>
-  <p>Example - Transformer.
-1) Use the right-hand rule to determine the direction of the magnetic field produced by the current and the interaction between them.
-2) Determine the mutual inductance and whether the magnetic fluxes are mutually reinforcing. Need to determine the two ends of the two coils. If the currents are in the same direction, the voltage in the other coil is in the opposite direction. If the currents are in opposite directions, the voltage in the other coil is in the same direction. The size is M * di/dt. The opposite is also true.
-3) The coupling coefficient k: The strength of the interaction between two mutually inductive coils. $$ k = \frac{M}{\sqrt{L_1 L_2}}. $$</p>
-  <p>$$ \therefore k^2 = \frac{M^2}{L_1 L_2} = \frac{M^2 \phi_1 \phi_2}{L_1 L_2} = \frac{N_1 \phi_1 N_2 \phi_2}{L_1 L_2} = \frac{\phi_1 \phi_2}{N_1 N_2}. $$</p>
+  <p><strong>Maximum power transfer</strong> &mdash; the condition under which a load impedance draws the greatest active power from a given source.</p>
+  <div class="figure"><img src="images/page_38_diag_1.png" class="diagram" alt="A source with internal impedance Z_s in series feeding the load impedance Z, with the current marked" /><div class="caption">The source $\dot{U}_s$ with its internal impedance $Z_s$, feeding the load $Z$.</div></div>
+  <p>$$ \dot{I} = \frac{\dot{U}_s}{Z_s + Z} = \frac{\dot{U}_s}{(R_s + R) + j(X_s + X)} \qquad \therefore\quad I = \frac{U_s}{\sqrt{(R_s + R)^2 + (X_s + X)^2}} $$</p>
+  <p>$$ \therefore\quad P = I^2 R = \frac{U_s^2\,R}{(R + R_s)^2 + (X + X_s)^2} $$</p>
+  <p>The variables here are $R$ and $X$, with $R > 0$.</p>
+  <p><strong>1) Only the imaginary part of $Z$ can vary.</strong> Clearly the best is $X + X_s = 0$, that is $X = -X_s$, and then</p>
+  <p>$$ P_{\max} = \frac{U_s^2\,R}{(R + R_s)^2} $$</p>
+  <p><strong>2) Both $R$ and $X$ can vary.</strong> Since $P > 0$, the maximum can only be reached when $X + X_s = 0$; and</p>
+  <p>$$ \frac{d}{dR}\left[\frac{U_s^2 R}{(R + R_s)^2}\right] = 0 \qquad \therefore\quad R = R_s $$</p>
+  <p>$$ \therefore\quad Z = Z_s^{\,*} \quad (\text{the conjugate}) \qquad \therefore\quad P_{\max} = \frac{U_s^2}{4 R_s}, \qquad \eta = 50\% $$</p>
+  <p><strong>3) The modulus of $Z$ can vary, its impedance angle being fixed.</strong></p>
+  <p>$$ \begin{aligned} P &= \frac{U_s^2\,|Z|\cos\varphi}{\big(|Z|\cos\varphi + R_s\big)^2 + \big(|Z|\sin\varphi + X_s\big)^2} = \frac{U_s^2\cos\varphi\,|Z|}{|Z|^2 + 2\big(R_s\cos\varphi + X_s\sin\varphi\big)|Z| + R_s^2 + X_s^2} \\[4pt] &= \frac{U_s^2\cos\varphi}{|Z| + \dfrac{R_s^2 + X_s^2}{|Z|} + 2\big(R_s\cos\varphi + X_s\sin\varphi\big)} \;\le\; \frac{U_s^2\cos\varphi}{2\sqrt{R_s^2 + X_s^2} + 2\big(R_s\cos\varphi + X_s\sin\varphi\big)} \end{aligned} $$</p>
+  <p>and the bound is attained when</p>
+  <p>$$ |Z| = \sqrt{R_s^2 + X_s^2} $$</p>
+  <p><strong>&#9317; Example &mdash; mutual inductance and the transformer.</strong></p>
+  <p><strong>1)</strong> The right-hand screw rule settles the direction of the flux linkage a current produces, and how the linkages of the several coils interlink.</p>
+  <p><strong>2)</strong> The convention of <em>dotted terminals</em> is introduced to decide whether the mutual fluxes reinforce one another. It has to be settled for each pair of coils separately, and it is not transitive.</p>
+  <p><strong>3)</strong> Accordingly, if the reference direction of the current enters at a dotted terminal, then on the other coil the reference direction of the mutually induced voltage points from its dotted terminal towards its undotted terminal, and its magnitude is $M\,\dfrac{di}{dt}$; and conversely.</p>
+  <p><strong>The coupling coefficient $k$</strong> measures how strongly two mutually coupled coils are coupled:</p>
+  <p>$$ k = \frac{M}{\sqrt{L_1 L_2}} $$</p>
+  <p>$$ \therefore\quad k^2 = \frac{M^2}{L_1 L_2} = \frac{M^2 i_1 i_2}{L_1 i_1 \cdot L_2 i_2} = \frac{N_2\Phi_{21}\,N_1\Phi_{12}}{N_1\Phi_{11}\,N_2\Phi_{22}} = \frac{\Phi_{21}\,\Phi_{12}}{\Phi_{11}\,\Phi_{22}} $$</p>
   </div>
   <hr />
 
   
   <div class="page" id="page-39">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 39</div>
-  <p>The mutual inductance between two coils is defined as the ratio of the mutual flux linkage to the current in the other coil. The mutual inductance \( M \) is given by the formula:</p>
-  <p>\[ M = \frac{\phi_1}{i_2} = \frac{\phi_2}{i_1} \]</p>
-  <p>The mutual inductance \( M \) is always positive and can be expressed as:</p>
-  <p>\[ M = \sqrt{L_1 L_2} \]</p>
-  <p>For two coils with mutual inductance \( M \), the total inductance \( L_{eq} \) can be calculated as follows:</p>
-  <p>1. <strong>Series Connection (Series Connection)</strong>
-   \[ L_{eq} = L_1 + L_2 + 2M \]</p>
-  <p>2. <strong>Series Connection (Series Connection)</strong>
-   \[ L_{eq} = L_1 + L_2 - 2M \]</p>
-  <p>3. <strong>Parallel Connection (Parallel Connection)</strong>
-   \[ L_{eq} = \frac{L_1 L_2 - M^2}{L_1 + L_2 - 2M} \]</p>
-  <p>4. <strong>Parallel Connection (Parallel Connection)</strong>
-   \[ L_{eq} = \frac{L_1 L_2 - M^2}{L_1 + L_2 - 2M} \]</p>
-  <p>The mutual inductance \( M \) can be calculated as:</p>
-  <p>\[ M = \frac{L_{eq1} - L_{eq2}}{4} \]</p>
-  <p>The total inductance \( L_{eq} \) can be expressed as:</p>
-  <p>\[ L_{eq} = \frac{L_1 L_2 - M^2}{L_1 + L_2 - 2M} \]</p>
+  <p>In coil 1 the current $i_1$ produces the self flux $\Phi_{11}$, of which the part $\Phi_{21}$ links coil 2:</p>
+  <p>$$ \Phi_{11} = \Phi_{21} + \Phi_{S1} $$</p>
+  <p>where $\Phi_{S1}$ is the &ldquo;leakage flux&rdquo;, the part that links coil 1 alone. Hence $\Phi_{11} \ge \Phi_{21}$, and in the same way $\Phi_{22} \ge \Phi_{12}$.</p>
+  <p>Therefore $0 \le k \le 1$. When $\Phi_{11} = \Phi_{21}$ and $\Phi_{22} = \Phi_{12}$, that is when $\Phi_{S1} = \Phi_{S2} = 0$, there is no leakage flux at all: the two coupled coils are perfectly coupled,</p>
+  <p>$$ k = 1, \qquad M_{\max} = \sqrt{L_1 L_2} $$</p>
+  <p><strong>4) Circuits containing mutual inductance, analysed by the loop method.</strong></p>
+  <p><strong>Example 1.1 &mdash; series aiding.</strong></p>
+  <div class="figure"><img src="images/page_39_diag_1.png" class="diagram" alt="Two mutually coupled coils in series with their dotted terminals connected so that the fluxes aid" /><div class="caption">Series aiding: the current enters both coils at the dotted terminal.</div></div>
+  <p>$$ u = L_1\frac{di}{dt} + M\frac{di}{dt} + L_2\frac{di}{dt} + M\frac{di}{dt} = (L_1 + L_2 + 2M)\frac{di}{dt} $$</p>
+  <p>$$ \therefore\quad L_{eq} = L_1 + L_2 + 2M $$</p>
+  <p><strong>Example 1.2 &mdash; series opposing.</strong></p>
+  <div class="figure"><img src="images/page_39_diag_2.png" class="diagram" alt="Two mutually coupled coils in series with their dotted terminals connected so that the fluxes oppose" /><div class="caption">Series opposing: the current enters one coil at its dotted terminal and the other at its undotted terminal.</div></div>
+  <p>$$ u = L_1\frac{di}{dt} - M\frac{di}{dt} + L_2\frac{di}{dt} - M\frac{di}{dt} = (L_1 + L_2 - 2M)\frac{di}{dt} $$</p>
+  <p>$$ \therefore\quad L_{eq} = L_1 + L_2 - 2M $$</p>
+  <p><em>Note.</em> This gives a way of measuring the mutual inductance of $L_1$ and $L_2$: connect them aiding once and opposing once, measure the two equivalent inductances $L_{eq1}$ and $L_{eq2}$, and then</p>
+  <p>$$ M = \frac{L_{eq1} - L_{eq2}}{4} $$</p>
+  <p><strong>Example 2.1 &mdash; parallel, dotted terminals together.</strong></p>
+  <div class="figure"><img src="images/page_39_diag_3.png" class="diagram" alt="Two mutually coupled coils in parallel with their dotted terminals joined to the same node" /><div class="caption">Parallel connection with the dotted terminals on the same side.</div></div>
+  <p>$$ u = L_1\frac{di_1}{dt} + M\frac{di_2}{dt} = L_2\frac{di_2}{dt} + M\frac{di_1}{dt}, \qquad i = i_1 + i_2 $$</p>
+  <p>$$ \therefore\quad u = \frac{L_1 L_2 - M^2}{L_1 + L_2 - 2M}\cdot\frac{di}{dt}, \qquad L_{eq} = \frac{L_1 L_2 - M^2}{L_1 + L_2 - 2M} $$</p>
+  <p><strong>Example 2.2 &mdash; parallel, dotted terminals on opposite sides.</strong></p>
+  <div class="figure"><img src="images/page_39_diag_4.png" class="diagram" alt="Two mutually coupled coils in parallel with their dotted terminals on opposite sides" /><div class="caption">Parallel connection with the dotted terminals on opposite sides.</div></div>
+  <p>$$ u = L_1\frac{di_1}{dt} - M\frac{di_2}{dt} = L_2\frac{di_2}{dt} - M\frac{di_1}{dt}, \qquad i = i_1 + i_2 $$</p>
+  <p>$$ \therefore\quad u = \frac{L_1 L_2 - M^2}{L_1 + L_2 + 2M}\cdot\frac{di}{dt}, \qquad L_{eq} = \frac{L_1 L_2 - M^2}{L_1 + L_2 + 2M} $$</p>
+  <p><strong>Example 3.1 &mdash; the decoupling equivalent transformation of mutual inductance.</strong></p>
+  <div class="figure"><img src="images/page_39_diag_5.png" class="diagram" alt="Two coupled coils between terminals one, two and three, replaced by a T network of L_1 minus M, L_2 minus M and M" /><div class="caption">The two coupled coils (left) and the equivalent T network (right), whose arms are $L_1 - M$, $L_2 - M$ and $M$.</div></div>
+  <p>$$ \left\{ \begin{aligned} u_{13} &= L_1\frac{di_1}{dt} + M\frac{di_2}{dt} = (L_1 - M)\frac{di_1}{dt} + M\frac{di}{dt} \\[2pt] u_{23} &= L_2\frac{di_2}{dt} + M\frac{di_1}{dt} = (L_2 - M)\frac{di_2}{dt} + M\frac{di}{dt} \end{aligned} \right. $$</p>
   </div>
   <hr />
 
   
   <div class="page" id="page-40">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 40</div>
-The page contains a detailed analysis of a transformer circuit, specifically focusing on the空心变压器 (air-core transformer). The text discusses the circuit's behavior in the frequency domain, using complex impedances and mutual inductance. The formulas derive the currents and voltages in the transformer's windings, considering resistances, inductances, and mutual inductance. The page also includes the equivalent circuits for the transformer's primary and secondary sides, represented as 
-  <div class="figure"><img src="images/page_40_diag_1.png" class="diagram" alt="Page 40 Diagram 1" /></div>
- and 
-  <div class="figure"><img src="images/page_40_diag_2.png" class="diagram" alt="Page 40 Diagram 2" /></div>
-, respectively. The final section presents the T-shaped equivalent circuit for the transformer, which is represented as 
-  <div class="figure"><img src="images/page_40_diag_3.png" class="diagram" alt="Page 40 Diagram 3" /></div>
-. The text is technical and assumes knowledge of electrical engineering concepts.
+  <p><strong>Example 3.2 &mdash; the same transformation with the dots on opposite sides.</strong></p>
+  <div class="figure"><img src="images/page_40_diag_1.png" class="diagram" alt="Two coupled coils with the dots on opposite sides, replaced by a T network of L_1 plus M, L_2 plus M and minus M" /><div class="caption">With the dots on opposite sides the arms of the equivalent T become $L_1 + M$, $L_2 + M$ and $-M$.</div></div>
+  <p>$$ \left\{ \begin{aligned} u_{13} &= L_1\frac{di_1}{dt} - M\frac{di_2}{dt} = (L_1 + M)\frac{di_1}{dt} - M\frac{di}{dt} \\[2pt] u_{23} &= L_2\frac{di_2}{dt} - M\frac{di_1}{dt} = (L_2 + M)\frac{di_2}{dt} - M\frac{di}{dt} \end{aligned} \right. $$</p>
+  <p>If the coupling between the two coils cannot be removed in this formal way, the loop equations have to be written out and solved. Sometimes a wire may be added joining two circuits that are not otherwise connected but are mutually coupled, so as to create a common terminal and make the decoupling possible.</p>
+  <p><strong>5) The transformer</strong> &nbsp;($B = \mu H$).</p>
+  <p><strong>Example 1 &mdash; the air-core transformer.</strong></p>
+  <div class="figure"><img src="images/page_40_diag_2.png" class="diagram" alt="Air-core transformer: primary with j omega L_1 and R_1, secondary with j omega L_2 and R_2, coupled through j omega M" /><div class="caption">Primary and secondary windings of the air-core transformer, coupled through $j\omega M$.</div></div>
+  <p>$$ \left\{ \begin{aligned} \dot{U}_1 &= (R_1 + j\omega L_1)\,\dot{I}_1 + j\omega M\,\dot{I}_2 \\ \dot{U}_2 &= j\omega M\,\dot{I}_1 + (R_2 + j\omega L_2)\,\dot{I}_2 \end{aligned} \right. $$</p>
+  <div class="figure"><img src="images/page_40_diag_3.png" class="diagram" alt="The same transformer with a load impedance Z_L closing the secondary" /><div class="caption">The same transformer with the load $Z_L$ closing the secondary.</div></div>
+  <p>$$ \left\{ \begin{aligned} (R_1 + j\omega L_1)\,\dot{I}_1 + j\omega M\,\dot{I}_2 &= \dot{U}_1 \\ j\omega M\,\dot{I}_1 + (R_2 + j\omega L_2 + Z_L)\,\dot{I}_2 &= 0 \end{aligned} \right. $$</p>
+  <p>Writing</p>
+  <p>$$ \left\{ \begin{aligned} Z_{11} &= R_1 + j\omega L_1 && \text{the self-impedance of the primary loop,} \\ Z_{22} &= R_2 + j\omega L_2 + Z_L && \text{the self-impedance of the secondary loop,} \end{aligned} \right. $$</p>
+  <p>we obtain</p>
+  <p>$$ \left\{ \begin{aligned} \dot{I}_1 &= \frac{\dot{U}_1}{Z_{11} + \dfrac{(\omega M)^2}{Z_{22}}} \\[6pt] \dot{I}_2 &= -\,\frac{j\omega M\,\dfrac{\dot{U}_1}{Z_{11}}}{Z_{22} + \dfrac{(\omega M)^2}{Z_{11}}} \end{aligned} \right. $$</p>
+  <div class="figure"><img src="images/page_40_diag_4.png" class="diagram" alt="Primary equivalent circuit: the source in series with Z_11 and the reflected impedance omega M squared over Z_22" /><div class="caption">Primary equivalent circuit of the air-core transformer: $Z_{11}$ in series with the reflected impedance $(\omega M)^2/Z_{22}$.</div></div>
+  <div class="figure"><img src="images/page_40_diag_5.png" class="diagram" alt="Secondary equivalent circuit: the open-circuit source in series with Z_22 and the reflected impedance omega M squared over Z_11" /><div class="caption">Secondary equivalent circuit: $Z_{22}$ in series with the reflected impedance $(\omega M)^2/Z_{11}$.</div></div>
+  <p>Rewriting the loop equations gives</p>
+  <p>$$ \left\{ \begin{aligned} R_1\dot{I}_1 + j\omega(L_1 - M)\dot{I}_1 + j\omega M(\dot{I}_1 + \dot{I}_2) &= \dot{U}_1 \\ j\omega M(\dot{I}_1 + \dot{I}_2) + (R_2 + Z_L)\dot{I}_2 + j\omega(L_2 - M)\dot{I}_2 &= 0 \end{aligned} \right. $$</p>
+  <p>and from these the T-form equivalent circuit of the air-core transformer follows.</p>
+  <div class="figure"><img src="images/page_40_diag_6.png" class="diagram" alt="T-form equivalent circuit of the air-core transformer with the series arms R_1 and j omega of L_1 minus M, j omega of L_2 minus M and R_2, and the shunt arm j omega M" /><div class="caption">T-form equivalent circuit: $R_1$ and $j\omega(L_1 - M)$ in the first series arm, $j\omega(L_2 - M)$ and $R_2$ in the second, $j\omega M$ in the shunt arm, closed by $Z_L$.</div></div>
   </div>
   <hr />
 
