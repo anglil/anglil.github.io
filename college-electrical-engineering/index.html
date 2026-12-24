@@ -3900,49 +3900,52 @@
     
   <div class="page" id="comm-page-19">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 19</div>
-  <p>Note: The op-amp uses a Miller capacitor compensation.</p>
-  <p>$$i_{o1} \approx i_{c} = -C_{c} \frac{dV_{o}}{dt} > \frac{dV_{o}}{dt} \approx -\frac{V_{o1}}{C_{c}}$$</p>
-  <p>$$S_{R} = \left. \frac{dV_{o1}}{dt} \right|_{\infty} \approx \pm \frac{I_{EE}}{C_{c}}$$</p>
-  <p>$$\alpha A_{vd} = \frac{V_{o}}{V_{id}} \approx -\frac{Z_{o1}}{j\omega C_{c}V_{id}} \approx -\frac{A_{g1}}{j\omega C_{c}}$$</p>
-  <p>$$\therefore BW_{G} \approx \frac{A_{g1}}{2\pi C_{c}}$$</p>
-  <p>$$\therefore S_{R} \approx \pm \frac{I_{EE}}{A_{g1}} \cdot 2\pi BW_{G}$$</p>
-  <p>4. Examples:</p>
-  <p>1. BJT: F007 P321.
-1) Input stage: CC-CB differential, input differential, output 2ic.
-2) Intermediate stage: Common Emitter
-3) Output stage: Current Source Load Complementary Output Stage 133-14
-4) DC Biasing: DC current source low power biasing.
-5) Phase Compensation: Miller capacitor compensation (unit gain)
-6) Zero Input Zero Output
-7) Overcurrent Protection: Current sampling protection, limit current.</p>
-  <p>2. MOS: P335.
-1) Input stage: CMOS differential.
-2) Output stage: Emitter follower output stage.
-3) Phase Compensation: Miller capacitor compensation.</p>
-  <p>Note: RMiller = 1/2gm.</p>
-  <p>5. Op-amp's linear operation.
-DC negative feedback -> linear region -> saturation, clipping.
-1) Addition:
-$$V_{o} = -\left(\frac{R_{F1}}{R_{1}} V_{11} + \frac{R_{F2}}{R_{2}} V_{22}\right)$$
-$$R_{1} // R_{2} // R_{3} = R'$$
-$$V_{o} = \left(1 + \frac{R_{F1}}{R_{1}}\right) \left(\frac{R_{1}}{R_{1} + R_{F1}}\right) \left(\frac{V_{11}}{R_{1}} + \frac{V_{22}}{R_{2}}\right)$$</p>
-  <p>2) Subtraction:
-$$V_{o} = -\frac{R_{F2}}{R_{3}} V_{11} + \left(1 + \frac{R_{F2}}{R_{3}}\right) V_{22}$$</p>
-  <p>3) Integration / Differentiation
-Integration: In the feedback loop with a large resistor, the DC feedback loop maintains the DC feedback loop.
-Differentiation: In the feedback loop with a small capacitor, it plays a phase compensation role.</p>
-  <p>6. Op-amp's nonlinear operation.
-Negative feedback / positive feedback -> saturation region -> V0 = VoH / VoL.
-Without phase compensation circuit, improve working speed.
-Parameters:
-1) ΔV2: Response time: Vo - V2 line in 0.1 (Vo + V2) ~ 0.9 (Vo + V2)
-2) Δt: Response time: Vo - V2 line in 0.1 (Vo + V2) ~ 0.9 (Vo + V2)
-SR = 0.8 (VoH - VoL) / Δt High speed wideband, Δt ↓.</p>
+    <p><em>Note.</em> When Miller-capacitor compensation is used inside the op-amp,</p>
+    <p>$$ i_{o1} \approx i_C = -C_c\, \frac{dV_o}{dt}, \qquad \frac{dV_o}{dt} \approx -\frac{i_{o1}}{C_c} $$</p>
+    <p>$$ S_R = \left. \frac{dV_o}{dt} \right|_{\max} \approx \pm \frac{I_{EE}}{C_c} $$</p>
+    <p>and since</p>
+    <p>$$ \dot{A}_{vd} = \frac{\dot{V}_o}{V_{id}} \approx -\frac{i_{o1}}{j\omega C_c V_{id}} \approx -\frac{A_{g1}}{j\omega C_c} $$</p>
+    <p>it follows that</p>
+    <p>$$ BW_G \approx \frac{A_{g1}}{2\pi C_c}, \qquad S_R \approx \pm \frac{I_{EE}}{A_{g1}} \cdot 2\pi\, BW_G $$</p>
 
-  <div class="figure"><img src="images/comm_page_19_diag_1.png" class="diagram" alt="Page 19 Fallback Diagram" /></div>
+    <p><strong>4. Examples.</strong></p>
+    <p><strong>&#9312; A BJT op-amp (F007).</strong></p>
+    <ol>
+      <li>input stage: a CC&ndash;CB differential amplifier, differential in, delivering $2 i_c$;</li>
+      <li>intermediate stage: a composite transistor in common emitter;</li>
+      <li>output stage: a complementary output stage with a current-source load;</li>
+      <li>d.c. biasing: a micro-current source, to keep the dissipation down;</li>
+      <li>phase compensation: a Miller capacitor, compensated for unity gain;</li>
+      <li>null terminal: zero in, zero out;</li>
+      <li>over-current protection: sense the current &rarr; the protecting transistor turns on &rarr; the current is limited.</li>
+    </ol>
+    <p><strong>&#9313; A MOS op-amp.</strong></p>
+    <ol>
+      <li>input stage: a CMOS differential amplifier;</li>
+      <li>output stage: a CMOS complementary output stage;</li>
+      <li>phase compensation: a Miller capacitor with a zero-nulling resistor, $R_{\text{null}} = 1/g_m$.</li>
+    </ol>
 
+    <p><strong>5. Linear uses of the op-amp.</strong></p>
+    <p>D.C. and a.c. negative feedback hold the amplifier in its linear region, where the virtual short and the virtual open apply.</p>
+    <p><strong>&#9312; Addition.</strong></p>
+    <div class="figure"><img src="images/comm_page_19_diag_1.png" class="diagram" alt="Inverting summing amplifier: v_21 through R_1 and v_22 through R_2 into the inverting input, R_F from output to inverting input, and the non-inverting input to ground through R" /><div class="caption">The inverting summer, with $R_1 \parallel R_2 \parallel R_3 = R$ at the non-inverting input.</div></div>
+    <p>$$ V_o = -\left( \frac{R_F}{R_1} V_{21} + \frac{R_F}{R_2} V_{22} \right) $$</p>
+    <div class="figure"><img src="images/comm_page_19_diag_2.png" class="diagram" alt="Non-inverting summing amplifier: R_1 from the inverting input to ground with R_F in feedback, and v_21 through R_a and v_22 through R_b into the non-inverting input, which also goes to ground through R" /><div class="caption">The non-inverting summer.</div></div>
+    <p>$$ V_o = \left( 1 + \frac{R_F}{R_1} \right) \left( R \parallel R_a \parallel R_b \right) \left( \frac{V_{21}}{R_a} + \frac{V_{22}}{R_b} \right) $$</p>
+    <p>with $R \parallel R_a \parallel R_b = R_1 \parallel R_F$.</p>
+    <p><strong>&#9313; Subtraction.</strong></p>
+    <div class="figure"><img src="images/comm_page_19_diag_3.png" class="diagram" alt="Two-stage subtractor: the first op-amp takes v_21 through R_2 at its non-inverting input with R_1 and R_F1 around it, and its output passes through R_3 to the inverting input of the second op-amp, which has R_F2 in feedback and takes v_22 through R_4 at its non-inverting input" /><div class="caption">The two-op-amp subtractor.</div></div>
+    <p>$$ V_o = -\frac{R_{F2}}{R_3}\, V_{o1} + \left( 1 + \frac{R_{F2}}{R_3} \right) V_{22} $$</p>
+    <p><strong>&#9314; Integration and differentiation.</strong> For an integrator, put a large resistor in parallel with the feedback capacitor, so that a d.c. negative-feedback path survives. For a differentiator, put a small capacitor in parallel in the feedback loop, where it acts as phase compensation.</p>
 
-  <div class="figure"><img src="images/comm_page_19_diag_2.png" class="diagram" alt="Page 19 Fallback Diagram" /></div>
+    <p><strong>6. Non-linear uses of the op-amp.</strong></p>
+    <p>With no feedback, or with positive feedback, the amplifier works in its non-linear region and $V_o = V_{OH}$ or $V_{OL}$. The phase-compensation network is left out, which raises the working speed.</p>
+    <p><strong>Parameters.</strong></p>
+    <p><strong>1) $\Delta V_2$, the sensitivity.</strong> On the $V_o$&ndash;$V_2$ curve, the span between $0.1(V_{OH} - V_{OL})$ and $0.9(V_{OH} - V_{OL})$. The higher the open-loop gain, the smaller $\Delta V_2$.</p>
+    <p><strong>2) $\Delta t$, the response time.</strong> On the $V_o$&ndash;$t$ curve, the same span, and</p>
+    <p>$$ S_R = \frac{0.8\,(V_{OH} - V_{OL})}{\Delta t} $$</p>
+    <p>so a fast, wide-band amplifier has a small $\Delta t$.</p>
 
   </div>
   <hr />
