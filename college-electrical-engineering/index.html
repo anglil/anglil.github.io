@@ -9990,62 +9990,97 @@
     
   <div class="page" id="ant-page-46">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 46</div>
-  <h3>Properties of Three-Port Networks:
-1. It is impossible to have all three ports matched simultaneously.
-2. It is impossible to have two ports matched simultaneously, otherwise it becomes a two-port network.</h3>
-  <p>7. 3dB Ideal Power Divider (Three-Port Network):
-$$
-[S] = \begin{bmatrix}
-0 & \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}} \\
-\frac{1}{\sqrt{2}} & 0 & 0 \\
-\frac{1}{\sqrt{2}} & 0 & 0
-\end{bmatrix}
-$$</p>
-  <p>1 → 2, 3: Power Divider
-2, 3 → 1: Combiner.</p>
-  <p>8. Magic T Branch (Four-Port Network):
-$$
-\text{Structural Symmetry: } S_{21} = S_{31}, S_{22} = S_{33}
-$$
-$$
-S_{41} = S_{14} = 0, S_{24} = -S_{34}
-$$
-$$
-S_{ij} = S_{ji}
-$$
-1, 4 Port Matching: S_{11}, S_{44} = 0
-$$
-\text{No loss: } [S]^{H} \cdot [S] = I.
-$$</p>
-  <p>$$
-[S] = \frac{1}{\sqrt{2}} \begin{bmatrix}
-0 & 1 & 1 & 0 \\
-1 & 0 & 0 & 1 \\
-1 & 0 & 0 & -1 \\
-0 & 1 & -1 & 0
-\end{bmatrix}
-$$</p>
-  <p>9. Waveguide Branch Coupler (Four-Port Network):
-1 → 4: Direct
-2 → 1: Isolator
-3 → 4: Coupler
-4 → 2: Isolator
-$$
-\text{Structural Symmetry: } S_{11} = S_{22} = S_{33} = S_{44}, S_{12} = S_{21}, S_{13} = S_{31}, S_{14} = S_{41}
-$$
-$$
-\text{No loss, no coupling: } S_{12} \text{ and } S_{13} \text{ are } 90^\circ.
-$$</p>
-  <p>$$
-[S] = \begin{bmatrix}
-0 & S_{12} & S_{13} & 0 \\
-S_{12} & 0 & 0 & S_{13} \\
-S_{13} & 0 & 0 & S_{12} \\
-0 & S_{13} & S_{12} & 0
-\end{bmatrix}
-$$</p>
+      <p><strong>What a lossless reciprocal three-port cannot do:</strong></p>
+      <p>1) all three ports cannot be matched at once;<br />2) two ports cannot be matched at once either &mdash; if they were, the thing would fall apart into a two-port.</p>
 
-  <div class="figure"><img src="images/ant_page_46_diag_1.png" class="diagram" alt="Page 46 Fallback Diagram" /></div>
+      <p><strong>7. The 3 dB microstrip power divider</strong> (a <em>lossy</em> three-port):</p>
+      <p>$$ [S] = \begin{bmatrix} 0 & \dfrac{1}{\sqrt{2}} & \dfrac{1}{\sqrt{2}} \\[8pt] \dfrac{1}{\sqrt{2}} & 0 & 0 \\[8pt] \dfrac{1}{\sqrt{2}} & 0 & 0 \end{bmatrix} $$</p>
+      <p>$1 \rightarrow 2, 3$: a divider. $2, 3 \rightarrow 1$: a combiner.</p>
+
+      <p><strong>8. The magic tee</strong> (a lossless reciprocal four-port):</p>
+
+      <div class="figure">
+        <svg viewBox="22 28 500 282" xmlns="http://www.w3.org/2000/svg" role="img"
+             aria-label="A magic tee drawn flat: the collinear arms 2 and 3 run left and right, the E arm 4 comes off in the plane of the electric field and the H arm 1 at right angles to it. Driving the E arm gives equal and opposite outputs at 2 and 3, driving the H arm gives equal outputs in phase, and the two side arms are blind to each other"
+             style="max-width:100%; height:auto; color:inherit;">
+          <defs>
+            <marker id="p46a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1a1a1a"/></marker>
+            <marker id="p46b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#555"/></marker>
+            <marker id="p46r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#c0392b"/></marker>
+          </defs>
+          <g stroke="#1a1a1a" stroke-width="1.8" fill="none" stroke-linejoin="round">
+            <path d="M60.0,137.0 L207.0,137.0 M253.0,137.0 L400.0,137.0" />
+            <path d="M60.0,183.0 L207.0,183.0 M253.0,183.0 L400.0,183.0" />
+            <path d="M207.0,137.0 L207.0,50.0 M253.0,137.0 L253.0,50.0" />
+            <path d="M207.0,183.0 L207.0,270.0 M253.0,183.0 L253.0,270.0" />
+          </g>
+          <g stroke="#c0392b" stroke-width="1.4" fill="none" marker-end="url(#p46r)">
+            <path d="M100.0,141.0 L100.0,179.0" />
+            <path d="M132.0,141.0 L132.0,179.0" />
+            <path d="M360.0,179.0 L360.0,141.0" />
+            <path d="M328.0,179.0 L328.0,141.0" />
+            <path d="M211.0,104.0 L249.0,104.0" />
+            <path d="M211.0,72.0 L249.0,72.0" />
+          </g>
+          <g stroke="#c0392b" stroke-width="1.4" fill="none">
+            <circle cx="230.0" cy="216.0" r="6" />
+            <circle cx="230.0" cy="216.0" r="2" fill="#c0392b" />
+            <circle cx="230.0" cy="248.0" r="6" />
+            <circle cx="230.0" cy="248.0" r="2" fill="#c0392b" />
+          </g>
+          <text x="50.0" y="165.0" font-family="Georgia, serif" font-style="italic" font-size="13" text-anchor="end" fill="#1a1a1a">2</text>
+          <text x="410.0" y="165.0" font-family="Georgia, serif" font-style="italic" font-size="13" text-anchor="start" fill="#1a1a1a">3</text>
+          <text x="230.0" y="40.0" font-family="Georgia, serif" font-style="italic" font-size="13" text-anchor="middle" fill="#1a1a1a">4</text>
+          <text x="230.0" y="294.0" font-family="Georgia, serif" font-style="italic" font-size="13" text-anchor="middle" fill="#1a1a1a">1</text>
+          <text x="266.0" y="74.0" font-family="Georgia, serif" font-size="11.5" text-anchor="start" fill="#555">E arm &#8212; drives 2 and 3 in antiphase</text>
+          <text x="266.0" y="246.0" font-family="Georgia, serif" font-size="11.5" text-anchor="start" fill="#555">H arm &#8212; drives 2 and 3 in phase</text>
+        </svg>
+        <div class="caption">Arms 2 and 3 run straight through. Arm 4 is taken off in the plane of $\vec{E}$, so it splits antiphase; arm 1 is taken off in the plane of $\vec{H}$, so it splits in phase. Neither side arm can see the other.</div>
+      </div>
+
+      <p>From the symmetry of the structure, $S_{21} = S_{31}$, $S_{22} = S_{33}$, $S_{41} = S_{14} = 0$ and $S_{24} = -S_{34}$; from reciprocity, $S_{ij} = S_{ji}$; with ports 1 and 4 matched, $S_{11} = S_{44} = 0$; and from losslessness, $[S]^{H}[S] = I$. So</p>
+      <p>$$ [S] = \frac{1}{\sqrt{2}} \begin{bmatrix} 0 & 1 & 1 & 0 \\ 1 & 0 & 0 & 1 \\ 1 & 0 & 0 & -1 \\ 0 & 1 & -1 & 0 \end{bmatrix} $$</p>
+
+      <p><strong>9. The waveguide directional coupler</strong> (a lossless reciprocal four-port):</p>
+
+      <div class="figure">
+        <svg viewBox="-34 36 540 180" xmlns="http://www.w3.org/2000/svg" role="img"
+             aria-label="A two-hole directional coupler: two guides share a wall pierced by a pair of holes a quarter wavelength apart. Power in at port 1 goes through to port 2 and a share of it crosses to port 3, while at port 4 the two crossings arrive half a wavelength apart and cancel"
+             style="max-width:100%; height:auto; color:inherit;">
+          <defs>
+            <marker id="p46a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1a1a1a"/></marker>
+            <marker id="p46b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#555"/></marker>
+            <marker id="p46r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#c0392b"/></marker>
+          </defs>
+          <g stroke="#1a1a1a" stroke-width="1.8" fill="none">
+            <path d="M60.0,66.0 L400.0,66.0 M60.0,206.0 L400.0,206.0" />
+            <path d="M60.0,100.0 L190.0,100.0 M60.0,172.0 L190.0,172.0" />
+            <path d="M208.0,100.0 L270.0,100.0 M208.0,172.0 L270.0,172.0" />
+            <path d="M288.0,100.0 L400.0,100.0 M288.0,172.0 L400.0,172.0" />
+          </g>
+          <g stroke="#c0392b" stroke-width="1.4" fill="none" marker-end="url(#p46r)">
+            <path d="M72.0,192.0 L388.0,192.0" />
+            <path d="M194.0,80.0 L388.0,80.0" />
+            <path d="M199.0,172.0 L199.0,100.0 M279.0,172.0 L279.0,100.0" />
+          </g>
+          <g stroke="#555" stroke-width="0.9" fill="none" marker-start="url(#p46b)" marker-end="url(#p46b)"><path d="M202.0,52.0 L276.0,52.0" /></g>
+          <text x="239.0" y="46.0" font-family="Georgia, serif" font-size="12" text-anchor="middle" fill="#555"><tspan font-style="normal">&#955;</tspan>/4</text>
+          <text x="50.0" y="181.0" font-family="Georgia, serif" font-style="italic" font-size="13" text-anchor="end" fill="#1a1a1a">1</text>
+          <text x="410.0" y="181.0" font-family="Georgia, serif" font-style="italic" font-size="13" text-anchor="start" fill="#1a1a1a">2</text>
+          <text x="410.0" y="101.0" font-family="Georgia, serif" font-style="italic" font-size="13" text-anchor="start" fill="#1a1a1a">3</text>
+          <text x="50.0" y="101.0" font-family="Georgia, serif" font-style="italic" font-size="13" text-anchor="end" fill="#1a1a1a">4</text>
+          <text x="436.0" y="181.0" font-family="Georgia, serif" font-size="11.5" text-anchor="start" fill="#555">through</text>
+          <text x="436.0" y="101.0" font-family="Georgia, serif" font-size="11.5" text-anchor="start" fill="#555">coupled</text>
+          <text x="24.0" y="101.0" font-family="Georgia, serif" font-size="11.5" text-anchor="end" fill="#555">isolated</text>
+          <g stroke="#555" stroke-width="1.6" fill="none"><path d="M86.0,74.0 L100.0,88.0 M100.0,74.0 L86.0,88.0" /></g>
+        </svg>
+        <div class="caption">The two holes stand a quarter wavelength apart. Towards port 3 the two crossings arrive together and add; towards port 4 one has gone half a wavelength further and they cancel &mdash; which is the whole of the directivity.</div>
+      </div>
+
+      <p>Port 2 is the through port, 3 the coupled port, 4 the isolated port:</p>
+      <p>$$ \begin{aligned} \text{1 and 4 isolated:} \quad & S_{14} = S_{41} = 0 \\ \text{2 and 3 isolated:} \quad & S_{23} = S_{32} = 0 \\ \text{symmetry:} \quad & S_{11} = S_{22} = S_{33} = S_{44}, \quad S_{13} = S_{42}, \quad S_{12} = S_{34} \end{aligned} $$</p>
+      <p>and with reciprocity and losslessness,</p>
+      <p>$$ [S] = \begin{bmatrix} 0 & S_{12} & S_{13} & 0 \\ S_{12} & 0 & 0 & S_{13} \\ S_{13} & 0 & 0 & S_{12} \\ 0 & S_{13} & S_{12} & 0 \end{bmatrix} \qquad\text{with } S_{12} \text{ and } S_{13} \text{ a quarter cycle apart.} $$</p>
 
   </div>
   <hr />
