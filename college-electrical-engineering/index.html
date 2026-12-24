@@ -4372,47 +4372,55 @@
     
   <div class="page" id="comm-page-29">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 29</div>
-  <p>4.2.1 MOSFET Parameter Calculation.</p>
-  <p>(1) gm, rds</p>
-  <p>Given IDS = $$\frac{1}{2} \frac{W}{L} (V_{ds} - V_{th})^2 (1 + \lambda V_{ds})$$</p>
-  <p>Thus, gm = $$\frac{\partial I_{ds}}{\partial V_{ds}} = k_p \frac{W}{L} (V_{ds} - V_{th})(1 + \lambda V_{ds})$$</p>
-  <p>= $$\frac{2 Z_{ds}}{V_{ds} - V_{th}}$$</p>
-  <p>Where rds = $$\frac{\partial I_{ds}}{\partial V_{ds}} = k_p \frac{W}{L} \lambda (V_{ds} - V_{th})^2$$</p>
-  <p>= $$\frac{\lambda I_{ds}}{1 + \lambda V_{ds}}$$</p>
-  <p>= $$\frac{2 r_d}{V_A + V_{ds}}$$</p>
-  <p>(2) fT = $$\frac{g_m}{2 \pi (C_{gs} + C_{gd})}$$</p>
-  <p>4.2.2 Basic CS</p>
-  <p>(1) Static Bias Point: $$I_D = \frac{1}{2} \frac{W}{L} (V_{gs} - V_{th})^2 (2 \times 0)$$</p>
-  <p>$$V_{gs} = V_{cc} - I_D R$$</p>
-  <p>Note the source resistance's role in biasing.</p>
-  <p>(2) Dynamic Performance</p>
-  <p>Av: For the source resistor CS, ignoring rds, can be calculated using the equivalent circuit method of BJT's B-E junction. Av = $$-\frac{g_m R_D}{1 + g_m R}$$ (R and R1 are infinite).</p>
-  <p>R0: Ignoring rds, it can be calculated using the current source method. R0 is only related to the output resistance.</p>
-  <p>4.2.3 Basic CS</p>
-  <p>(1) Static Bias Point: $$I_D = \frac{1}{2} \frac{W}{L} (V_{gs} - V_{th})^2 (2 \times 0)$$</p>
-  <p>$$V_{gs} = V_{cc} - I_D R$$</p>
-  <p>Note the source resistance's role in biasing.</p>
-  <p>(2) Dynamic Performance</p>
-  <p>Av: For the source resistor CS, ignoring rds, can be calculated using the equivalent circuit method of BJT's B-E junction. Av = $$-\frac{g_m R_D}{1 + g_m R}$$ (R and R1 are infinite).</p>
-  <p>R0: Ignoring rds, it can be calculated using the current source method. R0 is only related to the output resistance.</p>
-  <p>4.2.4 Basic CG (Considering rds)</p>
-  <p>(1) Medium-Frequency Small-Signal Equivalent Circuit: gmVgs; rds (ds) are considered.</p>
-  <p>(2) Dynamic Performance: Due to rds being connected between the input and output, it is a parasitic resistance. Using the small-signal method, we get:</p>
-  <p>Av = $$\frac{g_m + g_{ds}}{g_D + g_{ds}}$$, gd is the drain resistance.</p>
-  <p>Ri = $$\frac{1}{Av g_D}$$ > Thus, the input resistance is reduced. Av is reduced.</p>
-  <p>Ro = R0 // (1 + gmR1)Rds, which is the reverse resistance of the drain resistance and R0 in parallel.</p>
-  <p>4.2.5 Basic JFET CD (Source-Follower/Sink-Follower)</p>
-  <p>(1) Medium-Frequency Small-Signal Equivalent Circuit: (with input and output resistors).</p>
-  <p>(2) Dynamic Performance:</p>
-  <p>Av (not considering rds): $$\frac{g_m R_i}{1 + g_m R_i}$$ (assuming input resistance is infinite).</p>
-  <p>Ri: The input resistance is not effective.</p>
-  <p>Ro: The output resistance is only related to the current source. JFET has no bottom resistance.</p>
-  <p>4.3.1 Source-Follower: Voltage Divider</p>
-  <p>The current equation is $$i_D = f(V_{gs})$$</p>
-  <p>4.3.2 Basic Current Source</p>
-  <p>The current equation is $$\frac{I_E}{I_D} = \frac{V_A + V_{gs}}{V_A + V_{gs}} = \frac{1 + \lambda V_{gs}}{1 + \lambda V_{gs}}$$</p>
+    <p><strong>4.2.1 Working out the MOS parameters.</strong></p>
+    <p><strong>(1) $g_m$ and $r_{ds}$.</strong> From</p>
+    <p>$$ i_{DS} = \frac{K_p}{2}\,\frac{W}{L}\,(V_{GS} - V_{th})^2 (1 + \lambda V_{DS}) $$</p>
+    <p>it follows that</p>
+    <p>$$ g_m = \frac{\partial i_{DS}}{\partial V_{GS}} = K_p \frac{W}{L}\,(V_{GS} - V_{th})(1 + \lambda V_{DS}) = \frac{2 I_{DQ}}{V_{GSQ} - V_{th}} = \sqrt{2 K_p \frac{W}{L}\, I_{DQ}\,(1 + \lambda V_{DSQ})} $$</p>
+    <p>and</p>
+    <p>$$ g_{ds} = \frac{\partial i_{DS}}{\partial V_{DS}} = \frac{K_p}{2}\,\frac{W}{L}\,\lambda\,(V_{GS} - V_{th})^2 = \frac{\lambda I_{DQ}}{1 + \lambda V_{DSQ}} = \frac{I_{DQ}}{V_A + V_{DSQ}} $$</p>
+    <p><strong>(2)</strong> $$ f_T = \frac{g_m}{2\pi (C_{gs} + C_{gd})} $$</p>
 
-  <div class="figure"><img src="images/comm_page_29_diag_1.png" class="diagram" alt="Page 29 Fallback Diagram" /></div>
+    <p><strong>4.2.2 The basic common-source stage.</strong></p>
+    <p><strong>(1) Quiescent point</strong> (taking $\lambda \approx 0$):</p>
+    <p>$$ \left\{ \begin{aligned} I_D &= \frac{K_p}{2}\,\frac{W}{L}\,(V_{GS} - V_{th})^2 \\ V_{GS} &= V_{GG} - I_D R \end{aligned} \right. $$</p>
+    <p>Mind what the source feedback resistor is doing.</p>
+    <p><strong>(2) Dynamic behaviour.</strong></p>
+    <p>For $A_v$: in a common-source stage with $r_{ds}$ neglected, a G&ndash;S equivalent-polarity method works just like the B&ndash;E method used for the BJT, and</p>
+    <p>$$ A_v = -\frac{g_m R_D}{1 + g_m R} $$</p>
+    <p>where $\beta$ and $\beta + 1$ are the same thing, both being infinite.</p>
+    <p>For $R_o$: with $r_{ds}$ neglected the current-source blocking method applies, and $R_o$ then depends only on the output loop. As a rule $r_{ds}$ is left out whenever the stage is a common-source one with a source resistor.</p>
+
+    <p><strong>4.2.3 The basic common-source stage with gate-resistor bias and a bypassed source resistor.</strong></p>
+    <p><strong>(1) Quiescent point:</strong> still two equations, giving $I_D$ and $V_{GS}$, and then $V_{DSQ}$.</p>
+    <p><em>Note.</em> Because the gate draws no current, gate-resistor bias in a MOS circuit needs no voltage-source splitting to find the quiescent point.</p>
+    <p><strong>(2) Dynamic behaviour.</strong></p>
+    <p>$A_v$: with the source bypass capacitor in place, the bypassed source resistor does not count. $R_i$: for a gate-biased common-source stage $R_i$ is not infinite, though the bias resistor is very large. $R_o$: with $r_{ds}$ neglected it falls straight out of the current-source blocking method.</p>
+
+    <p><strong>4.2.4 The basic common-gate stage, with $r_{ds}$ kept in.</strong></p>
+    <p><strong>(1)</strong> The low- and mid-frequency small-signal equivalent: the source $g_m V_{gs}$, and $r_{ds}$ between drain and source.</p>
+    <p><strong>(2) Dynamic behaviour.</strong> $r_{ds}$ bridges the input and the output, so it is a Miller resistance and the Miller equivalent applies:</p>
+    <p>$$ A_v = \frac{g_m + g_{ds}}{g_D + g_{ds}} $$</p>
+    <p>with $g_D$ the conductance of the drain load, and</p>
+    <p>$$ R_i = \frac{1}{A_v\, g_D} $$</p>
+    <p>which is the drain load divided down by $A_v$, and</p>
+    <p>$$ R_o = R_D \parallel (1 + g_m R_S)\, r_{ds} $$</p>
+    <p>which is the reverse Miller resistance in parallel with $R_D$.</p>
+    <div class="figure"><img src="images/comm_page_29_diag_1.png" class="diagram" alt="Common-gate small-signal equivalent: source v_i with R_S at the left, R at the source node, the controlled current source with r_ds bridging it, and R_D at the drain" /><div class="caption">$r_{ds}$ bridging input and output is what makes the Miller treatment necessary.</div></div>
+
+    <p><strong>4.2.5 The FET common-drain stage &mdash; the source follower.</strong></p>
+    <p><strong>(1)</strong> The low- and mid-frequency small-signal equivalent, with the gate and bypass capacitors in place.</p>
+    <p><strong>(2) Dynamic behaviour.</strong></p>
+    <p>$$ A_v \;(\text{with } r_{ds} \text{ kept in}) = \frac{g_m R_L'}{1 + g_m R_L'} $$</p>
+    <p>where a resistance across the input has no effect; for $R_i$, by contrast, a resistance across the input does count. For $R_o$: any voltage-controlled current source whose terminal voltage equals its own controlling voltage counts as a plain resistance; and a JFET has no body effect.</p>
+
+    <p><strong>4.3.1 The active resistor used as a voltage divider.</strong></p>
+    <p>Write the current equations $i_{Di} = f(V_{GSi})$ and take square roots; then the constraint $\sum V_{GSi} = V_{DD}$, with all the $i_{Di}$ equal.</p>
+
+    <p><strong>4.3.2 The basic MOS current mirror.</strong></p>
+    <div class="figure"><img src="images/comm_page_29_diag_2.png" class="diagram" alt="A MOS current mirror: two transistors with their gates tied together and to the drain of the left one, both sources at the lower rail" /><div class="caption">The mirror pair.</div></div>
+    <p>The output current with channel-length modulation ignored comes from the current equations and the constraint. Keeping it in,</p>
+    <p>$$ \frac{I_R}{I_o} = \frac{V_A + V_{DSQ1}}{V_A + V_{DSQ2}} = \frac{1 + \lambda V_{DSQ1}}{1 + \lambda V_{DSQ2}} $$</p>
 
   </div>
   <hr />
