@@ -2080,46 +2080,41 @@
   
   <div class="page" id="page-64">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 64</div>
-  <p>5. Transistor Characteristics Curves</p>
-  <p>Example: CE</p>
-  <p>1) Input Characteristics Curve
-$$i_B = f(V_{BE}) \mid V_{CE} = const$$</p>
-  <p>$$\therefore I_B = I_{Bp} + I_{Ep} - I_{CE}$$
-$$\because \text{When } V_{CE} \text{ is constant, } I_{Ep} \text{ decreases (electrons-recombination decreases)}$$
-$$\therefore I_B \text{ decreases}$$
-$$\because V_{CE} = 0 \text{ corresponds to the lowest point on the curve}$$
-$$\text{When } V_{CE} > 1V \text{, } I_B \text{ decreases as } V_{CE} \text{ increases, the characteristic curve shifts to the right.}$$
-$$\text{Because } V_{CE} \uparrow, W_B \downarrow \text{ so } I_B \downarrow. (\text{Base region becomes narrower, base resistance decreases, and the base current increases.})$$
-$$\text{This is the base width modulation effect.}$$
-$$\text{When } V_{BE} &lt; 0 \text{, the base current is very small. When } |V_{CE}| \text{ increases to a certain extent, the base region becomes very narrow, and the base current increases.}$$</p>
-  <p>2) Output Characteristics Curve
-$$i_C = f(V_{CE}) \mid V_{BE} = const$$</p>
+  <p><strong>&#9316; The characteristic curves of the transistor</strong> &mdash; taking the common-emitter connection as the example.</p>
+  <div class="figure"><img src="images/page_64_diag_1.png" class="diagram" alt="Common-emitter test circuit with the base current and base-emitter voltage at the input and the collector current and collector-emitter voltage at the output" /><div class="caption">The common-emitter test circuit: $i_B$ and $V_{BE}$ at the input, $i_C$ and $V_{CE}$ at the output.</div></div>
+  <p><strong>&#9733; 1) The input characteristic</strong></p>
+  <p>$$ i_B = f(V_{BE})\big|_{V_{CE} = \text{const}} $$</p>
+  <div class="figure"><img src="images/page_64_diag_2.png" class="diagram" alt="Base current in microamps against base-emitter voltage, with one curve for V_CE equal to zero and another for ten volts lying slightly to its right" /><div class="caption">$i_B$ in &micro;A against $V_{BE}$ in V. The curve for $V_{CE} = 0$ lies furthest to the left; the one for $10\,$V is shifted slightly to the right.</div></div>
+  <p>Since</p>
+  <p>$$ I_B = I_{Bp} + I_{Ep} - I_{CBO} $$</p>
+  <p>at a fixed $V_{BE}$ an increase in $V_{CE}$ reduces $I_{Bp}$ &mdash; there is less electron&ndash;hole recombination &mdash; and so reduces $I_B$. Hence the curve belonging to $V_{CE} = 0$ lies furthest to the left.</p>
+  <p>Once $V_{CE} > 1\,$V, $i_B$ falls slightly as $V_{CE}$ rises, so the characteristic shifts a little to the right: as $V_{CE}$ grows, $W_B$ shrinks, and so $i_B$ falls. (The base narrows, the concentration of non-equilibrium minority carriers in it drops, and the chance of recombination falls with it.) This is the <em>base-width modulation effect</em>.</p>
+  <p>When $V_{BE} &lt; 0$ the reverse saturation current of the base is very small; and when $|V_{BE}|$ grows to a certain value Zener breakdown sets in, because the emitter region is very heavily doped.</p>
+  <p><strong>&#9733; 2) The output characteristic</strong></p>
+  <p>$$ i_C = f(V_{CE})\big|_{V_{BE} = \text{const}} $$</p>
+  <div class="figure"><img src="images/page_64_diag_3.png" class="diagram" alt="Collector current against collector-emitter voltage for several values of base-emitter voltage, showing the steep saturation region near the origin, the flat amplifying region, the breakdown region at high voltage and the cut-off region along the axis, with the curves extrapolating back to the Early voltage" /><div class="caption">$i_C$ against $V_{CE}$ for $V_{BE} = 0.75$, $0.70$, $0.65$, $0.60$ and $0\,$V. Close to the origin, left of the line $V_{CB} = 0$, is the <em>saturation region</em>, where the curves rise steeply; the broad flat fan is the <em>amplifying region</em>; at the far right, beyond $V_{(BR)CES}$, is the <em>breakdown region</em>; and along the horizontal axis lies the <em>cut-off region</em>. Extrapolated backwards the curves meet at $-V_A$, the Early voltage.</div></div>
   </div>
   <hr />
 
   
   <div class="page" id="page-65">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 65</div>
-  <p>$$I_{C} = I_{E} - I_{B} + I_{B0}$$</p>
-  <p>$$\because V_{CE} \uparrow, \text{Collector space charge region widens, } W_{B} \downarrow$$</p>
-  <p>$$\therefore I_{B} \downarrow$$</p>
-  <p>$$\therefore I_{C} \uparrow$$</p>
-  <p>$$\text{When the base region is small, the base width } W_{B} \text{ has a greater impact on } I_{C}$$</p>
-  <p>$$\text{The same } V_{CE} \text{ under } I_{C}-V_{CE} \text{ curve in the active region has a greater slope}$$</p>
-  <p>$$\therefore V_{A} \text{ is smaller}$$</p>
-  <p>$$\text{In the active state, } I_{C} \approx \alpha_{F} I_{E} \left(e^{\frac{V_{CE}}{V_{A}}} - 1\right) + \left(1 - \alpha_{F} \alpha_{R}\right) I_{C} \text{ should be modified to}$$</p>
-  <p>$$I_{C} \approx \alpha_{F} I_{E} \left(e^{\frac{V_{CE}}{V_{A}}} - 1\right) \left(1 + \frac{V_{CE}}{V_{A}}\right) = I_{C} \left(e^{\frac{V_{CE}}{V_{A}}} - 1\right) \left(1 + \frac{V_{CE}}{V_{A}}\right)$$</p>
-  <p>$$\therefore \text{In the active region, the transistor output resistance}$$</p>
-  <p>$$r_{ce} = \frac{V_{A} + V_{CE}}{I_{C}}$$</p>
-  <p>$$\text{In the cutoff region, when } V_{BE} = 0 \text{, } I_{C} = I_{C0} \approx 0 \text{ (Collector reverse saturation current)}$$</p>
-  <p>$$\text{In the saturation region, } V_{CE} \text{ is very small, } W_{B} \text{ is very wide, Collector collection ability is weak,}$$</p>
-  <p>$$\therefore I_{C} \text{ increases with the increase of } V_{CE}$$</p>
-  <p>$$\text{In the breakdown region, } V_{BE} \text{ increases to a certain extent, } J_{B} \text{ breaks down, } I_{C} \text{ increases rapidly}$$</p>
-  <p>$$\because \text{Base region and collector region doping concentration is low}$$</p>
-  <p>$$\therefore \text{Breakdown occurs, breakdown voltage decreases with the increase of } V_{BE}$$</p>
-  <p>$$(\text{Because } V_{BE} \uparrow, I_{C} \uparrow, \text{through } J_{B} \text{ the current density increases, the probability of collision increases,}$$</p>
-  <p>$$\text{the breakdown voltage required for breakdown decreases})$$</p>
-  <p>$$\therefore \text{When } V_{BE} = 0 \text{, the breakdown voltage increases.}$$</p>
+  <p>$$ \therefore\quad i_C = I_{En} - I_{Bp} + I_{CBO} $$</p>
+  <p>As $V_{CE}$ rises, the space-charge region of the collector junction widens and $W_B$ falls; $I_{Bp}$ therefore falls, and $i_C$ rises.</p>
+  <p>Extend all the output characteristics of the amplifying region backwards to the left: they meet the $V_{CE}$ axis at one and the same point, $-V_A$. This voltage is called the <em>Early voltage</em>.</p>
+  <p>The smaller $W_B$ is, the more $W_B$ affects $i_C$; so at one and the same $V_{BE}$ the slope of the $i_C$&ndash;$V_{CE}$ curve in the amplifying region is steeper; and so $V_A$ is smaller.</p>
+  <p>In the amplifying state, therefore, the expression</p>
+  <p>$$ I_C \approx \alpha_F I_{ES}\left(e^{\,V_{BE}/V_T} - 1\right) + \big(1 - \alpha_F\alpha_R\big)I_{CS} $$</p>
+  <p>must be amended to</p>
+  <p>$$ I_C \approx \alpha_F I_{ES}\left(e^{\,V_{BE}/V_T} - 1\right)\left[1 + \frac{V_{CE}}{V_A}\right] = I_S\left(e^{\,V_{BE}/V_T} - 1\right)\left(1 + \frac{V_{CE}}{V_A}\right) $$</p>
+  <p>and the output resistance of the transistor in the amplifying region is</p>
+  <p>$$ r_{ce} = \frac{V_A + V_{CE}}{I_C} $$</p>
+  <p><strong>In the cut-off region</strong>, with $V_{BE} = 0$,</p>
+  <p>$$ I_C = I_{CS} \approx 0 $$</p>
+  <p>which is the reverse saturation current of the collector junction.</p>
+  <p><strong>In the saturation region</strong>, $V_{CE}$ is very small and $W_B$ very wide, so the collector's power to collect is weak, and $i_C$ rises sharply for only a slight rise in $V_{CE}$.</p>
+  <p><strong>In the breakdown region</strong>, once $V_{CE}$ has grown far enough, $J_C$ breaks down in reverse and $i_C$ increases rapidly. Since the base region and the collector region are both lightly doped, it is avalanche breakdown that occurs, and the breakdown voltage falls as $V_{BE}$ increases &mdash; for as $V_{BE}$ rises, $i_C$ rises, more carriers pass through $J_C$, collisions become more likely, and the voltage needed to start the avalanche is smaller.</p>
+  <p>So the breakdown voltage is largest when $V_{BE} = 0$. That value is $V_{(BR)CES}$, the breakdown voltage between collector and emitter with the emitter junction short-circuited.</p>
   </div>
   <hr />
 
