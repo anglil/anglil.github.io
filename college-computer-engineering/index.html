@@ -3107,75 +3107,75 @@
     
   <div class="page" id="c-page-70">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 70</div>
-  <p>General input output: fscanf/fprintf.</p>
-  <p>fscanf (stream pointer, "format control string", address table);
-fprintf (stream pointer, "format control string", variable table);</p>
-  <p>fscanf: read from file (or terminal) stream, store converted values in address table. Returns number of converted data, EOF on failure.
-fprintf: convert internal data to string and write to file (or terminal).
-Returns number of characters written to file, EOF on failure.</p>
-  <p>Note: Stream buffer is in buffer area, until newline '\n', system will transmit data in buffer area.
-Stream end always has a '\n'.</p>
-  <p>2) By default, scanf will put '\n' in buffer area. Need to clear buffer area.</p>
-  <pre><code class="language-c">getchar();
-// read a character %c.
-// next scanf will skip a '\n' left by previous scanf.
-</code></pre>
-  <p>Example: 1) Read and print file.</p>
-  <pre><code class="language-c">#include &lt;stdio.h&gt;
-#include &lt;stdlib.h&gt;
-int main(void)
-{
-    FILE *p; /* pointer to input stream */
-    int a; /* store integer data from file */
-    p = fopen("good.DAT", "r"); /* open file in read mode */
-    if (!p) /* file not opened, stream not created */
-        fprintf("Could not open file\n");
-    exit(101);
-}
-</code></pre>
+      <p><strong>Input and output in general: <code>fscanf</code> and <code>fprintf</code>.</strong></p>
+  <pre><code>fscanf(stream pointer, "format control string", address list);
+  fprintf(stream pointer, "format control string", variable list);</code></pre>
+      <p>With <code>stdin</code> or <code>stdout</code> as the stream pointer, these are the terminal forms above.</p>
+      <table>
+        <tr><td><code>fscanf</code></td><td>reads the stream of some file, or of the terminal, turns it into values and puts them at the variables found through the address list. <em>Returns:</em> the number of items converted; on failure, <code>EOF</code>.</td></tr>
+        <tr><td><code>fprintf</code></td><td>turns the data inside the program into a string and writes it to a file, or to the terminal. <em>Returns:</em> the number of characters written to the file; on failure, <code>EOF</code>.</td></tr>
+      </table>
+      <p><em>Notes.</em></p>
+      <p>1) The input stream sits in the buffer, and the system only hands on the data of the stream when &lt;Enter&gt; is pressed. So there is always a newline at the end of the stream.</p>
+      <p>2) By default <code>scanf</code> leaves that newline sitting in the buffer, so the buffer has to be cleared out. Any of these will do it:</p>
+      <ul>
+        <li><code>getchar();</code></li>
+        <li>read one more character with a <code>scanf</code> and <code>%c</code>;</li>
+        <li>let the next <code>scanf</code> swallow the newline the last one left.</li>
+      </ul>
+
+      <p><strong>Examples. 1) Read a file and print it.</strong></p>
+  <pre><code>#include &lt;stdio.h&gt;
+  #include &lt;stdlib.h&gt;
+  int main(void)
+  { FILE *p;              /* points at the input stream */
+    int a;                /* holds the integer data of the file, to be
+                             printed */
+    p = fopen("good.DAT", "r");     /* opened in read-only mode */
+    if (!p)                         /* the file was not opened: the stream
+                                       was never made */
+      { printf("Could not open file\n");
+        exit(101);
+      }</code></pre>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-71">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 71</div>
-  <pre><code class="language-c">while (fscanf(p, "%d", &amp;a) == 1) /* data not read from file */
-    printf("%d", a); /* read data from file and print it */
-    return 0; /* next read will overwrite a */
-}
-</code></pre>
-  <p>2. Copy file.</p>
-  <pre><code class="language-c">int main(void)
-{
-    FILE *in, *out; /* in: read data from file; out: write data to new file */
-    int a; /* a: data read from file */
+  <pre><code>  while (fscanf(p, "%d", &amp;a) == 1)   /* the file's data is not read out yet */
+      printf("%d", a);                 /* each time, a holds the number just
+                                          read out of the file and prints it;
+                                          on the next read a is covered over
+                                          by the new number */
+    return 0;
+  }</code></pre>
 
+      <p><strong>2) Copy a file.</strong></p>
+  <pre><code>int main(void)
+  { FILE *in, *out;     /* in:  the stream that reads data out of a file
+                                 already there
+                           out: the stream that writes data into a new file
+                                 made in write-only mode */
+    int a;              /* a:   holds the data read out of the old file, to
+                                 be carried over into the new one */
     printf("Running file copy\n");
-    in = fopen("2008.DAT", "r"); /* open input file in read mode */
+    in = fopen("2008.DAT", "r");    /* tie the stream to the file, and test
+                                       that it opened */
     if (!in)
-    {
-        printf("Could not open input file\n");
-        exit(101);
-    }
-    out = fopen("2009.DAT", "w"); /* open output file in write mode */
+      { printf("Could not open input file\n");  exit(101); }
+    out = fopen("2009.DAT", "w");   /* make the new file in write-only mode
+                                       and tie the writing stream to it */
     if (!out)
-    {
-        printf("Could not open output file\n");
-        exit(102);
-    }
-    while (fscanf(in, "%d", &amp;a) == 1) /* read data from input file */
-    {
-        fprintf(out, "%d\n", a); /* write data to output file */
-    }
+      { printf("Could not open output file\n");  exit(102); }
+    while (fscanf(in, "%d", &amp;a) == 1)    /* 2008.DAT still has data unread */
+      fprintf(out, "%d\n", a);           /* write it into 2009.DAT through
+                                            the stream out */
     if (fclose(out) == EOF)
-    {
-        printf("Could not close output file\n");
-        exit(201);
-    }
+      { printf("Could not close output file\n");  exit(201); }
     printf("File copy complete\n");
     return 0;
-}
-</code></pre>
+  }</code></pre>
   </div>
   <hr />
 
