@@ -257,12 +257,20 @@ def main():
                 "geometry": {"type": "MultiLineString",
                              "coordinates": [[[round(float(x), 4), round(float(y), 4)]
                                               for x, y in a] for a in ls]}}
+    # criteria go under properties, where the page and the drift guard read
+    # them from; at the top level they are silently invisible to both.
     gj = {"type": "FeatureCollection",
-          "criteria": THRESHOLDS,
-          "grid": f"{FINE} per degree",
-          "rule": ("S = min(L1-1.2, L2-L2floor, L3-18.0, WQn-16.2; the last on land only); "
-                   "L2floor = 15.0 - 0.10*max(0, WQn-20.0) on land, 15.0 over water; "
-                   "WQn on a 2.5 arc-min grid, ERA5 terms block-repeated from 0.25 deg"),
+          "properties": {
+              "criteria": THRESHOLDS,
+              "grid": f"{FINE} per degree",
+              "simplify_tolerance_deg": SIMPLIFY_TOL,
+              "rule": ("S = min(L1-1.2, L2-L2floor, L3-18.0, WQn-16.2; the last on land "
+                       "only); L2floor = 15.0 - 0.10*max(0, WQn-20.0) on land, 15.0 over "
+                       "water; WQn on a 2.5 arc-min grid, ERA5 terms block-repeated "
+                       "from 0.25 deg"),
+              "note": ("the line is contoured on the fine grid; the page tints from "
+                       "coconut_frac_025_v1, the share of each 0.25 deg cell's land "
+                       "that passes, so tint and line come from the same field")},
           "features": [feat("boundary_S0", outer), feat("boundary_S0_pockets", pockets)]}
     blob = gzip.compress(json.dumps(gj, separators=(",", ":")).encode(), 9)
     outb = ("/tmp/coconut_boundary_selftest.geojson.gz.b64" if selftest

@@ -1540,7 +1540,7 @@ map.on('mousemove click',e=>{
 //     unchanged, L1 native ~0.70deg on-grid)
 //  coconut_deep_bay_v1.b64    Bay-only modelled 2.5' L2/L3 subset
 //    (51x93, latTop 38.95833, lonLeft -125.0) + land bitmask
-//  coconut_boundary_v11.geojson.gz.b64  decisive line, no band; two features,
+//  coconut_boundary_v12.geojson.gz.b64  decisive line, no band; two features,
 //    boundary_S0 and boundary_S0_pockets (closed rings whose interior fails):
 //    S=min(L1-1.2,L2cap-l2floor,L3-18,WQn-16.2; the last where land), with
 //    l2floor=15-0.1*max(0,WQn-20) on land and a flat 15 over water; contour
@@ -1660,16 +1660,15 @@ let tempCanvasLayer=null,boundaryCanvasLayer=null,boundaryOn=true;
 // tinted. Built from the same planes the readout uses, so the two can never
 // disagree.
 let viabPyr=null;
+// The tint is the share of each 0.25 deg cell's land that passes, worked
+// out on the 2.5 arc-min grid in src/build_fine_coconut.py and shipped as
+// coconut_frac_025_v1. Recomputing it here from the 0.25 deg planes would
+// put a different answer under the line, which is drawn from the same fine
+// field: Cali's cell passes on 69% of its land but fails as a cell mean.
 function buildViabPyramid(){
-  const plane=TEMP_ROWS*TEMP_COLS,P=TEMP_DATA.planes,B=TEMP_DATA.bio;
+  const plane=TEMP_ROWS*TEMP_COLS,F=TEMP_DATA.frac;
   const base=new Float32Array(plane);
-  for(let k=0;k<plane;k++){
-    const l1=P[k]/10,l2=P[plane+k]/10,l3=P[2*plane+k]/10;
-    const land=B[plane+k]>0,wqn=B[2*plane+k]/10;
-    let S=Math.min(l1-CRIT.l1,l2-l2floor(wqn,land),l3-CRIT.l3);
-    if(land)S=Math.min(S,wqn-CRIT.wqn);
-    base[k]=S>=0?1:0;
-  }
+  for(let k=0;k<plane;k++)base[k]=F[k]/100;
   viabPyr=[{f:1,w:TEMP_COLS,h:TEMP_ROWS,data:base}];
   for(const f of [2,4,8,16]){
     const prev=viabPyr[viabPyr.length-1],w=prev.w/2,h=prev.h/2;
@@ -1749,11 +1748,12 @@ async function ensureTempLoaded(){
   if(TEMP_DATA||tempLoading)return;
   document.getElementById('readout').textContent='Loading temperature layers…';
   tempLoading=(async()=>{
-    const [natBuf,deepBuf,bndBuf,bioBuf]=await Promise.all([
+    const [natBuf,deepBuf,bndBuf,bioBuf,fracBuf]=await Promise.all([
       fetchGzB64('coconut_temp_025_v3.b64'),
       fetchGzB64('coconut_deep_bay_v1.b64'),
-      fetchGzB64('coconut_boundary_v11.geojson.gz.b64'),
-      fetchGzB64('coconut_bio_025_v3.b64')]);
+      fetchGzB64('coconut_boundary_v12.geojson.gz.b64'),
+      fetchGzB64('coconut_bio_025_v3.b64'),
+      fetchGzB64('coconut_frac_025_v1.b64')]);
     const planes=new Int16Array(4*TEMP_ROWS*TEMP_COLS);
     let pos=0;
     for(let p=0;p<4;p++)
@@ -1773,7 +1773,11 @@ async function ensureTempLoaded(){
     let bpos=0;
     for(let p=0;p<3;p++)
       bpos=decodeTempPlane(bioBuf,bpos,TEMP_ROWS,TEMP_COLS,bio,p*TEMP_ROWS*TEMP_COLS);
-    TEMP_DATA={planes,bio,deep,landBits,
+    // percent of each 0.25 deg cell's land that passes, from the 2.5
+    // arc-min evaluation; one plane, 0..100
+    const frac=new Int16Array(TEMP_ROWS*TEMP_COLS);
+    decodeTempPlane(fracBuf,0,TEMP_ROWS,TEMP_COLS,frac,0);
+    TEMP_DATA={planes,bio,deep,landBits,frac,
                boundary:{s0:byName.boundary_S0||[],
                          pockets:byName.boundary_S0_pockets||[],
                          // thresholds the line was built with, so a check can
