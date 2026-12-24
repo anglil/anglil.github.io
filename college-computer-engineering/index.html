@@ -2149,75 +2149,100 @@
     
   <div class="page" id="c-page-50">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 50</div>
-  <p>1. Pointers to Arrays (1D, 2D, ...)</p>
-  <p>① Array name is a pointer to the first array element's constant:</p>
-  <pre><code class="language-c">   a &lt;-&gt; &amp;a[0]
-   </code></pre>
-  <p>You can define a pointer variable and assign it the name of the array:</p>
-  <pre><code class="language-c">   p = a; p[j] = a[j]
-   </code></pre>
-  <p>You can also define a pointer variable and assign it the address of the array element:</p>
-  <pre><code class="language-c">   p = &amp;a[0]; p[j] = a[j]
-   </code></pre>
-  <p>② Besides the "index" method (where the subscript in `a[i]` is the indexing method), you can also get the address of any element in the array `a` through pointer operations:</p>
-  <pre><code class="language-c">   p + n is the address of the nth element from p (pointer) in the same array
-   p + n means, in the memory address of p, shift n * sizeof(P[i]) bytes to the right
-   So, *(a + n) and a[n] represent the same value
-   </code></pre>
-  <p>Pointer Operation Rules:
-   - When one operand is a pointer and the other is an integer, you can use addition.</p>
-  <pre><code class="language-c">   eg. p + 5  5 + p
-   </code></pre>
-  <p>- When both operands are pointers, you can use subtraction, which means the number of elements between the two pointers.</p>
-  <pre><code class="language-c">   eg. p1 - p2
-   </code></pre>
-  <p>- When the first operand is a pointer and the second is an integer, you can also use subtraction.</p>
-  <pre><code class="language-c">   eg. p - 5
-   </code></pre>
-  <p>- Using unary plus or minus operators is also legal.</p>
-  <pre><code class="language-c">   eg. p++ --p
-   </code></pre>
-  <p>- When both operands are pointers to the same data type, you can use relational operators.</p>
-  <pre><code class="language-c">   eg. p1 &gt;= p2
-   </code></pre>
-  <p>The expression's value is 0 or 1.</p>
-  <pre><code class="language-c">   p == NULL
-   </code></pre>
+      <p><strong>1. Pointers to array elements, in one dimension, two dimensions and so on.</strong></p>
+      <p>&#9312; An array's name is itself a constant pointing at the first element of the array: <code>a</code> $\Longleftrightarrow$ <code>&amp;a[0]</code>.</p>
+      <ul>
+        <li>A pointer variable may be defined and given the array's name, which sets it pointing at the array's first element &mdash; array name $\Longleftrightarrow$ <code>&amp;</code>array name<code>[0]</code>:
+          <p style="text-align:center;"><code>p = a;</code> &nbsp; and then &nbsp; <code>p[j]</code> is <code>a[j]</code>.</p>
+        </li>
+        <li>Or it may be given <code>&amp;</code>array name<code>[i]</code>, which sets it pointing at the $i$-th element of the array; and then
+          <p style="text-align:center;"><code>a[i+j]</code> $\Longleftrightarrow$ <code>p[j]</code>.</p>
+        </li>
+      </ul>
+      <p>&#9313; Besides the subscript way above &mdash; the square brackets of <code>a[i]</code> being the subscript &mdash; the address of any element of the array <code>a[]</code> may also be had by pointer arithmetic.</p>
+      <ul>
+        <li>Given a pointer <code>p</code>, <code>p</code>&#177;<code>n</code> is the address &mdash; the pointer &mdash; of the element $n$ places away from <code>p</code>. Both must lie inside one and the same array.</li>
+        <li>What <code>p</code>&#177;<code>n</code> means is: from the address <code>p</code> now points at, move <code>n * sizeof(</code>what <code>p</code> points at<code>)</code> bytes to the right, or to the left.</li>
+        <li>So <code>*(a+n)</code> and <code>a[n]</code> stand for the same value.</li>
+      </ul>
+
+      <p><strong>The rules of pointer arithmetic.</strong></p>
+      <ul>
+        <li>Addition may be used only when one operand is a pointer and the other an integer: <code>p+5</code>, <code>5+p</code>.</li>
+        <li>Subtraction is allowed when both operands are pointers; the difference is the number of elements between them: <code>p1-p2</code>.</li>
+        <li>Subtraction is allowed too when the first operand is a pointer and the second an integer: <code>p-5</code>.</li>
+        <li>The one-operand increment and decrement operators are also legal: <code>p++</code>, <code>--p</code>.</li>
+        <li>Relational operators are allowed when both operands are pointers to the same type of data; the value of such an expression is 0 or 1, as always:
+          <p style="text-align:center;"><code>p1 &gt;= p2</code>, &nbsp; <code>p == NULL</code>, &nbsp; <code>p != NULL</code></p>
+        </li>
+      </ul>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-51">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 51</div>
-  <pre><code class="language-c">int binarysearch(int a[], int *end, int x, int** Mid)
-{
-    int *first, *mid, *last;
+      <p><strong>Example: binary search of an ordered list</strong> (search an ordered list using Binary Search).</p>
+  <pre><code>int binarysearch(int a[], int *end, int x, int **Mid)
+  { int *first, *mid, *last;
 
-    first = a; /* first = &amp;a[0] */
-    last = end; /* Assign table end of a[] to last as initial value */
-
-    while (first &lt;= last) /* While first index is before last index */
-    {
-        mid = first + (last - first) / 2; /* Find mid address in table */
-        if (x &gt; *mid) /* target&gt;value in table */
-        {
-            first = mid + 1; /* The next index becomes first */
-        }
-        else if (x &lt; *mid) /* target&lt;value in table */
-        {
-            last = mid - 1; /* The previous index becomes last */
-        }
-        else /* x == *mid, target element found */
-        {
-            first = last + 1; /* Change address pointed by pointer to break loop */
-        }
+    first = a;      /* first = &amp;a[0] */
+    last = end;     /* the address of the end of a[] is last's starting value */
+    while (first &lt;= last)             /* head still before tail */
+    { mid = first + (last-first)/2;   /* work out the address of the middle */
+      if (x &gt; *mid)                   /* target &gt; the middle value */
+        first = mid+1;                /* the next one along becomes the head */
+      else if (x &lt; *mid)              /* target &lt; the middle value */
+        last = mid-1;                 /* the one before becomes the tail */
+      else                            /* x == *mid: the target has been found */
+        first = last+1;               /* move the pointer so as to leave
+                                         the loop */
     }
+    *Mid = mid;                       /* keep the address of the element */
+    return (x == *mid);               /* found: 1;  not found: 0 */
+  }</code></pre>
 
-    *Mid = mid; /* Save target element address */
-    return (x == *mid); /* Found: return 1; Not found: return 0 */
-}
-</code></pre>
-  <p>The note discusses the implementation of binary search in C, explaining the algorithm step-by-step. It also includes a section on pointers and two-dimensional arrays, with a diagram illustrating the concept of accessing elements in a 2D array using pointers.</p>
+      <p>&#9316; <strong>Pointers and two-dimensional arrays.</strong></p>
+      <p style="text-align:center;"><code>*(*(a+i)+j)</code> &nbsp;$\Longleftrightarrow$&nbsp; <code>a[i][j]</code></p>
+      <figure>
+        <svg viewBox="0 0 620 292" style="width:100%;max-width:620px;height:auto" role="img" aria-label="The rows of a two-dimensional array: a points at the first row, a+1 at the second, down to a+(m-1) at the last. Within the last row, its first cell is *(a+m-1) and its last cell is *(*(a+m-1)+(n-1))." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="a51h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="150" y="40" width="320" height="38"/>
+            <rect x="158" y="46" width="52" height="26"/>
+            <rect x="220" y="46" width="52" height="26"/>
+            <rect x="404" y="46" width="52" height="26"/>
+            <rect x="150" y="100" width="320" height="38"/>
+            <rect x="158" y="106" width="52" height="26"/>
+            <rect x="220" y="106" width="52" height="26"/>
+            <rect x="404" y="106" width="52" height="26"/>
+            <rect x="150" y="196" width="320" height="38"/>
+            <rect x="158" y="202" width="52" height="26"/>
+            <rect x="220" y="202" width="52" height="26"/>
+            <rect x="404" y="202" width="52" height="26"/>
+            <path d="M184 256 V232" marker-end="url(#a51h)"/>
+            <path d="M430 256 V232" marker-end="url(#a51h)"/>
+          </g>
+          <g font-family="inherit" font-size="14" fill="#171719" text-anchor="end">
+            <text x="142" y="64">a &#8594;</text>
+            <text x="142" y="124">a+1 &#8594;</text>
+            <text x="142" y="220">a+(m&#8722;1) &#8594;</text>
+          </g>
+          <g font-family="inherit" font-size="14" fill="#171719" text-anchor="middle">
+            <text x="330" y="65">&#183;&#183;&#183;&#183;&#183;&#183;</text>
+            <text x="330" y="125">&#183;&#183;&#183;&#183;&#183;&#183;</text>
+            <text x="330" y="221">&#183;&#183;&#183;&#183;&#183;&#183;</text>
+            <text x="120" y="172">&#8942;</text>
+            <text x="330" y="172">&#8942;</text>
+            <text x="184" y="276">*(a+m&#8722;1)&#160; or&#160; a[m&#8722;1]</text>
+            <text x="446" y="276">*(*(a+m&#8722;1)+(n&#8722;1))&#160; or&#160; a[m&#8722;1][n&#8722;1]</text>
+          </g>
+        </svg>
+      </figure>
   </div>
   <hr />
 
