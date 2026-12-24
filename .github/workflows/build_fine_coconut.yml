@@ -36,7 +36,7 @@ jobs:
           df -h /
 
       - name: Evaluate the rule on the 2.5 arc-minute grid
-        run: python sunshine/src/build_fine_coconut.py --arcsec30 --compare-contours
+        run: python sunshine/src/build_fine_coconut.py --arcsec30 --compare-contours --contour-sub=2
 
       - name: Commit the fine products
         run: |
@@ -44,6 +44,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add sunshine/coconut_frac_025_v1.b64 \
                   sunshine/coconut_boundary_v12.geojson.gz.b64 \
+                  sunshine/coconut_boundary_v13.geojson.gz.b64 \
                   sunshine/coconut_fine_sites.json \
                   sunshine/coconut_wet_025_v1.b64
           if git diff --staged --quiet; then
@@ -61,6 +62,7 @@ jobs:
             git reset -q --soft "origin/$GITHUB_REF_NAME"
             git add sunshine/coconut_frac_025_v1.b64 \
                     sunshine/coconut_boundary_v12.geojson.gz.b64 \
+                  sunshine/coconut_boundary_v13.geojson.gz.b64 \
                     sunshine/coconut_fine_sites.json \
                   sunshine/coconut_wet_025_v1.b64
             if git diff --staged --quiet; then

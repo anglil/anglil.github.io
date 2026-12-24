@@ -684,11 +684,29 @@ def main():
     # a half-cell offset silently reclassifies every ring a cell or two
     # across. Reuse is the only way these stay in step.
     import build_coconut_boundary as B
-    B.RES, B.ROWS, B.COLS = 1.0/FINE, H, W
-    lines = B.contours_lonlat(S)
+    # The contour may be drawn on a finer cell than the 2.5 arc-min field the
+    # rest of this function uses. Keep that field intact for the site scoring
+    # and the 0.25 deg tint, and build a separate one here: the line asks
+    # "does half this cell's land pass", and the answer depends on the cell.
+    cS, cRES, cROWS, cCOLS = S, 1.0/FINE, H, W
+    csub = 5
+    for a in sys.argv:
+        if a.startswith("--contour-sub="):
+            csub = int(a.split("=", 1)[1])
+    if csub != 5 and not selftest and "--arcsec30" in sys.argv:
+        H30, W30 = H*SUB30, W*SUB30
+        pct, isl, st = agg_frac("/tmp/coconut30", csub, H30, W30)
+        cS = (pct.astype(np.float32)/100.0 - 0.5)
+        cRES, cROWS, cCOLS = csub/120.0, H30//csub, W30//csub
+        del pct, isl
+        print(f"  contouring at {csub*30} arc-sec cells "
+              f"({cROWS}x{cCOLS}); viable {st['viable']:,}, "
+              f"partly {st['partly']:,}", flush=True)
+    B.RES, B.ROWS, B.COLS = cRES, cROWS, cCOLS
+    lines = B.contours_lonlat(cS)
     print(f"  raw contours {len(lines)}, "
           f"{sum(len(x) for x in lines):,} vertices", flush=True)
-    outer, pockets = B.split_rings(lines, S)
+    outer, pockets = B.split_rings(lines, cS)
     thin = lambda ls: [np.asarray(B.simplify(np.asarray(l, dtype=float), SIMPLIFY_TOL),
                                   dtype=float)
                        for l in ls if len(l) >= 2]
@@ -714,8 +732,12 @@ def main():
                        "that passes, so tint and line come from the same field")},
           "features": [feat("boundary_S0", outer), feat("boundary_S0_pockets", pockets)]}
     blob = gzip.compress(json.dumps(gj, separators=(",", ":")).encode(), 9)
+    # A finer contour lands in v13 so the shipped v12 and the page that
+    # loads it stay untouched until the new line has been scored.
     outb = ("/tmp/coconut_boundary_selftest.geojson.gz.b64" if selftest
-            else os.path.join(SUNSHINE, "coconut_boundary_v12.geojson.gz.b64"))
+            else os.path.join(SUNSHINE,
+                              "coconut_boundary_v12.geojson.gz.b64" if csub == 5
+                              else "coconut_boundary_v13.geojson.gz.b64"))
     with open(outb, "w") as f:
         f.write(base64.b64encode(blob).decode())
     print(f"  wrote {outb} ({os.path.getsize(outb)/1e3:.0f} kB); "
