@@ -25,7 +25,7 @@ to stay as they are.
 
 Runs in CI, where there is network. Outputs:
   sunshine/coconut_frac_025_v1.b64         one plane, percent of cell land passing
-  sunshine/coconut_boundary_v12.geojson.gz.b64   contoured on the fine grid
+  sunshine/coconut_boundary_v13.geojson.gz.b64   the line, on 1 arc-min cells
 """
 import base64
 import gzip
@@ -732,12 +732,13 @@ def main():
                        "that passes, so tint and line come from the same field")},
           "features": [feat("boundary_S0", outer), feat("boundary_S0_pockets", pockets)]}
     blob = gzip.compress(json.dumps(gj, separators=(",", ":")).encode(), 9)
-    # A finer contour lands in v13 so the shipped v12 and the page that
-    # loads it stay untouched until the new line has been scored.
+    # v13 is the shipped line, contoured on 1 arc-min cells. v12 was the
+    # 2.5 arc-min contour and is gone: it scored 89/91 because Medellin's
+    # cell was only 0.28 passing, and nothing loads it any more. Even a
+    # coarser run writes here, so the page never loads a stale file that
+    # some other run left behind.
     outb = ("/tmp/coconut_boundary_selftest.geojson.gz.b64" if selftest
-            else os.path.join(SUNSHINE,
-                              "coconut_boundary_v12.geojson.gz.b64" if csub == 5
-                              else "coconut_boundary_v13.geojson.gz.b64"))
+            else os.path.join(SUNSHINE, "coconut_boundary_v13.geojson.gz.b64"))
     with open(outb, "w") as f:
         f.write(base64.b64encode(blob).decode())
     print(f"  wrote {outb} ({os.path.getsize(outb)/1e3:.0f} kB); "
