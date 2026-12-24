@@ -2842,79 +2842,107 @@
     
   <div class="page" id="c-page-64">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 64</div>
-  <p>1. Define structure pointer. We can use pointers to access structure members.
-   eg.</p>
-  <pre><code class="language-c">   struct day
-   {
-       int year; int month; int date;
-   };
-   struct day day1, *calendar;
-   calendar = &amp;day1;
-   </code></pre>
-  <p>This way, the elements of the structure variable `day1` can be accessed in the following three ways.</p>
-  <pre><code class="language-c">   day1.year
-   (*calendar).year
-   calendar-&gt;year. /* used indirect selection operator */
-   </code></pre>
-  <p>2. Structure nesting.
-   eg.</p>
-  <pre><code class="language-c">   struct day
-   {
-       int year; int month; int date;
-   };
-   struct time
-   {
-       struct day a; int hour; int min; int sec;
-   };
-   </code></pre>
-  <p>Initialization. `struct time now`</p>
-  <pre><code class="language-c">   { {2008, 12, 31}, {16, 56, 59} };
-   </code></pre>
-  <p>Reference. `printf("%d/%d/%d %d:%d:%d",`</p>
-  <pre><code class="language-c">   now.a.month, now.a.date, now.a.year, now.hour, now.min, now.sec);
-   </code></pre>
-  <p>3. Structure containing arrays or pointers.
-   eg.</p>
-  <pre><code class="language-c">   struct
-   {
-       char name[100];
-       int score[4];
-   };
-   </code></pre>
+      <p>&#9317; <strong>Defining a pointer to a structure</strong>, so that the structure can be reached through a pointer.</p>
+  <pre><code>struct day
+  { int year;  int month;  int date; };
+
+  struct day day1, *calendar;
+  calendar = &amp;day1;</code></pre>
+      <p>The elements of the structure variable <code>day1</code> can then be reached in any of three ways:</p>
+  <pre><code>day1.year
+  (*calendar).year
+  calendar-&gt;year        /* using the indirect selection operator */</code></pre>
+
+      <p>&#9318; <strong>Nesting one structure inside another.</strong></p>
+  <pre><code>struct day
+  { int year;  int month;  int date; };
+  struct time
+  { struct day a;  int hour;  int min;  int sec; };
+
+  /* starting values */
+  struct time now = { {2008, 12, 31}, 16, 56, 59 };
+
+  /* reaching them */
+  printf("%d/%d/%d  %d:%d:%d",
+         now.a.month, now.a.date, now.a.year,
+         now.hour, now.min, now.sec);</code></pre>
+
+      <p>&#9319; <strong>Structures that hold arrays or pointers.</strong></p>
+  <pre><code>struct
+  { char name[100];
+    int  score[4];
+  } Thomas = { "Thomas", {98, 88, 92, 86} };</code></pre>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-65">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 65</div>
-  <pre><code class="language-c">int * p; int total;
-p = Thomas.score;
-total = *p + *(p+1) + *(p+2) + *(p+3);
-</code></pre>
-  <p>9. Structure Array</p>
-  <pre><code class="language-c">struct student xx1
-struct student xx2
-struct student xx6
-</code></pre>
-  <p>10. Pass Structure Address to Function (As Actual Parameter)</p>
-  <pre><code class="language-c">struct type name
-{
-    name, *p;
-    struct type name = {......};
-    p = &amp;name;
-    f(p);  -&gt; Pass the address of the structure of type name to function f.
-</code></pre>
-  <p>4. Unions</p>
-  <p>Different types of data share the same memory (the larger data type takes precedence).</p>
-  <pre><code class="language-c">union share
-{
-    char a[2];
-    short num;
-};
-</code></pre>
-  <p>So, when accessing the data in memory (i.e., accessing the union's data), only one data element (member) can exist in memory at a time. Initialization can only have one data element (member) in the union.</p>
+  <pre><code>int *p;  int total;
+  p = Thomas.score;
+  total = *p + *(p+1) + *(p+2) + *(p+3);</code></pre>
 
-  <div class="figure"><img src="images/c_page_65_diag_1.png" class="diagram" alt="Page 65 Fallback Diagram" /></div>
+      <p>&#9320; <strong>Arrays of structures.</strong></p>
+      <figure>
+        <svg viewBox="0 0 560 170" style="width:100%;max-width:560px;height:auto" role="img" aria-label="An array whose entries are structures: each row of the array is one struct student." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="s65h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="70" y="16" width="230" height="132"/>
+            <path d="M100 16 V148 M130 16 V148"/>
+            <path d="M70 48 H300 M70 116 H300"/>
+            <path d="M304 32 H344" marker-end="url(#s65h)"/>
+            <path d="M304 82 H344" marker-end="url(#s65h)"/>
+            <path d="M304 132 H344" marker-end="url(#s65h)"/>
+          </g>
+          <g font-family="inherit" font-size="13" fill="#171719">
+            <text x="350" y="37">struct student xx1</text>
+            <text x="350" y="87">struct student xx2</text>
+            <text x="350" y="137">struct student xxn</text>
+            <text x="10" y="76">array[ ]</text>
+          </g>
+          <g font-family="inherit" font-size="13" fill="#171719" text-anchor="middle">
+            <text x="216" y="37">&#183;&#183;&#183;&#183;&#183;&#183;&#183;&#183;</text>
+            <text x="216" y="137">&#183;&#183;&#183;&#183;&#183;&#183;&#183;&#183;</text>
+            <text x="216" y="88">&#8942;</text>
+          </g>
+        </svg>
+      </figure>
+
+      <p>&#9321; <strong>Handing a structure's address to a function, as an actual argument.</strong></p>
+  <pre><code>struct type
+  { ....... } name, *p;
+  struct type name = { ...... };
+  p = &amp;name;
+  f(p);      ---&gt;  hands the address of the structure called name,
+                   of type `type', to f()</code></pre>
+
+      <p><strong>4. Unions.</strong></p>
+      <p>Data of different types sharing one piece of memory &mdash; as much of it as the largest of them needs.</p>
+  <pre><code>union share
+  { char  a[2];
+    short num;
+  };</code></pre>
+      <figure>
+        <svg viewBox="0 0 280 110" style="width:280px;max-width:100%;height:auto" role="img" aria-label="Two bytes of memory, labelled a[0] and a[1] when read as a character array and num when read as a short." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="h65" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 L6 0" stroke="#171719" stroke-width="1"/></pattern>
+          </defs>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="60" y="30" width="160" height="34" fill="url(#h65)"/>
+            <path d="M140 30 V64"/>
+          </g>
+          <g font-family="inherit" font-size="13" fill="#171719" text-anchor="middle">
+            <text x="100" y="22">a[0]</text>
+            <text x="180" y="22">a[1]</text>
+            <text x="140" y="84">num</text>
+          </g>
+        </svg>
+      </figure>
+      <p>So when the data in that memory is reached &mdash; that is, when the data of the union is reached &mdash; only one piece of data, one element, is in memory at a time. Starting values can likewise be given to only one of them, the first, and that one alone takes effect.</p>
 
   </div>
   <hr />
