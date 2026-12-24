@@ -3666,79 +3666,109 @@
     
   <div class="page" id="c-page-84">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 84</div>
-  <pre><code class="language-c">#include &lt;stdio.h&gt;
-#include &lt;stdlib.h&gt;
-
-struct node
-{
-    ET d;
+  <pre><code>#include &lt;stdio.h&gt;
+  #include &lt;stdlib.h&gt;
+  struct node
+  { ET d;
     struct node *next;
-};
+  };
 
-void putin(struct node **head, ET x, ET b)
-{
-    struct node *p, *q;
-    p = (struct node *)malloc(sizeof(struct node));
-    if (p == NULL)
-    {
-        printf("can't get memory!\n");
+  void putin(struct node **head, ET x, ET b)
+  { struct node *p, *q;
+    /* the head pointer's parameter is defined as a pointer to a pointer so
+       as to bind by address: once the function has been called, the list
+       out there -- the one *head points at -- really does carry the node
+       just put in. Were head only a pointer, the list outside the body of
+       the function would not change at all */
+    p = (struct node *) malloc(sizeof(struct node));   /* ask for a new node */
+    if (p == NULL)                                     /* the request failed */
+      { printf("can't get memory !\n");
         exit(1);
-    }
-    p-&gt;d = b;
-    if (*head == NULL)
-    {
-        *head = p;
-        p-&gt;next = NULL;
-        return;
-    }
-    if ((*head)-&gt;d == x)
-    {
-        p-&gt;next = *head;
-        *head = p;
-        return;
-    }
-    q = lookup(*head, x);
+      }
+    p-&gt;d = b;                  /* set the node's data field to b */
+    if (*head == NULL)         /* the list is empty */
+      { *head = p;  p-&gt;next = NULL;  return; }
+    if ((*head)-&gt;d == x)       /* put it in before the first node */
+      { p-&gt;next = *head;  *head = p;  return; }
+    q = lookup(*head, x);      /* call the lookup() defined above to find the
+                                  node q in front of the one holding x */
     p-&gt;next = q-&gt;next;
-    q-&gt;next = p;
+    q-&gt;next = p;               /* node p is now in after node q */
     return;
-}
-</code></pre>
-  <p>The code defines a `struct node` with a data field `d` and a pointer `next` to the next node in a linked list. The `putin` function inserts a new node with data `b` into the linked list at the correct position. If the list is empty, it simply adds the new node as the head. If the new node's data matches the data of the first node, it inserts the new node as the first node. Otherwise, it finds the node with the matching data and inserts the new node after it.</p>
+  }</code></pre>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-85">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 85</div>
-  <p>5. Delete a node.</p>
-  <p>Algorithm:
-HEAD -> [ ] -> ... -> [ ] -> [ ] -> [ ] -> [ ]</p>
-  <p>Code:</p>
-  <pre><code class="language-c">#include &lt;stdio.h&gt;
-#include &lt;stdlib.h&gt;
-
-struct node {
-    ET d;
+      <p><strong>5. Taking a node out.</strong></p>
+      <p><em>The algorithm.</em></p>
+      <figure>
+        <svg viewBox="0 0 740 160" style="width:100%;max-width:740px;height:auto" role="img" aria-label="The node q is made to point over the node p that holds x, straight to the node after it, and p is then freed." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="d85h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <path d="M66 86 H96" marker-end="url(#d85h)"/>
+            <rect x="102" y="70" width="80" height="32"/>
+            <path d="M152 70 V102"/>
+            <path d="M169 86 H212" marker-end="url(#d85h)"/>
+            <rect x="292" y="70" width="80" height="32"/>
+            <path d="M342 70 V102"/>
+            <path d="M359 86 H414" stroke-dasharray="5 4" marker-end="url(#d85h)"/>
+            <rect x="422" y="70" width="80" height="32"/>
+            <path d="M472 70 V102"/>
+            <path d="M489 86 H534" marker-end="url(#d85h)"/>
+            <rect x="604" y="70" width="80" height="32"/>
+            <path d="M654 70 V102"/>
+            <path d="M344 66 C350 34, 420 26, 462 26 C508 26, 540 44, 556 74" marker-end="url(#d85h)"/>
+          </g>
+          <g fill="#171719">
+            <circle cx="167" cy="86" r="3"/>
+            <circle cx="357" cy="86" r="3"/>
+            <circle cx="487" cy="86" r="3"/>
+          </g>
+          <g font-family="inherit" font-size="14" fill="#171719" text-anchor="middle">
+            <text x="447" y="91">x</text>
+            <text x="669" y="91">0</text>
+            <text x="245" y="92">&#183;&#183;&#183;&#183;</text>
+            <text x="568" y="92">&#183;&#183;&#183;&#183;</text>
+            <text x="332" y="62">q</text>
+            <text x="462" y="62">p</text>
+          </g>
+          <g font-family="inherit" font-size="15" fill="#171719">
+            <text x="10" y="91">HEAD</text>
+          </g>
+        </svg>
+      </figure>
+  <pre><code>#include &lt;stdio.h&gt;
+  #include &lt;stdlib.h&gt;
+  struct node
+  { ET d;
     struct node *next;
-};
+  };
 
-void delete(struct node **head, ET x) {
-    /* In the linked list pointed to by head, delete the node containing element x. */
-    struct node *p, *q;
-    if (*head == NULL) /* Empty list */
-        printf("This is an empty list.\n"); return;
-    if ((*head)-&gt;d == x) /* The head node is the node to be deleted. */
-        p = (*head)-&gt;next;
+  void delete(struct node **head, ET x)
+  /* take out of the list whose head pointer is **head the node holding
+     the element x */
+  { struct node *p, *q;
+    if (*head == NULL)         /* an empty list */
+      { printf("This is an empty list.\n");  return; }
+    if ((*head)-&gt;d == x)       /* the first node is the one to take out */
+      { p = (*head)-&gt;next;
         free(*head);
         *head = p;
-        return; /* Take over the node after the head node and free the head node. */
-    if (q-&gt;next == NULL) /* The linked list does not contain a node containing element x. */
-        printf("node not in the list.\n"); return;
-}
-</code></pre>
-  <p><code>q = lookup(*head, x);</code> /* find the node containing element x, before node q */</p>
-
-  <div class="figure"><img src="images/c_page_85_diag_1.png" class="diagram" alt="Page 85 Fallback Diagram" /></div>
+        return;                /* the node after the first node has taken
+                                  it over, and the first node holding x
+                                  has been given back */
+      }
+    q = lookup(*head, x);      /* find the node q in front of the one
+                                  holding x */
+    if (q-&gt;next == NULL)       /* no node in the list holds x */
+      { printf("node not in the list.\n");  return; }</code></pre>
 
   </div>
   <hr />
