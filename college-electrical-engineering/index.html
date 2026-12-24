@@ -1654,45 +1654,46 @@
   
   <div class="page" id="page-48">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 48</div>
-  <p>For the delta connection's impedance, it can be converted into a star connection. When the power supply is a star connection, the single-phase method can be used for analysis.</p>
-  <p>(2) Unbalanced three-phase circuit.
-In actual power systems, the power supply is not balanced, and the load is not balanced.</p>
-<div class="figure"><img src="images/page_48_diag_1.png" class="diagram" alt="Page 48 Diagram 1" /></div>
-  <p>The midpoint exists when U_{1}=U_{2}=U_{3}.
-The midpoint does not exist when the midpoint voltage U_{1}=U_{2}=U_{3}.</p>
-  <p>(3) Three-phase circuit power.
-Single-phase active power: U_{p}I_{p}cosφ=P_{p} U_{p}, I_{p} are phase voltage, phase current</p>
-  <p>For star connection: U_{p}=\frac{U_{1}}{\sqrt{3}}, I_{p}=I_{1}
-For delta connection: U_{p}=U_{1}, I_{p}=\frac{I_{1}}{\sqrt{3}}</p>
-  <p>∴ Three-phase total power P=3U_{p}I_{p}cosφ=\sqrt{3}U_{1}I_{1}cosφ.
-Reactive power Q=3U_{p}I_{p}sinφ=\sqrt{3}U_{1}I_{1}sinφ
-Apparent power S=3U_{p}I_{p}=\sqrt{3}U_{1}I_{1}</p>
-  <p>Assuming U_{AN}=\sqrt{2}U_{p}sinwt, I_{A}=\sqrt{2}I_{p}sin(wt+φ), the three-phase instantaneous power is</p>
-  <p>P_{A}=U_{AN}I_{A}=\sqrt{2}U_{p}sinwt\cdot\sqrt{2}I_{p}sin(wt-φ)
-=U_{p}I_{p}[cosφ-cos(2wt-φ-120°)]
-P_{B}=U_{AN}I_{B}=\sqrt{2}U_{p}sin(wt-120°)\cdot\sqrt{2}I_{p}sin(wt-φ-120°)
-=U_{p}I_{p}[cosφ-cos(2wt-φ+120°)]
-P_{C}=U_{AN}I_{C}=\sqrt{2}U_{p}sin(wt+120°)\cdot\sqrt{2}I_{p}sin(wt-φ+120°)
-=U_{p}I_{p}[cosφ-cos(2wt-φ+240°)]</p>
-  <p>P=P_{A}+P_{B}+P_{C}=3U_{p}I_{p}cosφ. ⇒ The motor rotates smoothly.</p>
+  <p>A $\Delta$-connected impedance can always be converted into a Y connection; and when the source is Y-connected too, the circuit may be analysed by extracting a single phase.</p>
+  <p><strong>&#9313; The unsymmetrical three-phase circuit.</strong></p>
+  <p>In a real power system it is rare for the <em>source</em> to be unsymmetrical; what is usually unsymmetrical is the load.</p>
+  <div class="figure"><img src="images/page_48_diag_1.png" class="diagram" alt="Star-connected source with star point N feeding three unequal impedances whose star point is N prime, the neutral wire joining the two star points" /><div class="caption">A star-connected source, star point $N$, feeding the three unequal impedances $Z_1$, $Z_2$, $Z_3$, whose star point is $N'$. The wire joining $N$ to $N'$ is the neutral; the line currents are $\dot{I}_A$, $\dot{I}_B$, $\dot{I}_C$.</div></div>
+  <p>When the neutral is present,</p>
+  <p>$$ \dot{U}_{Z_i} = \dot{U}_i, \qquad i = 1,\,2,\,3 $$</p>
+  <p>When it is absent, the neutral-displacement voltage is</p>
+  <p>$$ \dot{U}_{N'N} = \frac{\dfrac{\dot{U}_{AN}}{Z_1} + \dfrac{\dot{U}_{BN}}{Z_2} + \dfrac{\dot{U}_{CN}}{Z_3}}{\dfrac{1}{Z_1} + \dfrac{1}{Z_2} + \dfrac{1}{Z_3}} $$</p>
+  <p>So in a real supply network it is the neutral that keeps each phase of the load working at its rated voltage.</p>
+  <p><strong>&#9314; Power in the three-phase circuit.</strong></p>
+  <p>The active power of a single phase is</p>
+  <p>$$ U_p I_p \cos\varphi = P_p $$</p>
+  <p>where $U_p$ and $I_p$ are the phase voltage and the phase current.</p>
+  <p>$$ \left\{ \begin{aligned} \text{for the Y connection:} \quad & U_p = \frac{U_l}{\sqrt{3}}, && I_p = I_l \\ \text{for the } \Delta \text{ connection:} \quad & U_p = U_l, && I_p = \frac{I_l}{\sqrt{3}} \end{aligned} \right. $$</p>
+  <p>so that the total three-phase power is</p>
+  <p>$$ P = 3 U_p I_p \cos\varphi = \sqrt{3}\,U_l I_l \cos\varphi $$</p>
+  <p>$$ Q = 3 U_p I_p \sin\varphi = \sqrt{3}\,U_l I_l \sin\varphi $$</p>
+  <p>$$ S = 3 U_p I_p = \sqrt{3}\,U_l I_l $$</p>
+  <p>Let $u_{AN} = \sqrt{2}\,U_p\cos\omega t$ and $i_A = \sqrt{2}\,I_p\cos(\omega t - \varphi)$. The instantaneous powers of the three phases are then</p>
+  <p>$$ \begin{aligned} p_A &= u_{AN}\,i_A = \sqrt{2}\,U_p\cos\omega t \cdot \sqrt{2}\,I_p\cos(\omega t - \varphi) = U_p I_p\big[\cos\varphi + \cos(2\omega t - \varphi)\big] \\[4pt] p_B &= u_{BN}\,i_B = \sqrt{2}\,U_p\cos(\omega t - 120^\circ)\cdot\sqrt{2}\,I_p\cos(\omega t - \varphi - 120^\circ) = U_p I_p\big[\cos\varphi + \cos(2\omega t - \varphi - 240^\circ)\big] \\[4pt] p_C &= u_{CN}\,i_C = \sqrt{2}\,U_p\cos(\omega t + 120^\circ)\cdot\sqrt{2}\,I_p\cos(\omega t - \varphi + 120^\circ) = U_p I_p\big[\cos\varphi + \cos(2\omega t - \varphi + 240^\circ)\big] \end{aligned} $$</p>
+  <p>The three oscillating terms are $120^\circ$ apart and cancel, so</p>
+  <p>$$ P = p_A + p_B + p_C = 3 U_p I_p \cos\varphi $$</p>
+  <p>a constant &mdash; which is why a three-phase motor runs smoothly.</p>
   </div>
   <hr />
 
   
   <div class="page" id="page-49">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 49</div>
-  <p>Three-phase four-wire system:
-$$W = W_1 + W_2 + W_3$$</p>
-  <p>Three-phase three-wire system:
-$$i_A + i_B + i_C = 0$$
-$$\therefore u_C = -i_A - i_B$$
-$$\therefore P = u_A i_A + u_B i_B + u_C i_C$$
-$$= u_A i_A + u_B i_B + u_C (-i_A - i_B) = (u_A - u_B) i_A + (u_B - u_C) i_B$$
-$$= u_A i_A + u_B i_B$$
-$$\therefore W = \overline{P} = u_A i_A \cos \varphi_1 + u_B i_B \cos \varphi_2$$</p>
-<div class="figure"><img src="images/page_49_diag_1.png" class="diagram" alt="Page 49 Diagram 1" /></div>
- 
-  <div class="figure"><img src="images/page_49_diag_2.png" class="diagram" alt="Page 49 Diagram 2" /></div>
+  <p><strong>The three-phase four-wire system.</strong></p>
+  <div class="figure"><img src="images/page_49_diag_1.png" class="diagram" alt="Three wattmeters, one in each phase line, with their voltage coils taken to the neutral" /><div class="caption">One wattmeter in each phase line, each voltage coil referred to the neutral.</div></div>
+  <p>$$ W = W_1 + W_2 + W_3 $$</p>
+  <p><strong>The three-phase three-wire system.</strong></p>
+  <div class="figure"><img src="images/page_49_diag_2.png" class="diagram" alt="Two wattmeters, one in the A line and one in the B line, with both voltage coils taken to the C line" /><div class="caption">Only two wattmeters are needed: one in the A line and one in the B line, both voltage coils referred to the C line.</div></div>
+  <p>Since</p>
+  <p>$$ i_A + i_B + i_C = 0 \qquad \therefore\quad i_C = -i_A - i_B $$</p>
+  <p>we have</p>
+  <p>$$ \begin{aligned} p &= u_{AN} i_A + u_{BN} i_B + u_{CN} i_C \\ &= u_{AN} i_A + u_{BN} i_B + u_{CN}(-i_A - i_B) \\ &= (u_{AN} - u_{CN})\,i_A + (u_{BN} - u_{CN})\,i_B \\ &= u_{AC}\,i_A + u_{BC}\,i_B \end{aligned} $$</p>
+  <p>$$ \therefore\quad W = \bar{P} = U_{AC} I_A \cos\varphi_1 + U_{BC} I_B \cos\varphi_2 $$</p>
+  <p>which is the two-wattmeter method.</p>
   </div>
   <hr />
 
