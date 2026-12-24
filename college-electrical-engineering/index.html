@@ -4695,26 +4695,75 @@
     
   <div class="page" id="comm-page-35">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 35</div>
-  <p>The note appears to be a detailed explanation of various aspects of radio frequency (RF) and microwave circuit design, focusing on filters, mixers, and modulation techniques. It includes mathematical derivations and formulas related to noise figures, power gains, and frequency responses. The content is highly technical and specific to the field of electronic engineering. Here's a summary of the key points:</p>
-  <p>1. <strong>Filters</strong>:
-   - <strong>Notch Filter</strong>: Removes specific frequencies, protecting the receiver from interference.
-   - <strong>Notch Filter Characteristics</strong>: Describes the behavior of the filter in terms of its response to different frequencies.
-   - <strong>Notch Filter Design</strong>: Explains how to design a notch filter to remove specific frequencies from the signal.</p>
-  <p>2. <strong>Mixers</strong>:
-   - <strong>First-Order Mixer</strong>: Describes the operation of a first-order mixer, including its frequency response and gain characteristics.
-   - <strong>Second-Order Mixer</strong>: Discusses the operation of a second-order mixer, including its frequency response and gain characteristics.
-   - <strong>Noise Figure (NF)</strong>: Explains how noise figure affects the performance of a mixer.
-   - <strong>Noise Figure Calculation</strong>: Provides a formula for calculating the noise figure of a mixer.
-   - <strong>Noise Figure vs. Frequency</strong>: Discusses how the noise figure changes with frequency.
-   - <strong>Noise Figure vs. Power</strong>: Discusses how the noise figure changes with input power.
-   - <strong>Noise Figure vs. Temperature</strong>: Discusses how the noise figure changes with temperature.
-   - <strong>Noise Figure vs. Bandwidth</strong>: Discusses how the noise figure changes with bandwidth.
-   - <strong>Noise Figure vs. Gain</strong>: Discusses how the noise figure changes with gain.
-   - <strong>Noise Figure vs. Frequency</strong>: Discusses how the noise figure changes with frequency.
-   - <strong>Noise Figure vs. Power</strong>: Discusses how the noise figure changes with input power.
-   - <strong>Noise Figure vs. Temperature</strong>: Discusses how the noise figure changes with temperature.
-   - <strong>Noise Figure vs. Bandwidth</strong>: Discusses how the noise figure changes with bandwidth.
-   - <strong>Noise Figure vs. Gain</strong>: Discusses how the</p>
+    <h3>Revision Sheet &mdash; Receivers, Noise and Modulation</h3>
+    <p><strong>The filters in a receiver.</strong></p>
+    <ul>
+      <li><strong>Band-select filter</strong> &mdash; an RF bandpass. It picks out the band holding all the channels the receiver can accept, so that the RF amplifier is not blocked, and it sometimes helps reject the image as well.</li>
+      <li><strong>Image-rejection filter</strong> &mdash; an RF bandpass that suppresses the image frequency.</li>
+      <li><strong>Channel-select filter</strong> &mdash; an IF bandpass. It selects the channel and clears away the out-of-band products the down-converter makes.</li>
+      <li><strong>Baseband low-pass filter</strong> &mdash; whatever shaping the output baseband signal still needs.</li>
+    </ul>
+
+    <p><strong>A fixed IF.</strong> Channel selection is done at the intermediate frequency, where only a low $Q$ is needed. The gain ahead of the demodulator is divided between RF and IF: the RF gain must not be so high that the stage goes non-linear, nor so low that the noise figure suffers; the IF amplifier is where high, stable, easily built gain comes from; and a fixed IF is easy to demodulate.</p>
+    <p><strong>Double conversion.</strong> The first mixer goes to a high IF, which pushes the image far away and makes it easy to reject. The second goes to a low IF, which is what suppresses the adjacent channel. In the first mixer $BW \uparrow$ so $Q \downarrow$; in the second $f_0 \downarrow$ so $Q \downarrow$ as well, since $Q = f_0 / BW$.</p>
+    <p><strong>Zero IF.</strong> There is no image at all, and quadrature demodulation separates the upper and lower sidebands.</p>
+    <p><strong>Why modulate:</strong> to keep the antenna to a sensible size; to let one channel carry many signals; and to make the transmission less vulnerable to interference.</p>
+    <p><strong>Where linearity is needed.</strong> In the receiver, from the LNA up to the demodulator (mixing counts as a time-varying linear operation). In the transmitter, from the modulator to the power amplifier. The back-end circuits &mdash; modulation and demodulation &mdash; are where the non-linearity lives, except that Armstrong's method of generating FM is linear.</p>
+
+    <p><strong>Noise.</strong></p>
+    <p>$$ W_v(f) = 4 k T R(f), \qquad W_i(f) = 4 k T G(f) $$</p>
+    <p>$$ \left\{ \begin{aligned} \overline{U_n^2} &= \int_0^{\infty} 4 k T R(f)\, df \\ \overline{I_n^2} &= \int_0^{\infty} 4 k T G(f)\, df \end{aligned} \right. $$</p>
+    <p>and through a linear system</p>
+    <p>$$ \overline{U_n^2} = \int_0^{\infty} W_v(f)\, |H(f)|^2\, df $$</p>
+    <p>The equivalent noise bandwidth is</p>
+    <p>$$ \Delta f = \frac{\overline{U_n^2}}{4 k T R_{\max}} = \frac{1}{|H|_{\max}^2} \int_0^{\infty} |H|^2\, df $$</p>
+    <p>The noise figure and the equivalent noise temperature:</p>
+    <p>$$ F_n = \frac{P_{si} / P_{ni}}{P_{so} / P_{no}} = \frac{P_{no}}{G_p P_{ni}} = 1 + \frac{P_{nA}}{G_p P_{ni}}, \qquad T_e = (F_n - 1) T_0 = \frac{P_{nA}}{G_p P_{ni}}\, T_0 $$</p>
+    <p>With both ports matched,</p>
+    <p>$$ P_{si} = \frac{U_s^2}{4 R_s}, \quad P_{ni} = \frac{\overline{U_n^2}}{4 R_s} = k T \Delta f, \qquad P_{so} = \frac{U_o^2}{4 R_o}, \quad P_{no} = \frac{\overline{U_{no}^2}}{4 R_o} = k T \Delta f $$</p>
+    <p>and for a chain of stages,</p>
+    <p>$$ F_n = F_{n1} + \frac{F_{n2} - 1}{G_{m1}} + \cdots + \frac{F_{nN} - 1}{G_{m1} \cdots G_{m(N-1)}}, \qquad T_e = T_{e1} + \frac{T_{e2}}{G_{m1}} + \cdots + \frac{T_{eN}}{G_{m1} \cdots G_{m(N-1)}} $$</p>
+    <p>The sensitivity:</p>
+    <p>$$ P_{si(\min)} = \left( \frac{P_{so}}{P_{no}} \right)_{\min} F_n\, k T \Delta f, \qquad U_{i(\min)} = 2 \sqrt{R_i\, P_{si(\min)}} $$</p>
+    <p>and when deciding which stage goes first, compare $\dfrac{G_m - 1}{G_m F_n - 1}$ &mdash; the larger one leads.</p>
+
+    <p><strong>Non-linearity.</strong></p>
+    <p><strong>One tone in.</strong> The harmonics give the total harmonic distortion, $THD$ = harmonic power / fundamental power, and the gain compresses at</p>
+    <p>$$ V_{im,-1\,\text{dB}} = \sqrt{0.145 \left| \frac{a_1}{a_3} \right|} $$</p>
+    <p><strong>Two tones in.</strong> Blocking, when</p>
+    <p>$$ \left( a_1 + \tfrac{3}{2} a_3 V_{2m}^2 \right) V_1 = 0 \qquad (V_{2m} \gg V_{1m},\; a_3 < 0) $$</p>
+    <p>and cross modulation,</p>
+    <p>$$ \left( a_1 + \tfrac{3}{2} a_3 V_{2m}^2 + 3 a_3 m_a V_{2m}^2 \cos \Omega t + \cdots \right) V_1 \qquad (V_{1m} \ll V_{2m}) $$</p>
+    <div class="figure"><img src="images/comm_page_35_diag_1.png" class="diagram" alt="Output power in dBm against input power in dBm: the fundamental rising with slope 1 and the third-order intermodulation product rising with slope 3, crossing at the third-order intercept point, with the minimum detectable input marked at the lower left" /><div class="caption">The fundamental and the third-order product, and where they would cross.</div></div>
+    <p>$$ P = -174\,\text{dBm} + 10\lg\frac{BW}{1\,\text{Hz}} + NF $$</p>
+    <p>$$ \text{second-order intermodulation: } 2\,IMD_2 = \left| \frac{a_2}{a_1} \right| V_{1m}, \qquad V_{IIP2} = \left| \frac{a_1}{a_2} \right| $$</p>
+
+    <p><strong>Modulation and demodulation.</strong></p>
+    <p><strong>Standard AM.</strong></p>
+    <p>$$ V = \big[ V_{cm} + V_f(t) \big] \cos \omega_c t = V_{cm}\big( 1 + m_a \cos \Omega t \big) \cos \omega_c t $$</p>
+    <p>$$ P_c = \frac{1}{2}\,\frac{V_{cm}^2}{R_L}, \qquad \text{each sideband } \tfrac{1}{4} m_a^2 P_c, \qquad \text{total } P_c\left( 1 + \frac{m_a^2}{2} \right) $$</p>
+    <div class="figure"><img src="images/comm_page_35_diag_2.png" class="diagram" alt="Two modulator arrangements: on the left the modulating signal is added to a d.c. level and then multiplied by the carrier; on the right the modulating signal feeds a multiplier and a summing amplifier in a differential balanced arrangement" /><div class="caption">Two ways to build the modulator: add the carrier level first and multiply (where $m_a$ is easy to control), or use the differential balanced multiplier.</div></div>
+    <p><strong>Demodulating AM:</strong> coherently, with a PLL tracking the carrier to regenerate it locally (or filtering it out); or non-coherently, with an envelope detector.</p>
+    <p><strong>Suppressed-carrier AM.</strong> To modulate, bias the multiplier's input so that it never goes negative and no carrier leaks through. To demodulate, use a squaring loop: square the signal, track the carrier, divide by two, and the carrier comes back.</p>
+    <p><strong>Single-sideband AM.</strong> The trouble is at d.c. and low frequencies, which is why vestigial-sideband AM exists. To modulate: cascade filters, each stage lowering the $Q$ needed by raising the transition frequency; or use the phase-shift method with a quadrature structure. To demodulate: send a pilot tone and let a PLL track the carrier.</p>
+
+    <p><strong>Frequency and phase modulation.</strong></p>
+    <p>$$ \omega_F = \omega_c + k_F V_f(t), \qquad\qquad \omega_P = \omega_c + k_P \frac{dV_f}{dt} $$</p>
+    <p>$$ \varphi_F = \omega_c t + k_F \int_0^t V_f\, dt + \theta_0, \qquad \varphi_P = \omega_c t + k_P V_f + \theta_0 $$</p>
+    <p>With a single tone,</p>
+    <p>$$ \omega_F = \omega_c + k_F V_{\Omega m} \cos \Omega t, \qquad\qquad \omega_P = \omega_c - \Omega k_P V_{\Omega m} \sin \Omega t $$</p>
+    <p>$$ \varphi_F = \omega_c t + \underbrace{\frac{k_F V_{\Omega m}}{\Omega}}_{m_F} \sin \Omega t + \theta_0, \qquad \varphi_P = \omega_c t + \underbrace{k_P V_{\Omega m}}_{m_P} \cos \Omega t $$</p>
+    <p>$$ BW_{\text{eff}} = 2(m + 1)\Omega, \qquad V_{FM} = \sum_{n=-\infty}^{\infty} J_n(m_F) \cos(\omega_c + n\Omega) t, \qquad \sum_{n=-\infty}^{\infty} J_n^2(m_F) = 1 $$</p>
+    <p>Pre-emphasis (differentiating) and de-emphasis (integrating) raise the signal-to-noise ratio.</p>
+    <p>$$ \left\{ \begin{aligned} m_F \gg 1: \;\; & \text{wideband FM}, && BW \approx 2 m_F F = 2 \Delta f_m, \text{ nearly independent of } F \\ m_P < 1: \;\; & \text{narrowband FM}, && BW \approx 2 F \end{aligned} \right. $$</p>
+    <p><strong>Direct FM</strong> gives a large $\Delta f_m$ but is not stable:</p>
+    <p>$$ f = \frac{1}{2\pi \sqrt{L C_j}} = \frac{1}{2\pi \sqrt{L C_0}}\left( 1 + m_c \cos\Omega t \right)^{3/2} = f_c\left( 1 + m_c \cos\Omega t \right) $$</p>
+    <p>$$ \Delta f_m = m_c f_c = k_F V_{\Omega m} = m_F F, \qquad S_F = \frac{\Delta f_m}{V_{\Omega m}} = \frac{m_c f_c}{V_{\Omega m}} $$</p>
+    <p>$$ \left\{ \begin{aligned} &\text{tapping the varactor } C_j \text{ in only partly:} && m_c \downarrow \Rightarrow \Delta f_m \downarrow,\; S_F \downarrow,\; \text{stability} \uparrow \\ &\text{using a crystal oscillator:} && \Delta f_m \downarrow,\; S_F \downarrow,\; \text{stability} \uparrow \end{aligned} \right. $$</p>
+    <p>and the deviation is won back with AFC or a PLL, which keep the stability. To widen the deviation: raise $f_c$, or multiply and then convert.</p>
+    <p><strong>Indirect FM</strong> gives a small $\Delta f_m$ but is stable: integrate first, then phase-modulate.</p>
+    <p><strong>Armstrong's vector-sum method,</strong> good for $m_P < \pi/12$:</p>
+    <p>$$ V_{FM} = \cos\big( \omega_c t + m_P \cos\Omega t \big) \approx \cos\omega_c t - m_P \cos\Omega t \,\sin\omega_c t $$</p>
   </div>
   <hr />
 
