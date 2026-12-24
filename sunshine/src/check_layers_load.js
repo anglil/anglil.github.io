@@ -414,6 +414,70 @@ catch (e) { console.error('top level threw:', e.constructor.name + ':', e.messag
     }
   }
 
+  // Every check above exercises the coconut layers, which are a different
+  // data set and render path from the world sunshine layer: G, pyr and
+  // GlobalLayer rather than TEMP_DATA, tempPyr and TempLayer. A regression
+  // in the sunshine path is invisible to all of them.
+  {
+    const sun = vm.runInContext(`(() => {
+      const out = {};
+      try {
+        viewMode = 'world'; tempLayer = null; metric = 'strict'; period = 0;
+        // Leaflet is stubbed here, so .addTo returns nothing and the two
+        // canvas schedulers redraw() calls first would throw on the stub
+        // rather than on anything real. Give them objects so the call
+        // reaches the sunshine branch, which is what this block tests.
+        tempCanvasLayer = tempCanvasLayer || { _schedule() {} };
+        boundaryCanvasLayer = boundaryCanvasLayer || { _schedule() {} };
+        if (!globalLayer || typeof globalLayer.redraw !== 'function')
+          globalLayer = { redraw() {}, addTo() {} };
+        redraw(); out.redrew = true;
+      } catch (e) { out.redrawError = e.constructor.name + ': ' + e.message; }
+      out.G = G ? G.length : 0;
+      out.pyrLevels = pyr ? pyr.length : 0;
+      out.layer = !!globalLayer;
+      if (pyr && pyr[0] && pyr[0].data) {
+        const d = pyr[0].data; let lo = Infinity, hi = -Infinity, nz = 0;
+        for (let i = 0; i < d.length; i++) {
+          if (d[i] < lo) lo = d[i]; if (d[i] > hi) hi = d[i]; if (d[i] > 0) nz++;
+        }
+        out.lo = lo; out.hi = hi; out.nonzero = nz; out.n = d.length;
+      }
+      try { out.scale = scale(); } catch (e) { out.scaleError = e.message; }
+      for (const m of ['strict','clearish','sun','ghi']) {
+        try { metric = m; buildPyramid(); }
+        catch (e) { out['build_' + m] = e.constructor.name + ': ' + e.message; }
+      }
+      metric = 'strict';
+      return out;
+    })()`, sandbox, { timeout: 60000 });
+    // redraw() ends in Leaflet calls this harness cannot satisfy, so only a
+    // failure that is not the stub's missing methods counts against it
+    if (sun.redrawError && !/is not a function/.test(sun.redrawError)) {
+      console.error(`world sunshine: redraw() threw ${sun.redrawError}; ` +
+                    `the sunshine section cannot draw`); bad++;
+    }
+    if (!sun.G) { console.error('world sunshine: global data never loaded (G empty)'); bad++; }
+    if (sun.pyrLevels !== 5) {
+      console.error(`world sunshine: pyramid has ${sun.pyrLevels} levels, expected 5`); bad++;
+    }
+    // Leaflet itself is stubbed in this harness, so the tile layer's wiring
+    // (createTile, addTo, redraw) cannot be exercised here; what this block
+    // covers is the data and pyramid the tiles are drawn from.
+    if (sun.nonzero !== undefined && !(sun.nonzero > 1000)) {
+      console.error(`world sunshine: pyramid base is blank (${sun.nonzero} non-zero of ${sun.n})`); bad++;
+    }
+    if (sun.hi !== undefined && !(sun.hi > 500 && sun.hi < 6000)) {
+      console.error(`world sunshine: annual hours max ${sun.hi}, outside a sane range`); bad++;
+    }
+    for (const m of ['strict','clearish','sun','ghi']) {
+      if (sun['build_' + m]) {
+        console.error(`world sunshine: buildPyramid threw for ${m}: ${sun['build_' + m]}`); bad++;
+      }
+    }
+    if (sun.scaleError) { console.error(`world sunshine: scale() threw ${sun.scaleError}`); bad++; }
+  }
+
   if (st.oceanLand !== 0) {
     console.error(`mid-Atlantic land mask ${st.oceanLand}, expected 0; the ` +
                   `warmest-quarter criterion would bind over open water again`); bad++;
