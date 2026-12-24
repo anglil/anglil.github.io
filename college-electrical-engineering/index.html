@@ -2450,28 +2450,24 @@
   
   <div class="page" id="page-79">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 79</div>
-  <p>No.</p>
-  <p>Date</p>
-  <p>When Vgs=0, S and D between the conducting channel is the widest, G and S between the PN junction space charge region is the narrowest. At this time, adding Vgs can make it conduct.</p>
-  <p>When Vgs&lt;0, the two p+ N junction space charge regions widen (mainly expanding towards the N region), the channel becomes wider. The channel resistance increases. When Vgs increases to Vgs(off), the channel is cut off, and the channel resistance is very high. At this time, adding Vgs, I0 is 0.</p>
-  <p>When Vgs&lt;Vgs(off), it is cut off.</p>
-  <p>When Vgs=0 (Vgs(off)&lt;Vgs&lt;0), I0=0.</p>
-  <p>When Vgs>0, a drain current ID is generated, flowing from the drain to the source. The voltage from the source to the drain is high. Therefore, the space charge region near the drain becomes wider, the channel becomes wedge-shaped, and the channel resistance increases.</p>
-  <p>When Vgs>Vgs(off), from the pre-cut to the cut-off, the cut-off point moves towards the source.</p>
-  <p>The voltage Vbc on the cut-off region is Vgs-(Vgs-Vgs(off)).</p>
-  <p>The voltage Vcs from the source to the cut-off point remains unchanged.</p>
-  <p>Channel length modulation effect: when Vgs increases, Vcs remains unchanged, but the channel length slightly decreases, so the channel resistance decreases, and I0 slightly increases.</p>
-  <p>JFET model:</p>
-  <p>$$
-\begin{aligned}
-& C_{gd}, C_{gs}: When the PN junction is reverse-biased, it is mainly the potential capacitance \\
-& r_{dd} : Drain body resistance \\
-& r_{ss} : Source body resistance \\
-& i_{D} : Current-controlled current source \\
-\end{aligned}
-$$</p>
-
-  <div class="figure"><img src="images/page_79_diag_1.png" class="diagram" alt="Page 79 Fallback Diagram" /></div>
+  <p>When $V_{GS} = 0$, the conducting channel between S and D is at its widest and the space-charge region of the PN junction between G and the channel at its narrowest; applying $V_{DS}$ then makes the device conduct.</p>
+  <p>When $V_{GS} &lt; 0$, the space-charge regions of the two $\mathrm{P^+N}$ junctions widen &mdash; chiefly into the N region &mdash; so the channel narrows and its resistance grows. When $|V_{GS}|$ has grown to $|V_{GS(off)}|$ the channel is pinched off, its resistance is enormous, and applying $V_{DS}$ gives $I_D \approx 0$.</p>
+  <p>So for $V_{GS} &lt; V_{GS(off)}$ the device is pinched off.</p>
+  <p>When $V_{DS} = 0$, with $V_{GS(off)} &lt; V_{GS} &lt; 0$, we have $I_D = 0$.</p>
+  <p>When $V_{DS} > 0$ a drain current $I_D$ flows from drain to source. The potential rises from source to drain, so the space-charge region near the drain widens, the channel becomes wedge-shaped, and its resistance increases a little.</p>
+  <p>When $V_{DS} \ge V_{GS} - V_{GS(off)}$, the channel passes from the onset of pinch-off to full pinch-off, and the pinch-off point moves back towards the source. The voltage across the pinched-off region is</p>
+  <p>$$ V_{BC} = V_{DS} - \big(V_{GS} - V_{GS(off)}\big) $$</p>
+  <p>while the voltage from the source to the pinch-off point stays at</p>
+  <p>$$ V_{CS} = V_{GS} - V_{GS(off)} $$</p>
+  <p><strong>Channel-length modulation:</strong> as $V_{DS}$ increases, $V_{CS}$ does not change, but the channel grows slightly shorter; its resistance therefore falls slightly, and $I_D$ rises a little.</p>
+  <p><strong>The model of the JFET.</strong></p>
+  <div class="figure"><img src="images/page_79_diag_1.png" class="diagram" alt="JFET model: the gate joined to drain and source through the junction capacitances and diodes, the controlled current source between drain and source, and the bulk resistances of the drain and source regions" /><div class="caption">The gate reaches the drain and the source through $C_{GD}$, $D_{GD}$ and $C_{GS}$, $D_{GS}$; $i_D$ is the controlled current, and $r_{DD'}$ and $r_{SS'}$ are the bulk resistances.</div></div>
+  <ul>
+  <li>$C_{GD}$ and $C_{GS}$: since these PN junctions are reverse biased, they are chiefly barrier capacitances.</li>
+  <li>$r_{DD'}$: the bulk resistance of the drain region.</li>
+  <li>$r_{SS'}$: the bulk resistance of the source region.</li>
+  <li>$i_D$: a non-linear controlled current source.</li>
+  </ul>
 
   </div>
   <hr />
@@ -2479,28 +2475,28 @@ $$</p>
   
   <div class="page" id="page-80">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 80</div>
-  <h3>Field-Effect Transistor (FET) Application Principles</h3>
-  <h3># Saturation Region: Voltage-Controlled Current Source
-# Variable Resistance Region, Cutoff Region: Controlled Electronic Switch</h3>
-  <h3># 1. FET Amplifier Circuit</h3>
-  <p>$$
-V_{GS} = V_{GSQ}
-$$
-$$
-I_D = \frac{K}{2} \frac{W}{L} (V_{GS} - V_{GSQ})^2
-$$
-$$
-V_{DS} = V_{DD} - R_D I_D
-$$</p>
-  <h3># Output DC Operating Point (I_DQ, V_DSQ).</h3>
-  <p>On the transfer characteristic curve (I_D - V_{GS}), within the signal \( V_S = V_{Sm} \sin \omega t \) range, the FET can be considered a linear element, with the operating point Q's slope being the transconductance \( g_m \).</p>
-  <p>- Drain signal current \( i_d = g_m V_S = g_m V_{Sm} \sin \omega t \)
-- Total drain current \( I_D = I_{DQ} + g_m V_{Sm} \sin \omega t \)
-- \( V_O = V_{DD} - R_D i_D = (V_{DD} - R_D I_{DQ}) - g_m R_D V_{Sm} \sin \omega t = V_{DSQ} + v_o \)
-- Output AC signal voltage \( v_o = - g_m R_D V_{Sm} \sin \omega t \)
-- Voltage gain \( A_v = \frac{V_o}{V_S} = - g_m R_D \)</p>
-  <h3># 2. FET Switching Circuit</h3>
-  <p>If the input signal \( V_S \) is a large amplitude pulse signal, with low level \( V_{L} &lt; V_{GSQ} \), and high level \( V_{H} \) is sufficiently large, then the MOSFET will operate in the cutoff region and the variable resistance region.</p>
+  <p><strong>The principle behind the applications of the field-effect transistor.</strong></p>
+  <ul>
+  <li><strong>Saturation region:</strong> a voltage-controlled current source.</li>
+  <li><strong>Variable-resistance and cut-off regions:</strong> a controlled electronic switch.</li>
+  </ul>
+  <p><strong>&#9312; The field-effect-transistor amplifier.</strong></p>
+  <div class="figure"><img src="images/page_80_diag_1.png" class="diagram" alt="Common-source amplifier: the signal source in series with the gate bias drives the gate, and the drain is loaded by R_D to the supply" /><div class="caption">The signal source $v_s$ in series with the gate&ndash;source bias $V_{GG}$ drives the gate; the drain carries $R_D$ to the supply $V_{DD}$, and the output $v_o$ is taken at the drain.</div></div>
+  <p>$$ \left\{ \begin{aligned} V_{GS} &= V_{GG} \\ I_D &= \frac{k_p}{2}\cdot\frac{W}{L}\big(V_{GS} - V_{GS(th)}\big)^2 \\ V_{DS} &= V_{DD} - R_D I_D \end{aligned} \right. $$</p>
+  <p>which gives the d.c. operating point $(I_{DQ},\, V_{DSQ})$.</p>
+  <p>On the transfer curve $i_D$ against $V_{GS}$, and within the range covered by the signal $v_s = V_{sm}\sin\omega t$, the field-effect transistor may be treated as a linear element: the slope at the operating point $Q$ is the transconductance $g_m$.</p>
+  <p>So the drain signal current is</p>
+  <p>$$ i_d = g_m v_s = g_m V_{sm}\sin\omega t $$</p>
+  <p>and the total drain current</p>
+  <p>$$ i_D = I_{DQ} + g_m V_{sm}\sin\omega t $$</p>
+  <p>$$ v_O = V_{DD} - R_D\,i_D = \big(V_{DD} - R_D I_{DQ}\big) - g_m R_D V_{sm}\sin\omega t = V_{DSQ} + v_o $$</p>
+  <p>so that the output signal voltage is</p>
+  <p>$$ v_o = -g_m R_D V_{sm}\sin\omega t $$</p>
+  <p>and the voltage gain</p>
+  <p>$$ A_v = \frac{v_o}{v_s} = -g_m R_D $$</p>
+  <p><strong>&#9313; The field-effect-transistor switching circuit.</strong></p>
+  <p>If the input $v_I$ is a large-amplitude pulse whose low level satisfies $V_{IL} &lt; V_{GS(th)}$ and whose high level $V_{IH}$ is large enough, the MOS transistor works alternately in the cut-off region and in the variable-resistance region.</p>
+  <div class="figure"><img src="images/page_80_diag_2.png" class="diagram" alt="MOS switching circuit: the input drives the gate, the drain carries R_D to the supply, and the output is taken across a capacitor at the drain" /><div class="caption">The input $v_I$ drives the gate of $T$; $R_D$ goes to the supply $V_{DD}$, and the output $v_o$ is taken at the drain across the capacitance $C$.</div></div>
   </div>
   <hr />
 
