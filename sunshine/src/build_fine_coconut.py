@@ -251,7 +251,64 @@ def coastline_land(sub=FINE):
     return ~water
 
 
-def refine_wqn_30s(start_25, land_25, probes=None, gate_25=None, coast_25=None):
+def agg_frac(prefix, sub, h30, w30, want_frac=True, bandrows=4320):
+    """Pass fraction per sub x sub block of the raw 30 arc-sec decision.
+
+    Streamed in bands: at sub=1 the field is 933M cells and a float32 copy
+    would be 3.7 GB, so the global counts come back without materialising it.
+    """
+    ho, wo = h30//sub, w30//sub
+    vb = np.memmap(prefix+".vb", dtype=np.uint8, mode="r", shape=(h30, w30))
+    ln = np.memmap(prefix+".ln", dtype=np.uint8, mode="r", shape=(h30, w30))
+    pct = np.zeros((ho, wo), dtype=np.uint8) if want_frac else None
+    isl = np.zeros((ho, wo), dtype=bool) if want_frac else None
+    n_in = n_part = n_land = 0
+    # at sub=1 a band's float temporaries are 8x its uint8 bytes, so keep
+    # the band small enough that the peak stays well inside the runner
+    if sub == 1:
+        bandrows = min(bandrows, 1080)
+    step = max(sub, (bandrows//sub)*sub)
+    for r0 in range(0, h30, step):
+        nr = min(step, h30-r0) // sub * sub
+        if nr <= 0:
+            break
+        a = vb[r0:r0+nr].reshape(nr//sub, sub, wo, sub).sum(axis=(1, 3), dtype=np.int32)
+        b = ln[r0:r0+nr].reshape(nr//sub, sub, wo, sub).sum(axis=(1, 3), dtype=np.int32)
+        f = np.where(b > 0, a/np.maximum(b, 1), 0.0)
+        n_in += int(((f >= 0.5) & (b > 0)).sum())
+        n_part += int(((f > 0) & (f < 1) & (b > 0)).sum())
+        n_land += int((b > 0).sum())
+        if want_frac:
+            pct[r0//sub:r0//sub+nr//sub] = np.rint(f*100.0).astype(np.uint8)
+            isl[r0//sub:r0//sub+nr//sub] = b > 0
+    del vb, ln
+    return pct, isl, {"viable": n_in, "partly": n_part, "land": n_land}
+
+
+def site_cell_verdicts(prefix, sub, h30, w30, sites):
+    """Would the drawn line enclose each site, if contoured at this cell size?
+
+    The published score is a POINT verdict at 30 arc-sec; the line is a
+    threshold on a cell's pass fraction. Those are different questions and
+    they disagreed at Medellin, so score the second one directly.
+    """
+    vb = np.memmap(prefix+".vb", dtype=np.uint8, mode="r", shape=(h30, w30))
+    ln = np.memmap(prefix+".ln", dtype=np.uint8, mode="r", shape=(h30, w30))
+    out = {}
+    for nm, la, lo in sites:
+        r = min(h30-1, max(0, int((90.0-la)*120.0)))
+        c = min(w30-1, max(0, int((lo+180.0)*120.0)))
+        r0, c0 = (r//sub)*sub, (c//sub)*sub
+        a = int(vb[r0:r0+sub, c0:c0+sub].sum())
+        b = int(ln[r0:r0+sub, c0:c0+sub].sum())
+        f = (a/b) if b else 0.0
+        out[nm] = {"frac": round(f, 3), "in": bool(b and f >= 0.5)}
+    del vb, ln
+    return out
+
+
+def refine_wqn_30s(start_25, land_25, probes=None, gate_25=None, coast_25=None,
+                   fine_prefix=None):
     """Warmest-quarter night minimum on the 30 arc-sec grid, banded.
 
     Returns (viable_count, land_count) summed into 2.5 arc-min cells, so the
@@ -265,6 +322,13 @@ def refine_wqn_30s(start_25, land_25, probes=None, gate_25=None, coast_25=None):
     """
     import rasterio
     H30, W30 = H*SUB30, W*SUB30
+    # Keeping the raw 30s decision on disk lets the caller re-aggregate it to
+    # any cell size afterwards. Holding it in RAM is 933M cells; as two uint8
+    # memmaps it is 1.9 GB of scratch and costs nothing at peak.
+    vb_mm = ln_mm = None
+    if fine_prefix:
+        vb_mm = np.memmap(fine_prefix+".vb", dtype=np.uint8, mode="w+", shape=(H30, W30))
+        ln_mm = np.memmap(fine_prefix+".ln", dtype=np.uint8, mode="w+", shape=(H30, W30))
     path = "/tmp/wc_tmin_30s.zip"
     if not os.path.exists(path):
         print(f"downloading 30s tmin: {URL_TMIN_30S}", flush=True)
@@ -387,6 +451,9 @@ def refine_wqn_30s(start_25, land_25, probes=None, gate_25=None, coast_25=None):
                              "land": True, "worldclim": has_wc, "dist2": int(d2[k]),
                              "snapped_km": round(float(np.sqrt(d2[k]))*0.927, 1)}
         del Sb
+        if vb_mm is not None:
+            vb_mm[r0:r0+nr] = vb.astype(np.uint8)
+            ln_mm[r0:r0+nr] = lnf.astype(np.uint8)
         rows25 = nr//SUB30
         vcount[r0//SUB30:r0//SUB30+rows25] += \
             vb.reshape(rows25, SUB30, W, SUB30).sum(axis=(1, 3)).astype(np.int16)
@@ -398,6 +465,9 @@ def refine_wqn_30s(start_25, land_25, probes=None, gate_25=None, coast_25=None):
         src.close()
     for t in tifs:
         os.remove(t)
+    if vb_mm is not None:
+        vb_mm.flush(); ln_mm.flush()
+        del vb_mm, ln_mm
     return vcount, lcount, probe_out
 
 
@@ -466,8 +536,10 @@ def main():
         # 16.2 floor, so the Aburra valley is only just unresolved here.
         from check_sites import COCONUT as _CO, NON_COCONUT as _NC
         probes = {n: (la, lo) for n, la, lo in list(_CO)+list(_NC)+SITES}
+        fine_prefix = "/tmp/coconut30" if "--compare-contours" in sys.argv else None
         vcount, lcount, probe30 = refine_wqn_30s(start_25, land, probes, gate,
-                                                 coast_25=coast)
+                                                 coast_25=coast,
+                                                 fine_prefix=fine_prefix)
         frac25 = np.where(lcount > 0, vcount/np.maximum(lcount, 1), 0.0)
         land = lcount > 0
         viable = frac25 >= 0.5
@@ -475,6 +547,31 @@ def main():
         print(f"  30s decision: viable 2.5-min cells {int((viable & land).sum()):,}; "
               f"partly-passing cells "
               f"{int(((frac25 > 0) & (frac25 < 1) & land).sum()):,}", flush=True)
+
+        if fine_prefix:
+            # The published 90/91 is a POINT verdict at 30 arc-sec; the line
+            # is drawn where half of a CELL's land passes. Medellin clears
+            # the first and fails the second, so compare cell sizes on the
+            # question the line actually asks, before redrawing anything.
+            from check_sites import COCONUT as _C2, NON_COCONUT as _N2
+            truth = [(n, la, lo, True) for n, la, lo in _C2] + \
+                    [(n, la, lo, False) for n, la, lo in _N2]
+            H30, W30 = H*SUB30, W*SUB30
+            print("\n  contour cell size comparison "
+                  "(line verdict = half the cell's land passes)")
+            print(f"  {'cell':>8} {'viable cells':>13} {'partly':>9} "
+                  f"{'line score':>11}  {'Medellin':>9} {'Baguio':>8}")
+            for sub, label in ((5, "2.5 min"), (2, "1 min"), (1, "30 sec")):
+                v = site_cell_verdicts(fine_prefix, sub, H30, W30,
+                                       [(n, la, lo) for n, la, lo, _ in truth])
+                good = sum(1 for n, _, _, w in truth if v[n]["in"] == w)
+                _, _, st = agg_frac(fine_prefix, sub, H30, W30, want_frac=False)
+                print(f"  {label:>8} {st['viable']:13,} {st['partly']:9,} "
+                      f"{good:7d}/{len(truth):<3d}  "
+                      f"{v['Medellin']['frac']:9.2f} {v['Baguio']['frac']:8.2f}",
+                      flush=True)
+                wrong = [n for n, _, _, w in truth if v[n]["in"] != w]
+                print(f"           misses: {sorted(wrong)}", flush=True)
 
     if cq_tavg is not None:
         print("\n  cool-wet gate inputs (coldest quarter):")
