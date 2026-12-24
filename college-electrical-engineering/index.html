@@ -6553,35 +6553,28 @@
     
   <div class="page" id="ant-page-20">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 20</div>
-  <p><strong>(4) Figures of merit</strong></p>
-  <p>1) Voltage transmission coefficient $T_v = S_{21}$</p>
-  <p>2) Power transmission coefficient $T_p = |S_{21}|^2$</p>
-  <p>3) Insertion attenuation $L = \dfrac{1}{|S_{21}|^2}$</p>
-  <p>4) Insertion phase shift $\varphi_{21} = \arg S_{21}$</p>
-  <p>5) Group delay $t_d = \dfrac{d}{d\omega}\varphi_{21}$</p>
-  <p>6) Input standing-wave ratio $\rho = \dfrac{1 + |\Gamma|}{1 - |\Gamma|} = \dfrac{1 + |S_{11}|}{1 - |S_{11}|}$</p>
-  <p><strong>(5) Network matrices</strong></p>
-  <p>Impedance matrix &mdash; series connection: $[Z] = \sum [Z_i]$, with $V_p = V_q = 0$ for the series connection to be valid.</p>
-  <p>Admittance matrix &mdash; parallel connection: $[Y] = \sum [Y_i]$, with $V_p = V_q = 0$ for the parallel connection to be valid.</p>
-  <p>Cascade (ABCD) matrix &mdash; cascade connection: $[A] = \prod [A_i]$, written in terms of $V_1, I_1, V_2, -I_2$.</p>
-  <p>Transmission (scattering-transfer) matrix &mdash; cascade connection: $[T] = \prod [T_i]$, written in terms of $a_1, b_1, a_2, b_2$.</p>
-  <p>Series-parallel (hybrid) matrix &mdash; series-parallel connection: $[H] = \sum [H_i]$.</p>
-  <p>Parallel-series matrix &mdash; parallel-series connection: $[G] = \sum [G_i]$.</p>
-  <p><strong>IV. From waveguide to transmission line</strong> (time-harmonic, uniform, source-free, lossless)</p>
-  <p><strong>1. Longitudinal&ndash;transverse relations.</strong> Split the operators as $\nabla = \nabla_T + \hat{z}\dfrac{\partial}{\partial z}$ and $\nabla^2 = \nabla_T^2 + \dfrac{\partial^2}{\partial z^2}$.</p>
-  <p>Source-free and time-harmonic, for propagation along $+\hat{z}$ (wave number $k_z$):</p>
-  <p>$$ (k^2 - k_z^2)\,\vec{H}_T = -j\omega\varepsilon\, \hat{z} \times \nabla_T E_z - j k_z \nabla_T H_z $$</p>
-  <p>$$ (k^2 - k_z^2)\,\vec{E}_T = j\omega\mu\, \hat{z} \times \nabla_T H_z - j k_z \nabla_T E_z $$</p>
-  <p>and for propagation along $-\hat{z}$ (wave number $-k_z$), every sign reverses:</p>
-  <p>$$ (k^2 - k_z^2)\,\vec{H}_T = j\omega\varepsilon\, \hat{z} \times \nabla_T E_z + j k_z \nabla_T H_z $$</p>
-  <p>$$ (k^2 - k_z^2)\,\vec{E}_T = -j\omega\mu\, \hat{z} \times \nabla_T H_z + j k_z \nabla_T E_z $$</p>
-  <p><strong>2. TE modes:</strong> $E_z = 0$.</p>
-  <p>Along $+\hat{z}$:</p>
-  <p>$$ \vec{H}_T = -\frac{j k_z}{k^2 - k_z^2}\, \nabla_T H_z $$</p>
-  <p>$$ \vec{E}_T = \frac{j\omega\mu}{k^2 - k_z^2}\, \hat{z} \times \nabla_T H_z $$</p>
-  <p>$$ \vec{E}_T = -\frac{\omega\mu}{k_z}\, \hat{z} \times \vec{H}_T = -\eta_{TE}\, \hat{z} \times \vec{H}_T, \qquad \eta_{TE} = \frac{\omega\mu}{k_z} $$</p>
-  <p>Along $-\hat{z}$ the sign reverses: $\ \vec{E}_T = \eta_{TE}\, \hat{z} \times \vec{H}_T$.</p>
-  <p>Boundary condition: $\left.\dfrac{\partial H_z}{\partial n}\right|_{\text{boundary}} = 0$.</p>
+    <p><strong>(4) The figures one quotes for a two-port.</strong></p>
+    <p>$$ \begin{aligned} \text{1) the voltage transmission coefficient:} \;\; & T_v = S_{21} \\ \text{2) the power transmission coefficient:} \;\; & T_p = |S_{21}|^{2} \\ \text{3) the insertion loss:} \;\; & L = \frac{1}{|S_{21}|^{2}} \\ \text{4) the insertion phase:} \;\; & \theta_{21} = \arg S_{21} \\ \text{5) the group delay:} \;\; & t_d = \frac{d}{d\omega}\, \theta_{21} \\ \text{6) the input standing-wave ratio:} \;\; & \rho = \frac{1 + |\Gamma|}{1 - |\Gamma|} = \frac{1 + |S_{11}|}{1 - |S_{11}|} \end{aligned} $$</p>
+
+    <p><strong>(5) Which matrix suits which way of joining networks.</strong></p>
+    <p>$$ \begin{aligned} \text{impedance matrix:} \;\; & \text{in series,} && [Z] = \sum [Z_i] \\ \text{admittance matrix:} \;\; & \text{in parallel,} && [Y] = \sum [Y_i] \\ \text{chain matrix:} \;\; & \text{in cascade,} && [A] = \prod [A_i] && (\text{in } V_1, I_1, V_2, -I_2) \\ \text{transfer matrix:} \;\; & \text{in cascade,} && [t] = \prod [t_i] && (\text{in } a_1, b_1, a_2, b_2) \\ \text{hybrid matrix:} \;\; & \text{series-parallel,} && [H] = \sum [H_i] \\ \text{inverse hybrid:} \;\; & \text{parallel-series,} && [G] = \sum [G_i] \end{aligned} $$</p>
+    <p>For the series and the parallel connections, $V_p = V_q = 0$ is what makes them a true series or a true parallel join.</p>
+    <div class="figure"><img src="images/ant_page_20_diag_1.png" class="diagram" alt="Sketches of two two-port boxes joined in series and in parallel, with the test voltages V-p and V-q marked between them" /><div class="caption">Joining two networks: above, in series; below, in parallel. $V_p$ and $V_q$ are the voltages that must vanish.</div></div>
+
+    <p><strong>IV. From the waveguide to the transmission line</strong> &mdash; time-harmonic, uniform, source-free and lossless.</p>
+    <p><strong>1. The longitudinal and the transverse.</strong> The operators split as $\nabla = \nabla_T + \nabla_z$ and $\nabla^{2} = \nabla_T^{2} + \nabla_z^{2}$.</p>
+    <p>With no sources and a time-harmonic field, travelling along $\hat{z}$, so that $\partial/\partial z = -jk_z$:</p>
+    <p>$$ \begin{aligned} \big( k^{2} - k_z^{2} \big) \vec{H}_T &= -j\omega\varepsilon\, \hat{z} \times \nabla_T E_z - j k_z \nabla_T H_z \\ \big( k^{2} - k_z^{2} \big) \vec{E}_T &= j\omega\mu\, \hat{z} \times \nabla_T H_z - j k_z \nabla_T E_z \end{aligned} $$</p>
+    <p>and travelling along $-\hat{z}$, so that $\partial/\partial z = +jk_z$:</p>
+    <p>$$ \begin{aligned} \big( k^{2} - k_z^{2} \big) \vec{H}_T &= j\omega\varepsilon\, \hat{z} \times \nabla_T E_z + j k_z \nabla_T H_z \\ \big( k^{2} - k_z^{2} \big) \vec{E}_T &= -j\omega\mu\, \hat{z} \times \nabla_T H_z + j k_z \nabla_T E_z \end{aligned} $$</p>
+
+    <p><strong>2. The TE wave:</strong> $E_z = 0$.</p>
+    <p>Travelling along $\hat{z}$:</p>
+    <p>$$ \begin{aligned} \vec{H}_T &= -\frac{j k_z}{k^{2} - k_z^{2}} \nabla_T H_z \\[4pt] \vec{E}_T &= \frac{j \omega \mu}{k^{2} - k_z^{2}}\, \hat{z} \times \nabla_T H_z \\[4pt] \vec{E}_T &= -\frac{\omega \mu}{k_z}\, \hat{z} \times \vec{H}_T \triangleq -\eta_{TE}\, \hat{z} \times \vec{H}_T \end{aligned} $$</p>
+    <p>and travelling along $-\hat{z}$ the sign turns over: $\vec{E}_T = \eta_{TE}\, \hat{z} \times \vec{H}_T$.</p>
+    <p>At the wall,</p>
+    <p>$$ \left. \frac{\partial H_z}{\partial n} \right|_{\text{boundary}} = 0 $$</p>
+    <p style="font-size:0.9rem; color:var(--text-light);">A large cross in pen is drawn across the lower half of this page, over the longitudinal&ndash;transverse relations and the TE lines; what is under it is still legible and is transcribed above.</p>
   </div>
   <hr />
 
