@@ -110,6 +110,34 @@ def main():
         for name, want, s in misses:
             print(f"  {name:16s} should be {'in ' if want else 'out'}  S={s:+.2f}")
 
+    # The line the page draws is decided on the 30 arc-second grid, which is
+    # far too large to ship, so the scores above are the 0.25 deg rule only.
+    # The authoritative verdicts come from the build and are committed with
+    # the products; report them here so the two cannot quietly disagree.
+    fine_path = os.path.join(sun, "coconut_fine_sites.json")
+    if not os.path.exists(fine_path):
+        print("\n(no coconut_fine_sites.json; run src/build_fine_coconut.py)")
+        return
+    import json
+    fine = json.load(open(fine_path))
+    fs = fine["summary"]
+    print(f"\n30 arc-second grid (what the drawn line uses)")
+    print(f"  coconut      {fs['coconut_kept']}/{fs['coconut_total']}")
+    print(f"  non-coconut  {fs['non_coconut_excluded']}/{fs['non_coconut_total']}")
+    print(f"  overall      {fs['correct']}/{fs['total']}")
+    if fs["misses"]:
+        print("\n  misses:")
+        for name in fs["misses"]:
+            d = fine["sites"][name]
+            print(f"    {name:16s} should be {'in ' if d['expected'] else 'out'} "
+                  f" S30={d.get('S30', float('nan')):+.2f}"
+                  f"  night min {d.get('wqn30', float('nan')):.1f}")
+    moved = [n for n, d in fine["sites"].items()
+             if d.get("snapped_km", 0) > 0.0]
+    if moved:
+        print(f"\n  {len(moved)} site(s) snapped to the nearest land cell: "
+              + ", ".join(f"{n} {fine['sites'][n]['snapped_km']}km" for n in sorted(moved)))
+
 
 if __name__ == "__main__":
     main()

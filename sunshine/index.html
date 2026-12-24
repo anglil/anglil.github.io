@@ -453,60 +453,51 @@
        −0.4&nbsp;°C at Brownsville against +1.6&nbsp;°C at Tampa and
        +5.3&nbsp;°C at Zhanjiang. A monthly mean cannot see an Arctic
        outbreak; the freeze layer can.</p>
-    <p><b>Score against field reports.</b> On 86 sites with explicit
-       palmtalk.org reports the rule is 83/87 — 51 of 54 coconut sites kept,
-       32 of 33 non-coconut sites excluded. The list and the scoring live in
-       <code>src/check_sites.py</code>, which recomputes the tally from the
-       shipped planes rather than quoting it, because this sentence went
-       stale once already: when the freeze floor moved from 3.5 to 1.2,
-       Tampa and Brisbane changed hands and the prose did not follow.
-       All four remaining misses are the same artifact — a 0.25° cell
-       averaging its terrain — and the elevation plane says so independently.
-       Cali sits at 1,018 m but its cell averages 1,699 m, and Medellín sits
-       at 1,495 m in the Aburrá valley against a cell mean of 1,952 m. At a
-       6.5&nbsp;°C/km lapse rate those excesses are worth 4.4 and
-       3.0&nbsp;°C of spurious cooling, against night-minimum shortfalls of
-       only 2.2&nbsp;°C each: the terrain more than accounts for both, and
-       the valley cell beside Cali passes at 17.4. Tenerife is pulled to an
-       annual mean of 17.9 by Teide, 0.1 short, while Gran Canaria,
-       Lanzarote, Fuerteventura and La&nbsp;Palma all pass. Baguio fails the
-       other way: its cell averages 1,024 m against the city's 1,540 m, so
-       the lowlands around it lend about 3.4&nbsp;°C of spurious warmth and
-       it is wrongly admitted by 2.6. The contrast with the genuinely cold
-       highlands is sharp — Bogotá's cell is only 73 m above the city and
-       Mexico City's 170 m, worth half a degree and one degree, against
-       shortfalls of 7.8 and 6.4 — so the rule is excluding those for the
-       right reason. No threshold fixes the four: admitting Medellín needs
-       the night floor at 14.0, which also lets in Dalat, Nairobi, Walvis
-       Bay and Swakopmund. It is a grid problem, not a criteria problem.
-       The source is WorldClim at 10 arc-minutes, about 18&nbsp;km, so a
-       10&nbsp;km-wide valley like the Aburrá is unresolved before the
-       0.25° step is taken; only finer data end to end would fix it. Do not
-       transfer these numbers to another dataset without recalibration.</p>
-    <p><b>The same cell size mixes land with sea.</b> A shoreline cell is
-       part water, so its reanalysis temperature is partly sea surface, and
-       on a radiative freeze night the sea is much the warmer of the two.
-       Measured against a water fraction rasterised from the 10&nbsp;m
-       coastline, a linear blend of each coastal cell's nearest pure-land
-       and pure-sea neighbours predicts its freeze minimum about twice as
-       well as treating the cell as land: r²&nbsp;0.94 on the Gulf and
-       northeast Mexican coast, 0.83 in southern Brazil, 0.79 in southeast
-       China, 0.74 in southeast Australia
-       (<code>src/check_coastal_mixing.py</code> recomputes all of this
-       from the shipped planes and coastline). The effect is real but not the
-       whole story — it saturates rather than scaling straight with water
-       fraction, so land-dominated coastal cells come out warmer than
-       mixing alone would make them, which is ordinary maritime moderation.
-       The practical consequence is that on cold-winter coasts the line runs
-       a little seaward of the true land limit: it reaches the Gulf shore
-       near 26.4°&nbsp;N and runs down the Tamaulipas shoreline, though
-       Matamoros itself, whose cell is entirely land, is excluded at
-       −1.60. This is not screened out, because the same property is what
-       lets small islands register at all — 14 of the 53 coconut sites sit
-       in cells more than half water, Yonaguni at 0.92, Key West 0.84,
-       Bermuda 0.76, Las Palmas 0.64 — against 4 of 33 non-coconut sites.
-       Removing water-dominated cells would delete the Keys, Bermuda, the
-       Canaries, Yonaguni and Hainan to tidy up a coastal fringe.</p>
+    <p><b>The line is drawn on a 30 arc-second grid.</b> The night
+       minimum is rebuilt from WorldClim at 30&nbsp;arc-seconds, about
+       1&nbsp;km, and the rule is evaluated there — roughly 933&nbsp;million
+       cells, 900 to a single 0.25° cell. The other three criteria are ERA5
+       at 0.25° native and are repeated into the fine grid rather than
+       downscaled: there is no builder for them here and no CDS access, and
+       lapse-correcting them would invent structure the source does not
+       have. So fine detail enters through the night minimum alone, which is
+       the criterion the mountain valleys bind on. The tint is the share of
+       each 0.25° cell's land that passes; the line is contoured where that
+       share crosses a half.</p>
+    <p><b>What the resolution bought.</b> Three misses were a 0.25° cell
+       averaging its terrain, and the night minimum climbs as the grid
+       tightens. Medellín sits at 1,495&nbsp;m on the floor of the Aburrá
+       valley, which is about 10&nbsp;km wide and ringed by ground above
+       2,500&nbsp;m: at 10&nbsp;arc-minutes its cell read 14.0&nbsp;°C, at
+       2.5&nbsp;arc-minutes 15.7, and at 30&nbsp;arc-seconds 16.4, clearing
+       the 16.2 floor. Cali went 14.0 → 18.1 → 18.2 the same way. Neither
+       needed a threshold moved. The alternative would have: admitting
+       Medellín by lowering the night floor to 15.7 also admits Swakopmund at
+       16.0, and no other axis separates them — Swakopmund has the larger
+       daytime rebound (27.2 against 23.2) and the higher annual mean (18.9
+       against 18.1).</p>
+    <p><b>Score against field reports.</b> On 87 sites with explicit
+       palmtalk.org reports the rule is 84/87 — 53 of 54 coconut sites kept,
+       31 of 33 non-coconut sites excluded. The fine grid cannot ship, so the
+       scoring runs where it is computed and
+       <code>coconut_fine_sites.json</code> is committed with the
+       products; <code>src/check_sites.py</code> prints that alongside the
+       0.25° tally so the two cannot quietly disagree. Neither number is
+       quoted from prose, because this sentence went stale once already: when
+       the freeze floor moved from 3.5 to 1.2, Tampa and Brisbane changed
+       hands and the text did not follow.</p>
+    <p><b>The three that remain.</b> Tenerife misses by 0.1 on the
+       <i>annual mean</i>, 17.9 against 18.0, and that criterion is ERA5 at
+       0.25° — Teide is in every one of the island's cells and no amount of
+       night-minimum detail reaches it, while Gran Canaria, Lanzarote,
+       Fuerteventura and La&nbsp;Palma all pass. Baguio and Swakopmund are
+       admitted when they should not be, by 0.40 and 0.13 — both were
+       further out before the grid tightened, and both now sit close enough
+       to the line that a tenth of a degree decides them. The contrast with
+       the genuinely cold highlands stays sharp: Bogotá misses by 7.0,
+       Mexico City by 5.3 and Nairobi by 1.6, none of which any resolution
+       will close. Do not transfer these numbers to another dataset without
+       recalibration.</p>
     <p><b>What the sliding floor fixed.</b> A flat 15&nbsp;°C coldest-month
        floor could not be right for both halves of its own margin. Shantou
        (14.7) and Taipei (14.8) carry coconut palms; Vila do Porto in the
