@@ -6150,45 +6150,30 @@
     
   <div class="page" id="ant-page-5">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 5</div>
-  <p>The note appears to be a detailed mathematical derivation related to electromagnetic fields and antenna theory. Here's the extracted text and formulas:</p>
-  <p>---</p>
-  <p>By</p>
-  <p>$$\vec{S} = \frac{1}{2} (\vec{E} \times \vec{H}^*) = \hat{r} S_r + \hat{\theta} S_\theta + \hat{\phi} S_\phi$$</p>
-  <p>We get</p>
-  <p>$$\begin{cases}
-S_r = \frac{1}{2} E_0 H_\phi^* = \frac{\eta}{8} \left(\frac{2\pi}{\lambda}\right)^2 \frac{\sin^2\theta}{r^2} \left[1 - j\left(\frac{1}{kr}\right)^3\right] \\
-S_\theta = -\frac{1}{2} E_r H_\phi^* = j\eta \left[\frac{kI r^2 \cos\theta \sin\theta}{16\pi^2 r^3}\right] \left[1 + \left(\frac{1}{kr}\right)^2\right]
-\end{cases}$$</p>
-  <p>The total radiated power</p>
-  <p>$$P = \oint \vec{S} \cdot d\vec{S} = \int_0^{2\pi} d\phi \int_0^\pi \vec{S} \cdot \hat{r} r^2 \sin\theta d\theta$$</p>
-  <p>$$= \eta \frac{\pi}{3} \left(\frac{2\pi}{\lambda}\right)^2 \left[1 - j\left(\frac{1}{kr}\right)^3\right]$$</p>
-  <p>The real part is the electric dipole radiated power</p>
-  <p>$$P_{rad} = \eta \frac{\pi}{3} \left(\frac{2\pi}{\lambda}\right)^2$$</p>
-  <p>$$= \frac{1}{2} \left[\eta \frac{2\pi}{3} \left(\frac{2\pi}{\lambda}\right)^2\right] I^2$$</p>
-  <p>$$= \frac{1}{2} \left[80\pi^2 \left(\frac{2\pi}{\lambda}\right)^2\right] I^2$$</p>
-  <p>---</p>
-  <h3>Three. Antenna Basic Parameters (1)</h3>
-  <p>1. <strong>Radiation Pattern</strong></p>
-  <p>1. <strong>Far Field Region</strong></p>
-  <p>In the far field, E, H only have θ, φ components</p>
-  <p>$$\vec{E} = \hat{\theta} E_\theta + \hat{\phi} E_\phi$$</p>
-  <p>$$\vec{H} = \frac{1}{\eta} (\hat{\phi} E_\theta - \hat{\theta} E_\phi)$$</p>
-  <p>$$\vec{S} = \frac{1}{2} (\vec{E} \times \vec{H}^*) = \frac{1}{2} \left( |E_\theta|^2 + |E_\phi|^2 \right)$$</p>
-  <p>2. <strong>Near Field Region</strong></p>
-  <p>$$E_\theta = \frac{f_0 (\cos\theta) e^{-jkr}}{r}$$</p>
-  <p>$$E_\phi = \frac{f_0 (\cos\phi) e^{-jkr}}{r}$$</p>
-  <p>$$\therefore S_r = \frac{1}{2\eta r^2} \left( |H_\theta (\cos\theta) e^{-jkr}|^2 + |H_\phi (\cos\phi) e^{-jkr}|^2 \right)$$</p>
-  <p><strong>Radiated Power Pattern</strong></p>
-  <p>$$F(\theta, \phi) = r^2 S_r = \frac{1}{2\eta} \left( |f_\theta (\cos\theta) e^{-jkr}|^2 + |f_\phi (\cos\phi) e^{-jkr}|^2 \right)$$</p>
-  <p><strong>Normalized Radiation Pattern</strong></p>
-  <p>$$F_n(\theta, \phi) = \frac{F(\theta, \phi)}{F_{max}(\theta, \phi)} = S_n / S_{max}$$</p>
-  <p>(3D Diagram, Polar Diagram)</p>
-  <p><strong>For Dipole Antenna</strong></p>
-  <p>$$F_n(\theta, \phi) = \sin^2\theta$$</p>
-  <p>$$\vec{E} \text{ field} \quad \phi = const$$</p>
-  <p>$$\vec{H} \text{ field} \quad \theta = 90^\circ$$</p>
-  <p>---</p>
-  <p>2. <strong>Wire Antenna Radiation Pattern</strong></p>
+    <p>From</p>
+    <p>$$ \vec{S} = \tfrac{1}{2} \big( \vec{E} \times \vec{H}^{*} \big) = \hat{r} S_r + \hat{\theta} S_\theta + \hat{\varphi} \cdot 0 $$</p>
+    <p>one gets</p>
+    <p>$$ \left\{ \begin{aligned} S_r &= \tfrac{1}{2} E_\theta H_\varphi^{*} = \frac{\eta}{8} \left( \frac{I l}{\lambda} \right)^{2} \frac{\sin^{2}\theta}{r^{2}} \left[ 1 - \frac{j}{(kr)^{3}} \right] \\[4pt] S_\theta &= -\tfrac{1}{2} E_r H_\varphi^{*} = j\eta\, \frac{k I^{2} l^{2} \cos\theta \sin\theta}{16 \pi^{2} r^{3}} \left[ 1 + \frac{1}{(kr)^{2}} \right] \end{aligned} \right. $$</p>
+    <p>The whole radiated power:</p>
+    <p>$$ \begin{aligned} P &= \oint \vec{S} \cdot d\vec{S} = \int_0^{2\pi} d\varphi \int_0^{\pi} \vec{S} \cdot \hat{r}\, r^{2} \sin\theta\, d\theta \\[4pt] &= \eta\, \frac{\pi}{3} \left( \frac{I l}{\lambda} \right)^{2} \left[ 1 - \frac{j}{(kr)^{3}} \right] \end{aligned} $$</p>
+    <p>and its real part is what the dipole actually radiates:</p>
+    <p>$$ \begin{aligned} P_{rad} &= \eta\, \frac{\pi}{3} \left( \frac{I l}{\lambda} \right)^{2} \\[4pt] &= \frac{1}{2} \left[ \eta\, \frac{2\pi}{3} \left( \frac{l}{\lambda} \right)^{2} \right] I^{2} \\[4pt] &= \frac{1}{2} \left[ 80 \pi^{2} \left( \frac{l}{\lambda} \right)^{2} \right] I^{2} \end{aligned} $$</p>
+
+    <p><strong>III. What is used to describe an antenna (part one).</strong></p>
+    <p><strong>1. The radiation pattern.</strong></p>
+    <p><strong>&#9312;</strong> In the far field $\vec{E}$ and $\vec{H}$ have only $\hat{\theta}$ and $\hat{\varphi}$ components.</p>
+    <p>$$ \begin{aligned} \vec{E} &= \hat{\theta} E_\theta + \hat{\varphi} E_\varphi \\ \vec{H} &= \frac{1}{\eta} \big( \hat{\varphi} E_\theta - \hat{\theta} E_\varphi \big) \\ \vec{S} &= \tfrac{1}{2} \big( \vec{E} \times \vec{H}^{*} \big) = \hat{r}\, \frac{1}{2\eta} \big( |E_\theta|^{2} + |E_\varphi|^{2} \big) \end{aligned} $$</p>
+    <p><strong>&#9313;</strong> In the far field the wave is spherical.</p>
+    <p>$$ \begin{aligned} E_\theta &= \frac{f_\theta(\theta, \varphi)}{r}\, e^{-jkr} \\ E_\varphi &= \frac{f_\varphi(\theta, \varphi)}{r}\, e^{-jkr} \end{aligned} $$</p>
+    <p>$$ \therefore\;\; S_r = \frac{1}{2\eta r^{2}} \Big( \big| f_\theta(\theta, \varphi) \big|^{2} + \big| f_\varphi(\theta, \varphi) \big|^{2} \Big) $$</p>
+    <p>The power pattern:</p>
+    <p>$$ F(\theta, \varphi) = r^{2} S_r = \frac{1}{2\eta} \Big( \big| f_\theta(\theta, \varphi) \big|^{2} + \big| f_\varphi(\theta, \varphi) \big|^{2} \Big) $$</p>
+    <p>The pattern normalised &mdash; drawn either as a solid figure or as lobes:</p>
+    <p>$$ F_n(\theta, \varphi) = \frac{F(\theta, \varphi)}{F_{max}(\theta, \varphi)} = \frac{S_r}{S_{max}} $$</p>
+    <p>For the electric dipole,</p>
+    <p>$$ F_n(\theta, \varphi) = \sin^{2}\theta \qquad \left\{ \begin{aligned} &\text{the } E \text{ plane:} && \varphi = \text{const} \\ &\text{the } H \text{ plane:} && \theta = 90^{\circ} \end{aligned} \right. $$</p>
+
+    <p><strong>2. The antenna's solid angle.</strong></p>
   </div>
   <hr />
 
