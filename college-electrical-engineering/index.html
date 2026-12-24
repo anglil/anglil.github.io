@@ -6521,68 +6521,32 @@
     
   <div class="page" id="ant-page-19">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 19</div>
-  <p>For N-terminal networks, define:</p>
-  <p>$$
-\begin{pmatrix}
-b_1 \\
-\vdots \\
-b_n
-\end{pmatrix}
-=
-\begin{pmatrix}
-s_{11} & s_{1n} \\
-\vdots & \vdots \\
-s_{n1} & s_{nn}
-\end{pmatrix}
-\begin{pmatrix}
-a_1 \\
-\vdots \\
-a_n
-\end{pmatrix}
-\quad \text{and} \quad
-\vec{b} = [s] \vec{a}
-$$</p>
-  <p>For i in the network: s_{ii} = 0
-For i in the network: r_i = 0</p>
-  <p>(1) Symmetry: s_{ij} = s_{ji}, [s] = [s]^{T}
-(2) Unitarity: [s]^{H} [s] = I</p>
-  <p>For two-terminal networks:</p>
-  <p>$$
-\begin{array}{c}
-a_1 \rightarrow \frac{u_1}{v_1} \\
-b_1 \leftarrow \frac{u_2}{v_2} \rightarrow b_2
-\end{array}
-$$</p>
-  <p>(1) Symmetry: s_{12} = s_{21}
-(2) Unitarity: |s_{12}| = |s_{21}| > |s_{11}| = |s_{22}|, |s_{11}|^2 + |s_{22}|^2 = 1; |s_{12}|^2 + |s_{21}|^2 = 1</p>
-  <p>1) From port 1 to port 2, the voltage transmission coefficient is 1:
-   |s_{11}| = |s_{22}| = 0, |s_{12}| = |s_{21}| = 1.
-2) Cannot achieve unidirectional isolation, isolation is bidirectional:
-   |s_{12}| = |s_{21}| = 0.
-3) Bidirectional isolation, complete reflection:
-   |s_{12}| = |s_{21}| = 0, |s_{11}| = |s_{22}| = 1.</p>
-  <p>(3) Symmetry: s_{11} = s_{22}, s_{12} = s_{21}.
-1) Characteristic equation:
-   \begin{pmatrix}
-   s_{11} - s_j & s_{12} \\
-   s_{12} & s_{11} - s_j
-   \end{pmatrix}
-   \begin{pmatrix}
-   u_i \\
-   u_j
-   \end{pmatrix}
-   = 0
-2) Eigenvalues:
-   s_1 = s_{11} + s_{22} \Rightarrow s_1 = \frac{s_1 + s_2}{2}
-   s_2 = s_{11} - s_{12} \Rightarrow s_2 = \frac{s_1 - s_2}{2}
-   0 = s_1 - s_2
-   s_1 = s_2</p>
-  <p>Eigenvalues:
-s_1 \Rightarrow u_1 = \frac{1}{\sqrt{2}} (1, 1)^T
-s_2 \Rightarrow u_2 = \frac{1}{\sqrt{2}} (1, -1)^T</p>
-  <p>Meaning: Using u_1 as the two-terminal network's reflection coefficient b = [s] u_1 = s_1 u_1, the reflection coefficient is s_1.
-Using u_2 as the two-terminal network's reflection coefficient b = [s] u_2 = s_2 u_2, the reflection coefficient is s_2.
-For u_1, the two components of the two-terminal network are in the same direction, corresponding to the middle reflection situation.</p>
+    <p><strong>For a network of $N$ ports</strong>, one defines</p>
+    <p>$$ \begin{pmatrix} b_1 \\ \vdots \\ b_n \end{pmatrix} = \begin{pmatrix} S_{11} & \cdots & S_{1n} \\ \vdots & \ddots & \vdots \\ S_{n1} & \cdots & S_{nn} \end{pmatrix} \begin{pmatrix} a_1 \\ \vdots \\ a_n \end{pmatrix}, \qquad \vec{b} = [S]\, \vec{a} $$</p>
+    <p>$$ \left\{ \begin{aligned} &\text{port } i \text{ matched:} && S_{ii} = 0 \\ &\text{port } i \text{ terminated in a matched load:} && \Gamma_i' = 0 \end{aligned} \right. $$</p>
+    <p><strong>(1) Reciprocal:</strong> $S_{ij} = S_{ji}$, that is $[S] = [S]^{T}$.</p>
+    <p><strong>(2) Lossless:</strong> $[S]^{H} [S] = I$.</p>
+
+    <p><strong>For a two-port network.</strong></p>
+    <div class="figure"><img src="images/ant_page_19_diag_1.png" class="diagram" alt="A two-port box with the inward and outward waves a and b, the voltages and the currents marked at each port" /><div class="caption">The two ports, with $a$ going in and $b$ coming out at each.</div></div>
+    <p><strong>(1) Reciprocal:</strong> $S_{12} = S_{21}$.</p>
+    <p><strong>(2) Reciprocal and lossless:</strong></p>
+    <p>$$ |S_{12}| = |S_{21}|, \quad |S_{11}| = |S_{22}|, \quad |S_{11}|^{2} + |S_{21}|^{2} = 1, \quad |S_{12}|^{2} + |S_{22}|^{2} = 1 $$</p>
+    <p><strong>1)</strong> If port 1 is matched then port 2 is matched too, and the voltage transmission coefficient has modulus one:</p>
+    <p>$$ |S_{11}| = |S_{22}| = 0, \qquad |S_{12}| = |S_{21}| = 1 $$</p>
+    <p><strong>2)</strong> Isolation one way only cannot be had; isolation works both ways:</p>
+    <p>$$ |S_{12}| = |S_{21}| = 0 $$</p>
+    <p><strong>3)</strong> When it isolates both ways, everything is reflected:</p>
+    <p>$$ |S_{12}| = |S_{21}| = 0, \qquad |S_{11}| = |S_{22}| = 1 $$</p>
+    <p><strong>(3) Symmetrical:</strong> $S_{11} = S_{22}$, $S_{12} = S_{21}$.</p>
+    <p><strong>1) The eigenvalue equation:</strong></p>
+    <p>$$ \begin{bmatrix} S_{11} - S_j & S_{12} \\ S_{12} & S_{11} - S_j \end{bmatrix} \begin{bmatrix} u_1^{(j)} \\ u_2^{(j)} \end{bmatrix} = 0 $$</p>
+    <p><strong>2) The eigenvalues:</strong></p>
+    <p>$$ \left\{ \begin{aligned} S_1 &= S_{11} + S_{12} \\ S_2 &= S_{11} - S_{12} \end{aligned} \right. \;\Longrightarrow\; \left\{ \begin{aligned} S_{11} &= \frac{S_1 + S_2}{2} \\ S_{12} &= \frac{S_1 - S_2}{2} \end{aligned} \right. $$</p>
+    <p><strong>3) The eigenvectors:</strong></p>
+    <p>$$ S_1 \;\Rightarrow\; u_1 = \frac{1}{\sqrt{2}} (1,\, 1)^{T}, \qquad S_2 \;\Rightarrow\; u_2 = \frac{1}{\sqrt{2}} (1,\, -1)^{T} $$</p>
+    <p><strong>What they mean.</strong> Take $u_1$ as the inward waves $a$ at the two ports: then $b = [S] u_1 = S_1 u_1$, and the reflection coefficient is $S_1$. Take $u_2$ instead: then $b = [S] u_2 = S_2 u_2$, and the reflection coefficient is $S_2$.</p>
+    <p>Since the two parts of $u_1$ are equal and in the same direction at the two ports, $u_1$ answers to an open circuit in the middle; and since the two parts of $u_2$ are equal and opposite, $u_2$ answers to a short circuit in the middle.</p>
   </div>
   <hr />
 
