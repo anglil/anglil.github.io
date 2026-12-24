@@ -6581,14 +6581,34 @@
     
   <div class="page" id="ant-page-21">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 21</div>
-  <p>The note discusses wave equations and their solutions in a medium, specifically focusing on TE and TM waves. It includes the following key points:</p>
-  <p>1. TE wave: E2 = 0. The wave equation is ∇²H2 + k²H2 = 0. The solution is H2 = H2(τ) * e^(-jkz). The boundary condition is ∂H2/∂n = 0 at the boundary. The reflection and transmission coefficients are defined as ηTE(∞) = w/k.</p>
-  <p>2. TM wave: H2 = 0. The wave equation is ∇²E2 + k²E2 = 0. The solution is E2 = E2(τ) * e^(-jkz). The boundary condition is E2 = 0 at the boundary. The reflection and transmission coefficients are defined as ηTM(∞) = k/2w.</p>
-  <p>3. TEM wave: E2 = 0, H2 = 0. The wave equation is ∇²W + k²W = 0. The solution is W = W(τ) * e^(-jkz). The boundary condition is ∂W/∂n = 0 at the boundary. The reflection and transmission coefficients are defined as ηTEM = √(w/k).</p>
-  <p>4. The wave equations for TE and TM waves are given as:
-   - TE wave: (k² - k²)H = -jwε/2 * ∇E - jk²∇H.
-   - TM wave: (k² - k²)E = jwε/2 * ∇H + jk²∇E.</p>
-  <p>5. The wave number k is defined as k = √(k² - k²). The cutoff wave number is defined as k = √(k² - k²). The cutoff frequency is defined as f = k²/c.</p>
+    <p><em>In red across the top: the operators split as $\nabla = \nabla_T + \nabla_z$ and $\nabla^{2} = \nabla_T^{2} + \nabla_z^{2}$, with $T$ for the transverse part and $z$ for the longitudinal one.</em></p>
+    <p style="font-size:0.9rem; color:var(--text-light);">A block at the top of the page is crossed out: travelling along $\hat z$, $H_z = H_z(T)\, e^{-jk_z z}$; along $-\hat z$, $H_z = H_z(T)\, e^{jk_z z}$; either way $\nabla_T^{2} H_z(T) + (k^{2} - k_z^{2}) H_z(T) = 0$. The same thing is written out again below.</p>
+
+    <p><strong>1. The TE wave:</strong> $E_z = 0$.</p>
+    <p>$$ \left\{ \begin{aligned} &\nabla^{2} H_z + k^{2} H_z = 0 \;\longrightarrow\; \nabla_T^{2} H_z(T) + \big( k^{2} - k_z^{2} \big) H_z(T) = 0, \quad H_z(z) = e^{-jk_z z} \text{ or } e^{\,jk_z z} \\ &\left. \frac{\partial H_z}{\partial n} \right|_{\text{boundary}} = 0 \end{aligned} \right. $$</p>
+    <p>which gives $H_z$ and $k_z$ for both directions of travel, and one puts $\eta_{TE}(\Omega) = \dfrac{\omega\mu}{k_z}$.</p>
+
+    <p><strong>2. The TM wave:</strong> $H_z = 0$.</p>
+    <p>$$ \left\{ \begin{aligned} &\nabla^{2} E_z + k^{2} E_z = 0 \;\longrightarrow\; \nabla_T^{2} E_z(T) + \big( k^{2} - k_z^{2} \big) E_z(T) = 0, \quad E_z(z) = e^{-jk_z z} \text{ or } e^{\,jk_z z} \\ &\big. E_z \big|_{\text{boundary}} = 0 \end{aligned} \right. $$</p>
+    <p>which gives $E_z$ and $k_z$ for both directions, and one puts $\eta_{TM}(\Omega) = \dfrac{k_z}{\omega\varepsilon}$.</p>
+
+    <p><strong>3. The TEM wave:</strong> $E_z = 0$ and $H_z = 0$. Write $\vec{W}_T \triangleq \vec{E}_T$ or $\vec{H}_T$.</p>
+    <p>$$ \left\{ \begin{aligned} &\nabla^{2} \vec{W}_T + k^{2} \vec{W}_T = 0 \;\longrightarrow\; \nabla_T^{2} \vec{W}_T(T) = 0 \;\rightarrow\; \nabla_T \cdot \vec{W}_T = \nabla_T \times \vec{W}_T = 0, \quad W_T(z) = e^{-jkz} \text{ or } e^{\,jkz} \\ &\text{there is no } \textstyle\oint \vec{E} \cdot d\vec{l} = V \end{aligned} \right. $$</p>
+    <p>&mdash; and from that, a single hollow metal guide carries no TEM wave.</p>
+    <p>Solving gives $E_x$, $E_y$, $H_x$, $H_y$ for both directions, with $\eta_{TEM} = \sqrt{\dfrac{\mu}{\varepsilon}}$ and $k_z = k$.</p>
+
+    <p><strong>4.</strong> From there being no sources, the field being time-harmonic, and $H(z)$, $E(z) = e^{-jk_z z}$ or $e^{\,jk_z z}$, the longitudinal&ndash;transverse relations follow.</p>
+    <p>Along $\hat{z}$:</p>
+    <p>$$ \left\{ \begin{aligned} \big( k^{2} - k_z^{2} \big) \vec{H}_T &= -j\omega\varepsilon\, \hat{z} \times \nabla_T E_z - j k_z \nabla_T H_z \\ \big( k^{2} - k_z^{2} \big) \vec{E}_T &= j\omega\mu\, \hat{z} \times \nabla_T H_z - j k_z \nabla_T E_z \end{aligned} \right. $$</p>
+    <p>Along $-\hat{z}$:</p>
+    <p>$$ \left\{ \begin{aligned} \big( k^{2} - k_z^{2} \big) \vec{H}_T &= j\omega\varepsilon\, \hat{z} \times \nabla_T E_z + j k_z \nabla_T H_z \\ \big( k^{2} - k_z^{2} \big) \vec{E}_T &= -j\omega\mu\, \hat{z} \times \nabla_T H_z + j k_z \nabla_T E_z \end{aligned} \right. $$</p>
+    <p>and out of these come $\vec{H}_T$ and $\vec{E}_T$ for the TE and TM waves, once $H_z$ or $E_z$ is known.</p>
+
+    <p><strong>5. The parameters.</strong></p>
+    <p><strong>(1) The guided wavenumber,</strong> $k_z \ge 0$, with $v_p = \dfrac{\omega}{k_z}$ and $v_g = \dfrac{d\omega}{dk_z}$; the guided wavelength $\lambda_g = \dfrac{2\pi}{k_z}$; and the frequency, which is unchanged.</p>
+    <p><strong>(2) The cut-off wavenumber</strong></p>
+    <p>$$ k_c \triangleq \sqrt{k^{2} - k_z^{2}}, \qquad \lambda_c = \frac{2\pi}{k_c}, \qquad f_c = \frac{k_c c}{2\pi} $$</p>
+    <p><em>In red underneath: those in (1) are the guided wave's real parameters and mean something physically; those in (2) depend on the size of the guide, and are what one uses to tell one size from another.</em></p>
   </div>
   <hr />
 
