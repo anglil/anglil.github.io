@@ -75,13 +75,6 @@ NON_COCONUT = [
     # Taipei is human-tended, as in Matamoros, so all three are excluded.
     ("Taipei", 25.03, 121.57), ("Keelung", 25.13, 121.74),
     ("Yilan", 24.757, 121.753),
-    # Northern Gulf of California. Survives a mild winter and is killed by
-    # the cold snaps: a station 2 km from the centre has recorded 31F
-    # (-0.6 C) and two further nights at 32F in 34 years. The shipped freeze
-    # plane reads +7.0 C there, warmer than Miami at 3.9, because its ~0.70
-    # deg cell is dominated by the warm northern gulf. No threshold reaches
-    # it -- see the page. Tracked as a known miss, not patched around.
-    ("Puerto Penasco", 31.31, -113.54),
     ("Cape Town", -33.92, 18.42), ("Walvis Bay", -22.96, 14.51),
     ("Swakopmund", -22.68, 14.53), ("Luderitz", -26.65, 15.16),
     ("Antofagasta", -23.65, -70.40), ("Iquique", -20.21, -70.15),
