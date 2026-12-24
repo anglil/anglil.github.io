@@ -312,7 +312,7 @@
        This is a thermal and light envelope: adequate water is
        <i>assumed</i>, whether from rainfall, groundwater or irrigation.
        One decisive line, no uncertainty band:
-       a point is viable when <i>all four</i> hold —
+       a point is viable when <i>all five</i> hold —
        rare-freeze minimum ≥&nbsp;+1.2&nbsp;°C <i>and</i>
        land-capped coldest-month mean ≥&nbsp;its floor <i>and</i>
        annual mean ≥&nbsp;17.8&nbsp;°C <i>and</i> warmest-quarter mean daily
@@ -326,8 +326,14 @@
        S&nbsp;=&nbsp;min(L1−1.2, L2cap−L2floor, L3−17.8, WQn−16.2) with
        L2floor&nbsp;=&nbsp;15&nbsp;−&nbsp;0.1·max(0,&nbsp;WQn−20) and the
        line at S&nbsp;=&nbsp;0, so the readout's margin is the tightest
-       criterion's slack in its own units. Every criterion is a temperature
-       statistic: neither water nor humidity enters, by assumption.</p>
+       criterion's slack in its own units.</p>
+    <p>The fifth is a gate rather than a floor, and it is conjunctive: a cell
+       is excluded when its coldest quarter is <i>both</i> cooler than
+       17.7&nbsp;°C <i>and</i> wetter than 135&nbsp;mm a month. Coconut bud
+       rot needs the crown to stay wet at cool temperatures, so a cold
+       quarter is survivable if it is dry and a wet one if it is warm. This
+       is leaf wetness, not soil water — irrigation is assumed throughout,
+       and the gate cannot exclude anywhere for being dry.</p>
     <p><b>Why these four, and why these numbers.</b> All four are
        non-redundant on the global grid: removing any one changes the
        classification of real cells. Measured over 1&nbsp;036&nbsp;800 cells,
@@ -476,49 +482,53 @@
        16.0, and no other axis separates them — Swakopmund has the larger
        daytime rebound (27.2 against 23.2) and the higher annual mean (18.9
        against 18.1).</p>
-    <p><b>Score against field reports.</b> On 89 sites with explicit
-       palmtalk.org reports the rule is 84/89, and every one of the 53
-       coconut sites is kept. All five misses are the other way — places
-       admitted that should not be. The standard is <i>unassisted</i>
-       survival: irrigation is assumed, as everywhere on this map, but a
-       stand that persists only because it is tended, wrapped or replanted
-       does not count. That is why Matamoros is excluded, and on the same
-       standard so are Taipei, Keelung and Yilan. The fine grid cannot ship,
-       so the scoring runs where it is computed and
-       <code>coconut_fine_sites.json</code> records what the rule did;
-       <code>src/check_sites.py</code> holds the truth and joins the two.</p>
-    <p><b>The annual-mean floor does almost nothing.</b> It stood at
-       18&nbsp;°C and the only site it excluded was Tenerife, at 17.9.
-       Every non-coconut site below 18 is independently held out by the
-       freeze minimum, the coldest month or the night minimum — Curitiba,
-       the nearest at 17.80, by a decadal cold night of −2.0&nbsp;°C. So the
-       floor was separating nothing and costing one real site; it now sits
-       at 17.8, anywhere in 17.6–17.85 scoring identically.</p>
-    <p><b>Northern Taiwan cannot be excluded, and it is worth saying why.</b>
-       Taipei, Keelung and Yilan are admitted and should not be. The
-       deciding pair is not Taipei but Yilan against Hualien, 90&nbsp;km
-       apart down the same coast: Yilan should be out and Hualien in, yet
-       Yilan is the warmer of the two on the decadal cold night
-       (+5.5 against +4.4) and on the annual mean (22.3 against 21.7), and
-       trails only on the coldest month, 16.1 against 16.2, and on the night
-       minimum, 24.4 against 24.7. Separating them on the coldest month
-       needs a floor between 16.1 and 16.2 — which would also throw out
-       Shantou at 14.7, Taitung at 15.1, Tenerife at 15.0 and Funchal at
-       15.1, every one of them a real coconut site. Sliding that floor
-       steeply enough to spare Shantou would mean trading roughly
-       7&nbsp;°C of winter tolerance for each degree of growing-season night
-       warmth, which is not a climate rule but a curve drawn through four
-       points. Winter cloud does not help either: the obvious candidate,
-       since the north-east monsoon buries northern Taiwan in winter
-       overcast, fails on its own test — Hualien is the <i>cloudiest</i>
-       site of the group at 1.6 hours of winter sun a day, against Taipei's
-       2.4. These four stay recorded as misses. Baguio, admitted by 0.40,
-       and Swakopmund by 0.13 are the other two, both marginal and both
-       further out before the grid tightened. The contrast with the
-       genuinely cold highlands stays sharp — Bogotá misses by 7.0, Mexico
-       City by 5.3 and Nairobi by 1.6 — so the rule is excluding those for
-       the right reason. Do not transfer these numbers to another dataset
-       without recalibration.</p>
+    <p><b>Score against field reports.</b> On 91 sites with explicit
+       palmtalk.org reports the rule is 89/91, and every one of the 55
+       coconut sites is kept. The standard is <i>unassisted</i> survival:
+       irrigation is assumed, as everywhere here, but a stand that persists
+       only because it is tended, wrapped or replanted does not count. That
+       is why Matamoros is excluded, and on the same standard so are Taipei,
+       Keelung and Yilan.</p>
+    <p><b>The gate that excluded northern Taiwan.</b> Taipei, Keelung and
+       Yilan resisted every temperature threshold, and the reason is worth
+       stating: they are not the coolest sites on that coast. Yilan should
+       be out and Hualien in, 90&nbsp;km apart, yet Yilan is the warmer on
+       the decadal cold night (+5.5 against +4.4) and on the annual mean
+       (22.3 against 21.7). Shantou, which belongs in, has a colder coldest
+       month than any of them at 14.7. No floor orders them correctly.
+       What does is the north-east monsoon: the three sit under winter
+       drizzle while Hualien and Taitung sit in its lee. Neither half of
+       that works alone. Winter sunshine fails on its own test — Hualien is
+       the <i>cloudiest</i> of the group at 1.6 hours a day against Taipei's
+       2.4, because its cloud is orographic while its rain is summer
+       typhoons. Winter vapour-pressure deficit alone would cut Lima at 0.68
+       kPa and Funchal at 0.77; winter rain alone would cut Medellín at 277
+       mm a month and Cali at 188, above Taipei's 178. All four are real
+       coconut sites. Together, cool <i>and</i> wet removes exactly the
+       three and nothing else, and it is not a fitted pair: every threshold
+       from 16.8–18.6&nbsp;°C with 100–175&nbsp;mm gives the same verdict on
+       all 91 sites, 286 combinations.</p>
+    <p><b>Where the land mask was wrong.</b> Saint Helena clears every
+       criterion at +3.60 and was excluded anyway, because WorldClim has no
+       land within 1,269&nbsp;km of it — at 10 arc-minutes one cell is about
+       342&nbsp;km² against the island's 122, so it fell through, and the
+       finer grids inherited the gap. WorldClim is the climate source but
+       not a land inventory. Land is now the union of its mask with one
+       flood-filled from the 10&nbsp;m coastline, which adds 76,532 cells.
+       Where only the coastline says land there is no night minimum to test,
+       so that criterion and the wet gate do not apply and the cell is
+       judged on the three reanalysis criteria.</p>
+    <p><b>Two admitted that should not be, and one to distrust.</b> Baguio
+       by 0.40 and Swakopmund by 0.13, both marginal. Separately, Rottnest
+       Island off Perth is included by <i>exactly</i> 0.00: its coldest
+       month reads 15.0 against a floor of 15.0, in a cell that is more than
+       half water, so that figure is substantially sea surface rather than
+       island climate. The wet gate does not reach it — Rottnest is cool but
+       not wet enough, around 113&nbsp;mm a month. It is the single most
+       marginal cell on the map and should be read as noise. The contrast
+       with the genuinely cold highlands stays sharp: Bogotá misses by 7.0,
+       Mexico City by 5.3 and Nairobi by 1.6. Do not transfer these numbers
+       to another dataset without recalibration.</p>
     <p><b>What the sliding floor fixed.</b> A flat 15&nbsp;°C coldest-month
        floor could not be right for both halves of its own margin. Shantou
        (14.7) and Taipei (14.8) carry coconut palms; Vila do Porto in the
@@ -2024,9 +2034,16 @@ function showTemp(lat,lon){
   const wplane=TEMP_ROWS*TEMP_COLS,wk=wi*TEMP_COLS+wj;
   const cqt=TEMP_DATA.wet[wk]/10,cqp=TEMP_DATA.wet[wplane+wk];
   const gated=land&&cqt<CRIT.cqt&&cqp>CRIT.cqp;
+  // Land for the verdict is the build's union, not WorldClim's mask alone:
+  // Saint Helena is absent from WorldClim entirely, so testing `land` here
+  // would call it not-viable while the map draws it green. A non-zero pass
+  // fraction means the cell has land that clears the rule; zero means water
+  // or land that fails, and both are not-viable.
+  const hasLand=land||TEMP_DATA.frac[wk]>0;
   let S=Math.min(l1-CRIT.l1,l2-l2f,l3-CRIT.l3,land?wqn-CRIT.wqn:99);
   if(gated)S=Math.min(S,-0.5);
-  const pass=!gated&&l1>=CRIT.l1&&l2>=l2f&&l3>=CRIT.l3&&(!land||wqn>=CRIT.wqn);
+  const pass=!gated&&hasLand&&l1>=CRIT.l1&&l2>=l2f&&l3>=CRIT.l3
+             &&(!land||wqn>=CRIT.wqn);
   const near=nearestCity(lat,lon);
   const mark=t=>tempLayer===t?'▶ ':'';
   const fruit=l3>=25?'well inside the heat-sum range':(l3>=18?'heat-sum ok':'below the heat-sum floor');

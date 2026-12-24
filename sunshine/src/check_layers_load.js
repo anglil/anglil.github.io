@@ -170,8 +170,10 @@ catch (e) { console.error('top level threw:', e.constructor.name + ':', e.messag
              // verdict, so it can drift from the line the builder drew.
              // Score the page's own rule at four sites that pin the sliding
              // coldest-month floor from both sides.
-             verdicts: [[23.35,116.68,'Shantou',1],[25.03,121.57,'Taipei',1],
-                        [36.94,-25.14,'Vila do Porto',0],[30.43,-9.60,'Agadir',0]]
+             verdicts: [[23.35,116.68,'Shantou',1],[23.98,121.60,'Hualien',1],
+                        [25.03,121.57,'Taipei',0],[25.13,121.74,'Keelung',0],
+                        [36.94,-25.14,'Vila do Porto',0],[30.43,-9.60,'Agadir',0],
+                        [-15.955,-5.718,'Saint Helena',1]]
                .map(([la,lo,nm,want]) => {
                  const k = Math.floor((90-la)/0.25)*TEMP_COLS + Math.floor((lo+180)/0.25);
                  const P = TEMP_DATA.planes, B = TEMP_DATA.bio;
@@ -179,7 +181,11 @@ catch (e) { console.error('top level threw:', e.constructor.name + ':', e.messag
                  const land=B[plane+k]>0, wqn=B[2*plane+k]/10;
                  let S=Math.min(l1-CRIT.l1, l2-l2floor(wqn,land), l3-CRIT.l3);
                  if(land) S=Math.min(S, wqn-CRIT.wqn);
-                 return { nm, want, got: (S>=0 && land) ? 1 : 0, S: Math.round(S*100)/100 };
+                 const wp=TEMP_ROWS*TEMP_COLS;
+                 const cqt=TEMP_DATA.wet[k]/10, cqp=TEMP_DATA.wet[wp+k];
+                 if(land && cqt<CRIT.cqt && cqp>CRIT.cqp) S=Math.min(S,-0.5);
+                 const hasLand = land || TEMP_DATA.frac[k] > 0;
+                 return { nm, want, got: (S>=0 && hasLand) ? 1 : 0, S: Math.round(S*100)/100 };
                }),
              layers: Object.keys(TEMP) };
   })()`, sandbox);
