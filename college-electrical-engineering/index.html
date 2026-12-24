@@ -5851,56 +5851,59 @@
     
   <div class="page" id="comm-page-53">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 53</div>
-  <p><strong>Mathematical Formulas:</strong></p>
-  <p>1) RC Integrator LF:
-$$H_{IF}(s) = \frac{1}{1+s\tau}$$
-$$\tau = RC$$
-$$H(s) = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}$$
-$$\omega_n^2 = \frac{K_p}{2}$$
-$$H_{IF}(s) = \frac{s^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}$$
-$$2\zeta\omega_n = \frac{1}{2}$$</p>
-  <p>2) RC Differentiator LF:
-$$H_{IF}(s) = \frac{1+s\tau}{1+s(\tau_1+\tau_2)}$$
-$$\tau = RC, \tau_2 = RC$$
-$$H(s) = \frac{(2\zeta-\omega_n/K_p)\omega_n s + \omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}$$
-$$\omega_n^2 = \frac{K_p}{\tau_1+\tau_2}$$
-$$H_{IF}(s) = \frac{s^2 + s\omega_n^2/K_p}{s^2 + 2\zeta\omega_n s + \omega_n^2}$$
-$$2\zeta\omega_n = \frac{1+K_p\tau_2}{\tau_1+\tau_2}$$</p>
-  <p>3) Ideal Integrator LF:
-$$H_{IF}(s) = \frac{1+s\tau}{s\tau}$$
-$$\tau = RC, \tau_2 = RC$$
-$$H(s) = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}$$
-$$\omega_n^2 = \frac{K_p}{\tau_1}$$
-$$H_{IF}(s) = \frac{s^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}$$
-$$2\zeta\omega_n = \frac{K_p\tau_2}{\tau_1}$$</p>
-  <p>4) Ideal Differentiator LF:
-$$H_{IF}(s) = 1$$
-$$H(s) = \frac{K_p}{s + K_p}$$
-$$H_{IF}(s) = \frac{s}{s + K_p}$$</p>
-  <p>5) PLL Frequency Characteristics:
-$$\varphi_{IF}(s) = \frac{\Delta\Omega}{s}$$
-$$\varphi_{IF}(s) = \frac{\Delta\Omega}{s} \cdot H(s)$$
-$$\varphi_{IF}(s) = \varphi_{IF} = 0$$</p>
-  <p>6) PLL Phase Characteristics:
-$$\varphi_{IF}(s) = \frac{\Delta\Omega}{s}$$
-$$\varphi_{IF}(s) = \frac{\Delta\Omega}{s} \cdot H(s)$$
-$$\varphi_{IF}(s) = \varphi_{IF} = 0$$</p>
-  <p>7) PLL Frequency Characteristics:
-$$\varphi_{IF}(s) = \frac{\Delta\Omega}{s}$$
-$$\varphi_{IF}(s) = \frac{\Delta\Omega}{s} \cdot H(s)$$
-$$\varphi_{IF}(s) = \varphi_{IF} = 0$$</p>
-  <p>8) PLL Phase Characteristics:
-$$\varphi_{IF}(s) = \frac{\Delta\Omega}{s}$$
-$$\varphi_{IF}(s) = \frac{\Delta\Omega}{s} \cdot H(s)$$
-$$\varphi_{IF}(s) = \varphi_{IF} = 0$$</p>
-  <p><strong>Chinese Text:</strong></p>
-  <p>(Subject: ) Math Homework Paper</p>
-  <p>(Subject: ) Stability</p>
-  <p>(Subject: ) Closed-loop Transfer Function</p>
-  <p>(Subject: ) Ideal Integrator LF</p>
-  <p>(Subject: ) Ideal Differentiator LF</p>
-  <p>(Subject: ) PLL Frequency Characteristics</p>
-  <p>(Subject: ) PLL Phase Characteristics</p>
+    <p><em>Two reminders written in red across the top of the page: the error transfer function &rarr; how well the loop tracks, for instance the phase error it settles at; the open-loop transfer function &rarr; whether the loop is stable.</em></p>
+
+    <p><strong>&#9313; The linearised model and the transfer functions.</strong></p>
+    <p><strong>1) An $RC$ integrator as the loop filter.</strong></p>
+    <p>$$ H_F(s) = \frac{1}{1 + s\tau}, \qquad \tau = RC $$</p>
+    <p>$$ H(s) = \frac{\omega_n^{2}}{s^{2} + 2\zeta \omega_n s + \omega_n^{2}}, \qquad \omega_n^{2} = \frac{K_P}{\tau} $$</p>
+    <p>$$ H_e(s) = \frac{s^{2} + 2\zeta \omega_n s}{s^{2} + 2\zeta \omega_n s + \omega_n^{2}}, \qquad 2\zeta \omega_n = \frac{1}{\tau} $$</p>
+
+    <p><strong>2) A passive proportional-plus-integral loop filter.</strong></p>
+    <p>$$ H_F(s) = \frac{1 + s\tau_2}{1 + s(\tau_1 + \tau_2)}, \qquad \tau_1 = R_1 C, \;\; \tau_2 = R_2 C $$</p>
+    <p>$$ H(s) = \frac{\left( 2\zeta - \dfrac{\omega_n}{K_P} \right) \omega_n s + \omega_n^{2}}{s^{2} + 2\zeta \omega_n s + \omega_n^{2}}, \qquad \omega_n^{2} = \frac{K_P}{\tau_1 + \tau_2} $$</p>
+    <p>$$ H_e(s) = \frac{s^{2} + s\, \omega_n^{2} / K_P}{s^{2} + 2\zeta \omega_n s + \omega_n^{2}}, \qquad 2\zeta \omega_n = \frac{1 + K_P \tau_2}{\tau_1 + \tau_2} $$</p>
+
+    <p><strong>3) An ideal integrator as the loop filter.</strong></p>
+    <p>$$ H_F(s) = \frac{1 + s\tau_2}{s\tau_1}, \qquad \tau_1 = R_1 C, \;\; \tau_2 = R_2 C $$</p>
+    <p>$$ H(s) = \frac{2\zeta \omega_n s + \omega_n^{2}}{s^{2} + 2\zeta \omega_n s + \omega_n^{2}}, \qquad \omega_n^{2} = \frac{K_P}{\tau_1} $$</p>
+    <p>$$ H_e(s) = \frac{s^{2}}{s^{2} + 2\zeta \omega_n s + \omega_n^{2}}, \qquad 2\zeta \omega_n = K_P \frac{\tau_2}{\tau_1} $$</p>
+
+    <p><strong>4) No loop filter at all.</strong></p>
+    <p>$$ H_F(s) = 1, \qquad H(s) = \frac{K_P}{s + K_P}, \qquad H_e(s) = \frac{s}{s + K_P} $$</p>
+
+    <p><strong>&#9314; How the loop tracks.</strong></p>
+    <p><strong>1) A step in phase:</strong> $\theta_i(s) = \dfrac{\Delta \theta}{s}$.</p>
+    <p>First order:</p>
+    <p>$$ \varphi_e(s) = \frac{\Delta \theta}{s}\, H_e(s), \qquad \lim_{s \to 0} s\, \varphi_e(s) = \varphi_{e\infty} = 0 $$</p>
+    <p>Second order, with the ideal integrator as the filter:</p>
+    <p>$$ \varphi_e(s) = \frac{s\, \Delta \theta}{s^{2} + 2\zeta \omega_n s + \omega_n^{2}}, \qquad \lim_{s \to 0} s\, \varphi_e(s) = \varphi_{e\infty} = 0 $$</p>
+    <p>The larger $\omega_n$, the faster it follows; and the larger $\zeta$, the faster it follows.</p>
+
+    <p><strong>2) A step in frequency:</strong> $\theta_i(s) = \dfrac{\Delta \omega}{s^{2}}$.</p>
+    <p>First order:</p>
+    <p>$$ \varphi_e(s) = \frac{\Delta \omega}{s (s + K_P)}, \qquad \varphi_{e\infty} = \frac{\Delta \omega}{K_P} $$</p>
+    <p>Second order, with the ideal integrator as the filter:</p>
+    <p>$$ \varphi_e(s) = \frac{\Delta \omega}{s^{2} + 2\zeta \omega_n s + \omega_n^{2}}, \qquad \varphi_{e\infty} = 0 $$</p>
+    <p>The larger $\omega_n$, the faster it follows; $\zeta$ between $0.707$ and $1$ holds speed and overshoot in balance.</p>
+
+    <p><strong>3) A frequency ramp:</strong> $\theta_i(s) = \dfrac{R}{s^{3}}$.</p>
+    <p>First order:</p>
+    <p>$$ \varphi_e(s) = \frac{R}{s^{2} (s + K_P)}, \qquad \varphi_{e\infty} = \infty $$</p>
+    <p>Second order, with the ideal integrator as the filter:</p>
+    <p>$$ \varphi_e(s) = \frac{R}{s \left( s^{2} + 2\zeta \omega_n s + \omega_n^{2} \right)}, \qquad \varphi_{e\infty} = \frac{R}{\omega_n^{2}} $$</p>
+    <p style="font-size:0.9rem; color:var(--text-light);">The notebook writes $\Delta \omega$ in the numerator of that last expression. With $\theta_i = R/s^3$ and $H_e = s^2 / (s^2 + 2\zeta\omega_n s + \omega_n^2)$ the numerator is $R$, which is also what the limit $R/\omega_n^2$ beside it requires.</p>
+
+    <p><strong>&#9315; The loop's frequency response.</strong></p>
+    <p>The input is an angle-modulated wave, so its phase varies as a sine.</p>
+    <p>$$ \begin{aligned} V_i &= V_{im} \sin \big[ \omega_{oo} t + \theta_{im} \sin (\Omega t + \psi_1) \big] \\ V_o &= V_{om} \cos \big[ \omega_{oo} t + \theta_{om} \sin (\Omega t + \psi_2) \mp \varphi_{e\infty} \big] \\ \theta_i &= \theta_{im} \sin (\Omega t + \psi_1) \\ \theta_o &= \theta_{om} \sin (\Omega t + \psi_2) \end{aligned} $$</p>
+    <p>$$ \frac{\theta_o(s)}{\theta_i(s)} = H(s), \qquad \varphi_{e\infty} = f^{-1} \left[ \frac{\omega_{io} - \omega_{oo}}{K_d A_v} \right] $$</p>
+    <p><strong>1) First order.</strong></p>
+    <p>$$ H(j\Omega) = \frac{1}{\sqrt{1 + \left( \dfrac{\Omega}{K_P} \right)^{2}}}\; e^{-j \arctan (\Omega / K_P)} $$</p>
+    <p><strong>2) Second order,</strong> with the ideal integrator as the filter.</p>
+    <p>$$ H(j\Omega) = \sqrt{ \frac{1 + \big( 2\zeta \Omega_N \big)^{2}}{\big( 1 - \Omega_N^{2} \big)^{2} + \big( 2\zeta \Omega_N \big)^{2}} } \; e^{\, j \left( \arctan 2\zeta \Omega_N \,-\, \arctan \frac{2\zeta \Omega_N}{1 - \Omega_N^{2}} \right)} $$</p>
+    <p>$$ \left\{ \begin{aligned} \omega_n: \;\; & \text{it stretches or shrinks the spectrum} \\ \zeta: \;\; & 0 \to 0.707 \to 1, \text{ trading overshoot against the width of the transition} \end{aligned} \right. $$</p>
+    <p>$$ \left\{ \begin{aligned} \Omega \text{ inside the band:} \;\; & \text{it follows the modulation, and what comes out is an angle-modulated wave too} \\ \Omega \text{ outside it:} \;\; & \text{it follows the carrier, and what comes out is the carrier} \rightarrow \text{a pilot tone can be picked out} \end{aligned} \right. $$</p>
   </div>
   <hr />
 
