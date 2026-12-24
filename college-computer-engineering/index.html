@@ -1796,89 +1796,153 @@
     
   <div class="page" id="c-page-41">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 41</div>
-  <p><strong>Note on String Input/Output Examples from Textbook P202-204</strong></p>
-  <p>4) String Processing Functions in `&lt;string.h>`</p>
-  <p>- **puts(char *str):** Outputs a string to the screen. Stops at '\0'.
-- **Functionality similar to `printf("%s", str)` or `putchar(str[i])` (where `i` is the index of the character in the string).**</p>
-  <p>- **gets(char *str):** Reads a string into a defined dynamic string array and returns the string address. Stops at '\n'.
-- <strong>Functionality similar to `scanf("%s", str)` or `getchar()` (reading character by character).</strong></p>
-  <p>- **strcat(char *dest, const char *src):** Concatenates.
-- <strong>The destination array must be large enough to hold the concatenated string.</strong>
-- <strong>The source string can be a string constant, e.g., `strcat(a, "abcdefg")`.</strong></p>
-  <p>- **strncpy(char *dest, const char *src, size_t n):** Copies.
-- <strong>The destination array must be large enough to hold the copied string.</strong>
-- **Initialization can only be done using assignment statements, not declarations. However, the function can be used to copy up to `n` characters from `src` to `dest`.**</p>
-  <p>- **strcmp(char *str1, const char *str2):** Compares strings.
-- <strong>Compares strings in lexicographical order (ASCII values).</strong>
-- **Returns 0 if equal, a negative value if `str1` is less than `str2`, and a positive value if `str1` is greater than `str2`.**</p>
+      <p>Worked examples of reading and printing strings: textbook pp. 202&ndash;204.</p>
+
+      <p><strong>4) The string-handling functions, which live in <code>&lt;string.h&gt;</code>.</strong></p>
+
+      <p><code><strong>puts</strong>(character array name)</code> &mdash; prints one string to the screen.</p>
+      <ul>
+        <li>It stops printing when it meets a <code>'\0'</code>.</li>
+        <li>It does what <code>printf("%s", array name)</code> does, or what $n$ <code>putchar(&hellip;)</code> calls would do &mdash; one <code>putchar</code> for each of the $n$ characters.</li>
+      </ul>
+
+      <p><code><strong>gets</strong>(character array name)</code> &mdash; reads one string into a dynamic character array already defined, and hands back the name of that array, which is its address.</p>
+      <ul>
+        <li>It stops reading when it meets a newline.</li>
+        <li>It does what <code>scanf("%s", array name)</code> does, or what a run of <code>&hellip; = getchar()</code> calls would do.</li>
+      </ul>
+
+      <p><code><strong>strcat</strong>(character array 1, character array 2 / string constant 2)</code> &mdash; joins the second on to the end of the first.</p>
+      <ul>
+        <li>The length $[n]$ of array 1 must be large enough to hold the string being joined on.</li>
+        <li>After the join the <code>'\0'</code> that closed array 1 is taken away by itself, so one byte is saved.</li>
+        <li>The second may be a string constant: <code>strcat(a, "abcfg")</code>.</li>
+      </ul>
+
+      <p><code><strong>strcpy</strong>(character array 1, character array 2 / string constant)</code> &mdash; copies.</p>
+      <ul>
+        <li>The length $[n]$ of array 1 must be large enough to hold the string being copied in.</li>
+        <li>An array can only be given its values by an initialisation where it is defined, and not by assigning to it afterwards &mdash; but this function can do that very thing.</li>
+        <li><code>strcpy(S1, S2, n)</code> copies the first $n$ characters of <code>S2</code> into <code>S1</code>.</li>
+        <li>Whatever runs over is overwritten!</li>
+      </ul>
+
+      <p><code><strong>strcmp</strong>(string 1, string 2)</code> &mdash; compares two strings.</p>
+      <ul>
+        <li>The comparison is in dictionary order, that is by ASCII code.</li>
+        <li>Equal gives 0; <code>a1[] &gt; a2[]</code> gives the ASCII difference at the first character where they differ; <code>a1[] &lt; a2[]</code> gives that same difference with a minus sign.</li>
+      </ul>
+      <p style="font-size:0.9rem; color:var(--text-light);">Two notes. The three-argument copy is really <code>strncpy(S1, S2, n)</code>; <code>strcpy</code> itself takes two arguments and copies up to the <code>'\0'</code>. And the standard only promises that <code>strcmp</code> returns a negative, zero or positive value &mdash; the exact ASCII difference is what many implementations happen to return, not what is guaranteed.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-42">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 42</div>
-  <pre><code class="language-c">strlen(string): // Measure string length.
-    // Can write string array name in parentheses (arguments), or write string constant "..."
-    // Does not include system-added '\0' and string-added '\0'.
-    // (Not enough defined length) (Leading and trailing spaces)
-</code></pre>
-  <pre><code class="language-c">strlwr(string) // Convert to lowercase
-strupr(string) // Convert to uppercase
-</code></pre>
-  <p>3. Array name as function parameter
-    - Declare and define arrays in both the calling and called functions. Array names can be different but types must match.
-    - Formal parameters and actual parameters are value binding: formal parameters -> actual parameters -> return value, actual parameters not modified.
-    - Formal parameters and actual parameters are address binding: actual parameters &lt;-> formal parameters -> return value, actual parameters and formal parameters are modified.
-    - Formal parameter definition: declare a formal parameter in the called function.
-    - Array formal parameter: allocate storage space for the array.
-    - In the called function's formal parameter: the address of the array's first element in the stack (the value of the first element in the array).</p>
-  <p>Note: 1. In the called function's formal parameters, including the formal parameters in the function prototype, the system does not allocate storage space for them (i.e., the array name is formal in form, but the actual space allocation is for the actual parameters). During the call process, the formal parameter name will be bound to the actual parameter name, i.e., the formal parameter array name stores the actual parameter's first address in the stack.
-2. The system does not allocate storage space for formal parameters in the called function. During the call process, the formal parameter name will be bound to the actual parameter name, i.e., the formal parameter array name stores the actual parameter's first address in the stack.</p>
+      <p><code><strong>strlen</strong>(string)</code> &mdash; hands back the length of the string.</p>
+      <ul>
+        <li>Inside the parentheses the actual argument may be a character array's name, or a string constant <code>"&hellip;"</code>.</li>
+        <li>The count leaves out both the <code>'\0'</code> the system puts in when the declared length is not filled, and the <code>'\0'</code> the system puts in by itself at the end of a line, in front of the space.</li>
+      </ul>
+      <table>
+        <tr><td><code><strong>strlwr</strong>(string)</code></td><td>capitals &rarr; small letters</td></tr>
+        <tr><td><code><strong>strupr</strong>(string)</code></td><td>small letters &rarr; capitals</td></tr>
+      </table>
+
+      <p><strong>3. An array's name as a formal parameter of a function.</strong></p>
+      <p>The calling function and the called function each declare and define an array of their own. The two arrays may bear different names, but their types must agree.</p>
+      <table>
+        <tr><td>formal parameter <em>variable</em> and actual argument <em>variable</em></td><td>bound by value: actual &rarr; formal &rArr; the value comes back, the actual argument unchanged</td></tr>
+        <tr><td>formal parameter <em>array</em> and actual argument <em>array</em></td><td>bound by address: actual &harr; formal &rArr; the value comes back, and the actual and formal arrays share one region</td></tr>
+      </table>
+      <ul>
+        <li><em>defining the array parameter:</em> an array variable is defined in the called function;</li>
+        <li><em>declaring the array in the caller:</em> storage space is handed out for the array;</li>
+        <li><em>the array's name in the calling function:</em> the first address of the region that array occupies &mdash; where the array's first element sits in the machine's store.</li>
+      </ul>
+      <p><em>Notes.</em></p>
+      <p>&#9312; Neither the parameter array declared in the called function nor the parameter array of the prototype declared among the caller's declarations is given any storage space by the system; the array name among the formal parameters is a form of words, and what really has storage handed to it is the actual argument's array. During the call that formal array name is bound to the actual array's name &mdash; that is, what the formal array name holds is the first address of the actual array.</p>
+      <p>&#9313; The compiling system makes no check at all on the size of an array used as a formal parameter. As said above, a call hands the formal array nothing but the first address of the actual array; so, to keep the function general, the array used as a formal parameter in the called function is given no size at all, as in <code>a[]</code>, <code>b[]</code>. But to keep a rein on how much of the array is used, another parameter $n$ &mdash; the size of the formal array &mdash; is passed to the called function as well.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-43">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 43</div>
-  <p>Example: Write a generic function to multiply two matrices using two-dimensional arrays.</p>
-  <pre><code class="language-c">matmul(a, b, c, m, n, k)
-int m, n, k, a[m][n], b[n][k], c[m][k] /* Declare integer variables and array variables */
-{
-    int i, j, t, s; /* i: 1, ..., m; j: 1, ..., k; t: 1, ..., n; s: index of matrix C */
-    for (i = 0; i &lt; m; i++)
-    {
-        for (j = 0; j &lt; k; j++)
-        {
-            s = i * k + j; c[s] = 0;
-            for (t = 0; t &lt; n; t++)
-            {
-                c[s] = c[s] + a[i][t] * b[t][j];
-            }
-        }
+      <p><strong>Example.</strong> Using two-dimensional arrays, write a general function that multiplies two matrices.</p>
+      <figure>
+        <svg viewBox="0 0 640 232" style="width:100%;max-width:640px;height:auto" role="img" aria-label="An m by n matrix a, indexed by i down and t across, times an n by k matrix b, indexed by t down and j across, gives an m by k matrix c indexed by i down and j across." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="m43h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="44" y="56" width="150" height="110"/>
+            <path d="M44 50 V44 H194 V50"/>
+            <path d="M200 56 H206 V166 H200"/>
+            <path d="M70 70 V104" marker-end="url(#m43h)"/>
+            <path d="M70 124 H114" marker-end="url(#m43h)"/>
+            <rect x="276" y="36" width="100" height="160"/>
+            <path d="M382 36 H388 V196 H382"/>
+            <path d="M276 202 V208 H376 V202"/>
+            <path d="M300 52 V92" marker-end="url(#m43h)"/>
+            <path d="M296 112 H336" marker-end="url(#m43h)"/>
+            <rect x="470" y="56" width="120" height="110"/>
+            <path d="M470 50 V44 H590 V50"/>
+            <path d="M596 56 H602 V166 H596"/>
+            <path d="M496 70 V104" marker-end="url(#m43h)"/>
+            <path d="M496 124 H536" marker-end="url(#m43h)"/>
+          </g>
+          <g font-family="inherit" font-size="14" fill="#171719">
+            <text x="10" y="120">a:</text>
+            <text x="246" y="120">b:</text>
+            <text x="438" y="120">c:</text>
+            <text x="222" y="120">&#215;</text>
+            <text x="414" y="120">=</text>
+            <text x="80" y="96">i</text>
+            <text x="86" y="140">t</text>
+            <text x="310" y="84">t</text>
+            <text x="312" y="128">j</text>
+            <text x="506" y="96">i</text>
+            <text x="510" y="140">j</text>
+            <text x="214" y="120">m</text>
+            <text x="396" y="120">n</text>
+            <text x="610" y="120">m</text>
+          </g>
+          <g font-family="inherit" font-size="14" fill="#171719" text-anchor="middle">
+            <text x="119" y="36">n</text>
+            <text x="326" y="224">k</text>
+            <text x="530" y="36">k</text>
+          </g>
+        </svg>
+      </figure>
+  <pre><code>matmul(a, b, c, m, n, k)
+  int m, n, k, a[], b[], c[];   /* the plain integer variables and the
+                                   array variables, declared */
+  { int i, j, t, s;   /* i: 1..m;  j: 1..k;  t: 1..n;
+                         s indexes the element of matrix C */
+    for (i=0; i&lt;m; i++)
+    for (j=0; j&lt;k; j++)
+    { s = i*k+j;  c[s] = 0;
+      for (t=0; t&lt;n; t++)  c[s] = c[s] + a[i*n+t] * b[t*k+j];
     }
     return;
-}
-</code></pre>
-  <p>Write another main() function to handle specific cases:</p>
-  <pre><code class="language-c">#include &lt;stdio.h&gt;
-
-main()
-{
-    int i, j, c[2][3]; /* Actual parameters c[2][3], i, j are local variables */
+  }</code></pre>
+      <p>And a <code>main()</code> to deal with a particular case:</p>
+  <pre><code>#include &lt;stdio.h&gt;
+  main()
+  { int i, j, c[2][3];   /* the actual argument c[2][3]; i and j are
+                            local variables */
     static int a[2][4] = {1, 2, 3, 4, 5, 6, 7, 8};
     static int b[4][3] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12};
-    int matmul(int a[], int b[], int c[], int m, int n, int k);
+    int matmul(int a[], int b[], int c[], int, int, int);
     matmul(a, b, c, 2, 4, 3);
-    for (i = 0; i &lt; 2; i++)
-    {
-        for (j = 0; j &lt; 3; j++)
-        {
-            printf("%5d", c[i][j]);
-        }
-        printf("\n");
-    }
-}
-</code></pre>
+    for (i=0; i&lt;2; i++)
+    { for (j=0; j&lt;3; j++) printf("%5d", c[i][j]);  printf("\n"); }
+    printf("\n");
+  }</code></pre>
+      <p style="font-size:0.9rem; color:var(--text-light);">The function takes its arrays as one-dimensional <code>a[]</code>, <code>b[]</code>, <code>c[]</code> and works out the subscripts itself &mdash; <code>a[i*n+t]</code>, <code>b[t*k+j]</code>, <code>c[i*k+j]</code> &mdash; which is just what the row-by-row storage order of a two-dimensional array amounts to. That is what lets one function serve for matrices of any shape.</p>
   </div>
   <hr />
 
