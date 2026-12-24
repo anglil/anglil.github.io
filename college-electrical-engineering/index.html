@@ -2701,24 +2701,62 @@
   
   <div class="page" id="page-88">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 88</div>
-  <p>T $\uparrow$, VBE $\downarrow$ (IB = const) (as previously discussed), (T - T0) (2~2.5 mV) = - (VBE - VBE0)</p>
-  <p>T $\uparrow$, C region Pi $\uparrow$, IcB0 $\uparrow$</p>
-  <p>T $\uparrow$, Dn $\downarrow$, base region recombination $\downarrow$, IB $\downarrow$, $\overline{\beta}$ $\uparrow$, IcB0 $\uparrow$, $\frac{1}{\beta}$ $\frac{d\overline{\beta}}{dT}$ = 0.5%~1%, $\gamma$C</p>
-  <p>Therefore, when the temperature increases, the input characteristic curve shifts left, and the output characteristic curve shifts up.</p>
-  <p>3. Limit Parameters</p>
-  <p>As previously discussed, when iB increases to a certain extent, $\beta$ will significantly decrease. The corresponding collector current at the highest $\beta$ value is Icm.</p>
-  <p>V(BR)CEO: Emitter open circuit collector reverse breakdown voltage. Usually several volts.
-V(BR)EBO: Collector open circuit emitter reverse breakdown voltage. Usually several volts.
-V(BR)CEO: Base open circuit (iB = 0) collector and emitter reverse breakdown voltage.
-V(BR)CEO > V(BR)CEO > V(BR)EBO. T $\uparrow$, V(BR)CEO $\uparrow$, V(BR)CEO $\uparrow$, V(BR)EBO $\downarrow$</p>
-  <p>Collector maximum allowable power dissipation Pcm:</p>
-  <p>$$
-Pc = Vce \cdot Ic
-$$</p>
-  <p>4. Application Examples</p>
-  <p>Amplification (properly set VBB, VEE bias to start in the amplification region. VBE, IB, IC, VCE (V0) waveforms are all composed of DC operating points and small signal components).</p>
-  <p>Switching (input low level, V0 x Vcc; input high level, working in the saturation state, V0 = VCE(sat)).</p>
-  <p>Judgment method: IB > IC / β: saturation; IB &lt; IC / β: amplification; IB = 0, VCE = VEE: cutoff.</p>
+  <p>As $T$ rises, $V_{BE}$ falls at constant $I_B$, as described above:</p>
+  <p>$$ (T - T_0)\,(2 \sim 2.5\ \text{mV}) = -\,(V_{BE} - V_{BE0}) $$</p>
+  <p>As $T$ rises, $p_C$ in the collector region rises and $I_{CBO}$ rises.</p>
+  <p>As $T$ rises, $D_n$ rises, recombination inside the base falls, $I_B$ falls, $\bar{\beta}$ rises and $I_{CEO}$ rises, with</p>
+  <p>$$ \frac{1}{\bar{\beta}}\cdot\frac{d\bar{\beta}}{dT} = (0.5\% \sim 1\%)/^\circ\text{C} $$</p>
+  <p>So when the temperature rises, the input characteristic shifts to the left and the output characteristic shifts upwards.</p>
+  <p><strong>3. The limiting parameters.</strong></p>
+  <p>As described above, once $i_C$ has grown far enough $\beta$ falls markedly; the collector current at which $\beta$ has fallen to $\tfrac{2}{3}$ of its greatest value is taken as $I_{CM}$.</p>
+  <div class="figure"><img src="images/page_88_diag_1.png" class="diagram" alt="Current amplification factor against collector current, rising to a maximum and falling away on either side" /><div class="caption">$\bar{\beta}$ against $i_C$.</div></div>
+  <ul>
+  <li>$V_{(BR)CBO}$: the reverse breakdown voltage of the collector junction with the emitter open &mdash; usually some tens of volts.</li>
+  <li>$V_{(BR)EBO}$: the reverse breakdown voltage of the emitter junction with the collector open &mdash; usually a few volts.</li>
+  <li>$V_{(BR)CEO}$: the reverse breakdown voltage between collector and emitter with the base open ($i_B = 0$).</li>
+  </ul>
+  <p>$$ V_{(BR)CBO} > V_{(BR)CEO} > V_{(BR)EBO} $$</p>
+  <p>As $T$ rises, $V_{(BR)CBO}$ and $V_{(BR)CEO}$ rise &mdash; these are avalanche breakdowns &mdash; while $V_{(BR)EBO}$ falls, that one being a Zener breakdown.</p>
+  <p><strong>The maximum permissible collector dissipation $P_{CM}$.</strong></p>
+
+  <div class="figure">
+  <svg viewBox="0 0 470 275" xmlns="http://www.w3.org/2000/svg" role="img"
+       aria-label="Safe operating area of the transistor on the collector current against collector-emitter voltage plane, bounded above by the maximum collector current, on the right by the breakdown voltage and in between by the constant-dissipation hyperbola"
+       style="max-width:100%; height:auto; color:inherit;">
+    <defs>
+      <pattern id="soahatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="0" x2="0" y2="7" stroke="currentColor" stroke-width="0.7" opacity="0.45"/>
+      </pattern>
+    </defs>
+    <path d="M75 70 L150 70 C190 128, 245 162, 330 182 L330 212 L75 212 Z" fill="url(#soahatch)" stroke="none"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <path d="M75 232 V34"/><path d="M69 44 L75 30 L81 44" fill="currentColor" stroke="none"/>
+      <path d="M45 212 H430"/><path d="M420 206 L434 212 L420 218" fill="currentColor" stroke="none"/>
+      <path d="M150 70 C190 128, 245 162, 330 182" stroke-width="2"/>
+      <path d="M75 70 H152" stroke-dasharray="6 4"/>
+      <path d="M330 182 V212" stroke-dasharray="6 4"/>
+    </g>
+    <g fill="currentColor" font-size="14" font-family="Georgia, 'Times New Roman', serif">
+      <text x="88" y="44" font-style="italic">i<tspan font-size="10" dy="3">C</tspan></text>
+      <text x="444" y="217" font-style="italic">V<tspan font-size="10" dy="3">CE</tspan></text>
+      <text x="68" y="74" text-anchor="end" font-style="italic">I<tspan font-size="10" dy="3">CM</tspan></text>
+      <text x="66" y="228" text-anchor="end">0</text>
+      <text x="330" y="236" text-anchor="middle" font-size="13" font-style="italic">V<tspan font-size="10" dy="3">(BR)CEO</tspan></text>
+      <text x="200" y="54" font-size="13">over-current</text>
+      <text x="150" y="196" font-size="13">safe operating area</text>
+      <text x="300" y="120" font-size="13">over-dissipation</text>
+      <text x="356" y="200" font-size="13">breakdown</text>
+      <text x="232" y="104" font-size="13" font-style="italic">P<tspan font-size="10" dy="3">C</tspan><tspan font-size="13" dy="-3"> = V</tspan><tspan font-size="10" dy="3">CE</tspan><tspan font-size="13" dy="-3"> &#183; i</tspan><tspan font-size="10" dy="3">C</tspan></text>
+    </g>
+  </svg>
+  <div class="caption">The safe operating area, hatched: bounded above by $I_{CM}$, on the right by $V_{(BR)CEO}$, and in between by the constant-dissipation hyperbola $P_C = V_{CE}\,i_C$. Outside it lie over-current above, over-dissipation beyond the hyperbola, and breakdown to the right.</div>
+  </div>
+
+  <p><strong>4. Examples of application.</strong></p>
+  <p><strong>Amplification.</strong> Choose $V_{BB}$ and $V_{CC}$ so that the transistor always stays in the amplifying region; the waveforms of $V_{BE}$, $i_B$, $i_C$ and $V_{CE}$ (that is $v_o$) are then each a d.c. operating point with a small-signal component on top.</p>
+  <p><strong>Switching.</strong> With a low input level, $v_o \approx V_{CC}$; with a high input level the transistor saturates and $v_o = V_{CE(sat)}$.</p>
+  <p><strong>How to tell which state it is in:</strong></p>
+  <p>$$ i_B > \frac{i_C}{\beta}: \ \text{saturated}; \qquad i_B &lt; \frac{i_C}{\beta}: \ \text{amplifying}; \qquad i_B = 0,\ V_{BE} \le V_{th}: \ \text{cut off}. $$</p>
   </div>
   <hr />
 
