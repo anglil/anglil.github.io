@@ -228,7 +228,7 @@
   <p>$$ i_1 + i_2 + i_3 = 0, \qquad u_{12} + u_{23} + u_{31} = 0 $$</p>
   <p>In the Y connection:</p>
   <p>$$ u_{12} = R_1 i_1 - R_2 i_2, \qquad u_{23} = R_2 i_2 - R_3 i_3, \qquad u_{31} = R_3 i_3 - R_1 i_1 $$</p>
-<div class="figure"><img src="images/page_6_diag_1.png" class="diagram" alt="Page 6 Diagram 1" /></div>
+<div class="figure"><img src="images/page_6_diag_1.png" class="diagram" alt="A bridge drawn flat: R1 then R2 along the upper branch, R3 then R4 along the lower, both branches between the same pair of terminals" /></div>
   </div>
   <hr />
 
@@ -2975,6 +2975,8 @@
   </div>
   <hr />
 
+  </div>
+  <div id="chapter-communication" class="chapter-container">
     <div class="chapter-header" style="margin-bottom: 2rem;">
       <h1>2. Communication Circuits</h1>
       <p style="color: var(--text-light); font-style: italic;">English translation of "Communication Circuits" notes</p>
@@ -4627,7 +4629,33 @@
     <div class="figure"><img src="images/comm_page_34_diag_5.png" class="diagram" alt="Phase-locked loop block diagram: input into a phase detector PD, then a loop filter LF, with a VCO fed back to the phase detector, and the output taken through a filter" /><div class="caption">The loop: phase detector, loop filter, VCO in the feedback path, and a filter on the output.</div></div>
 
     <p><strong>Mixing.</strong> A mixer can be made from a square-law device, from a switch, or from an analogue multiplier &mdash; and for the multiplier the conversion transconductance is half the amplifying transconductance.</p>
-    <div class="figure"><img src="images/comm_page_34_diag_4.png" class="diagram" alt="Sketches of a sine wave and a square wave with their harmonic series written beside them" /><div class="caption">The switching waveforms and their harmonic coefficients.</div></div>
+    <div class="figure">
+      <svg viewBox="24 18 470 250" xmlns="http://www.w3.org/2000/svg" role="img"
+           aria-label="The two switching waveforms used in a mixer: the unipolar one stepping between nought and one, whose harmonic coefficients run two over pi, minus two over three pi and so on, and the bipolar one stepping between minus one and one, whose coefficients are twice as large"
+           style="max-width:100%; height:auto; color:inherit;">
+        <defs>
+          <marker id="c34a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1.5 L9,5 L0,8.5 z" fill="#1a1a1a"/></marker>
+          <marker id="c34r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1.5 L9,5 L0,8.5 z" fill="#c0392b"/></marker>
+        </defs>
+        <g stroke="#1a1a1a" stroke-width="1.50" fill="none" stroke-linecap="round">
+          <path d="M96.0,104.0 L96.0,48.0 L156.0,48.0 L156.0,104.0 L216.0,104.0 L216.0,48.0 L276.0,48.0 L276.0,104.0 L336.0,104.0 L336.0,104.0" />
+          <path d="M78.0,104.0 L360.0,104.0" />
+          <path d="M96.0,228.0 L96.0,172.0 L156.0,172.0 L156.0,228.0 L216.0,228.0 L216.0,172.0 L276.0,172.0 L276.0,228.0 L336.0,228.0 L336.0,228.0" />
+          <path d="M78.0,200.0 L360.0,200.0" />
+        </g>
+        <text x="70.0" y="52.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="end" fill="#1a1a1a">1</text>
+        <text x="70.0" y="108.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="end" fill="#1a1a1a">0</text>
+        <text x="376.0" y="108.0" font-family="Georgia, serif" font-style="italic" font-size="12.5" text-anchor="start" fill="#1a1a1a">t</text>
+        <text x="216.0" y="32.0" font-family="Georgia, serif" font-size="11.5" text-anchor="middle" fill="#555">unipolar, 0 1 0 1</text>
+        <text x="402.0" y="80.0" font-family="Georgia, serif" font-size="12.5" text-anchor="start" fill="#1a1a1a">2/&#960; &#8722; 2/3&#960; + ...</text>
+        <text x="70.0" y="176.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="end" fill="#1a1a1a">1</text>
+        <text x="70.0" y="232.0" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="end" fill="#1a1a1a">&#8722;1</text>
+        <text x="376.0" y="204.0" font-family="Georgia, serif" font-style="italic" font-size="12.5" text-anchor="start" fill="#1a1a1a">t</text>
+        <text x="216.0" y="156.0" font-family="Georgia, serif" font-size="11.5" text-anchor="middle" fill="#555">bipolar, &#8722;1 1 &#8722;1 1</text>
+        <text x="402.0" y="204.0" font-family="Georgia, serif" font-size="12.5" text-anchor="start" fill="#1a1a1a">4/&#960; &#8722; 4/3&#960; + ...</text>
+      </svg>
+      <div class="caption">The switching waveforms and their harmonic coefficients.</div>
+    </div>
     <p>$$ \text{unipolar switching } 0101: \;\; \frac{2}{\pi} - \frac{2}{3\pi} + \cdots, \qquad \text{bipolar } {-}1\,1\,{-}1\,1: \;\; \frac{4}{\pi} - \frac{4}{3\pi} + \cdots $$</p>
     <p>$$ \left\{ \begin{aligned} &\text{local oscillator} \rightarrow \text{RF:} && \text{radiated by the antenna} \\ &\text{RF} \rightarrow \text{local oscillator:} && \text{frequency pulling} \\ &\text{local oscillator} \rightarrow \text{IF:} && \text{IF noise} \end{aligned} \right. $$</p>
     <p><strong>Choosing the operating point.</strong> For an amplifier, where the transconductance is largest. For a mixer, where the second derivative of the transconductance is zero, which is where the transconductance itself changes fastest. For a mixer driven by a large local-oscillator signal, where the small-signal amplification is most linear.</p>
@@ -6087,6 +6115,8 @@
   </div>
   <hr />
 
+  </div>
+  <div id="chapter-antennae" class="chapter-container">
     <div class="chapter-header" style="margin-bottom: 2rem;">
       <h1>3. Antennae</h1>
       <p style="color: var(--text-light); font-style: italic;">English translation of "Antennae" notes</p>
@@ -10181,6 +10211,8 @@
   </div>
   <hr />
 
+  </div>
+  <div id="chapter-digital" class="chapter-container">
     <div class="chapter-header" style="margin-bottom: 2rem;">
       <h1>4. Digital Electronics</h1>
       <p style="color: var(--text-light); font-style: italic;">English translation of "Digital Electronics" notes</p>
