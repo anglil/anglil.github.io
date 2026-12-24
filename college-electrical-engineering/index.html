@@ -4954,48 +4954,51 @@
     
   <div class="page" id="comm-page-40">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 40</div>
-  <p>4. Tuning Amplifier
-{Capacitive Effect: A·BW↓: Partial Insertion
-{Negative Resistance: Unstable: Source Cancellation; Neutralization Method</p>
-  <p>5. Wideband Amplifier
-{Pushing the Main Pole to the Origin
-{Adding Zero Pole to Compensate for Pole
-{Negative Feedback</p>
-  <p>6. Automatic Gain Control
-Vi -> [Variable Gain Amplifier] -> Vo
-[Control Voltage Generator] -> [Comparator] -> [LPF] -> [Peak Detection]
-Reference Voltage</p>
-  <p>Position: Receiver Front End, High Level, Main Level.
-Parameters: G (Gain) = m1 (input range > m0 (output...).
-Implementation: Differential Amplifier (Baseband), Capacitor Amplifier (High Frequency).</p>
-  <p>7. A Class Power Amplifier
-Vomax, Imax are limited by the tube breakdown characteristic, source voltage.</p>
-<div class="figure"><img src="images/comm_page_40_diag_1.png" class="diagram" alt="Page 40 Diagram 1" /></div>
-  <p>Vomax = 1/2 (Vomax - Vosat), Imax = 1/2 Imax, Ropt = 2(Voc - Vosat)
-Pomax = 1/2 (Imax * Voc)
-Pdc = Imax * Voc</p>
-  <p>8. Amplifier Noise
-1) Interference and Noise: External vs Internal
-2) Device Noise</p>
-  <p>1) Resistance Noise: Additive, Fixed Value, Fixed Frequency, Fixed Amplitude
-$$\overline{V_n^2} = \frac{2}{R} \cdot \frac{1}{T} \int_{0}^{T} V_n(t) dt$$
-$$\frac{dW_n^2}{df} = W_n(f) \approx 4kT R$$
-$$W_n(f) = |H(iw)|^2 W_n(f) \approx 4kT R |H(iw)|^2$$
-$$\overline{V_n^2} = \int_{0}^{\infty} W_n(f) df = 4kT R |H(iw)|^2 df$$
-$$V_{no, rms} = \sqrt{4kT R |H(iw)|^2 df}$$
-$$\overline{V_n^2} = \frac{1}{T} \int_{0}^{T} V_n^2(t) dt$$
-$$\frac{d\overline{V_n^2}}{df} = \frac{1}{R} W_n(f) \approx 4kT G_n = W_n(f)$$
-$$W_n(f) = |H(iw)|^2 W_n(f) \approx 4kT G_n |H(iw)|^2$$
-$$\overline{V_n^2} = \int_{0}^{\infty} W_n(f) df = 4kT G_n |H(iw)|^2 df$$
-$$V_{no, rms} = \sqrt{4kT G_n |H(iw)|^2 df}$$</p>
-  <p>2) Transistor Noise
-Resistance Noise: Wn = 4kT Rb
-Grain Noise: Wi = 2q Ic / e0
-Distribution Noise: Wi = 2q Ic (1 - (104f)2 / ω0)
-Shot Noise: Wi = K / f A</p>
-  <p>3) MOSFET Noise
-Channel Hot Noise: Wi = 4kT Igdso
-Gate-Drain Capacitance Noise: Wi = 4kT Igdso</p>
+    <p><strong>4. The tuned amplifier.</strong></p>
+    <p>$$ \left\{ \begin{aligned} &\text{the narrowband effect:} && A \cdot BW \downarrow \;-\; \text{tap the load in only partly} \\ &\text{the negative-resistance effect:} && \text{instability} \;-\; \text{use a cascode, or neutralise} \end{aligned} \right. $$</p>
+
+    <p><strong>5. The wideband amplifier.</strong></p>
+    <p>$$ \left\{ \begin{aligned} &\text{push the dominant pole away from the origin} \\ &\text{add a zero, or use a complex pole pair} \\ &\text{apply negative feedback} \end{aligned} \right. $$</p>
+
+    <p><strong>6. Automatic gain control.</strong></p>
+    <div class="figure"><svg viewBox="0 0 700 235" width="700" height="235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Automatic gain control loop: the input passes through a variable-gain amplifier to the output; the output is sensed by a level detector, low-pass filtered, compared against a reference voltage and turned into a control voltage that sets the amplifier gain"><defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#555"/></marker></defs><rect x="120" y="20" width="250" height="44" rx="3" fill="#f6f7f9" stroke="#9a9a9a" stroke-width="1.2"/><text x="245.0" y="46.2" text-anchor="middle" font-size="12" fill="#222" font-family="Georgia, 'Times New Roman', serif">variable-gain amplifier</text><text x="22" y="47" font-size="13" fill="#222" font-family="Georgia, 'Times New Roman', serif">V<tspan font-size="9" dy="3">i</tspan></text><path d="M44 42 H116" fill="none" stroke="#555" stroke-width="1.3" marker-end="url(#ah2)"/><path d="M370 42 H600" fill="none" stroke="#555" stroke-width="1.3"/><text x="612" y="47" font-size="13" fill="#222" font-family="Georgia, 'Times New Roman', serif">V<tspan font-size="9" dy="3">o</tspan></text><path d="M560 44 V140" fill="none" stroke="#555" stroke-width="1.3" marker-end="url(#ah2)"/><rect x="500" y="146" width="150" height="44" rx="3" fill="#f6f7f9" stroke="#9a9a9a" stroke-width="1.2"/><text x="575.0" y="172.2" text-anchor="middle" font-size="12" fill="#222" font-family="Georgia, 'Times New Roman', serif">level detector</text><rect x="410" y="146" width="70" height="44" rx="3" fill="#f6f7f9" stroke="#9a9a9a" stroke-width="1.2"/><text x="445.0" y="172.2" text-anchor="middle" font-size="12" fill="#222" font-family="Georgia, 'Times New Roman', serif">LP</text><rect x="280" y="146" width="110" height="44" rx="3" fill="#f6f7f9" stroke="#9a9a9a" stroke-width="1.2"/><text x="335.0" y="172.2" text-anchor="middle" font-size="12" fill="#222" font-family="Georgia, 'Times New Roman', serif">comparator</text><rect x="60" y="146" width="190" height="44" rx="3" fill="#f6f7f9" stroke="#9a9a9a" stroke-width="1.2"/><text x="155.0" y="165.35" text-anchor="middle" font-size="11" fill="#222" font-family="Georgia, 'Times New Roman', serif">control-voltage</text><text x="155.0" y="178.35" text-anchor="middle" font-size="11" fill="#222" font-family="Georgia, 'Times New Roman', serif">generator</text><path d="M498 168 H486" fill="none" stroke="#555" stroke-width="1.3" marker-end="url(#ah2)"/><path d="M408 168 H396" fill="none" stroke="#555" stroke-width="1.3" marker-end="url(#ah2)"/><path d="M278 168 H256" fill="none" stroke="#555" stroke-width="1.3" marker-end="url(#ah2)"/><path d="M155 144 V68" fill="none" stroke="#555" stroke-width="1.3" marker-end="url(#ah2)"/><path d="M335 224 V194" fill="none" stroke="#555" stroke-width="1.3" marker-end="url(#ah2)"/><text x="335" y="234" text-anchor="middle" font-size="11" fill="#555" font-family="Georgia, 'Times New Roman', serif">reference voltage</text></svg><div class="caption">The loop: the output level is detected, filtered, compared against a reference, and turned into the voltage that sets the amplifier's gain.</div></div>
+    <p><strong>Where it goes:</strong> the receiver's front end, the RF amplifier, or the main IF amplifier.</p>
+    <p><strong>Its figure of merit:</strong> $G$, the ratio by which it suppresses a change &mdash; the input dynamic range $m_i$ divided by the output range $m_o$.</p>
+    <p><strong>How it is built:</strong> from a differential amplifier working in the flat part of its non-linear region, or from an electronic attenuator with a variable resistance.</p>
+
+    <p><strong>7. The class-A power amplifier.</strong></p>
+    <p>$V_{o\max}$ and $I_{D\max}$ are limited by the device's breakdown characteristic and by the supply voltage.</p>
+    <div class="figure"><img src="images/comm_page_40_diag_2.png" class="diagram" alt="Drain current against output voltage: the device characteristic curving up to I_Dmax, with a straight load line falling from that point down to V_omax on the voltage axis, and V_o,sat and V_DC marked along it" /><div class="caption">The maximum-power load line, drawn from $I_{D\max}$ down to $V_{o\max}$.</div></div>
+    <p>$$ V_{DC} = \tfrac{1}{2}\left( V_{o\max} - V_{o,\text{sat}} \right), \qquad I_{DQ} = \tfrac{1}{2} I_{D\max}, \qquad R_{opt} = \frac{2\left( V_{DC} - V_{o,\text{sat}} \right)}{2 I_{DQ}} $$</p>
+    <p>$$ P_{o\max} = \tfrac{1}{2} I_{DQ} V_{DC}, \qquad P_{DC} = I_{DQ} V_{DC}, \qquad \eta_{\max} = 50\% $$</p>
+
+    <p><strong>8. Noise in an amplifier.</strong></p>
+    <p><strong>&#9312; Interference and noise</strong> &mdash; what comes from outside against what the circuit makes itself.</p>
+    <p><strong>&#9313; Device noise.</strong></p>
+    <p><strong>1) The thermal noise of a resistor:</strong> additive, zero mean, fixed variance, with a normally distributed amplitude.</p>
+    <p>$$ \overline{U_n^2} = \lim_{T \rightarrow \infty} \frac{1}{T} \int_{t_0}^{t_0 + T} U_n^2(t)\, dt, \qquad \frac{d \overline{U_n^2}}{df} = W_v(f) \approx 4 k T R $$</p>
+    <p>$$ W_{vo}(f) = |H(j\omega)|^2 W_v(f) \approx 4 k T R\, |H(j\omega)|^2 $$</p>
+    <p>$$ \overline{U_{no}^2} = \int_0^{\infty} W_{vo}(f)\, df = 4 k T R\, |H(0)|^2 \Delta f, \qquad U_{no,\text{rms}} = \sqrt{4 k T R\, |H(0)|^2 \Delta f} $$</p>
+    <p>and in current terms,</p>
+    <p>$$ \overline{I_n^2} = \lim_{T \rightarrow \infty} \frac{1}{T} \int_{t_0}^{t_0 + T} i_n^2(t)\, dt, \qquad \frac{d \overline{I_n^2}}{df} = \frac{1}{R^2} W_v(f) \approx 4 k T G = W_i(f) $$</p>
+    <p>$$ W_{io}(f) = |H_i(j\omega)|^2 W_i(f) \approx 4 k T G\, |H_i(j\omega)|^2 $$</p>
+    <p>$$ \overline{I_{no}^2} = \int_0^{\infty} W_{io}(f)\, df = 4 k T G\, |H_i(0)|^2 \Delta f, \qquad i_{no,\text{rms}} = \sqrt{4 k T G\, |H_i(0)|^2 \Delta f} $$</p>
+    <p>and in general</p>
+    <p>$$ \overline{U_n^2} = \int_0^{\infty} 4 k T R(f)\, df, \qquad \overline{I_n^2} = \int_0^{\infty} 4 k T G(f)\, df $$</p>
+    <p><strong>2) Noise in a BJT.</strong></p>
+    <table style="border-collapse:collapse; margin:1rem 0; font-size:0.95rem;">
+      <tr><td style="padding:0.3rem 1rem 0.3rem 0;">thermal noise of the base resistance</td><td style="padding:0.3rem 1rem;">$W_v = 4 k T\, r_{bb}$</td><td style="padding:0.3rem 0;">mid-band</td></tr>
+      <tr><td style="padding:0.3rem 1rem 0.3rem 0;">shot noise</td><td style="padding:0.3rem 1rem;">$W_i = 2 q\, I_E\,(I_{C0})$</td><td style="padding:0.3rem 0;">mid-band</td></tr>
+      <tr><td style="padding:0.3rem 1rem 0.3rem 0;">partition noise</td><td style="padding:0.3rem 1rem;">$W_i = 2 q\, I_C \left( 1 - \dfrac{|\alpha(f)|^2}{\alpha_0} \right)$</td><td style="padding:0.3rem 0;">high frequency</td></tr>
+      <tr><td style="padding:0.3rem 1rem 0.3rem 0;">$1/f$ noise</td><td style="padding:0.3rem 1rem;">$W_i = \dfrac{K}{f} \cdot \dfrac{1}{A}$</td><td style="padding:0.3rem 0;">low frequency</td></tr>
+    </table>
+    <p><strong>3) Noise in a MOSFET.</strong></p>
+    <table style="border-collapse:collapse; margin:1rem 0; font-size:0.95rem;">
+      <tr><td style="padding:0.3rem 1rem 0.3rem 0;">channel thermal noise</td><td style="padding:0.3rem 1rem;">$W_i = 4 k T\, \gamma\, g_{ds0}$</td><td style="padding:0.3rem 0;">mid-band</td></tr>
+      <tr><td style="padding:0.3rem 1rem 0.3rem 0;">gate shot noise</td><td style="padding:0.3rem 1rem;">$W_i = 2 q\, I_g$</td><td style="padding:0.3rem 0;">mid-band</td></tr>
+      <tr><td style="padding:0.3rem 1rem 0.3rem 0;">induced gate noise</td><td style="padding:0.3rem 1rem;">$W_i = 4 k T\, \delta\, g_g$</td><td style="padding:0.3rem 0;">&mdash;</td></tr>
+      <tr><td style="padding:0.3rem 1rem 0.3rem 0;">$1/f$ noise</td><td style="padding:0.3rem 1rem;">$W_v = \dfrac{K}{C_{ox} W L} \cdot \dfrac{1}{f}$</td><td style="padding:0.3rem 0;">low frequency</td></tr>
+    </table>
   </div>
   <hr />
 
