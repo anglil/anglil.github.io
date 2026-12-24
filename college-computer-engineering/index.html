@@ -1526,156 +1526,164 @@
     
   <div class="page" id="c-page-34">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 34</div>
-  <p>5. Algorithm Examples</p>
-  <p>1) Trapezoidal Method for Definite Integrals:
-$$ S = \int_{a}^{b} f(x) \, dx $$
-$$ \approx \sum_{i=0}^{n} \left[ f(x_i) + f(x_{i+1}) \right] \cdot \frac{1}{2}, \text{where } h = \frac{b-a}{n} $$
-$$ = \frac{h}{2} \left[ \sum_{i=0}^{n} f(x_i) + \sum_{i=1}^{n} f(x_i) \right] $$
-$$ = \frac{h}{2} \left[ \sum_{i=0}^{n} f(x_i) + f(a) + \sum_{i=1}^{n} f(x_i) + f(b) \right] $$
-$$ = \frac{h}{2} \left[ f(a) + f(b) \right] + h \sum_{i=1}^{n} f(x_i), \text{where } f(x_0) = f(a), f(x_n) = f(b). $$</p>
-  <p>1) Write a function that applies to any continuous function f(x) to calculate the definite integral:</p>
-  <pre><code class="language-cpp">double integ(double a, double b, int n) /* Define integ function and parameters */
-{
-    int k; /* Used to count 1~n+1 numbers and add f(x) */
-    double h, s, p, x, f(double); /* f(double) is the function being integrated */
+      <p><strong>5. Worked algorithms.</strong></p>
+      <p>&#9312; <strong>A definite integral by the trapezium rule.</strong></p>
+      <figure style="float:right; margin:0 0 0.6rem 1rem;">
+        <svg viewBox="0 0 420 250" style="width:320px;max-width:100%;height:auto" role="img" aria-label="A rising curve f(x) over the interval a to b, with the strip between x sub i and x sub i plus one marked off and its width h shown below the axis." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="t34h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#171719" stroke-width="1.4">
+            <path d="M60 206 V26" marker-end="url(#t34h)"/>
+            <path d="M30 200 H400" marker-end="url(#t34h)"/>
+            <path d="M100 150 C140 120, 180 104, 230 99 C270 95, 300 86, 325 66 C342 52, 352 42, 360 34" stroke-width="1.9"/>
+            <path d="M100 150 V200" stroke-dasharray="4 4"/>
+            <path d="M230 99 V200" stroke-dasharray="4 4"/>
+            <path d="M258 96 V200" stroke-dasharray="4 4"/>
+            <path d="M360 34 V200" stroke-dasharray="4 4"/>
+            <path d="M232 222 H256" marker-start="url(#t34h)" marker-end="url(#t34h)"/>
+          </g>
+          <g font-family="inherit" font-size="12.5" fill="#171719" text-anchor="middle">
+            <text x="50" y="22">y</text>
+            <text x="404" y="196">x</text>
+            <text x="50" y="216">0</text>
+            <text x="100" y="216">a</text>
+            <text x="224" y="216">x&#7522;</text>
+            <text x="268" y="216">x&#7522;&#8330;&#8321;</text>
+            <text x="360" y="216">b</text>
+            <text x="244" y="238">h</text>
+            <text x="368" y="26">f(x)</text>
+          </g>
+        </svg>
+      </figure>
+      <p>$$S = \int_a^b f(x)\,dx \;\approx\; \sum_{i=0}^{n-1}\bigl[f(x_i) + f(x_{i+1})\bigr]\cdot\frac{h}{2}, \qquad h = \frac{b-a}{n}$$</p>
+      <p>$$= \frac{h}{2}\left[\sum_{i=0}^{n-1} f(x_i) + \sum_{i=1}^{n} f(x_i)\right] = \frac{h}{2}\left[\sum_{i=1}^{n-1} f(x_i) + f(a) + \sum_{i=1}^{n-1} f(x_i) + f(b)\right]$$</p>
+      <p>$$= \frac{h}{2}\bigl[f(a) + f(b)\bigr] + h\sum_{i=1}^{n-1} f(x_i), \qquad f(x_0) = f(a),\; f(x_n) = f(b).$$</p>
+      <p style="clear:both;"><strong>1)</strong> First write the function that works out the integral &mdash; one that serves for any continuous $f(x)$:</p>
+  <pre><code>double integ(double a, double b, int n)   /* the integ function and its
+                                               formal parameters, defined */
+  { int k;              /* counts off the n-1 values, to add up the f(xi) */
+    double h, s, p, x, f(double);   /* f(double) is the prototype of the
+                                       function f(x) being integrated */
     h = (b-a)/n;
-    s = h * (f(a) + f(b))/2;
-    p = 0.0 /* p is double type, used to add f(x) */
-    for (k=1; k&lt;n; k++)
-    {
-        x = a + k*h; p = p + f(x); }
-        /* x is auto type variable, each time */
-        s = s + p*h;
-    return (s); /* Return the integral value */
-}
-</code></pre>
-  <p>2) Write a function to complete specific tasks:</p>
-  <pre><code class="language-cpp">#include &lt;stdio.h&gt;
-main()
-{
-    int n;
-    double a= , b= , s, tab(double, double, int);
-}
-</code></pre>
+    s = h*(f(a) + f(b))/2;
+    p = 0.0;            /* p is a double, and adds up the f(xi) */
+    for (k=1; k&lt;n; k=k+1)
+    { x = a + k*h;  p = p + f(x); }   /* x is an auto variable: each new value
+                                         covers the old one, and it lives in
+                                         the dynamic store */
+    s = s + p*h;
+    return (s);         /* hand back the value of the integral */
+  }</code></pre>
+      <p><strong>2)</strong> Then write a main function to do the particular job in hand:</p>
+  <pre><code>#include &lt;stdio.h&gt;
+  main()
+  { int n;
+    double a = ___, b = ___, s, tab(double, double, int);</code></pre>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-35">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 35</div>
-  <pre><code class="language-c">printf("input n:");
-scanf("%d", &amp;n);
-s = tab(a, b, n); /* Assign return value of tab() with arguments a, b, n to s */
-printf("s=%f\n", s);
-</code></pre>
-  <p>3) Finally, you need to write the specific function f():</p>
-  <pre><code class="language-c">#include &lt;math.h&gt;
-double f(double x)
-{
-    double y;
-    y = (x + 1) / (x - 1);
-    return y;
-}
-</code></pre>
-  <p>2) Recursive solution to the Hanoi Tower problem.
-Design function hanoi(n, x, y, z): Move the n disks from x to z using y as an auxiliary.
-int n represents the number of disks, numbered 1 to n; char x, y, z represent the rod names. Initially, x = 'X', y = 'Y', z = 'Z'.</p>
-  <p>1) When n = 1, directly move the n (=1) disk from x to z. Design move function:</p>
-  <pre><code class="language-c">void move(char x, int n, char z)
-{
-    printf("%c(%d) -&gt; %c\n", x, n, z);
-}
-</code></pre>
-  <p>2) When n > 1, the operation is as follows:</p>
-  <pre><code class="language-c">void hanoi(int n, char x, char y, char z)
-{
-    if (n == 1)
-    {
-        move(x, n, z);
-    }
-    else
-    {
-        hanoi(n - 1, x, z, y);
-        move(x, n, z);
-        hanoi(n - 1, y, x, z);
-    }
-}
-</code></pre>
-  <pre><code class="language-c"></code></pre>
+  <pre><code>  printf("input n:");
+    scanf("%d", &amp;n);
+    s = tab(a, b, n)    /* give the actual arguments a, b, n to tab() and
+                           put the value it hands back into s */
+    printf("s=%f\n", s);
+  }</code></pre>
+      <p><strong>3)</strong> And last write out the particular function $f()$ that is to be integrated:</p>
+  <pre><code>#include &lt;math.h&gt;
+  double f(double x)
+  { double y;
+    y = ____ ;
+    return (y);
+  }</code></pre>
+      <p>The blanks above are the places the user has to fill in to suit the problem in hand.</p>
+
+      <p>&#9313; <strong>The towers of Hanoi by recursion.</strong></p>
+      <p>Design a function <code>hanoi(n, x, y, z)</code>: move the discs 1 to $n$ from peg <code>x</code> to peg <code>z</code>, by way of peg <code>y</code>. Here <code>int n</code> is the number of discs, numbered 1 to $n$; <code>char x, y, z</code> are the names of the pegs, and at the outset <code>x = 'X'</code>, <code>y = 'Y'</code>, <code>z = 'Z'</code>.</p>
+      <p><strong>1)</strong> When $n = 1$ the single disc goes straight from peg <code>x</code> to peg <code>z</code>. So design a <code>move</code> function:</p>
+  <pre><code>void move(char x, int n, char z)
+  { printf("%c(%d) ----&gt; %c\n", x, n, z);
+  }</code></pre>
+      <p><strong>2)</strong> When $n &gt; 1$, proceed as follows:</p>
+      <p style="font-size:0.9rem; color:var(--text-light);">The main function calls <code>tab()</code> while the function defined on the previous page is named <code>integ()</code>; the two names are meant to be the same one.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-36">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 36</div>
-  <p>1. Move the top n-1 disks from X to Y. This is a Hanoi Tower problem: `hanoi(n-1, X, Z, Y);`
-2. At this point, X has the nth disk (the largest), Y has n-1 disks, and we need to move the nth disk from X to Z, i.e., `move(X, n, Z);`
-3. At this point, X has no disks, Y has not changed, and Z has the nth disk. We need to move the remaining n-1 disks from Y to X, solving the problem: `hanoi(n-1, Y, X, Z);`</p>
-  <p>We can see that: `hanoi(n, X, Y, Z) = hanoi(n-1, X, Z, Y) * move(X, n, Z) * hanoi(n-1, Y, X, Z).`</p>
-  <p>A n-order Hanoi can be decomposed into a move (equivalent to a 1-order Hanoi) and two n-1-order Hanoi. And a n-1-order Hanoi can be decomposed into two n-2-order Hanoi and a 1-order Hanoi. ... A n-order Hanoi can be decomposed into `2^(n-1) + (2^0 + 2^1 + ... + 2^(n-2)) = 2^n - 1` 1-order Hanoi (i.e., move).</p>
-  <p>3) First write out `move()`:</p>
-  <pre><code class="language-c">void move(char x, int n, char z) /* Move the nth disk from X to Z */;
-int n;
-char x, z;
-{
-    printf("%c(%d) -&gt; %c\n", x, n, z);
-}
-</code></pre>
-  <p>Then write out `hanoi()`:</p>
-  <pre><code class="language-c">void hanoi(n, x, y, z)
-int n;
-char x, y, z;
-{
-    void move(char, int, char); /* Call the move() function */
-    {
-        void move(char, int, char);
-        {
-            void move(char, int, char);
-        }
-    }
-}
-</code></pre>
-  <p>The function prototype of `move()` is:</p>
-  <pre><code class="language-c">void move(char, int, char);
-</code></pre>
-  <p>The function prototype of `hanoi()` is:</p>
-  <pre><code class="language-c">void hanoi(int, char, char, char);
-</code></pre>
+      <p>&#9312; Move the upper $n-1$ discs from peg <code>x</code> to peg <code>y</code>, using peg <code>z</code> to help. That is a towers-of-Hanoi problem again:</p>
+      <p style="text-align:center;"><code>hanoi(n-1, x, z, y);</code></p>
+      <p>&#9313; Now peg <code>x</code> carries disc number $n$ &mdash; the largest &mdash; and peg <code>y</code> carries the other $n-1$. Disc $n$ has to go from <code>x</code> to <code>z</code>:</p>
+      <p style="text-align:center;"><code>move(x, n, z);</code></p>
+      <p>&#9314; Now peg <code>x</code> is empty, peg <code>y</code> is as it was, and peg <code>z</code> carries disc $n$. The $n-1$ discs on <code>y</code> have to go to <code>z</code>, using <code>x</code> to help, and the problem is solved:</p>
+      <p style="text-align:center;"><code>hanoi(n-1, y, x, z);</code></p>
+      <p><em>So</em></p>
+      <p style="text-align:center;"><code>hanoi(n, x, y, z)</code> = <code>hanoi(n-1, x, z, y)</code> &middot; <code>move(x, n, z)</code> &middot; <code>hanoi(n-1, y, x, z)</code>.</p>
+      <p>One Hanoi of order $n$ breaks into one <code>move</code> &mdash; a Hanoi of order 1 &mdash; and two Hanois of order $n-1$; each Hanoi of order $n-1$ breaks in turn into two of order $n-2$ and one of order 1, and so on. So a Hanoi of order $n$ breaks into</p>
+      <p>$$2^{n-1} + \bigl(2^{0} + 2^{1} + \cdots + 2^{n-2}\bigr) = 2^{n} - 1$$</p>
+      <p>Hanois of order 1 &mdash; that is, <code>move</code>s.</p>
+
+      <p><strong>3)</strong> First write <code>move()</code>:</p>
+  <pre><code>void move(x, n, z)      /* move "disc number n" from peg x to peg z */
+  int n;
+  char x, z;
+  { printf("%c(%d) ----&gt; %c\n", x, n, z);
+  }</code></pre>
+      <p><strong>4)</strong> Then write <code>hanoi()</code>:</p>
+  <pre><code>void hanoi(n, x, y, z)
+  int n;
+  char x, y, z;
+  { void move(char, int, char);   /* the prototype of the called
+                                     function move(), declared */</code></pre>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-37">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 37</div>
-  <pre><code class="language-c">if (n==1) move(x, n, z);
-else
-{
-    hanoi(n-1, x, z, y); /* Not solving the problem, just reducing the problem size */
-    move(x, n, z);        /* Reducing (from n to n-1), but the problem nature remains. Until n==1, the problem can be solved */
-    hanoi(n-1, y, x, z);  /* Nature remains, until n==1, the problem can be solved */
-}
-</code></pre>
-  <p>5. Rewrite the function `main()`. Provide initial data to solve specific problems.</p>
-  <pre><code class="language-c">#include &lt;stdio.h&gt;
+  <pre><code>  if (n == 1) move(x, n, z);
+    else
+    { hanoi(n-1, x, z, y);   /* this does not solve the problem; it only makes
+                                the problem smaller -- of order n-1 instead of
+                                order n -- while leaving its nature unchanged.
+                                Only when n == 1 is the problem settled */
+      move(x, n, z);
+      hanoi(n-1, y, x, z);
+    }
+  }                          /* nothing to return */</code></pre>
 
-main()
-{
-    int n;
-    char x='X', y='Y', z='Z';
-    void hanoi(int, char, char, char);
-    printf("input n=");
-    scanf("%d", &amp;n);
-    hanoi(n, x, y, z);
-}
-</code></pre>
-  <p>- <strong>Data Types</strong>
-  - <strong>Non-derived types</strong>: void type, integer type, floating-point type.
-  - <strong>Derived types</strong>: functions, arrays, pointers, structures, unions, enumerations.
-- <strong>Storage Types</strong>
-  - <strong>Automatic</strong>: auto or none
-  - <strong>Register</strong>: register
-  - <strong>Static (file scope)</strong>: static</p>
-  <pre><code class="language-c"></code></pre>
+      <p><strong>5)</strong> Write the main function, which supplies the opening data and so settles the particular problem:</p>
+  <pre><code>#include &lt;stdio.h&gt;
+  main()
+  { int n;                                  -+
+    char x='X', y='Y', z='Z';                |  the declarations
+    void hanoi(int, char, char, char);      -+
+    printf("input n=");                     -+
+    scanf("%d", &amp;n);                         |  the statements
+    hanoi(n, x, y, z);                      -+
+  }</code></pre>
+
+      <p><strong>&#9650; Data types.</strong></p>
+      <table>
+        <tr><td>non-derived types</td><td><code>void</code>, integer, floating-point</td></tr>
+        <tr><td>derived types</td><td>function, array, pointer, structure, union, enumeration</td></tr>
+      </table>
+
+      <p><strong>&#9650; Storage classes.</strong></p>
+      <table>
+        <tr><th>class</th><th>scope</th><th>lifetime</th><th>linkage</th><th>keyword</th></tr>
+        <tr><td><code>auto</code></td><td>block</td><td>automatic</td><td>internal</td><td><code>auto</code> or none</td></tr>
+        <tr><td><code>register</code></td><td>block</td><td>automatic</td><td>internal</td><td><code>register</code></td></tr>
+        <tr><td><code>static</code> (block scope)</td><td>block</td><td>static</td><td>internal</td><td><code>static</code></td></tr>
+        <tr><td><code>static</code> (file scope)</td><td>file</td><td>static</td><td>internal</td><td><code>static</code></td></tr>
+        <tr><td><code>extern</code></td><td>file</td><td>static</td><td>external</td><td><code>extern</code></td></tr>
+      </table>
   </div>
   <hr />
 
