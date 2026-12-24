@@ -42,7 +42,9 @@ COCONUT = [
     ("Brasilia", -15.79, -47.88), ("Florianopolis", -27.60, -48.55),
     ("Laguna SC", -28.48, -48.78),
     ("Funchal", 32.65, -16.91), ("Las Palmas", 28.12, -15.43), ("Lanzarote", 28.96, -13.55),
-    ("Tenerife", 28.47, -16.25), ("Bermuda", 32.31, -64.78),
+    # -16.25 sits exactly on a cell edge, where the verdict flips on
+    # rounding convention alone; use the real coordinate.
+    ("Tenerife", 28.4682, -16.2546), ("Bermuda", 32.31, -64.78),
     ("Lagos", 6.52, 3.38), ("Luanda", -8.84, 13.23), ("Namibe", -15.19, 12.15),
     ("Durban", -29.86, 31.02), ("Toliara", -23.35, 43.67),
     ("Darwin", -12.46, 130.84), ("Cairns", -16.92, 145.77),

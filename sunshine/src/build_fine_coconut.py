@@ -189,6 +189,36 @@ def main():
         print(f"  {nm:14s} {wqn[r, c]:8.1f} {S[r, c]:+8.2f}   "
               f"{'IN' if viable[r, c] and land[r, c] else 'out'}", flush=True)
 
+    # Score the full check list here and commit the result. The fine WQn is
+    # far too large to ship, so this is the only place the fine rule can be
+    # scored; check_sites.py reads this file rather than re-deriving a
+    # verdict the shipped planes can no longer reproduce.
+    from check_sites import COCONUT, NON_COCONUT
+    scored, misses = {}, []
+    for want, group in ((True, COCONUT), (False, NON_COCONUT)):
+        for nm, la, lo in group:
+            r = int((90.0-la)*FINE); c = int((lo+180.0)*FINE)
+            got = bool(viable[r, c] and land[r, c])
+            scored[nm] = {"lat": la, "lon": lo, "expected": want, "got": got,
+                          "wqn": round(float(wqn[r, c]), 1),
+                          "S": round(float(S[r, c]), 2)}
+            if got != want:
+                misses.append(nm)
+    n_co = sum(1 for n, _, _ in COCONUT if scored[n]["got"])
+    n_nc = sum(1 for n, _, _ in NON_COCONUT if not scored[n]["got"])
+    total = len(COCONUT)+len(NON_COCONUT)
+    summary = {"grid": f"{FINE} per degree", "coconut_kept": n_co,
+               "coconut_total": len(COCONUT), "non_coconut_excluded": n_nc,
+               "non_coconut_total": len(NON_COCONUT),
+               "correct": n_co+n_nc, "total": total, "misses": sorted(misses)}
+    outs = os.path.join(SUNSHINE, "coconut_fine_sites.json")
+    if not selftest:
+        with open(outs, "w") as f:
+            json.dump({"summary": summary, "sites": scored}, f, indent=1, sort_keys=True)
+    print(f"\n  fine-grid score {n_co+n_nc}/{total} "
+          f"(coconut {n_co}/{len(COCONUT)}, non-coconut {n_nc}/{len(NON_COCONUT)})")
+    print(f"  misses: {sorted(misses)}", flush=True)
+
     # fraction of each 0.25 deg cell's land that passes; over water, the
     # cell is uniform because ERA5 is constant across it and wqn does not
     # apply, so this is 0 or 100 there.
