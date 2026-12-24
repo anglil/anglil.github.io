@@ -4647,7 +4647,7 @@
     <p>$$ \text{inductive: } R_S = \frac{R_P}{1 + Q^2}, \quad L_S = \frac{L_P}{1 + Q^2}, \quad Q = \frac{\omega L_S}{R_S} = \frac{R_P}{\omega L_P} $$</p>
     <p>$$ \text{capacitive: } R_S = \frac{R_P}{1 + Q^2}, \quad C_S = \left(1 + Q^{-2}\right) C_P, \quad Q = \frac{1}{\omega C_S R_S} = \omega C_P R_P $$</p>
     <p><strong>Tapping.</strong></p>
-    <p>$$ \text{capacitive tap: } R_L' \approx \left( \frac{C_1 + C_2}{C_1} \right)^{2} R_L, \qquad \text{inductive tap: } R_L' \approx \left( \frac{L_1 + L_2}{L_1} \right)^{2} R_L $$</p>
+    <p>$$ \text{capacitive tap: } R_L' \approx \left( \frac{C_1 + C_2}{C_1} \right)^{2} R_L, \qquad \text{inductive tap: } R_L' \approx \left( \frac{L_1 + L_2}{L_2} \right)^{2} R_L $$</p>
     <p>with $C_2$, respectively $L_2$, in parallel with $R_L$.</p>
 
     <p><strong>The classes of power amplifier.</strong></p>
@@ -4815,52 +4815,42 @@
     
   <div class="page" id="comm-page-37">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 37</div>
-  <p>2. Study the two points of resonance to consider maximum power matching and load connection methods.</p>
-  <p>1) Series resonant circuit.
-a. Transformer connection.
-$$ R_L' = (\frac{N_1}{N_2})^2 R_L $$
-b. Capacitor tuning.
-$$ R_L' \approx (\frac{C_1 + C_2}{C_1})^2 R_L \quad (C_2 \leq R_L) $$
-c. Inductor tuning.
-$$ R_L' \approx (\frac{L_1 + L_2}{L_2})^2 R_L \quad (L_2 \leq R_L) $$</p>
-  <p>Example of L-type matching network.
-$$ R_S (\frac{R_L}{R_S})^2 C = R_L $$
-$$ C' = (1 + Q^2) C $$
-$$ R_L' = R_L (1 + Q^2) = R_S $$
-$$ \omega_0 = \frac{1}{\sqrt{L C'}} $$
-$$ \Rightarrow L = \frac{R_S}{\omega_0} \frac{\sqrt{R_L}}{R_S - 1} \quad C = \frac{1}{\omega_0 R_S} \sqrt{\frac{R_L}{R_S} - 1} $$</p>
-  <p>2) Parallel resonant circuit.
-$$ R_S = \frac{R_L}{1 + Q^2} $$
-$$ L_S = \frac{L_P}{1 + Q^2} $$
-$$ Q_S = \frac{\omega L_S}{R_S} = \frac{R_S}{\omega L_P} $$
-$$ Q_S = \frac{1}{\omega C_S R_S} = C_S R_S R_P $$</p>
-  <p>$$ \omega \omega_0 = \sqrt{\frac{1}{R_S}} \cdot \sqrt{1 - \frac{1}{Q^2}} $$</p>
-  <p>$$ H(s) = 2 \sqrt{\frac{R_S}{R_L}} \frac{V_0}{V_S} = A_0 \frac{\frac{1}{Q} (\frac{L}{R_S})}{(\frac{L}{R_S})^2 + \frac{1}{Q} (\frac{L}{R_S}) + 1} $$
-$$ H(j\omega) = A_0 \frac{1}{\sqrt{1 + Q^2} (\frac{L}{R_S} - \frac{L}{R_L})^2} e^{-j \omega \gamma Q (\frac{L}{R_S} - \frac{L}{R_L})} $$</p>
-  <p>$$ Q = \frac{1}{2 \sqrt{L C}} = \frac{1}{R_S + R_L} \sqrt{\frac{C}{L}} \quad \omega_0 = \frac{1}{\sqrt{L C}} $$
-$$ BW_{2dB} = f_2 - f_1 = \frac{f_0}{Q} = \frac{\sqrt{f_1 f_2}}{Q} $$
-$$ T_g = -\frac{d \theta}{d \omega} \bigg|_{\omega = \omega_0} = \frac{2 \pi Q}{\omega_0} $$</p>
-  <p>3) Other forms of matching networks.
-a) Quarter-wavelength transmission line impedance matching transformer.
-$$ Z_{in} = Z_0 \frac{Z_0 + j Z_0 \tan \beta l}{Z_0 + j Z_0 \tan \beta l} $$
-$$ l = \frac{\lambda}{4} \quad \text{when} \quad Z_{in} = Z_0^2 + j Z_0 \tan \beta l $$</p>
+    <p><strong>&#9313; Maximum power transfer seen as a question of resonance.</strong></p>
+    <p><strong>1) The series resonant circuit.</strong></p>
+    <div class="figure"><img src="images/comm_page_37_diag_1.png" class="diagram" alt="Series resonant circuit: source V_s, source resistance R_S, inductor L and capacitor C in series, with the load R_L at the far end" /><div class="caption">Source, $L$ and $C$ in series with the load.</div></div>
+    <p>$$ H(s) = 2 \sqrt{\frac{R_S}{R_L}}\,\frac{V_o}{V_s} = A_0\, \frac{\dfrac{1}{Q}\left(\dfrac{s}{\omega_0}\right)}{\left(\dfrac{s}{\omega_0}\right)^2 + \dfrac{1}{Q}\left(\dfrac{s}{\omega_0}\right) + 1} $$</p>
+    <p>$$ H(j\omega) = A_0\, \frac{1}{\sqrt{1 + Q^2 \left( \dfrac{\omega}{\omega_0} - \dfrac{\omega_0}{\omega} \right)^2}}\; e^{\,-j \arctan Q\left( \frac{\omega}{\omega_0} - \frac{\omega_0}{\omega} \right)} $$</p>
+    <p>$$ Q = \frac{1}{R}\sqrt{\frac{L}{C}} = \frac{1}{R_S + R_L}\sqrt{\frac{L}{C}}, \qquad \omega_0 = \frac{1}{\sqrt{LC}} $$</p>
+    <p style="font-size:0.9rem; color:var(--text-light);">The notebook writes this as $Q = R\sqrt{C/L} = (R_S + R_L)\sqrt{C/L}$, which is its reciprocal. The form above is the one the transfer function just given requires: at resonance the series circuit's $Q$ rises as $R$ falls.</p>
+    <p>$$ BW_{3\,\text{dB}} = f_2 - f_1 = \frac{f_0}{Q} = \frac{\sqrt{f_1 f_2}}{Q}, \qquad \tau_g = -\left.\frac{d\varphi}{d\omega}\right|_{\omega = \omega_0} = \frac{2Q}{\omega_0} $$</p>
 
-  <div class="figure"><img src="images/comm_page_37_diag_1.png" class="diagram" alt="Page 37 Fallback Diagram" /></div>
+    <p><strong>2) The parallel resonant circuit.</strong></p>
+    <div class="figure"><img src="images/comm_page_37_diag_2.png" class="diagram" alt="Parallel resonant circuit: source with source resistance R_S feeding an inductor and capacitor in parallel with the load R_L" /><div class="caption">The same elements in parallel across the load.</div></div>
+    <p>$$ H(s) = 2 \sqrt{\frac{R_S}{R_L}}\,\frac{V_o}{V_s} = 2 \sqrt{\frac{G_S}{G_L}}\,\frac{V_o}{V_s} = A_0\, \frac{\dfrac{1}{Q}\left(\dfrac{s}{\omega_0}\right)}{\left(\dfrac{s}{\omega_0}\right)^2 + \dfrac{1}{Q}\left(\dfrac{s}{\omega_0}\right) + 1} $$</p>
+    <p>In the ordinary case $L$ carries a series loss resistance $R_S$, which is what sets its $Q_L$, so the series-to-parallel conversion is used:</p>
+    <div class="figure"><img src="images/comm_page_37_diag_3.png" class="diagram" alt="Two equivalences: an inductor with a series resistance shown equal to a parallel resistance beside a parallel inductor, and a capacitor with a series resistance shown equal to a parallel resistance beside a parallel capacitor" /><div class="caption">Series and parallel forms of a lossy inductor and a lossy capacitor.</div></div>
+    <p>$$ R_S = \frac{R_P}{1 + Q_L^2}, \qquad L_S = \frac{L_P}{1 + Q_L^{-2}}, \qquad Q_L = \frac{\omega L_S}{R_S} = \frac{R_P}{\omega L_P} $$</p>
+    <p>$$ R_S = \frac{R_P}{1 + Q_C^2}, \qquad C_S = \left( 1 + Q_C^{-2} \right) C_P, \qquad Q_C = \frac{1}{\omega C_S R_S} = \omega C_P R_P $$</p>
+    <p>which gives</p>
+    <p>$$ \omega_0 = \frac{1}{\sqrt{LC}}\,\sqrt{1 - \frac{1}{Q_L^2}} $$</p>
 
+    <p><strong>How the load is tapped in.</strong></p>
+    <p>$$ \text{a. through a transformer: } R_L' = \left( \frac{N_1}{N_2} \right)^{2} R_L $$</p>
+    <p>$$ \text{b. capacitive tap: } R_L' \approx \left( \frac{C_1 + C_2}{C_1} \right)^{2} R_L \qquad (C_2 \text{ in parallel with } R_L) $$</p>
+    <p>$$ \text{c. inductive tap: } R_L' \approx \left( \frac{L_1 + L_2}{L_2} \right)^{2} R_L \qquad (L_2 \text{ in parallel with } R_L) $$</p>
 
-  <div class="figure"><img src="images/comm_page_37_diag_2.png" class="diagram" alt="Page 37 Fallback Diagram" /></div>
+    <p><strong>Example: the L-section.</strong></p>
+    <div class="figure"><img src="images/comm_page_37_diag_4.png" class="diagram" alt="L network with the source resistance smaller than the load: a series inductor L from the source and a shunt capacitor C across the load R_L" /><div class="caption">When $R_S < R_L$: series $L$, shunt $C$.</div></div>
+    <p>$$ C' = \left( 1 + Q^{-2} \right) C, \qquad R_L' = \frac{R_L}{1 + Q^2} = R_S, \qquad \omega_0 = \frac{1}{\sqrt{L C'}} $$</p>
+    <p>$$ \Longrightarrow\; L = \frac{R_S}{\omega_0}\sqrt{\frac{R_L}{R_S} - 1}, \qquad C = \frac{1}{\omega_0 R_L}\sqrt{\frac{R_L}{R_S} - 1} $$</p>
+    <div class="figure"><img src="images/comm_page_37_diag_5.png" class="diagram" alt="L network with the source resistance larger than the load: a shunt capacitor C at the source side and a series inductor L into the load R_L" /><div class="caption">When $R_S > R_L$: shunt $C$, series $L$.</div></div>
+    <p>$$ L' = L\left( 1 + Q^{-2} \right), \qquad R_L' = R_L\left( 1 + Q^2 \right), \qquad \omega_0 = \frac{1}{\sqrt{L' C}} $$</p>
+    <p>$$ \Longrightarrow\; L = \frac{R_L}{\omega_0}\sqrt{\frac{R_S}{R_L} - 1}, \qquad C = \frac{1}{\omega_0 R_S}\sqrt{\frac{R_S}{R_L} - 1} $$</p>
 
-
-  <div class="figure"><img src="images/comm_page_37_diag_3.png" class="diagram" alt="Page 37 Fallback Diagram" /></div>
-
-
-  <div class="figure"><img src="images/comm_page_37_diag_4.png" class="diagram" alt="Page 37 Fallback Diagram" /></div>
-
-
-  <div class="figure"><img src="images/comm_page_37_diag_5.png" class="diagram" alt="Page 37 Fallback Diagram" /></div>
-
-
-  <div class="figure"><img src="images/comm_page_37_diag_6.png" class="diagram" alt="Page 37 Fallback Diagram" /></div>
+    <p><strong>&#9314; Other kinds of matching network.</strong></p>
+    <p><strong>1) The quarter-wave transmission-line transformer.</strong> Its input impedance is</p>
+    <p>$$ Z_i(l) = Z_0\, \frac{Z_L + j Z_0 \tan \beta l}{Z_0 + j Z_L \tan \beta l} $$</p>
+    <p>and at $l = \lambda/4$ this becomes $Z_i(l) = Z_0^2 / Z_L$, so that $Z_0 = \sqrt{R_S R_L}$.</p>
 
   </div>
   <hr />
