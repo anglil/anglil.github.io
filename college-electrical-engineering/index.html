@@ -6497,29 +6497,24 @@
     
   <div class="page" id="ant-page-18">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 18</div>
-  <h3>Time Domain Operational Rules: (Time as variable, ω as constant).</h3>
-  <h3># Voltage:
-$$ V = V_0 \cos(\omega t) = Re(V_0 e^{j\omega t}) \quad , \quad \tilde{V} = V_0 e^{j\omega t} $$
-$$ I = I_0 \cos(\omega t) = Re(I_0 e^{j\omega t}) \quad , \quad \tilde{I} = I_0 e^{j\omega t} $$</h3>
-  <h3># Capacitance:
-$$ \frac{dV(t)}{dt} = C \frac{dI(t)}{dt} $$
-$$ I(t) = C \frac{dV(t)}{dt} = j\omega C \cdot Re(V_0 e^{j\omega t}) $$
-$$ = j\omega C \cdot V_0 e^{j\omega t} $$
-$$ \tilde{I}(t) = j\omega C \cdot V_0 e^{j\omega t} = j\omega C \cdot \tilde{V} $$
-$$ V(t) = L \frac{dI(t)}{dt} $$
-$$ \tilde{V}(t) = j\omega L \cdot \tilde{I} $$</h3>
-  <h3># Inductance:
-$$ V(t) = R I(t) $$
-$$ \tilde{V}(t) = R \tilde{I}(t) $$</h3>
-  <p>$$ e^{j\omega t} \text{ factor is linearly invariant, so } \tilde{V}(x, t), \tilde{I}(x, t) \text{ can be directly substituted into } V(x, t), I(x, t). $$</p>
-  <p>The above rules are the rules of "fields", similar to the rules of "circuits". Substitute directly into V(x, t), I(x, t).</p>
-  <h3>Microwave Network Research Method.</h3>
-  <p>To define the voltage and current of a single-mode waveguide mode on the reference surface of the waveguide and the mode current. Under the following rules: only consider propagation in one direction + or -.</p>
-  <p>(1) $$ V(x), \text{ and } E_T, \text{ and } I_T \text{ and } H_T $$</p>
-  <p>(2) $$ P = V(x) \cdot I(x) $$</p>
-  <p>(3) $$ Z_C = \frac{V(x)}{I(x)} $$</p>
-  <p>Entering the network: inward wave $$ a = V_+ / \sqrt{Z_C} $$, outward wave $$ a' = a e^{j\alpha}, b = b e^{j\beta} $$</p>
-  <p>Leaving the network: outward wave $$ b = V_- / \sqrt{Z_C} $$, inward wave $$ b' = b e^{j\beta}, a' = a e^{j\alpha} $$</p>
+    <p><strong>II. How things go under a time-harmonic field</strong> &mdash; in the time domain $t$ is the variable and $\omega$ a constant.</p>
+    <p>$$ \begin{aligned} V &= V_0 \cos \omega t = \operatorname{Re}\big( V_0 e^{j\omega t} \big), && \tilde{V} \triangleq V_0 e^{j\omega t} \\ I &= I_0 \cos \omega t = \operatorname{Re}\big( I_0 e^{j\omega t} \big), && \tilde{I} \triangleq I_0 e^{j\omega t} \end{aligned} $$</p>
+    <p><strong>A capacitance:</strong></p>
+    <p>$$ \begin{aligned} I(t) &= C\, \frac{du(t)}{dt} = C \operatorname{Re}\big( j\omega V_0 e^{j\omega t} \big) = \operatorname{Re}\big( j\omega C \cdot V_0 e^{j\omega t} \big) \\[4pt] \tilde{I}(t) &= j\omega C\, V_0 e^{j\omega t} = j\omega C \cdot \tilde{V} && \text{(1)} \end{aligned} $$</p>
+    <p><strong>An inductance:</strong></p>
+    <p>$$ \begin{aligned} V(t) &= L\, \frac{dI(t)}{dt} = \operatorname{Re}\big( j\omega L\, I_0 e^{j\omega t} \big) \\[4pt] \tilde{V}(t) &= j\omega L \cdot \tilde{I} && \text{(2)} \end{aligned} $$</p>
+    <p><strong>A resistance:</strong></p>
+    <p>$$ V(t) = R\, I(t), \qquad \tilde{V}(t) = R\, \tilde{I}(t) \qquad \text{(3)} $$</p>
+    <p>Because the factor $e^{j\omega t}$ passes unchanged through any linear operation, $\tilde{V}(x,t)$ and $\tilde{I}(x,t)$ may be written straight away as $V(x)$ and $I(x)$; and because of (1), (2) and (3) the capacitance, the inductance and the resistance can be brought into the equations as impedances.</p>
+    <p>All of that is the law of the <em>circuit</em>. The law of the <em>field</em> runs the same way: $\vec{E}(x,t)$ and $\vec{H}(x,t)$ are written straight away as $\vec{E}(x)$ and $\vec{H}(x)$.</p>
+
+    <p><strong>III. How a microwave network is studied.</strong></p>
+    <p>To define, on a reference plane of a uniform waveguide carrying one mode along $z$, a mode voltage and a mode current, the following are laid down &mdash; only one direction of travel being considered, $\hat{z}$ or $-\hat{z}$:</p>
+    <p><strong>(1)</strong> $V(z) \propto E_T$ and $I(z) \propto H_T$.</p>
+    <p><strong>(2)</strong> $\tilde{P} = V(z) \cdot I^{*}(z)$.</p>
+    <p><strong>(3)</strong> $Z_c = \dfrac{V(z)}{I(z)}$.</p>
+    <p>$$ \begin{aligned} \text{going into the network:} \;\; & \text{the inward wave } a = \frac{V_{+}}{\sqrt{Z_c}} \\ \text{leaving the network:} \;\; & \text{the outward wave } b = \frac{V_{-}}{\sqrt{Z_c}} \end{aligned} $$</p>
+    <p>$$ \begin{aligned} \text{moving the plane towards the network:} \;\; & a' = a\, e^{-j\theta}, \quad b' = b\, e^{\,j\theta} \\ \text{moving it away:} \;\; & b' = b\, e^{-j\theta}, \quad a' = a\, e^{\,j\theta} \end{aligned} $$</p>
   </div>
   <hr />
 
