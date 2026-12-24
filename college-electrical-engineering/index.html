@@ -6732,33 +6732,27 @@
     
   <div class="page" id="ant-page-25">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 25</div>
-  <p>3. Point Source (Z = 2.0 e^(jπx))</p>
-  <p>Near Field: S is complex, no radiation, no field.
-Far Field: S is real, radiated field, spherical wave.</p>
-  <p>Hφ ≈ $$\frac{2\phi}{4\pi} e^{-jk\phi} \frac{jk}{r} \sin\theta \approx E_0 / \eta$$
-E0 ≈ $$\frac{2\phi}{4\pi} e^{-jk\phi} j\frac{4\pi}{k} \sin\theta$$
-S_r = $$\frac{1}{2} (E_0 \times H_\phi^*) \cdot \hat{r} = \frac{\eta}{8} \left(\frac{2\phi}{\lambda}\right)^2 \frac{\sin^2\theta}{r^2}$$
-P_r = $$\phi_s S_r ds = 40\pi^2 \left(\frac{2\phi}{\lambda}\right)^2$$
-R_r = $$2P_r / Z^2 = 80\pi^2 \left(\frac{\lambda}{\phi}\right)^2$$</p>
-  <p>f_n(θ) = sinθ, F_n(θ) = sin^2θ
-f_n(θ) = 1/2 => |θ2 - θ1| = 90°: half-power angle.
-D(θ,φ) = $$\frac{S_r}{P_r / 4\pi r^2} = \frac{3}{2} \sin^2\theta$$ θ = π/2 1.5 = 1.76 dB.</p>
-  <p>4. Wire Antenna</p>
-  <p>Far Field:
-α = j $$\frac{Id^3}{4\pi r} e^{-jk\phi} \frac{1}{r} \sin\theta = dE_0 / \eta$$
-dE0 = $$\frac{Id^3}{4\pi r} e^{-jk\phi} j\frac{4\pi}{k} \sin\theta$$</p>
-  <p>① Symmetric Wire:
-$$\begin{cases} I(x) = 2.0 \sin k(\frac{l}{2} - z) & 0 \leq z \leq \frac{l}{2} \\ I(x') = I_0 \sin k(\frac{l}{2} + z) & -\frac{l}{2} \leq z' \leq 0 \end{cases}$$
-R ≈ r
-Hφ = j $$\frac{2\phi}{2\pi r} \cdot \frac{\cos(\frac{k\phi}{2} \cos\theta) - \cos\frac{k\phi}{2}}{\sin\theta} = E_0 / \eta$$
-E0 = j $$\frac{2\phi}{2\pi r} \cdot \frac{\cos(\frac{k\phi}{2} \cos\theta) - \cos\frac{k\phi}{2}}{\sin\theta}$$
-S_r ≈ $$\eta \frac{2\phi^2}{8\pi^2 r^2} \left[\frac{\cos(\frac{k\phi}{2} \cos\theta) - \cos\frac{k\phi}{2}}{\sin\theta}\right]^2$$</p>
-  <p>l = λ/2: P_r = 36.54 Z^2
-R_r = 73 Ω = Zin.
-f_n(θ) = $$\frac{\cos(\frac{\pi}{2} \cos\theta)}{\sin\theta}$$, F_n(θ) = $$\frac{f_n(0)}{(1 - \cos\frac{\pi}{2})^2}$$
-f_n(θ) = 1/2 => |θ2 - θ1| = 78°: half-power angle.
-D(θ,φ) = $$\frac{80}{\pi^2}$$ 1.64 = 2.15 dB.</p>
-  <p>l = λ: R_r = 200 Ω, f = λ/2: P_r = 106 Ω.</p>
+    <p><strong>3. The point antenna,</strong> with $I = I_0 e^{j\omega t}$.</p>
+    <p>Near in, $\vec{S}$ is imaginary: the field stores energy and radiates nothing. Far out, $\vec{S}$ is real: the field radiates, and the wave is spherical.</p>
+    <p>$$ \begin{aligned} H_\varphi &\approx \frac{I_0 l}{4\pi}\, e^{-jkr}\, \frac{jk}{r} \sin\theta = \frac{E_\theta}{\eta} \\[4pt] E_\theta &\approx \frac{I_0 l}{4\pi}\, e^{-jkr}\, \frac{j\omega\mu}{r} \sin\theta \\[4pt] S_r &= \tfrac{1}{2} \big( \vec{E}_\theta \times \vec{H}_\varphi^{*} \big) \cdot \hat{r} = \frac{\eta}{8} \left( \frac{I_0 l}{\lambda} \right)^{2} \frac{\sin^{2}\theta}{r^{2}} \\[4pt] P_r &= \oint_s S_r\, ds = 40 \pi^{2} \left( \frac{I_0 l}{\lambda} \right)^{2} \\[4pt] R_r &= \frac{2 P_r}{I_0^{2}} = 80 \pi^{2} \left( \frac{l}{\lambda} \right)^{2} \end{aligned} $$</p>
+    <p>$$ f_n(\theta) = \sin\theta, \qquad F_n(\theta) = \sin^{2}\theta $$</p>
+    <p>$$ f_n(\theta) \triangleq \frac{1}{\sqrt{2}} \;\Rightarrow\; |\theta_2 - \theta_1| = 90^{\circ} \quad \text{(the half-power beamwidth)} $$</p>
+    <p>$$ D(\theta, \varphi) = \frac{S_r}{P_r / 4\pi r^{2}} = \tfrac{3}{2} \sin^{2}\theta \;\overset{\theta = \pi/2}{=\!=\!=}\; 1.5 = 1.76\ \text{dB} $$</p>
+    <div class="figure"><img src="images/ant_page_25_diag_1.png" class="diagram" alt="A figure-of-eight pattern in the plane holding the axis" /><div class="caption">The $E$ plane, at $\varphi = $ const: a figure of eight.</div></div>
+    <div class="figure"><img src="images/ant_page_25_diag_2.png" class="diagram" alt="A circular pattern in the plane across the axis" /><div class="caption">The $H$ plane: a circle.</div></div>
+
+    <p><strong>4. The wire antenna.</strong></p>
+    <p>Far out,</p>
+    <p>$$ \begin{aligned} dH_\varphi &= j\, \frac{I\, dz'}{4\pi}\, e^{-jkr}\, \frac{k}{r} \sin\theta = \frac{dE_\theta}{\eta} \\[4pt] dE_\theta &= \frac{I\, dz'}{4\pi}\, e^{-jkr}\, j\, \frac{\omega\mu}{r} \sin\theta \end{aligned} $$</p>
+    <p><strong>&#9312; The symmetric dipole.</strong></p>
+    <div class="figure"><img src="images/ant_page_25_diag_3.png" class="diagram" alt="A short current element on the z axis with the field point P reached at an angle, and the axes x and y" /><div class="caption">The element of current on the axis, and the far point $P$.</div></div>
+    <p>$$ \left\{ \begin{aligned} I(z') &= I_0 \sin k\!\left( \tfrac{l}{2} - z' \right), && 0 \le z' \le \tfrac{l}{2} \\ I(z') &= I_0 \sin k\!\left( \tfrac{l}{2} + z' \right), && -\tfrac{l}{2} \le z' \le 0 \end{aligned} \right. \qquad \left\{ \begin{aligned} &\text{for the amplitude, } R \approx r \\ &\text{for the phase, } R \approx r - z' \cos\theta \end{aligned} \right. $$</p>
+    <p>$$ \begin{aligned} H_\varphi &= j\, \frac{I_0 e^{-jkr}}{2\pi r} \cdot \frac{\cos\!\left( \frac{kl}{2} \cos\theta \right) - \cos \frac{kl}{2}}{\sin\theta} = \frac{E_\theta}{\eta} \\[4pt] E_\theta &= j\eta\, \frac{I_0 e^{-jkr}}{2\pi r} \cdot \frac{\cos\!\left( \frac{kl}{2} \cos\theta \right) - \cos \frac{kl}{2}}{\sin\theta} \\[4pt] S_r &\propto \eta\, \frac{I_0^{2}}{8\pi^{2} r^{2}} \left[ \frac{\cos\!\left( \frac{kl}{2} \cos\theta \right) - \cos \frac{kl}{2}}{\sin\theta} \right]^{2} \end{aligned} $$</p>
+    <p><strong>For $l = \dfrac{\lambda}{2}$:</strong></p>
+    <p>$$ \begin{aligned} P_r &= 36.54\, I_0^{2} \\ R_r &= 73\,\Omega = Z_{in} \\ f(\theta) &= \frac{\cos\!\left( \frac{\pi}{2} \cos\theta \right)}{\sin\theta}, \qquad F_n(\theta) = \frac{f^{2}(\theta)}{\left( 1 - \cos \frac{kl}{2} \right)^{2}} \\ f_n(\theta) &\triangleq \frac{1}{\sqrt{2}} \;\Rightarrow\; |\theta_2 - \theta_1| = 78^{\circ} \quad \text{(the half-power beamwidth)} \\ D(\theta, \varphi) &\;\overset{\theta = \pi/2}{=\!=\!=}\; 1.64 = 2.15\ \text{dB} \end{aligned} $$</p>
+    <p>For $l = \lambda$, $R_r = 200\,\Omega$; for $l = \dfrac{3}{2}\lambda$, $R_r = 106\,\Omega$.</p>
+    <div class="figure"><img src="images/ant_page_25_diag_4.png" class="diagram" alt="E-plane patterns of a dipole for three lengths, the beam splitting into more lobes as the wire grows longer" /><div class="caption">The $E$-plane pattern for $l = \lambda/2$, $l = \lambda$ and $l = 3\lambda/2$: the longer the wire, the more lobes.</div></div>
+    <div class="figure"><img src="images/ant_page_25_diag_5.png" class="diagram" alt="A circular H-plane pattern in the plane across the wire" /><div class="caption">The $H$ plane stays a circle whatever the length.</div></div>
   </div>
   <hr />
 
