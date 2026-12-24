@@ -3253,49 +3253,62 @@
     
   <div class="page" id="c-page-74">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 74</div>
-  <p>3) Read string function fgets(): fgets(string, n, p)</p>
-  <p>Parameters:
-- string: string pointer.
-- n: integer, indicating the number of characters to read from the file and store in the string pointed to by string.
-- p: file pointer.</p>
-  <p>Return: The address of the string, returns NULL if the file ends or an error occurs.</p>
-  <p>4) Write string function fputs(): fputs(string, p)</p>
-  <p>Parameters:
-- string: pointer to the string to be written.
-- p: file pointer (file opened in write mode).</p>
-  <p>Return: Returns 0 on success, otherwise returns a non-zero value.</p>
-  <p>Note: When using fputs() to write a string to a file, the null terminator '\0' at the end of the string is not written to the file, and no newline character '\n' is automatically added.</p>
+      <p><strong>3) The string-reading function, <code>fgets()</code>:</strong> <code>fgets(string, n, p)</code>.</p>
+      <ul>
+        <li><em>parameters:</em>
+          <ul>
+            <li><code>string</code> &mdash; a string pointer;</li>
+            <li><code>n</code> &mdash; an integer: $n-1$ characters are read out of the file named and put in the space <code>string</code> points at;</li>
+            <li><code>p</code> &mdash; the stream being read.</li>
+          </ul>
+        </li>
+        <li><em>returns:</em> the first address of the space holding the string; on meeting the end of the file, or on an error, it returns <code>NULL</code>.</li>
+      </ul>
+
+      <p><strong>4) The string-writing function, <code>fputs()</code>:</strong> <code>fputs(string, p)</code>.</p>
+      <ul>
+        <li><em>parameters:</em> the pointer to the string being written, and the stream pointer &mdash; which points at a file opened in <code>w</code> mode;</li>
+        <li><em>returns:</em> 0 if the write succeeded, and some non-zero value otherwise.</li>
+      </ul>
+      <p><em>Note.</em> When <code>fputs()</code> writes a string into a file, the <code>'\0'</code> that closes the string is not written into the file, and no newline <code>'\n'</code> is added by itself either.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-75">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 75</div>
-  <h3>Chapter 18: Binary Input/Output</h3>
-  <h3># Text:
-- <strong>Text</strong>: Uses ASCII values stored in memory. End: EOF. feof(p) = 0 (end of file).
-- <strong>Binary</strong>: Data in binary form. End: feof(p) = 1.</h3>
-  <h3># Modes:
-- <strong>r+</strong>: Read/Write. File exists: Open, set file pointer to beginning.
-- <strong>w+</strong>: Read/Write. File exists: Delete original content, open.
-- <strong>a+</strong>: Read/Append. File exists: Open, set file pointer to end.
-- <strong>rb</strong>: Read/Write. File exists: Open, set file pointer to beginning.
-- <strong>wb</strong>: Read/Write. File exists: Open, set file pointer to beginning.
-- <strong>ab</strong>: Read/Write. File exists: Open, set file pointer to beginning.
-- <strong>rb+</strong>: Read/Write. File exists: Open, set file pointer to beginning.
-- <strong>wb+</strong>: Read/Write. File exists: Open, set file pointer to beginning.
-- <strong>ab+</strong>: Read/Write. File exists: Open, set file pointer to beginning.</h3>
-  <h3># Functions:
-- <strong>fread()</strong>: int fread(char *ptr, unsigned size, unsigned n, FILE *p).
-  - <strong>ptr</strong>: Pointer to the memory location to store the data.
-  - <strong>size</strong>: Size of each data item in bytes.
-  - <strong>n</strong>: Number of data items.
-  - <strong>p</strong>: Pointer to the file stream.
-- <strong>fwrite()</strong>: int fwrite(char *ptr, unsigned size, unsigned n, FILE *p).
-  - <strong>ptr</strong>: Pointer to the memory location to store the data.
-  - <strong>size</strong>: Size of each data item in bytes.
-  - <strong>n</strong>: Number of data items.
-  - <strong>p</strong>: Pointer to the file stream.</h3>
+      <h3>XVIII. Binary input and output</h3>
+      <table>
+        <tr><td><strong>text</strong></td><td>kept as the ASCII codes of characters</td><td>the end: <code>EOF</code>, with <code>feof(p) == 1</code></td></tr>
+        <tr><td><strong>binary</strong></td><td>the data in its binary shape</td><td>the end: <code>feof(p) == 1</code></td></tr>
+      </table>
+      <p>Before the end is reached, <code>feof(p) == 0</code> in either case.</p>
+
+      <table>
+        <tr><th style="text-align:left;">mode</th><th style="text-align:left;">the file is there</th><th style="text-align:left;">the file is not there</th></tr>
+        <tr><td><code>r+</code> &mdash; read and write</td><td>it is opened, the mark set at the beginning</td><td>a <code>NULL</code> pointer comes back</td></tr>
+        <tr><td><code>w+</code> &mdash; read and write</td><td>whatever was in it is thrown away, and it is opened</td><td>a new one is created</td></tr>
+        <tr><td><code>a+</code> &mdash; read and append</td><td>it is opened, the mark set at the end</td><td>it is created</td></tr>
+      </table>
+      <p>There are now six ways of opening a file. For a text file the six modes are <code>r</code>, <code>w</code>, <code>a</code>, <code>r+</code>, <code>w+</code>, <code>a+</code>; for a binary file they are <code>rb</code>, <code>wb</code>, <code>ab</code>, <code>rb+</code>, <code>wb+</code>, <code>ab+</code>.</p>
+
+      <p><strong>The block reading and writing functions.</strong></p>
+      <p><strong>Reading: <code>fread()</code></strong></p>
+  <pre><code>int fread(char *ptr, unsigned size, unsigned n, FILE *p);</code></pre>
+      <table>
+        <tr><td><code>ptr</code></td><td>the first address in memory where the data read is to be put</td></tr>
+        <tr><td><code>size</code></td><td>the number of bytes in one item of data &mdash; <code>sizeof()</code></td></tr>
+        <tr><td><code>n</code></td><td>how many items of data</td></tr>
+        <tr><td><code>p</code></td><td>the stream tied to the file that was opened</td></tr>
+      </table>
+      <p><strong>Writing: <code>fwrite()</code></strong></p>
+  <pre><code>int fwrite(char *ptr, unsigned size, unsigned n, FILE *p);</code></pre>
+      <table>
+        <tr><td><code>ptr</code></td><td>the data is sent out to the file from the memory whose first address this is</td></tr>
+        <tr><td><code>size</code></td><td>as in <code>fread()</code></td></tr>
+        <tr><td><code>n</code></td><td>as in <code>fread()</code></td></tr>
+        <tr><td><code>p</code></td><td>the stream pointer &mdash; <code>wb</code>, <code>ab</code>, <code>wb+</code>, <code>ab+</code></td></tr>
+      </table>
   </div>
   <hr />
 
