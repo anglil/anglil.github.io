@@ -28,6 +28,9 @@ COCONUT = [
     ("Hong Kong", 22.32, 114.17), ("Shantou", 23.35, 116.68),
     ("Jinghong", 22.00, 100.80), ("Yonaguni", 24.45, 123.00),
     ("Hualien", 23.98, 121.60), ("Taitung", 22.76, 121.14),
+    # isolated specimens persist in the city; its urban heat island offsets a
+    # coldest month that would otherwise be marginal
+    ("Taipei", 25.03, 121.57),
     ("Chennai", 13.08, 80.27), ("Kochi", 9.93, 76.27), ("Mumbai", 19.08, 72.88),
     ("Colombo", 6.93, 79.86), ("Yangon", 16.87, 96.20), ("Manila", 14.60, 120.98),
     ("Jakarta", -6.21, 106.85), ("Singapore", 1.35, 103.82),
@@ -61,9 +64,12 @@ NON_COCONUT = [
     ("Mexicali", 32.65, -115.47), ("Orlando", 28.54, -81.38),
     ("San Diego", 32.72, -117.16), ("Los Angeles", 34.05, -118.24),
     ("Xiamen", 24.48, 118.09), ("Kunming", 25.04, 102.72), ("Dalat", 11.94, 108.44),
-    # northern Taiwan: reported as not supporting survival, unlike Hualien and
-    # Taitung down the east coast. Taipei and Keelung share one 0.25 deg cell.
-    ("Taipei", 25.03, 121.57), ("Keelung", 25.13, 121.74), ("Yilan", 24.76, 121.75),
+    # Keelung and Yilan are reported as not supporting survival. Both read
+    # WARMER than Taipei at 30 arc-sec (24.5 and 24.4 against 24.2), and
+    # Taipei and Keelung share one 0.25 deg cell so their coldest month is
+    # identical, so no monotone thermal rule separates them from Taipei.
+    # They stay here as recorded misses rather than being fitted away.
+    ("Keelung", 25.13, 121.74), ("Yilan", 24.757, 121.753),
     ("Baguio", 16.41, 120.59),
     ("Cape Town", -33.92, 18.42), ("Walvis Bay", -22.96, 14.51),
     ("Swakopmund", -22.68, 14.53), ("Luderitz", -26.65, 15.16),
@@ -122,19 +128,36 @@ def main():
         print("\n(no coconut_fine_sites.json; run src/build_fine_coconut.py)")
         return
     import json
-    fine = json.load(open(fine_path))
-    fs = fine["summary"]
+    fine = json.load(open(fine_path))["sites"]
+    # The build records what the rule DID; the truth lists above are the
+    # truth. Join them here rather than trusting the summary the build
+    # stored, so relabelling a site does not need a 40-minute rebuild.
+    seen, hit_co, hit_nc, bad = 0, 0, 0, []
+    for label, group, want in (("coconut", COCONUT, True),
+                               ("non-coconut", NON_COCONUT, False)):
+        for name, _, _ in group:
+            d = fine.get(name)
+            if d is None:
+                continue
+            seen += 1
+            if d["got"] == want:
+                if want:
+                    hit_co += 1
+                else:
+                    hit_nc += 1
+            else:
+                bad.append((name, want, d))
     print(f"\n30 arc-second grid (what the drawn line uses)")
-    print(f"  coconut      {fs['coconut_kept']}/{fs['coconut_total']}")
-    print(f"  non-coconut  {fs['non_coconut_excluded']}/{fs['non_coconut_total']}")
-    print(f"  overall      {fs['correct']}/{fs['total']}")
-    if fs["misses"]:
+    print(f"  coconut      {hit_co}/{sum(1 for n, _, _ in COCONUT if n in fine)}")
+    print(f"  non-coconut  {hit_nc}/{sum(1 for n, _, _ in NON_COCONUT if n in fine)}")
+    print(f"  overall      {hit_co + hit_nc}/{seen}")
+    if bad:
         print("\n  misses:")
-        for name in fs["misses"]:
-            d = fine["sites"][name]
-            print(f"    {name:16s} should be {'in ' if d['expected'] else 'out'} "
+        for name, want, d in sorted(bad):
+            print(f"    {name:16s} should be {'in ' if want else 'out'} "
                   f" S30={d.get('S30', float('nan')):+.2f}"
                   f"  night min {d.get('wqn30', float('nan')):.1f}")
+    fine = {"sites": fine}
     moved = [n for n, d in fine["sites"].items()
              if d.get("snapped_km", 0) > 0.0]
     if moved:

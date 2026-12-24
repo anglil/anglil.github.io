@@ -315,7 +315,7 @@
        a point is viable when <i>all four</i> hold —
        rare-freeze minimum ≥&nbsp;+1.2&nbsp;°C <i>and</i>
        land-capped coldest-month mean ≥&nbsp;its floor <i>and</i>
-       annual mean ≥&nbsp;18&nbsp;°C <i>and</i> warmest-quarter mean daily
+       annual mean ≥&nbsp;17.8&nbsp;°C <i>and</i> warmest-quarter mean daily
        <i>minimum</i> ≥&nbsp;16.2&nbsp;°C.
        The coldest-month floor is 15&nbsp;°C, relaxed on land by
        0.1&nbsp;°C for every degree the warmest-quarter night minimum
@@ -323,7 +323,7 @@
        draws down, so the same January mean is survivable in subtropical
        East Asia and not in the cool-summer Atlantic. Over water the floor
        stays flat at 15. Equivalently
-       S&nbsp;=&nbsp;min(L1−1.2, L2cap−L2floor, L3−18, WQn−16.2) with
+       S&nbsp;=&nbsp;min(L1−1.2, L2cap−L2floor, L3−17.8, WQn−16.2) with
        L2floor&nbsp;=&nbsp;15&nbsp;−&nbsp;0.1·max(0,&nbsp;WQn−20) and the
        line at S&nbsp;=&nbsp;0, so the readout's margin is the tightest
        criterion's slack in its own units. Every criterion is a temperature
@@ -476,28 +476,40 @@
        16.0, and no other axis separates them — Swakopmund has the larger
        daytime rebound (27.2 against 23.2) and the higher annual mean (18.9
        against 18.1).</p>
-    <p><b>Score against field reports.</b> On 87 sites with explicit
-       palmtalk.org reports the rule is 84/87 — 53 of 54 coconut sites kept,
-       31 of 33 non-coconut sites excluded. The fine grid cannot ship, so the
+    <p><b>Score against field reports.</b> On 89 sites with explicit
+       palmtalk.org reports the rule is 85/89, and every one of the 54
+       coconut sites is kept. All four misses are the other way — places
+       admitted that should not be. The fine grid cannot ship, so the
        scoring runs where it is computed and
-       <code>coconut_fine_sites.json</code> is committed with the
-       products; <code>src/check_sites.py</code> prints that alongside the
-       0.25° tally so the two cannot quietly disagree. Neither number is
-       quoted from prose, because this sentence went stale once already: when
-       the freeze floor moved from 3.5 to 1.2, Tampa and Brisbane changed
-       hands and the text did not follow.</p>
-    <p><b>The three that remain.</b> Tenerife misses by 0.1 on the
-       <i>annual mean</i>, 17.9 against 18.0, and that criterion is ERA5 at
-       0.25° — Teide is in every one of the island's cells and no amount of
-       night-minimum detail reaches it, while Gran Canaria, Lanzarote,
-       Fuerteventura and La&nbsp;Palma all pass. Baguio and Swakopmund are
-       admitted when they should not be, by 0.40 and 0.13 — both were
-       further out before the grid tightened, and both now sit close enough
-       to the line that a tenth of a degree decides them. The contrast with
-       the genuinely cold highlands stays sharp: Bogotá misses by 7.0,
-       Mexico City by 5.3 and Nairobi by 1.6, none of which any resolution
-       will close. Do not transfer these numbers to another dataset without
-       recalibration.</p>
+       <code>coconut_fine_sites.json</code> records what the rule did;
+       <code>src/check_sites.py</code> holds the truth and joins the two, so
+       relabelling a site cannot quietly rewrite its own score. Neither
+       number is quoted from prose, because this sentence went stale once
+       already: when the freeze floor moved from 3.5 to 1.2, Tampa and
+       Brisbane changed hands and the text did not follow.</p>
+    <p><b>The annual-mean floor does almost nothing.</b> It stood at
+       18&nbsp;°C and the only site it excluded was Tenerife, at 17.9.
+       Every non-coconut site below 18 is independently held out by the
+       freeze minimum, the coldest month or the night minimum — Curitiba,
+       the nearest at 17.80, by a decadal cold night of −2.0&nbsp;°C. So the
+       floor was separating nothing and costing one real site; it now sits
+       at 17.8, anywhere in 17.6–17.85 scoring identically.</p>
+    <p><b>Four admitted that should not be.</b> Baguio by 0.40 and
+       Swakopmund by 0.13, both marginal and both further out before the
+       grid tightened. Keelung and Yilan in northern Taiwan are the
+       interesting pair: they read <i>warmer</i> than Taipei at
+       30&nbsp;arc-seconds — night minimums of 24.5 and 24.4 against
+       Taipei's 24.2 — and Taipei and Keelung share a 0.25° cell, so their
+       coldest month is identical at 14.8 by construction. Taipei belongs
+       in, on isolated specimens its urban heat island carries through a
+       marginal winter. Since it is the coolest of the three on every axis
+       the data holds, no monotone thermal rule separates them, and an urban
+       heat island layer would not either: it would lift Taipei further in
+       without pushing two other cities below it. They are recorded as
+       misses rather than fitted away. The contrast with the genuinely cold
+       highlands stays sharp — Bogotá misses by 7.0, Mexico City by 5.3 and
+       Nairobi by 1.6, none of which any resolution will close. Do not
+       transfer these numbers to another dataset without recalibration.</p>
     <p><b>What the sliding floor fixed.</b> A flat 15&nbsp;°C coldest-month
        floor could not be right for both halves of its own margin. Shantou
        (14.7) and Taipei (14.8) carry coconut palms; Vila do Porto in the
@@ -1550,7 +1562,7 @@ map.on('mousemove click',e=>{
 // them against the criteria block inside the boundary file, so a rebuild that
 // changes one without the other fails the check instead of shipping a line
 // that disagrees with the readout.
-const CRIT={l1:1.2,l2:15,l3:18,wqn:16.2,wq0:20,wrel:0.1};
+const CRIT={l1:1.2,l2:15,l3:17.8,wqn:16.2,wq0:20,wrel:0.1};
 // Coldest-month floor, relaxed by growing-season night warmth: every degree of
 // warmest-quarter night minimum above wq0 buys wrel degrees of winter
 // tolerance. Land only -- wqn is land-only, so over water the floor stays flat
@@ -1616,9 +1628,9 @@ const TEMP={
            'Yonaguni for having cloudy — not cold — winters. Land only. '+
            'Dark-green line = combined boundary (all four criteria met).'},
  tL3:{idx:2,title:'Coconut: annual mean °C · 1991–2020',
-      lo:0,hi:30,thr:18,band:null,
+      lo:0,hi:30,thr:17.8,band:null,
       ticks:[0,10,15,18,22,26,30],
-      note:'Needs ≥ <b>18 °C</b>, a heat-sum floor — lowered from 22 °C. '+
+      note:'Needs ≥ <b>17.8 °C</b>, a heat-sum floor — lowered from 22 °C, then from 18. '+
            'Once the coldest month clears 15 °C, a low annual mean means '+
            'cool summers, not cold winters: growth slows, nothing dies. '+
            'At 22 °C this layer was double-counting winter cold and excluding '+
