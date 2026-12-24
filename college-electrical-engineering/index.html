@@ -6468,66 +6468,29 @@
     
   <div class="page" id="ant-page-17">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 17</div>
-  <p>15</p>
-  <p><strong>Initial Review</strong></p>
-  <p><strong>1. Transfer Function:</strong></p>
-  <p>$$
-\frac{Z_{1}dz}{C_{1}dz} \quad R_{1}dz \quad Z
-$$</p>
-  <p>When open: \( R_{1} = C_{1} = 0 \)</p>
-  <p>$$
-C_{1}dz = \frac{F}{F} \quad G_{1}dz \quad V
-$$</p>
-  <p><strong>Domain:</strong></p>
-  <p>Capacitor: \( V(j\omega) = -\frac{1}{j\omega C} I(j\omega) \)</p>
-  <p>Inductor: \( V(j\omega) = j\omega L I(j\omega) \)</p>
-  <p>Resistor: \( V(j\omega) = R I(j\omega) \)</p>
-  <p><strong>Domain Transfer Function:</strong></p>
-  <p>$$
-dV(j\omega, z) = I(j\omega) j\omega L dz
-$$</p>
-  <p>$$
-dI(j\omega, z) = V(j\omega, z) j\omega C_{1} dz
-$$</p>
-  <p>Solve</p>
-  <p>$$
-V(j\omega, z) = V_{0+}(j\omega) e^{j\omega\sqrt{L C_{1}} z} + V_{0-}(j\omega) e^{-j\omega\sqrt{L C_{1}} z}
-$$</p>
-  <p>$$
-I(j\omega, z) = I_{0+}(j\omega) e^{j\omega\sqrt{L C_{1}} z} + I_{0-}(j\omega) e^{-j\omega\sqrt{L C_{1}} z}
-$$</p>
-  <p>$$
-Z_{c} = \frac{1}{j\omega C_{1}}, \quad \omega = \frac{1}{\sqrt{L C_{1}}}
-$$</p>
-  <p>$$
-V_{+}(j\omega, z) \triangleq V_{0+}(j\omega) e^{j\omega\sqrt{L C_{1}} z}, \quad V_{-}(j\omega, z) \triangleq V_{0-}(j\omega) e^{-j\omega\sqrt{L C_{1}} z}
-$$</p>
-  <p>$$
-I_{+}(j\omega, z) \triangleq \frac{V_{+}(j\omega, z)}{Z_{c}}, \quad I_{-}(j\omega, z) \triangleq \frac{V_{-}(j\omega, z)}{Z_{c}}
-$$</p>
-  <p>Then</p>
-  <p>$$
-V(j\omega, z) = V_{+}(j\omega, z) + V_{-}(j\omega, z)
-$$</p>
-  <p>$$
-I(j\omega, z) = I_{+}(j\omega, z) + I_{-}(j\omega, z)
-$$</p>
-  <p>Boundary condition</p>
-  <p>$$
-\begin{cases}
-V(j\omega, 0) = V_{0+}(j\omega) + V_{0-}(j\omega) = I(j\omega, 0) Z_{c}(j\omega) \\
-Z(j\omega, 0) = \frac{1}{Z_{c}} \left[ V_{0+}(j\omega) - V_{0-}(j\omega) \right]
-\end{cases}
-$$</p>
-  <p>$$
-\begin{cases}
-V(j\omega, t) = V_{0+}(j\omega) e^{j\omega\sqrt{L C_{1}} t} + V_{0-}(j\omega) e^{-j\omega\sqrt{L C_{1}} t} = V_{g}(j\omega) - I(j\omega) Z_{c}(j\omega) \\
-Z(j\omega, t) = \frac{1}{Z_{c}} \left[ V_{0+}(j\omega) - V_{0-}(j\omega) \right]
-\end{cases}
-$$</p>
-  <p>$$
-\frac{V_{0+}(j\omega) + V_{0-}(j\omega)}{Z_{c}(j\omega)} = \frac{V_{g}(j\omega)}{Z_{c}(j\omega)} - \frac{V_{0+}(j\omega) - V_{0-}(j\omega)}{Z_{c}(j\omega)}
-$$</p>
+    <h3>A First Revision</h3>
+    <p><strong>I. Transmission lines.</strong></p>
+    <div class="figure"><img src="images/ant_page_17_diag_1.png" class="diagram" alt="A short length dz of line drawn as a series inductance and resistance with a shunt capacitance and conductance, the current I along it and the voltage V across it" /><div class="caption">A length $dz$ of the line, with $z$ measured to the left. When the line is lossless, $R_1 = G_1 = 0$.</div></div>
+    <p>In the frequency domain,</p>
+    <p>$$ \begin{aligned} \text{a capacitance:} \;\; & V(j\omega) = \frac{1}{j\omega C}\, I(j\omega) \\ \text{an inductance:} \;\; & V(j\omega) = j\omega L\, I(j\omega) \\ \text{a resistance:} \;\; & V(j\omega) = R\, I(j\omega) \end{aligned} $$</p>
+    <p>and the line's equations come out as</p>
+    <p>$$ \begin{aligned} dV(j\omega, z) &= I(j\omega, z)\, j\omega L_1\, dz \\ dI(j\omega, z) &= V(j\omega, z)\, j\omega C_1\, dz \end{aligned} $$</p>
+    <p>which solve to</p>
+    <p>$$ \begin{aligned} V(j\omega, z) &= V_{0+}(j\omega)\, e^{\,j\omega \sqrt{L_1 C_1}\, z} + V_{0-}(j\omega)\, e^{-j\omega \sqrt{L_1 C_1}\, z} && \text{(1)} \\[4pt] I(j\omega, z) &= I_{0+}(j\omega)\, e^{\,j\omega \sqrt{L_1 C_1}\, z} + I_{0-}(j\omega)\, e^{-j\omega \sqrt{L_1 C_1}\, z} && \text{(2)} \\[4pt] &= \frac{1}{\sqrt{L_1/C_1}} \left[ V_{0+}(j\omega)\, e^{\,j\omega \sqrt{L_1 C_1}\, z} - V_{0-}(j\omega)\, e^{-j\omega \sqrt{L_1 C_1}\, z} \right] \end{aligned} $$</p>
+    <p>Writing</p>
+    <p>$$ Z_c \triangleq \sqrt{\frac{L_1}{C_1}}, \qquad V_{\pm}(j\omega, z) \triangleq V_{0\pm}(j\omega)\, e^{\pm j\omega \sqrt{L_1 C_1}\, z}, \qquad I_{+} \triangleq \frac{V_{+}}{Z_c}, \quad I_{-} \triangleq -\frac{V_{-}}{Z_c} $$</p>
+    <p>gives</p>
+    <p>$$ \begin{aligned} V(j\omega, z) &= V_{+}(j\omega, z) + V_{-}(j\omega, z) && \text{(3)} \\[4pt] I(j\omega, z) &= I_{+}(j\omega, z) + I_{-}(j\omega, z) = \frac{V_{+}(j\omega, z)}{Z_c} - \frac{V_{-}(j\omega, z)}{Z_c} && \text{(4)} \end{aligned} $$</p>
+    <p>Taking the inverse Fourier transform of (1) and (2),</p>
+    <p>$$ \begin{aligned} V(t, z) &= V_{0+}\!\left( t + \sqrt{L_1 C_1}\, z \right) + V_{0-}\!\left( t - \sqrt{L_1 C_1}\, z \right) && \text{(5)} \\[4pt] I(t, z) &= I_{0+}\!\left( t + \sqrt{L_1 C_1}\, z \right) + I_{0-}\!\left( t - \sqrt{L_1 C_1}\, z \right) && \text{(6)} \end{aligned} $$</p>
+    <p><strong>The conditions at the two ends.</strong></p>
+    <p>$$ \left\{ \begin{aligned} V(j\omega, 0) &= V_{0+}(j\omega) + V_{0-}(j\omega) = I(j\omega, 0)\, Z_F(j\omega) \\ I(j\omega, 0) &= \frac{1}{Z_c} \left[ V_{0+}(j\omega) - V_{0-}(j\omega) \right] \end{aligned} \right. $$</p>
+    <p>$$ \left\{ \begin{aligned} V(j\omega, l) &= V_{0+}(j\omega) A + V_{0-}(j\omega) B = V_g(j\omega) - I(j\omega, l)\, Z_g(j\omega) \\ I(j\omega, l) &= \frac{1}{Z_c} \left( V_{0+}(j\omega) A - V_{0-}(j\omega) B \right) \end{aligned} \right. $$</p>
+    <p>where $A = e^{\,j\omega \sqrt{L_1 C_1}\, l}$ and $B = e^{-j\omega \sqrt{L_1 C_1}\, l}$.</p>
+    <p>Clearing $I(j\omega, 0)$ and $I(j\omega, l)$ out,</p>
+    <p>$$ \frac{V_{0+}(j\omega) + V_{0-}(j\omega)}{Z_F(j\omega)} = \frac{V_{0+}(j\omega) - V_{0-}(j\omega)}{Z_c} $$</p>
+    <p>$$ \frac{V_{0+}(j\omega) A + V_{0-}(j\omega) B}{Z_g(j\omega)} = \frac{V_g(j\omega)}{Z_g(j\omega)} - \frac{V_{0+}(j\omega) A - V_{0-}(j\omega) B}{Z_c} $$</p>
+    <p>and $V_{0+}(j\omega)$ and $V_{0-}(j\omega)$ follow.</p>
   </div>
   <hr />
 
