@@ -3260,37 +3260,30 @@
     
   <div class="page" id="comm-page-6">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 6</div>
-  <p>4. Active Load Differential Amplifier Analysis</p>
-  <p>1) Static Analysis: Symmetry, Current Source Analysis.
-2) Dynamic Analysis (Small Signal, Linear Region):</p>
-<div class="figure"><img src="images/comm_page_6_diag_1.png" class="diagram" alt="Page 6 Diagram 1" /></div>
-  <p>5. Resistance Biasing and Current Source Biasing Issues</p>
-  <p>Current Source Biasing:
-When adding a large common mode signal + common mode current,
-the current through Rc remains unchanged. The circuit's voltage distribution is not affected. 
-Resistance biasing:
-When there is no Lc, the current remains unchanged. The addition of common mode signal + common mode current (in the existing transistor model, only the common mode signal + common mode current can be analyzed. When analyzing the common mode signal + common mode current, the circuit's quantities have changed, and it needs to be solved again.)</p>
-  <p>① Differential Mode:
-Single-ended output, with current source transmission effect.
-The output terminal obtains a signal current that is twice the single-ended signal current, equal to the double-ended output current.
-$$A_{vd} = \frac{\beta R_{L}'}{r_{be}}$$
-$$R_{L}' = r_{ce2} // r_{ce1} // R_{L}$$
-$$R_{id} = 2 r_{be1}$$
-$$R_{o} = r_{ce2} // r_{ce1}$$</p>
-  <p>② Common Mode:
-Common mode signal + common mode current + common mode voltage + common mode resistance.
-The common mode current is the same as the double-ended output current.
-The common mode voltage is the same as the double-ended output voltage.
-The common mode resistance is the same as the double-ended output resistance.
-Analysis Method: Common mode large signal → Vcm problem
-Current source output resistance</p>
-  <p>Analysis Method: Common mode large signal → Vcm problem
-Current source output resistance</p>
-  <p>Common mode analysis method: Common mode large signal → Vcm problem
-Current source output resistance</p>
-  <p>Common mode analysis method: Common</p>
+    <p><strong>4. The differential amplifier with an active load.</strong></p>
+    <p><strong>1) Static analysis:</strong> use the symmetry of the pair, together with the analysis of the current source.</p>
+    <p><strong>2) Dynamic analysis</strong> (small signal, linear region):</p>
+    <div class="figure"><img src="images/comm_page_6_diag_1.png" class="diagram" alt="Actively loaded differential pair: T1 and T2 with inputs v_i1 and v_i2, loaded by the PNP mirror T3 and T4 hanging from V_CC; the tail is a current source with its resistance returning to minus V_EE; the output v_o is taken single-ended from the junction of T2 and T4 into R_L; a dashed loop encircles T4, T2 and the output branch" /><div class="caption">The mirror $T_3$&ndash;$T_4$ is the active load; the output $v_o$ is taken single-ended across $R_L$. The dashed loop marks the part that becomes the a.c. path below.</div></div>
+    <div class="figure"><img src="images/comm_page_6_diag_2.png" class="diagram" alt="Small-signal a.c. path: an upper branch with a series base resistance feeding a controlled current source i_o in parallel with r_ce4, and a lower branch driven by v_i2 through a series base resistance into a second controlled source in parallel with r_ce2, both feeding R_L" /><div class="caption">The a.c. path. The upper branch is the active load $T_4$ with $r_{ce4}$; the lower is $T_2$ with $r_{ce2}$, and the two together feed $R_L$. Both series base resistances are written $r_{be4}$ in the notebook; the lower one belongs to $T_2$.</div></div>
+    <p><strong>&#9312; Differential mode.</strong> The output is single-ended, but because the current source carries the signal across from the other half, the signal current delivered to the output is twice that of a single transistor &mdash; exactly the current a double-ended output would give.</p>
+    <p>$$ \dot{A}_{vd} = \frac{\beta R_L'}{r_{be}}, \qquad R_L' = r_{ce2} \parallel r_{ce4} \parallel R_L $$</p>
+    <p>$$ R_{id} = 2 r_{be1}, \qquad R_o = r_{ce2} \parallel r_{ce4} $$</p>
+    <p>where $r_{ce4}$ is the output resistance of $T_4$.</p>
+    <p><strong>&#9313; Common mode.</strong> The common-mode rejection is the same as that of a differential amplifier with a double-ended output. To raise $K_{CMR}$, raise $R_{EE}$ and make the two halves more nearly identical.</p>
 
-  <div class="figure"><img src="images/comm_page_6_diag_2.png" class="diagram" alt="Page 6 Fallback Diagram" /></div>
+    <p><strong>5. Resistor bias and current-source bias.</strong></p>
+    <p><strong>With current-source bias:</strong> however large a common-mode signal, or common-mode d.c. level, is applied, the current in the pull-up $R_C$ does not change, so no potential anywhere in the circuit changes. Adding a common-mode input has no effect.</p>
+    <p><strong>With resistor bias:</strong> $I_{EE}$ is no longer held constant. So when a common-mode signal plus a common-mode d.c. level is applied &mdash; which can still be analysed, instantaneous value and d.c. level together, with the full transistor model &mdash; every quantity in the circuit has changed and the circuit must be solved again.</p>
+
+    <p><strong>How the analysis is organised.</strong></p>
+    <table style="border-collapse:collapse; margin:1rem 0; font-size:0.95rem;">
+      <tr><td style="padding:0.3rem 0.8rem 0.3rem 0; vertical-align:top;">large common-mode signal</td><td style="padding:0.3rem 0;">$\rightarrow$ the question of $V_{ICM}$</td></tr>
+      <tr><td style="padding:0.3rem 0.8rem 0.3rem 0; vertical-align:top;">large differential-mode signal</td><td style="padding:0.3rem 0;">$\rightarrow$ the question of $V_{IDM}$</td></tr>
+      <tr><td style="padding:0.3rem 0.8rem 0.3rem 0; vertical-align:top;">small common-mode signal</td><td style="padding:0.3rem 0;">$\rightarrow$ the common-mode a.c. path $\rightarrow$ gain, $R_{ic}$, $R_{oc}$</td></tr>
+      <tr><td style="padding:0.3rem 0.8rem 0.3rem 0; vertical-align:top;">small differential-mode signal</td><td style="padding:0.3rem 0;">$\rightarrow$ the differential-mode a.c. path $\rightarrow$ gain, $R_{id}$, $R_{od}$</td></tr>
+    </table>
+    <p>and the last two together give the common-mode rejection ratio $K_{CMR}$. The output resistance of the current source is what sets $R_{ic}$ and $R_{oc}$.</p>
+    <p>For the d.c. levels: a common-mode d.c. input is handled exactly like the static analysis, and a differential-mode d.c. input is read off the $v_O(v_{ID})$ curve.</p>
 
   </div>
   <hr />
