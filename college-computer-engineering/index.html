@@ -3387,62 +3387,72 @@
     
   <div class="page" id="c-page-78">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 78</div>
-  <h3>Twenty. Bit Operations in Operations</h3>
-  <p>1. <strong>Priority Table</strong></p>
-  <p>| Operator | Description | Example | Side Effects | Associativity | Priority |
-|----------|-------------|---------|--------------|---------------|----------|
-| Identifier | data | - | - | - | 16 |
-| Constant | 3.14159 | N | - | 16 |
-| Expression | (a+b) | - | - | 16 |
-| [] | Array Subscript | ary[i] | N | Left to Right | 16 |
-| f() | Function Call | hanoi(x, y) | N/Y | - | 16 |
-| . | Direct Member Access | day.hour | N | Left to Right | 16 |
-| -> | Indirect Member Access | ptr->hour | N | - | 16 |
-| ++ -- | Post-Increment/Decrement | a++ | Y | - | 16 |
-| ++ -- | Pre-Increment/Decrement | ++a | Y | - | 16 |
-| sizeof | Sizeof | sizeof(int) | N | - | 16 |
-| ~ | Bitwise NOT | ~a | N | Right to Left | 15 |
-| ! | Logical NOT | !a | N | Right to Left | 15 |
-| + - | Unary Plus/Minus | +a | N | - | 16 |
-| & | Address | &a | N | - | 16 |
-| * | Indirect Access | *ptr | N | - | 16 |
-| ( ) | Type Casting | (int)ptr | N | Right to Left | 14 |
-| * / % | Multiplication, Division, Modulus | a*b | N | Left to Right | 13 |
-| + - | Addition, Subtraction | a+b | N | Left to Right | 12 |
-| &lt;&lt; >> | Left Shift, Right Shift | a&lt;&lt;3 | N | Left to Right | 11 |
-| &lt;= >= | Comparison | a&lt;5 | N | Left to Right | 10 |
-| == != | Equality, Inequality | a==b | N | Left to Right | 9 |
-| & | Bitwise AND | a&b | N | Left to Right | 8 |
-| ^ | Bitwise XOR | a^b | N | Left to Right | 7 |</p>
+      <h3>XX. Bitwise operations among the operations</h3>
+      <p><strong>1. The table of precedence.</strong></p>
+      <table>
+        <tr><th>operator</th><th>what it does</th><th>example</th><th>side effect</th><th>grouping</th><th>rank</th></tr>
+        <tr><td></td><td>identifier</td><td><code>data</code></td><td>N</td><td rowspan="8">left &rarr; right</td><td rowspan="8">16</td></tr>
+        <tr><td></td><td>constant</td><td><code>3.14159</code></td><td>N</td></tr>
+        <tr><td></td><td>parenthesised expression</td><td><code>(a+b)</code></td><td>N</td></tr>
+        <tr><td><code>[ ]</code></td><td>array subscript</td><td><code>ary[i]</code></td><td>N</td></tr>
+        <tr><td><code>f( )</code></td><td>function call</td><td><code>hanoi(x,y)</code></td><td>N / Y</td></tr>
+        <tr><td><code>.</code></td><td>direct member selection</td><td><code>day.hour</code></td><td>N</td></tr>
+        <tr><td><code>-&gt;</code></td><td>indirect member selection</td><td><code>ptr-&gt;hour</code></td><td>N</td></tr>
+        <tr><td><code>++ --</code></td><td>postfix increment, decrement</td><td><code>a++</code></td><td>Y</td></tr>
+        <tr><td><code>++ --</code></td><td>prefix increment, decrement</td><td><code>++a</code></td><td>Y</td><td rowspan="6">right &rarr; left</td><td rowspan="6">15</td></tr>
+        <tr><td><code>sizeof</code></td><td>number of bytes</td><td><code>sizeof(int)</code></td><td>N</td></tr>
+        <tr><td><code>~</code></td><td>bitwise complement</td><td><code>~a</code></td><td>N</td></tr>
+        <tr><td><code>!</code></td><td>not</td><td><code>!a</code></td><td>N</td></tr>
+        <tr><td><code>+ -</code></td><td>unary plus, minus</td><td><code>+a</code></td><td>N</td></tr>
+        <tr><td><code>&amp;</code></td><td>address of</td><td><code>&amp;a</code></td><td>N</td></tr>
+        <tr><td><code>*</code></td><td>indirection</td><td><code>*ptr</code></td><td>N</td><td rowspan="2">right &rarr; left</td><td rowspan="2">14</td></tr>
+        <tr><td><code>( )</code></td><td>cast</td><td><code>(int)ptr</code></td><td>N</td></tr>
+        <tr><td><code>* / %</code></td><td>multiply, divide, remainder</td><td><code>a*b</code></td><td>N</td><td>left &rarr; right</td><td>13</td></tr>
+        <tr><td><code>+ -</code></td><td>add, subtract</td><td><code>a+b</code></td><td>N</td><td>left &rarr; right</td><td>12</td></tr>
+        <tr><td><code>&lt;&lt; &gt;&gt;</code></td><td>shift left, shift right</td><td><code>a&lt;&lt;3</code></td><td>N</td><td>left &rarr; right</td><td>11</td></tr>
+        <tr><td><code>&lt; &lt;= &gt; &gt;=</code></td><td>comparison</td><td><code>a&lt;5</code></td><td>N</td><td>left &rarr; right</td><td>10</td></tr>
+        <tr><td><code>== !=</code></td><td>equal, not equal</td><td><code>a==b</code></td><td>N</td><td>left &rarr; right</td><td>9</td></tr>
+        <tr><td><code>&amp;</code></td><td>bitwise and</td><td><code>a&amp;b</code></td><td>N</td><td>left &rarr; right</td><td>8</td></tr>
+        <tr><td><code>^</code></td><td>bitwise exclusive or</td><td><code>a^b</code></td><td>N</td><td>left &rarr; right</td><td>7</td></tr>
+      </table>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-79">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 79</div>
-  <h3>Operations</h3>
-  <p>| Operation | Description | Example | Side Effects | Associativity | Precedence |
-|-----------|-------------|---------|--------------|---------------|------------|
-| &         | Bitwise AND | a & b  | N            | Left to Right | 6          |
-| &&        | Logical AND | a && b | N            | Left to Right | 5          |
-| ||        | Logical OR | a || b | N            | Left to Right | 4          |
-| ?:        | Conditional | a ? x : y | N            | Right to Left | 3          |
-| = += -=  | Assignment | a = 5  | N            | Left to Right | 2          |
-| *= /= %= | Arithmetic | a %= b  | N            | Right to Left | 2          |
-| >>= &lt;&lt;= | Bitwise Shift | a >>= 2 | N            | Left to Right | 2          |
-| &= ^= |= | Bitwise AND, XOR, OR | a &= b | N            | Left to Right | 1          |
-| ,        | Comma       | a, b, c | N            | Left to Right | 1          |</p>
-  <h3>Bitwise Operations</h3>
-  <p>1. <strong>Bitwise Operations</strong>
-   - <strong>Bitwise AND (&)</strong>: 2 & 1 = 0
-   - <strong>Bitwise OR (|)</strong>: 2 | 1 = 3
-   - <strong>Bitwise XOR (^)</strong>: 2 ^ 1 = 3
-   - <strong>Bitwise NOT (~)</strong>: ~2 = -3</p>
-  <p>2. <strong>Shift Operations</strong>
-   - <strong>Right Shift (>>)</strong>: Left operand is the number to be shifted, right operand is the number of positions to shift. Overflow is discarded, shifted to 0.
-   - <strong>Left Shift (&lt;&lt;)</strong>: Left operand is the number to be shifted, right operand is the number of positions to shift. Overflow is discarded, shifted to 0.</p>
-  <p>3. <strong>Rotation Operation</strong>
-   - Rotate a number left or right by n positions.</p>
+      <table>
+        <tr><th>operator</th><th>what it does</th><th>example</th><th>side effect</th><th>grouping</th><th>rank</th></tr>
+        <tr><td><code>|</code></td><td>bitwise or</td><td><code>a|b</code></td><td>N</td><td>left &rarr; right</td><td>6</td></tr>
+        <tr><td><code>&amp;&amp;</code></td><td>logical and</td><td><code>a&amp;&amp;b</code></td><td>N</td><td>left &rarr; right</td><td>5</td></tr>
+        <tr><td><code>||</code></td><td>logical or</td><td><code>a||b</code></td><td>N</td><td>left &rarr; right</td><td>4</td></tr>
+        <tr><td><code>? :</code></td><td>conditional</td><td><code>a ? x : y</code></td><td>N</td><td>right &rarr; left</td><td>3</td></tr>
+        <tr><td><code>= += -=</code></td><td rowspan="4">assignment</td><td><code>a=5</code></td><td rowspan="4">Y</td><td rowspan="4">right &rarr; left</td><td rowspan="4">2</td></tr>
+        <tr><td><code>*= /= %=</code></td><td><code>a%=b</code></td></tr>
+        <tr><td><code>&gt;&gt;= &lt;&lt;=</code></td><td><code>a&gt;&gt;=2</code></td></tr>
+        <tr><td><code>&amp;= ^= |=</code></td><td><code>a|=b</code></td></tr>
+        <tr><td><code>,</code></td><td>comma</td><td><code>a, b, c</code></td><td>N</td><td>left &rarr; right</td><td>1</td></tr>
+      </table>
+
+      <p><strong>2. The bitwise operators.</strong></p>
+      <p>C holds operators that work on data at the level of its bits.</p>
+      <p>&#9312; <strong>The logical bitwise operators.</strong></p>
+      <table>
+        <tr><td>bitwise and</td><td><code>&amp;</code></td><td rowspan="3">two operands</td></tr>
+        <tr><td>bitwise or</td><td><code>|</code></td></tr>
+        <tr><td>bitwise exclusive or</td><td><code>^</code></td></tr>
+        <tr><td>bitwise complement</td><td><code>~</code></td><td>one operand</td></tr>
+      </table>
+      <p>Before they are used, the data type must be of a settled size; otherwise there is no telling which bit lies against which, and takes part in the operation.</p>
+
+      <p>&#9313; <strong>The shift operators.</strong></p>
+      <table>
+        <tr><td>shift right <code>&gt;&gt;</code></td><td>on the left, the number to be shifted; on the right, how many places to move it. What overflows is thrown away, and 0s or 1s are shifted in.</td></tr>
+        <tr><td>shift left <code>&lt;&lt;</code></td><td>on the left, the number to be shifted; on the right, how many places to move it. What overflows is thrown away, and 0s are shifted in.</td></tr>
+      </table>
+
+      <p>&#9314; <strong>One use of them: rotating.</strong></p>
+      <p>Move the leftmost (or rightmost) $n$ bits of a number round to its right (or left) end, making a new number.</p>
   </div>
   <hr />
 
