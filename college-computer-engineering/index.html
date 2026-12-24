@@ -3459,73 +3459,98 @@
     
   <div class="page" id="c-page-80">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 80</div>
-  <pre><code class="language-c">/*
-Test driver for rotate left and right.
-Written by: Hugo
-Date: 10th Jan.
-*/
+  <pre><code>/* Test driver for rotate left and right.
+       Written by: Hugo
+       Date:       10th Jan.
+  */
+  #include &lt;stdio.h&gt;
+  #include &lt;stdint.h&gt;
 
-#include &lt;stdio.h&gt;
-#include &lt;stdint.h&gt;
+  uint16_t rotate16Left (uint16_t num, int n);
+  uint16_t rotate16Right(uint16_t num, int n);
 
-uint16_t rotate16Left(uint16_t num, int n);
-uint16_t rotate16Right(uint16_t num, int n);
-
-int main(void)
-{
-    uint16_t num = 0x2345;
-    printf("Original: %#06x\n", num);
-    printf("Rotated Left: %#06x\n", rotate16Left(num, 4));
+  int main(void)
+  { uint16_t num = 0x2345;
+    printf("Original:      %#06X\n", num);
+    printf("Rotated Left:  %#06x\n", rotate16Left (num, 4));
     printf("Rotated Right: %#06x\n", rotate16Right(num, 4));
-}
+  }
 
-uint16_t rotate16Right(uint16_t num, int n)
-{
-    return ((num &lt;&lt; n) | (num &gt;&gt; 16 - n));
-}
+  uint16_t rotate16Right(uint16_t num, int n)
+  { return ((num &lt;&lt; n) | (num &gt;&gt; 16-n)); }
 
-uint16_t rotate16Left(uint16_t num, int n)
-{
-    return ((num &gt;&gt; n) | (num &lt;&lt; 16 - n));
-}
-</code></pre>
+  uint16_t rotate16Left(uint16_t num, int n)
+  { return ((num &gt;&gt; n) | (num &lt;&lt; 16-n)); }</code></pre>
+      <p style="font-size:0.9rem; color:var(--text-light);">The two bodies have swapped places: <code>(num &lt;&lt; n) | (num &gt;&gt; 16-n)</code> is a rotation to the <em>left</em>, and <code>(num &gt;&gt; n) | (num &lt;&lt; 16-n)</code> one to the <em>right</em>, so each function as written does what the other's name says. The precedence is sound &mdash; subtraction binds tighter than the shifts, so <code>16-n</code> is worked out first.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-81">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 81</div>
-  <p><strong>Twenty-One. Linked List.</strong></p>
-  <p>1. <strong>Structure.</strong></p>
-  <p>HEAD -> [Node1] -> [Node2] -> ... -> [NodeN]</p>
-  <p>Data Field: Stores data elements. Pointer Field: Stores the address of the next node element.</p>
-  <p><strong>Node Structure:</strong></p>
-  <pre><code class="language-c">   struct Node {
-       int data;
-       struct Node *next;
-   };
-   </code></pre>
-  <p>2. <strong>Initialization:</strong></p>
-  <pre><code class="language-c">   struct Node *head = NULL;  // Head pointer; NULL: null pointer. HEAD = NULL is an empty list.
-   </code></pre>
-  <p>2. <strong>Application:</strong></p>
-  <pre><code class="language-c">   struct Node *malloc(size_t size);  // Allocate memory for a node.
-   free(p);  // Free memory allocated for a node.
-   </code></pre>
-  <p>2. <strong>Example:</strong></p>
-  <pre><code class="language-c">   #include &lt;stdio.h&gt;
-   #include &lt;stdlib.h&gt;
+      <h3>XXI. Linked lists</h3>
+      <p><strong>1. The structure.</strong></p>
+      <figure>
+        <svg viewBox="0 0 760 160" style="width:100%;max-width:760px;height:auto" role="img" aria-label="HEAD points at the first node; each node has a data field and a pointer field holding the address of the next node, and the last node's pointer field holds NULL." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="l81h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <path d="M66 46 H104" marker-end="url(#l81h)"/>
+            <rect x="112" y="30" width="110" height="32"/>
+            <path d="M182 30 V62"/>
+            <path d="M204 46 H264" marker-end="url(#l81h)"/>
+            <rect x="272" y="30" width="110" height="32"/>
+            <path d="M342 30 V62"/>
+            <path d="M364 46 H418" marker-end="url(#l81h)"/>
+            <path d="M488 46 H546" marker-end="url(#l81h)"/>
+            <rect x="554" y="30" width="140" height="32"/>
+            <path d="M624 30 V62"/>
+            <path d="M147 64 V88" marker-end="url(#l81h)"/>
+            <path d="M202 64 L300 88" marker-end="url(#l81h)"/>
+          </g>
+          <g fill="#171719">
+            <circle cx="202" cy="46" r="3"/>
+            <circle cx="362" cy="46" r="3"/>
+          </g>
+          <g font-family="inherit" font-size="14" fill="#171719" text-anchor="middle">
+            <text x="147" y="51">data 1</text>
+            <text x="307" y="51">data 2</text>
+            <text x="589" y="51">data n</text>
+            <text x="659" y="51">NULL</text>
+            <text x="453" y="52">&#183;&#183;&#183;&#183;</text>
+            <text x="140" y="106">data field:</text>
+            <text x="140" y="124">holds the data element</text>
+            <text x="440" y="106">pointer field:</text>
+            <text x="440" y="124">holds the address of the next node</text>
+            <text x="290" y="150">&mdash; the node structure &mdash;</text>
+          </g>
+          <g font-family="inherit" font-size="15" fill="#171719">
+            <text x="10" y="51">HEAD</text>
+          </g>
+        </svg>
+      </figure>
+  <pre><code>struct structure-name
+  { list of data members;
+    struct structure-name *pointer-variable-name;
+  };</code></pre>
+      <p>&#9312; <code>HEAD</code> is the head pointer and <code>NULL</code> the empty pointer; when <code>HEAD == NULL</code> the list is empty.</p>
+      <p>&#9313; What comes before what among the data elements is shown by the pointer field of each node.</p>
 
-   struct Node {
-       int data;
-       struct Node *next;
-   };
+      <p><strong>2. Asking for the storage.</strong></p>
+      <p style="text-align:center;"><code>(struct structure-name *) malloc(number of bytes of store)</code> &nbsp;&hellip;&hellip;&nbsp; <code>free(p)</code></p>
+  <pre><code>#include &lt;stdio.h&gt;
+  #include &lt;stdlib.h&gt;
+  struct node          /* the node type, defined */
+  { int d;
+    struct node *next;
+  };
 
-   int main(void) {
-       struct Node *head = NULL;  // Initialize head pointer to NULL.
-       return 0;
-   }
-   </code></pre>
+  int main(void)       /* and how the structure is used */
+  { int x;
+    struct node *head, *p, *q;</code></pre>
   </div>
   <hr />
 
