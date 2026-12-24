@@ -5396,41 +5396,59 @@
     
   <div class="page" id="comm-page-48">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 48</div>
-  <p>2) Demodulation: Add a local oscillator, lock loop to extract the local oscillator. 2) Frequency抑制接收方案 Hartley, Weaver.</p>
-  <p>2. Frequency Modulation.
-1) Basic Concepts.
-Frequency Modulation
-$$ w(t) = a_2 + k_F V_{cm} \cos(2\pi f_c t) $$
-$$ \Delta w = k_F V_{cm} = m_F \Omega $$
-$$ \phi(t) = w(t) + m_F \sin(2\pi f_c t) $$
-$$ m_F = \frac{k_F V_{cm}}{\Omega} $$
-2) Frequency Modulation Signal Properties.
-$$ V_{fm} = \cos(\omega_c t + m_F \sin(2\pi f_c t)) $$
-$$ = Re\{ e^{j\omega_c t} e^{j m_F \sin(2\pi f_c t)} \} $$
-$$ = \sum_{n=-\infty}^{\infty} J_n(m_F) \cos(\omega_c t + n \Omega) t $$
-$$ \sum_{n=-\infty}^{\infty} J_n(m_F) = 1, \quad B W_F \approx 2(m_F + 1)F $$
-2) Frequency Modulation Signal Properties.
-$$ SNR_{fm} = \frac{\Delta W_c}{\Delta W_n}, \quad \Delta W_n = \frac{V_{cm}}{V_{cm}} (w_n - w_c) $$
-Solution: Frequency Modulation: High-pass (filter) to produce frequency modulation. Center frequency stability (f_c).</p>
-  <p>1) Frequency Modulation
-1) Technical Specifications.
-1) Linearity: f ~ v; Maximum frequency deviation Δf_m (requires constant bandwidth).
-2) Frequency Modulation Scheme
-1) Advantage: Low noise, high signal-to-noise ratio.
-2) Disadvantage: Complex filtering, phase shifting, and wave recovery equipment.
-3) Sideband Suppression
-The transmitted sideband and the suppressed sideband are anti-symmetric.
-1) Modulation: Similar to SSB, filter is easy to make.
-2) Demodulation: Add a local oscillator + lock loop; phase inversion.
-3) Amplitude Modulation
-Orthogonal carrier and local oscillator.
-Total transmission: Superheterodyne receiver.
-1) Intermediate frequency realization of channel selection: Low Q
-2) Demodulator before and after amplification to the intermediate frequency.
-3) High gain (AGC) gain is not high (non-linearity) not low (noise factor). Problem: Interference signal causing frequency modulation:
-$$ \begin{vmatrix} FMN & PMN & FMN \\ FMN & FMN & FMN \\ PMN & FMN & FMN \end{vmatrix} $$
-$$ SNR_{fm} = \frac{\Delta W_c}{\Delta W_n}, \quad \Delta W_n = \frac{V_{cm}}{V_{cm}} (w_n - w_c) $$
-Solution: Frequency Modulation: High-pass (filter) to produce frequency modulation. Center frequency stability (f_c).</p>
+    <p><strong>2) Demodulating:</strong> a pilot tone is sent along with the signal, and a phase-locked loop pulls the local carrier out of it.</p>
+    <p><strong>In its favour:</strong> it saves power and it saves bandwidth, and the signal-to-noise ratio is high.</p>
+    <p><strong>Against it:</strong> the filtering, the phase shifting, the quadrature work and the carrier recovery make the equipment complicated; and it will not carry direct current or very low frequencies.</p>
+
+    <p><strong>&#9315; Vestigial-sideband amplitude modulation.</strong></p>
+    <p>The part cut off the sideband that is sent, and the part left in of the sideband that is suppressed, are complementary and symmetrical about the carrier.</p>
+    <p><strong>1) Modulating:</strong> much as for single sideband, except that the filter is easy to build.</p>
+    <p><strong>2) Demodulating:</strong> a pilot tone and a phase-locked loop; a non-linear transformation.</p>
+
+    <p><strong>&#9316; Quadrature amplitude modulation.</strong></p>
+    <p>The carrier and the local carrier are in quadrature.</p>
+
+    <p><strong>In summary: the superheterodyne receiver.</strong></p>
+    <p><strong>&#9312;</strong> The channel is picked out at the intermediate frequency, where a low $Q$ will do.</p>
+    <p><strong>&#9313;</strong> The gain ahead of the demodulator is shared out between the radio frequency and the intermediate frequency.</p>
+    <p><strong>&#9314;</strong> The gain of the radio-frequency amplifier, the LNA, is neither high &mdash; that would cost linearity &mdash; nor low &mdash; that would cost noise figure.</p>
+    <p><strong>&#9315;</strong> The intermediate-frequency amplifier: high gain, stable, and easy to make.</p>
+    <p><strong>&#9316;</strong> A fixed intermediate frequency is easy to demodulate.</p>
+
+    <p><strong>&#9312; Converting twice.</strong></p>
+    <p>$$ \left\{ \begin{aligned} \text{the first mix:} \;\; & \text{a high intermediate frequency, where the image is easy to filter away} \\ \text{the second mix:} \;\; & \text{a low intermediate frequency, where the neighbours are easy to filter away} \\ & \text{and the selectivity there asks only a low } Q \end{aligned} \right. $$</p>
+    <p><strong>&#9313; Converting to zero frequency.</strong></p>
+    <p>$$ \left\{ \begin{aligned} &\text{there is no image interference} \\ &\text{the upper and lower sidebands are each other's image} \rightarrow \text{quadrature amplitude demodulation} \end{aligned} \right. $$</p>
+    <p><strong>&#9314; Receivers that reject the image:</strong> Hartley's and Weaver's.</p>
+
+    <p><strong>2. Angle modulation.</strong></p>
+    <p><strong>&#9312; The basic ideas.</strong></p>
+    <table>
+      <thead><tr><th>quantity</th><th>frequency modulation</th><th>phase modulation</th></tr></thead>
+      <tbody>
+        <tr><td>the instantaneous $\omega$</td><td>$\omega_c + K_F V_{\Omega m} \cos \Omega t$</td><td>$\omega_c - K_P V_{\Omega m} \Omega \sin \Omega t$</td></tr>
+        <tr><td>the frequency deviation $\Delta \omega$</td><td>$K_F V_{\Omega m} = m_F \Omega$</td><td>$K_P V_{\Omega m} \Omega = m_P \Omega$</td></tr>
+        <tr><td>the instantaneous $\varphi$</td><td>$\omega_c t + m_F \sin \Omega t$</td><td>$\omega_c t + m_P \cos \Omega t$</td></tr>
+        <tr><td>the phase deviation $m$</td><td>$m_F = \dfrac{K_F V_{\Omega m}}{\Omega}$</td><td>$m_P = K_P V_{\Omega m}$</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>&#9313; What a frequency-modulated signal is like.</strong></p>
+    <p>$$ \begin{aligned} V_{FM} &= \cos \big( \omega_c t + m_F \sin \Omega t \big) \\ &= \operatorname{Re} \left\{ e^{j \omega_c t}\, e^{j m_F \sin \Omega t} \right\} \\ &= \sum_{n=-\infty}^{\infty} J_n(m_F) \cos (\omega_c + n\Omega) t \end{aligned} $$</p>
+    <p>$$ \sum_{n=-\infty}^{\infty} J_n^{2}(m_F) = 1, \qquad BW_F \approx 2 \big( m_F + 1 \big) F \quad \text{about the centre frequency } f_c $$</p>
+    <p>Written in red across the top of the page, as the two limiting cases:</p>
+    <p>$$ \left\{ \begin{aligned} m_F \gg 1: \;\; & \text{wideband frequency modulation,} \quad BW \approx 2 m_F F = 2 \Delta f_m \\ m_F \ll 1: \;\; & \text{narrowband frequency modulation,} \quad BW \approx 2F \end{aligned} \right. $$</p>
+    <p>and, in the same red, what frequency modulation has over phase modulation: $BW_F \approx 2 K_F V_{\Omega m} + 2F$, which hardly moves as $F$ changes.</p>
+
+    <p><strong>The trouble:</strong> an interfering signal modulates the frequency as well.</p>
+    <div class="figure"><img src="images/comm_page_48_diag_1.png" class="diagram" alt="Sketch of the noise across the band: wedges labelled FM N widening towards the band edges and a plain triangle labelled PM N in the middle" /><div class="caption">Noise across the band: in frequency modulation it grows with the distance from the carrier (the hatched wedges), in phase modulation it does not.</div></div>
+    <p>$$ SNR_{FM} = \frac{\Delta \omega_s}{\Delta \omega_n}, \qquad \Delta \omega_n = \frac{V_{nm}}{V_{cm}} \big( \omega_n - \omega_c \big) $$</p>
+    <p><strong>The remedy:</strong></p>
+    <p>$$ \left. \begin{aligned} &\text{pre-emphasis before modulating: a high-pass, that is, a differentiator} \\ &\text{de-emphasis after demodulating: a low-pass, that is, an integrator} \end{aligned} \right\} \text{an even signal-to-noise ratio} $$</p>
+
+    <p><strong>&#9314; Ways of making frequency modulation, and the circuits for it.</strong></p>
+    <p><strong>1) What is asked of them.</strong></p>
+    <p>Linearity of $f$ against $u$; the largest frequency deviation $\Delta f_m$, which must not change across the band; the modulation sensitivity $S_F = \Delta f / \Delta v$; and the steadiness of the centre frequency $f_c$.</p>
   </div>
   <hr />
 
