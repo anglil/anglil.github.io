@@ -2025,48 +2025,55 @@
   
   <div class="page" id="page-62">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 62</div>
-  <p>2) From (1) we get:
-$$ I_C - \alpha_F I_E = (\alpha_F \alpha_F - 1) I_{cs} (e^{\frac{V_{BE}}{V_T}} - 1) $$
-which is:
-$$ I_C = \alpha_F I_E - (1 - \alpha_F \alpha_F) I_{cs} (e^{\frac{V_{BE}}{V_T}} - 1) $$
-and $I_{co}$ is the reverse saturation current when the emitter is open circuit ($I_E = 0$).</p>
-  <p>3) Mixed hybrid equivalent circuit.
-Rewrite (1) and (2):
-$$ I_E = I_{Es} (e^{\frac{V_{BE}}{V_T}} - 1) - \alpha_R I_{cs} (e^{\frac{V_{CE}}{V_T}} - 1) = I_{Es} (e^{\frac{V_{BE}}{V_T}} - 1) - I_{s} (e^{\frac{V_{CE}}{V_T}} - 1) $$
-$$ I_C = \alpha_F I_{Es} (e^{\frac{V_{BE}}{V_T}} - 1) - I_{cs} (e^{\frac{V_{CE}}{V_T}} - 1) = I_{s} (e^{\frac{V_{BE}}{V_T}} - 1) - I_{cs} (e^{\frac{V_{CE}}{V_T}} - 1) $$
-Let $I_{cc} = I_{s} (e^{\frac{V_{BE}}{V_T}} - 1)$, $I_{EE} = I_{s} (e^{\frac{V_{CE}}{V_T}} - 1)$
-$$ \beta_F = \frac{\alpha_F}{1 - \alpha_F} \quad \beta_R = \frac{\alpha_R}{1 - \alpha_R} $$
-$$ I_{OT} = I_{cc} - I_{EE} $$
-Then:
-$$ I_E = \frac{I_{s}}{\alpha_F} (e^{\frac{V_{BE}}{V_T}} - 1) - I_{s} (e^{\frac{V_{CE}}{V_T}} - 1) = \frac{I_{cc}}{\alpha_F} - I_{EE} = \frac{I_{cc}}{\alpha_F} - I_{cc} + I_{cc} - I_{EE} = \frac{I_{cc}}{\beta_F} + I_{cc} $$
-$$ I_C = I_{s} (e^{\frac{V_{BE}}{V_T}} - 1) - \frac{I_{cs}}{\alpha_R} (e^{\frac{V_{CE}}{V_T}} - 1) = I_{cc} - \frac{I_{EE}}{\alpha_R} = I_{cc} - I_{EE} + I_{EE} - \frac{I_{EE}}{\alpha_R} = -\frac{I_{EE}}{\beta_R} + I_{cc} $$
-The equivalent circuit includes three elements and three parameters $I_{s}$, $\beta_F$, $\beta_R$, which is the most common model.</p>
-  <p>4) According to Ebers-Moll's model, re-analyze the four working modes of the transistor.
-1) Amplification state (forward bias: $V_{BE} > 0$; reverse bias: $V_{BC} &lt; 0$).
-$$ \therefore |V_{BC}| >> V_T \quad (\text{I}_{cs} \to 0, e^{\frac{V_{BC}}{V_T}} - 1 \to -1) $$
-$$ I_C \approx \alpha_F I_E + (1 - \alpha_F \alpha_F) I_{cs} \approx \alpha_F I_E $$
-$$ I_B = I_E - I_C \approx (1 - \alpha_F) I_{Es} (e^{\frac{V_{BE}}{V_T}} - 1) $$</p>
+  <p>And taking $(2) - \alpha_F\times(1)$,</p>
+  <p>$$ I_C - \alpha_F I_E = \big(\alpha_R\alpha_F - 1\big)\,I_{CS}\left(e^{\,V_{BC}/V_T} - 1\right) $$</p>
+  <p>that is,</p>
+  <p>$$ I_C = \alpha_F I_E - \big(1 - \alpha_R\alpha_F\big)\,I_{CS}\left(e^{\,V_{BC}/V_T} - 1\right) $$</p>
+  <p>and</p>
+  <p>$$ I_{CO} = \big(1 - \alpha_R\alpha_F\big)\,I_{CS} $$</p>
+  <p>is called the reverse saturation current of the collector with the emitter open ($I_E = 0$).</p>
+  <div class="figure"><img src="images/page_62_diag_1.png" class="diagram" alt="Current-transport equivalent circuit with the two controlled sources alpha_R I_C and alpha_F I_E and the two junction diodes carrying I_EO and I_CO" /><div class="caption">The current-transport form: the controlled sources $\alpha_R I_C$ and $\alpha_F I_E$ together with the two junction diodes $I_{EO}\left(e^{V_{BE}/V_T} - 1\right)$ and $I_{CO}\left(e^{V_{BC}/V_T} - 1\right)$.</div></div>
+  <p><strong>3) The hybrid-&pi; form of the equivalent circuit.</strong></p>
+  <p>Rewrite (1) and (2):</p>
+  <p>$$ I_E = I_{ES}\left(e^{\,V_{BE}/V_T} - 1\right) - \alpha_R I_{CS}\left(e^{\,V_{BC}/V_T} - 1\right) = I_{ES}\left(e^{\,V_{BE}/V_T} - 1\right) - I_S\left(e^{\,V_{BC}/V_T} - 1\right) $$</p>
+  <p>$$ I_C = \alpha_F I_{ES}\left(e^{\,V_{BE}/V_T} - 1\right) - I_{CS}\left(e^{\,V_{BC}/V_T} - 1\right) = I_S\left(e^{\,V_{BE}/V_T} - 1\right) - I_{CS}\left(e^{\,V_{BC}/V_T} - 1\right) $$</p>
+  <p>Putting</p>
+  <p>$$ I_{CC} = I_S\left(e^{\,V_{BE}/V_T} - 1\right), \qquad I_{EE} = I_S\left(e^{\,V_{BC}/V_T} - 1\right) $$</p>
+  <p>$$ \beta_F = \frac{\alpha_F}{1 - \alpha_F}, \qquad \beta_R = \frac{\alpha_R}{1 - \alpha_R}, \qquad I_{CT} = I_{CC} - I_{EE} $$</p>
+  <p>gives</p>
+  <p>$$ I_E = \frac{I_S}{\alpha_F}\left(e^{\,V_{BE}/V_T} - 1\right) - I_S\left(e^{\,V_{BC}/V_T} - 1\right) = \frac{I_{CC}}{\alpha_F} - I_{EE} = \frac{I_{CC}}{\alpha_F} - I_{CC} + I_{CC} - I_{EE} = \frac{I_{CC}}{\beta_F} + I_{CT} $$</p>
+  <p>$$ I_C = I_S\left(e^{\,V_{BE}/V_T} - 1\right) - \frac{I_S}{\alpha_R}\left(e^{\,V_{BC}/V_T} - 1\right) = I_{CC} - \frac{I_{EE}}{\alpha_R} = I_{CC} - I_{EE} + I_{EE} - \frac{I_{EE}}{\alpha_R} = I_{CT} - \frac{I_{EE}}{\beta_R} $$</p>
+  <p>So the equivalent circuit contains three elements and three parameters, $I_S$, $\beta_F$ and $\beta_R$; it is the model most often used.</p>
+  <div class="figure"><img src="images/page_62_diag_2.png" class="diagram" alt="Hybrid-pi equivalent circuit with a diode carrying I_EE over beta_R between base and collector, a diode carrying I_CC over beta_F from base to emitter, and the transport current source I_CT" /><div class="caption">The hybrid-&pi; form: the diode $I_{EE}/\beta_R$ between base and collector, the diode $I_{CC}/\beta_F$ from base to emitter, and the transport source $I_{CT}$ from collector to emitter.</div></div>
+  <p><strong>&#9734; The four working modes seen again through the Ebers&ndash;Moll model.</strong></p>
+  <p><strong>1) The amplifying state</strong> ($J_E$ forward biased, $V_{BE} > 0$; $J_C$ reverse biased, $V_{BC} &lt; 0$).</p>
+  <p>Since $|V_{BC}| \gg V_T$, we have $I_{CS} \rightarrow 0$ and $e^{\,V_{BC}/V_T} - 1 \rightarrow -1$, so</p>
+  <p>$$ I_E \approx I_{ES}\left(e^{\,V_{BE}/V_T} - 1\right) $$</p>
+  <p>$$ I_C \approx \alpha_F I_E + \big(1 - \alpha_R\alpha_F\big)I_{CS} \approx \alpha_F I_E $$</p>
+  <p>$$ I_B = I_E - I_C \approx \big(1 - \alpha_F\big)\,I_{ES}\left(e^{\,V_{BE}/V_T} - 1\right) $$</p>
   </div>
   <hr />
 
   
   <div class="page" id="page-63">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 63</div>
-  <p>The note discusses the behavior of a transistor in different operating states. It starts by explaining the relationship between collector current (Ic), base current (Ib), and emitter current (Ie) under normal operating conditions. It notes that as the base-emitter voltage (VBE) increases, Ie, Ib, and Ic all increase. However, when VBE reaches a certain value, Ie, Ib, and Ic follow an exponential pattern of change.</p>
-  <p>2) Cut-off State (JE reverse biased: VBE &lt; 0; JC reverse biased: VBC &lt; 0):
-- Since |VBC| >> Vt and |VBE| >> Vt,
-- IE ≈ -Ies + αF Ics
-- IC ≈ -αF Ies + Ics
-- IB = Ie - IC ≈ -(1 - αF) Ies - (1 - αF) Ics.
-- It is evident that all currents are very small, indicating the transistor exhibits high resistance characteristics.</p>
-  <p>3) Saturation State (JE forward biased: VBE > 0; JC forward biased: VBC > 0):
-- From (1) and (2), it is known that VBC makes IB and IC smaller, while VBE makes IE and IC larger.
-- Therefore, under the same VBE, the saturation state's collector and base currents are smaller than in the amplification state.
-- Since both JE and JC are in the forward biased state, they are in a low resistance state, and CE is nearly short-circuited.</p>
-  <p>4) Reverse State (JE reverse biased: VBE &lt; 0; JC forward biased: VBC > 0):
-- IE ≈ αF IC - (1 - αF) Ies = αF IC - Ies.
-- Due to αF being very small, IC's control over IE is weak.</p>
-  <p>The note also mentions the transient model of a transistor and its non-linear characteristics.</p>
+  <p>Comparing this with $I_C = \bar{\alpha}\,I_E + I_{CBO}$ gives</p>
+  <p>$$ \left\{ \begin{aligned} \alpha_F &= \bar{\alpha} \\ \big(1 - \alpha_F\alpha_R\big)\,I_{CS} &= I_{CBO} \end{aligned} \right. $$</p>
+  <p>So $I_E$, $I_C$ and $I_B$ all grow as $V_{BE}$ grows; and once $V_{BE}$ has reached a certain value, $I_E$, $I_C$ and $I_B$ vary exponentially with $V_{BC}$.</p>
+  <p><strong>2) The cut-off state</strong> ($J_E$ reverse biased, $V_{BE} &lt; 0$; $J_C$ reverse biased, $V_{BC} &lt; 0$).</p>
+  <p>Since $|V_{BC}| \gg V_T$ and $|V_{BE}| \gg V_T$,</p>
+  <p>$$ I_E \approx -I_{ES} + \alpha_R I_{CS} $$</p>
+  <p>$$ I_C \approx -\alpha_F I_{ES} + I_{CS} $$</p>
+  <p>$$ I_B = I_E - I_C \approx -\big(1 - \alpha_F\big)I_{ES} - \big(1 - \alpha_R\big)I_{CS} $$</p>
+  <p>All the terminal currents are therefore very small, and the transistor shows a high-resistance character.</p>
+  <p><strong>3) The saturation state</strong> ($J_E$ forward biased, $V_{BE} > 0$; $J_C$ forward biased, $V_{BC} > 0$).</p>
+  <p>From (1) and (2), $V_{BC}$ decreases $I_E$ and $I_C$ while $V_{BE}$ increases them. So at one and the same $V_{BE}$, the collector current and the emitter current in saturation are smaller than they are in the amplifying state. And since both junctions $J_E$ and $J_C$ are forward biased, both are in a low-resistance state, so that the collector&ndash;emitter path is nearly a short circuit.</p>
+  <p><strong>4) The reverse state</strong> ($J_E$ reverse biased, $V_{BE} &lt; 0$; $J_C$ forward biased, $V_{BC} > 0$).</p>
+  <p>$$ I_E \approx \alpha_R I_C - \big(1 - \alpha_F\alpha_R\big)I_{ES} = \alpha_R I_C - I_{EO} $$</p>
+  <p>and since $\alpha_R$ is very small, $I_C$ controls $I_E$ only feebly.</p>
+  <p><strong>The transient model of the transistor.</strong></p>
+  <div class="figure"><img src="images/page_63_diag_1.png" class="diagram" alt="Full transient model of the transistor, with the base, collector and emitter bulk resistances, the junction and diffusion capacitances of both junctions, the two diodes and the transport current source" /><div class="caption">The complete transient model: the bulk resistances $r_{bb'}$, $r_{cc'}$ and $r_{ee'}$, the junction and diffusion capacitances $C_{jE}$, $C_{DE}$, $C_{jC}$, $C_{DC}$, the diodes $I_{CC}/\beta_F$ and $I_{EE}/\beta_R$, and the transport source $I_{CT}$.</div></div>
+  <p>It applies to the large-signal working state, and it is a non-linear model.</p>
   </div>
   <hr />
 
