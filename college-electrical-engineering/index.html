@@ -4335,26 +4335,37 @@
     
   <div class="page" id="comm-page-28">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 28</div>
-  <p>Here's the extracted English text and mathematical formulas from the handwritten note:</p>
-  <p>---</p>
-  <p><strong>Mathematical Formulas:</strong></p>
-  <p>$$ R_{01} = R_{1} + \frac{16e1 + R_{3}}{\beta + 1} $$</p>
-  <p>$$ R_{02} = R_{2} \cdot R_{12} = (\beta + 1) \cdot R_{8e2} / (\beta + 1) $$</p>
-  <p>$$ A_{V3} = \frac{(\beta + 1) \cdot (R_{7} // R_{14})}{R_{6e4} + (\beta + 1) \cdot (R_{7} // R_{14})} $$</p>
-  <p>$$ R_{13} = R_{6e4} + (\beta + 1) \cdot (R_{7} // R_{14}) $$</p>
-  <p>$$ R_{03} = \frac{R_{6e4} + R_{02} // R_{7}}{\beta + 1} $$</p>
-  <p>$$ A_{V0} = \frac{(\beta + 1) \cdot R_{8}}{R_{6e5} + (\beta + 1) \cdot R_{8}} $$</p>
-  <p>$$ R_{14} = R_{6e5} + (\beta + 1) \cdot R_{8} $$</p>
-  <p>$$ R_{04} = R_{8} // \frac{R_{6e5} + R_{03}}{\beta + 1} $$</p>
-  <p><strong>Text:</strong></p>
-  <p>3.9.8. Voltage Source/Resistor Biasing (Input Terminal Direct)</p>
-  <p>3.9.9. CC-CC-CC. Simulation Switch</p>
-  <p>3.9.6. CE-CB Differential Amplifier, Current Source Load</p>
-  <p>3.9.7. CC-CB Differential Amplifier - Class AB Output Stage</p>
-  <p>(Continuous Current Source Load)</p>
-  <p>Work Principle: CC-CB-CE Voltage Gain High</p>
-  <p>---</p>
-  <p>The formulas and text are presented as they appear in the image, including the mathematical notations and the Chinese text.</p>
+    <p>Continuing the CC&ndash;CB / CC&ndash;CC chain:</p>
+    <p>$$ R_{o1} = R_1 + \frac{r_{be1} + R_S}{\beta + 1}, \qquad R_{o2} = R_2, \qquad R_{i2} = \frac{r_{be2}}{\beta + 1} $$</p>
+    <p>$$ A_{v3} = \frac{(\beta+1)\,(R_7 \parallel R_{i4})}{r_{be4} + (\beta+1)(R_7 \parallel R_{i4})}, \qquad R_{i3} = r_{be4} + (\beta+1)\,(R_7 \parallel R_{i4}) $$</p>
+    <p>$$ R_{o3} = \frac{r_{be4} + R_{o2}}{\beta + 1} \parallel R_7 $$</p>
+    <p>$$ A_{v4} = \frac{(\beta+1) R_8}{r_{be5} + (\beta+1) R_8}, \qquad R_{i4} = r_{be5} + (\beta+1) R_8, \qquad R_{o4} = R_8 \parallel \frac{r_{be5} + R_{o3}}{\beta + 1} $$</p>
+
+    <p><strong>In summary: multistage amplifiers and the B&ndash;E equivalent-polarity method.</strong></p>
+    <ol>
+      <li>$R_i$ may depend on the $R_i$ of the stage behind it (in a common-collector stage);</li>
+      <li>$R_o$ may depend on the $R_o$ of the stage in front of it (again, common collector);</li>
+      <li>$A_v$ depends on the load, which is to say on the next stage's $R_i$;</li>
+      <li>in using the B&ndash;E equivalent-polarity method, mind which resistances end up in series and which in parallel after the conversion, and &mdash; where the output resistance is infinite &mdash; mind the blocking action of the current source.</li>
+    </ol>
+    <p>The conversion itself:</p>
+    <p>$$ E \rightarrow B: \;\times (\beta + 1), \qquad B \rightarrow E: \;\div (\beta + 1) $$</p>
+
+    <p><strong>3.9.6 A CE&ndash;CB differential amplifier with a current-source load.</strong></p>
+    <p><strong>How it works.</strong> $D_1$ and $D_2$ bootstrap the common mode, pinning the $V_{CE}$ of $T_1$ and $T_2$ at about $0.7\,\text{V}$.</p>
+    <p><strong>Dynamic behaviour.</strong></p>
+    <p>$$ A = \frac{V_{od}}{2 V_{id}} = \frac{\beta\,(r_{ce6} + r_{ce7})}{2\, r_{be2}} $$</p>
+
+    <p><strong>3.9.7 A CC&ndash;CB differential amplifier feeding a class-AB complementary output stage</strong> (with a current-source load).</p>
+    <p><strong>How it works.</strong> CC&ndash;CB&ndash;CE, which gives a high voltage gain.</p>
+    <p>$$ \left\{ \begin{aligned} R_i &= r_{be2} + (\beta+1) R_i' \\ R_i' &= \frac{r_{be4}}{\beta + 1} \end{aligned} \right. $$</p>
+
+    <p><strong>3.9.8 Voltage-source or resistor bias, with the input d.c.-blocked: differential amplifier followed by a common-collector stage.</strong></p>
+    <p><strong>How it works.</strong> The common-mode gain is zero; in differential mode the circuit is CE&ndash;CC.</p>
+    <p>$$ A_{v1} = \frac{\beta\,(2 R_5 \parallel R_{i2})}{R_8 + r_{be} + (\beta+1) R_7}, \qquad R_{i2} = r_{be4} + (\beta+1) R_9 $$</p>
+    <p>$$ A_{v2} = \frac{(\beta+1) R_9}{r_{be4} + (\beta+1) R_9} $$</p>
+
+    <p><strong>3.9.9 CC&ndash;CC&ndash;CC: the analogue switch.</strong></p>
   </div>
   <hr />
 
