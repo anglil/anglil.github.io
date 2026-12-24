@@ -2175,43 +2175,47 @@
   
   <div class="page" id="page-68">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 68</div>
-  <p>2) AC Parameters:
-- Common Emitter AC Current Gain β = ΔIC / ΔIB | VCE = const.
-- Common Base AC Current Gain α = ΔIC / ΔIE | VBE = const.
-- Characteristic Frequency fT. Due to the existence of junction capacitors, the phase shift between IC and IB increases. When fT is sufficiently high, the phase shift between IC and IB is π/2. β = 2c / Ib. The frequency at which β drops to 1 is the characteristic frequency fT.</p>
-3) Limit Parameters:
-- Collector Maximum Allowable Current Icm. When IC is too small, the recombination of carriers in the base region reduces the base current, thus decreasing IC. When IC is too large, the injection of carriers into the base region is too high, and the base region becomes highly doped. To maintain the neutrality of the base region, the external circuit must inject a large number of holes into the base region, which will diffuse into the emitter region, causing IC to decrease. When IC drops to 2/3 of its maximum value, the corresponding collector current is Icm.
-- Emitter Open Circuit Collector Reverse Breakdown Voltage V(BR)CEO. 
-  <div class="figure"><img src="images/page_68_diag_1.png" class="diagram" alt="Page 68 Diagram 1" /></div>
-  <p>$$
-\beta = \frac{\Delta I_C}{\Delta I_B} \mid V_{CE} = \text{const.}
-$$</p>
-  <p>$$
-\alpha = \frac{\Delta I_C}{\Delta I_E} \mid V_{BE} = \text{const.}
-$$</p>
-  <p>$$
-\beta = \frac{2c}{I_b}
-$$</p>
-  <p>$$
-V_{(BR)CEO}
-$$</p>
+  <p><strong>2) The a.c. parameters.</strong></p>
+  <p><strong>&#9651; The common-emitter a.c. current amplification factor.</strong></p>
+  <p>$$ \beta = \left.\frac{\Delta i_C}{\Delta i_B}\right|_{V_{CE} = \text{const}} $$</p>
+  <p><strong>&#9651; The common-base a.c. current amplification factor.</strong></p>
+  <p>$$ \alpha = \left.\frac{\Delta i_C}{\Delta i_E}\right|_{V_{CB} = \text{const}} $$</p>
+  <p><strong>&#9651; The characteristic frequency $f_T$.</strong> Because of the junction capacitances, $\beta$ is a function of the working frequency $f$; and once $f$ is large enough there is a phase shift between $i_C$ and $i_B$. Writing</p>
+  <p>$$ \beta = \frac{\dot{I}_C}{\dot{I}_B} $$</p>
+  <p>the frequency at which $|\beta|$ has fallen to $1$ is the characteristic frequency $f_T$.</p>
+  <p><strong>3) The limiting parameters.</strong></p>
+  <p><strong>&#9651; The maximum permissible collector current $I_{CM}$.</strong></p>
+  <p>When $i_C$ is too small, the recombination of carriers inside the space-charge region of the emitter junction increases the base current, and $\beta$ falls.</p>
+  <p>When $i_C$ is too large, the concentration of electrons injected from the emitter region into the base becomes great enough to be comparable with the hole concentration of the base itself. To keep the base electrically neutral the external circuit must then supply a large number of holes to it, and these diffuse towards the emitter region &mdash; which again makes $\beta$ fall.</p>
+  <div class="figure"><img src="images/page_68_diag_1.png" class="diagram" alt="Common-emitter circuit beside a curve of the current amplification factor against collector current, rising to a maximum and falling away on either side" /><div class="caption">$\beta$ against $i_C$: it rises to a maximum and falls away on both sides.</div></div>
+  <p>The collector current at which $\beta$ has fallen to $\tfrac{2}{3}$ of its greatest value is taken as $I_{CM}$.</p>
+  <p><strong>&#9651; The reverse breakdown voltage of the collector with the emitter open, $V_{(BR)CBO}$.</strong></p>
+  <div class="figure"><img src="images/page_68_diag_2.png" class="diagram" alt="Test circuit for the collector-base breakdown voltage, with the emitter left open" /><div class="caption">Test circuit for $V_{(BR)CBO}$.</div></div>
+  <p><strong>&#9651; The reverse breakdown voltage of the emitter junction with the collector open, $V_{(BR)EBO}$.</strong></p>
+  <div class="figure"><img src="images/page_68_diag_3.png" class="diagram" alt="Test circuit for the emitter-base breakdown voltage, with the collector left open" /><div class="caption">Test circuit for $V_{(BR)EBO}$.</div></div>
   </div>
   <hr />
 
   
   <div class="page" id="page-69">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 69</div>
-  <p>△ Base open circuit when the collector and emitter have a reverse breakdown voltage V(BR)CEO</p>
-  <p>$$V(BR)CEO > V(BR)CEO > V(BR)BBO$$</p>
-  <p>△ Collector maximum allowable power dissipation Pcm.
-$$Pc \propto Ic \cdot Ic$$
-In the amplification state, Vce is mostly dropped on the collector. The collector mainly dissipates power.
-$$\therefore CE mode, ensure Ic &lt; Icm, Vce &lt; V(BR)CEO, Pc &lt; Pcm$$</p>
-  <p>△ Transistor application.
-When working in the amplification region, it has a positive control effect, equivalent to a controlled current source.
-When working in the saturation region and cutoff region, it has a switching characteristic, equivalent to a controlled switch.</p>
-  <p>1) Transistor amplification circuit.
-$$V_{cc}$$</p>
+  <p><strong>&#9651; The reverse breakdown voltage between collector and emitter with the base open, $V_{(BR)CEO}$.</strong></p>
+  <div class="figure"><img src="images/page_69_diag_1.png" class="diagram" alt="Test circuit for the collector-emitter breakdown voltage, with the base left open" /><div class="caption">Test circuit for $V_{(BR)CEO}$.</div></div>
+  <p>$$ V_{(BR)CBO} > V_{(BR)CEO} > V_{(BR)EBO} $$</p>
+  <p><strong>&#9651; The maximum permissible collector dissipation $P_{CM}$.</strong></p>
+  <p>$$ P_C \approx V_{CE}\,i_C $$</p>
+  <p>In the amplifying state the greater part of $V_{CE}$ falls across the collector junction, so $P_C$ is dissipated mainly there. Hence in the common-emitter connection one must keep</p>
+  <p>$$ i_C &lt; I_{CM}, \qquad V_{CE} &lt; V_{(BR)CEO}, \qquad P_C &lt; P_{CM} $$</p>
+  <div class="figure"><img src="images/page_69_diag_2.png" class="diagram" alt="Output characteristics with the hatched safe operating area bounded above by the maximum collector current, on the right by the breakdown voltage and by the hyperbola of constant dissipation" /><div class="caption">The hatched region is the safe operating area: bounded above by $I_{CM}$, on the right by $V_{(BR)CEO}$, and by the hyperbola $P_C = V_{CE}\,i_C$ in between. Extrapolated to the left the characteristics meet at $-V_A$.</div></div>
+  <p><strong>&#9319; Applications of the transistor.</strong></p>
+  <p>Working in the amplifying region it exerts a forward controlled action, and is equivalent to a controlled current source. Working in the saturation and cut-off regions it has a switching character, and is equivalent to a controlled switch.</p>
+  <p><strong>1) The transistor amplifier circuit.</strong></p>
+  <div class="figure"><img src="images/page_69_diag_3.png" class="diagram" alt="Common-emitter amplifier with the base fed through R_B from the bias source and the signal source, and the collector loaded by R_C to the supply" /><div class="caption">The base is fed through $R_B$ from the bias source $V_{BB}$ with the signal $v_s$ in series; the collector is loaded by $R_C$ to the supply $V_{CC}$, and the output $v_o$ is taken at the collector.</div></div>
+  <p>First, $V_{BB}$ must be large enough that</p>
+  <p>$$ V_{BB} + v_s > V_{th} $$</p>
+  <p>and at the same time</p>
+  <p>$$ v_o = V_{CE} = V_{CC} - R_C\,i_C > V_{BE} $$</p>
+  <p>so that the transistor works in the amplifying region. Here $v_s = V_{sm}\sin\omega t$ with $V_{sm} \ll V_{BB}$.</p>
   </div>
   <hr />
 
