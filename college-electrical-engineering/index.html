@@ -5910,29 +5910,108 @@
     
   <div class="page" id="comm-page-54">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 54</div>
-  <p>5. PLL's stability.
-- First-order loop stable. 90°
-- Second-order loop due to parasitic capacitance may not be stable. 180°</p>
-  <p>6. PLL's noise characteristics.
-- Input noise &lt; closed-loop transfer function. H(s)
-- VCO phase noise &lt; open-loop transfer function. H(s)</p>
-  <p>4. PLL's nonlinearity analysis.
-- Tracking: lock → relock = linear (ωio = ωoo) → capture
-- Capture: unlock → lock = nonlinear. (ωio ≠ ωoo) → capture
-- Fast capture range ≤ capture range ≤ lock range.
-- Capture range: maximum initial frequency difference that can enter the lock range.
-- Fast capture range: within 2π can enter the lock range.</p>
-  <p>7. First-order loop nonlinearity analysis (eg. phase detection).
-$$\varphi_e(t) + K_p \sin(\varphi_e(t)) = \Delta \omega_i = \omega_{io} - \omega_{oo}$$
-$$\varphi_e(t) - \varphi_e(t) \text{ graph: }$$</p>
-<div class="figure"><img src="images/comm_page_54_diag_1.png" class="diagram" alt="Page 54 Diagram 1" /></div>
-  <p>$$\varphi_{eq} = \arcsin \frac{\Delta \omega_i}{K_p} + 2n\pi. (\varphi_e = 0)$$</p>
-<div class="figure"><img src="images/comm_page_54_diag_2.png" class="diagram" alt="Page 54 Diagram 2" /></div>
-  <p>5. Integrated phase-locked loop.
-6. Phase-locked loop applications.
-1. Narrowband tracking filter - narrowband tracking loop (carrier tracking).
-2. Solve the problem of the center frequency change in general receivers and the widening of the intermediate frequency bandwidth, which affects the signal-to-noise ratio.</p>
-<div class="figure"><img src="images/comm_page_54_diag_3.png" class="diagram" alt="Page 54 Diagram 3" /></div>
+    <p><em>Two notes in red across the top of the page: if the largest frequency deviation is greater than the capture range, put an amplifier after the phase detector to win a larger d.c. loop gain. And: a first-order loop captures by phase alone; a second-order loop pulls the frequency in first and then captures the phase.</em></p>
+
+    <p><strong>&#9316; Whether the loop is stable.</strong></p>
+    <p>$$ \left\{ \begin{aligned} &\text{a first-order loop is stable always} && 90^{\circ} \\ &\text{a second-order loop may not be, on account of stray parameters} && 180^{\circ} \end{aligned} \right. $$</p>
+
+    <p><strong>&#9317; Noise in the loop.</strong></p>
+    <p>$$ \left\{ \begin{aligned} \text{noise at the input} \;\;&\longleftarrow\;\; \text{the closed-loop transfer function } H(s) \\ \text{the VCO's phase noise} \;\;&\longleftarrow\;\; \text{the error transfer function } H_e(s) \end{aligned} \right. $$</p>
+
+    <p><strong>4. The loop treated as non-linear.</strong></p>
+    <p>$$ \left\{ \begin{aligned} \text{tracking:} \;\; & \text{locked} \rightarrow \text{locked again; linear } ( \omega_{io} = \omega_{oo} ) \rightarrow \text{the hold-in range} \\ \text{capture:} \;\; & \text{out of lock} \rightarrow \text{locked; non-linear } ( \omega_{io} \ne \omega_{oo} ) \rightarrow \text{the capture range} \end{aligned} \right. $$</p>
+    <p>$$ \text{the fast-capture range} \;\le\; \text{the capture range} \;\le\; \text{the hold-in range} $$</p>
+    <p>$$ \left\{ \begin{aligned} \text{the capture range:} \;\; & \text{the largest starting frequency difference from which it can still lock} \\ \text{the fast-capture range:} \;\; & \text{the range from which it locks within } 2\pi \end{aligned} \right. $$</p>
+
+    <p><strong>&#9312; A first-order loop, treated as non-linear</strong> &mdash; with a sinusoidal detector characteristic, say.</p>
+    <p>$$ \dot{\varphi}_e(t) + K_P \sin \varphi_e(t) = \Delta \omega_i = \omega_{io} - \omega_{oo} \qquad \text{(taking the input as a single tone)} $$</p>
+    <p>Plotting $\dot{\varphi}_e$ against $\varphi_e$ gives the phase portrait:</p>
+    <div class="figure">
+    <svg viewBox="0 0 700 265" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="Phase plane of a first-order loop: the rate of change of the phase error against the phase error, a sine curve lifted by the frequency offset, with stable and unstable equilibria alternating"
+         style="max-width:100%; height:auto; color:inherit;">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M70 215 V62"/><path d="M64 70 L70 58 L76 70 Z" fill="currentColor" stroke="none"/>
+        <path d="M40 170 H648"/><path d="M640 164 L652 170 L640 176 Z" fill="currentColor" stroke="none"/>
+        <path d="M 70.0 112.9 L 71.3 114.2 L 72.6 115.6 L 73.9 117.1 L 75.2 118.8 L 76.5 120.4 L 77.9 122.2 L 79.2 124.1 L 80.5 126.0 L 81.8 128.0 L 83.1 130.0 L 84.4 132.1 L 85.7 134.3 L 87.0 136.5 L 88.3 138.7 L 89.6 141.0 L 91.0 143.3 L 92.3 145.6 L 93.6 148.0 L 94.9 150.3 L 96.2 152.7 L 97.5 155.0 L 98.8 157.4 L 100.1 159.7 L 101.4 162.0 L 102.7 164.3 L 104.0 166.5 L 105.4 168.8 L 106.7 170.9 L 108.0 173.0 L 109.3 175.1 L 110.6 177.1 L 111.9 179.0 L 113.2 180.9 L 114.5 182.6 L 115.8 184.3 L 117.1 185.9 L 118.5 187.5 L 119.8 188.9 L 121.1 190.2 L 122.4 191.4 L 123.7 192.6 L 125.0 193.6 L 126.3 194.5 L 127.6 195.3 L 128.9 196.0 L 130.2 196.5 L 131.5 197.0 L 132.9 197.3 L 134.2 197.5 L 135.5 197.6 L 136.8 197.6 L 138.1 197.4 L 139.4 197.1 L 140.7 196.7 L 142.0 196.2 L 143.3 195.6 L 144.6 194.9 L 146.0 194.0 L 147.3 193.0 L 148.6 192.0 L 149.9 190.8 L 151.2 189.5 L 152.5 188.1 L 153.8 186.6 L 155.1 185.1 L 156.4 183.4 L 157.7 181.6 L 159.0 179.8 L 160.4 177.9 L 161.7 176.0 L 163.0 173.9 L 164.3 171.9 L 165.6 169.7 L 166.9 167.5 L 168.2 165.3 L 169.5 163.0 L 170.8 160.7 L 172.1 158.4 L 173.5 156.1 L 174.8 153.7 L 176.1 151.4 L 177.4 149.0 L 178.7 146.7 L 180.0 144.3 L 181.3 142.0 L 182.6 139.7 L 183.9 137.5 L 185.2 135.3 L 186.5 133.1 L 187.9 130.9 L 189.2 128.9 L 190.5 126.9 L 191.8 124.9 L 193.1 123.0 L 194.4 121.2 L 195.7 119.5 L 197.0 117.8 L 198.3 116.3 L 199.6 114.8 L 201.0 113.5 L 202.3 112.2 L 203.6 111.0 L 204.9 110.0 L 206.2 109.0 L 207.5 108.2 L 208.8 107.5 L 210.1 106.9 L 211.4 106.4 L 212.7 106.0 L 214.0 105.8 L 215.4 105.6 L 216.7 105.6 L 218.0 105.7 L 219.3 105.9 L 220.6 106.3 L 221.9 106.8 L 223.2 107.4 L 224.5 108.1 L 225.8 108.9 L 227.1 109.8 L 228.5 110.8 L 229.8 112.0 L 231.1 113.2 L 232.4 114.6 L 233.7 116.0 L 235.0 117.6 L 236.3 119.2 L 237.6 120.9 L 238.9 122.7 L 240.2 124.6 L 241.5 126.5 L 242.9 128.5 L 244.2 130.6 L 245.5 132.7 L 246.8 134.9 L 248.1 137.1 L 249.4 139.3 L 250.7 141.6 L 252.0 143.9 L 253.3 146.3 L 254.6 148.6 L 256.0 150.9 L 257.3 153.3 L 258.6 155.7 L 259.9 158.0 L 261.2 160.3 L 262.5 162.6 L 263.8 164.9 L 265.1 167.1 L 266.4 169.3 L 267.7 171.5 L 269.0 173.6 L 270.4 175.6 L 271.7 177.6 L 273.0 179.5 L 274.3 181.3 L 275.6 183.1 L 276.9 184.8 L 278.2 186.3 L 279.5 187.8 L 280.8 189.2 L 282.1 190.5 L 283.5 191.7 L 284.8 192.8 L 286.1 193.8 L 287.4 194.7 L 288.7 195.5 L 290.0 196.1 L 291.3 196.7 L 292.6 197.1 L 293.9 197.4 L 295.2 197.5 L 296.5 197.6 L 297.9 197.5 L 299.2 197.3 L 300.5 197.0 L 301.8 196.6 L 303.1 196.1 L 304.4 195.4 L 305.7 194.6 L 307.0 193.8 L 308.3 192.8 L 309.6 191.7 L 311.0 190.4 L 312.3 189.1 L 313.6 187.7 L 314.9 186.2 L 316.2 184.6 L 317.5 182.9 L 318.8 181.2 L 320.1 179.3 L 321.4 177.4 L 322.7 175.4 L 324.0 173.4 L 325.4 171.3 L 326.7 169.2 L 328.0 167.0 L 329.3 164.7 L 330.6 162.4 L 331.9 160.1 L 333.2 157.8 L 334.5 155.5 L 335.8 153.1 L 337.1 150.8 L 338.5 148.4 L 339.8 146.1 L 341.1 143.7 L 342.4 141.4 L 343.7 139.2 L 345.0 136.9 L 346.3 134.7 L 347.6 132.5 L 348.9 130.4 L 350.2 128.3 L 351.5 126.3 L 352.9 124.4 L 354.2 122.5 L 355.5 120.8 L 356.8 119.1 L 358.1 117.4 L 359.4 115.9 L 360.7 114.5 L 362.0 113.1 L 363.3 111.9 L 364.6 110.7 L 366.0 109.7 L 367.3 108.8 L 368.6 108.0 L 369.9 107.3 L 371.2 106.7 L 372.5 106.3 L 373.8 105.9 L 375.1 105.7 L 376.4 105.6 L 377.7 105.6 L 379.0 105.8 L 380.4 106.0 L 381.7 106.4 L 383.0 106.9 L 384.3 107.5 L 385.6 108.3 L 386.9 109.1 L 388.2 110.1 L 389.5 111.1 L 390.8 112.3 L 392.1 113.6 L 393.5 114.9 L 394.8 116.4 L 396.1 118.0 L 397.4 119.6 L 398.7 121.4 L 400.0 123.2 L 401.3 125.1 L 402.6 127.0 L 403.9 129.0 L 405.2 131.1 L 406.5 133.2 L 407.9 135.4 L 409.2 137.7 L 410.5 139.9 L 411.8 142.2 L 413.1 144.5 L 414.4 146.9 L 415.7 149.2 L 417.0 151.6 L 418.3 153.9 L 419.6 156.3 L 421.0 158.6 L 422.3 160.9 L 423.6 163.2 L 424.9 165.5 L 426.2 167.7 L 427.5 169.9 L 428.8 172.0 L 430.1 174.1 L 431.4 176.1 L 432.7 178.1 L 434.0 180.0 L 435.4 181.8 L 436.7 183.5 L 438.0 185.2 L 439.3 186.7 L 440.6 188.2 L 441.9 189.6 L 443.2 190.9 L 444.5 192.0 L 445.8 193.1 L 447.1 194.1 L 448.5 194.9 L 449.8 195.7 L 451.1 196.3 L 452.4 196.8 L 453.7 197.2 L 455.0 197.4 L 456.3 197.6 L 457.6 197.6 L 458.9 197.5 L 460.2 197.3 L 461.5 196.9 L 462.9 196.5 L 464.2 195.9 L 465.5 195.2 L 466.8 194.4 L 468.1 193.5 L 469.4 192.5 L 470.7 191.4 L 472.0 190.1 L 473.3 188.8 L 474.6 187.3 L 476.0 185.8 L 477.3 184.2 L 478.6 182.5 L 479.9 180.7 L 481.2 178.9 L 482.5 176.9 L 483.8 174.9 L 485.1 172.9 L 486.4 170.8 L 487.7 168.6 L 489.0 166.4 L 490.4 164.1 L 491.7 161.8 L 493.0 159.5 L 494.3 157.2 L 495.6 154.9 L 496.9 152.5 L 498.2 150.2 L 499.5 147.8 L 500.8 145.5 L 502.1 143.1 L 503.5 140.8 L 504.8 138.6 L 506.1 136.3 L 507.4 134.1 L 508.7 132.0 L 510.0 129.9 L 511.3 127.8 L 512.6 125.8 L 513.9 123.9 L 515.2 122.1 L 516.5 120.3 L 517.9 118.6 L 519.2 117.0 L 520.5 115.5 L 521.8 114.1 L 523.1 112.8 L 524.4 111.6 L 525.7 110.5 L 527.0 109.5 L 528.3 108.6 L 529.6 107.8 L 531.0 107.1 L 532.3 106.6 L 533.6 106.2 L 534.9 105.9 L 536.2 105.7 L 537.5 105.6 L 538.8 105.7 L 540.1 105.8 L 541.4 106.1 L 542.7 106.5 L 544.0 107.1 L 545.4 107.7 L 546.7 108.5 L 548.0 109.3 L 549.3 110.3 L 550.6 111.4 L 551.9 112.6 L 553.2 113.9 L 554.5 115.3 L 555.8 116.8 L 557.1 118.4 L 558.5 120.1 L 559.8 121.8 L 561.1 123.6 L 562.4 125.6 L 563.7 127.5 L 565.0 129.6 L 566.3 131.7 L 567.6 133.8 L 568.9 136.0 L 570.2 138.2 L 571.5 140.5 L 572.9 142.8 L 574.2 145.1 L 575.5 147.5 L 576.8 149.8 L 578.1 152.2 L 579.4 154.5 L 580.7 156.9 L 582.0 159.2 L 583.3 161.5 L 584.6 163.8 L 586.0 166.0 L 587.3 168.3 L 588.6 170.4 L 589.9 172.6 L 591.2 174.6 L 592.5 176.6 L 593.8 178.6 L 595.1 180.4 L 596.4 182.2 L 597.7 184.0 L 599.0 185.6 L 600.4 187.1 L 601.7 188.6 L 603.0 189.9 L 604.3 191.2 L 605.6 192.3 L 606.9 193.4 L 608.2 194.3 L 609.5 195.1 L 610.8 195.8 L 612.1 196.4 L 613.5 196.9 L 614.8 197.2 L 616.1 197.5 L 617.4 197.6 L 618.7 197.6 L 620.0 197.5" stroke-width="1.9"/>
+        <path d="M70 151.6 H512" stroke-dasharray="7 5" stroke-width="1.3"/>
+        <path d="M528 151.6 V112"/><path d="M522 112 L528 102 L534 112 Z" fill="currentColor" stroke="none"/>
+        <path d="M528 151.6 V145"/><path d="M522 145 L528 155 L534 145 Z" fill="currentColor" stroke="none"/>
+        <g stroke-width="1.2">
+          <path d="M150 240 C 128 226, 112 206, 107 184"/><path d="M101 186 L106.1 172 L113 184 Z" fill="currentColor" stroke="none"/>
+          <path d="M232 236 C 250 224, 262 202, 266 184"/><path d="M260 184 L266.8 172 L272 185 Z" fill="currentColor" stroke="none"/>
+        </g>
+        <circle cx="106.1" cy="170" r="4.5" fill="currentColor"/><circle cx="266.8" cy="170" r="4.5" fill="currentColor"/><circle cx="427.6" cy="170" r="4.5" fill="currentColor"/><circle cx="588.3" cy="170" r="4.5" fill="currentColor"/><circle cx="165.4" cy="170" r="4.5" fill="none"/><circle cx="326.2" cy="170" r="4.5" fill="none"/><circle cx="486.9" cy="170" r="4.5" fill="none"/><path d="M 128.8 170 L 140.8 164 L 140.8 176 Z" fill="currentColor" stroke="none"/><path d="M 223.1 170 L 211.1 164 L 211.1 176 Z" fill="currentColor" stroke="none"/><path d="M 289.5 170 L 301.5 164 L 301.5 176 Z" fill="currentColor" stroke="none"/><path d="M 383.9 170 L 371.9 164 L 371.9 176 Z" fill="currentColor" stroke="none"/><path d="M 450.2 170 L 462.2 164 L 462.2 176 Z" fill="currentColor" stroke="none"/><path d="M 544.6 170 L 532.6 164 L 532.6 176 Z" fill="currentColor" stroke="none"/>
+      </g>
+      <g fill="currentColor" font-size="15" font-family="Georgia, 'Times New Roman', serif">
+        <text x="80" y="60"><tspan font-style="italic">&#966;&#775;</tspan><tspan font-size="10" dy="4">e</tspan></text>
+        <text x="658" y="176"><tspan font-style="italic">&#966;</tspan><tspan font-size="10" dy="4">e</tspan></text>
+        <text x="8" y="157"><tspan font-style="italic">&#916;&#969;</tspan><tspan font-size="10" dy="4">i</tspan></text>
+        <text x="540" y="132"><tspan font-style="italic">K</tspan><tspan font-size="10" dy="4">P</tspan></text>
+        <text x="52" y="190">O</text>
+        <text x="150" y="256" text-anchor="middle">stable equilibria</text>
+      </g>
+    </svg>
+    <div class="caption">The sine curve lifted by $\Delta \omega_i$: where it crosses the axis going down the point is stable, where it crosses going up it is not, and the arrows show which way the error runs.</div></div>
+    <p>$$ \varphi_{e\infty} = \arcsin \frac{\Delta \omega_i}{K_P} + 2n\pi \qquad ( \dot{\varphi}_e = 0 ) $$</p>
+    <p>$$ \left\{ \begin{aligned} \text{the capture range:} \;\; & \Delta \omega_i < K_P, \text{ for then there is always a stable point} \\ \text{the fast-capture range:} \;\; & \Delta \omega_i < K_P, \text{ and all of them settle within } 2\pi, \text{ monotonically} \end{aligned} \right. $$</p>
+    <p>If the starting frequency difference $\Delta \omega_i > K_P$, the frequency is pulled but never locks &mdash; though the average frequency difference is still smaller than the starting one, $\Delta \omega_i$.</p>
+
+    <p><strong>&#9313; A second-order loop, treated as non-linear</strong> &mdash; again with a sinusoidal characteristic.</p>
+    <p>The frequency is pulled in, and then the phase locks.</p>
+    <p>With an ideal integrator as the loop filter: the capture range is infinite, and the fast-capture range is $2\zeta \omega_n$.</p>
+    <p>$$ T_P \approx \frac{\Delta \omega_i^{2}}{2 \zeta \omega_n^{3}} $$</p>
+    <p>Ways of making the capture quicker:</p>
+    <p><strong>1)</strong> Widen the loop's bandwidth.</p>
+    <p><strong>2)</strong> Make $\Delta \omega_i$ smaller: apply a coarse tuning voltage from outside, so that the VCO starts near the right frequency.</p>
+    <p><strong>3)</strong> Put a phase-and-frequency detector in place of the plain phase detector; then the capture range is about the fast-capture range.</p>
+    <div class="figure"><img src="images/comm_page_54_diag_1.png" class="diagram" alt="Phase-frequency detector driving an operational amplifier loop filter with a series resistor and capacitor in its feedback path, the output going to the VCO" /><div class="caption">The phase-and-frequency detector with an active loop filter.</div></div>
+    <div class="figure"><img src="images/comm_page_54_diag_2.png" class="diagram" alt="Phase-frequency detector driving two switched current sources that charge and discharge a resistor and capacitor, the voltage across them going to the VCO" /><div class="caption">The same detector driving a pair of switched current sources into $R$ and $C_P$ &mdash; the charge pump.</div></div>
+
+    <p><strong>5. Integrated phase-locked loops.</strong></p>
+
+    <p><strong>6. What the loop is used for.</strong></p>
+    <p><strong>&#9312; As a narrow-band tracking filter</strong> &mdash; a narrow-band tracking loop, which follows the carrier.</p>
+    <p>It answers a difficulty in the ordinary receiver: because the centre frequency wanders, the intermediate-frequency passband has to be made wide, and the signal-to-noise ratio suffers for it.</p>
+    <div class="figure">
+    <svg viewBox="0 0 790 310" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="Narrow-band tracking loop: mixer, intermediate-frequency amplifier, limiter and phase detector, closed through a loop filter, a voltage-controlled oscillator and a frequency multiplier"
+         style="max-width:100%; height:auto; color:inherit;">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 70 H62"/><path d="M62 64 L74 70 L62 76 Z" fill="currentColor" stroke="none"/>
+        <rect x="74" y="46" width="108" height="48" rx="2"/>
+        <path d="M182 70 H224"/><path d="M224 64 L236 70 L224 76 Z" fill="currentColor" stroke="none"/>
+        <rect x="236" y="46" width="118" height="48" rx="2"/>
+        <path d="M354 70 H380"/><path d="M380 64 L392 70 L380 76 Z" fill="currentColor" stroke="none"/>
+        <rect x="392" y="46" width="94" height="48" rx="2"/>
+        <path d="M486 70 H510"/><path d="M510 64 L522 70 L510 76 Z" fill="currentColor" stroke="none"/>
+        <rect x="522" y="46" width="134" height="48" rx="2"/>
+        <path d="M589 16 V34"/><path d="M583 34 L589 46 L595 34 Z" fill="currentColor" stroke="none"/>
+        <path d="M589 94 V194"/><path d="M583 194 L589 206 L595 194 Z" fill="currentColor" stroke="none"/>
+        <rect x="530" y="206" width="118" height="48" rx="2"/>
+        <path d="M530 230 H482"/><path d="M482 224 L470 230 L482 236 Z" fill="currentColor" stroke="none"/>
+        <rect x="352" y="206" width="118" height="48" rx="2"/>
+        <path d="M352 230 H298"/><path d="M298 224 L286 230 L298 236 Z" fill="currentColor" stroke="none"/>
+        <rect x="168" y="206" width="118" height="48" rx="2"/>
+        <path d="M168 230 H110 V106"/><path d="M104 106 L110 94 L116 106 Z" fill="currentColor" stroke="none"/>
+        <path d="M411 300 V274" stroke-dasharray="7 5"/><path d="M405 274 L411 262 L417 274 Z" fill="currentColor" stroke="none"/>
+      </g>
+      <g fill="currentColor" font-size="15" font-family="Georgia, 'Times New Roman', serif">
+        <text x="12" y="58" font-style="italic">f<tspan font-size="10" dy="4" font-style="normal">s</tspan></text>
+        <text x="128" y="76" text-anchor="middle">mixer</text>
+        <text x="295" y="76" text-anchor="middle">IF amplifier</text>
+        <text x="439" y="76" text-anchor="middle">limiter</text>
+        <text x="589" y="76" text-anchor="middle">phase detector</text>
+        <text x="604" y="22">crystal <tspan font-style="italic">f</tspan><tspan font-size="10" dy="4">r</tspan></text>
+        <text x="589" y="236" text-anchor="middle">LF</text>
+        <text x="411" y="236" text-anchor="middle">VCO</text>
+        <text x="227" y="236" text-anchor="middle">&#215; N</text>
+        <text x="124" y="256" font-style="italic">f<tspan font-size="10" dy="4" font-style="normal">LO</tspan></text>
+        <text x="304" y="256" font-style="italic">f<tspan font-size="10" dy="4" font-style="normal">0</tspan></text>
+        <text x="428" y="300">a voltage sweep, to hasten the capture</text>
+      </g>
+    </svg>
+    <div class="caption">The loop closes round the mixer, so the local oscillator follows the incoming carrier and the intermediate-frequency band can be kept narrow.</div></div>
   </div>
   <hr />
 
