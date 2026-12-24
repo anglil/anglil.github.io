@@ -3315,60 +3315,72 @@
     
   <div class="page" id="c-page-76">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 76</div>
-  <p>File Position Functions:</p>
-  <p>- When a file is opened, the system sets a read/write pointer to indicate the current read/write position. After each read/write operation, the read/write pointer automatically changes. C provides functions to change the file's read/write pointer.
-- 1. `void rewind(FILE *p);`  
-   Moves the file's read/write pointer to the beginning of the file and clears the file end marker EOF.
-- 2. `int fseek(FILE *p, offset, base)`  
-   - `FILE *p` is the file pointer.
-   - `long offset` is the offset.
-   - `int base` is the base position.
-   - Side effect: Moves the read/write pointer to the position indicated by `base` as the reference point, with `offset` as the offset (negative for backward, positive for forward).
-   - Return: Success: returns the current position (int), Failure: returns -1 (int).
-- `stdio.h`  
-  SEEK_SET or 0: File beginning  
-  SEEK_CUR or 1: Current read/write position  
-  SEEK_END or 2: File end  
-- `long ftell(FILE *p);`  
-  Returns the current read/write position.</p>
-  <p>Summary:
-- Text files: Data stored in files is in ASCII format.
-- Data in each line is separated by a newline character (`\n`).
-- Binary files: Data stored in files is in binary format. You must convert it to text format before storing it in a text file.
-- There are no line endings or line beginnings in binary files.</p>
+      <p><strong>The file-positioning functions.</strong></p>
+      <p>Once a file has been opened, the system sets a read/write pointer for it, to show where reading or writing stands at the moment; after each read or write that pointer moves of itself. C provides functions for changing the read/write pointer inside a file.</p>
+
+      <p>&#9312; <code>void rewind(FILE *p);</code></p>
+      <p>Moves the file's read/write pointer back to the beginning of the file, and clears the end-of-file mark <code>EOF</code>.</p>
+
+      <p>&#9313; <code>int fseek(FILE *p, long offset, int base);</code></p>
+      <p>1) <em>Parameters:</em></p>
+      <table>
+        <tr><td><code>FILE *p</code></td><td>the stream pointer</td></tr>
+        <tr><td><code>long offset</code></td><td>the offset</td></tr>
+        <tr><td><code>int base</code></td><td>the position it is measured from</td></tr>
+      </table>
+      <p>2) <em>What it does:</em> moves the read/write pointer to the place that lies <code>offset</code> away from the position <code>base</code> names &mdash; a minus offset running towards the head of the file, a plus offset towards its tail.</p>
+      <p>3) <em>Returns:</em> on success the current position, as an <code>int</code>; on failure $-1$.</p>
+      <p>The three values of <code>base</code>, defined in <code>stdio.h</code>:</p>
+      <table>
+        <tr><td><code>SEEK_SET</code>, or 0</td><td>the head of the file</td></tr>
+        <tr><td><code>SEEK_CUR</code>, or 1</td><td>where reading or writing stands now</td></tr>
+        <tr><td><code>SEEK_END</code>, or 2</td><td>the tail of the file</td></tr>
+      </table>
+
+      <p>&#9314; <code>long ftell(FILE *p);</code> &mdash; hands back the present read/write position.</p>
+
+      <p><strong>In sum.</strong></p>
+      <table>
+        <tr><td><strong>a text file</strong></td><td>
+          all the data is characters by an agreed picture of them, that is ASCII;<br>
+          each line of the data closes with a newline <code>'\n'</code>;<br>
+          at the end of the file stands an end-of-file mark, <code>EOF == -1</code>.
+        </td></tr>
+        <tr><td><strong>a binary file</strong></td><td>
+          the data is kept in the file in exactly the shape it has in memory, with no turning into characters first;<br>
+          there is no line-start or line-end mark;<br>
+          there is an end-of-file mark <code>EOF</code> all the same.
+        </td></tr>
+      </table>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-77">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 77</div>
-  <h3>19. Command Line Parameters</h3>
-  <p>main() can either not take parameters (void), or take two parameters:</p>
-  <pre><code class="language-c">int main(int argc, char *argv[])
-</code></pre>
-  <p>These two parameters represent the data users need to pass to main.</p>
-  <p>- `argc` specifies the number of elements in the character string pointer array `argv`, not entered via keyboard.
-- `argv` is a character string pointer array, where the elements are entered via keyboard.</p>
-  <p>- The first element in `argv` points to the program's file name (the name given at creation).
-- The last element is a NULL pointer, indicating the end of the array.
-- The other elements point to the strings entered by the user.</p>
-  <p>Example:</p>
-  <pre><code class="language-c">#include &lt;stdio.h&gt;
-#include &lt;string.h&gt;
-#include &lt;stdlib.h&gt;
-
-int main(int argc, char *argv[])
-{
-    printf("The number of arguments: %d\n", argc);
+      <h3>XIX. Command-line arguments</h3>
+      <p><code>main()</code> either takes no arguments at all &mdash; <code>void</code> &mdash; or else takes two:</p>
+      <p style="text-align:center;"><code>int main(int argc, char *argv[])</code></p>
+      <p>These two stand for the data the user wants handed to <code>main</code>.</p>
+      <ul>
+        <li><code>argc</code> gives the number of elements in the array of string pointers <code>argv</code>; it is not typed at the keyboard.</li>
+        <li><code>argv</code> is an array of string pointers, and its elements are typed at the keyboard.</li>
+      </ul>
+      <p>The first element of the <code>argv</code> array points at the program's file name &mdash; the name it was given when it was made. The last element is a <code>NULL</code> pointer, marking the end of the array. The rest are pointers to the strings the user typed.</p>
+  <pre><code>#include &lt;stdio.h&gt;
+  #include &lt;string.h&gt;
+  #include &lt;stdlib.h&gt;
+  int main(int argc, char *argv[])
+  { printf("The number of arguments: %d\n", argc);
     printf("The name of the program: %s\n", argv[0]);
-    for (int i = 1; i &lt; argc; i++)
-    {
-        printf("User Value No. %d: %s\n", i, argv[i]);
-    }
+    for (int i=1; i&lt;argc; i++)
+      printf("User Value No. %d: %s\n", i, argv[i]);
     return 0;
-}
-</code></pre>
-  <p>Note: When running, add strings in the command (separated by spaces). If you want to output strings with spaces, enclose the entire string in double quotes.</p>
+  }
+  /* when it is run, the strings are added after the command, parted by
+     spaces; to pass a string that itself holds spaces, wrap the whole of
+     it in double quotes */</code></pre>
+      <p>The <code>main</code> function is called by the operating system, and its returned value goes back to the operating system; when <code>main()</code> has finished, control is handed back to the operating system.</p>
   </div>
   <hr />
 
