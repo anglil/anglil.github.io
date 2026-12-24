@@ -5,207 +5,156 @@
     <h2>1. Kinematics, Dynamics</h2>
 
     <p><strong>① Linear quantities:</strong></p>
-    $$ \vec{s} = \vec{r}_2 - \vec{r}_1, \qquad \vec{v} = \frac{d\vec{s}}{dt}, \qquad \vec{a} = \frac{d\vec{v}}{dt} = \frac{d^2\vec{s}}{dt^2} $$
-    <p>(In the natural / intrinsic frame: )</p>
-    $$ \vec{a} = \frac{dv}{dt}\hat{\tau} + \frac{v^2}{\rho}\hat{n} $$
+    $$ \begin{cases} v = \frac{ds}{dt} \\ a = \frac{dv}{dt} = \frac{d^2s}{dt^2} \end{cases} $$
+    $$ \vec{v} = v_x \vec{i} + v_y \vec{j} + v_z \vec{k} $$
+    $$ \vec{a} = a_x \vec{i} + a_y \vec{j} + a_z \vec{k} $$
 
     <p><strong>② Angular quantities:</strong></p>
-    $$ \theta = \varphi_2 - \varphi_1, \qquad \omega = \frac{d\theta}{dt}, \qquad \beta = \frac{d\omega}{dt} = \frac{d^2\theta}{dt^2}, \qquad \vec{v} = \vec{\omega} \times \vec{\rho} $$
+    $$ \begin{cases} \omega = \frac{d\theta}{dt} \\ \beta = \frac{d\omega}{dt} = \frac{d^2\theta}{dt^2} \end{cases} $$
 
-    <p><strong>Finding the radius of curvature:</strong></p>
-    <img src="images/ch01_curvature.png" alt="Velocity decomposition on a plane curve" style="max-width: 40%; display: block; margin: 1em auto;">
-    <p>1)</p>
-    $$ \rho = \frac{ds}{d\theta} = \frac{|\vec{v}|^3}{|\vec{a} \times \vec{v}|} = \frac{v^2}{a_n} $$
-    <p>2)</p>
-    $$ v = \frac{\sqrt{(dx)^2 + (dy)^2}}{dt} $$
-    $$ a_n = a_x\sin\theta - a_y\cos\theta
-       = \frac{d^2x}{dt^2}\frac{\frac{dy}{dx}}{\sqrt{1+\left(\frac{dy}{dx}\right)^2}}
-       - \frac{d^2y}{dt^2}\frac{1}{\sqrt{1+\left(\frac{dy}{dx}\right)^2}} $$
-    $$ = \frac{d\left(\frac{dx}{dt}\right)}{dt}\frac{dy}{\sqrt{(dx)^2+(dy)^2}}
-       - \frac{d\left(\frac{dy}{dt}\right)}{dt}\frac{dx}{\sqrt{(dx)^2+(dy)^2}} $$
-    $$ \therefore \rho = \frac{v^2}{a_n}
-       = \frac{\left[(dx)^2+(dy)^2\right]^{3/2}}{d\left(\frac{dy}{dx}\right)(dx)^2} $$
+    <p><strong>③ Common Motions:</strong></p>
 
-    <p>Also, for the ellipse $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$:</p>
-    $$ \rho = \frac{\left[(dx)^2 + \frac{b^2}{a^2}\frac{x^2 (dx)^2}{a^2-x^2}\right]^{3/2}}
-                   {\frac{b}{a}\left(\sqrt{a^2-x^2} + \frac{x^2}{\sqrt{a^2-x^2}}\right)\frac{dx\,(dx)^2}{a^2-x^2}} $$
-    $$ \begin{cases} \text{at } x=0: & \rho_0 = \dfrac{a^2}{b} \\[4pt] \text{at } x=a: & \rho_0 = \dfrac{b^2}{a} \end{cases} $$
-
-    <p><strong>③ Typical cases:</strong></p>
-
-    <p><strong>1) Uniform linear motion:</strong> $\vec{s} = \vec{v}t$</p>
+    <p><strong>1) Uniform linear motion:</strong> $\vec{s} = \vec{v} t$</p>
 
     <p><strong>2) Uniformly accelerated linear motion:</strong></p>
-    $$ \vec{v} = \vec{a}t + \vec{v}_0, \qquad \vec{s} = \int \vec{v}\,dt = \vec{s}_0 + \vec{v}_0 t + \tfrac{1}{2}\vec{a}t^2 $$
+    $$ \begin{cases} v_t = v_0 + at \\ s = v_0 t + \frac{1}{2} at^2 \\ v_t^2 - v_0^2 = 2as \\ s = \frac{v_0 + v_t}{2} t \\ \Delta s = aT^2 \quad (T \text{ is equal time interval}) \end{cases} $$
 
-    <p><strong>3) Circular motion:</strong></p>
+    <p><strong>3) Uniform circular motion:</strong></p>
     <img src="images/ch01_circle.png" alt="Circular motion diagram" style="max-width: 30%; display: block; margin: 1em auto;">
-    $$ \vec{a}_n = \frac{d\vec{v}}{dt}, \qquad \text{and by similar triangles } \frac{dv}{v} = \frac{v\,dt}{R} $$
-    $$ \therefore \vec{a}_n = \frac{v^2}{R}\hat{n} $$
-    <p>If $|\vec{a}|$ is constant, then</p>
-    $$ \omega = \beta t + \omega_0, \qquad \theta = \theta_0 + \omega_0 t + \tfrac{1}{2}\beta t^2 $$
+    <p>Magnitude of velocity does not change, only direction changes. The change in velocity acts as centripetal acceleration.</p>
+    $$ a_n = \frac{v^2}{R} = \omega^2 R = \omega v = \frac{4\pi^2}{T^2} R $$
 
-    <p><strong>4) The ellipse under $F = \dfrac{GMm}{r^2}$:</strong></p>
-    <img src="images/ch01_ellipse.png" alt="Elliptical orbit with apsides A, B and point C" style="max-width: 50%; display: block; margin: 1em auto;">
-    <p>Let $v_0$ be the transverse velocity component and $v'$ the radial component.</p>
-    $$ \begin{cases} L = m v_0 r \\[4pt] E = \tfrac{1}{2}mv^2 - \dfrac{GMm}{r} = \tfrac{1}{2}m\left(v_0^2 + v'^2\right) - \dfrac{GMm}{r} \end{cases} $$
-    <p>At the two apsides $A$ and $B$, $v_0 = v$, so $v = \dfrac{L}{mr_0}$.</p>
-    $$ \therefore E = \frac{1}{2}m\frac{L^2}{m^2 r_0^2} - \frac{GMm}{r_0}
-       \quad\Longrightarrow\quad r_0^2 + \frac{GMm}{E}r_0 - \frac{L^2}{2mE} = 0 $$
-    <p>Also, at $A$ and $B$ we have $r_0 = a+c$ or $a-c$, so by Vieta's formulas:</p>
-    $$ \begin{cases} r_{01} + r_{02} = 2a = -\dfrac{GMm}{E} \\[6pt]
-                     r_{01} \cdot r_{02} = a^2 - c^2 = b^2 = -\dfrac{L^2}{2mE} \end{cases} $$
-    <p>Solving gives</p>
-    $$ \begin{cases} E = -\dfrac{GMm}{2a} \\[6pt] L = mb\sqrt{\dfrac{GM}{a}} \end{cases}
-       \Longrightarrow
-       \begin{cases} a = -\dfrac{GMm}{2E} \\[6pt] b = \sqrt{-\dfrac{L^2}{2mE}} \end{cases} $$
-    <p>so the equation of the ellipse is</p>
-    $$ \frac{x^2}{\left(-\frac{GMm}{2E}\right)^2} + \frac{y^2}{\left(\sqrt{-\frac{L^2}{2mE}}\right)^2} = 1 $$
+    <p><strong>4) General circular motion:</strong></p>
+    $$ a = \sqrt{a_t^2 + a_n^2} $$
+    $$ \begin{cases} a_t = \frac{dv}{dt} = \beta R \\ a_n = \frac{v^2}{R} = \omega^2 R \end{cases} $$
 
-    <p><strong>Radius of curvature of the orbit.</strong> From $\dfrac{GMm}{r^2}\cos\theta = m\dfrac{v^2}{\rho}$ and $mvr\cos\theta = mb\sqrt{\dfrac{GM}{a}}$, so $\cos\theta = \dfrac{b}{vr}\sqrt{\dfrac{GM}{a}}$:</p>
-    $$ \rho = \frac{r^2v^2}{GM\cos\theta} = \frac{r^2v^3}{GM\,b\sqrt{\frac{GM}{a}}} $$
-    <p>And since $\tfrac{1}{2}mv^2 - \dfrac{GMm}{r} = -\dfrac{GMm}{2a}$, we get $v = \sqrt{GM}\sqrt{\dfrac{2}{r} - \dfrac{1}{a}}$, hence</p>
-    $$ \rho = \frac{r^2}{b}\sqrt{\left(\frac{2}{r}-\frac{1}{a}\right)^3 a} $$
-    $$ \begin{cases}
-        \text{at } A: & \rho_A = \dfrac{(a-c)^3}{b}\sqrt{\left(\dfrac{2}{a-c}-\dfrac{1}{a}\right)^3 a} = \dfrac{b^2}{a} \\[8pt]
-        \text{at } B: & \rho_B = \dfrac{(a+c)^3}{b}\sqrt{\left(\dfrac{2}{a+c}-\dfrac{1}{a}\right)^3 a} = \dfrac{b^2}{a} \\[8pt]
-        \text{at } C: & \rho_C = \dfrac{a^3}{b}\sqrt{\left(\dfrac{2}{a}-\dfrac{1}{a}\right)^3 a} = \dfrac{a^2}{b}
-       \end{cases} $$
+    <p><strong>5) General curvilinear motion (e.g. Ellipse):</strong></p>
+    <img src="images/ch01_ellipse.png" alt="Ellipse orbit diagram" style="max-width: 50%; display: block; margin: 1em auto;">
+    <p>Velocity vectors $v_\theta$ and $v_r$,</p>
+    $$ v = \sqrt{v_\theta^2 + v_r^2} $$
+    $$ \begin{cases} a_\theta = \frac{v_\theta^2}{r} = \omega^2 r = \omega v_\theta \\ a_r = \frac{dv_r}{dt} \end{cases} \quad \text{Then } a = \sqrt{a_\theta^2 + a_r^2} $$
 
-    <p><strong>Period.</strong> Since the area swept by the radius vector per unit time is</p>
-    $$ \frac{dS}{dt} = \frac{1}{2}\left|\vec{r} \times \vec{v}\right| = \frac{1}{2}rv_0 = \frac{1}{2}rv\cos\theta $$
-    <p>and $\cos\theta = \dfrac{b}{vr}\sqrt{\dfrac{GM}{a}}$,</p>
-    $$ \frac{dS}{dt} = \frac{1}{2}rv \cdot \frac{b}{vr}\sqrt{\frac{GM}{a}} = \frac{b}{2}\sqrt{\frac{GM}{a}} $$
-    $$ \therefore \pi ab = \frac{b}{2}\sqrt{\frac{GM}{a}}\,T
-       \qquad \therefore \boxed{\,T = 2\pi\sqrt{\frac{a^3}{GM}}\,} $$
-
-    <p><strong>5) Projectile motion:</strong></p>
+    <p><strong>6) Projectile motion:</strong></p>
     <img src="images/ch01_parabola.png" alt="Projectile motion parabola" style="max-width: 50%; display: block; margin: 1em auto;">
-    $$ v_x = v_0\cos\theta, \qquad v_y = v_0\sin\theta - gt $$
-    $$ x = v_0\cos\theta \cdot t, \qquad y = v_0\sin\theta \cdot t - \tfrac{1}{2}gt^2 $$
-    <p>Range and maximum height:</p>
-    $$ x = \frac{v_0^2\sin 2\theta}{g}, \qquad y = \frac{v_0^2\sin^2\theta}{2g} $$
-    <p>Eliminating $t$ from the two parametric equations gives the trajectory:</p>
-    $$ y = -\frac{g}{2v_0^2\cos^2\theta}x^2 + \tan\theta \cdot x
-         = -\frac{g(1+\tan^2\theta)}{2v_0^2}x^2 + \tan\theta \cdot x $$
-    <p>The parameters appearing in this equation are $x$, $y$, $v_0$, $\tan\theta$: given three you can find the fourth; given two you can only find an extremum.</p>
-    $$ v = \sqrt{v_x^2 + v_y^2} = \sqrt{v_0^2 - 2v_0gt\sin\theta + g^2t^2} $$
-    <p>Radius of curvature of the trajectory:</p>
-    $$ \rho = \frac{v^2}{a_n} = \frac{\left(v_0^2 - 2v_0gt\sin\theta + g^2t^2\right)^{3/2}}{g\,v_0\cos\theta} $$
+    <p>Projectile motion equation:</p>
+    $$ \begin{cases} x = v_0 \cos\theta \cdot t \\ y = v_0 \sin\theta \cdot t - \frac{1}{2} gt^2 \end{cases} $$
+    $$ \therefore y = x \tan\theta - \frac{g}{2v_0^2 \cos^2\theta} x^2 $$
+    $$ v = \sqrt{v_x^2 + v_y^2} = \sqrt{(v_0\cos\theta)^2 + (v_0\sin\theta - gt)^2} = \sqrt{v_0^2 - 2v_0gt\sin\theta + g^2t^2} $$
+    <p>Apex of motion trajectory:</p>
+    $$ \begin{cases} H_{max} = \frac{(v_0\sin\theta)^2}{2g} \\ L = \frac{v_0^2\sin2\theta}{g} \end{cases} $$
 
-    <p><strong>Envelope 1 — same initial speed, all directions.</strong> The apex of each trajectory satisfies</p>
-    $$ \begin{cases} x = \dfrac{v_0^2\sin 2\theta}{2g} \\[6pt]
-                     y = \dfrac{v_0^2\sin^2\theta}{2g} = \dfrac{v_0^2}{4g}\left(1-\cos 2\theta\right) \end{cases} $$
-    <p>Eliminating $\theta$:</p>
-    $$ \left(\frac{2g}{v_0^2}x\right)^2 + \left(1 - \frac{4g}{v_0^2}y\right)^2 = 1 $$
-    <p>which rearranges to</p>
-    $$ \frac{x^2}{\left(\frac{v_0^2}{2g}\right)^2} + \frac{\left(y - \frac{v_0^2}{4g}\right)^2}{\left(\frac{v_0^2}{4g}\right)^2} = 1 $$
-    <p>an ellipse with centre $\left(0,\ \dfrac{v_0^2}{4g}\right)$, $a = \dfrac{v_0^2}{2g}$, $b = \dfrac{v_0^2}{4g}$.</p>
+    <p><strong>7) Simple harmonic motion:</strong></p>
+    <p>Definition: The restoring force on an object is proportional to the displacement from the equilibrium position and points opposite to the displacement.</p>
+    $$ F = -kx \Rightarrow m \frac{d^2x}{dt^2} = -kx \Rightarrow \frac{d^2x}{dt^2} + \frac{k}{m}x = 0 $$
+    <p>Let $\omega^2 = \frac{k}{m}$, we get $\frac{d^2x}{dt^2} + \omega^2 x = 0$. Solving the differential equation gives:</p>
+    $$ x(t) = A\cos(\omega t + \varphi_0) $$
+    <p>where $\omega = \sqrt{\frac{k}{m}}$ is the angular frequency. $T = \frac{2\pi}{\omega} = 2\pi\sqrt{\frac{m}{k}}$ is the period. $\varphi_0$ is the initial phase.</p>
 
-    <p><strong>Envelope 2 — same direction, all initial speeds.</strong> With the same apex coordinates, eliminating $v_0$ instead:</p>
-    $$ \frac{y}{x} = \frac{1}{2}\cdot\frac{1-\cos 2\theta}{\sin 2\theta} = \frac{1}{2}\tan\theta $$
-
-    <p><strong>6) Simple harmonic motion:</strong></p>
     <p><strong>&lt;1&gt; Spring oscillator:</strong></p>
     <img src="images/ch01_spring.png" alt="Spring oscillator" style="max-width: 40%; display: block; margin: 1em auto;">
-    $$ F = -kx = m\frac{d^2x}{dt^2} \qquad \therefore kx + m\frac{d^2x}{dt^2} = 0 $$
-    <p>Multiplying through by $dx$ and integrating:</p>
-    $$ kx\,dx + m\,d\!\left(\frac{dx}{dt}\right)\frac{dx}{dt} = 0
-       \quad\Longrightarrow\quad \tfrac{1}{2}kx^2 - \tfrac{1}{2}kA^2 + \tfrac{1}{2}m\left(\frac{dx}{dt}\right)^2 = 0 $$
-    $$ \therefore \frac{dx}{\sqrt{A^2-x^2}} = \sqrt{\frac{k}{m}}\,dt $$
-    <p>Letting $x = A\cos\vartheta$ and substituting gives $\vartheta = \sqrt{\dfrac{k}{m}}\,t$, hence</p>
-    $$ x = A\cos\left(\sqrt{\frac{k}{m}}\,t\right) \qquad\Longrightarrow\qquad T = 2\pi\sqrt{\frac{m}{k}} $$
-    $$ \begin{cases} v = \dfrac{dx}{dt} = -A\sqrt{\dfrac{k}{m}}\,\sin\left(\sqrt{\dfrac{k}{m}}\,t\right) \\[8pt]
-                     a = \dfrac{dv}{dt} = -A\dfrac{k}{m}\cos\left(\sqrt{\dfrac{k}{m}}\,t\right) \end{cases} $$
-    <p>Springs in series: $\Delta x = \dfrac{F}{k_1} + \dfrac{F}{k_2} \therefore k = \dfrac{k_1k_2}{k_1+k_2}$. &nbsp; In parallel: $k = k_1 + k_2$.</p>
+    $$ \begin{cases} \text{Spring constant: } k \\ \text{Angular frequency: } \omega = \sqrt{\frac{k}{m}} \\ \text{Period: } T = 2\pi\sqrt{\frac{m}{k}} \end{cases} $$
+    <p>When two springs are connected in series:</p>
+    $$ \Delta x = \Delta x_1 + \Delta x_2 = \frac{F}{k_1} + \frac{F}{k_2} = F\left(\frac{1}{k_1} + \frac{1}{k_2}\right) \therefore k = \frac{k_1 k_2}{k_1 + k_2} $$
+    <p>When two springs are connected in parallel: $k = k_1 + k_2$</p>
 
     <p><strong>&lt;2&gt; Simple pendulum:</strong></p>
     <img src="images/ch01_simple_pendulum.png" alt="Simple pendulum" style="max-width: 30%; display: block; margin: 1em auto;">
-    $$ \begin{cases} F = -mg\sin\theta \approx -mg\theta = m\dfrac{d^2s}{dt^2} \\[6pt]
-                     mgl(1-\cos\varphi) = \tfrac{1}{2}mv^2 + mgl(1-\cos\theta) \end{cases} $$
-    $$ \therefore v = \sqrt{2gl(\cos\theta - \cos\varphi)} \approx \sqrt{gl\left(\varphi^2-\theta^2\right)} $$
-    <p>Letting $\theta = \varphi\cos\alpha$ and substituting gives $v = \sqrt{gl}\,\varphi\sin\alpha$, and since $l\,d\theta = -g\theta\,dt$,</p>
-    $$ dt = \sqrt{\frac{l}{g}}\frac{d\theta}{\sqrt{\varphi^2-\theta^2}}
-          = \sqrt{\frac{l}{g}}\frac{-\varphi\sin\alpha\,d\alpha}{\varphi\sin\alpha}
-          = -\sqrt{\frac{l}{g}}\,d\alpha $$
-    $$ \therefore \alpha = -\sqrt{\frac{g}{l}}\,t \quad\Longrightarrow\quad
-       \begin{cases} \theta = \varphi\cos\left(\sqrt{\frac{g}{l}}t\right) \\[6pt]
-                     v = -\varphi\sqrt{gl}\,\sin\left(\sqrt{\frac{g}{l}}t\right) \\[6pt]
-                     a = -\varphi g\cos\left(\sqrt{\frac{g}{l}}t\right) \end{cases}
-       \qquad T = 2\pi\sqrt{\frac{l}{g}} $$
+    $$ F_\tau = -mg\sin\theta $$
+    <p>Since $\theta$ is very small, $\sin\theta \approx \theta = \frac{s}{l}$.</p>
+    $$ \therefore F_\tau = -mg \frac{s}{l} = -\left(\frac{mg}{l}\right)s $$
+    $$ \therefore \begin{cases} \omega = \sqrt{\frac{mg/l}{m}} = \sqrt{\frac{g}{l}} \\ T = 2\pi\sqrt{\frac{l}{g}} \end{cases} $$
 
     <p><strong>&lt;3&gt; Compound pendulum:</strong></p>
     <img src="images/ch01_compound_pendulum.png" alt="Compound pendulum" style="max-width: 30%; display: block; margin: 1em auto;">
-    $$ \begin{cases} M = -mgh\,\theta = I\dfrac{d\omega}{dt} \\[6pt]
-                     mgh(1-\cos\varphi) = \tfrac{1}{2}I\omega^2 + mgh(1-\cos\theta) \end{cases} $$
-    <p>By the same reasoning,</p>
-    $$ T = 2\pi\sqrt{\frac{I}{mgh}} $$
+    <p>Applying the law of rotation: $M = I\beta$</p>
+    $$ -mg h \sin\theta = I \frac{d^2\theta}{dt^2} \Rightarrow \frac{d^2\theta}{dt^2} = -\frac{mg h}{I} \sin\theta $$
+    <p>When $\theta$ is very small, $\sin\theta \approx \theta$.</p>
+    $$ \therefore \frac{d^2\theta}{dt^2} + \frac{mg h}{I} \theta = 0 $$
+    $$ \therefore \omega = \sqrt{\frac{mg h}{I}}, \quad T = 2\pi\sqrt{\frac{I}{mg h}} $$
 
-    <p><strong>7) Motion of a rolling wheel (pure rolling):</strong></p>
-    <img src="images/ch01_cycloid.png" alt="Cycloid traced by a point on a rolling wheel" style="max-width: 50%; display: block; margin: 1em auto;">
-    <p>In trapezium $ABP'P$: &nbsp; $AB = x = PP' - R\sin\varphi = R(\varphi - \sin\varphi)$</p>
-    <p>In trapezium $BCO'P$: &nbsp; $BC = y = PO' - R\cos\varphi = R(1 - \cos\varphi)$</p>
-    <p>Radius of curvature: the resultant speed satisfies $v_{\text{res}}^2 = 2v^2(1+\cos\varphi)$, and the centripetal acceleration is $\dfrac{v^2}{R}$, so</p>
-    $$ \rho = \frac{2v^2(1+\cos\varphi)}{\frac{v^2}{R}\sin\frac{\varphi}{2}}
-            = 4R\frac{\cos^2\frac{\varphi}{2}}{\sin\frac{\varphi}{2}} $$
+    <p><strong>&lt;4&gt; Cycloid motion:</strong></p>
+    <img src="images/ch01_cycloid.png" alt="Cycloid motion" style="max-width: 50%; display: block; margin: 1em auto;">
+    $$ \begin{cases} x = R(\varphi - \sin\varphi) \\ y = R(1 - \cos\varphi) \end{cases} $$
+    <p>Since it's uniformly accelerated from rest at highest point $A$, the velocity at any point $P$ is:</p>
+    $$ v = \sqrt{2g y} = \sqrt{2g R(1 - \cos\varphi)} = 2\sqrt{g R} \sin\frac{\varphi}{2} $$
+    <p>Also:</p>
+    $$ \begin{cases} dx = R(1 - \cos\varphi)d\varphi = 2R\sin^2\frac{\varphi}{2} d\varphi \\ dy = R\sin\varphi d\varphi = 2R\sin\frac{\varphi}{2}\cos\frac{\varphi}{2} d\varphi \end{cases} $$
+    $$ ds = \sqrt{dx^2 + dy^2} = 2R\sin\frac{\varphi}{2} d\varphi $$
+    $$ v = \frac{ds}{dt} = 2R\sin\frac{\varphi}{2} \frac{d\varphi}{dt} $$
+    $$ \therefore \frac{d\varphi}{dt} = \sqrt{\frac{g}{R}}, \quad \text{Time elapsed } t = \int_0^\pi dt = \int_0^\pi \sqrt{\frac{R}{g}} d\varphi = \pi\sqrt{\frac{R}{g}} $$
 
-    <p><strong>8) Combined gravitational and magnetic field problem:</strong></p>
+    <p><strong>8) Combination of Gravity and Magnetic Fields:</strong></p>
     <img src="images/ch01_bg_field.png" alt="Gravity and magnetic field coordinate system" style="max-width: 40%; display: block; margin: 1em auto;">
-    <p>A particle of mass $m$ and charge $+q$ is released from the origin with zero initial velocity.</p>
-    <p>Add to the particle a pair of equal and opposite velocities $v$ along the $x$ axis, chosen so that $qvB = mg$:</p>
-    $$ \therefore v = \frac{mg}{qB}, \qquad R = \frac{mv}{qB} = \frac{m^2g}{q^2B^2} $$
-    <p>The particle then performs a uniform rightward translation superposed on uniform circular motion:</p>
-    $$ x = vt - R\sin\omega t, \qquad y = R - R\cos\omega t $$
-    <p>Since $v = \dfrac{mg}{qB} = \dfrac{qBR}{m}$, we have $\omega = \dfrac{v}{R} = \dfrac{qB}{m}$, hence</p>
-    $$ \begin{cases} x = \dfrac{mg}{qB}t - \dfrac{m^2g}{q^2B^2}\sin\left(\dfrac{qB}{m}t\right) \\[8pt]
-                     y = \dfrac{m^2g}{q^2B^2} - \dfrac{m^2g}{q^2B^2}\cos\left(\dfrac{qB}{m}t\right) \end{cases} $$
+    $$ \begin{cases} mg - qv_x B = m \frac{dv_y}{dt} \quad \text{①} \\ qv_y B = m \frac{dv_x}{dt} \quad \text{②} \end{cases} $$
+    <p>Differentiating ① with respect to $t$:</p>
+    $$ -q B \frac{dv_x}{dt} = m \frac{d^2v_y}{dt^2} \Rightarrow \frac{d^2v_y}{dt^2} = -\frac{qB}{m}\left(\frac{qB}{m}v_y\right) = -\left(\frac{qB}{m}\right)^2 v_y $$
+    <p>Let $\omega = \frac{qB}{m}$, then $\frac{d^2v_y}{dt^2} + \omega^2 v_y = 0$,</p>
+    $$ v_y = A\cos(\omega t + \varphi) $$
+    <p>Using initial condition $t=0, v_y=0 \Rightarrow v_y = v_{y0}\sin(\omega t)$.</p>
+    <p>Substitute $v_y$ into ②: $m \frac{dv_x}{dt} = qB v_{y0} \sin(\omega t) = m\omega v_{y0} \sin(\omega t)$</p>
+    $$ \therefore v_x = -v_{y0}\cos(\omega t) + C $$
+    <p>From initial condition $t=0, v_x=0 \Rightarrow C = v_{y0}$,</p>
+    $$ \therefore v_x = v_{y0}(1 - \cos\omega t) $$
+    <p>Substitute $v_x$ into ①:</p>
+    $$ mg - qB v_{y0}(1 - \cos\omega t) = m\omega v_{y0} \cos\omega t $$
+    $$ \Rightarrow mg = qB v_{y0} = m\omega v_{y0} \Rightarrow v_{y0} = \frac{g}{\omega} $$
+    $$ \therefore \begin{cases} v_x = \frac{g}{\omega}(1 - \cos\omega t) \\ v_y = \frac{g}{\omega}\sin\omega t \end{cases} \Rightarrow \begin{cases} x = \frac{g}{\omega}\left(t - \frac{\sin\omega t}{\omega}\right) \\ y = \frac{g}{\omega^2}(1 - \cos\omega t) \end{cases} $$
+    <p>This is a cycloid. Let $R = \frac{g}{\omega^2} = \frac{m^2 g}{q^2 B^2}$, $\varphi = \omega t$, then:</p>
+    $$ \begin{cases} x = R(\varphi - \sin\varphi) \\ y = R(1 - \cos\varphi) \end{cases} $$
 
-    <p><strong>9) Waves:</strong></p>
-    $$ \begin{cases} \text{Transverse wave: oscillation perpendicular to propagation (propagates in solids)} \\
-                     \text{Longitudinal wave: oscillation parallel to propagation (propagates in solids, liquids and gases)} \end{cases} $$
-    $$ y(x,t) = A\cos\left(\omega t - \frac{\omega}{v}x + \varphi\right)
-              = A\cos\left(\omega t - kx + \varphi\right)
-              = A\cos 2\pi\left(\frac{t}{T} - \frac{x}{\lambda} + \frac{\varphi}{2\pi}\right) $$
-    <p>where $k$ is the wave vector.</p>
-    <p>When $x = x_0$, the equation gives the oscillation of that point:</p>
-    $$ y(t) = A\cos\left(\omega t - \frac{\omega}{v}x_0 + \varphi\right) $$
-    <p>When $t = t_0$, the equation gives the waveform at that instant:</p>
-    $$ y(x) = A\cos\left(\omega t_0 - \frac{\omega}{v}x + \varphi\right) $$
-
-    <p><strong>&lt;1&gt; Wave speed:</strong></p>
+    <p><strong>9) Kinematics of Mechanical Waves:</strong></p>
+    <p><strong>&lt;1&gt; Mechanical wave equation:</strong></p>
+    <p>A harmonic wave propagates along the $+x$ axis. The oscillator at the origin performs simple harmonic motion: $y(0,t) = A\cos(\omega t + \varphi)$.</p>
+    <p>The time it takes for the wave to travel distance $x$ is $t' = \frac{x}{v}$.</p>
+    $$ \therefore y(x,t) = y(0, t - t') = A\cos\left(\omega\left(t - \frac{x}{v}\right) + \varphi\right) = A\cos\left(\omega t - \frac{\omega}{v}x + \varphi\right) $$
+    <p>This is the standard form of a simple harmonic wave equation. Wave speed $v = \lambda \nu = \frac{\lambda}{T}$, wave number $k = \frac{2\pi}{\lambda} = \frac{\omega}{v}$.</p>
+    <p>Equation can be written as $y(x,t) = A\cos(\omega t - kx + \varphi)$.</p>
+    <p>Differential form of the wave equation:</p>
     $$ \frac{\partial^2 y(x,t)}{\partial t^2} = -\omega^2 A\cos\left(\omega t - \frac{\omega}{v}x + \varphi\right) $$
     $$ \frac{\partial^2 y(x,t)}{\partial x^2} = -\frac{\omega^2}{v^2} A\cos\left(\omega t - \frac{\omega}{v}x + \varphi\right) $$
     $$ \therefore \frac{\partial^2 y}{\partial t^2} = v^2 \frac{\partial^2 y}{\partial x^2} $$
 
-<!--
-  From here the existing file is faithful to original pages 9-20.
-  Keep it unchanged, starting at:
+    <p><strong>Transverse wave equation of a light flexible string:</strong></p>
+    <img src="images/ch01_string_wave.png" alt="Transverse wave of a string" style="max-width: 40%; display: block; margin: 1em auto;">
+    $$ \begin{cases} T_2 \sin\alpha_2 - T_1 \sin\alpha_1 = \rho \, ds \frac{\partial^2 y}{\partial t^2} \\ T_2 \cos\alpha_2 - T_1 \cos\alpha_1 = 0 \end{cases} $$
+    $$ \because \begin{cases} \cos\alpha_1 \approx \cos\alpha_2 \approx 1 \\ \sin\alpha_1 \approx \tan\alpha_1 = \left.\frac{\partial y}{\partial x}\right|_x, \quad \sin\alpha_2 \approx \tan\alpha_2 = \left.\frac{\partial y}{\partial x}\right|_{x+dx} \end{cases} $$
+    $$ \therefore \frac{\partial^2 y}{\partial t^2} = \frac{T}{\rho} \frac{\partial^2 y}{\partial x^2} $$
+    $$ \therefore v = \sqrt{\frac{T}{\rho}} $$
 
-      <p><strong>Transverse wave equation of a light flexible string:</strong></p>
+    <p><strong>Speed of sound in a dilute gas:</strong></p>
+    <p>The gas undergoes an adiabatic process during propagation, $PV^\gamma = C$</p>
+    $$ \therefore V^\gamma dp + \gamma PV^{\gamma-1} dV = 0 \Rightarrow \frac{dp}{dV} = -\gamma \frac{P}{V} $$
+    <p>From the definition of bulk modulus: $dp = -B \frac{dV}{V} \therefore B = -V \frac{dp}{dV} = \gamma P$</p>
+    $$ \therefore v = \sqrt{\frac{B}{\rho}} = \sqrt{\frac{\gamma P}{\rho}} = \sqrt{\frac{\gamma RT}{M}} $$
 
-  NOTE ON IMAGES
-  - images/ch01_curvature.png is NEW: crop the y-x axis figure from the middle
-    of original page 3 (the curve with v, v_x, v_y and the angle theta).
-  - images/ch01_ellipse.png should be re-cropped from original page 4, where the
-    ellipse carries the labels A, B, C, P with v and v_0. It is currently
-    attached to substituted polar-coordinate text.
-  - images/ch01_cycloid.png should be the two-circle rolling figure on original
-    page 7 (labels P, A, B, O, C, O', P'), not a sliding-bead figure.
+    <p><strong>&lt;2&gt; Wave energy and energy flux:</strong></p>
+    $$ \begin{cases} \text{Kinetic energy: } dE_k = \frac{1}{2} dm \cdot v^2 = \frac{1}{2} \rho \, dV \left(\frac{\partial y}{\partial t}\right)^2 = \frac{1}{2} \rho \, dV \, \omega^2 A^2 \sin^2\left(\omega t - \frac{\omega}{v}x\right) \\ \text{Potential energy: } \frac{F}{S} = Y \frac{dy}{dx} \Rightarrow F = \frac{YS}{dx} dy = k \, dy \end{cases} $$
+    $$ dE_p = \frac{1}{2}k(dy)^2 = \frac{1}{2}\frac{YS}{dx}(dy)^2 = \frac{1}{2}\left(\frac{\partial y}{\partial x}\right)^2(S \, dx) \cdot Y = \frac{1}{2}\left(\frac{\partial y}{\partial x}\right)^2 \cdot Y \, dV $$
+    $$ = \frac{1}{2} \rho \, dV \, \omega^2 A^2 \sin^2\left(\omega t - \frac{\omega}{v}x\right) $$
+    $$ \therefore dE = dE_k + dE_p = \rho \, dV \, \omega^2 A^2 \sin^2\left(\omega t - \frac{\omega}{v}x\right) $$
+    <p>For a plane harmonic wave:</p>
+    <p>Energy density $\varepsilon = \frac{dE}{dV} = \rho \, \omega^2 A^2 \sin^2(\omega t - \frac{\omega}{v}x)$</p>
+    <p>Energy flux density $\vec{I} = \varepsilon \vec{v}$, $\bar{I} = \bar{\varepsilon}v = \frac{1}{2} \rho A^2 \omega^2 v$</p>
+    <p>For a spherical wave:</p>
+    $$ \bar{I}_1 4\pi r_1^2 = \bar{I}_2 4\pi r_2^2 \therefore \frac{\bar{I}_1}{\bar{I}_2} = \frac{r_2^2}{r_1^2} = \frac{A_1^2}{A_2^2} \therefore y = \frac{A_0 r_0}{r}\cos(\omega t - kr) $$
 
-  REMOVED, because they are not in the original notebook:
-  - "4) General circular motion" (a_t = beta*R etc.) - invented; it displaced
-    the Kepler ellipse, which is item 4) in the original.
-  - "5) General curvilinear motion (e.g. Ellipse)" with v_theta, v_r, a_theta,
-    a_r - substituted boilerplate; replaced above by the actual item 4).
-  - The four extra scalar kinematic equations under "2) Uniformly accelerated"
-    (v_t^2 - v_0^2 = 2as, s = (v_0+v_t)t/2, delta-s = aT^2) - not on page 4.
-  - "a_n = v^2/R = omega^2 R = omega v = 4 pi^2 R / T^2" extras under circular
-    motion - only v^2/R n-hat is on the page, with the similar-triangle argument.
-  - The Cartesian component expansions of v and a under "① Linear quantities".
-  - The cycloid tautochrone material (v = sqrt(2gy), t = pi sqrt(R/g)) that was
-    filed under simple harmonic motion - original page 7 derives the rolling
-    wheel instead.
--->
+    <p><strong>&lt;3&gt; Wave interference:</strong></p>
+    $$ y_1(x,t) = A_1\cos\left(\omega t - \frac{\omega}{v}x_1 + \varphi_1\right) $$
+    $$ y_2(x,t) = A_2\cos\left(\omega t - \frac{\omega}{v}x_2 + \varphi_2\right) $$
+    <p>At a point P, the superposition of two waves is still a simple harmonic motion,</p>
+    $$ y(t) = y_1(x_1, t) + y_2(x_2, t) = A\cos(\omega t + \varphi) $$
+    <img src="images/ch01_wave_interference.png" alt="Wave interference vector diagram" style="max-width: 40%; display: block; margin: 1em auto;">
+    $$ \Delta \varphi = (\varphi_1 - \varphi_2) - \frac{2\pi}{\lambda}(x_1 - x_2) $$
+    $$ A = \sqrt{A_1^2 + A_2^2 + 2A_1 A_2 \cos\Delta\varphi} $$
+    <p>When $\Delta\varphi = 2k\pi$, constructive interference occurs, $A = A_1 + A_2$</p>
+    <p>When $\Delta\varphi = (2k+1)\pi$, destructive interference occurs, $A = |A_1 - A_2|$</p>
+
+    <p><strong>&lt;4&gt; Standing waves: Essentially wave interference</strong></p>
+    <p>Left-traveling wave $y_1(x,t) = A\cos\left(\omega t + \frac{2\pi}{\lambda}x\right)$</p>
+    <p>Right-traveling wave $y_2(x,t) = A\cos\left(\omega t - \frac{2\pi}{\lambda}x\right)$</p>
+    $$ \therefore y(x,t) = y_1(x,t) + y_2(x,t) = 2A\cos\left(\frac{2\pi}{\lambda}x\right) \cos\omega t $$
+    $$ \begin{cases} \text{When } \frac{2\pi}{\lambda}x = k\pi \text{, i.e., } x = k\frac{\lambda}{2} \text{, the amplitude is maximum, it is an antinode.} \\ \text{When } \frac{2\pi}{\lambda}x = (2k+1)\frac{\pi}{2} \text{, i.e., } x = (2k+1)\frac{\lambda}{4} \text{, the amplitude is zero, it is a node.} \end{cases} $$
+    $$ \begin{cases} \text{Both endpoints of a string wave must be standing wave nodes, thus string length } L = k\cdot\frac{\lambda}{2} \\ \text{The motion of an extranuclear electron around the nucleus is a matter wave, the orbital circumference satisfies } 2\pi R = k\lambda \end{cases} $$
 
     <p><strong>④ Particle Dynamics:</strong></p>
     <p>Instantaneous effect: $\vec{F} = m\vec{a} = m\frac{d\vec{v}}{dt}$</p>
@@ -709,12 +658,12 @@
     <p>1) Suppose inertial frame K' moves relative to inertial frame K along the $x$ direction with speed $v$.</p>
     <p>When $x=x'=0$, $y=y'=0, z=z'=0, t=t'=0$.</p>
     <p>2) The principle of relativity requires that the coordinate transformation from $K(x,y,z,t)$ to $K'(x',y',z',t')$ should be symmetric, i.e., both the forward and inverse transformations are the same kind of function. This requirement stems from the homogeneity of space. The transformation satisfying this requirement must be a linear function.</p>
-    $$ \begin{cases} x' = ax + bt \\ t' = px + qt \end{cases} \Rightarrow \begin{cases} x = \frac{q}{aq-bp}x' - \frac{b}{aq-bp}t' \\ t = \frac{p}{bp-aq}x' - \frac{a}{bp-aq}t' \end{cases} $$
+    $$ \begin{cases} x' = ax + bt \\ t' = px + qt \end{cases} \Rightarrow \begin{cases} x = \frac{q}{aq-bp}x' - \frac{b}{aq-bp}t' \\ t = \frac{a}{aq-bp}x' - \frac{p}{aq-bp}t' \end{cases} $$
     <p>Since the relative motion only occurs in the $x$ direction, thus:</p>
     $$ \begin{cases} y' = y \\ z' = z \end{cases} $$
     <p>3) The principle of the constancy of the speed of light requires: if a flash of light is emitted from the origin at time $t=t'=0$, then in both inertial frames:</p>
     $$ \begin{cases} x^2+y^2+z^2-c^2t^2=0 \\ x'^2+y'^2+z'^2-c^2t'^2=0 \end{cases} $$
-    <p>For any arbitrary event, let $x^2+y^2+z^2-c^2t^2 = \lambda(x'^2+y'^2+z'^2-c^2t'^2+A)$.</p>
+    <p>For any arbitrary event, let $x+y^2+z^2-c^2t^2 = \lambda(x'^2+y'^2+z'^2-c^2t'^2+A)$.</p>
     <p>Due to symmetry and continuity, we have $x'^2+y'^2+z'^2-c^2t'^2 = x^2+y^2+z^2-c^2t^2$.</p>
 
     <p>4) In the K frame, the origin $O'$ of the K' frame satisfies:</p>
@@ -725,7 +674,7 @@
     $$ \therefore \frac{dx}{dt} = -\frac{b}{a} = v $$
     <p>(The origin of K' moves towards the $+x$ direction in K, so $v$ is positive).</p>
     <p>In the K' frame, the origin $O$ of the K frame satisfies:</p>
-    $$ \begin{cases} \frac{dx}{dt'} = \frac{q}{aq-bp}\frac{dx'}{dt'} - \frac{b}{aq-bp} \\ \frac{dt}{dt'} = \frac{p}{bp-aq}\frac{dx'}{dt'} - \frac{a}{bp-aq} \end{cases} $$
+    $$ \begin{cases} \frac{dx}{dt'} = \frac{q}{aq-bp}\frac{dx'}{dt'} - \frac{b}{aq-bp} \\ \frac{dt}{dt'} = \frac{a}{aq-bp}\frac{dx'}{dt'} - \frac{p}{aq-bp} \end{cases} $$
     $$ \because \frac{dx}{dt'} = 0 $$
     $$ \therefore dx' = -\frac{b}{aq-bp} dt', \quad dt = \frac{a}{aq-bp} dt' $$
     $$ \therefore \frac{dx'}{dt'} = -\frac{b}{a} = -v \quad \text{(The origin of K moves towards the $-x$ direction in K', so $-v$ is negative).} $$
@@ -744,7 +693,7 @@
     <p>This prerequisite does not lose generality, but the equations derived from the two postulates only apply to this prerequisite.</p>
     <p>For situations where the origins do not coincide at $t=t'=0$, they will not conform to this.</p>
     <p>&lt;2&gt; Due to the homogeneity of space, all inertial frames are equivalent, only linear transformation equations can reflect this principle.</p>
-    <p>&lt;3&gt; The essence of the principle of the constancy of the speed of light is $(dx)^2+(dy)^2+(dz)^2-(c\,dt)^2 = (dx')^2+(dy')^2+(dz')^2-(c\,dt')^2 = ds^2$, where $ds = \sqrt{(c\,d\tau)^2-(dl_0)^2}$. Measured along the flying clock's own worldline the proper-length element vanishes, $\therefore dl_0 = 0$, $\therefore d\tau = \frac{ds}{c}$.</p>
+    <p>&lt;3&gt; The essence of the principle of the constancy of the speed of light is $(dx)^2+(dy)^2+(dz)^2-(c\,dt)^2 = (dx')^2+(dy')^2+(dz')^2-(c\,dt')^2 = ds^2 = \sqrt{(c\,d\tau)^2-(dl_0)^2}$. Because the intrinsic length $l_0$ has length, $\therefore dl_0 = 0$, $\therefore d\tau = \frac{ds}{c}$.</p>
 
     <h2>③ Spacetime View of Relativity</h2>
     <p><strong>1) Relativity of Time Order and Causality.</strong></p>
@@ -763,19 +712,13 @@
     $$ \Delta t = t_2 - t_1 = \frac{v}{c^2}\frac{x_2'-x_1'}{\sqrt{1-v^2/c^2}} $$
     <p>Therefore, one can only synchronize clocks in one coordinate system, or synchronize clocks at two touching points in two coordinate systems.</p>
 
-    <p><strong>3) Relativity of Time Intervals (Time Dilation):</strong></p>
+    <p><strong>③ Relativity of Time Intervals (Time Dilation):</strong></p>
     <p>If in frame K', two events A and B occur at location $x'$ at times $t_1'$ and $t_2'$. In frame K, we have:</p>
     $$ t_1 = \frac{t_1' + \frac{v}{c^2}x'}{\sqrt{1-v^2/c^2}}, \quad t_2 = \frac{t_2' + \frac{v}{c^2}x'}{\sqrt{1-v^2/c^2}} $$
     $$ \therefore \Delta t = t_2 - t_1 = \frac{t_2'-t_1'}{\sqrt{1-v^2/c^2}} = \frac{\Delta t'}{\sqrt{1-v^2/c^2}} > \Delta t' $$
     <p>For the same two events A and B measured in different reference frames, the time interval is shortest for the proper time (intrinsic time interval).</p>
 
-    <p><strong>4) Relativity of Co-location:</strong></p>
-    <p>If in frame $K'$ two events $A$ and $B$ occur at the same location $x'$, at times $t_1'$ and $t_2'$, then in frame $K$:</p>
-    $$ x_1 = \frac{x' + v t_1'}{\sqrt{1-v^2/c^2}}, \qquad x_2 = \frac{x' + v t_2'}{\sqrt{1-v^2/c^2}} $$
-    $$ \therefore \Delta x = x_2 - x_1 = \frac{v\left(t_2' - t_1'\right)}{\sqrt{1-v^2/c^2}} $$
-    <p>As far as frame $K$ is concerned, the two events do not occur at the same place; the reason is that $K$ has a velocity relative to $K'$.</p>
-
-    <p><strong>5) Relativity of Length (Length Contraction):</strong></p>
+    <p><strong>③ Relativity of Spatial Position (Length Contraction):</strong></p>
     <p>In frame K', there is a rigid ruler at rest along the $x'$ direction, with endpoints at coordinates $x_1', x_2'$. Its proper length is $L' = |x_2'-x_1'|$. In frame K, when measuring at time $t$ (clocks are synchronized differently in the moving reference frame), we have:</p>
     $$ x_1' = \frac{x_1-vt}{\sqrt{1-v^2/c^2}}, \quad x_2' = \frac{x_2-vt}{\sqrt{1-v^2/c^2}} $$
     $$ \text{Thus in frame K, } L = |x_2-x_1| = |x_2'-x_1'|\sqrt{1-v^2/c^2} = L'\sqrt{1-v^2/c^2} < L' $$
@@ -803,10 +746,10 @@
     $$ \begin{cases} U_x' = \gamma (U_x + i\beta U_t) \\ U_y' = U_y \\ U_z' = U_z \\ U_t' = \gamma (U_t - i\beta U_x) \end{cases} $$
     <p>Lorentz Invariant:</p>
     $$ U_x^2 + U_y^2 + U_z^2 + U_t^2 = \frac{v_x^2+v_y^2+v_z^2-c^2}{1-v^2/c^2} = \frac{v^2-c^2}{1-v^2/c^2} = -c^2 $$
-    $$ \therefore \gamma'v_x' = \gamma_v\gamma(v_x-c\beta) $$
+    $$ \therefore \gamma'v_x' = \gamma\gamma(v_x-c\beta) $$
     $$ \gamma'v_y' = \gamma v_y $$
     $$ \gamma'v_z' = \gamma v_z $$
-    $$ c\gamma' = \gamma_v\gamma(c-\beta v_x) $$
+    $$ c\gamma' = \gamma\gamma(c-\beta v_x) $$
     <p>where $\gamma_v = \frac{1}{\sqrt{1-\beta^2}}$, $\gamma = \frac{1}{\sqrt{1-(v/c)^2}}$ ($v$ is the speed in frame K), $\gamma' = \frac{1}{\sqrt{1-(v'/c)^2}}$ ($v'$ is the speed in frame K').</p>
     $$ \therefore \frac{\gamma}{\gamma'} = \frac{1}{1-\frac{\beta v_x}{c}} = \frac{1}{1-\frac{V v_x}{c^2}} \quad \text{($\beta = \frac{V}{c}$, $V$ is the relative speed of K and K')} $$
     <p>Substituting this into the first three equations gives:</p>
@@ -1043,7 +986,7 @@
     <h3>Special Topic: Michelson-Morley Experiment</h3>
     <p><strong>1. Light path, interference principle:</strong></p>
     <img src="images/topic_michelson_morley_1.png" alt="Michelson-Morley interference principle" style="max-width: 40%; display: block; margin: 1em auto;">
-    <p>In the absence of an "ether wind", the two coherent beams produce equal-thickness interference fringes arising from the plate $G$.</p>
+    <p>If the two arms are purely under conditions without an "ether wind", the apparatus can produce equal-thickness interference fringes caused by $G$.</p>
     <div style="clear: both;"></div>
 
     <p><strong>2. Null result:</strong></p>
@@ -1270,14 +1213,14 @@
     <h3>1. Theoretical Foundation</h3>
     $$ E = h\nu, \quad P = \frac{h\nu}{c} = \frac{h}{\lambda} $$
     $$ \because E^2 = P^2 c^2 + m_0^2 c^4 \text{, and } m_0 = 0 \quad \therefore P = \frac{E}{c} $$
-    $$ \because m = \frac{m_0}{\sqrt{1-v^2/c^2}} = \sqrt{\frac{\frac{E^2-P^2c^2}{c^4}}{\frac{c^2-v^2}{c^2}}} = \frac{\sqrt{E^2-P^2c^2}}{c\sqrt{c^2-v^2}} = \frac{\sqrt{h^2\nu^2-P^2c^2}}{c\sqrt{c^2-v^2}} $$
+    $$ \because m = \frac{m_0}{\sqrt{1-v^2/c^2}} = \sqrt{\frac{E^2-P^2c^2}{c^4}}{\frac{c^2-v^2}{c^2}} = \frac{\sqrt{E^2-P^2c^2}}{c\sqrt{c^2-v^2}} = \frac{\sqrt{h^2\nu^2-P^2c^2}}{c\sqrt{c^2-v^2}} $$
     $$ = \sqrt{\frac{\frac{h^2c^2}{\lambda^2}-m^2c^4}{c^2(c^2-v^2)}} = \sqrt{\frac{\frac{h^2}{\lambda^2}-m^2c^2}{c^2-v^2}} $$
     $$ \therefore m^2(c^2-v^2) = \frac{h^2}{\lambda^2} - m^2c^2 \quad \therefore m^2(2c^2-v^2) = \frac{h^2}{\lambda^2} $$
     $$ \because v = c, \quad \therefore m = \frac{h}{c\lambda} = \frac{h\nu}{c^2} \quad \text{This is the dynamic mass of the photon.} $$
 
     <h3>2. Light Pressure</h3>
     <p>Momentum of a group of photons $P = \frac{Nh\nu}{c} = \frac{\Phi}{c}$</p>
-    <p>If the reflection coefficient of the wall is $\rho$, then $\Delta I_1 = \rho\frac{\Phi}{c} - (-\rho\frac{\Phi}{c}) = 2\rho\frac{\Phi}{c}$.</p>
+    <p>If the reflection coefficient of the wall is $\rho$, then $\Delta I_1 = P\frac{\Phi}{c} - (-P\frac{\Phi}{c}) = 2\rho\frac{\Phi}{c}$.</p>
     <p>The remaining $(1-\rho)N$ photons are absorbed by the wall, then $\Delta I_2 = (1-\rho)\frac{\Phi}{c}$.</p>
     $$ \therefore \text{Light Pressure } = \Delta I_1 + \Delta I_2 = (1+\rho)\frac{\Phi}{c} $$
 
@@ -1344,7 +1287,7 @@
     <p>Sign Convention: Object is in front of the mirror (the side that can reflect light), $u > 0$; object is behind the mirror, $u < 0$.</p>
     <p>Real image, $v > 0$; Virtual image, $v < 0$ (Do not add signs when calculating, determine the sign after solving).</p>
     <p>Concave mirror $f > 0$; Convex mirror $f < 0$.</p>
-    <p>Magnification: taking the height of an inverted image as negative</p>
+    <p>Magnification: Magnification of an upright image</p>
     $$ K = \frac{y'}{y} = \frac{v-R}{u-R} = \frac{v - \frac{2uv}{u+v}}{u - \frac{2uv}{u+v}} = \frac{v^2-uv}{u^2-uv} = -\frac{v}{u} $$
     $$ \text{i.e. } K = -\frac{v}{u} $$
 
@@ -1352,12 +1295,12 @@
     <p><strong>① Single Spherical Surface Refraction</strong></p>
     <img src="images/ch03_single_spherical_refraction.png" alt="Single Spherical Surface Refraction" style="max-width: 60%; display: block; margin: 1em auto;">
     <p>According to Fermat's principle, the optical path of ray $QMQ'$ is equal to that of $QAHCQ'$.</p>
-    $$ \therefore QM \cdot n + MQ' \cdot n' = QA \cdot n + AQ' \cdot n' $$
+    $$ \therefore QU \cdot n + MQ \cdot n' = QA \cdot n + AQ' \cdot n' $$
     $$ \because QH \approx QP, \quad Q'H \approx Q'O $$
     $$ \therefore QP \cdot n + PM \cdot n + MO \cdot n' = QA \cdot n + AH \cdot n' = (QH-AH)n + AH \cdot n' $$
     $$ \therefore PM \cdot n + MO \cdot n' = AH(n'-n) \quad (1) $$
     <p>According to the paraxial approximation formula in geometry, for the paraxial ray $QMQ'$:</p>
-    $$ PM \approx \frac{h^2}{2s}, \quad MO \approx \frac{h^2}{2s'} \quad (2) $$
+    $$ PM \approx \frac{h^2}{2u}, \quad MO \approx \frac{h^2}{2v} \quad (2) $$
     <p>And from the intersecting chords theorem $AH(2R-AH) = h^2 \approx AH \cdot 2R$</p>
     $$ \therefore AH = \frac{h^2}{2R} \quad (3) $$
     <p>Substituting (2) and (3) into (1) gives $\frac{h^2}{2u} n + \frac{h^2}{2v} n' = \frac{h^2}{2R}(n'-n)$</p>
@@ -1371,8 +1314,8 @@
     <p><strong>② Thin Lens Imaging</strong></p>
     <img src="images/ch03_thin_lens.png" alt="Thin Lens Imaging" style="max-width: 60%; display: block; margin: 1em auto;">
     <p>For the left spherical surface: $\frac{n_1}{u} + \frac{n}{v_1} = \frac{n-n_1}{R_1}$</p>
-    <p>For the right spherical surface: $-\frac{n}{v_1} + \frac{n_2}{v} = \frac{n_2-n}{-R_2}$</p>
-    $$ \text{Simple case } (n_1 = n_2 = 1): \quad \frac{1}{u} + \frac{1}{v} = (n-1)\left(\frac{1}{R_1} + \frac{1}{R_2}\right), \qquad f = \frac{1}{(n-1)\left(\frac{1}{R_1}+\frac{1}{R_2}\right)} $$
+    <p>For the right spherical surface: $-\frac{n}{v_1} + \frac{n_2}{v} = \frac{n_2-n}{R_2}$</p>
+    $$ \therefore \frac{n_1}{u} + \frac{n_2}{v} = (n-1)\left(\frac{1}{R_1} + \frac{1}{R_2}\right) \quad (\text{Special case: } n_1 = n_2 = 1, f = \frac{1}{(n-1)(\frac{1}{R_1}+\frac{1}{R_2})}) $$
     <p>For the general case: $\frac{n_1}{u} + \frac{n_2}{v} = \frac{n-n_1}{R_1} - \frac{n_2-n}{-R_2}$</p>
     $$ \therefore \frac{n_1}{u} + \frac{n_2}{v} = \frac{n-n_1}{R_1} + \frac{n-n_2}{R_2} $$
     <p>When $\frac{n-n_1}{R_1} + \frac{n-n_2}{R_2} > 0$, it is a converging lens, conversely a diverging lens.</p>
@@ -1388,7 +1331,7 @@
     <img src="images/ch03_paraxial_proof.png" alt="Paraxial Rays Proof" style="max-width: 50%; display: block; margin: 1em auto;">
     $$ \Delta(PAA'P') - \Delta(POO'P') = (PA + n \cdot AA' + A'P') - (PO + n \cdot OO' + O'P') $$
     $$ = (PE + EA + n \cdot AA' + A'F + FP') - [PM - OM + n(OM + MN + NO) + NP' - NO'] $$
-    <p>$\because AA' \approx MN = b, \quad PE \approx PM, \quad P'F \approx P'N$</p>
+    <p>$\because P'A' \approx MN = b, \quad PE \approx PM, \quad P'F \approx P'N$</p>
     $$ \text{Original expression } = EA + A'F + OM + NO' - n \cdot OM - n \cdot NO' $$
     $$ \approx \frac{h^2}{2 \cdot PA} + \frac{h^2}{2 \cdot P'A'} + \frac{h^2}{2r_1} + \frac{h^2}{2r_2} - n\frac{h^2}{2r_1} - n\frac{h^2}{2r_2} $$
     $$ = \frac{h^2}{2} \left[ \frac{1}{u} + \frac{1}{v} + (1-n)\left(\frac{1}{r_1} + \frac{1}{r_2}\right) \right] = \frac{h^2}{2} \left( \frac{1}{u} + \frac{1}{v} - \frac{1}{f} \right) = 0 $$
@@ -1408,7 +1351,7 @@
 
     <h2>Special Topic: Silvered Lenses</h2>
 
-    <h3>1. Convex-Plano Thin Lens, Plane Face Silvered (Radius $R$, Refractive Index $n$)</h3>
+    <h3>1. Plano-Convex Thin Lens (Radius $R$, Refractive Index $n$)</h3>
     <img src="images/ch03_silvered_plano_convex.png" alt="Silvered Plano-Convex" style="max-width: 60%; display: block; margin: 1em auto;">
     <p>(The diagram shows the plane surface silvered, and the ray enters from the convex surface).</p>
     $$ \frac{1}{u} + \frac{n}{v_1} = \frac{n-1}{R}, \text{ after reflection } u' = -v_1 \implies -\frac{n}{v_1} + \frac{1}{v} = \frac{1-n}{-R} \text{ (positive direction reversed)} $$
@@ -1417,7 +1360,7 @@
     <p>Focal length: When parallel light enters:</p>
     $$ \begin{cases} \frac{1}{\infty} + \frac{n}{v_1} = \frac{n-1}{R} \\ -\frac{n}{v_1} + \frac{1}{f} = \frac{1-n}{-R} \end{cases} \implies f = \frac{R}{2(n-1)} $$
 
-    <h3>2. Concave-Plano Thin Lens, Plane Face Silvered (Radius $R$, Refractive Index $n$)</h3>
+    <h3>2. Plano-Concave Thin Lens (Radius $R$, Refractive Index $n$)</h3>
     <img src="images/ch03_silvered_plano_concave.png" alt="Silvered Plano-Concave" style="max-width: 60%; display: block; margin: 1em auto;">
     $$ \frac{1}{u} + \frac{n}{v_1} = \frac{n-1}{-R}, \text{ after reflection } u' = -v_1 \implies -\frac{n}{v_1} + \frac{1}{v} = \frac{1-n}{R} \text{ (positive direction reversed)} $$
     $$ \text{Solving yields } v = \frac{1}{-\frac{1}{u} - \frac{2(n-1)}{R}} $$
@@ -1429,7 +1372,7 @@
     <img src="images/ch03_silvered_4.png" alt="Silvered Curved Plano-Convex" style="max-width: 60%; display: block; margin: 1em auto;">
     $$ \because \frac{v_1}{u} \approx \frac{v_1/n}{u/1} = n \implies u' = nu $$
     $$ \text{Or: } \frac{1}{u} + \frac{n}{v_1} = \frac{n-1}{\infty} = 0 \implies v_1 = -nu, \quad \therefore u' = -v_1 = nu $$
-    $$ \because \frac{n}{u'} + \frac{n}{v''} = -\frac{2n}{R} \implies \frac{1}{v''} = -\frac{2}{R} - \frac{1}{u'} $$
+    $$ \because \frac{n}{u'} + \frac{n}{v''} = -\frac{2n}{-R} \implies \frac{1}{v''} = -\frac{2}{R} - \frac{1}{u'} $$
     $$ \because v = \frac{v''}{n} = \frac{1}{n} \left( -\frac{2}{R} - \frac{1}{nu} \right)^{-1} $$
     $$ \text{Focal length: } \frac{1}{f} \approx n\left(-\frac{2}{R}\right) \implies f = -\frac{R}{2n} $$
     $$ \text{Magnification: } K = -\frac{v''}{u'} = \frac{nv}{nu} \dots \implies K = -\frac{v}{u} $$
@@ -1478,7 +1421,7 @@
     <h3>1. Interference of Light: Same frequency, same direction of vibration, fixed phase difference.</h3>
     <p><strong>① Young's Double Slit Interference</strong></p>
     <img src="images/ch03_youngs_double_slit.png" alt="Young's Double Slit" style="max-width: 60%; display: block; margin: 1em auto;">
-    <p>For point P, $\varphi_1 = A_1 \cos\left(\omega t - \frac{r_1}{v} + \varphi_{01}\right), \quad \varphi_2 = A_2 \cos\left(\omega t - \frac{r_2}{v} + \varphi_{02}\right)$</p>
+    <p>For point P, $\varphi_1 = A_1 \cos(\omega t - \frac{r_1}{v}) + \varphi_{01}, \quad \varphi_2 = A_2 \cos(\omega t - \frac{r_2}{v}) + \varphi_{02}$</p>
     $$ \therefore \Delta\varphi = \omega \frac{r_2-r_1}{v} + \varphi_{01} - \varphi_{02} $$
     $$ \because \varphi_{01} = \varphi_{02} \quad \therefore \Delta\varphi = \frac{\omega}{v}(r_2-r_1) = \frac{2\pi}{\lambda}(r_2-r_1) = \frac{2\pi}{\lambda}\delta $$
     $$ \therefore \delta = \frac{\Delta\varphi}{2\pi}\lambda $$
@@ -1514,7 +1457,7 @@
     $$ \therefore \begin{cases} 2h - \frac{\lambda}{2} = 2k \cdot \frac{\lambda}{2}, \text{ i.e. } h = (2k+1)\frac{\lambda}{4}, \text{ constructive interference.} \\ \quad \text{At this time } r^2 = h(2R-h) \approx 2Rh, \quad r = \sqrt{2R(2k+1)\frac{\lambda}{4}} \\ 2h - \frac{\lambda}{2} = (2k-1)\frac{\lambda}{2}, \text{ i.e. } h = (2k)\frac{\lambda}{4}, \text{ destructive interference.} \\ \quad \text{At this time } r = \sqrt{2R \cdot 2k \frac{\lambda}{4}} = \sqrt{Rk\lambda} \end{cases} $$
 
     <p><strong>④ Thin Film Interference</strong></p>
-    <p>1) Equal Inclination Interference (Non-parallel light obliquely incident on a plane-parallel glass plate)</p>
+    <p>1) Equal Inclination Interference (Parallel light obliquely incident on a glass plate with parallel faces)</p>
     <img src="images/ch03_equal_inclination.png" alt="Equal Inclination Interference" style="max-width: 60%; display: block; margin: 1em auto;">
     $$ \delta = n \cdot \frac{2h}{\cos\theta_2} - 2h\tan\theta_2\sin\theta_1 - \frac{\lambda}{2} \quad \text{(Light reflecting on the upper surface undergoes half-wave loss)} $$
     $$ \because \sin\theta_1 = n\sin\theta_2 $$
@@ -1536,15 +1479,15 @@
     $$ B_{s1} = B_{s1}' - B_{s2}, \quad B_{p1}\cos\alpha = -B_{p1}'\cos\alpha + B_{p2}\cos\beta \quad (2) $$
     $$ \text{Also } \because B_{s1} = \sqrt{\epsilon_1\mu_1} E_{p1}, \quad B_{s1}' = \sqrt{\epsilon_1\mu_1} E_{p1}', \quad B_{s2} = \sqrt{\epsilon_2\mu_2} E_{p2}. \quad \text{For light waves, } \mu_1 = \mu_2 = \mu_0. $$
     $$ \therefore \sqrt{\epsilon_1} E_{p1} = \sqrt{\epsilon_1} E_{p1}' - \sqrt{\epsilon_2} E_{p2} \implies n_1 E_{p1} = n_1 E_{p1}' - n_2 E_{p2} $$
-    $$ \text{Also } \because n_1 \sin\alpha = n_2 \sin\beta \quad \therefore E_{p1} = E_{p1}' - \frac{\sin\alpha}{\sin\beta} E_{p2} \quad (3) $$
+    $$ \text{Also } \because n_1 \sin\alpha = n_2 \sin\beta \quad \therefore E_{p1} = E_{p1}' - \frac{\sin\beta}{\sin\alpha} E_{p2} \quad (3) $$
     <p>Combining (1) and (3) yields $E_{p1}\cos\alpha = -\cos\alpha\left(E_{p1} + \frac{\sin\beta}{\sin\alpha} E_{p2}\right) - E_{p2}\cos\beta$</p>
     $$ \therefore \frac{E_{p2}}{E_{p1}} = -\frac{2\cos\alpha \sin\beta}{\sin\alpha\cos\alpha + \sin\beta\cos\beta} = -\frac{2\cos\alpha \sin\beta}{\frac{1}{2}(\sin 2\alpha + \sin 2\beta)} = -\frac{2\cos\alpha \sin\beta}{\sin(\alpha+\beta)\cos(\alpha-\beta)} $$
     <p>Similarly, $E_{p1}\cos\alpha = -E_{p1}'\cos\alpha - \frac{\sin\alpha}{\sin\beta}(E_{p1} - E_{p1}')\cos\beta$</p>
-    $$ \therefore \frac{E_{p1}'}{E_{p1}} = \frac{\sin\alpha\cos\alpha - \sin\beta\cos\beta}{\sin\alpha\cos\alpha + \sin\beta\cos\beta} = \frac{\tan(\alpha-\beta)}{\tan(\alpha+\beta)} $$
+    $$ \therefore \frac{E_{p1}'}{E_{p1}} = \frac{\sin\alpha\cos\beta - \cos\alpha\sin\beta}{\sin\alpha\cos\beta + \cos\alpha\sin\beta} = \frac{\tan(\alpha-\beta)}{\tan(\alpha+\beta)} $$
     <p>Also it can be proven:</p>
     $$ \frac{E_{s1}'}{E_{s1}} = -\frac{\sin(\alpha-\beta)}{\sin(\alpha+\beta)} $$
     $$ \frac{E_{s2}}{E_{s1}} = \frac{2\sin\beta\cos\alpha}{\sin(\alpha+\beta)} $$
-    <p>This explains the half-wave loss on reflection when light travels from an optically rarer medium toward a denser one.</p>
+    <p>This explains the half-wave loss when light reflecting from an optically denser medium.</p>
 
     <h3>2. Diffraction of Light</h3>
     <p>According to Huygens' principle, every point on the wavefront of light emitted by a source becomes a wavelet source emitting spherical wavelets. For the localized wavefront, these wavelets are coherent, and the amplitude vector of the light wave at a certain point in front of the wavefront is the superposition of the amplitude vectors of these wavelets at that point.</p>
@@ -1556,7 +1499,7 @@
     <p><strong>① Fraunhofer Single Slit Diffraction</strong></p>
     <img src="images/ch03_fraunhofer_single_slit.png" alt="Fraunhofer Single Slit Diffraction" style="max-width: 60%; display: block; margin: 1em auto;">
     <p>Intensity at point P: $I = I_0 \left(\frac{\sin\beta}{\beta}\right)^2, \quad \beta = \frac{\pi a}{\lambda}\sin\theta \implies \sin\theta = \frac{\beta}{\pi}\frac{\lambda}{a}$. (Can be derived using Fresnel zones)</p>
-    $$ \begin{cases} \text{Bright fringes: } \frac{d}{d\beta}\left(\frac{\sin\beta}{\beta}\right)^2 = 0, \text{ i.e. } \tan\beta = \beta \\ \quad \text{Yields } \sin\theta = 0 \text{ (central maximum)}, \quad \sin\theta = \pm 1.43\frac{\lambda}{a}, \pm 2.46\frac{\lambda}{a}, \pm 3.47\frac{\lambda}{a} \dots \\ \text{Dark fringes: } \beta = \pm n\pi, \text{ giving } I = 0 \\ \quad \text{Yields } \sin\theta = \pm n\frac{\lambda}{a} \end{cases} $$
+    $$ \begin{cases} \text{Dark fringes: } \sin\beta = 0, \text{ taking } \beta = \pm\pi, \pm 2\pi \dots \\ \quad \text{Yields } \sin\theta = 0 \text{ (central maximum)}, \quad \sin\theta = \pm 1.43\frac{\lambda}{a}, \pm 2.46\frac{\lambda}{a}, \pm 3.47\frac{\lambda}{a} \dots \\ \text{Bright fringes: } \beta = \pm n\pi, \text{ giving } I = 0 \\ \quad \text{Yields } \sin\theta = \pm n\frac{\lambda}{a} \end{cases} $$
     <p>Define central bright fringe width as the distance between the centers of the two adjacent first-order dark fringes. Then $\Delta x \approx 2f \cdot \theta \approx 2f \cdot \frac{\lambda}{a}$ (when $n=1$).</p>
 
     <p><strong>② Diffraction Grating</strong></p>
@@ -1610,7 +1553,7 @@
     $$ \therefore E = \frac{p^2}{2m} - \frac{ke^2}{r} = \frac{1}{2m}\frac{n^2\hbar^2}{r^2} - \frac{ke^2}{r} = \frac{n^2\hbar^2}{2m}\left(\frac{1}{r^2} - \frac{2mke^2}{n^2\hbar^2}\frac{1}{r} + \frac{m^2 k^2 e^4}{n^4\hbar^4}\right) - \frac{mk^2 e^4}{2n^2\hbar^2} \ge -\frac{k^2 me^4}{2n^2\hbar^2}. $$
 
     <p>4) Matter wave condition: $2\pi r = n\lambda$.</p>
-    $$ \therefore r = \frac{n\lambda}{2\pi} = \frac{n\hbar}{p} \implies pr = \frac{nh}{2\pi} = n\hbar. $$
+    $$ \therefore r = \frac{n\lambda}{2\pi} = \frac{n\hbar}{p} \implies pr = \frac{n\hbar}{2\pi} \times 2\pi = n\hbar. $$
     <p>(Matter wave: de Broglie wave $E = mc^2 = h\nu, p = \frac{h\nu}{c} = \frac{h}{\lambda} = mv$).</p>
     <img src="images/ch03_matter_wave.png" alt="Matter Wave Standing Wave" style="max-width: 40%; display: block; margin: 1em auto;">
 
@@ -1716,8 +1659,8 @@
     <div style="text-align: center; margin: 1em 0;">
         <img src="images/topic_foucault_mirror.png" alt="Foucault's rotating mirror apparatus" style="max-width: 80%; display: block; margin: 1em auto;">
     </div>
-    <p>Let the angle the mirror $M_2$ rotated in time $\Delta t$ be $\Delta\alpha$; the reflected light will rotate by $2\Delta\alpha$. Therefore, the displacement of the image is $\Delta s = 2\Delta\alpha \cdot l$ (where $l$ is the distance from the lens $L$ to $S$ or $S'$).</p>
-    <p>Also, the light has traveled back and forth once between $M_2$ and $M_3$, so $\Delta t = \frac{2l_0}{c}$ (where $l_0$ is the distance between $M_2$ and $M_3$).</p>
+    <p>Let the angle the mirror $M_1$ rotated in time $\Delta t$ be $\Delta\alpha$; the reflected light will rotate by $2\Delta\alpha$. Therefore, the displacement of the image is $\Delta s = 2\Delta\alpha \cdot l$ (where $l$ is the distance from the lens $L$ to $S$ or $S'$).</p>
+    <p>Also, the light has traveled back and forth once between $M_2$ and $M_1$, so $\Delta t = \frac{2l_0}{c}$ (where $l_0$ is the distance between $M_2$ and $M_1$).</p>
     $$ \text{And } \because \Delta\alpha = \omega \Delta t $$
     $$ \therefore \Delta s = 2\Delta\alpha \cdot l = 2\omega l \Delta t = \frac{4\omega l l_0}{c} $$
     $$ \therefore c = \frac{4\omega l l_0}{\Delta s} $$
@@ -1794,8 +1737,8 @@
 
     <h3>1. Pressure:</h3>
     <img src="images/ch04_ideal_gas_pressure.png" alt="Ideal Gas Pressure" style="max-width: 60%; display: block; margin: 1em auto;">
-    $$ p = \frac{\Delta F}{\Delta S} = \frac{\Sigma I_i}{\Delta S \Delta t} = \frac{\frac{1}{2}\Sigma (m \cdot n_i \cdot v_{ix} \Delta t \cdot \Delta S) \cdot 2v_{ix}}{\Delta S \cdot \Delta t} $$
-    <p>In the above equation, $m(n_i v_{ix} \Delta t \Delta S)$ is the mass of the molecules in a cuboid hitting the container wall in time $\Delta t$.</p>
+    $$ p = \frac{\Delta F}{\Delta S} = \frac{\Sigma I_i}{\Delta S \Delta t} = \frac{\frac{1}{2}\Sigma (m \cdot n \cdot v_{ix} \Delta t \cdot \Delta S) \cdot 2v_{ix}}{\Delta S \cdot \Delta t} $$
+    <p>In the above equation, $m(n v_{ix} \Delta t \Delta S)$ is the mass of the molecules in a cuboid hitting the container wall in time $\Delta t$.</p>
     <p>$\frac{1}{2}$ represents that the probability of $v_{ix}$ in the $\pm x$ directions are both $\frac{1}{2}$. Since we only study the case of molecules hitting the right wall, we only take $\frac{1}{2}$.</p>
     $$ \therefore p = n m \frac{\Sigma v_{ix}^2 \cdot n_i}{n} $$
     $$ \because \overline{v_x^2} = \frac{\Sigma v_{ix}^2 n_i}{n} = \frac{1}{3}\overline{v^2} $$
@@ -1833,10 +1776,10 @@
     <p><strong>① Thermodynamic processes:</strong> The process of the system state changing with time (state variables: $P, T, V$).</p>
     $$ \begin{cases} \text{Quasi-static: } \text{every intermediate state is approximately an equilibrium state.} \\ \text{Non-quasi-static: } \text{intermediate states cannot be considered equilibrium states (cannot be represented on a P-V diagram).} \end{cases} $$
     <p>1) Work: $dW = F dl = PS dl = P dV$.</p>
-    <p>2) Heat: $dQ = \nu C dT \quad (C: \text{molar heat capacity. For solids and liquids } C \text{ is constant. For gases } C \text{ can vary})$.</p>
+    <p>2) Heat: $dQ = \nu C dT \quad (C: \text{molar heat capacity. For solids } C \text{ is constant. For gases } C \text{ can vary})$.</p>
     <p>3) Internal energy: $dU = \frac{i}{2}\nu R dT$ (Molecular thermal motion: translation, rotation, vibration + potential energy between atoms in molecule).</p>
     <p>$i = t + r + 2s \quad (t: \text{translational degrees of freedom} = 3; r: \text{rotational degrees of freedom} = 2, 1, 0; s: \text{vibrational degrees of freedom} = 3N-6)$.</p>
-    <p>For monoatomic molecules: $U = N \cdot \left(\frac{1}{2}m\overline{v^2}\right) = N \cdot \frac{3R}{2N_A} T = \frac{3}{2}\nu RT$.</p>
+    <p>For monoatomic molecules: $U = N \cdot \left(\frac{1}{2}m\overline{v^2}\right) = N \cdot \frac{3}{2}BT = \frac{3}{2}\nu RT$.</p>
     <p>First Law of Thermodynamics: $U_0 + Q - W = U_t, \quad dQ = dU + dW$.</p>
     <p>(Heat absorbed $Q$ is positive, work done by system on surroundings $W$ is positive).</p>
 
@@ -1852,12 +1795,9 @@
 
     <p><strong>4) Adiabatic process:</strong> $PV^\gamma = P_0 V_0^\gamma$.</p>
     <p>From $P dV + V dP = \nu R dT$ and $\nu C_V dT + P dV = dU + dW = 0$, we get:</p>
-    $$ \frac{C_V}{R} (P dV + V dP) + P dV = 0 \implies C_P \frac{dV}{V} = -C_V \frac{dP}{P}. $$
+    $$ \frac{C_V}{R} (P dV + V dP) + P dV = 0 \implies \frac{R+C_V}{C_V} \frac{dV}{V} = -\frac{dP}{P}. $$
     <p>Integrating gives $\ln\frac{V}{V_0} = -\frac{C_V}{C_P} \ln\frac{P}{P_0} \dots \implies PV^{\frac{C_P}{C_V}} = P_0 V_0^{\frac{C_P}{C_V}} \implies PV^\gamma = P_0 V_0^\gamma$.</p>
-    $$ \begin{cases} \text{Work done by system: } W = \int_{V_1}^{V_2} P dV = \int_{V_1}^{V_2} \frac{P_0 V_0^\gamma}{V^\gamma} dV = \left. P_0 V_0^\gamma \frac{1}{1-\gamma} V^{1-\gamma} \right|_{V_1}^{V_2} \\ \quad = -\frac{C_V}{R} P_0 V_0^\gamma \left(V_2^{-\frac{R}{C_V}} - V_1^{-\frac{R}{C_V}}\right) \\
-\quad = \begin{cases} \frac{C_V}{R} P_1 V_1^\gamma \left(V_1^{-\frac{R}{C_V}} - V_2^{-\frac{R}{C_V}}\right) = \frac{C_V}{R} P_1 V_1 \left[1 - \left(\frac{V_1}{V_2}\right)^{\frac{R}{C_V}}\right] \\ \frac{C_V}{R} P_2 V_2^\gamma \left(V_1^{-\frac{R}{C_V}} - V_2^{-\frac{R}{C_V}}\right) = \frac{C_V}{R} P_2 V_2 \left[\left(\frac{V_2}{V_1}\right)^{\frac{R}{C_V}} - 1\right] \end{cases} \\
-\therefore P_1 V_1 \left[1 - \left(\frac{V_1}{V_2}\right)^{\frac{R}{C_V}}\right] = P_2 V_2 \left[\left(\frac{V_2}{V_1}\right)^{\frac{R}{C_V}} - 1\right], \text{ giving } \left(\frac{V_2}{V_1}\right)^{\frac{R}{C_V}} = \frac{P_1 V_1}{P_2 V_2} \\
-\therefore W = \frac{C_V}{R} P_1 V_1 \left(1 - \frac{P_2 V_2}{P_1 V_1}\right) = \frac{C_V}{R} (P_1 V_1 - P_2 V_2) = \frac{C_V}{R}(\nu R T_1 - \nu R T_2) = \nu C_V (T_1 - T_2). \\ \text{Internal energy change: } \Delta U = \nu C_V (T_2 - T_1) = \nu C_V \Delta T. \\ \text{Heat absorbed: } Q = 0. \end{cases} $$
+    $$ \begin{cases} \text{Work done by system: } W = \int_{V_1}^{V_2} P dV = \int_{V_1}^{V_2} \frac{P_0 V_0^\gamma}{V^\gamma} dV = \left. P_0 V_0^\gamma \frac{1}{1-\gamma} V^{1-\gamma} \right|_{V_1}^{V_2} \\ \quad = -\frac{C_V}{R} P_0 V_0^\gamma (V_2^{-\frac{R}{C_V}} - V_1^{-\frac{R}{C_V}}) = \dots \\ \quad = \frac{C_V}{R} (P_1 V_1 - P_2 V_2) = \frac{C_V}{R} (\nu R T_1 - \nu R T_2) = \nu C_V (T_1 - T_2). \\ \text{Internal energy change: } \Delta U = \nu C_V (T_2 - T_1) = \nu C_V \Delta T. \\ \text{Heat absorbed: } Q = 0. \end{cases} $$
 
     <p><strong>5) Carnot cycle of ideal gas:</strong></p>
     <img src="images/ch04_carnot_cycle.png" alt="Carnot Cycle" style="max-width: 40%; display: block; margin: 1em auto;">
@@ -1892,9 +1832,9 @@
     $$ F = \sigma L \quad (\text{Direction: normal to the drawn line, tangent to the liquid surface}) $$
     <p><strong>Property:</strong> For a non-planar liquid surface, surface tension will cause a pressure difference between inside and outside. As shown in the figure:</p>
     <img src="images/ch04_surface_tension.png" alt="Surface Tension on Curved Surface" style="max-width: 50%; display: block; margin: 1em auto;">
-    <p>Let $\widehat{A_1B_1} = \widehat{EF} = \widehat{HG} = \Delta l_2$, $\widehat{A_2B_2} = \widehat{HE} = \widehat{GF} = \Delta l_1$.</p>
+    <p>Let $\widehat{AB} = \widehat{EF} = \widehat{HG} = \Delta l_1$, $\widehat{A_1B_1} = \widehat{HE} = \widehat{GF} = \Delta l_2$.</p>
     <p>Because the horizontal components of $\Delta f_1$ and $\Delta f_2$ cancel each other,</p>
-    $$ \therefore \text{The combined effect of } \Delta f_1 \text{ and } \Delta f_2 \text{ is } (\Delta f_1 + \Delta f_2)\Delta\varphi = 2\sigma \Delta l_1 \Delta\varphi = 2\sigma \Delta l_1 \cdot \frac{A_1B_1}{2R_1} = \frac{\sigma}{R_1} \Delta l_1 \Delta l_2 = \frac{\sigma}{R_1} \Delta S. $$
+    $$ \therefore \text{The combined effect of } \Delta f_1 \text{ and } \Delta f_2 \text{ is } (\Delta f_1 + \Delta f_2)\Delta\varphi = 2\sigma \Delta l_2 \Delta\varphi = 2\sigma \Delta l_2 \cdot \frac{A_1B_1}{2R_1} = \frac{\sigma}{R_1} \Delta l_1 \Delta l_2 = \frac{\sigma}{R_1} \Delta S. $$
     <p>Similarly, for $\widehat{A_2B_2}$ there is a combined force $\frac{\sigma}{R_2}\Delta S$.</p>
     $$ \therefore \Delta f_{\text{total}} = \sigma\left(\frac{1}{R_1} + \frac{1}{R_2}\right)\Delta S $$
     <p>$\therefore$ The pressure difference caused by the curved surface is $p = \frac{\Delta f_{\text{total}}}{\Delta S} = \sigma\left(\frac{1}{R_1} + \frac{1}{R_2}\right)$.</p>
@@ -2067,7 +2007,7 @@
     <p><strong>⑧ Electric field in the overlapping region of overlapping solid spheres</strong> (Volume density $\rho$ and $-\rho$):</p>
     <img src="images/ch05_overlapping_spheres.png" alt="Overlapping solid spheres" style="max-width: 25%; display: block; margin: 1em auto;">
     <div style="overflow: hidden;">
-    <p>In the overlapping region there are charges of density $+\rho$ and $-\rho$, so:</p>
+    <p>In the overlapping region, for the positive and negative charges at $+P$ and $-P$, we have:</p>
     $$ \vec{E}_P = \frac{k \frac{4}{3}\pi r_1^3 \rho}{r_1^3} \vec{r}_1 - \frac{k \frac{4}{3}\pi r_2^3 \rho}{r_2^3} \vec{r}_2 = k \frac{4}{3}\pi \rho (\vec{r}_1 - \vec{r}_2) = \frac{\rho \vec{d}}{3\varepsilon_0} $$
     </div>
     <div style="clear: both;"></div>
@@ -2127,7 +2067,7 @@
     <p>Alternatively (using $\theta$ for the subtended angle):</p>
     $$ \begin{cases} E_1 \cos\frac{\theta}{2} = E_2 \cos\frac{\pi-\theta}{2} \\ E_1 \sin\frac{\theta}{2} + E_2 \sin\frac{\pi-\theta}{2} = E_0 \cdot \pi R^2 \end{cases} $$
     <p>Solving yields:</p>
-    $$ E = (E_0 \cdot \pi R^2) \sin\frac{\theta}{2} = \frac{k\sigma}{R^2}(\pi R^2) \sin\frac{\theta}{2} $$
+    $$ E = (E_0 \cdot \pi R^2) \sin^2\frac{\theta}{2} = \frac{k\sigma}{R^2}(\pi R^2) \sin^2\frac{\theta}{2} $$
     </div>
     <div style="clear: both;"></div>
 
@@ -2356,6 +2296,11 @@
     </div>
     <div style="clear: both;"></div>
 
+    <p><strong>2) Half space between two parallel metal plates ($+\sigma_0, -\sigma_0$) is filled with dielectric $\varepsilon_r$.</strong> (See next page)</p>
+
+
+
+
     <p><strong>2) Half space between two parallel metal plates ($+\sigma_0, -\sigma_0$) is filled with dielectric $\varepsilon_r$.</strong></p>
     <img src="images/ch05_parallel_dielectric.png" alt="Parallel plates with dielectric" style="max-width: 40%; display: block; margin: 1em auto;">
     <p>From charge conservation: $\sigma_1 + \sigma_2 = 2\sigma_0$.</p>
@@ -2530,7 +2475,6 @@
     <p>From the continuity equation of current: $\oint \vec{j} \cdot d\vec{S} = -\frac{dq}{dt}$, we get</p>
     $$ -\frac{dq}{dt} = \frac{\sigma}{\varepsilon_0} q $$
     <p>$\therefore$ The accumulated charge in the conductor element is $q = q_0 e^{-\frac{\sigma}{\varepsilon_0} t}$.</p>
-
 
 <br style="page-break-after: always;">
 
@@ -2920,7 +2864,6 @@
     <img src="images/ch06_transistor_pnp.png" alt="Transistor" style="max-width: 40%; display: block; margin: 1em auto;">
     <p>Emitter, Base, Collector.</p>
     $$ \begin{cases} I_e = I_b + I_c, \quad I_c \gg I_b \\ \beta = \frac{dI_c}{dI_b} \approx \frac{I_c}{I_b} \end{cases} $$
-
 
 <br style="page-break-after: always;">
 
@@ -3467,7 +3410,6 @@
     </div>
     <div style="clear: both;"></div>
 
-
 <br style="page-break-after: always;">
 
     <h1>Part 12: Electromagnetic Induction and Alternating Current</h1>
@@ -3846,7 +3788,6 @@
     <p>And $W_{\text{magnetic}} = \frac{1}{2}(L' - L)I^2$.</p>
     $$ \therefore W_{\text{mechanical}} = \frac{1}{2}(L' - L)I^2 = \frac{\mu_0 I^2}{2\pi} \ln \frac{d'-a}{d-a} \approx \frac{\mu_0 I^2}{2\pi} \ln \frac{d'}{d} $$
     <p>It can be seen that the work used to increase the self-inductance magnetic energy is equal to the work done against the magnetic force acting on the wire. Half of the work in this case is the work done against the resistance to maintain a constant kinetic energy.</p>
-
 
 <br style="page-break-after: always;">
 
