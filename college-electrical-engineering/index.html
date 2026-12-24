@@ -1101,116 +1101,129 @@
   
   <div class="page" id="page-29">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 29</div>
-  <p>2. Classical Method for Solving Dynamic Circuits</p>
-  <p>Free Response: General Solution of Homogeneous Differential Equations
-Forced Response: Particular Solution of Non-Homogeneous Differential Equations</p>
-  <p>Conditions: AC or DC excitation
-Reason: At t=0+, these types of excitations are present in any branch of the circuit</p>
-  <p>1. First-Order Dynamic Circuit
-1) Described by a first-order linear homogeneous differential equation.
-2) If a first-order circuit contains one dynamic element, it can be transformed into an RC or RL circuit.
-3) Solve the homogeneous differential equation (without excitation) and the non-homogeneous differential equation (with excitation).
-   Form: Ae^(-t)
-4) General solution is the sum of the homogeneous solution and the particular solution, determined by an initial condition.
-(Engineering perspective: After 3τ~5τ transient process, the circuit reaches a new steady state)</p>
-  <p>Summarizing the above steps, we can find that the response of any branch in a first-order circuit can be simplified to a three-element solution.
-Let f(t) be the voltage or current (response) of the branch, f(0) is the initial value, f(t)_{t→∞} is the forced response (DC and AC components), and τ is the time constant, then:
-f(t) = f(t)_{t→∞} + Ae^(-t), t≥0
-Substitute t=0+:
-f(t) = f(t)_{t→∞} + [f(0) - f(t)_{t=0+}]e^(-t/τ)
-Where:
-f(t)_{t→∞} : Forced response
-[f(0) - f(t)_{t=0+}]e^(-t/τ) : Free response
-RC circuit: τ = RC, RL circuit: τ = L/R, R is the equivalent resistance seen at the dynamic element's terminals.</p>
-  <p>2. Second-Order Dynamic Circuit
-1) Second-order homogeneous differential equation: Contains two dynamic elements with different dynamic properties or two dynamic elements with the same dynamic properties but not coupled.
-Example:
-$$\frac{d^2u}{dt^2} + 2\alpha\frac{du}{dt} + \omega_0^2u = f(t)$$
-The following is the theory of second-order constant coefficient linear differential equations (non-homogeneous) with constant coefficients.</p>
+  <p><strong>2. The classical method of solving dynamic circuits.</strong></p>
+  <ul>
+  <li><strong>Natural response:</strong> the general solution of the homogeneous differential equation.</li>
+  <li><strong>Forced response:</strong> a particular solution of the inhomogeneous differential equation.</li>
+  </ul>
+  <div style="padding: 1rem 1.2rem; border-left: 4px solid var(--accent-bright); background: var(--bg-box); border-radius: 0 6px 6px 0; margin: 1.2rem 0;">
+  <p style="margin-top:0;"><strong>Condition:</strong> sinusoidal excitation, or d.c. excitation.</p>
+  <p style="margin-bottom:0;"><strong>Reason:</strong> as $t \rightarrow \infty$, for these two kinds of excitation the response on any branch at any instant is itself a solution of the differential equation &mdash; the steady-state property.</p>
+  </div>
+  <p><strong>&#9312; First-order dynamic circuits.</strong></p>
+  <p><strong>1)</strong> They are described by a first-order linear ordinary differential equation with constant coefficients.</p>
+  <p><strong>2)</strong> If the first-order circuit contains only one dynamic element, use Th&eacute;venin's theorem to reduce it to an $RC$ or an $RL$ circuit.</p>
+  <p><strong>3)</strong> Find the general solution of the homogeneous equation (no excitation), which is of the form $A\,e^{-t/\tau}$, and a particular solution of the inhomogeneous equation (with the excitation), which is of a form similar to the excitation $f(t)$.</p>
+  <p><strong>4)</strong> The complete solution is the general solution plus the particular solution, and $A$ is fixed by one initial condition.</p>
+  <p style="color:var(--accent-bright);">In engineering practice the transient is reckoned to be over after $3\tau$ to $5\tau$, by which time the circuit has reached its new steady state.</p>
+  <p>Gathering the steps above together, one finds that the response of any branch of a first-order circuit may be reduced to a solution by &ldquo;three quantities&rdquo;.</p>
+  <p>Let $f(t)$ be the voltage or the current of the branch sought (the response), let $f(0^+)$ be its initial value, let $f(t)\big|_{t\rightarrow\infty}$ be the forced response &mdash; which under d.c. or sinusoidal excitation is just the steady-state component &mdash; and let $\tau$ be the time constant. Then</p>
+  <p>$$ f(t) = f(t)\big|_{t\rightarrow\infty} + A\,e^{-t/\tau}, \qquad t \ge 0 $$</p>
+  <p>Putting $t = 0^+$ into this gives</p>
+  <p>$$ f(t) = f(t)\big|_{t\rightarrow\infty} + \left[\,f(0^+) - f(t)\big|_{t=0^+}\,\right] e^{-t/\tau} $$</p>
+  <p>in which</p>
+  <ul>
+  <li>$f(t)\big|_{t\rightarrow\infty}$ is the forced response;</li>
+  <li>$\left[\,f(0^+) - f(t)\big|_{t=0^+}\,\right] e^{-t/\tau}$ is the natural response.</li>
+  </ul>
+  <p>In an $RC$ circuit $\tau = RC$; in an $RL$ circuit $\tau = L/R$. Here $R$ is the Th&eacute;venin equivalent resistance seen looking in at the two terminals of the dynamic element.</p>
+  <p><strong>&#9313; Second-order dynamic circuits.</strong></p>
+  <p><strong>1)</strong> A second-order ordinary differential equation. The circuit contains two energy-storing elements of different dynamic character, or else two of the same character that are mutually independent &mdash; that is, uncoupled. For example,</p>
+  <p>$$ \frac{d^2 u_o}{dt^2} + 2\alpha\,\frac{d u_o}{dt} + \omega_0^2\,u_o = f(t) $$</p>
+  <p>What follows is the theory of the second-order linear inhomogeneous ordinary differential equation with constant coefficients.</p>
   </div>
   <hr />
 
   
   <div class="page" id="page-30">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 30</div>
-  <p>The differential equation is:</p>
-  <p>$$\frac{d^2u}{dt^2} + 2\alpha\frac{du}{dt} + \omega_0^2u = f(t), 0$$</p>
-  <p>or</p>
-  <p>$$\frac{d^2u}{dt^2} + 2\alpha\frac{du}{dt} + \omega_0^2u = f(t), 0$$</p>
-  <p>Assuming u = Ae^(λt), we have:</p>
-  <p>$$\lambda^2e^{2\lambda t} + 2\alpha\lambda e^{2\lambda t} + \omega_0^2e^{2\lambda t} = 0$$</p>
-  <p>Thus,</p>
-  <p>$$\lambda^2 + 2\alpha\lambda + \omega_0^2 = 0$$</p>
-  <p>The characteristic equation is:</p>
-  <p>$$\lambda = \frac{-2\alpha \pm \sqrt{4\alpha^2 - 4\omega_0^2}}{2} = -\alpha \pm \sqrt{\alpha^2 - \omega_0^2}$$</p>
-  <p>When Δ > 0, there are two different real roots. The general solution is:</p>
-  <p>$$u = C_1e^{(\alpha - \sqrt{\alpha^2 - \omega_0^2})t} + C_2e^{(\alpha + \sqrt{\alpha^2 - \omega_0^2})t}$$</p>
-  <p>When Δ = 0, the characteristic equation has one solution u = e^(-αt). Using the method of undetermined coefficients, we find another linearly independent solution:</p>
-  <p>$$u = te^{-\alpha t}$$</p>
-  <p>The general solution is:</p>
-  <p>$$u = (C_1 + C_2t)e^{-\alpha t}$$</p>
-  <p>When Δ &lt; 0, there are two conjugate complex roots -α ± j√(ω_0^2 - α^2). The general solution is:</p>
-  <p>$$u = C_1e^{-\alpha t}e^{j\sqrt{\omega_0^2 - \alpha^2}t} + C_2e^{-\alpha t}e^{-j\sqrt{\omega_0^2 - \alpha^2}t}$$</p>
-  <p>$$= e^{-\alpha t}(C_1\cos(\sqrt{\omega_0^2 - \alpha^2}t) + C_2\sin(\sqrt{\omega_0^2 - \alpha^2}t))$$</p>
-  <p>$$= (C_1\cos(\sqrt{\omega_0^2 - \alpha^2}t) + C_2\sin(\sqrt{\omega_0^2 - \alpha^2}t))$$</p>
-  <p>$$= ke^{-\alpha t}\sin(\sqrt{\omega_0^2 - \alpha^2}t + \phi)$$</p>
-  <p>k and φ are constants.</p>
-  <p>To draw the time-domain characteristics of the circuit parameters directly from the differential equation without solving the equation, we can:</p>
-  <p>1. First, find u and u' and their initial values.
-2. Next, find u and u' at steady state.
-3. Finally, determine the transient process characteristics from the characteristic equation.</p>
-  <p>If there is an excitation, according to the solution method of the second-order linear homogeneous differential equation, specifically when the excitation is a sine wave, we have:</p>
-  <p>$$u'' + 2\alpha u' + \omega_0^2u = A\sin(\omega t + \phi)$$</p>
-  <p>When A = 1, the steady-state solution is:</p>
-  <p>$$\sin(\omega t) = \frac{e^{j\omega t} - e^{-j\omega t}}{j2}$$</p>
-  <p>The steady-state solution is:</p>
-  <p>$$A\left(\frac{e^{j(\omega t + \phi)} - e^{-(j\omega t + \phi)}}{j2}\right)$$</p>
-  <p>Then,</p>
-  <p>$$-w^2\frac{A}{j2}e^{j(\omega t + \phi)} + w^2\frac{A}{j2}e^{-(j\omega t + \phi)} + \frac{2\alpha A}{j2}e^{j(\omega t + \phi)} + \frac{2\alpha A}{j2}e^{-(j\omega t + \phi)} = \frac{1}{j2}e^{j\omega t} - \frac{1}{j2}e^{-j\omega t}$$</p>
-  <p>$$+ w^2\frac{A}{j2}e^{j(\omega t + \phi)} - w^2\frac{A}{j2}e^{-(j\omega t + \phi)} = \frac{1}{j2}e^{j\omega t} - \frac{1}{j2}e^{-j\omega t}$$</p>
+  <p>$$ \frac{d^2 u}{dt^2} + 2\alpha\,\frac{du}{dt} + \omega_0^2\,u = f(t) \ \text{ or } \ 0 \qquad (\text{the } 0 \text{ being the case of no excitation}) $$</p>
+  <p>$$ \text{or} \qquad \frac{d^2 i}{dt^2} + 2\alpha\,\frac{di}{dt} + \omega_0^2\,i = f(t) \ \text{ or } \ 0 $$</p>
+  <p>Put $u = A e^{\lambda t}$. Then</p>
+  <p>$$ \lambda^2 e^{\lambda t} + 2\alpha\lambda e^{\lambda t} + \omega_0^2 e^{\lambda t} = 0 $$</p>
+  <p>that is,</p>
+  <p>$$ \lambda^2 + 2\alpha\lambda + \omega_0^2 = 0 \qquad \therefore\quad \lambda = \frac{-2\alpha \pm \sqrt{4\alpha^2 - 4\omega_0^2}}{2} = -\alpha \pm \sqrt{\alpha^2 - \omega_0^2} $$</p>
+  <p><strong>When $\Delta > 0$</strong> there are two distinct real roots, so the general solution of the homogeneous equation is</p>
+  <p>$$ u = C_1 e^{\left(-\alpha - \sqrt{\alpha^2 - \omega_0^2}\right)t} + C_2 e^{\left(-\alpha + \sqrt{\alpha^2 - \omega_0^2}\right)t} $$</p>
+  <p><strong>When $\Delta = 0$</strong> the homogeneous equation has the one solution $u = e^{-\alpha t}$; a second, linearly independent solution is obtained from Liouville's formula,</p>
+  <p>$$ u = t\,e^{-\alpha t} $$</p>
+  <p>so that the general solution of the homogeneous equation is</p>
+  <p>$$ u = (C_1 + C_2 t)\,e^{-\alpha t} $$</p>
+  <p><strong>When $\Delta &lt; 0$</strong> there are two conjugate complex roots $-\alpha \pm j\sqrt{\omega_0^2 - \alpha^2}$, so the general solution of the homogeneous equation is</p>
+  <p>$$ u = C_1 e^{-\alpha t} e^{\,j\sqrt{\omega_0^2 - \alpha^2}\,t} + C_2 e^{-\alpha t} e^{-j\sqrt{\omega_0^2 - \alpha^2}\,t} = k\,e^{-\alpha t}\sin\!\left(\sqrt{\omega_0^2 - \alpha^2}\;t + \psi\right) $$</p>
+  <p>where $k$ and $\psi$ are the constants still to be determined.</p>
+  <p>If one wishes to sketch the time-domain curve of a circuit quantity straight from the differential equation, without solving it, then:</p>
+  <ul>
+  <li>first find the initial values of $u_C$ and $i_L$ and of their first derivatives;</li>
+  <li>next find the steady-state values of $u_C$ and $i_L$;</li>
+  <li>last, settle the damping character of the transient from the homogeneous equation.</li>
+  </ul>
+  <p><strong>2.</strong> If there is an excitation, analyse the circuit by the theory of the second-order linear inhomogeneous equation with constant coefficients. In the particular case of a sinusoidal excitation,</p>
+  <p>$$ u'' + 2\alpha u' + \omega_0^2 u = A\sin(\omega t + \varphi) \quad \xrightarrow[\;A = 1\;]{\;\varphi = 0\;} \quad \sin\omega t = \frac{e^{\,j\omega t} - e^{-j\omega t}}{2j} $$</p>
+  <p>Take the steady-state particular solution in the form</p>
+  <p>$$ u = A\,\frac{e^{\,j(\omega t + \varphi)} - e^{-j(\omega t + \varphi)}}{2j} $$</p>
+  <p>Substituting it gives</p>
+  <p>$$ \begin{aligned} &-\omega^2\frac{A}{2j}e^{\,j(\omega t+\varphi)} + \omega^2\frac{A}{2j}e^{-j(\omega t+\varphi)} \\ &+ \frac{2\alpha}{2j}\,(\omega A j)\,e^{\,j(\omega t+\varphi)} + \frac{2\alpha}{2j}\,(\omega A j)\,e^{-j(\omega t+\varphi)} \\ &+ \omega_0^2\frac{A}{2j}e^{\,j(\omega t+\varphi)} - \omega_0^2\frac{A}{2j}e^{-j(\omega t+\varphi)} \;=\; \frac{1}{2j}e^{\,j\omega t} - \frac{1}{2j}e^{-j\omega t} \end{aligned} $$</p>
+  <p>Matching the coefficients of $e^{\,j\omega t}$ and of $e^{-j\omega t}$ fixes $A$ and $\varphi$, and shows that the steady-state solution is itself sinusoidal.</p>
   </div>
   <hr />
 
   
   <div class="page" id="page-31">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 31</div>
-  <p>3. Superposition method to solve dynamic circuits.</p>
-  <p>Zero input response: linearly dependent on initial conditions (all initial conditions, i.e., Uo, Io...).
-Zero state response: linearly dependent on excitation (all excitations, i.e., Us, Is...).</p>
-  <p>To find the overall response under any excitation, decompose the response into zero input and zero state.
-Zero input can be obtained using the superposition method (first-order), characteristic root method (second-order), etc.
-Zero state can be obtained by decomposing any excitation into a linear combination of simple excitations, and then integrating.</p>
-  <p>$f(t) = \sum_{k=0}^{N-1} f(k\Delta t) [s(t-k\Delta t) - s(t-(k+1)\Delta t)]$</p>
-  <p>$\therefore f(t) = \lim_{N\to\infty} \sum_{k=0}^{N-1} f(k\Delta t) [s(t-k\Delta t) - s(t-(k+1)\Delta t)]$</p>
-  <p>$= \lim_{N\to\infty} \sum_{k=0}^{N-1} f(k\Delta t) \Delta t \frac{1}{\Delta t} [s(t-k\Delta t) - s(t-(k+1)\Delta t)]$</p>
-  <p>$= \lim_{N\to\infty} \sum_{k=0}^{N-1} f(k\Delta t) \Delta t p(t-k\Delta t)$</p>
-  <p>where $p(t-k\Delta t) = \frac{1}{\Delta t} [s(t-k\Delta t) - s(t-(k+1)\Delta t)]$ is the unit impulse function delayed by kΔt.</p>
-  <p>According to the linearity of the circuit, $f(k\Delta t) \Delta t p(t-k\Delta t)$ in the branch of interest has a zero state response of $f(k\Delta t) \Delta t h(t-k\Delta t)$, where $h(t)$ is the unit impulse response of the circuit.</p>
-  <p>Therefore, the response in the branch of interest $h(t_0) = \lim_{N\to\infty} \sum_{k=0}^{N-1} f(k\Delta t) \Delta t h(t_0-k\Delta t)$</p>
-  <p>$= \int_0^{t_0} f(\tau) h(t_0-\tau) d\tau$</p>
+  <p><strong>3. Solving dynamic circuits by superposition.</strong></p>
+  <ul>
+  <li><strong>Zero-input response:</strong> linear in the initial conditions &mdash; in all of them, that is in $u_C$, $I_0$, &hellip;</li>
+  <li><strong>Zero-state response:</strong> linear in the excitations &mdash; in all of them, that is in $u_s$, $i_s$, &hellip;</li>
+  </ul>
+  <p>To find the complete response under an arbitrary excitation, split the complete response into a zero-input part and a zero-state part.</p>
+  <p>The <strong>zero-input</strong> part may be found by the three-quantity method (first order), by the characteristic-root method (second order), and so on.</p>
+  <p>The <strong>zero-state</strong> part may be found by decomposing the arbitrary excitation into a linear combination of simple excitations and then convolving.</p>
+  <div class="figure"><img src="images/page_31_diag_1.png" class="diagram" alt="An arbitrary excitation f(t) with narrow rectangular strips drawn under the curve up to the instant t nought" /><div class="caption">An arbitrary excitation applied to the circuit, cut into narrow strips up to the instant $t_0$.</div></div>
+  <p>Using the unit step function and its delays, the excitation over the interval from $0$ to $t_0$ may be written as</p>
+  <p>$$ \begin{aligned} f(t) \approx\;& f(0)\big[\varepsilon(t) - \varepsilon(t - \Delta\tau)\big] + f(\Delta\tau)\big[\varepsilon(t - \Delta\tau) - \varepsilon(t - 2\Delta\tau)\big] \\ &+ \cdots + f\big((N-1)\Delta\tau\big)\big[\varepsilon(t - (N-1)\Delta\tau) - \varepsilon(t - N\Delta\tau)\big] \end{aligned} $$</p>
+  <p>$$ \therefore\quad \begin{aligned} f(t) &= \lim_{N\rightarrow\infty}\sum_{k=0}^{N-1} f(k\Delta\tau)\big[\varepsilon(t - k\Delta\tau) - \varepsilon(t - (k+1)\Delta\tau)\big] \\ &= \lim_{N\rightarrow\infty}\sum_{k=0}^{N-1} f(k\Delta\tau)\,\Delta\tau\,\frac{1}{\Delta\tau}\big[\varepsilon(t - k\Delta\tau) - \varepsilon(t - (k+1)\Delta\tau)\big] \\ &= \lim_{N\rightarrow\infty}\sum_{k=0}^{N-1} f(k\Delta\tau)\,\Delta\tau\;p(t - k\Delta\tau) \end{aligned} $$</p>
+  <p>in which</p>
+  <p>$$ p(t - k\Delta\tau) = \frac{1}{\Delta\tau}\big[\varepsilon(t - k\Delta\tau) - \varepsilon(t - (k+1)\Delta\tau)\big] $$</p>
+  <p>is the delayed unit impulse function, of area $1$.</p>
+  <p>By the <em>homogeneity</em> of a linear circuit, the response on the branch sought to $f(k\Delta\tau)\,\Delta\tau\,p(t - k\Delta\tau)$ is</p>
+  <p>$$ f(k\Delta\tau)\,\Delta\tau\;h_p(t_0 - k\Delta\tau) $$</p>
+  <p>where $h_p(t)$ is the zero-state response of that branch to the unit impulse $p(t)$.</p>
+  <p>By the <em>additivity</em> of a linear circuit, the response on the branch sought is the sum $\sum f(k\Delta\tau)\,\Delta\tau\,h_p(t_0 - k\Delta\tau)$. Both steps rest on zero-state linearity.</p>
+  <p>$$ \therefore\quad r(t_0) = \lim_{N\rightarrow\infty}\sum_{k=0}^{N-1} f(k\Delta\tau)\,\Delta\tau\;h_p(t_0 - k\Delta\tau) = \int_0^{t_0} f(\tau)\,h(t_0 - \tau)\,d\tau $$</p>
   </div>
   <hr />
 
   
   <div class="page" id="page-32">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 32</div>
-  <p>When N approaches infinity, ΔT approaches dT, kΔT approaches T, the unit impulse function becomes the unit impulse function p(t) → δ(t). The corresponding unit impulse function's zero-state response becomes the unit impulse response h_p(t) → h(t). Therefore, the zero-state response N(t) = ∫_0^t f(τ)h(t-τ)dτ.</p>
-  <p>Below, the method for calculating the unit impulse response h(t) is explained:</p>
-  <p>Definition: The limit of the unit impulse function: ∫_0^∞ δ(t)dt = 1, δ(t) = 0 (t ≠ 0).</p>
-  <p>Delay: δ(t - t_0) = 0 (t ≠ t_0), ∫_0^∞ δ(t - t_0)dt = 1.</p>
-  <p>And kδ(t - t_0) represents a unit impulse function at t_0 with strength k.</p>
-  <p>Properties:
-(1) ∫_0^t δ(τ - t_0)dτ = { 0 if t &lt; t_0, 1 if t > t_0. }
-Thus, d/dt δ(t - t_0) = δ(t - t_0).</p>
-  <p>(2) Linearity: f(t) * δ(t - t_0) = f(t_0) * δ(t - t_0).
-∫_0^∞ f(t) * δ(t - t_0)dt = f(t_0) * ∫_0^∞ δ(t - t_0)dt = f(t_0).</p>
-  <p>Response:
-(1) Using the definition to find h(t), if the input is δ(t - t_0), then for t_0 ~ t_0^+, t_0^+ ~ +∞, the zero-state response can be found.
-(2) Using the property ∂/∂t ∑(t - t_0) = δ(t - t_0) to find it.</p>
-  <p>Given the unit step function e(t) corresponding to the zero-state response (unit step response) as s(t), due to the zero-state linearity, s(t) has a zero-state response of s(t); the zero-state response of e(t - Δ) is s(t - Δ), which is evident.</p>
-  <p>h(t) = lim_Δ→0 [s(t) - s(t - Δ)] = ∂/∂t s(t) (Given: ∂/∂t s(t) = lim_Δ→0 [s(t) - s(t - Δ)] = ∂/∂t s(t)).</p>
-  <p>The zero-state response of the unit step is easy to find: A * s(t - t_0) → A * s(t - t_0).</p>
-  <p>Therefore, by the zero-state response and the zero-input response, the convolution of any input can be obtained.</p>
+  <p>As $N \rightarrow \infty$ we have $\Delta\tau \rightarrow d\tau$ and $k\Delta\tau \rightarrow \tau$, and the unit pulse function becomes the unit impulse function, $p(t) \rightarrow \delta(t)$. Correspondingly the zero-state response to the unit pulse becomes the <em>unit impulse response</em>, $h_p(t) \rightarrow h(t)$.</p>
+  <p>To sum up, the zero-state response under an arbitrary excitation $f(t)$ is</p>
+  <p>$$ r(t) = \int_0^{t} f(\tau)\,h(t - \tau)\,d\tau $$</p>
+  <p>It remains to explain how the unit impulse response $h(t)$ is found.</p>
+  <p><strong>Definition.</strong> The impulse function is the limit of the unit pulse function:</p>
+  <p>$$ \int_{-\infty}^{+\infty}\delta(t)\,dt = 1, \qquad \delta(t) = 0 \ \ (t \ne 0) $$</p>
+  <p>and its delayed form satisfies</p>
+  <p>$$ \delta(t - t_0) = 0 \ \ (t \ne t_0), \qquad \int_{-\infty}^{+\infty}\delta(t - t_0)\,dt = 1 $$</p>
+  <p>while $k\,\delta(t - t_0)$ stands for an impulse at the instant $t_0$ of strength $k$.</p>
+  <p><strong>Properties.</strong></p>
+  <p><strong>(1)</strong></p>
+  <p>$$ \int_{-\infty}^{t}\delta(\xi - t_0)\,d\xi = \left\{ \begin{aligned} &0, && t &lt; t_0 \\ &1, && t > t_0 \end{aligned} \right. \;=\; \varepsilon(t - t_0) $$</p>
+  <p>the unit step function; hence</p>
+  <p>$$ \frac{d}{dt}\,\varepsilon(t - t_0) = \delta(t - t_0) $$</p>
+  <p><strong>(2) The sifting property.</strong></p>
+  <p>$$ f(t)\,\delta(t - t_0) = f(t_0)\,\delta(t - t_0) $$</p>
+  <p>$$ \int_{-\infty}^{+\infty} f(t)\,\delta(t - t_0)\,dt = f(t_0)\int_{-\infty}^{+\infty}\delta(t - t_0)\,dt = f(t_0) $$</p>
+  <p><strong>Finding the response.</strong></p>
+  <p><strong>1)</strong> From the definition. If the excitation is $\delta(t - t_0)$, find the zero-state response in two stages: from $t_0^-$ to $t_0^+$, and from $t_0^+$ to $+\infty$.</p>
+  <p><strong>2)</strong> From property (1), $\dfrac{d}{dt}\varepsilon(t - t_0) = \delta(t - t_0)$.</p>
+  <p>Let $s(t)$ be the zero-state response to the unit step $\varepsilon(t)$ &mdash; the <em>unit step response</em>. By zero-state linearity the response to $\dfrac{\varepsilon(t)}{\Delta}$ is $\dfrac{s(t)}{\Delta}$, and the response to $\dfrac{\varepsilon(t - \Delta)}{\Delta}$ is $\dfrac{s(t - \Delta)}{\Delta}$. It follows at once that</p>
+  <p>$$ h(t) = \lim_{\Delta\rightarrow 0}\frac{1}{\Delta}\big[s(t) - s(t - \Delta)\big] = \frac{d}{dt}\,s(t) $$</p>
+  <p>since we already know that</p>
+  <p>$$ \delta(t) = \lim_{\Delta\rightarrow 0}\frac{1}{\Delta}\big[\varepsilon(t) - \varepsilon(t - \Delta)\big] = \frac{d}{dt}\,\varepsilon(t) $$</p>
+  <p>and the response to a unit step is easy to find:</p>
+  <p>$$ A\,\varepsilon(t - t_0) \quad \Longrightarrow \quad A\,s(t - t_0) $$</p>
+  <p>At this point the complete response under any excitation can be obtained by superposing the zero-state response and the zero-input response.</p>
   </div>
   <hr />
 
