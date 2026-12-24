@@ -4095,61 +4095,47 @@
     
   <div class="page" id="comm-page-23">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 23</div>
-  <p>3.4.2. Basic Amplifier: Common Emitter (Voltage Amplifier)</p>
-  <p>(1) Static Characteristics (Voltage Source and Current Source, h-parameter of the base resistor).</p>
-  <p>(2) Dynamic Characteristics: Mid-Frequency Equivalent Circuit.
-Input Resistance: Common Emitter, Common Base
-Output Resistance: Common Emitter, Common Base</p>
-  <p>3.4.3. Common Collector (CC) Amplifier. Current Source!</p>
-  <p>(1) Static Characteristics: Common Emitter</p>
-  <p>(2) Dynamic Characteristics: Mid-Frequency Equivalent Circuit: All Capacitors Short Circuited.
-Contain Feedback Resistor Rf, so cannot use equivalent resistance method.
-Directly solve using the loop equation or use the equivalent resistance method.
-(3) Cc Open Circuit Dynamic Characteristics: Base Resistance Rb in parallel with the original input resistance. Use the equivalent resistance method to calculate.</p>
-  <p>3.4.4. Common Base: Current Amplifier.
-(1) Mid-Frequency Circuit: CE between the base and collector is a current source.
-gmVe, RE between Rb and Re.
-(2) Dynamic Characteristics: Equivalent Resistance Method (Resistor Conversion Method).
-Re and equivalent resistance of the base resistor are in parallel.
-The output resistance is due to the current source being cut off.
-Ro = Rc</p>
-  <p>3.4.5. Common Base: Unstable Re When the Equivalent Resistance is Not Stable.
-Still can use the equivalent resistance method, but the current source is cut off.
-Vo = -2βRe</p>
-  <p>3.4.6. Common Emitter: The equivalent resistance of the base is large.
-Dynamic Characteristics: B-E Equivalent Resistance Method.</p>
-  <p>3.4.7. Complete (Bias) Circuit.
-(1) Static Characteristics: Common Emitter
-(2) Dynamic Characteristics: Reduce to the common emitter AC path;
-Base Emitter Feedback Resistance; B-E Equivalent Resistance Method.</p>
-  <p>3.5.1. Basic Current Source, Considering Base Area Control.
-$$
-\begin{cases}
-\frac{I_{e}}{I_{c}} = \frac{V_{A} + V_{ce2}}{V_{A} + V_{ce1}} \quad (V_{ce2} \text{ open}) \\
-2R_{e} + V_{ce1} = 6V \\
-I_{e1} = I_{R} - 2I_{B} = I_{R} - \frac{2I_{c}}{\beta} \\
-\text{According to this, find } I_{0}.
-\end{cases}
-$$
-Ro = Re = \frac{V_{ce2} + V_{A}}{2} \quad \text{Thus,} \quad Ro = Re</p>
-  <p>3.5.2. Basic Current Source.
-(1) Output Current Io:
-$$
-\begin{cases}
-2R_{e} + V_{be} = V_{cc} \\
-2R_{e} = 2\beta I_{B} + 5I_{B} \\
-I_{e} = 3\beta I_{B}
-\end{cases}
-$$
-(2) Output Resistance. Principle: Current Source is Cut Off (β = ∞).</p>
-  <p>3.5.3. Common Emitter Current Source.
-$$
-\begin{cases}
-\text{Common Emitter Branch's Current Source and Voltage Source} \\
-\text{Two Characteristic Equations and One β to Solve Output Current (Io)}
-\end{cases}
-$$
-R' is used: Due to β changing with Ic, so R' remains small to ensure β does not change.</p>
+    <p><strong>3.4.2 The basic common-collector stage:</strong> the emitter follower, or voltage follower.</p>
+    <p><strong>(1) Quiescent point:</strong> the voltage-source splitting method, which is needed because of the bias resistor.</p>
+    <p><strong>(2) Dynamic behaviour:</strong> the mid-band equivalent circuit.</p>
+    <p>$$ \left. \begin{aligned} &\text{input resistance: split into two stages, looking from the output} \\ &\text{output resistance: split into two stages, looking from the input} \end{aligned} \right\} \begin{aligned} &\text{wherever } R_B \text{ sits,} \\ &\text{the circuit splits in two} \end{aligned} $$</p>
+
+    <p><strong>3.4.3 The common-collector stage with bootstrapping</strong> ($C_2$) &mdash; and here the current-source splitting method is the one to use.</p>
+    <p><strong>(1) Quiescent point.</strong></p>
+    <p><strong>(2) Dynamic behaviour:</strong> the mid-band equivalent circuit with every capacitor shorted. Because the feedback resistor $R_3$ is there, the equivalent-polarity method will not do: either solve the node equations directly, or use the Miller equivalent.</p>
+    <p><strong>(3) Dynamic behaviour once $C_2$ is open:</strong> the base bias resistor $R_B$ now sits in parallel with the original input resistance, and the equivalent-polarity method is enough.</p>
+
+    <p><strong>3.4.4 The basic common-base stage:</strong> the current follower.</p>
+    <p><strong>(1) Draw the a.c. path:</strong> in the mid-band, a voltage-controlled current source $g_m V_{b'e}$ between C and E, and $r_{bb'} + r_{b'e}$ between B and E.</p>
+    <p><strong>(2) Dynamic behaviour:</strong> the equivalent-polarity method (the polarity-conversion method). $R_E$ sits against the base resistance referred down to the emitter. For the output resistance: disconnect the source, the controlled current source blocks the path, and $R_o = R_C$.</p>
+
+    <p><strong>3.4.5 The basic common-base stage with $r_{ce}$ kept in.</strong></p>
+    <p>The equivalent-polarity method still works; what changes is that the current source no longer blocks.</p>
+    <div class="figure"><img src="images/comm_page_23_diag_1.png" class="diagram" alt="Common-base a.c. equivalent: R_S and R_E on the emitter side, r_b'e with r_bb' below it in the base branch, the controlled current source with r_ce across it, and R_C at the collector" /><div class="caption">With $r_{ce}$ drawn in, the collector no longer looks like an open circuit.</div></div>
+
+    <p><strong>3.4.6 The common-base stage with a base resistor.</strong> Dynamic behaviour: the B&ndash;E equivalent-polarity method.</p>
+
+    <p><strong>3.4.7 The complete common-base circuit, bias included.</strong></p>
+    <p><strong>(1) Quiescent point:</strong> write out the equations.</p>
+    <p><strong>(2) Dynamic behaviour:</strong> reduce it to the common-base a.c. path, keep the base feedback resistor, and use the B&ndash;E equivalent-polarity method.</p>
+
+    <p><strong>3.5.1 The basic current mirror, with base-width modulation kept in.</strong></p>
+    <div class="figure"><img src="images/comm_page_23_diag_2.png" class="diagram" alt="Current mirror from a 6 volt rail: a resistor carrying the reference current I_R into the diode-connected transistor T1, with T2 beside it carrying the output current I_o" /><div class="caption">The worked example: a $6\,\text{V}$ rail, a $2\,\text{k}\Omega$ resistor, and the pair $T_1$, $T_2$.</div></div>
+    <p>$$ \left\{ \begin{aligned} \frac{I_o}{I_{C1}} &= \frac{V_A + V_{CE2}}{V_A + V_{CE1}} && (V_{CE2} \text{ known}) \\ I_R R &+ V_{CE1} = 6\,\text{V} \\ I_{C1} &= I_R - 2 I_B = I_R - \frac{2 I_{C1}}{\beta} \end{aligned} \right. $$</p>
+    <p>and $I_o$ follows from these, after which</p>
+    <p>$$ R_o = r_{ce} = \frac{V_{CE2} + V_A}{I_o} $$</p>
+
+    <p><strong>3.5.2 The basic multiple-output current mirror.</strong></p>
+    <p><strong>(1) The output current.</strong></p>
+    <p>$$ \left\{ \begin{aligned} I_R \cdot R &+ V_{BE} = V_{CC} \\ I_R &= 2\beta I_B + 5 I_B \\ I_o &= 3 \beta I_B \end{aligned} \right. $$</p>
+    <p><strong>(2) The output resistance.</strong> The principle: the current source blocks, so its own $R_o = \infty$.</p>
+
+    <p><strong>3.5.3 A micro-current source and a mirror sharing one reference branch.</strong> Two characteristic equations and one KVL equation give the output current.</p>
+
+    <p><strong>3.5.4 A multiple-output current source with a buffer transistor and a bleed resistor.</strong></p>
+    <p><strong>(1) The output currents $I_{oi}$</strong> follow from the ratioed-current-source relation.</p>
+    <p><strong>(2) What the buffer transistor does:</strong> it steals far less from $I_R$, which sharpens the ratio.</p>
+    <p><strong>What $R'$ does:</strong> since $\beta$ changes with $I_C$, $R'$ keeps $I_C$ from falling too low, and so keeps $\beta$ from falling with it.</p>
   </div>
   <hr />
 
