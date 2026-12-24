@@ -4770,47 +4770,45 @@
     
   <div class="page" id="comm-page-36">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 36</div>
-  <p><strong>Mathematical Circuit Principles</strong></p>
-  <p>1. <strong>Linear System Basic Concepts</strong></p>
-  <p>1. <strong>Impedance Matching Network Concepts</strong></p>
-  <p>1. <strong>Maximum Power Impedance Matching: Narrowband Frequency</strong></p>
-  <p>$$X_L = -X_S \quad \Rightarrow \quad Z_L = Z_S^*$$
-$$R_L = R_S \quad \Rightarrow \quad P_L = \left(\frac{V_S}{2}\right)^2 / R_S$$
-$$H_P = \frac{1}{2} \frac{V_S^2}{R_S} / \frac{1}{8} R_S = 4 \frac{R_S}{R_L}$$
-$$T_P = 2 \sqrt{\frac{R_S}{R_L}} \frac{V_S}{V_L} \quad \text{Transmission Coefficient}$$
-$$\Gamma_P = \frac{Z_L - Z_S^*}{Z_L + Z_S^*} \quad \text{Reflection Coefficient}$$
-$$|\Gamma_P|^2 + |\Gamma_P|^2 = 1$$</p>
-  <p>2. <strong>Transmission Line Impedance Matching: Narrowband Frequency</strong></p>
-  <p>$$Z_L = Z_0 = \sqrt{\frac{R + j \omega L}{G + j \omega C}} = \sqrt{\frac{L}{C}} \quad \text{(Lossless Transmission Line)}$$
-$$T_V = 1 + \Gamma_0, \quad T_i = 1 - \Gamma_0 \quad \text{Transmission Coefficient}$$
-$$\Gamma_0 = \frac{Z_L - Z_0}{Z_L + Z_0} \quad \text{Reflection Coefficient}$$</p>
-  <p>3. <strong>Minimum Noise Impedance Matching</strong></p>
-  <p>4. <strong>Stability Matching</strong></p>
-<div class="figure"><img src="images/comm_page_36_diag_1.png" class="diagram" alt="Page 36 Diagram 1" /></div>
-  <p>2. <strong>Network Parameters and Their Characteristics</strong></p>
-  <p>1. <strong>Common Two-Port Network Parameters</strong></p>
-  <p>1. <strong>Impedance Parameters: Series Impedance</strong></p>
-  <p>$$Z = Z_1 + Z_2$$</p>
-  <p>2. <strong>Admittance Parameters: Parallel Impedance</strong></p>
-  <p>$$Y = Y_1 + Y_2$$</p>
-  <p>3. <strong>Transmission Parameters: Series Impedance</strong></p>
-  <p>$$A = A_1 + A_2$$</p>
-  <p>For a pure resistance network, we have</p>
-  <p>$$\left\{\begin{array}{l}
-\text{Lossless:} \quad |H_{21}|^2 (R_L \text{ and } R_S) = |T_P|^2 (R_L \text{ and } R_S) \\
-\text{Lossy:} \quad Z_{21} = Z_{21}
-\end{array}\right.$$</p>
-  <p>2. <strong>Using Two-Port Network Parameters to Express Transmission Characteristics</strong></p>
-  <p>$$Z_{01} = \sqrt{\frac{A}{B}} \cdot \sqrt{\frac{B}{C}} = \sqrt{\frac{Z_{11}}{Z_{22}}} = \sqrt{Z_{21} \cdot Z_{12}}$$
-$$Z_{02} = \sqrt{\frac{A}{B}} \cdot \sqrt{\frac{B}{C}} = \sqrt{\frac{Z_{21}}{Z_{12}}} = \sqrt{Z_{11} \cdot Z_{22}}$$</p>
-  <p>For a two-port network:</p>
-  <p>$$T_V = \sqrt{\frac{R_S}{R_L}} \cdot \frac{1}{\sqrt{AD} + \sqrt{BC}}$$
-$$T_i = \sqrt{\frac{A}{D}} \cdot \frac{1}{\sqrt{AD} + \sqrt{BC}}$$</p>
-  <p>3. <strong>Impedance Matching Network Design</strong></p>
-  <p>1. <strong>Using Impedance Matching = Impedance Matching Network</strong></p>
-  <p>2. <strong>L-Type Impedance Matching Network</strong></p>
-  <p>$$Z_{01} = \sqrt{\frac{Z_1 + Z_2}{Z_1}} \cdot Z_1, \quad Z_{02} = \sqrt{\frac{Z_2 \cdot Z_1}{Z_1 + Z_2}}$$
-$$\Rightarrow Z_1 = \pm j R_S \sqrt{\frac{R_L}{R_S} - 1}, \quad Z_2 = \mp j R_L \sqrt{\frac{R_L}{R_S} - 1}$$</p>
+    <h3>Communication Circuits</h3>
+    <h3>I. Basic Concepts of Linear Systems</h3>
+    <p><strong>1. What a matching network is for.</strong></p>
+    <p><strong>&#9312; Matching for maximum power transfer</strong> &mdash; narrowband, at radio frequency.</p>
+    <p>$$ \left. \begin{aligned} X_L &= -X_S \\ R_L &= R_S \end{aligned} \right\} \;\Longrightarrow\; Z_L = Z_S^{*}, \qquad P_L = \frac{|V_s|^2}{8 R_S} $$</p>
+    <p>$$ H_p = \frac{|V_o|^2 / (2 R_L)}{|V_s|^2 / (8 R_S)} = 4\,\frac{R_S}{R_L}\,|H_v|^2 $$</p>
+    <p>$$ T_p = 2 \sqrt{\frac{R_S}{R_L}}\;\frac{V_o}{V_s} \qquad \text{the transmission coefficient} $$</p>
+    <p>$$ \Gamma_p = \frac{Z_L - Z_S^{*}}{Z_L + Z_S} \qquad \text{the reflection coefficient} $$</p>
+    <p>$$ |T_p|^2 + |\Gamma_p|^2 = 1 $$</p>
+    <p><strong>&#9313; Matching a voltage wave on a transmission line for one-way travel</strong> &mdash; wideband.</p>
+    <p>$$ Z_L = Z_0 = \sqrt{\frac{R + j\omega L}{G + j\omega C}} = \sqrt{\frac{L}{C}} \qquad \text{(a lossless line)} $$</p>
+    <p>$$ T_v = 1 + \Gamma_0, \qquad T_i = 1 - \Gamma_0 \qquad \text{the transmission coefficients} $$</p>
+    <p>$$ \Gamma_0 = \frac{Z_L - Z_0}{Z_L + Z_0} \qquad \text{the reflection coefficient} $$</p>
+    <p><strong>&#9314; Matching for the lowest noise figure.</strong></p>
+    <p><strong>&#9315; Matching for stability.</strong></p>
+    <div class="figure"><img src="images/comm_page_36_diag_1.png" class="diagram" alt="Source V_s with impedance Z_S feeding a linear two-port, whose output passes through a reactance jX_L into the load R_L, with the input voltage V_i and input impedance Z_in marked at the left and the output voltage V_o at the right" /><div class="caption">The arrangement the coefficients above refer to.</div></div>
+
+    <p><strong>2. The network parameters and what they do.</strong></p>
+    <p><strong>&#9312; The usual two-port parameters.</strong></p>
+    <ol>
+      <li><strong>Impedance parameters</strong> &mdash; two networks in series: $Z = Z_1 + Z_2$;</li>
+      <li><strong>admittance parameters</strong> &mdash; two networks in parallel: $y = y_1 + y_2$;</li>
+      <li><strong>transmission parameters</strong> &mdash; two networks in cascade: $A = A_1 + A_2$.</li>
+    </ol>
+    <p style="font-size:0.9rem; color:var(--text-light);">The third line is as the notebook has it. Cascading two-ports multiplies their transmission matrices, so what belongs there is $A = A_1 A_2$; the first two lines, where the parameters really do add, are right.</p>
+    <p>For a purely reactive network,</p>
+    <p>$$ \left\{ \begin{aligned} \text{lossless:} \;\; & |H_{21}|^2 \,(\text{power in } R_L) = |T_p|^2 \,(\text{power in } R_{in}) \\ \text{reciprocal:} \;\; & Z_{12} = Z_{21} \end{aligned} \right. $$</p>
+    <p><strong>&#9313; The transfer behaviour written in two-port parameters.</strong></p>
+    <p>$$ Z_{01} = \sqrt{\frac{A}{C} \cdot \frac{B}{D}} = \sqrt{\frac{Z_{11}}{y_{11}}} = \sqrt{Z_{1,\text{open}} \cdot Z_{1,\text{short}}} $$</p>
+    <p>$$ Z_{02} = \sqrt{\frac{D}{A} \cdot \frac{B}{C}} = \sqrt{\frac{Z_{22}}{y_{22}}} = \sqrt{Z_{2,\text{open}} \cdot Z_{2,\text{short}}} $$</p>
+    <p>and with both ports matched,</p>
+    <p>$$ T_v = \sqrt{\frac{D}{A}} \cdot \frac{1}{\sqrt{AD} + \sqrt{BC}}, \qquad T_i = \sqrt{\frac{A}{D}} \cdot \frac{1}{\sqrt{AD} + \sqrt{BC}} $$</p>
+
+    <p><strong>3. Designing a matching network.</strong></p>
+    <p><strong>&#9312;</strong> Look at maximum power transfer as the condition that the terminating impedance equals the port's characteristic impedance. Take the L-section as the example.</p>
+    <div class="figure"><img src="images/comm_page_36_diag_2.png" class="diagram" alt="L network: source V_s with resistance R_S, a series element Z_1, a shunt element Z_2 and the load R_L" /><div class="caption">The L-section, with $Z_1$ in series and $Z_2$ in shunt.</div></div>
+    <p>$$ Z_{01} = \sqrt{(Z_1 + Z_2)\, Z_1}, \qquad Z_{02} = \sqrt{Z_2 \cdot \frac{Z_1 Z_2}{Z_1 + Z_2}} $$</p>
+    <p>from which</p>
+    <p>$$ Z_1 = \pm j R_S \sqrt{\frac{R_L}{R_S} - 1}, \qquad Z_2 = \mp j \frac{R_L}{\sqrt{\dfrac{R_L}{R_S} - 1}} $$</p>
   </div>
   <hr />
 
