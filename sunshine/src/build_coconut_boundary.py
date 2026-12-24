@@ -270,6 +270,49 @@ def contours_lonlat(field, level=0.0, pad=16):
     return lines
 
 
+def interior_cell_values(a, S, i0, i1, j0, j1, max_rows=256, max_vals=40000):
+    """S at the cell centres strictly inside a closed ring.
+
+    Same set of cells the bounding-box ray cast used to build, but gathered
+    one scan row at a time. The old version allocated the ring's whole
+    bounding box and then looped over every segment in Python, costing
+    len(ring) x bbox cells: fine for the small pockets a 2.5 arc-min grid
+    produces, hopeless at 1 arc-min, where one large ring is ~10^4 vertices
+    over ~10^8 cells and the build ran 50 minutes without finishing.
+
+    Rows beyond max_rows are sampled evenly rather than all visited; the
+    classifier only needs the sign of the median, and a few hundred rows
+    estimate that as well as ten thousand do.
+    """
+    lat, lon = a[:, 1], a[:, 0]
+    rows = np.arange(i0, i1 + 1)
+    if rows.size > max_rows:
+        rows = rows[np.linspace(0, rows.size - 1, max_rows).astype(int)]
+    x1, y1, x2, y2 = lon[:-1], lat[:-1], lon[1:], lat[1:]
+    dy = np.where(y2 == y1, 1e-18, y2 - y1)
+    out, total = [], 0
+    for i in rows:
+        py = 90.0 - (i + 0.5) * RES
+        cond = (y1 > py) != (y2 > py)
+        if not cond.any():
+            continue
+        with np.errstate(divide="ignore", invalid="ignore"):
+            xi = np.sort(((x2 - x1) * (py - y1) / dy + x1)[cond])
+        n = (xi.size // 2) * 2
+        for k in range(0, n, 2):
+            ja = int(np.ceil((xi[k] + 180.0) / RES - 0.5))
+            jb = int(np.floor((xi[k + 1] + 180.0) / RES - 0.5))
+            ja, jb = max(ja, j0), min(jb, j1)
+            if jb < ja:
+                continue
+            v = S[i, ja:jb + 1]
+            out.append(v)
+            total += v.size
+            if total >= max_vals:
+                return np.concatenate(out)
+    return np.concatenate(out) if out else np.empty(0, dtype=S.dtype)
+
+
 def split_rings(lines, S):
     """Split the contour into the outer line and closed excluded pockets.
 
@@ -297,25 +340,14 @@ def split_rings(lines, S):
         i = np.clip(((90.0 - lat) / RES).astype(int), 0, ROWS - 1)
         i0, i1, j0, j1 = i.min(), i.max(), j.min(), j.max()
         if i1 <= i0 or j1 <= j0:
+            # a ring thinner than a cell in either axis: kept as it was,
+            # since this guard is what the shipped line was drawn with
             outer.append(ln)
             continue
-        # ray casting over the ring's bounding box, on cell centres
-        gy, gx = np.mgrid[i0:i1 + 1, j0:j1 + 1]
-        py = 90.0 - (gy + 0.5) * RES
-        px = -180.0 + (gx + 0.5) * RES
-        inside = np.zeros(px.shape, bool)
-        for k in range(len(a) - 1):
-            x1, y1 = a[k]; x2, y2 = a[k + 1]
-            if (y1 > py) is not (y2 > py):
-                pass
-            cond = ((y1 > py) != (y2 > py))
-            with np.errstate(divide="ignore", invalid="ignore"):
-                xint = (x2 - x1) * (py - y1) / (y2 - y1 + 1e-12) + x1
-            inside ^= cond & (px < xint)
-        if not inside.any():
+        vals = interior_cell_values(a, S, i0, i1, j0, j1)
+        if vals.size == 0:
             outer.append(ln)
             continue
-        vals = S[i0:i1 + 1, j0:j1 + 1][inside]
         (pockets if np.median(vals) < 0 else outer).append(ln)
     return outer, pockets
 
