@@ -2373,39 +2373,49 @@
   
   <div class="page" id="page-76">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 76</div>
-  <p>In the saturation region (constant current region), ib ~ ibsat = $$\frac{K}{2} \frac{W}{L} [2(V_{as} - V_{as(s)})V_{bs} - V_{bs}^2]$$</p>
-  <p>≈ $$\frac{K}{2} \frac{W}{L} [2(V_{as} - V_{as(s)})^2 - (V_{as} - V_{as(s)})^2]$$</p>
-  <p>≈ $$\frac{K}{2} \frac{W}{L} \cdot (V_{as} - V_{as(s)})^2$$ (breakdown point)</p>
-  <p>To improve accuracy, considering the channel length modulation effect: Vbs increases, breakdown point → S, L decreases, channel resistance decreases. The breakdown point and source voltage remain as Vbs - Vbs(s), so ib - Vbs curve in the saturation region shows a slope. Extending Vbs corresponding to each inclined line, it reaches VA (30~50V). Early voltage L越short, Vbs越small.</p>
-  <p>Considering channel length modulation, ib = $$\frac{K}{2} \frac{W}{L} \cdot (V_{as} - V_{as(s)})^2 (1 + \frac{V_{bs}}{V_A})$$</p>
-  <p>∴ rds = $$\frac{V_A + V_{bs(s)}}{I_{ds}}$$</p>
-  <p>In the breakdown region, Vbs increases to a certain value, breakdown. Breakdown voltage increases with Vbs. Because Vbs increases, the same Vbs breakdown field strength decreases. Additionally, the breakdown between the source and drain of the PN junction occurs, D and S between the breakdown, C and S between the breakdown. When the Vbs is high enough, the SiO2 breakdown occurs.</p>
-  <p>2. Transfer characteristic curve. ib</p>
-  <p>ib = $$\frac{K}{2} \frac{W}{L} (V_{as} - V_{as(s)})^2 (1 + \frac{V_{bs}}{V_A})$$, Vbs increases, the characteristic curve shifts left. This is the result of channel length modulation effect.</p>
-  <p>Transconductance g_m = $$\frac{dib}{dV_{as}} |_{V_{bs} = const} = \frac{K}{L} \frac{W}{L} (V_{as} - V_{as(s)}) (1 + \frac{V_{bs}}{V_A})$$</p>
-  <p>= $$\frac{2Kp}{L} (V_{as} - V_{as(s)}) (1 + \frac{V_{bs}}{V_A})$$</p>
-  <p>= $$\sqrt{2Kp \frac{W}{L} (1 + \frac{V_{bs}}{V_A})} ib$$ (neglecting channel length modulation effect).</p>
+  <p><strong>&#9651; In the saturation region</strong> (the constant-current region), $i_D$ is nearly the value it reaches at pinch-off:</p>
+  <p>$$ \begin{aligned} i_D \approx i_{D\,\text{(pinch-off)}} &= \frac{k_p}{2}\cdot\frac{W}{L}\left[2\big(V_{GS} - V_{GS(th)}\big)V_{DS} - V_{DS}^2\right] \\ &\approx \frac{k_p}{2}\cdot\frac{W}{L}\left[2\big(V_{GS} - V_{GS(th)}\big)^2 - \big(V_{GS} - V_{GS(th)}\big)^2\right] \\ &\approx \frac{k_p}{2}\cdot\frac{W}{L}\,\big(V_{GS} - V_{GS(th)}\big)^2 \end{aligned} $$</p>
+  <p>To do better than this, take account of channel-length modulation. As $V_{DS}$ rises, the pinch-off point moves towards S, $L$ falls, and the channel resistance falls, while the voltage between the pinch-off point and the source stays at $V_{GS} - V_{GS(th)}$. So $i_D$ rises, and the $i_D$&ndash;$V_{DS}$ curves slope even in the saturation region. Produced backwards, the sloping lines belonging to the several values of $V_{GS}$ meet at $V_A$ &mdash; $30$ to $50\,$V &mdash; the Early voltage. The shorter $L$ is, the smaller $V_A$.</p>
+  <p>With channel-length modulation included,</p>
+  <p>$$ i_D = \frac{k_p}{2}\cdot\frac{W}{L}\,\big(V_{GS} - V_{GS(th)}\big)^2\left(1 + \frac{V_{DS}}{V_A}\right) $$</p>
+  <p>$$ \therefore\quad r_{ds} = \frac{V_A + V_{DSQ}}{I_{DQ}} $$</p>
+  <p><strong>&#9651; The breakdown region.</strong> When $V_{DS}$ rises to a certain value, breakdown occurs. The breakdown voltage grows as $V_{GS}$ increases, because with a larger $V_{GS}$ the field in the pinched-off region at the same $V_{DS}$ is weaker.</p>
+  <p>Besides this, the PN junction between the drain region and the substrate can break down by avalanche; punch-through breakdown can occur between D and S; and if $V_{GS}$ is high enough, the $\mathrm{SiO_2}$ insulating layer between G and S breaks down.</p>
+  <p><strong>&#9313; The transfer characteristic.</strong></p>
+  <div class="figure"><img src="images/page_76_diag_1.png" class="diagram" alt="Drain current against gate-source voltage, rising from the threshold voltage, with the curve for ten volts of drain voltage lying slightly left of the one for five volts" /><div class="caption">$i_D$ against $V_{GS}$, starting from $V_{GS(th)}$; the curve for $V_{DS} = 10\,$V lies a little to the left of the one for $5\,$V.</div></div>
+  <p>$$ i_D = \frac{k_p}{2}\cdot\frac{W}{L}\,\big(V_{GS} - V_{GS(th)}\big)^2\left(1 + \frac{V_{DS}}{V_A}\right) $$</p>
+  <p>so that as $V_{DS}$ rises the characteristic shifts to the left &mdash; which is just the consequence of channel-length modulation.</p>
+  <p>The transconductance is</p>
+  <p>$$ \begin{aligned} g_m = \left.\frac{d i_D}{d V_{GS}}\right|_{V_{DS} = \text{const}} &= k_p\,\frac{W}{L}\big(V_{GS} - V_{GS(th)}\big)\left(1 + \frac{V_{DS}}{V_A}\right) \\ &= \frac{2\,i_D}{V_{GS} - V_{GS(th)}} = \sqrt{2 k_p\,\frac{W}{L}\left(1 + \frac{V_{DS}}{V_A}\right) i_D} \\ &\approx \sqrt{2 k_p\,\frac{W}{L}\,i_D} \end{aligned} $$</p>
+  <p>the last step neglecting the channel-length modulation effect.</p>
   </div>
   <hr />
 
   
   <div class="page" id="page-77">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 77</div>
-  <h3>3. Threshold Voltage Effect</h3>
-  <p>To ensure that the N-MOS FET's D and B junctions are in the cutoff state, B (P region) is connected to the lowest voltage in the circuit. The back gate and source have a negative voltage \( V_{BS} \).</p>
-  <p>G and B are equivalent to a capacitor. When \( V_{BS} \) is constant, the thicker the depletion region in B, the more negative charges there are in the space charge region. This reduces the number of electrons in the channel, increasing the channel resistance and decreasing the current. Therefore, when the back gate is biased negatively, \( V_{BS} > V_{BS(off)} \).</p>
-<div class="figure"><img src="images/page_77_diag_1.png" class="diagram" alt="Page 77 Diagram 1" /></div>
-  <p>The back gate is connected to the lowest voltage in the circuit. The back gate and source have a negative voltage \( V_{BS} \).</p>
-  <p>1. Cutoff region: \( V_{BS} &lt; V_{BS(off)} \), \( I_D = 0 \).</p>
-  <p>2. Variable resistance region: \( V_{BS} > V_{BS(off)} \), \( 0 &lt; V_{BS} &lt; V_{BS} - V_{BS(off)} \).</p>
-  <p>\[ I_D = \frac{K}{2} \frac{W}{L} \left[ 2 \left( V_{BS} - V_{BS(off)} \right) V_{BS} - V_{BS}^2 \right] \]</p>
-  <p>3. Saturation region: \( V_{BS} > V_{BS(off)} \), \( V_{BS} \geq V_{BS} - V_{BS(off)} \).</p>
-  <p>\[ I_D \approx \frac{K}{2} \frac{W}{L} \left[ V_{BS} - V_{BS(off)} \right]^2 \]</p>
-  <p>[DIAGRAM 2]</p>
-  <p>The saturation current \( I_{DSS} \) is given by:</p>
-  <p>\[ I_{DSS} = \frac{K}{2} \frac{W}{L} \left[ 2 \left( V_{BS} - V_{BS(off)} \right) \left( 1 + \lambda V_{BS} \right) \right] \]</p>
-  <p>\[ I_D \approx I_{DSS} \left( 1 - \frac{V_{BS}}{V_{BS(off)}} \right)^2 \]</p>
-  <p>Considering the channel length modulation effect, \( I_D = \frac{K}{2} \frac{W}{L} \left( V_{BS} - V_{BS(off)} \right)^2 \left( 1 + \lambda V_{BS} \right) \approx I_{DSS} \left( 1 - \frac{V_{BS}}{V_{BS(off)}} \right)^2 \left( 1 + \lambda V_{BS} \right) \).</p>
+  <p><strong>&#9314; The substrate modulation effect.</strong></p>
+  <p>To keep every PN junction between S, D and B of an NMOS cut off, B &mdash; the P region &mdash; must be tied to the lowest potential in the circuit, so that the voltage $V_{BS}$ between substrate and source is negative.</p>
+  <p>Between G and B there is in effect a capacitor. At a fixed $V_{GS}$, the larger $V_{SB}$ is, the thicker the space-charge region in B, that is the more negative ions it contains; so there are fewer electrons left in the channel (they have gone to neutralise the holes and build the space-charge region), the channel resistance grows, and $i_D$ falls.</p>
+  <p>So when the substrate is given a negative bias,</p>
+  <p>$$ V_{GS(th)} > V_{GS(th)0} $$</p>
+  <div class="figure"><img src="images/page_77_diag_1.png" class="diagram" alt="Transfer characteristic for zero substrate bias and for minus five volts, the second curve lying to the right of the first" /><div class="caption">The transfer characteristic shifts to the right as $V_{BS}$ is made negative: solid for $V_{BS} = 0$, dashed for $V_{BS} = -5\,$V.</div></div>
+  <div class="figure"><img src="images/page_77_diag_2.png" class="diagram" alt="Output characteristics for two gate voltages, the dashed curves for the negatively biased substrate lying below the solid ones" /><div class="caption">The output characteristics for $V_{GS} = 3\,$V and $2.5\,$V; the dashed curves, for the negatively biased substrate, lie below the solid ones.</div></div>
+  <div class="figure"><img src="images/page_77_diag_3.png" class="diagram" alt="N-channel depletion-mode MOS symbol with gate, drain, source and the substrate terminal taken to the lowest potential" /><div class="caption">The N-channel depletion-mode MOS transistor; the substrate terminal B is taken to the lowest potential of the circuit.</div></div>
+  <p>Here positive charge is put into the $\mathrm{SiO_2}$ layer beforehand, so that an N-type channel has already been drawn out at the surface of the substrate from the start.</p>
+  <p><strong>1) Cut-off region:</strong> $V_{GS} &lt; V_{GS(off)}$, $\ i_D = 0$.</p>
+  <p><strong>2) Variable-resistance region:</strong> $V_{GS} > V_{GS(off)}$, $\ 0 &lt; V_{DS} &lt; V_{GS} - V_{GS(off)}$,</p>
+  <p>$$ i_D = \frac{k_p}{2}\cdot\frac{W}{L}\left[2\big(V_{GS} - V_{GS(off)}\big)V_{DS} - V_{DS}^2\right] $$</p>
+  <p><strong>3) Saturation region:</strong> $V_{GS} > V_{GS(off)}$, $\ V_{DS} \ge V_{GS} - V_{GS(off)}$,</p>
+  <p>$$ i_D \approx \frac{k_p}{2}\cdot\frac{W}{L}\left[V_{GS} - V_{GS(off)}\right]^2 $$</p>
+  <p>neglecting channel-length modulation.</p>
+  <div class="figure"><img src="images/page_77_diag_4.png" class="diagram" alt="Transfer characteristic of the depletion MOS, with current already flowing at zero gate voltage and the threshold lying at a negative voltage" /><div class="caption">The transfer characteristic of the depletion device: the cut-off voltage $V_{GS(off)}$ is negative, so current flows even at $V_{GS} = 0$. With channel-length modulation, $i_D = \frac{k_p}{2}\frac{W}{L}\left(V_{GS} - V_{GS(off)}\right)^2(1 + \lambda V_{DS})$.</div></div>
+  <div class="figure"><img src="images/page_77_diag_5.png" class="diagram" alt="Output characteristics of the depletion MOS for gate voltages of plus one, zero and minus one volt" /><div class="caption">Its output characteristics, for $V_{GS} = 1$, $0$ and $-1\,$V.</div></div>
+  <p>Neglecting channel-length modulation, at $V_{GS} = 0$,</p>
+  <p>$$ I_{DSS} = \frac{k_p}{2}\cdot\frac{W}{L}\left[0 - V_{GS(off)}\right]^2 = \frac{k_p}{2}\cdot\frac{W}{L}\,V_{GS(off)}^2 $$</p>
+  <p>$$ \therefore\quad i_D \approx I_{DSS}\left(1 - \frac{V_{GS}}{V_{GS(off)}}\right)^{\!2} $$</p>
+  <p>and with channel-length modulation included,</p>
+  <p>$$ i_D = \frac{k_p}{2}\cdot\frac{W}{L}\big(V_{GS} - V_{GS(off)}\big)^2\big(1 + \lambda V_{DS}\big) \approx I_{DSS}\left(1 - \frac{V_{GS}}{V_{GS(off)}}\right)^{\!2}\big(1 + \lambda V_{DS}\big) $$</p>
   </div>
   <hr />
 
