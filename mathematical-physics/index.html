@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mathematical Physics | Lecture Notes</title>
   <link rel="stylesheet" href="style.css">
-  
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script>
       window.MathJax = {
           tex: {
-              inlineMath: [["$", "$"], ["\(", "\)"]],
-              displayMath: [["$$", "$$"], ["\[", "\]"]],
+              inlineMath: [["$", "$"], ["\\(", "\\)"]],
+              displayMath: [["$$", "$$"], ["\\[", "\\]"]],
               macros: {
-                  bm: ["\boldsymbol{#1}", 1]
+                  bm: ["\\boldsymbol{#1}", 1]
               }
           }
       };
@@ -186,17 +186,17 @@
   $$
 
   Of course, the characteristic line method can also be used to solve first-order linear partial differential equations. The general solution is:</p>
-  $$
-  1. Equation: $a u_x + b u_y = f$
-  $$
+  
+  <p>1. Equation: $a u_x + b u_y = f$</p>
 
-  $$
-  2. Transformation: $y = \frac{b}{a}x + C$
-  $$
 
-  $$
-  3. Integral curve: $y = \frac{b}{a}x + C$
-  $$
+  
+  <p>2. Transformation: $y = \frac{b}{a}x + C$</p>
+
+
+  
+  <p>3. Integral curve: $y = \frac{b}{a}x + C$</p>
+
 
 
   
@@ -299,32 +299,32 @@
   \overline{u}_r(r,t) = \frac{1}{4\pi r^2} \int_{S(r,0)} \nabla u \cdot \vec{\xi} dS = \frac{1}{4\pi r^2} \int_{S(r,0)} \nabla u \cdot dS= \frac{1}{4\pi r^2} \iiint_{B(r,0)} \nabla^2 u dV = \frac{1}{4\pi r^2} \iiint_{B(r,0)} u_{rr} dV
   $$
 
-  $$
-  By $4\pi a^2 r^2 \overline{u}_r(r,t) = \iiint_{B(r,0)} u_{rr}(x,y,z,t) dV = \int_0^r \int_{S(r,s)} u_{rr}(x,y,z,t) ds dp$.
-  $$
+  
+  <p>By $4\pi a^2 r^2 \overline{u}_r(r,t) = \iiint_{B(r,0)} u_{rr}(x,y,z,t) dV = \int_0^r \int_{S(r,s)} u_{rr}(x,y,z,t) ds dp$.</p>
+
 
   
   Both sides are equal, so $4\pi a^2 (r^2 \overline{u}_r)_r = r^2 \iiint_{B(r,0)} u_{rr} dV = \frac{\partial^2}{\partial t^2} \iiint_{B(r,0)} u dV = \frac{\partial^2}{\partial t^2} (r^2 \overline{u}_r)$. Thus, $a^2 (r^2 \overline{u}_r)_r = (r^2 \overline{u})_t$. Hence, $a^2 (r^2 \overline{u}_{rr} + 2r \overline{u}_r) = r^2 \overline{u}_{tt}$.
   
-  $$
-  2. Let $r\overline{u}(r,t) = 0$:
-  $$
+  
+  <p>2. Let $r\overline{u}(r,t) = 0$:</p>
+
 
   $$
   \therefore r(\overline{u})_t = a^2 (r\overline{u})_{rr}\therefore r\overline{u}(r,0) = r\overline{\varphi}(r), r\overline{u}_t(r,0) = r\overline{\psi}(r)
   $$
 
-  $$
-  D'Alembert's formula: $r\overline{u} = \frac{1}{2a} \int_{-at}^{at} \rho \overline{\psi}_e(\rho) d\rho + \frac{1}{2a} \left[ (r+at) \overline{\psi}_e(r+at) + (r-at) \overline{\psi}_e(r-at) \right]$
-  $$
+  
+  <p>D'Alembert's formula: $r\overline{u} = \frac{1}{2a} \int_{-at}^{at} \rho \overline{\psi}_e(\rho) d\rho + \frac{1}{2a} \left[ (r+at) \overline{\psi}_e(r+at) + (r-at) \overline{\psi}_e(r-at) \right]$</p>
+
 
   $$
   \therefore \overline{u}(r,t) = \frac{1}{2a} \int_{-at}^{at} \rho \overline{\psi}_e(\rho) d\rho + \frac{1}{2a} \left[ (r+at) \overline{\psi}_e(r+at) + (r-at) \overline{\psi}_e(r-at) \right]
   $$
 
-  $$
-  To find $\overline{\psi}(x,y,z)$ at the origin, let $r \to 0$, then
-  $$
+  
+  <p>To find $\overline{\psi}(x,y,z)$ at the origin, let $r \to 0$, then</p>
+
 
   $$
   \overline{u}(r,t) \xrightarrow{r\to 0} \overline{u}(r,t;p) \xrightarrow{L'Hospital} t\overline{\psi}(at) + \frac{\partial}{\partial t}(t\overline{\psi}(at))= \frac{1}{4\pi a^2 t^2} \iiint_{S(at,0)} \overline{\psi}(x,y,z) dS + \frac{\partial}{\partial t} \left( \frac{1}{4\pi a^2 t^2} \iiint_{S(at,0)} \overline{\psi}(x,y,z) dS \right)\therefore \overline{u} = \frac{1}{4\pi a^2 t^2} \iiint_{S(at,0)} \overline{\psi}(x,y,z) dS + \frac{1}{4\pi a^2 t^2} \iiint_{S(at,0)} \frac{\partial}{\partial t} \overline{\psi}(x,y,z) dS= \frac{1}{4\pi a^2 t^2} \iiint_{S(at,0)} \frac{\partial}{\partial t} \overline{\psi}(x,y,z) dS = \frac{1}{4\pi a^2 t^2} \iiint_{S(at,0)} \frac{\partial}{\partial t} \overline{\psi}(x,y,z) dS
@@ -393,7 +393,24 @@
 
   <div class="page" id="math-physics-page-6">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 6</div>
-  <p>The note discusses the Sturm-Liouville problem, focusing on the regular and singular cases. It explains how boundary conditions can be written in a general form, and provides examples of periodic and non-periodic boundary conditions. The note proves that the Sturm-Liouville problem has non-trivial solutions, and that corresponding eigenfunctions are continuous. It also proves that all eigenvalues of the regular Sturm-Liouville problem are real. The note concludes with a statement about the existence of a sequence of eigenvalues in the interior of the interval.</p>
+  <p><strong>The Sturm-Liouville problem.</strong> On $[a, b]$,</p>
+  $$ \frac{d}{dx}\left(p(x) \frac{du}{dx}\right) + q(x) u + \lambda s(x) u = 0 $$
+  <p>with $p, p', q, s$ continuous and $p > 0$, $s > 0$. The boundary conditions take the general form</p>
+  $$ \alpha_1 u(a) + \alpha_2 u'(a) = 0, \qquad \beta_1 u(b) + \beta_2 u'(b) = 0, \qquad (\alpha_1, \alpha_2) \neq (0,0), \;\; (\beta_1, \beta_2) \neq (0,0) $$
+  <ul>
+    <li><strong>Regular:</strong> $[a, b]$ finite with $p > 0$ and $s > 0$ on the closed interval.</li>
+    <li><strong>Singular:</strong> $p$ or $s$ vanishes at an endpoint, or the interval is infinite. Boundedness then replaces the boundary condition there &mdash; as in the Legendre equation, where $p = 1-x^2$ vanishes at $x = \pm 1$, and the Bessel equation, where $p = x$ vanishes at $0$.</li>
+    <li><strong>Periodic:</strong> $p(a) = p(b)$ with $u(a) = u(b)$ and $u'(a) = u'(b)$.</li>
+  </ul>
+  <p>For the regular problem:</p>
+  <p>1) <strong>The eigenvalues are real.</strong> For an eigenpair $(\lambda, u)$, Lagrange's identity together with the boundary conditions gives</p>
+  $$ \int_a^b \left[\bar{u}\,(p u')' - u\,(p \bar{u}')'\right] dx = \left[p(\bar{u} u' - u \bar{u}')\right]_a^b = 0 $$
+  <p>so $(\lambda - \bar{\lambda}) \int_a^b s |u|^2 dx = 0$, and since $s > 0$, $\lambda = \bar{\lambda}$.</p>
+  <p>2) <strong>Eigenfunctions of distinct eigenvalues are orthogonal with weight $s$:</strong> $\int_a^b s(x)\, u_m(x) u_n(x)\, dx = 0$ whenever $\lambda_m \neq \lambda_n$.</p>
+  <p>3) <strong>The eigenvalues are simple</strong> and form an increasing sequence $\lambda_1 < \lambda_2 < \cdots \to +\infty$, with each eigenfunction continuous on $[a,b]$.</p>
+  <p>4) $u_n$ has exactly $n-1$ zeros in the open interval $(a, b)$.</p>
+  <p>5) <strong>Completeness.</strong> $\{u_n\}$ is a complete orthogonal set, so any piecewise-smooth $f$ expands as</p>
+  $$ f(x) = \sum_n c_n u_n(x), \qquad c_n = \frac{\int_a^b s(x) f(x) u_n(x)\, dx}{\int_a^b s(x) u_n^2(x)\, dx} $$
 
   
   </div>
@@ -448,7 +465,6 @@
 
   <div class="page" id="math-physics-page-8">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 8</div>
-  <p>The text and formulas in the image are as follows:</p>
   
   <p>Let f(x) be in (0, +∞) with an improper integral. If ∫₀^∞ f(t) dt converges, then</p>
   $$
@@ -504,38 +520,38 @@
   <p>2. High-order case (Cartesian coordinates).</p>
   <p>Example: 3D steady-state $u_{tt} = a^2 (u_{xx} + u_{yy} + u_{zz})$.</p>
   
-  $$
-  Separation of variables $u(x,y,z,t) = X(x)Y(y)Z(z)T(t) \Rightarrow \frac{T''}{a^2T} = \frac{\nabla^2u}{U} = -\lambda$.
-  $$
+  
+  <p>Separation of variables $u(x,y,z,t) = X(x)Y(y)Z(z)T(t) \Rightarrow \frac{T''}{a^2T} = \frac{\nabla^2u}{U} = -\lambda$.</p>
+
 
   
-  $$
-  $\Rightarrow Helmholtz \nabla^2u + \lambda u = 0$.
-  $$
+  
+  <p>$\Rightarrow Helmholtz \nabla^2u + \lambda u = 0$.</p>
+
   Assume $(x,y,z) \in [0,L] \times [0,M] \times [0,N]$. Under the first-order boundary condition, $U = X(x)Y(y)Z(z)$.
-  $$
-  $\Rightarrow X'' + Y'' + Z'' + \lambda = 0 \Rightarrow \alpha_x = (\frac{Lx}{2})^2, \beta_y = (\frac{My}{2})^2, \gamma_z = (\frac{Nz}{2})^2$.
-  $$
+  
+  <p>$\Rightarrow X'' + Y'' + Z'' + \lambda = 0 \Rightarrow \alpha_x = (\frac{Lx}{2})^2, \beta_y = (\frac{My}{2})^2, \gamma_z = (\frac{Nz}{2})^2$.</p>
 
-  $$
-  $\lambda_{min} = \alpha_x + \beta_y + \gamma_z$.
-  $$
 
-  $$
-  $\Rightarrow$ Eigenfunction sequence $U_{mn}(x,y,z) = \sin \frac{m\pi x}{M} \sin \frac{n\pi y}{N} \sin \frac{\pi z}{L}$.
-  $$
+  
+  <p>$\lambda_{min} = \alpha_x + \beta_y + \gamma_z$.</p>
 
-  $$
-  Solve $T'' + \lambda a^2 T = 0$.
-  $$
 
-  $$
-  $T_{mn}(t) = C_{mn} e^{-\lambda_{mn}a^2t}$.
-  $$
+  
+  <p>$\Rightarrow$ Eigenfunction sequence $U_{mn}(x,y,z) = \sin \frac{m\pi x}{M} \sin \frac{n\pi y}{N} \sin \frac{\pi z}{L}$.</p>
 
-  $$
-  $u = \sum_{m=1}^{\infty} \sum_{n=1}^{\infty} C_{mn} e^{-\lambda_{mn}a^2t} U_{mn}(x,y,z)$.
-  $$
+
+  
+  <p>Solve $T'' + \lambda a^2 T = 0$.</p>
+
+
+  
+  <p>$T_{mn}(t) = C_{mn} e^{-\lambda_{mn}a^2t}$.</p>
+
+
+  
+  <p>$u = \sum_{m=1}^{\infty} \sum_{n=1}^{\infty} C_{mn} e^{-\lambda_{mn}a^2t} U_{mn}(x,y,z)$.</p>
+
 
   <p>Remark: High-order wave and high-order Laplace can be solved. High-order boundary conditions are handled similarly to low-order cases.</p>
   <p>3. High-order case (Cylindrical, Spherical coordinates).</p>
@@ -544,58 +560,58 @@
   
   Special case: $\nabla^2u = 0$ in spherical coordinates. By the divergence theorem:
   
-  $$
-  $\int_{\Omega} \nabla \cdot \nabla u \, dv = 0 \quad \therefore \int_{\partial\Omega} \nabla u \cdot dS = 0 \quad \therefore \int_{\partial\Omega} \frac{\partial u}{\partial r} \, ds = 0$.
-  $$
+  
+  <p>$\int_{\Omega} \nabla \cdot \nabla u \, dv = 0 \quad \therefore \int_{\partial\Omega} \nabla u \cdot dS = 0 \quad \therefore \int_{\partial\Omega} \frac{\partial u}{\partial r} \, ds = 0$.</p>
+
 
   
-  $$
-  $\therefore \int_{\Omega} r^{n-1} \frac{\partial u}{\partial r} \, dw = 0 \quad \therefore \frac{\partial u}{\partial r} = \frac{C}{\omega_n r^{n-1}}$.
-  $$
+  
+  <p>$\therefore \int_{\Omega} r^{n-1} \frac{\partial u}{\partial r} \, dw = 0 \quad \therefore \frac{\partial u}{\partial r} = \frac{C}{\omega_n r^{n-1}}$.</p>
+
 
   
-  $$
-  $\therefore u = \begin{cases} \frac{1}{2-n} \frac{C}{w_n r^{n-2}} & n \geq 3 \\ \frac{C}{2\pi} \ln r & n = 2. \end{cases}$
-  $$
+  
+  <p>$\therefore u = \begin{cases} \frac{1}{2-n} \frac{C}{w_n r^{n-2}} & n \geq 3 \\ \frac{C}{2\pi} \ln r & n = 2. \end{cases}$</p>
+
 
   
-  $$
-  Or by $\nabla^2u = u_{rr} + \frac{n-1}{r} u_r = 0$. Set $u = \frac{1}{r} e^{\varphi}$, then $u_r = \frac{1}{r} u_t$.
-  $$
+  
+  <p>Or by $\nabla^2u = u_{rr} + \frac{n-1}{r} u_r = 0$. Set $u = \frac{1}{r} e^{\varphi}$, then $u_r = \frac{1}{r} u_t$.</p>
+
 
   
-  $$
-  $u_{rr} = -\frac{1}{r^2} u_t + \frac{1}{r} \frac{d}{dr} u_t = -\frac{1}{r^2} u_t + u_t \cdot \frac{1}{r^2}$. $\therefore \nabla^2u = \frac{1}{r^2} u_{tt} - \frac{1}{r^2} u_t + \frac{n-1}{r^2} u_t = 0$.
-  $$
+  
+  <p>$u_{rr} = -\frac{1}{r^2} u_t + \frac{1}{r} \frac{d}{dr} u_t = -\frac{1}{r^2} u_t + u_t \cdot \frac{1}{r^2}$. $\therefore \nabla^2u = \frac{1}{r^2} u_{tt} - \frac{1}{r^2} u_t + \frac{n-1}{r^2} u_t = 0$.</p>
+
   $\therefore u_{tt} + (n-2) u_t = 0$. Similarly, we can solve the above result.
-  $$
-  In cylindrical coordinates, $\begin{cases} x = r \cos \varphi \\ y = r \sin \varphi \\ z = z. \end{cases}$
-  $$
+  
+  <p>In cylindrical coordinates, $\begin{cases} x = r \cos \varphi \\ y = r \sin \varphi \\ z = z. \end{cases}$</p>
+
 
   
-  $$
-  $\nabla^2u = \frac{1}{r} \left( r u_r \right)_r + \frac{1}{r^2} u_{\varphi \varphi} + u_{zz}$.
-  $$
+  
+  <p>$\nabla^2u = \frac{1}{r} \left( r u_r \right)_r + \frac{1}{r^2} u_{\varphi \varphi} + u_{zz}$.</p>
+
 
   
-  $$
-  In spherical coordinates, $\begin{cases} x = r \sin \theta \cos \varphi \\ y = r \sin \theta \sin \varphi \\ z = r \cos \theta. \end{cases}$
-  $$
+  
+  <p>In spherical coordinates, $\begin{cases} x = r \sin \theta \cos \varphi \\ y = r \sin \theta \sin \varphi \\ z = r \cos \theta. \end{cases}$</p>
+
 
   
-  $$
-  $\nabla^2u = \frac{1}{r^2} \left( r^2 u_r \right)_r + \frac{1}{r^2 \sin \theta} \left( \sin \theta u_{\theta} \right)_{\theta} + \frac{1}{r^2 \sin^2 \theta} u_{\varphi \varphi}$.
-  $$
+  
+  <p>$\nabla^2u = \frac{1}{r^2} \left( r^2 u_r \right)_r + \frac{1}{r^2 \sin \theta} \left( \sin \theta u_{\theta} \right)_{\theta} + \frac{1}{r^2 \sin^2 \theta} u_{\varphi \varphi}$.</p>
+
 
   
-  $$
-  Spherical harmonics: $u_{xx} + u_{yy} = u_{\theta \theta} + u_{\varphi \varphi}$.
-  $$
+  
+  <p>Spherical harmonics: $u_{xx} + u_{yy} = u_{\theta \theta} + u_{\varphi \varphi}$.</p>
+
 
   
-  $$
-  $\nabla^2u = \frac{1}{r^2} \left( r^2 u_r \right)_r + \frac{1}{r^2 \sin^2 \theta} \left( \sin \theta u_{\theta} \right)_{\theta} + \frac{1}{r^2 \sin^2 \theta} u_{\varphi \varphi}$.
-  $$
+  
+  <p>$\nabla^2u = \frac{1}{r^2} \left( r^2 u_r \right)_r + \frac{1}{r^2 \sin^2 \theta} \left( \sin \theta u_{\theta} \right)_{\theta} + \frac{1}{r^2 \sin^2 \theta} u_{\varphi \varphi}$.</p>
+
 
   
 
@@ -777,9 +793,9 @@
   \end{cases}
   $$
 
-  $$
-  If $c = n$:
-  $$
+  
+  <p>If $c = n$:</p>
+
 
   $$
   \begin{cases}
@@ -788,7 +804,7 @@
   \end{cases}
   $$
 
-  <p>Thus, we have:
+  <p>Thus, we have:</p>
   $$
   a_{2m} = \frac{(-1)^m a_0}{2^{2m} m! (m+c)(m-1+c) \cdots (1+c)}.
   $$
@@ -798,13 +814,13 @@
   f_1(x) = \sum_{m=0}^{\infty} a_{2m} x^{2m+c} = \sum_{m=0}^{\infty} \frac{(-1)^m}{m! \Gamma(m+1+c)} \left( \frac{x}{2} \right)^{2m+c}.
   $$
 
-  $$
-  If $c = -n$:
-  $$
+  
+  <p>If $c = -n$:</p>
 
-  $$
-  I. $2n \notin \mathbb{Z}^+$, $k+2c = k-2n \neq 0$, $k = 1, 2, 3, \ldots$:
-  $$
+
+  
+  <p>I. $2n \notin \mathbb{Z}^+$, $k+2c = k-2n \neq 0$, $k = 1, 2, 3, \ldots$:</p>
+
 
   $$
   \begin{cases}
@@ -844,7 +860,7 @@
   \end{cases}
   $$
 
-  <p>This implies:
+  <p>This implies:</p>
   $$
   a_{2m-2} = a_{2m} = \cdots = a_0 = 0.
   $$
@@ -865,24 +881,33 @@
 
   <div class="page" id="math-physics-page-12">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 12</div>
-  <p>The solution to the Bessel equation of the first kind is given by:</p>
-  $$
-  y = x^c \sum_{n=0}^{\infty} a_n x^n = \sum_{n=0}^{\infty} \frac{(-1)^n}{n! \Gamma(m+1+n)} \left(\frac{x}{2}\right)^{2n+m} n \in \mathbb{R}
-  $$
+  <p>The Frobenius solution of the Bessel equation of order $\nu$,</p>
+  $$ x^2 y'' + x y' + (x^2 - \nu^2) y = 0 $$
+  <p>is</p>
+  $$ J_\nu(x) = \sum_{m=0}^{\infty} \frac{(-1)^m}{m!\,\Gamma(m+1+\nu)} \left(\frac{x}{2}\right)^{2m+\nu}, \qquad \nu \in \mathbb{R} $$
 
-  For non-integer n, since $\Gamma(m+1+n)$ (m=0,1,2,...) is finite when the variable is a negative integer, $f_1$ and $f_2$ are linearly independent at 0. Thus, $y(x) = A f_1(x) + B f_2(x) = A J_n(x) + B J_{n+1}(x) \rightarrow Bessel function$.</p>
-  <p>For integer n, since $\Gamma(m+1+n) = 0$ (m+1 ≤ n), $J_{-n}(x) = (-1)^n J_n(x)$, $J_n$ and $J_{n+1}$ are linearly related. Define $Y_n = \frac{J_n(x) \cos n\pi - J_{n+1}(x) \sin n\pi}{\sin n\pi}$, then $\lim_{x \to 0} Y_n(x)$ is linearly related to $J_n$.</p>
-  <p>$Y_n$ is not convergent at 0. $\rightarrow$ Second kind Bessel function.</p>
-  <p>For real n, the Bessel equation's general solution is $y = A J_n(x) + B Y_n(x)$. The original solution is $R(r) = A J_n(\sqrt{\lambda} r) + B Y_n(\sqrt{\lambda} r)$. Since $R(0) < \infty$, $R(r) = A J_n(\sqrt{\lambda} r)$. Thus, $U(r, \theta) = \sum_{m=0}^{\infty} \sum_{n=1}^{\infty} J_n(\frac{\mu_m}{r_0} r) (A_{mn} \cos n\theta + B_{mn} \sin n\theta)$.</p>
-  <p>Remark: $J_n(x)$ has infinitely many simple real zeros. $J_n(x)$ and $J_{n+1}(x)$ have zeros distributed symmetrically. The zeros of $J_n(x)$ approach the zeros of $J_{n+1}(x)$ as $n \to \infty$. As $n \to \infty$, $J_n(x)$ approaches a periodic function with period 2π.</p>
-  $$
-  $\{J_n(\frac{\mu_m}{R} r)\}$ is orthogonal. $\int_{0}^{R} r J_n(\frac{\mu_m}{R} r) J_n(\frac{\mu_k}{R} r) dr = 0$ when $k \neq m$. $\int_{0}^{R} r J_n^2(\frac{\mu_m}{R} r) dr = \frac{R^2}{2} [J_n'(\mu_m)]^2$.
-  $$
+  <p>For non-integer $\nu$, $J_\nu$ and $J_{-\nu}$ behave differently at $x = 0$ (one like $x^{\nu}$, the other like $x^{-\nu}$), so they are linearly independent and the general solution is $y(x) = A J_\nu(x) + B J_{-\nu}(x)$.</p>
 
-  <p>The first kind Bessel function $J_n(x)$ has the following properties:
-  $$
-  J_n(x) = \sum_{m=0}^{\infty} \frac{(-1)^m}{m! \Gamma(m+1+n)} \left(\frac{x}{2}\right)^{2m+n} n \in \mathbb{R}  x J_n' + n J_n = x J_{n-1} \Rightarrow \frac{d}{dx} [x^n J_n(x)] = x^n J_{n-1}(x) \Rightarrow J_{n+1}(x) + J_{n-1}(x) = \frac{2}{x} n J_n(x)  J_{n+1}(x) = (-1)^n \sqrt{\frac{2}{\pi x}} \sum_{m=0}^{\infty} \frac{(-1)^m}{(2m)!} x^{2m+1}  J_{n-\frac{1}{2}}(x) = \sqrt{\frac{2}{\pi x}} \sum_{m=0}^{\infty} \frac{(-1)^m}{(2m)!} x^{2m} = \sqrt{\frac{2}{\pi x}} \cos x.  J_{n+\frac{1}{2}}(x) = \sqrt{\frac{2}{\pi x}} x^{n+\frac{1}{2}} \left(\frac{1}{x} \frac{d}{dx}\right)^n \left(\frac{\sin x}{x}\right).  J_{n+\frac{1}{2}}(x) = (-1)^n \sqrt{\frac{2}{\pi}} x^{n+\frac{1}{2}} \left(\frac{1}{x} \frac{d}{dx}\right)^n \left(\frac{\cos x}{x}\right).
-  $$
+  <p>For integer $\nu = n$, $\Gamma$ has poles at the non-positive integers, so $\dfrac{1}{\Gamma(m+1-n)} = 0$ for $m < n$. The first $n$ terms of $J_{-n}$ drop out and</p>
+  $$ J_{-n}(x) = (-1)^n J_n(x) $$
+  <p>so $J_n$ and $J_{-n}$ are linearly <em>dependent</em> and a second solution is needed. Define the Weber (Neumann) function</p>
+  $$ Y_\nu(x) = \frac{J_\nu(x) \cos \nu\pi - J_{-\nu}(x)}{\sin \nu\pi}, \qquad Y_n(x) = \lim_{\nu \to n} Y_\nu(x) $$
+  <p>which solves the equation for every $\nu$ and is independent of $J_\nu$ at integer order.</p>
+  <p>$Y_n$ diverges as $x \to 0$. $\rightarrow$ Bessel function of the second kind.</p>
+  <p>For real $\nu$ the general solution is $y = A J_\nu(x) + B Y_\nu(x)$, so the radial solution is $R(r) = A J_n(\sqrt{\lambda}\, r) + B Y_n(\sqrt{\lambda}\, r)$. Since $R(0) < \infty$, $B = 0$ and $R(r) = A J_n(\sqrt{\lambda}\, r)$. Thus $U(r, \theta) = \sum_{m=1}^{\infty} \sum_{n=0}^{\infty} J_n\!\left(\frac{\mu_m}{r_0} r\right) (A_{mn} \cos n\theta + B_{mn} \sin n\theta)$.</p>
+  <p>Remark: $J_n(x)$ has infinitely many simple positive zeros, and the zeros of $J_n$ and $J_{n+1}$ interlace &mdash; exactly one zero of $J_{n+1}$ lies between consecutive zeros of $J_n$. For large $x$, $J_n(x) \sim \sqrt{\frac{2}{\pi x}} \cos\!\left(x - \frac{n\pi}{2} - \frac{\pi}{4}\right)$, so consecutive zeros approach a spacing of $\pi$.</p>
+
+  <p>With $\mu_m$ the $m$-th positive zero of $J_n$, the family $\left\{J_n\!\left(\frac{\mu_m}{R} r\right)\right\}$ is orthogonal with weight $r$ on $[0, R]$:</p>
+  $$ \int_{0}^{R} r J_n\!\left(\frac{\mu_m}{R} r\right) J_n\!\left(\frac{\mu_k}{R} r\right) dr = 0 \;\; (k \neq m), \qquad \int_{0}^{R} r J_n^2\!\left(\frac{\mu_m}{R} r\right) dr = \frac{R^2}{2} \left[J_n'(\mu_m)\right]^2 = \frac{R^2}{2} \left[J_{n+1}(\mu_m)\right]^2 $$
+
+  <p>Properties of the first-kind Bessel function:</p>
+  $$ x J_\nu'(x) + \nu J_\nu(x) = x J_{\nu-1}(x) \implies \frac{d}{dx}\left[x^\nu J_\nu(x)\right] = x^\nu J_{\nu-1}(x) $$
+  $$ x J_\nu'(x) - \nu J_\nu(x) = -x J_{\nu+1}(x) \implies \frac{d}{dx}\left[x^{-\nu} J_\nu(x)\right] = -x^{-\nu} J_{\nu+1}(x) $$
+  $$ J_{\nu-1}(x) + J_{\nu+1}(x) = \frac{2\nu}{x} J_\nu(x) $$
+  <p>Half-integer orders reduce to elementary functions:</p>
+  $$ J_{\frac{1}{2}}(x) = \sqrt{\frac{2}{\pi x}} \sin x, \qquad J_{-\frac{1}{2}}(x) = \sqrt{\frac{2}{\pi x}} \cos x $$
+  $$ J_{n+\frac{1}{2}}(x) = (-1)^n \sqrt{\frac{2}{\pi}}\, x^{n+\frac{1}{2}} \left(\frac{1}{x}\frac{d}{dx}\right)^{n} \left(\frac{\sin x}{x}\right) $$
+  $$ J_{-\left(n+\frac{1}{2}\right)}(x) = \sqrt{\frac{2}{\pi}}\, x^{n+\frac{1}{2}} \left(\frac{1}{x}\frac{d}{dx}\right)^{n} \left(\frac{\cos x}{x}\right) $$
 
 
   
@@ -898,11 +923,11 @@
   y'' + \frac{1}{x} y' - (1 + \frac{n^2}{x^2}) y = 0
   $$
 
-  $$
-  Let \( x = -it \), then \( \frac{dx}{dt} = -i \), \( \frac{dy}{dx} = -\frac{1}{i} \frac{dy}{dt} \), and \( \frac{d^2y}{dx^2} = -\frac{d^2y}{dt^2} \).
-  $$
+  
+  <p>Let $x = -it$, then $\frac{dx}{dt} = -i$, $\frac{dy}{dx} = -\frac{1}{i} \frac{dy}{dt}$, and $\frac{d^2y}{dx^2} = -\frac{d^2y}{dt^2}$.</p>
 
-  <p>Thus, the original equation transforms to:
+
+  <p>Thus, the original equation transforms to:</p>
   $$
   \frac{d^2y}{dt^2} + \frac{1}{t} \frac{dy}{dt} + (1 - \frac{n^2}{t^2}) y = 0
   $$
@@ -935,18 +960,18 @@
   W(x, t) = e^{\frac{x}{2} \left( t - \frac{1}{t} \right)} = \sum_{n=0}^{\infty} J_n(x) t^n
   $$
 
-  $$
-  Given \( e^{\frac{x}{2} t} = \sum_{n=0}^{\infty} \frac{1}{n!} \left( \frac{xt}{2} \right)^n \), and \( e^{-\frac{x}{2} t} = \sum_{n=0}^{\infty} \frac{1}{n!} \left( -\frac{xt}{2} \right)^n \).
-  $$
+  
+  <p>Given $e^{\frac{x}{2} t} = \sum_{n=0}^{\infty} \frac{1}{n!} \left( \frac{xt}{2} \right)^n$, and $e^{-\frac{x}{2} t} = \sum_{n=0}^{\infty} \frac{1}{n!} \left( -\frac{xt}{2} \right)^n$.</p>
 
-  <p>The coefficients of \( t^n \) are:
+
+  <p>The coefficients of \( t^n \) are:</p>
   $$
   \sum_{n=0}^{\infty} \frac{(-1)^n}{n!} \left( \frac{x}{2} \right)^{n+1} - \frac{1}{n! (n+1)} + \frac{1}{2n (n+2)} - \frac{1}{3! (n+3)} + \cdots
   $$
 
-  $$
-  In integral form, let \( t = e^{ix} \), then:
-  $$
+  
+  <p>In integral form, let $t = e^{ix}$, then:</p>
+
 
   $$
   e^{ix} = \sum_{n=0}^{\infty} \frac{1}{n!} \left( \frac{xt}{2} \right)^n
@@ -991,9 +1016,9 @@
   x^2 f'' + a x f' + (b + c x^2) f = 0 \quad (c \neq 0)
   $$
 
-  $$
-  Let \( x = kt^\alpha \), \( u(t) = t^{-\beta} f(kt^\alpha) \)
-  $$
+  
+  <p>Let $x = kt^\alpha$, $u(t) = t^{-\beta} f(kt^\alpha)$</p>
+
 
   <p>Then:
   $$
@@ -1015,7 +1040,7 @@
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 14</div>
   
   
-  <p>The document starts with a complex differential equation involving derivatives of a function u with respect to time t. The equation is:
+  <p>The equation is:
   $$
   \frac{d^2f}{dt^2} = \frac{d}{dt}\left(\frac{df}{dt}\right) = \sum_{n=1}^{\infty} \left[\frac{\beta(\beta-\alpha)}{2^n k^2} t^{\beta-2n} u + \frac{\beta-\alpha}{2^n k^2} t^{\beta-\alpha} \frac{du}{dt} + \frac{\beta-\alpha+1}{2^n k^2} t^{\beta-\alpha+1} \frac{d^2u}{dt^2}\right]
   $$
@@ -1059,21 +1084,21 @@
 
   with boundary conditions:</p>
   <ul>
-  $$
+  
   <li>u(1, \theta, \phi) = f(\theta, \phi)</li>
-  $$
 
-  $$
+
+  
   <li>\frac{\partial u}{\partial r}(r, 0, \phi) = 0</li>
-  $$
 
-  $$
+
+  
   <li>u(r, 0, 0) = u(r, 0, 2\pi)</li>
-  $$
 
-  $$
+
+  
   <li>u_\phi(r, 0, 0) = u_\phi(r, 0, 2\pi)</li>
-  $$
+
 
   </ul>
   <p>The solution is expressed as:
@@ -1153,14 +1178,15 @@
   $$
 
   <p>The series is either an even or odd function depending on the initial conditions. If $a_1 = 0$ and $a_0 \neq 0$, the series is even. If $a_1 \neq 0$ and $a_0 = 0$, the series is odd. The series is linearly independent.</p>
-  <p>For $n$ not an integer, $f_1$ and $f_2$ are linearly independent. For $n = 1$, the series is divergent. For $n = 0$, the series is convergent. For $n = -1$, the series is divergent. For $n = -2$, the series is convergent. For $n = -3$, the series is divergent. For $n = -4$, the series is convergent. For $n = -5$, the series is divergent. For $n = -6$, the series is convergent. For $n = -7$, the series is divergent. For $n = -8$, the series is convergent. For $n = -9$, the series is divergent. For $n = -10$, the series is convergent. For $n = -11$, the series is divergent. For $n = -12$, the series is convergent. For $n = -13$, the series is divergent. For $n = -14$, the series is convergent. For $n = -15$, the series is divergent. For $n = -16$, the series is convergent. For $n = -17$, the series is divergent. For $n = -18$, the series is convergent. For $n = -19$, the series is divergent. For $n = -20$, the series is convergent. For $n = -21$, the series is divergent. For $n = -22$, the series is convergent. For $n = -23$, the series is divergent. For $n = -24$, the series is convergent. For $n = -25$, the series is divergent. For $n = -26$, the series is convergent. For $n = -27$, the series is divergent. For $n = -28$, the series is convergent. For $n = -29$, the series is divergent. For $n = -30$, the series is convergent. For $n = -31$, the series is divergent. For $n = -32$, the series is convergent. For $n = -33$, the series is divergent. For $n = -34$, the series is convergent. For $n = -35$, the series is divergent. For $n = -36$, the series is convergent. For $n = -37$, the series is divergent. For $n = -38$, the series is convergent. For $n = -39$, the series is divergent. For $n = -40$, the series is convergent. For $n = -41$, the series is divergent. For $n = -42$, the series is convergent. For $n = -43$, the series is divergent. For $n = -44$, the series is convergent. For $n = -45$, the series is divergent. For $n = -46$, the series is convergent. For $n = -47$, the series is divergent. For $n = -48$, the series is convergent. For $n = -49$, the series is divergent. For $n = -50$, the series is convergent. For $n = -51$, the series is divergent. For $n = -52$, the series is convergent. For $n = -53$, the series is divergent. For $n = -54$, the series is convergent. For $n = -55$, the series is divergent. For $n = -56$, the series is convergent. For $n = -57$, the series is divergent. For $n = -58$, the series is convergent. For $n = -59$, the series is divergent. For $n = -60$, the series is convergent. For $n = -61$, the series is divergent. For $n = -62$, the series is convergent. For $n = -63$, the series is divergent. For $n = -64$, the series is convergent. For $n = -65$, the series is divergent. For $n = -66$, the series is convergent. For $n = -67$, the series is divergent. For $n = -68$, the series is convergent. For $n = -69$, the series is divergent. For $n = -70$, the series is convergent. For $n = -71$, the series is divergent. For $n = -72$, the series is convergent. For $n = -73$, the series is divergent. For $n = -74$, the series is convergent. For $n = -75$, the series is divergent. For $n = -76$, the series is convergent. For $n = -77$, the series is divergent. For $n = -78$, the series is convergent. For $n = -79$, the series is divergent. For $n = -80$, the series is convergent. For $n = -81$, the series is divergent. For $n = -82$, the series is convergent. For $n = -83$, the series is divergent. For $n = -84$, the series is convergent. For $n = -85$, the series is divergent. For $n = -86$, the series is convergent. For $n = -87$, the series is divergent. For $n = -88$, the series is convergent. For $n = -89$, the series is divergent. For $n = -90$, the series is convergent. For $n = -91$, the series is divergent. For $n = -92$, the series is convergent. For $n = -93$, the series is divergent. For $n = -94$, the series is convergent. For $n = -95$, the series is divergent. For $n = -96$, the series is convergent. For $n = -97$, the series is divergent. For $n = -98$, the series is convergent. For $n = -99$, the series is divergent. For $n = -100$, the series is convergent. For $n = -101$, the series is divergent. For $n = -102$, the series is convergent. For $n = -103$, the series is divergent. For $n = -104$, the series is convergent. For $n = -105$, the series is divergent. For $n = -1</p>
+  <p>For $n$ not an integer, $f_1$ and $f_2$ are linearly independent, and the ratio test on the recurrence gives both series a radius of convergence of $1$: they converge for $|x| < 1$ and diverge at $x = \pm 1$.</p>
+  <p>When $n$ is a non-negative integer the numerator $(k-n)$ vanishes at $k = n$, so the recurrence terminates one of the two series: the even series for even $n$, the odd series for odd $n$. That series becomes a polynomial of degree $n$, while the other remains infinite and still diverges at $x = \pm 1$.</p>
+  <p>Requiring the solution to stay bounded at $x = \pm 1$ therefore forces $n$ to be a non-negative integer and keeps only the terminating series. Normalising it by $P_n(1) = 1$ gives the Legendre polynomial $P_n(x)$. Negative integers give nothing new, since $n$ and $-(n+1)$ produce the same $\mu = n(n+1)$.</p>
 
   </div>
   <hr style="margin: 40px 0;" />
 
   <div class="page" id="math-physics-page-16">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 16</div>
-  <p>The document appears to be a detailed mathematical derivation involving Legendre polynomials and their properties. Here's a summary of the content:</p>
   
   <p>Given a function \( f(x) = A P_n(x) + B Q_n(x) \), where \( P_n(x) \) and \( Q_n(x) \) are Legendre polynomials, we can express \( f(x) \) as a series of Legendre polynomials. The coefficients \( A_n \) are determined by the boundary condition \( R_n(0) = f(0) \), where \( R_n(x) = A_n P_n(x) \).</p>
   <p>The orthogonality and completeness of Legendre polynomials are discussed. The orthogonality condition is given by:
@@ -1168,27 +1194,27 @@
   \int_{-1}^{1} P_n(x) P_m(x) \, dx = \begin{cases} 0 & n \neq m \\ \frac{2}{2n+1} & n = m \end{cases}
   $$
 
-  The coefficients \( A_n \) are calculated as:
+  The expansion $f(x) = \sum_n A_n P_n(x)$ then has coefficients
   $$
-  A_n = \frac{1}{2n+1} \int_{-1}^{1} f(x) P_n(x) \, dx
+  A_n = \frac{2n+1}{2} \int_{-1}^{1} f(x) P_n(x) \, dx
   $$
 
   Legendre polynomials have the following properties:</p>
-  $$
-  1. \( P_n(x) = \sum_{m=0}^{n} \binom{n}{m}^2 \frac{(2n-2m)!}{2^m m! (n-m)! (n-2m)!} x^{n-2m} \)
-  $$
+  
+  <p>1. $P_n(x) = \dfrac{1}{2^n} \sum_{m=0}^{\lfloor n/2 \rfloor} \dfrac{(-1)^m (2n-2m)!}{m!\,(n-m)!\,(n-2m)!} x^{n-2m}$</p>
 
-  $$
-  2. \( P_n(1) = 1 \), \( P_n(-1) = (-1)^n \)
-  $$
 
-  $$
-  3. \( |P_n(x)| \leq 1 \) for \( |x| \leq 1 \)
-  $$
-  4. \( P_n(x) \) has \( n \) distinct roots in the interval \( (-1, 1) \)
-  $$
-  5. \( (n+1) P_{n+1}(x) + n P_n(x) = (2n+1) x P_n(x) \)
-  $$
+  
+  <p>2. $P_n(1) = 1$, $P_n(-1) = (-1)^n$</p>
+
+
+  
+  <p>3. $|P_n(x)| \leq 1$ for $|x| \leq 1$</p>
+
+  <p>4. $P_n(x)$ has $n$ distinct roots in the interval $(-1, 1)$</p>
+  
+  <p>5. $(n+1) P_{n+1}(x) + n P_{n-1}(x) = (2n+1)\, x\, P_n(x)$ &nbsp;(Bonnet's recursion)</p>
+
 
   <p>The Gamma function is defined as:
   $$
@@ -1229,7 +1255,19 @@
 
   <div class="page" id="math-physics-page-17">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 17</div>
-  <p>The note discusses the properties of Legendre polynomials, specifically focusing on their derivatives and integrals. It starts by defining the Legendre polynomials, \(P_n(x)\), and their derivatives. The note then proceeds to derive the integral of the square of the Legendre polynomial of the first kind, \(P_n(x)\), over the interval \([-1, 1]\), showing that it equals \(\frac{2}{2n+1}\). It also discusses the integral of the product of two Legendre polynomials, \(P_m(x)\) and \(P_n(x)\), over the same interval, showing that it is zero when \(m \neq n\). The note concludes with a detailed derivation of the integral of the product of a Legendre polynomial of the first kind and a power of \(x\), \(x^m\), over the interval \([-1, 1]\), showing that it is zero when \(m < n\) and a specific expression when \(m \geq n\).</p>
+  <p><strong>Integrals of Legendre polynomials.</strong> Start from Rodrigues' formula</p>
+  $$ P_n(x) = \frac{1}{2^n n!} \frac{d^n}{dx^n} \left(x^2 - 1\right)^n $$
+  <p>Integrating $\int_{-1}^{1} x^m P_n(x)\, dx$ by parts $n$ times, every boundary term vanishes because $(x^2-1)^n$ has an $n$-fold zero at $x = \pm 1$:</p>
+  $$ \int_{-1}^{1} x^m P_n(x)\, dx = \frac{(-1)^n}{2^n n!} \int_{-1}^{1} \frac{d^n x^m}{dx^n} \left(x^2-1\right)^n dx = \frac{1}{2^n n!} \cdot \frac{m!}{(m-n)!} \int_{-1}^{1} x^{m-n} \left(1-x^2\right)^n dx $$
+  <p>Hence:</p>
+  <ul>
+    <li>$\displaystyle \int_{-1}^{1} x^m P_n(x)\, dx = 0$ for $m < n$ (the $n$-th derivative of $x^m$ vanishes), and also whenever $m - n$ is odd, by parity.</li>
+    <li>For $m \ge n$ with $m - n$ even, the remaining integral is a Beta function and</li>
+  </ul>
+  $$ \int_{-1}^{1} x^m P_n(x)\, dx = \frac{m!\; \Gamma\!\left(\frac{m-n+1}{2}\right)}{2^n\, (m-n)!\; \Gamma\!\left(\frac{m+n+3}{2}\right)} $$
+  <p>Since $P_m$ is a polynomial of degree $m$, the first result gives <strong>orthogonality</strong>: $\int_{-1}^{1} P_m(x) P_n(x)\, dx = 0$ for $m \neq n$.</p>
+  <p>For the <strong>norm</strong>, integrating by parts $n$ times again and using $\frac{d^{2n}}{dx^{2n}}(x^2-1)^n = (2n)!$:</p>
+  $$ \int_{-1}^{1} P_n^2(x)\, dx = \frac{(2n)!}{2^{2n} (n!)^2} \int_{-1}^{1} \left(1-x^2\right)^n dx = \frac{(2n)!}{2^{2n}(n!)^2} \cdot \frac{2^{2n+1}(n!)^2}{(2n+1)!} = \frac{2}{2n+1} $$
 
   </div>
   <hr style="margin: 40px 0;" />
@@ -1237,308 +1275,123 @@
   <div class="page" id="math-physics-page-18">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 18</div>
   <h3>Green's Function Method</h3>
-  <p>1. **Dirac Delta Function**</p>
-  <p>1) Using a sequence of delta functions to approximate the delta function in the integral sense.</p>
-  $$
-  \begin{cases}
-  \text{Rectangular pulse:} & \delta_n(x) = \begin{cases}
-  0 & x < -\frac{1}{2n} \\
-  1 & -\frac{1}{2n} \leq x \leq \frac{1}{2n} \\
-  0 & x > \frac{1}{2n}
-  \end{cases} \quad \int_{-\infty}^{\infty} \delta(x) dx = 1. \\
-  $$
 
-  $$
-  \text{Gaussian pulse:} & \frac{n}{\sqrt{\pi}} e^{-n^2 x^2} = \delta_n. \\
-  $$
+  <p><strong>1. Dirac Delta Function</strong></p>
 
-  <p>\text{Sampling pulse:} & \ldots</p>
-  <p>\end{cases}</p>
-  $$
-  2) \begin{cases}
-  
-  \int_{-\infty}^{+\infty} f'(x) H(x) dx = -\int_{-\infty}^{+\infty} f(x) \delta(x) dx = -f(0) & \forall f \in C_0^{\infty}(\mathbb{R}) \Rightarrow \text{defined} H(x) = \delta(x) \\
-  
-  \int_{-\infty}^{+\infty} f''(x) G(x) dx = \int_{-\infty}^{+\infty} f(x) \delta(x) dx = f(0) & \forall f \in C_0^{\infty}(\mathbb{R}) \Rightarrow \text{defined} G(x) = \delta(x) \\
-  
-  \int_{-\infty}^{+\infty} f(x) \delta'(x) dx = -\int_{-\infty}^{+\infty} f'(x) \delta(x) dx = -f'(0) & \forall f \in C^1(\mathbb{R}) \Rightarrow \text{defined} \delta'(x). \\
-  
-  \int_{-\infty}^{+\infty} f(x) \delta''(x) dx = \int_{-\infty}^{+\infty} f''(x) \delta(x) dx = f''(0) & \forall f \in C^2(\mathbb{R}) \Rightarrow \text{defined} \delta''(x).
-  
-  \end{cases}
-  $$
+  <p>1) Approximating $\delta$ in the integral sense by a sequence $\delta_n$, each with $\int_{-\infty}^{\infty}\delta_n(x)\,dx = 1$:</p>
+  $$ \text{Rectangular pulse:} \quad \delta_n(x) = \begin{cases} n & |x| \le \frac{1}{2n} \\[2pt] 0 & |x| > \frac{1}{2n} \end{cases} $$
+  $$ \text{Gaussian pulse:} \quad \delta_n(x) = \frac{n}{\sqrt{\pi}} e^{-n^2 x^2} $$
+  $$ \text{Sampling pulse:} \quad \delta_n(x) = \frac{\sin nx}{\pi x} $$
+  <p>In each case $\displaystyle\lim_{n\to\infty}\int_{-\infty}^{\infty} \delta_n(x) f(x)\, dx = f(0)$ for every test function $f$.</p>
 
-  <p>3) F[\delta(x)] = \int_{-\infty}^{+\infty} e^{-i\omega x} \delta(x) dx = 1. \quad \text{ Fourier transform}\mathcal{L}[\delta(x)] = \int_{0}^{+\infty} e^{-px} \delta(x) dx = 1. \quad \text{ Laplace transform}
-  $$
-  4) \delta(x-s) = \frac{a_0}{2} + \sum_{n=1}^{\infty} a_n \cos \frac{n\pi x}{2} + b_n \sin \frac{n\pi x}{2} \quad x, s \in (-1, 1) \quad \text{ Fourier series}a_n = \frac{1}{2} \int_{-1}^{1} \delta(x-s) \cos \frac{n\pi x}{2} dx = \frac{1}{2} \cos \frac{n\pi s}{2} \quad n = 0, 1, 2, \ldotsb_n = \frac{1}{2} \int_{-1}^{1} \delta(x-s) \sin \frac{n\pi x}{2} dx = \frac{1}{2} \sin \frac{n\pi s}{2} \quad n = 1, 2, \ldots
-  $$
+  <p>2) Definitions in the weak (distributional) sense:</p>
+  $$ \int_{-\infty}^{+\infty} f'(x) H(x)\, dx = -\int_{-\infty}^{+\infty} f(x) \delta(x)\, dx = -f(0) \quad \forall f \in C_0^{\infty}(\mathbb{R}) \;\Rightarrow\; H'(x) = \delta(x) $$
+  $$ \int_{-\infty}^{+\infty} f(x) \delta'(x)\, dx = -\int_{-\infty}^{+\infty} f'(x) \delta(x)\, dx = -f'(0) \quad \forall f \in C^1(\mathbb{R}) \;\Rightarrow\; \text{defines } \delta'(x) $$
+  $$ \int_{-\infty}^{+\infty} f(x) \delta''(x)\, dx = \int_{-\infty}^{+\infty} f''(x) \delta(x)\, dx = f''(0) \quad \forall f \in C^2(\mathbb{R}) \;\Rightarrow\; \text{defines } \delta''(x) $$
 
-  5) **High-order delta function**: \delta(x-s) = \delta(x-s_1) \delta(x-s_2) \ldots \delta(x-s_n).</p>
-  <p>2. **One-Dimensional Boundary Value Problem (Poisson's Equation)**</p>
-  $$
-  \begin{cases}
-  u'' = f(x) & f \in C_0^{\infty}([0, 1]) \\
-  u(0) = u(1) = 0.
-  \end{cases}
-  $$
+  <p>3) Transforms:</p>
+  $$ \mathcal{F}[\delta(x)] = \int_{-\infty}^{+\infty} e^{-i\omega x} \delta(x)\, dx = 1, \qquad \mathcal{L}[\delta(x)] = \int_{0}^{+\infty} e^{-px} \delta(x)\, dx = 1 $$
 
-  $$
-  The solution is u(x) = \int_0^1 f(s) G(x; s) ds, where G(x; s) = \begin{cases}
-  
-  \frac{x}{s} & 0 \leq x < s \\
-  
-  1 & s \leq x < 1.
-  \end{cases}f(s) = \int_0^1 f(x) \delta(x-s) dx: f(s) \text{ is the source density.}G''(x; s) = \delta(x-s). \quad \text{ Green's function.}
-  $$
+  <p>4) Fourier series of $\delta(x-s)$ on $(-1, 1)$, for $x, s \in (-1,1)$:</p>
+  $$ \delta(x-s) = \frac{a_0}{2} + \sum_{n=1}^{\infty} \left( a_n \cos \frac{n\pi x}{2} + b_n \sin \frac{n\pi x}{2} \right) $$
+  $$ a_n = \int_{-1}^{1} \delta(x-s) \cos \frac{n\pi x}{2}\, dx = \cos \frac{n\pi s}{2} \;\; (n = 0, 1, 2, \ldots), \qquad b_n = \int_{-1}^{1} \delta(x-s) \sin \frac{n\pi x}{2}\, dx = \sin \frac{n\pi s}{2} \;\; (n = 1, 2, \ldots) $$
 
-  $$
-  Verification: \because G(0; s) = G(1; s) = f(0) = f(1) = 0\int_0^1 f(s) G(x; s) ds = \int_0^1 u'(s) G(x; s) ds = G(x; s) u(s) \Big|_0^1 - \int_0^1 u(s) G'(x; s) ds = -G(x; s) u(0) + \int_0^1 u(s) G'(x; s) ds= \int_0^1 u(s) \delta(x-s) ds = u(x).
-  $$
+  <p>5) <strong>Higher-dimensional delta function:</strong> $\delta(\vec{x}-\vec{s}) = \delta(x_1-s_1)\,\delta(x_2-s_2)\cdots\delta(x_n-s_n)$.</p>
 
-
+  <p><strong>2. One-Dimensional Boundary Value Problem (Poisson's Equation)</strong></p>
+  $$ \begin{cases} u''(x) = f(x), & f \in C_0^{\infty}([0, 1]) \\ u(0) = u(1) = 0 \end{cases} $$
+  <p>The solution is $\displaystyle u(x) = \int_0^1 G(x; s) f(s)\, ds$, where the Green's function solves $\dfrac{\partial^2 G}{\partial x^2}(x;s) = \delta(x-s)$ with $G(0;s) = G(1;s) = 0$:</p>
+  $$ G(x; s) = \begin{cases} x(s-1) & 0 \le x \le s \\ s(x-1) & s \le x \le 1 \end{cases} $$
+  <p>$G$ is continuous at $x = s$ and its slope jumps by $1$ there, which is what $\delta(x-s)$ requires. Here $\displaystyle f(s) = \int_0^1 f(x)\delta(x-s)\, dx$ is the source density and $G(x;s)$ is the field of a unit point source at $s$.</p>
+  <p><strong>Verification:</strong> since $G(0;s) = G(1;s) = 0$ and $u(0) = u(1) = 0$, integrating by parts twice gives</p>
+  $$ \int_0^1 G(x;s) f(s)\, ds = \int_0^1 G(x;s)\, u''(s)\, ds = \int_0^1 u(s)\, \frac{\partial^2 G}{\partial s^2}(x;s)\, ds = \int_0^1 u(s)\, \delta(x-s)\, ds = u(x) $$
   </div>
   <hr style="margin: 40px 0;" />
 
   <div class="page" id="math-physics-page-19">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 19</div>
-  <p>3. Poisson's Equation in Higher Dimensions</p>
-  $$
-  \nabla^2 u(\vec{x};\vec{s}) = f(\vec{x})f \in C^{\infty}(R^n)\vec{x},\vec{s} \in R^n
-  $$
+  <p><strong>3. Poisson's Equation in Higher Dimensions</strong></p>
+  $$ \nabla^2 u(\vec{x}) = f(\vec{x}), \qquad f \in C^{\infty}(\mathbb{R}^n), \quad \vec{x} \in \mathbb{R}^n $$
+  <p>The solution is</p>
+  $$ u(\vec{x}) = \int_{\mathbb{R}^n} G(\vec{x};\vec{s})\, f(\vec{s})\, d\vec{s} $$
+  <p>where $G(\vec{x};\vec{s})$ is the Green's function. Writing $\displaystyle f(\vec{s}) = \int_{\mathbb{R}^n} f(\vec{x}) \delta(\vec{x}-\vec{s})\, d\vec{x}$ presents the source as a superposition of point sources, and</p>
+  $$ \nabla^2 G(\vec{x};\vec{s}) = \delta(\vec{x}-\vec{s}) $$
+  <p>says that $G(\vec{x};\vec{s})$ is the field produced by a unit point source at $\vec{s}$.</p>
 
-  The solution is given by:
-  $$
-  u(\vec{x}) = \int_{R^n} f(\vec{s}) G(\vec{x};\vec{s}) d\vec{s}
-  $$
+  <p><strong>Proof 1.</strong> Applying $\nabla^2$ under the integral sign,</p>
+  $$ \nabla^2 \! \left( \int_{\mathbb{R}^n} G(\vec{x};\vec{s}) f(\vec{s})\, d\vec{s} \right) = \int_{\mathbb{R}^n} f(\vec{s})\, \nabla^2 G(\vec{x};\vec{s})\, d\vec{s} = \int_{\mathbb{R}^n} f(\vec{s})\, \delta(\vec{x}-\vec{s})\, d\vec{s} = f(\vec{x}) $$
 
-  where $G(\vec{x};\vec{s})$ is the Green's function.
-  $$
-  f(\vec{s}) = \int_{\mathbb{R}^n} f(\vec{x}) \delta(\vec{x}-\vec{s}) d\vec{x}
-  $$
+  <p><strong>Proof 2 (flux argument).</strong> Integrating $\nabla^2 G = \delta$ over a ball $B_r$ centred on $\vec{s}$ and using the divergence theorem,</p>
+  $$ \int_{B_r} \nabla^2 G \, dV = \oint_{\partial B_r} \frac{\partial G}{\partial r}\, dS = 1 $$
+  <p>By symmetry $\partial G/\partial r$ is constant on $\partial B_r$, whose area is $\omega_n r^{n-1}$ with $\omega_n$ the area of the unit sphere in $\mathbb{R}^n$. Hence</p>
+  $$ \omega_n r^{n-1} \frac{\partial G}{\partial r} = 1 \implies \frac{\partial G}{\partial r} = \frac{1}{\omega_n r^{n-1}} $$
+  <p>Integrating in $r$:</p>
+  $$ G(\vec{x};\vec{s}) = \begin{cases} \dfrac{1}{2\pi} \ln |\vec{x}-\vec{s}| & n = 2 \\[6pt] \dfrac{1}{(2-n)\omega_n} \dfrac{1}{|\vec{x}-\vec{s}|^{\,n-2}} & n \ge 3 \end{cases} $$
+  <p>For $n = 3$, $\omega_3 = 4\pi$ and this is the familiar $G = -\dfrac{1}{4\pi |\vec{x}-\vec{s}|}$.</p>
 
-  : (delta) point source superposition: field source
-  $$
-  \nabla^2 G(\vec{x};\vec{s}) = \delta(\vec{x}-\vec{s})
-  $$
-
-  : $G(\vec{x};\vec{s})$ is the field produced by the source</p>
-  <p>Proof 1:
-  $$
-  \int_{R^n} f(\vec{s}) G(\vec{x};\vec{s}) d\vec{s} = \int_{R^n} \nabla^2 u \cdot G(\vec{x};\vec{s}) d\vec{s} = ... = \int_{R^n} u(\vec{s}) \nabla^2 G(\vec{x};\vec{s}) d\vec{s}= \int_{R^n} u(\vec{s}) \delta(\vec{x}-\vec{s}) d\vec{s} = u(\vec{x})\nabla^2 (\int_{R^n} f(\vec{s}) G(\vec{x};\vec{s}) d\vec{s}) = \int_{R^n} f(\vec{s}) \nabla^2 G(\vec{x};\vec{s}) d\vec{s} = \int_{R^n} f(\vec{s}) \delta(\vec{x}-\vec{s}) d\vec{s} = f(\vec{x})
-  $$
-
-  Proof 2.1:
-  $$
-  \because \nabla^2 G(\vec{x};\vec{s}) = \delta(\vec{x}-\vec{s})\therefore \int_{\partial B_r} \nabla^2 G(\vec{x};\vec{s}) dS_n = \int_{\partial B_r} \delta(\vec{x}-\vec{s}) dS_n = 1\therefore \int_{\partial B_r} \nabla G(\vec{x};\vec{s}) \cdot dS_n = \int_{\partial B_r} \frac{\partial G(\vec{x};\vec{s})}{\partial r} dS_n = \int_{\partial B_r} \frac{\partial G}{\partial r} r^{n-1} d\omega_n\therefore \omega_n r^{n-1} \frac{\partial G}{\partial r} = 1, \frac{\partial G}{\partial r} = \frac{1}{\omega_n r^{n-1}}
-  $$
-
-  Solving gives:
-  $$
-  G(\vec{x};\vec{s}) = \begin{cases} \frac{1}{2\pi} \ln |\vec{x}-\vec{s}| & n=2 \\ \frac{1}{(2-n)w_n} \frac{1}{|\vec{x}-\vec{s}|^{n-2}} & n \geq 3 \end{cases}
-  $$
-
-  Proof 2.2:</p>
-  <p>Given $\vec{x} = (x_1, x_2, \ldots, x_n)$, $r = \sqrt{x_1^2 + x_2^2 + \ldots + x_n^2}$. Then:
-  $$ \frac{\partial G}{\partial x_i} = \frac{\partial G}{\partial r} \frac{\partial r}{\partial x_i} = \frac{\partial G}{\partial r} \frac{x_i}{r} $$</p>
-
-  $$
-  \therefore \frac{\partial^2}{\partial x_i^2} G = \frac{\partial}{\partial r} \left( \frac{\partial G}{\partial r} \cdot \frac{x_i}{r} \right) = \left[ \frac{\partial}{\partial r} \left( \frac{\partial G}{\partial r} \right) \cdot \frac{x_i}{r} + \frac{\partial G}{\partial r} \cdot \frac{\partial}{\partial r} \left( \frac{x_i}{r} \right) \right] = \frac{\partial^2 G}{\partial r^2} \cdot \frac{x_i^2}{r^2} + \frac{\partial r}{\partial r} \cdot \frac{x_i}{r^2} = G_{rr} \cdot \frac{x_i^2}{r^2} + \frac{x_i^2}{r^3} \cdot G_r
-  $$
-  $$
-  \therefore \nabla^2 G = G_{rr} \cdot \frac{r^2}{r^2} + G_r \left( \frac{2r^2 - r^2}{r^3} \right) = G_{rr} + \frac{n-1}{r} G_r = \delta(\vec{x}-\vec{s}) = \delta(r)
-  $$
-
-  $$
-  Let $t = \ln r$, then:
-  $$
-
-  $$
-  \frac{1}{r^2} G_{tt} - \frac{1}{r^2} G_t + \frac{n-1}{r^2} G_t = \delta(r)
-  $$
-  $$
-  \therefore G_{tt} + (n-2) G_t = \delta(r) r^2 = \delta(\vec{x}-\vec{s}) e^x
-  $$
-
-  Solving gives:
-  $$
-  G(\vec{x};\vec{s}) = \begin{cases} \frac{1}{2\pi} \ln |\vec{x}-\vec{s}| & n=2 \\ \frac{1}{(2-n)w_n} \frac{1}{|\vec{x}-\vec{s}|^{n-2}} & n \geq 3 \end{cases}
-  $$
-
-  Alternative solution.</p>
-
+  <p><strong>Alternative: radial reduction.</strong> With $r = |\vec{x}-\vec{s}|$ and $G = G(r)$,</p>
+  $$ \nabla^2 G = G_{rr} + \frac{n-1}{r} G_r = \delta(\vec{x}-\vec{s}) $$
+  <p>which away from $r = 0$ is $\left(r^{n-1} G_r\right)_r = 0$, so $r^{n-1}G_r$ is constant &mdash; the same conclusion as the flux argument, with the constant fixed to $1/\omega_n$ by the source strength.</p>
   </div>
   <hr style="margin: 40px 0;" />
 
   <div class="page" id="math-physics-page-20">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 20</div>
-  <p>4. Poisson's First-Kind Boundary Value Problem
-  $$
-  \begin{cases} \nabla^2 u(\vec{x}) = f(\vec{x}), & \vec{x} \in \Omega \subset \mathbb{R}^n \\ u|_{\partial\Omega} = \varphi. \end{cases}
-  $$
+  <p><strong>4. Poisson's First-Kind Boundary Value Problem</strong></p>
+  $$ \begin{cases} \nabla^2 u(\vec{x}) = f(\vec{x}), & \vec{x} \in \Omega \subset \mathbb{R}^n \\ u|_{\partial\Omega} = \varphi \end{cases} $$
+  <p>The solution is</p>
+  $$ u(\vec{x}) = \int_{\Omega} G(\vec{x};\vec{s})\, f(\vec{s})\, d\vec{s} + \oint_{\partial\Omega} \varphi(\vec{s})\, \frac{\partial G}{\partial n}(\vec{x};\vec{s})\, dS $$
+  <p>where the Green's function is symmetric, $G(\vec{x};\vec{s}) = G(\vec{s};\vec{x})$.</p>
 
-  The solution is given by:
-  $$
-  \int_{\Omega} f(\vec{s}) \cdot G(\vec{x};\vec{s}) d\vec{s} + \oint_{\partial\Omega} \varphi \frac{\partial G}{\partial n} d\vec{s},
-  $$
+  <p><strong>Proof.</strong> Let $\Omega \subset \mathbb{R}^n$ be a bounded open set with smooth boundary. For $u, v \in C^2(\Omega) \cap C^1(\overline{\Omega})$, the divergence theorem applied to $v\nabla u$ gives</p>
+  $$ \oint_{\partial\Omega} v \frac{\partial u}{\partial n}\, dS = \int_{\Omega} \nabla v \cdot \nabla u \, dV + \int_{\Omega} v \nabla^2 u \, dV $$
+  <p>Subtracting the same identity with $u$ and $v$ exchanged gives Green's second identity:</p>
+  $$ \int_{\Omega} \left( u \nabla^2 v - v \nabla^2 u \right) dV = \oint_{\partial\Omega} \left( u \frac{\partial v}{\partial n} - v \frac{\partial u}{\partial n} \right) dS $$
+  <p>Now take $v = G(\vec{x};\vec{s})$ with</p>
+  $$ \begin{cases} \nabla^2 G(\vec{x};\vec{s}) = \delta(\vec{x}-\vec{s}) \\ G(\vec{x};\vec{s})|_{\partial\Omega} = 0 \quad \forall \vec{s} \in \Omega \end{cases} $$
+  <p>The boundary term in $G\,\partial u/\partial n$ drops out, $\int_\Omega u \nabla^2 G\, dV = u(\vec{s})$ and $\nabla^2 u = f$, which gives the stated solution.</p>
 
-  $$
-  where $G(\vec{x};\vec{s})$ is the Green's function, and $G(\vec{x};\vec{s}) = G(\vec{s};\vec{x})$.
-  $$
-
-  <p>Proof: Let $\Omega \subset \mathbb{R}^n$ be a bounded open set, $\partial\Omega$ smooth. For $u, v \in C^2(\Omega) \cap C^1(\overline{\Omega})$,
-  $$
-  \int_{\Omega} \nabla \cdot (v \nabla u) dV = \oint_{\partial\Omega} v \frac{\partial u}{\partial n} d\vec{s}= \int_{\Omega} \nabla v \cdot \nabla u dV + \int_{\Omega} v \nabla^2 u dV \quad \therefore \int_{\Omega} v \nabla^2 u dV = \oint_{\partial\Omega} v \frac{\partial u}{\partial n} d\vec{s} - \int_{\Omega} \nabla v \cdot \nabla u dV.
-  $$
-
-  $$
-  Therefore, $\int_{\Omega} u \nabla^2 v dV = \oint_{\partial\Omega} u \frac{\partial v}{\partial n} d\vec{s} - \int_{\Omega} \nabla u \cdot \nabla v dV \therefore \int_{\Omega} (u \nabla^2 v - v \nabla^2 u) dV = \oint_{\partial\Omega} (u \frac{\partial v}{\partial n} - v \frac{\partial u}{\partial n}) d\vec{s}$.
-  $$
-
-  <p>Let $u$ be the solution to $u(\vec{x})$, $v$ be the Green's function $G(\vec{x};\vec{s})$, then we have:
-  $$
-  \int_{\Omega} (u(\vec{x}) \nabla^2 G(\vec{x};\vec{s}) - G(\vec{x};\vec{s}) f(\vec{x})) d\vec{x} = \oint_{\partial\Omega} (u \frac{\partial G}{\partial n} - G \frac{\partial u}{\partial n}) d\vec{s} = \oint_{\partial\Omega} (u \frac{\partial G}{\partial n} - G \frac{\partial u}{\partial n}) d\vec{s}
-  $$
-
-  Take $G(\vec{x};\vec{s})$ satisfying:
-  $$
-  \begin{cases} \nabla^2 G(\vec{x};\vec{s}) = \delta(\vec{x}-\vec{s}) \\ G(\vec{x};\vec{s})|_{\partial\Omega} = 0 \quad \forall \vec{s} \in \Omega. \end{cases}
-  $$
-
-  Then $u(\vec{x}) = \int_{\Omega} G(\vec{x};\vec{s}) f(\vec{s}) d\vec{s} + \oint_{\partial\Omega} \varphi \frac{\partial G}{\partial n} d\vec{s}$. Among them, due to the symmetry $G(\vec{x};\vec{s}) = G(\vec{s};\vec{x})$.</p>
-  <p>1. Method of Images:</p>
-  <p>To solve:
-  $$
-  \begin{cases} \nabla^2 G(\vec{x};\vec{s}) = \delta(\vec{x}-\vec{s}) \\ G(\vec{x};\vec{s})|_{\partial\Omega} = 0 \end{cases}
-  $$
-
-  We can set $G(\vec{x};\vec{s}) = G_0(\vec{x};\vec{s}) + V(\vec{x};\vec{s})$, where $G_0(\vec{x};\vec{s})$ is the Green's function in the whole space,
-  $$
-  G_0(\vec{x};\vec{s}) = \begin{cases} \frac{1}{2\pi} \ln |\vec{x}-\vec{s}| & n=2 \\ \frac{1}{(2-n)\omega_n} \frac{1}{|\vec{x}-\vec{s}|^{n-2}} & n \geq 3. \end{cases}
-  $$
-
-  To satisfy $\nabla^2 G_0(\vec{x};\vec{s}) = \delta(\vec{x}-\vec{s})$, we need $V(\vec{x};\vec{s})$ to satisfy:
-  $$
-  \begin{cases} \nabla^2 V(\vec{x};\vec{s}) = 0 & \vec{x},\vec{s} \in \Omega \\ V(\vec{x};\vec{s})|_{\partial\Omega} = -G_0(\vec{x};\vec{s})|_{\partial\Omega} & \vec{s} \in \Omega. \end{cases}
-  $$
-
-  Example: In the half-space $\mathbb{R}^3_+$:
-  $$
-  V(\vec{x};\vec{s}) = \frac{1}{4\pi} \frac{1}{|\vec{x}-\vec{s}|}, \vec{x} \in \mathbb{R}^3_+, \vec{s} \text{ is the image point of } \vec{x}.\therefore G(\vec{x};\vec{s}) = -\frac{1}{4\pi |\vec{x}-\vec{s}|} + \frac{k}{4\pi} \frac{1}{|\vec{x}-\vec{s}|}, \forall \vec{s} \in \mathbb{R}^3_+.
-  $$
-
-  Example: In the half-space $\mathbb{R}^3_+$:
-  $$
-  V(\vec{x};\vec{s}) = \frac{1}{4\pi} \frac{1}{|\vec{x}-\vec{s}|}, \vec{x} \in \mathbb{R}^3_+, \vec{s} \text{ is the image point of } \vec{x}.\therefore G(\vec{x};\vec{s}) = -\frac{1}{4\pi |\vec{x}-\vec{s}|} + \frac{k}{4\pi} \frac{1}{|\vec{x}-\vec{s}|}, \forall \vec{s} \in \mathbb{R}^3_+.
-  $$
-
-
+  <p><strong>Method of Images.</strong> To solve</p>
+  $$ \begin{cases} \nabla^2 G(\vec{x};\vec{s}) = \delta(\vec{x}-\vec{s}) \\ G(\vec{x};\vec{s})|_{\partial\Omega} = 0 \end{cases} $$
+  <p>set $G = G_0 + V$, where $G_0$ is the free-space Green's function</p>
+  $$ G_0(\vec{x};\vec{s}) = \begin{cases} \dfrac{1}{2\pi} \ln |\vec{x}-\vec{s}| & n = 2 \\[6pt] \dfrac{1}{(2-n)\omega_n} \dfrac{1}{|\vec{x}-\vec{s}|^{\,n-2}} & n \ge 3 \end{cases} $$
+  <p>Since $G_0$ already carries the source, $V$ must satisfy</p>
+  $$ \begin{cases} \nabla^2 V(\vec{x};\vec{s}) = 0 & \vec{x}, \vec{s} \in \Omega \\ V(\vec{x};\vec{s})|_{\partial\Omega} = -G_0(\vec{x};\vec{s})|_{\partial\Omega} & \vec{s} \in \Omega \end{cases} $$
+  <p><strong>Example &mdash; the half-space $\mathbb{R}^3_+$.</strong> Let $\vec{s}^{\,*}$ be the mirror image of $\vec{s}$ in the boundary plane. Then</p>
+  $$ V(\vec{x};\vec{s}) = \frac{1}{4\pi |\vec{x}-\vec{s}^{\,*}|}, \qquad G(\vec{x};\vec{s}) = -\frac{1}{4\pi |\vec{x}-\vec{s}|} + \frac{1}{4\pi |\vec{x}-\vec{s}^{\,*}|} $$
+  <p>which vanishes on the plane, where $|\vec{x}-\vec{s}| = |\vec{x}-\vec{s}^{\,*}|$.</p>
   </div>
   <hr style="margin: 40px 0;" />
 
   <div class="page" id="math-physics-page-21">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 21</div>
-  <p>2. Fourier Expansion Method.</p>
-  $$
-  Solve for G(x,ξ) = δ(x-ξ)
-  $$
+  <p><strong>5. Fourier Expansion Method</strong></p>
+  <p>Solve $\nabla^2 G(\vec{x};\vec{\xi}) = \delta(\vec{x}-\vec{\xi})$ with $G|_{\partial\Omega} = 0$ by expanding both $G$ and $\delta$ in the eigenfunctions of the domain, which form a complete orthogonal set.</p>
+  <p><strong>Example.</strong> For the rectangle $\Omega = [0, L] \times [0, M]$ the eigenfunctions are $\varphi_{mn}(x_1, x_2) = \sin\frac{m\pi x_1}{L}\sin\frac{n\pi x_2}{M}$, $m, n = 1, 2, \ldots$, so</p>
+  $$ G(\vec{x};\vec{\xi}) = \sum_m \sum_n G_{mn} \sin\frac{m\pi x_1}{L}\sin\frac{n\pi x_2}{M}, \qquad \delta(\vec{x}-\vec{\xi}) = \sum_m \sum_n a_{mn} \sin\frac{m\pi x_1}{L}\sin\frac{n\pi x_2}{M} $$
+  <p>where</p>
+  $$ a_{mn} = \frac{4}{LM} \int_0^L \!\! \int_0^M \delta(\vec{x}-\vec{\xi}) \sin\frac{m\pi x_1}{L}\sin\frac{n\pi x_2}{M}\, dx_1 dx_2 = \frac{4}{LM} \sin\frac{m\pi \xi_1}{L}\sin\frac{n\pi \xi_2}{M} $$
+  <p>Applying $\nabla^2$ term by term,</p>
+  $$ \nabla^2 G = -\sum_m \sum_n \left[ \left(\frac{m\pi}{L}\right)^2 + \left(\frac{n\pi}{M}\right)^2 \right] G_{mn} \sin\frac{m\pi x_1}{L}\sin\frac{n\pi x_2}{M} $$
+  <p>Matching coefficients with the expansion of $\delta$ gives</p>
+  $$ G_{mn} = \frac{-a_{mn}}{\left(\frac{m\pi}{L}\right)^2 + \left(\frac{n\pi}{M}\right)^2} $$
+  $$ \therefore \; G(\vec{x};\vec{\xi}) = -\frac{4}{LM} \sum_m \sum_n \frac{\sin\frac{m\pi \xi_1}{L}\sin\frac{n\pi \xi_2}{M}}{\left(\frac{m\pi}{L}\right)^2 + \left(\frac{n\pi}{M}\right)^2} \sin\frac{m\pi x_1}{L}\sin\frac{n\pi x_2}{M} $$
 
-  $$
-  G(ξ) = 0
-  $$
+  <p><strong>6. Green's Function for the Heat Equation</strong></p>
+  <p><strong>Cauchy problem.</strong></p>
+  $$ \begin{cases} u_t = a^2 u_{xx} & -\infty < x < \infty,\; t > 0 \\ u(x,0) = \varphi(x) & -\infty < x < \infty \end{cases} $$
+  <p>The Green's function $H$ solves the same equation with a point initial condition:</p>
+  $$ \begin{cases} H_t(x,t;\xi) = a^2 H_{xx}(x,t;\xi) & x, \xi \in \mathbb{R},\; t > 0 \\ H(x,0;\xi) = \delta(x-\xi) & x, \xi \in \mathbb{R} \end{cases} $$
+  <p>so that</p>
+  $$ u(x,t) = \int_{-\infty}^{\infty} H(x,t;\xi)\, \varphi(\xi)\, d\xi, \qquad H(x,t;\xi) = \frac{1}{2a\sqrt{\pi t}}\, e^{-\frac{(x-\xi)^2}{4a^2 t}} $$
 
-  <p>Expand G and δ in terms of orthonormal basis functions (ξ satisfies the completeness of the orthonormal basis).</p>
-  <p>Example: For a rectangular domain Ω = [0, L] x [0, M], the characteristic function φ_mn = sin(mπx/L) sin(nπx/M) (m, n = 1, 2, ...).</p>
-  $$
-  The solution G(x,ξ) = 0 is a characteristic function. G = ∑_m ∑_n G_mn sin(mπx/L) sin(nπx/M).
-  $$
+  <p><strong>With a source term</strong> (Duhamel's principle):</p>
+  $$ \begin{cases} u_t = a^2 u_{xx} + f(x,t) & -\infty < x < \infty,\; t > 0 \\ u(x,0) = \varphi(x) & -\infty < x < \infty \end{cases} $$
+  $$ u(x,t) = \int_{-\infty}^{\infty} H(x,t;\xi)\, \varphi(\xi)\, d\xi + \int_0^t \!\! \int_{-\infty}^{\infty} H(x, t-\tau; \xi)\, f(\xi, \tau)\, d\xi \, d\tau $$
 
-  $$
-  δ(x-ξ) = ∑_m ∑_n a_mn sin(mπx/L) sin(nπx/M), where,
-  $$
-
-  $$
-  a_mn = 4/ML ∫_0^L ∫_0^M δ(x-ξ) sin(mπx/L) sin(nπx/M) dx_1 dx_2 = 4/ML ∫_0^L ∫_0^M sin(mπx/L) sin(nπx/M) dx_1 dx_2 = 4/ML ∫_0^L ∫_0^M sin(mπx/L) sin(nπx/M) dx_1 dx_2.
-  $$
-
-  $$
-  ∇²G = ∑_m ∑_n {-(mπ/L)² + (nπ/M)²} G_mn sin(mπx/L) sin(nπx/M).
-  $$
-
-  $$
-  ∴ G_mn = -4/ML {-(mπ/L)² + (nπ/M)²} G_mn.
-  $$
-
-  $$
-  ∴ G = -4/ML ∑_m ∑_n {-(mπ/L)² + (nπ/M)²} G_mn sin(mπx/L) sin(nπx/M).
-  $$
-  5. Green's Function for the Heat Equation.
-  $$
-  {u_t = a²u_xx -∞ < x < ∞, t > 0
-  $$
-
-  $$
-  u(x,0) = φ(x) -∞ < x < ∞
-  $$
-
-  $$
-  The Green's function is H_t(x,t;ξ) = a²H_xx(x,t;ξ) x,ξ ∈ R, t > 0
-  $$
-
-  $$
-  H(x,0;ξ) = δ(x-ξ). x,ξ ∈ R.
-  $$
-
-  $$
-  u(x,t) = ∫_∞^∞ H(x-ξ,t;ξ) φ(ξ) dξ.
-  $$
-
-  $$
-  {u_t = a²u_xx + f -∞ < x < ∞, t > 0
-  $$
-
-  $$
-  u(x,0) = φ(x) -∞ < x < ∞
-  $$
-
-  $$
-  The Green's function is H_t(x,t;ξ) = a²H_xx(x,t;ξ)
-  $$
-
-  $$
-  H(x,0;ξ) = δ(x-ξ).
-  $$
-
-  $$
-  u(x,t) = ∫_∞^∞ H(x-ξ,t;ξ) φ(ξ) dξ + ∫_0^t ∫_∞^∞ H(x,t-ξ;ξ) f(ξ,t) dξ dξ.
-  $$
-
-  <p>High-order Green's functions are similar, often solved using Fourier expansion methods.</p>
-  <p>High-order boundary value problems:</p>
-  $$
-  {u_t = a²u_xx x ∈ Ω, t > 0
-  $$
-
-  $$
-  u(ξ,t) = 0 t > 0
-  $$
-
-  $$
-  u|_t=0 = φ(ξ) ξ ∈ Ω
-  $$
-
-  $$
-  The Green's function is H_t(x,t;ξ) = a²H_xx(x,t;ξ) x,ξ ∈ Ω, t > 0
-  $$
-
-  $$
-  H(ξ,t) = 0 t > 0
-  $$
-
-  $$
-  H(x,0;ξ) = δ(x-ξ) x,ξ ∈ Ω.
-  $$
-
-
+  <p><strong>Boundary value problem on a domain.</strong></p>
+  $$ \begin{cases} u_t = a^2 u_{xx} & x \in \Omega,\; t > 0 \\ u|_{\partial\Omega} = 0 & t > 0 \\ u|_{t=0} = \varphi(x) & x \in \Omega \end{cases} \qquad \begin{cases} H_t(x,t;\xi) = a^2 H_{xx}(x,t;\xi) & x, \xi \in \Omega,\; t > 0 \\ H|_{\partial\Omega} = 0 & t > 0 \\ H(x,0;\xi) = \delta(x-\xi) & x, \xi \in \Omega \end{cases} $$
+  <p>Higher-order Green's functions work the same way, and are usually found by the Fourier expansion method above.</p>
   </div>
   <hr style="margin: 40px 0;" />
 </main>
