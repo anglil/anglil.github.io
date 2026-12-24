@@ -6018,48 +6018,75 @@
     
   <div class="page" id="comm-page-55">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 55</div>
-  <p><strong>2. Carrier Recovery - Wideband Loop (Carrier Tracking)</strong></p>
-  <p>1. <strong>Direct Frequency Synthesis</strong>: Mixer + Divider / Divider + Filter</p>
-  <p>1) <strong>Phase Loop</strong>: Phase Locked Loop (PLL)
-   - Advantage: Fast
-   - Disadvantage: High frequency noise, phase shift large, complex structure</p>
-  <p>2) <strong>Costas Loop</strong>: Various digital modulation signals
-   - Advantage: Simple structure, high purity, high frequency
-   - Disadvantage: Slow tracking</p>
-  <p>3. <strong>Phase Locked Loop (PLL)</strong></p>
-  <p>- Advantage: Simple structure, high purity, high frequency
-   - Disadvantage: Slow tracking</p>
-  <p>4. <strong>Direct Digital Frequency Synthesis</strong></p>
-  <p><strong>2. Main Technical Indicators</strong></p>
-  <p>1. Frequency Range, Frequency Resolution ~ Reference Frequency (Reference), Conversion Time ~ Reference Frequency (PLL), Frequency Stability, Spectral Purity</p>
-  <p>$$ H_n(\cos\alpha + \alpha) = \frac{1}{1 + \alpha^2} \left( \frac{1}{2} \cos\alpha \right)^2 $$</p>
-  <p>2. AFC</p>
-  <p>- Advantage: High output frequency, low phase noise
-   - Disadvantage: High phase noise</p>
-  <p>3. <strong>Phase Locked Loop (PLL)</strong></p>
-  <p>1. <strong>Phase Locked Loop (PLL)</strong></p>
-  <p>- Advantage: High output frequency, low phase noise
-   - Disadvantage: High phase noise</p>
-  <p><strong>8. Frequency Synthesis Technology</strong></p>
-  <p>1. <strong>Phase Locked Loop (PLL)</strong></p>
-  <p>- Advantage: High output frequency, low phase noise
-   - Disadvantage: High phase noise</p>
+    <p><strong>&#9313; Recovering the carrier</strong> &mdash; a narrow-band tracking loop again, following the carrier.</p>
+    <p><strong>1) The squaring loop:</strong> for suppressed-carrier amplitude modulation and for PSK.</p>
+    <p>$$ \text{square} \rightarrow \text{track the carrier} \rightarrow \text{divide the frequency} \rightarrow \text{mix} $$</p>
+    <p><strong>2) The Costas loop:</strong> for digital modulation of every kind.</p>
+    <p>The amplitude-modulated digital signal multiplied by the signal shifted in phase, then filtered, leaves the amplitude part.</p>
 
-  <div class="figure"><img src="images/comm_page_55_diag_1.png" class="diagram" alt="Page 55 Fallback Diagram" /></div>
+    <p><strong>&#9314; The phase-locked discriminator</strong> &mdash; a wide-band tracking loop, following the modulation.</p>
+    <div class="figure">
+    <svg viewBox="0 0 660 230" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="Phase-locked discriminator: the frequency-modulated wave into a phase detector and loop filter, the filter output taken through a further filter as the recovered signal, with the oscillator closing the loop"
+         style="max-width:100%; height:auto; color:inherit;">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 60 H70"/><path d="M70 54 L82 60 L70 66 Z" fill="currentColor" stroke="none"/>
+        <rect x="82" y="36" width="92" height="48" rx="2"/>
+        <path d="M174 60 H210"/><path d="M210 54 L222 60 L210 66 Z" fill="currentColor" stroke="none"/>
+        <rect x="222" y="36" width="92" height="48" rx="2"/>
+        <path d="M314 60 H440"/><path d="M440 54 L452 60 L440 66 Z" fill="currentColor" stroke="none"/>
+        <circle cx="372" cy="60" r="3.4" fill="currentColor"/>
+        <rect x="452" y="36" width="104" height="48" rx="2"/>
+        <path d="M556 60 H600"/><path d="M600 54 L612 60 L600 66 Z" fill="currentColor" stroke="none"/>
+        <path d="M372 60 V160 H310"/><path d="M310 154 L298 160 L310 166 Z" fill="currentColor" stroke="none"/>
+        <rect x="196" y="136" width="102" height="48" rx="2"/>
+        <path d="M196 160 H128 V96"/><path d="M122 96 L128 84 L134 96 Z" fill="currentColor" stroke="none"/>
+      </g>
+      <g fill="currentColor" font-size="15" font-family="Georgia, 'Times New Roman', serif">
+        <text x="18" y="48"><tspan font-style="italic">V</tspan><tspan font-size="10" dy="4">FM</tspan></text>
+        <text x="128" y="66" text-anchor="middle">PD</text>
+        <text x="268" y="66" text-anchor="middle">LF</text>
+        <text x="504" y="66" text-anchor="middle">filter</text>
+        <text x="247" y="166" text-anchor="middle">VCO</text>
+        <text x="620" y="66"><tspan font-style="italic">V</tspan><tspan font-size="10" dy="4">0</tspan></text>
+      </g>
+    </svg>
+    <div class="caption">The modulating signal is the phase-error signal: what the loop filter has to put out to keep the oscillator in step is the message itself.</div></div>
 
+    <p><strong>&#9315; Frequency synthesis, and the rest of what the loop is used for</strong> &mdash; in the notebook that follows.</p>
 
-  <div class="figure"><img src="images/comm_page_55_diag_2.png" class="diagram" alt="Page 55 Fallback Diagram" /></div>
+    <p><strong>7. Automatic frequency control.</strong></p>
+    <div class="figure"><img src="images/comm_page_55_diag_1.png" class="diagram" alt="Automatic frequency control loop: a frequency detector, a low-pass filter and a voltage-controlled oscillator, with the oscillator output fed back to the detector" /><div class="caption">The AFC loop: a frequency detector, a low-pass filter and the oscillator, closed on itself.</div></div>
+    <p>$$ T(s) = \frac{K_d K_o H_F(s)}{1 + K_d K_o H_F(s)}, \qquad T_e(s) = \frac{1}{1 + K_d K_o H_F(s)} $$</p>
+    <p>The noise at the output of an FM transmitter held by AFC:</p>
+    <p>$$ \left\{ \begin{aligned} \text{from the VCO:} \;\; & \frac{N_k}{1 + N_k K_d K_o}\, \Delta f_c \\ \text{from the frequency detector:} \;\; & \frac{N_k K_d K_o}{1 + N_k K_d K_o}\, \Delta f_d \\ \text{from the crystal:} \;\; & \frac{N_r N_k K_d K_o}{1 + N_k K_d K_o}\, \Delta f_0 \end{aligned} \right. $$</p>
 
+    <h3>VIII. Frequency Synthesis</h3>
+    <p><strong>1. In outline.</strong></p>
+    <p><strong>&#9312; Direct synthesis:</strong> mixing, multiplying or dividing, and filtering.</p>
+    <p>$$ \left\{ \begin{aligned} \text{in its favour:} \;\; & \text{it is quick} \\ \text{against it:} \;\; & \text{only so many discrete frequencies; it grows bulky from having to} \\ & \text{suppress the spurious products; and the structure is complicated} \end{aligned} \right. $$</p>
+    <p><strong>&#9313; Synthesis by a phase-locked loop:</strong> mixing or multiplying, dividing, and the loop.</p>
+    <p>$$ \left\{ \begin{aligned} \text{in its favour:} \;\; & \text{the structure is simple, the spectrum is clean, and there are many frequencies} \\ \text{against it:} \;\; & \text{it follows slowly} \end{aligned} \right. $$</p>
+    <p><strong>&#9314; Direct digital synthesis.</strong></p>
 
-  <div class="figure"><img src="images/comm_page_55_diag_3.png" class="diagram" alt="Page 55 Fallback Diagram" /></div>
+    <p><strong>2. What is asked of a synthesiser.</strong></p>
+    <p>The range it covers; the frequency resolution, which follows the reference frequency &mdash; the crystal; the time it takes to change, which goes as the reciprocal of the reference frequency &mdash; the loop; how steady and how accurate the frequency is; and how clean the spectrum is.</p>
+    <p>$$ M_n(\omega_{osc} + \Delta\omega) = \frac{1}{FP} \cdot 2 \left( \frac{\omega_{osc}}{2 Q_L} \right)^{2} \frac{1}{\Delta\omega \cdots} $$</p>
+    <p style="font-size:0.9rem; color:var(--text-light);">The right-hand end of this line, and of two lines further down, runs past the right edge of the scan, so the last factor is cut off. What is left of it has the shape of Leeson's result for the phase noise of an oscillator, which falls as $(\omega_{osc}/2Q_L\Delta\omega)^2$.</p>
+    <div class="figure"><img src="images/comm_page_55_diag_2.png" class="diagram" alt="Sketch of a spectrum: a line at the carrier with a skirt of smaller lines around it" /><div class="caption">The spectrum about the carrier. The higher the $Q$, the lower the phase noise.</div></div>
 
+    <p><strong>3. Synthesising with a phase-locked loop.</strong></p>
+    <p><strong>1) With a mixer in front of the divider:</strong> $f_L + N f_r$.</p>
+    <p>The resolution is $f_r$; the output frequency is fairly high; the spectrum is not very clean, because of the mixing.</p>
+    <p><strong>2) With a prescaler in front:</strong> $P N f_r$.</p>
+    <p>The resolution is $P f_r$; the output frequency is high; the spectrum is clean, because it is dividing.</p>
+    <p><strong>3) With a dual-modulus prescaler, the whole loop locked:</strong> $(P+1)A + P(N-A)$.</p>
+    <p>The resolution is $f_r$; the output frequency is higher still; and the spectrum is clean.</p>
+    <p><strong>4) Several loops together:</strong> $\big( N_1 + w N_2 \big) \dfrac{f_r}{w}$, where $w$ is the weight given to the second loop.</p>
+    <p>The resolution is $\dfrac{f_r}{w}$; the main loop settles the leading figures and the others the trailing ones. It is the answer to the resolution a single loop cannot reach.</p>
   </div>
   <hr />
 
-    <!-- INSERT COMMUNICATION PAGES HERE -->
-  </div>
-
-  <div id="chapter-antennae" class="chapter-container" style="display: none;">
     <div class="chapter-header" style="margin-bottom: 2rem;">
       <h1>3. Antennae</h1>
       <p style="color: var(--text-light); font-style: italic;">English translation of "Antennae" notes</p>
