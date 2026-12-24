@@ -3678,53 +3678,39 @@
     
   <div class="page" id="comm-page-15">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 15</div>
-  <p>$$i_{D1} = \frac{2ss}{2} + \frac{k_{p}W}{2}V_{D1} \frac{2ss}{2} \left(\frac{k_{p}W}{2}\right)^{-1} - t_{ab}^{2}$$
-$$V_{D1} = \frac{2ss}{2} + \frac{k_{p}W}{2}V_{D1} \sqrt{\frac{2ss}{2} \left(\frac{k_{p}W}{2}\right)^{-1} - \left(\frac{V_{D1}}{2}\right)^{2}}$$
-$$i_{D2} = \frac{2ss}{2} - \frac{k_{p}W}{2}V_{D1} \sqrt{\frac{2ss}{2} \left(\frac{k_{p}W}{2}\right)^{-1} - \left(\frac{V_{D1}}{2}\right)^{2}}$$</p>
-  <p>(1) When $V_{D1} &lt; \sqrt{\frac{4L}{k_{p}W}}$, small signal
-$$i_{in} = -i_{out} \approx \sqrt{\frac{k_{p}W}{4L}}V_{D1}$$</p>
-  <p>(2) When $V_{D1} = \pm \sqrt{\frac{2L}{k_{p}W}}$, clipping region.</p>
-  <p>1) Common MOSFET
-- Differential output: $A_{vd} = g_{m}(R_{ds1} // R_{ds2})$
-- Single-ended output: $A_{vd1} = -\frac{1}{2} g_{m}(R_{ds1} // R_{ds2})$</p>
-  <p>High frequency: half-band analysis, similar to CS.</p>
-  <p>2) Load with source follower
-- Low frequency: half-band analysis, common mode when considering large $g_{mb}$.
-- High frequency: CS.</p>
-  <p>3) Load with source follower
-- Low frequency: half-band analysis, common mode when considering large $g_{mb}$.
-- High frequency: CS.</p>
-  <p>4) CMOS (PMOS load)
-- Low frequency: half-band analysis, common mode when considering large $g_{mb}$.
-- High frequency: CS.</p>
-  <p>5) CMOS (PMOS load)
-- Low frequency: half-band analysis, common mode when considering large $g_{mb}$.
-- High frequency: CS.</p>
-  <p>$$i_{D1} \approx -i_{D2} = g_{m1}(V_{i1} - V_{i2})/2$$
-$$t_{0} = i_{D1} - i_{D2} \approx 2i_{D1} = g_{m1}(V_{i1} - V_{i2})$$
-$$V_{o} = i_{D1}(R_{ds1} // R_{ds2}) \approx g_{m1}(R_{ds1} // R_{ds2})(V_{i1} - V_{i2})$$
-$$\therefore A_{vd} = g_{m1}(R_{ds1} // R_{ds2})$$</p>
-  <p>High frequency: output node, not analyzed.</p>
-  <p>11. CMOS output stage.
-1. CMOS CD
-- T1, T2: complementary CD class
-- T3, T4: bias elements
-- T5: driving stage CS class
-- T6: active load</p>
-  <p>Dynamic range (forward):
-$$\left\{\begin{array}{l}
-V_{o} = V_{DD} - |V_{ds1}| - V_{ds1} \\
-V_{ds1} \geq V_{ds1} - V_{ds1} \Rightarrow \text{maximum range when } V_{ds1} = V_{ds1} - V_{ds1} \\
-|V_{ds1}| > |V_{ds1}|
-\end{array}\right.$$</p>
-  <p>2. CMOS CS
-- T1, T2: complementary CS class
-- T3, T4: CD, moving average
-- V_{ds1} = V_{ds1} - V_{DD}
-- V_{ds2} = V_{ds1} - V_{ds1} + V_{ds1}
-- Dynamic range large, output resistance large.</p>
+    <p>Solving the pair of square-law equations with $i_{D1} + i_{D2} = I_{SS}$ gives</p>
+    <p>$$ i_{D1} = \frac{I_{SS}}{2} + \frac{K_p}{2}\,\frac{W}{L}\, v_{ID} \sqrt{\frac{I_{SS}}{2}\left( \frac{K_p}{2}\,\frac{W}{L} \right)^{-1} - \left( \frac{v_{ID}}{2} \right)^{2}} $$</p>
+    <p>$$ i_{D2} = \frac{I_{SS}}{2} - \frac{K_p}{2}\,\frac{W}{L}\, v_{ID} \sqrt{\frac{I_{SS}}{2}\left( \frac{K_p}{2}\,\frac{W}{L} \right)^{-1} - \left( \frac{v_{ID}}{2} \right)^{2}} $$</p>
+    <p><strong>&#9312;</strong> When $v_{ID} \ll \sqrt{\dfrac{4 L\, I_{SS}}{K_p W}}$ the signal counts as small, and</p>
+    <p>$$ i_{d1} = -i_{d2} \approx \sqrt{\frac{K_p W I_{SS}}{4 L}}\; v_{ID} $$</p>
+    <p><strong>&#9313;</strong> At $v_{ID} = \pm \sqrt{\dfrac{2 L\, I_{SS}}{K_p W}}$ the pair is in the limiting region.</p>
 
-  <div class="figure"><img src="images/comm_page_15_diag_1.png" class="diagram" alt="Page 15 Fallback Diagram" /></div>
+    <p><strong>1) The plain MOS differential amplifier.</strong></p>
+    <p>$$ \text{double-ended output:} \quad A_{vd} = -g_m (R_D \parallel r_{ds}), \qquad A_{vc} = 0, \qquad K_{CMR} = \infty $$</p>
+    <p>$$ \text{single-ended output:} \quad A_{vd1} = -\tfrac{1}{2} g_m (R_D \parallel r_{ds}), \qquad A_{vc1} = -\frac{g_m R_D}{1 + 2 g_m R_{SS}}, \qquad K_{CMR} \approx g_m R_{SS} $$</p>
+    <p>At high frequency the half-circuit is analysed just as the common-source stage was.</p>
+
+    <p><strong>2) With an E/D active load.</strong> At low frequency, half-circuit analysis, taking the driver's $g_{mb}$ into account in the common mode. At high frequency, as for CS.</p>
+    <p><strong>3) With an E/E active load.</strong> At low frequency the load contributes a $g_m$ term as well. At high frequency, as for CS.</p>
+    <p><strong>4) CMOS, with a PMOS load.</strong> At low frequency, half-circuit analysis; the common mode is not analysed. At high frequency, as for CS.</p>
+    <p><strong>5) CMOS, with a PMOS current source.</strong> At low frequency the half-circuit method will not do, because the load is not symmetric.</p>
+    <div class="figure"><img src="images/comm_page_15_diag_1.png" class="diagram" alt="CMOS differential pair: NMOS inputs T1 and T2 taking v_i1 and v_i2, loaded by the PMOS mirror T3 and T4 from V_DD, with T5 as the tail current source down to minus V_SS" /><div class="caption">The PMOS mirror $T_3$&ndash;$T_4$ turns the differential current into a single-ended output; $T_5$ carries the tail.</div></div>
+    <p>$$ i_{d1} \approx -i_{d2} = \frac{g_{m1}(v_{i1} - v_{i2})}{2} $$</p>
+    <p>$$ i_o = i_{d4} - i_{d2} \approx 2 i_{d1} = g_{m1}(v_{i1} - v_{i2}) $$</p>
+    <p>$$ v_o = i_o\,(r_{ds2} \parallel r_{ds4}) \approx g_{m1}(r_{ds2} \parallel r_{ds4})(v_{i1} - v_{i2}) $$</p>
+    <p>$$ A_{vd} = g_{m1}\,(r_{ds2} \parallel r_{ds4}) $$</p>
+    <p>At high frequency the output node is the one that matters, and that is the node to analyse.</p>
+
+    <h3>XI. The CMOS Output Stage</h3>
+    <p><strong>1. CMOS CD.</strong></p>
+    <div class="figure"><img src="images/comm_page_15_diag_2.png" class="diagram" alt="CMOS common-drain output stage: T1 and T2 as the complementary source followers with the output between them, T3 and T4 setting their bias, T5 the common-source driver taking V_2, and T6 the active load biased from V_GG, between V_DD and minus V_SS" /><div class="caption">$T_1$ and $T_2$ are the complementary class-AB source followers; $T_3$ and $T_4$ set their bias; $T_5$ is the class-A common-source driver and $T_6$ its active load.</div></div>
+    <p>Positive-going dynamic range:</p>
+    <p>$$ \left\{ \begin{aligned} V_o &= V_{DD} - |V_{DS6}| - V_{GS1} \\ V_{DS6} &\geq V_{GS6} - V_{th6} \;\Longrightarrow\; \text{at the widest swing, } V_{DS6} = V_{GS6} - V_{th6} \\ |V_{GS1}| &> |V_{th1}| \end{aligned} \right. $$</p>
+
+    <p><strong>2. CMOS CS.</strong></p>
+    <div class="figure"><img src="images/comm_page_15_diag_3.png" class="diagram" alt="CMOS common-source output stage: the PMOS T1 and NMOS T2 in complementary common source with the output at their joined drains, T3 with the current source I_O shifting the level into their gates, between V_DD and minus V_SS" /><div class="caption">$T_1$ and $T_2$ are the complementary class-AB common-source devices; $T_3$ with $I_O$ is a source follower that shifts the level.</div></div>
+    <p>$$ V_{GS1} = V_{G3} - V_{DD}, \qquad V_{GS2} = V_{G3} - V_{GS3} + V_{SS} $$</p>
+    <p>The dynamic range is large, and so is the output resistance.</p>
 
   </div>
   <hr />
