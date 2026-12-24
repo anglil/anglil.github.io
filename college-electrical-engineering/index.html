@@ -6834,39 +6834,57 @@
     
   <div class="page" id="ant-page-28">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 28</div>
-  <p>$$ Z_{in} = \frac{R_{r}}{2} $$</p>
-  <p>$$ R_{r} \approx \left\{ \begin{array}{ll} 120 \frac{\lambda}{W} & W \geq 2\lambda \\ R_{0} \left(\frac{\lambda}{W}\right)^2 & W &lt; 0.35\lambda \\ \left[\frac{W}{120\lambda} - \frac{1}{60\pi}\right]^{-1} & 0.25\lambda \leq W &lt; 2\lambda \end{array} \right. $$</p>
-  <p>4) Waveguide slot antenna: cutting the same direction current. Top figure:</p>
-  <p>2) Face array: \( f_{a} = f_{ax} \cdot f_{ay} \)</p>
-  <p>3) Body array: \( f_{a} = f_{ax} \cdot f_{ay} \cdot f_{az} \)</p>
-  <p>Review Outline</p>
-  <p>1. Transmission Line</p>
-  <p>1. Transmission line theory formulas:
-$$ \Gamma = \frac{Z_{s} - Z_{c}}{Z_{s} + Z_{c}} $$
-$$ Z_{s} = \frac{1 + \Gamma}{1 - \Gamma} \quad (\Gamma = \frac{1}{2}) $$
-$$ Z_{c} = \frac{1}{\Gamma} $$
-$$ P = \frac{4\pi I_{0}^{2}}{1 - |\Gamma|^{2}} \quad (\Gamma = \frac{V_{max}}{V_{min}}) $$
-$$ Z = Z_{in} / Z_{c} $$
-$$ \Gamma_{F} = \frac{2\Gamma - 1}{2\Gamma + 1} $$
-$$ \Gamma_{i} = \frac{1 - \Gamma}{1 + \Gamma} \quad (\Gamma = \frac{1}{2}) $$
-$$ Y_{c} $$
-$$ k = \frac{1}{\rho} $$
-$$ \bar{y} = \frac{1}{\bar{z}} $$</p>
-  <p>2. Smith chart construction, chart rules. Mark the meaning of each line on the chart, and solve the problem.
-Resistance circle:
-$$ \Gamma = |\Gamma_{F}| e^{j(\phi_{F} - 2k\pi)} $$
-$$ \Gamma = -1 $$
-$$ r &lt; 1 $$
-$$ r > 1 $$
-$$ \Gamma = 1 $$
-$$ \Gamma = \infty $$
-$$ Z = Z_{0} + Z_{-} = 0 $$
-$$ \Gamma = 1 $$
-$$ \Gamma = -1 $$
-$$ r = 1 $$
-$$ \Gamma = 1 $$
-$$</p>
-$$
+    <p>$$ Z_{in} = \frac{R_r}{2} $$</p>
+    <p>$$ R_r \approx \left\{ \begin{aligned} &120\, \frac{\lambda}{W} && W \ge 2\lambda \\[4pt] &90 \left( \frac{\lambda}{W} \right)^{2} && W < 0.35\lambda \\[4pt] &\left[ \frac{W}{120\lambda} - \frac{1}{60\pi^{2}} \right]^{-1} && 0.35\lambda \le W < 2\lambda \end{aligned} \right. $$</p>
+    <div class="figure"><img src="images/ant_page_28_diag_1.png" class="diagram" alt="A slot of length l and width W cut in a conducting sheet, the hatched edges marking the equivalent radiating aperture" /><div class="caption">The slot, $l$ long and $W$ wide; the hatched strips are the equivalent radiating aperture.</div></div>
+    <p><strong>4) The slotted-waveguide antenna:</strong> the slots cut across the conduction current, and are set so that what they radiate runs the same way.</p>
+    <div class="figure"><img src="images/ant_page_28_diag_2.png" class="diagram" alt="A length of waveguide with slots cut in its face, spaced half a wavelength apart and offset to either side of the centre line" /><div class="caption">The slots sit $\lambda/2$ apart, offset to either side of the centre line.</div></div>
+    <p><strong>&#9313; The planar array:</strong> $f_a = f_{ax} \cdot f_{ay}$.</p>
+    <p><strong>&#9314; The volume array:</strong> $f_a = f_{ax} \cdot f_{ay} \cdot f_{az}$.</p>
+
+    <h3>Revision Outline</h3>
+    <p><strong>I. Transmission lines.</strong></p>
+    <p><strong>1. The formulas of the theory.</strong></p>
+    <p>$$ \begin{aligned} \Gamma &= \frac{\bar{z}_i - 1}{\bar{z}_i + 1}, && \bar{z}_i = \frac{1 + \Gamma}{1 - \Gamma} \;\left( = \frac{V}{I} \right), && \rho = \frac{1 + |\Gamma|}{1 - |\Gamma|} \;\left( = \frac{V_{max}}{V_{min}} \right), && \bar{z} = \frac{Z_{in}}{Z_c} \\[4pt] \Gamma_F &= \frac{\bar{z}_F - 1}{\bar{z}_F + 1}, && \bar{y}_i = \frac{1 - \Gamma}{1 + \Gamma} \;\left( = \frac{I}{V} \right), && k = \frac{1}{\rho}, && \bar{y} = \frac{1}{\bar{z}} \end{aligned} $$</p>
+
+    <p><strong>2. How the Smith chart is built, how it is read, what each of its curves means, and how problems are solved on it.</strong></p>
+    <p>On the impedance chart,</p>
+    <p>$$ \Gamma = |\Gamma_F|\, e^{\,j(\varphi_F - 2 k_z z)} $$</p>
+    <p>and $\Gamma$ comes round again every $\lambda/2$ along the line.</p>
+    <div class="figure">
+    <svg viewBox="0 0 840 320" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="Impedance and admittance charts: the unit circle of the reflection coefficient with the r equals one and g equals one circles inside, the short and open points at opposite ends of the real axis"
+         style="max-width:100%; height:auto; color:inherit;">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <circle cx="170" cy="160" r="105"/>
+        <circle cx="222" cy="160" r="53"/>
+        <path d="M40 160 H300"/><path d="M292 154 L304 160 L292 166 Z" fill="currentColor" stroke="none"/>
+        <circle cx="65" cy="160" r="4" fill="currentColor"/>
+        <circle cx="275" cy="160" r="4" fill="currentColor"/>
+        <circle cx="610" cy="160" r="105"/>
+        <circle cx="558" cy="160" r="53"/>
+        <path d="M480 160 H740"/><path d="M488 154 L476 160 L488 166 Z" fill="currentColor" stroke="none"/>
+        <circle cx="505" cy="160" r="4" fill="currentColor"/>
+        <circle cx="715" cy="160" r="4" fill="currentColor"/>
+      </g>
+      <g fill="currentColor" font-size="14" font-family="Georgia, 'Times New Roman', serif">
+        <text x="170" y="22" text-anchor="middle">impedance chart</text>
+        <text x="610" y="22" text-anchor="middle">admittance chart</text>
+        <text x="10" y="148">short</text><text x="10" y="186" font-style="italic">&#915;</text><text x="22" y="186"> = &#8722;1</text>
+        <text x="288" y="140">open</text><text x="288" y="192" font-style="italic">&#915;</text><text x="300" y="192"> = +1</text>
+        <text x="318" y="152" font-style="italic">&#915;</text><text x="330" y="156" font-size="10">x</text>
+        <text x="170" y="42" text-anchor="middle">inductive, <tspan font-style="italic">x</tspan> &gt; 0</text>
+        <text x="170" y="296" text-anchor="middle">capacitive, <tspan font-style="italic">x</tspan> &lt; 0</text>
+        <text x="222" y="186" text-anchor="middle" font-style="italic">r</text><text x="232" y="186"> = 1</text>
+        <text x="108" y="186" text-anchor="middle" font-style="italic">r</text><text x="116" y="186"> &lt; 1</text>
+        <text x="462" y="150">open</text>
+        <text x="748" y="150">short</text>
+        <text x="610" y="42" text-anchor="middle">capacitive, <tspan font-style="italic">b</tspan> &gt; 0</text>
+        <text x="610" y="296" text-anchor="middle">inductive, <tspan font-style="italic">b</tspan> &lt; 0</text>
+        <text x="558" y="186" text-anchor="middle" font-style="italic">g</text><text x="568" y="186"> = 1</text>
+      </g>
+    </svg>
+    <div class="caption">The two charts, drawn as the notebook sketches them. On the impedance chart the short is at $\Gamma = -1$, where $V = V_{+} + V_{-} = 0$, and the open at $\Gamma = +1$; the real axis is pure resistance, with $\bar{z}_i = \frac{1+\Gamma}{1-\Gamma}$ and $R = r$. Moving towards the generator runs clockwise. The admittance chart is the same picture turned through half a turn.</div></div>
   </div>
   <hr />
 
