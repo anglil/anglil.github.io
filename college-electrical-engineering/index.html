@@ -9541,28 +9541,133 @@
     
   <div class="page" id="ant-page-43">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 43</div>
-  <p>4) $$I_B = e_B / Z_{B,in}, I_C = e_C / Z_{C,in}, I_B \neq I_C 90°, I_B \neq I_C 90°$$</p>
-  <p>Near-field impedance matching: $$I_B \approx I_C \approx I_0$$</p>
-  <p>5) Left-hand and right-hand waves in the near field add in phase, in the far field add in phase.</p>
-  <p>Left-hand and right-hand waves in the near field add in phase, in the far field add in phase.</p>
-  <p>8. Describe several forms of parabolic surface antennas. What types of waves do they produce, and what are their uses?</p>
-  <p>a) Parabolic surface antenna (circular face)
-b) Slotted parabolic surface antenna (rectangular face)</p>
-<div class="figure"><img src="images/ant_page_43_diag_1.png" class="diagram" alt="Page 43 Diagram 1" /></div>
- 
-  <div class="figure"><img src="images/ant_page_43_diag_2.png" class="diagram" alt="Page 43 Diagram 2" /></div>
-  <p>c) Slotted parabolic surface antenna (elliptical face)
-d) Parabolic surface antenna (elliptical face)</p>
-<div class="figure"><img src="images/ant_page_43_diag_3.png" class="diagram" alt="Page 43 Diagram 3" /></div>
- 
-  <div class="figure"><img src="images/ant_page_43_diag_4.png" class="diagram" alt="Page 43 Diagram 4" /></div>
-  <p>Horizontal wave emission
-Vertical wave emission</p>
-  <p>Navigation radar, anti-ship radar</p>
-  <p>9. How to calculate the far-field radiation pattern of a parabolic surface antenna?</p>
-  <p>Near-field method: Use the initial wave impedance and parabolic surface reflection characteristics to find the surface currents $$E_A, H_A$$ (only for the parabolic surface).</p>
-  <p>$$H_A E_A \rightarrow J_{in} J_{es}$$</p>
-  <p>$$\rightarrow A_m A \rightarrow E \cdot H$$</p>
+      <p><strong>4)</strong> From</p>
+      <p>$$ \dot{I}_B = \frac{e_B}{Z_{B,in}}, \qquad \dot{I}_C = \frac{e_C}{Z_{C,in}} $$</p>
+      <p>$\dot{I}_B$ <em>leads</em> $\dot{I}_2$ by $90^\circ$, and $\dot{I}_2$ <em>leads</em> $\dot{I}_C$ by $90^\circ$; and from the near-field coupling, $\dot{I}_B \approx \dot{I}_2 \approx \dot{I}_C$.</p>
+      <p style="font-size:0.9rem; color:var(--text-light);">The original first wrote &ldquo;lags&rdquo; in both places and struck it out for &ldquo;leads&rdquo;. The correction is the right one: $e_B$ is already turned through $180^\circ$ from $\dot{I}_2$ by the minus sign in $e_B = -\int \vec{E}_B \cdot d\vec{l}$, and dividing by the inductive $Z_{B,in}$ turns it back $90^\circ$, which leaves $\dot{I}_B$ a quarter cycle ahead of $\dot{I}_2$; the capacitive $Z_{C,in}$ sends $\dot{I}_C$ a quarter cycle behind.</p>
+
+      <p><strong>5)</strong> The left element and the middle one add in phase in the $+\hat{y}$ direction and cancel in $-\hat{y}$; the right element and the middle one do the same. So the beam goes off towards the director.</p>
+
+      <p><strong>8. The several forms of parabolic antenna: what each is good for, and what it is used for.</strong></p>
+
+      <div class="figure">
+        <svg viewBox="16 22 772 194" xmlns="http://www.w3.org/2000/svg" role="img"
+             aria-label="Four forms of parabolic antenna side by side, each with the shape of its aperture and the shape of the beam it makes: a round aperture gives a pencil beam, a wide rectangular one a tall narrow fan, a tall elliptical one a wide flat fan, and the parabolic cylinder again a tall narrow fan"
+             style="max-width:100%; height:auto; color:inherit;">
+          <defs>
+            <marker id="p43a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1a1a1a"/></marker>
+            <marker id="p43b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#555"/></marker>
+          </defs>
+          <g>
+            <circle cx="64.0" cy="84.0" r="35.0" fill="#eef1f5" stroke="#1a1a1a" stroke-width="1.6" />
+            <g stroke="#1a1a1a" stroke-width="0.9" opacity="0.55">
+              <path d="M34.2,99.2 L49.3,114.3" fill="none" />
+              <path d="M30.3,86.3 L61.8,117.8" fill="none" />
+              <path d="M31.2,78.2 L69.7,116.7" fill="none" />
+              <path d="M33.2,71.2 L76.3,114.3" fill="none" />
+              <path d="M36.3,65.3 L83.0,112.0" fill="none" />
+              <path d="M40.7,60.7 L87.3,107.3" fill="none" />
+              <path d="M45.0,56.0 L91.7,102.7" fill="none" />
+              <path d="M51.7,53.7 L94.8,96.8" fill="none" />
+              <path d="M58.3,51.3 L96.8,89.8" fill="none" />
+              <path d="M66.2,50.2 L97.7,81.7" fill="none" />
+              <path d="M78.7,53.7 L93.8,68.8" fill="none" />
+            </g>
+          </g>
+          <g stroke="#555" stroke-width="1.2" fill="none" marker-end="url(#p43b)"><path d="M118.0,84.0 L146.0,84.0" /></g>
+          <ellipse cx="176.0" cy="84.0" rx="17.0" ry="17.0" fill="#fbe9e7" stroke="#c0392b" stroke-width="1.5" />
+          <text x="110.0" y="150.0" font-family="Georgia, serif" font-size="11.5" text-anchor="middle" fill="#1a1a1a">a) paraboloid of revolution</text>
+          <text x="110.0" y="166.0" font-family="Georgia, serif" font-size="11" text-anchor="middle" fill="#555">circular aperture</text>
+          <text x="110.0" y="184.0" font-family="Georgia, serif" font-size="11" text-anchor="middle" fill="#c0392b">pencil beam</text>
+          <text x="110.0" y="200.0" font-family="Georgia, serif" font-size="10.5" text-anchor="middle" fill="#555">tracking radar, satellite ground stations</text>
+          <g>
+            <rect x="217.0" y="61.0" width="86.0" height="46.0" fill="#eef1f5" stroke="#1a1a1a" stroke-width="1.6" />
+            <g stroke="#1a1a1a" stroke-width="0.9" opacity="0.55">
+              <path d="M218.6,98.6 L225.5,105.5" fill="none" />
+              <path d="M218.4,89.4 L234.5,105.5" fill="none" />
+              <path d="M218.2,80.2 L243.5,105.5" fill="none" />
+              <path d="M218.7,71.7 L252.5,105.5" fill="none" />
+              <path d="M218.5,62.5 L261.5,105.5" fill="none" />
+              <path d="M227.5,62.5 L270.5,105.5" fill="none" />
+              <path d="M236.5,62.5 L279.5,105.5" fill="none" />
+              <path d="M245.5,62.5 L288.5,105.5" fill="none" />
+              <path d="M254.5,62.5 L297.5,105.5" fill="none" />
+              <path d="M263.5,62.5 L301.9,100.9" fill="none" />
+              <path d="M272.5,62.5 L301.7,91.7" fill="none" />
+              <path d="M281.5,62.5 L301.5,82.5" fill="none" />
+              <path d="M290.5,62.5 L301.3,73.3" fill="none" />
+              <path d="M299.5,62.5 L301.8,64.8" fill="none" />
+            </g>
+          </g>
+          <g stroke="#555" stroke-width="1.2" fill="none" marker-end="url(#p43b)"><path d="M314.0,84.0 L342.0,84.0" /></g>
+          <ellipse cx="372.0" cy="84.0" rx="10.0" ry="26.0" fill="#fbe9e7" stroke="#c0392b" stroke-width="1.5" />
+          <text x="306.0" y="150.0" font-family="Georgia, serif" font-size="11.5" text-anchor="middle" fill="#1a1a1a">b) cut paraboloid</text>
+          <text x="306.0" y="166.0" font-family="Georgia, serif" font-size="11" text-anchor="middle" fill="#555">rectangular aperture</text>
+          <text x="306.0" y="184.0" font-family="Georgia, serif" font-size="11" text-anchor="middle" fill="#c0392b">vertical fan beam</text>
+          <text x="306.0" y="200.0" font-family="Georgia, serif" font-size="10.5" text-anchor="middle" fill="#555">surveillance and anti-collision radar</text>
+          <g>
+            <ellipse cx="456.0" cy="84.0" rx="25.0" ry="42.0" fill="#eef1f5" stroke="#1a1a1a" stroke-width="1.6" />
+            <g stroke="#1a1a1a" stroke-width="0.9" opacity="0.55">
+              <path d="M439.4,113.4 L449.2,123.2" fill="none" />
+              <path d="M434.4,99.4 L458.2,123.2" fill="none" />
+              <path d="M432.2,88.2 L464.4,120.4" fill="none" />
+              <path d="M432.8,79.8 L469.2,116.2" fill="none" />
+              <path d="M433.4,71.4 L472.6,110.6" fill="none" />
+              <path d="M435.4,64.4 L476.0,105.0" fill="none" />
+              <path d="M438.8,58.8 L478.0,98.0" fill="none" />
+              <path d="M442.2,53.2 L478.6,89.6" fill="none" />
+              <path d="M445.6,47.6 L479.2,81.2" fill="none" />
+              <path d="M451.8,44.8 L478.4,71.4" fill="none" />
+              <path d="M460.8,44.8 L474.8,58.8" fill="none" />
+            </g>
+          </g>
+          <g stroke="#555" stroke-width="1.2" fill="none" marker-end="url(#p43b)"><path d="M510.0,84.0 L538.0,84.0" /></g>
+          <ellipse cx="568.0" cy="84.0" rx="25.0" ry="11.0" fill="#fbe9e7" stroke="#c0392b" stroke-width="1.5" />
+          <text x="502.0" y="150.0" font-family="Georgia, serif" font-size="11.5" text-anchor="middle" fill="#1a1a1a">c) cut paraboloid</text>
+          <text x="502.0" y="166.0" font-family="Georgia, serif" font-size="11" text-anchor="middle" fill="#555">elliptical aperture</text>
+          <text x="502.0" y="184.0" font-family="Georgia, serif" font-size="11" text-anchor="middle" fill="#c0392b">horizontal fan beam</text>
+          <text x="502.0" y="200.0" font-family="Georgia, serif" font-size="10.5" text-anchor="middle" fill="#555">height-finding radar; used with (b)</text>
+          <g>
+            <rect x="608.0" y="62.0" width="88.0" height="44.0" fill="#eef1f5" stroke="#1a1a1a" stroke-width="1.6" />
+            <g stroke="#1a1a1a" stroke-width="0.9" opacity="0.55">
+              <path d="M609.4,99.4 L614.5,104.5" fill="none" />
+              <path d="M609.6,90.6 L623.5,104.5" fill="none" />
+              <path d="M609.1,81.1 L632.5,104.5" fill="none" />
+              <path d="M609.3,72.3 L641.5,104.5" fill="none" />
+              <path d="M609.5,63.5 L650.5,104.5" fill="none" />
+              <path d="M618.5,63.5 L659.5,104.5" fill="none" />
+              <path d="M627.5,63.5 L668.5,104.5" fill="none" />
+              <path d="M636.5,63.5 L677.5,104.5" fill="none" />
+              <path d="M645.5,63.5 L686.5,104.5" fill="none" />
+              <path d="M654.5,63.5 L694.8,103.8" fill="none" />
+              <path d="M663.5,63.5 L694.3,94.3" fill="none" />
+              <path d="M672.5,63.5 L694.5,85.5" fill="none" />
+              <path d="M681.5,63.5 L694.7,76.7" fill="none" />
+              <path d="M690.5,63.5 L694.9,67.9" fill="none" />
+            </g>
+          </g>
+          <g stroke="#555" stroke-width="1.2" fill="none" marker-end="url(#p43b)"><path d="M706.0,84.0 L734.0,84.0" /></g>
+          <ellipse cx="764.0" cy="84.0" rx="10.0" ry="26.0" fill="#fbe9e7" stroke="#c0392b" stroke-width="1.5" />
+          <text x="698.0" y="150.0" font-family="Georgia, serif" font-size="11.5" text-anchor="middle" fill="#1a1a1a">d) parabolic cylinder</text>
+          <text x="698.0" y="166.0" font-family="Georgia, serif" font-size="11" text-anchor="middle" fill="#555">rectangular aperture</text>
+          <text x="698.0" y="184.0" font-family="Georgia, serif" font-size="11" text-anchor="middle" fill="#c0392b">vertical fan beam</text>
+          <text x="698.0" y="200.0" font-family="Georgia, serif" font-size="10.5" text-anchor="middle" fill="#555">marine navigation radar</text>
+          <text x="64.0" y="36.0" font-family="Georgia, serif" font-size="10.5" text-anchor="middle" fill="#555">aperture</text>
+          <text x="176.0" y="36.0" font-family="Georgia, serif" font-size="10.5" text-anchor="middle" fill="#555">beam</text>
+        </svg>
+        <div class="caption">The aperture decides the beam: wherever the aperture is wide the beam is narrow. A round dish gives a pencil; a rectangle wide in one direction gives a fan narrow that way and broad the other; the cut ellipse turns the fan on its side.</div>
+      </div>
+
+      <p><strong>9. How the far field of a parabolic antenna is found.</strong></p>
+
+      <p><strong>The aperture-field method:</strong></p>
+      <p>$$ M_a, E_a \;\longrightarrow\; \vec{J}_{ms}, \vec{J}_{es} \;\longrightarrow\; \vec{A}_m, \vec{A} \;\longrightarrow\; \vec{E}, \vec{H} $$</p>
+      <p>From the primary feed and the reflecting property of the paraboloid, get $E_a$ and $H_a$ over the aperture (the aperture field). From the equivalence principle for electric and magnetic sources, together with the image construction, get $\vec{J}_{es}$ and $\vec{J}_{ms}$. From $\vec{J}_{ms}$ get $\vec{A}_m$ and from $\vec{J}_{es}$ get $\vec{A}$. From $\vec{A}_m$ and $\vec{A}$ get $\vec{E}$ and $\vec{H}$.</p>
+
+      <p><strong>The surface-current method:</strong> work from the current the incident field induces on the inner face of the reflector,</p>
+      <p>$$ \vec{J}_s = 2 \left( \hat{n} \times \vec{H}_i \right) $$</p>
+      <p>$$ \vec{H}_i \;\longrightarrow\; \vec{J}_s \;\longrightarrow\; \vec{A} \;\longrightarrow\; \vec{E}, \vec{H} $$</p>
+      <p>From the primary feed get $\vec{H}_i$, and with it $\vec{J}_s$. From $\vec{J}_s$ get $\vec{A}$, the integral being taken over the aperture. From $\vec{A}$ get $\vec{E}$ and $\vec{H}$.</p>
   </div>
   <hr />
 
