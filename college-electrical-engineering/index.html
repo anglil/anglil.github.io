@@ -4903,33 +4903,50 @@
     
   <div class="page" id="comm-page-39">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 39</div>
-  <p>3. Other types of filters introduction.
-   ① RC active filters.
-   Basic unit: adder, integrator, inverter.
-   Method: list the circuit's nodal voltages and replace currents with voltage equivalents for easier calculation.
-   ② Gm-C filters. Similar to ① method.
-   ③ Switch capacitor filters.</p>
-2. Maximum power transmission matching analysis.
-   
-  <div class="figure"><img src="images/comm_page_39_diag_1.png" class="diagram" alt="Page 39 Diagram 1" /></div>
-  <p>$$ Z_{in1} = \frac{1}{sC_f(1+g_mR_1)} + \frac{1}{R_1 + g_m} $$
-   $$ Z_{out1} = \frac{1}{sC_f(1+g_mR_3)} + \frac{1}{R_3 + g_m} $$</p>
-  <p>3. High-frequency amplifiers.
-1. Device model and characteristics.
-   BJT | MOSFET
-   $$ Z_{in1} = \frac{A Z_{out1} + B}{C Z_{out1} + D} $$
-   $$ Z_{out1} = \frac{D Z_{out1} + B}{C Z_{out1} + A} $$
-   $$ R_{m11} = \sqrt{\Delta} / 2a_{11} $$
-   $$ \Delta = R_{m11}^2 (A^*D + B^*C) - |AD - BC|^2 $$</p>
-  <p>2. Device basic state.
-   $$ \Delta &lt; 0 $$</p>
-  <p>3. CE state Miller effect:
-   $$ \Delta > 0 $$</p>
-  <p>4. In the unstable region, reduce C_f to neutralize the effect.
-   $$ g_m^2 > 4 g_{in} g_{out} \approx \frac{4}{R_e R_i} $$</p>
-  <p>5. The two ends are connected in parallel with a resistor.</p>
+    <p><strong>3. The other kinds of filter, in brief.</strong></p>
+    <p><strong>&#9312; The RC active filter.</strong> Its building blocks are the summer, the integrator and the inverter. The method: write down the node voltages of the circuit, replace the currents by auxiliary voltages so that everything becomes an operation on voltages, and the circuit can then be built from those blocks.</p>
+    <p><strong>&#9313; The $G_m$&ndash;C filter,</strong> handled the same way.</p>
+    <p><strong>&#9314; The switched-capacitor filter.</strong></p>
 
-  <div class="figure"><img src="images/comm_page_39_diag_2.png" class="diagram" alt="Page 39 Fallback Diagram" /></div>
+    <h3>III. High-Frequency Amplifiers</h3>
+    <p><strong>1. The device model and its activity.</strong></p>
+    <table style="border-collapse:collapse; margin:1rem 0; font-size:0.95rem;">
+      <tr><th style="padding:0.35rem 0.7rem; border:1px solid var(--border); background:var(--bg-box); text-align:left; vertical-align:middle;"></th><th style="padding:0.35rem 0.7rem; border:1px solid var(--border); background:var(--bg-box); text-align:left; vertical-align:middle;">BJT</th><th style="padding:0.35rem 0.7rem; border:1px solid var(--border); background:var(--bg-box); text-align:left; vertical-align:middle;">MOSFET</th></tr>
+      <tr><th style="padding:0.35rem 0.7rem; border:1px solid var(--border); background:var(--bg-box); text-align:left; vertical-align:middle;">zero<br><span style="font-weight:400; font-size:0.9em;">(from $C_{b'c}$, $C_{gd}$)</span></th><td style="padding:0.45rem 0.7rem; border:1px solid var(--border); vertical-align:middle;">$\dfrac{g_m}{2\pi C_{b'c}}$</td><td style="padding:0.45rem 0.7rem; border:1px solid var(--border); vertical-align:middle;">$\dfrac{g_m}{2\pi C_{gd}}$</td></tr>
+      <tr><th style="padding:0.35rem 0.7rem; border:1px solid var(--border); background:var(--bg-box); text-align:left; vertical-align:middle;">characteristic frequency<br><span style="font-weight:400; font-size:0.9em;">($\beta = 1$)</span></th><td style="padding:0.45rem 0.7rem; border:1px solid var(--border); vertical-align:middle;">$\dfrac{g_m}{2\pi (C_{b'e} + C_{b'c})}$</td><td style="padding:0.45rem 0.7rem; border:1px solid var(--border); vertical-align:middle;">$\dfrac{g_m}{2\pi (C_{gs} + C_{gd})}$</td></tr>
+      <tr><th style="padding:0.35rem 0.7rem; border:1px solid var(--border); background:var(--bg-box); text-align:left; vertical-align:middle;">maximum oscillation frequency<br><span style="font-weight:400; font-size:0.9em;">($G = 1$)</span></th><td style="padding:0.45rem 0.7rem; border:1px solid var(--border); vertical-align:middle;">$\dfrac{1}{2\pi}\sqrt{\dfrac{g_m}{4\, r_{bb'} C_{b'e} C_{b'c}}}$</td><td style="padding:0.45rem 0.7rem; border:1px solid var(--border); vertical-align:middle;">$\dfrac{1}{2\pi}\sqrt{\dfrac{g_m}{4\, r_g C_{gs} C_{gd}}}$</td></tr>
+    </table>
+    <p>A two-port is <em>active</em> when</p>
+    <p>$$ P = \operatorname{Re}\left\{ V_1 I_1^{*} \right\} + \operatorname{Re}\left\{ V_2 I_2^{*} \right\} < 0 $$</p>
+    <p>which for a transistor means</p>
+    <p>$$ g_m^2 > 4\, g_{in}\, g_{out} \approx \frac{4}{r_{b'e}\, R_L'} $$</p>
+
+    <p><strong>2. The basic configurations, and the Miller effect in the common-emitter stage.</strong></p>
+    <div class="figure"><img src="images/comm_page_39_diag_1.png" class="diagram" alt="Input side: the feedback capacitance C_f bridging input and output, the input voltage V_in, the controlled source g_m V_in and the load R_L, with Z_in looking in from the left" /><div class="caption">Looking in at the input.</div></div>
+    <p>$$ Z_{in} = \frac{1}{s C_f (1 + g_m R_L)} + \frac{1}{R_L^{-1} + g_m} $$</p>
+    <div class="figure"><img src="images/comm_page_39_diag_2.png" class="diagram" alt="Output side: the same device with the source resistance R_S at the input, the output voltage V_out, and Z_out looking back in from the right" /><div class="caption">Looking back in at the output.</div></div>
+    <p>$$ Z_{out} = \frac{1}{s C_f (1 + g_m R_S)} + \frac{1}{R_S^{-1} + g_m} $$</p>
+    <p>When both ports are conjugately matched, the matching inductances at the two ends have to resonate, at the working frequency, with the Miller capacitance plus the port's own capacitance.</p>
+
+    <p><strong>3. Matching for maximum power transfer.</strong></p>
+    <div class="figure"><img src="images/comm_page_39_diag_3.png" class="diagram" alt="Chain: source V_s with resistance R_S into an input matching network, then the device network, then an output matching network into the load R_L, with the impedances Z_mo1 and Z_mo2 and their conjugates marked at the two interfaces" /><div class="caption">The amplifier as an input match, the device, and an output match.</div></div>
+    <p>$$ Z_{mo1}^{*} = \frac{A\, Z_{mo2} + B}{C\, Z_{mo2} + D}, \qquad Z_{mo2}^{*} = \frac{D\, Z_{mo1} + B}{C\, Z_{mo1} + A} $$</p>
+    <p>from which</p>
+    <p>$$ R_{mo1(2)} = \frac{\sqrt{\Delta}}{2 a_{1(2)}}, \qquad j X_{mo1(2)} = \frac{b_{1(2)}}{2 a_{1(2)}} $$</p>
+    <p>where</p>
+    <p>$$ \Delta = \operatorname{Re}^2\!\left( A^{*} D + B^{*} C \right) - \left| AD - BC \right|^2 $$</p>
+    <p><strong>&#9312; The conditionally stable region.</strong> Where $\Delta < 0$, both ports cannot be conjugately matched at once.</p>
+    <p><strong>&#9313; The unconditionally stable region.</strong> Where $\Delta > 0$, they can.</p>
+    <p>For a transistor, $\Delta > 0$ whenever</p>
+    <p>$$ \omega < \frac{2 g_{in} g_{out}}{\sqrt{g_m^2 - 4 g_{in} g_{out}}\; C_f} $$</p>
+    <p>so that when the activity condition $g_m^2 > 4 g_{in} g_{out}$ fails, $\Delta > 0$ everywhere.</p>
+    <p><strong>Widening the unconditionally stable region.</strong></p>
+    <table style="border-collapse:collapse; margin:1rem 0; font-size:0.95rem;">
+      <tr><th style="padding:0.35rem 0.7rem; border:1px solid var(--border); background:var(--bg-box); text-align:left; vertical-align:middle;">what to do</th><th style="padding:0.35rem 0.7rem; border:1px solid var(--border); background:var(--bg-box); text-align:left; vertical-align:middle;">what it costs</th></tr>
+      <tr><td style="padding:0.45rem 0.7rem; border:1px solid var(--border); vertical-align:middle;">cancel $C_f$ in the unstable region &mdash; neutralisation</td><td style="padding:0.45rem 0.7rem; border:1px solid var(--border); vertical-align:middle;">more noise, lower $f_{\max}$</td></tr>
+      <tr><td style="padding:0.45rem 0.7rem; border:1px solid var(--border); vertical-align:middle;">raise $g_{in}$ (in a low-noise amplifier) or $g_{out}$ (in a power amplifier)</td><td style="padding:0.45rem 0.7rem; border:1px solid var(--border); vertical-align:middle;">the gain falls</td></tr>
+      <tr><td style="padding:0.45rem 0.7rem; border:1px solid var(--border); vertical-align:middle;">put a resistor across the BJT's two ports</td><td style="padding:0.45rem 0.7rem; border:1px solid var(--border); vertical-align:middle;">but the stable region widens</td></tr>
+    </table>
 
   </div>
   <hr />
