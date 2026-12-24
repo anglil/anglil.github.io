@@ -50,16 +50,16 @@
   <h3>Electronic Components' Two Stable Convertible Physical States</h3>
   <h3># Binary (0/1): Integer, Real, Character, and Instruction Storage, Processing, and Transmission Forms</h3>
   <h3># Octal (0-7) / Hexadecimal (0-9, A-F) ↔ Daily Life: Decimal (0-9)</h3>
-  <p>1. **Binary to Decimal:**
+  <p>1. <strong>Binary to Decimal:</strong>
    Each digit according to the weight × 2^i, i ∈ N</p>
-  <p>2. **Decimal to Binary:**
+  <p>2. <strong>Decimal to Binary:</strong>
    - Integer part: Divide by 2 and take the remainder (exact) + fractional part: Multiply by 2 and take the integer part (certain precision)</p>
-  <p>2. **Hexadecimal to Decimal:**
+  <p>2. <strong>Hexadecimal to Decimal:</strong>
    Each digit according to the weight × 16^i, i ∈ N</p>
-  <p>3. **Decimal to Hexadecimal:**
+  <p>3. <strong>Decimal to Hexadecimal:</strong>
    - Integer part: Divide by 16 and take the remainder (exact) + fractional part: Multiply by 16 and take the integer part (certain precision)
    - Octal and decimal conversion similar</p>
-  <p>3. **Hexadecimal, Octal ↔ Binary:**
+  <p>3. <strong>Hexadecimal, Octal ↔ Binary:</strong>
    Since 16 = 2^4, 8 = 2^3, so binary (2) = -1111(16), ternary (3) = -1111(8)
    Note: When converting from binary to hexadecimal or octal, center around the decimal point and expand by four digits (bits) as units. Not enough units are padded with 0.</p>
   </div>
@@ -133,22 +133,22 @@
   <div class="page" id="c-page-6">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 6</div>
   <h3>Basic Data Types and Constants:</h3>
-  <p>**Constants:** Values that do not change during program execution. Represented in various forms.</p>
+  <p><strong>Constants:</strong> Values that do not change during program execution. Represented in various forms.</p>
   <p>**Compiler classifies constants based on their representation forms. Different data types of constants occupy different bytes in the computer (char type: 1B; integer type: 4B; real type: 8B).**</p>
   <h3># 1. Integer Constants</h3>
-  <p>**1.1. Basic Integer Constants:**
-- **Two's Complement Representation:** Represents signed integers.
-- **Range:** -2^15 to 2^15 - 1.
-- **Input Format:**
+  <p><strong>1.1. Basic Integer Constants:</strong>
+- <strong>Two's Complement Representation:</strong> Represents signed integers.
+- <strong>Range:</strong> -2^15 to 2^15 - 1.
+- <strong>Input Format:</strong>
   - Decimal: 0-9, + or - (positive integers can be written without a +).
   - Long integer constants end with an "L", but if not explicitly written, they are considered as long integers.
   - Hexadecimal: 0-9, a-f (starting with 0x).
   - Octal: 0-7 (starting with 0).
   - Note: The sign in hexadecimal or octal constants is not part of the number itself; it is a prefix. Therefore, hexadecimal and octal are generally used for unsigned integer constants.</p>
-  <p>**1.2. Floating Point (Real) Constants:**
-- **Decimal Representation:** 0-9, + or - and decimal point (must be present).
-- **Scientific Notation:** A.eB, where A is an integer and can be positive or negative. B can be a decimal number.
-- **Formula:** P = S * 2^N.
+  <p><strong>1.2. Floating Point (Real) Constants:</strong>
+- <strong>Decimal Representation:</strong> 0-9, + or - and decimal point (must be present).
+- <strong>Scientific Notation:</strong> A.eB, where A is an integer and can be positive or negative. B can be a decimal number.
+- <strong>Formula:</strong> P = S * 2^N.
   - S: Mantissa
   - N: Exponent</p>
   </div>
@@ -157,18 +157,18 @@
     
   <div class="page" id="c-page-7">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 7</div>
-  <p>**Example: Decimal Real Number 97.6875**</p>
+  <p><strong>Example: Decimal Real Number 97.6875</strong></p>
   <p>$$(97.6875)_{10} = (1100001.1011)_2$$
 $$= (0.11000011011)_2 \times 2^7$$</p>
   <p>| 63 62 | 52 51 | 0 |
 | --- | --- | --- |
 | 1 | 1 | 0 |</p>
-  <p>**Note:**
+  <p><strong>Note:</strong>
 1. The sign bit of the mantissa is in the first bit of the 64 bits (bit 63).
 2. The original code of the mantissa after removing the sign bit is always "1" (any number can be normalized), so we can remove this bit and add it back during calculation.
 3. The exponent is converted to binary original code, then subtracted by 10 (2^10), so the 11 bits are then biased by 10.
 4. A real constant can be accurate to 13 decimal places (excluding the first digit), but there is still an error.</p>
-  <p>**3. Character Constants:**</p>
+  <p><strong>3. Character Constants:</strong></p>
   <p>- A single character enclosed in single quotes (single quotes) or a backslash followed by a character (escape character)
   - Examples: 'a', '*', '\n', '\x'</p>
   <p>- A character constant is stored in 1B (8 bits), storing the ASCII code value of the character (2^8 types).
@@ -185,15 +185,15 @@ $$= (0.11000011011)_2 \times 2^7$$</p>
   <p>C language data types: integer, real, character, enumeration, structure, pointer.
 Basic data types.</p>
   <h3>5. Basic Data Types Variables</h3>
-  <p>**Variable:** A variable is a memory location in the computer's memory that can hold a value that can change during the execution of the program. When declaring a variable, you specify the data type of the variable (variable name) to tell the system how much memory to allocate for the variable. Different variables can occupy different amounts of memory. The variable name must start with a letter (case-sensitive) or an underscore, followed by letters, digits, and underscores. In general, the number of characters in the variable name should not exceed 8; otherwise, it will not be recognized.</p>
+  <p><strong>Variable:</strong> A variable is a memory location in the computer's memory that can hold a value that can change during the execution of the program. When declaring a variable, you specify the data type of the variable (variable name) to tell the system how much memory to allocate for the variable. Different variables can occupy different amounts of memory. The variable name must start with a letter (case-sensitive) or an underscore, followed by letters, digits, and underscores. In general, the number of characters in the variable name should not exceed 8; otherwise, it will not be recognized.</p>
   <h3># 1. Integer Variables</h3>
-  <p>- **Short Integer (2B):** `short` or `short int` (signed) has a range of -2^15 to 2^15 - 1 (with sign).
-- **Unsigned Short Integer (2B):** `unsigned short` or `unsigned short int` (unsigned) has a range of 0 to 2^16 - 1.
-- **Basic Integer (2B):** `int` (signed) has a range of -2^15 to 2^15 - 1.
-- **Unsigned Integer (2B):** `unsigned int` or `unsigned` has a range of 0 to 2^16 - 1.
-- **Long Integer (4B):** `long` or `long int` (signed) has a range of -2^31 to 2^31 - 1.
-- **Unsigned Long Integer (4B):** `unsigned long` or `unsigned long int` (unsigned) has a range of 0 to 2^32 - 1.</p>
-  <p>**Note:**
+  <p>- <strong>Short Integer (2B):</strong> `short` or `short int` (signed) has a range of -2^15 to 2^15 - 1 (with sign).
+- <strong>Unsigned Short Integer (2B):</strong> `unsigned short` or `unsigned short int` (unsigned) has a range of 0 to 2^16 - 1.
+- <strong>Basic Integer (2B):</strong> `int` (signed) has a range of -2^15 to 2^15 - 1.
+- <strong>Unsigned Integer (2B):</strong> `unsigned int` or `unsigned` has a range of 0 to 2^16 - 1.
+- <strong>Long Integer (4B):</strong> `long` or `long int` (signed) has a range of -2^31 to 2^31 - 1.
+- <strong>Unsigned Long Integer (4B):</strong> `unsigned long` or `unsigned long int` (unsigned) has a range of 0 to 2^32 - 1.</p>
+  <p><strong>Note:</strong>
 1. A type declaration statement can define multiple variables, with variables separated by commas.
 2. When declaring variables, you can also initialize them (initialize) in the declaration. The values of these variables can be changed later in the program.
 3. For integer variables, if no input data is entered, the values are taken from the rightmost bits (i.e., from the least significant bit to the most significant bit).
@@ -297,23 +297,23 @@ char x; scanf("%c", &x);</p>
   <div class="page" id="c-page-12">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 12</div>
   <h3>Chapter 7: Operators - Expressions</h3>
-  <p>1. **Assignment Operator " = "**
-   - **Syntax**: `left_value (variable) = expression`
-   - **Function**: Assigns the value of the expression on the right to the variable on the left.
-   - **Note**: If the data types on both sides of the assignment operator are different, the system automatically converts the data type.
-   - **Example**: `x = x / 2` is equivalent to `x /= 2`.</p>
-  <p>2. **Arithmetic Operators**
-   - **Addition**: `+` (double: addition; single: increment)
-   - **Subtraction**: `-` (double: subtraction; single: decrement)
-   - **Multiplication**: `*` (double: multiplication)
-   - **Division**: `/` (double: division; integer division, truncates towards zero)
-   - **Modulo**: `%` (double: modulo, only used for integer division)
-   - **Arithmetic Expression**: A combination of operands and operators.
-   - **Note**: When different data types are mixed in arithmetic operations, the system automatically converts data types during the operation.
-   - **Type Conversion Order**: `char` (ASCII value operation) → `short` → `int` → `unsigned` → `long` → `double` (C language type conversion rules)
-   - **Example**: `(int)(x - y)` converts the result of `x - y` to `int`.
-   - **Example**: `(double)x / y` converts `x` to `double`.</p>
-  <p>3. **Relational Operators**
+  <p>1. <strong>Assignment Operator " = "</strong>
+   - <strong>Syntax</strong>: `left_value (variable) = expression`
+   - <strong>Function</strong>: Assigns the value of the expression on the right to the variable on the left.
+   - <strong>Note</strong>: If the data types on both sides of the assignment operator are different, the system automatically converts the data type.
+   - <strong>Example</strong>: `x = x / 2` is equivalent to `x /= 2`.</p>
+  <p>2. <strong>Arithmetic Operators</strong>
+   - <strong>Addition</strong>: `+` (double: addition; single: increment)
+   - <strong>Subtraction</strong>: `-` (double: subtraction; single: decrement)
+   - <strong>Multiplication</strong>: `*` (double: multiplication)
+   - <strong>Division</strong>: `/` (double: division; integer division, truncates towards zero)
+   - <strong>Modulo</strong>: `%` (double: modulo, only used for integer division)
+   - <strong>Arithmetic Expression</strong>: A combination of operands and operators.
+   - <strong>Note</strong>: When different data types are mixed in arithmetic operations, the system automatically converts data types during the operation.
+   - <strong>Type Conversion Order</strong>: `char` (ASCII value operation) → `short` → `int` → `unsigned` → `long` → `double` (C language type conversion rules)
+   - <strong>Example</strong>: `(int)(x - y)` converts the result of `x - y` to `int`.
+   - <strong>Example</strong>: `(double)x / y` converts `x` to `double`.</p>
+  <p>3. <strong>Relational Operators</strong>
    - `&lt;` (less than)
    - `&lt;=` (less than or equal to)
    - `>` (greater than)
@@ -393,7 +393,7 @@ $$</p>
     
   <div class="page" id="c-page-15">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 15</div>
-  <p>**Chapter Eight: Preprocessing**</p>
+  <p><strong>Chapter Eight: Preprocessing</strong></p>
   <h3>1. Macro Definition</h3>
   <h3># 1) Symbolic Constants</h3>
   <p>Function: To reduce the amount of repeated writing of certain characters in the program, define this character string as a symbolic constant.</p>
@@ -541,7 +541,7 @@ if A != 0 and B == 0 -&gt; Ax^2 + C = 0. if A*C &lt; 0, the equation has two rea
   <p>---</p>
   <p>$C=0$, $x_{1}=0$, $x_{2}=-\frac{B}{A}$ (and real roots)</p>
   <p>$C\neq 0$, $D=B^{2}-4AC$. $\left\{\begin{array}{ll}D\geqslant 0, & x_{1}=\frac{-B-\operatorname{sgn}(B)\sqrt{D}}{2A}, x_{2}=\frac{C}{A x_{1}} \\ D&lt;0, & x_{1,2}=\frac{-B\pm\mathrm{j}\sqrt{-D}}{2A} \text{. Conjugate complex roots.}\end{array}\right.$</p>
-  <p>**2. Flowchart**</p>
+  <p><strong>2. Flowchart</strong></p>
   <p>Input A B C</p>
   <p>- If A = 0?
   - If B = 0?
@@ -556,7 +556,7 @@ if A != 0 and B == 0 -&gt; Ax^2 + C = 0. if A*C &lt; 0, the equation has two rea
   - If D &lt; 0?
     - $x_{1,2}=\frac{-B\pm\mathrm{j}\sqrt{-D}}{2A}$</p>
   <p>Output $x_{1}$, $x_{2}$</p>
-  <p>**3. Source Code**</p>
+  <p><strong>3. Source Code</strong></p>
   <pre><code class="language-c">#include &lt;stdio.h&gt;
 #include &lt;math.h&gt;
 
@@ -1173,18 +1173,18 @@ then exit the loop</p>
   <div class="page" id="c-page-24">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 24</div>
   <p>4. Algorithm Examples.</p>
-  <p>**break statement:**
+  <p><strong>break statement:</strong>
 - Exit switch structure (after case (constant expression) statement).
 - Exit current loop structure. (A conditional structure should be included in the current loop to determine when to exit.)</p>
-  <p>**continue statement:**
+  <p><strong>continue statement:</strong>
 - Ends the current loop execution but does not exit the loop structure.
 (similarly, an if unit determining when to "continue" the present circle is needed!)</p>
-  <p>**1. Listing Algorithm:**
+  <p><strong>1. Listing Algorithm:</strong>
 - List all possible situations. Use the given conditions in the problem to verify which ones are needed.
 - Commonly used to solve "whether it exists" or "how many possibilities" types of problems.</p>
-  <p>**2. Trial Algorithm:**
+  <p><strong>2. Trial Algorithm:</strong>
 - If the things to be listed are not known, start from the initial situation and gradually try until the given conditions are met.</p>
-  <p>**3. Cipher Problem:**
+  <p><strong>3. Cipher Problem:</strong>
 - Encryption: Each English letter in the text is replaced with the letter nine positions after it. Non-English letters remain unchanged.
 - If it exceeds 'z' or 'Z', it will cycle back to the beginning of the alphabet.
 - Decryption: The inverse operation of encryption.</p>
@@ -1326,19 +1326,19 @@ e.g., P(int n) without a ";" at the end!
     
   <div class="page" id="c-page-28">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 28</div>
-  <p>**Inner Peace**</p>
+  <p><strong>Inner Peace</strong></p>
   <p>4. A C program has only one `main()`, but other functions can be arbitrary. When `main()` starts executing, it encounters functions and calls them (from .c or .h files).</p>
   <p>5. A C program can have all functions in one file or in multiple files.</p>
   <p>1. Function Call</p>
-  <p>**Function Call vs. Function Definition:**</p>
-  <p>- **Definition:** `type identifier function_name (type identifier param1, type identifier param2...);`
-- **Call:** `function_name (actual parameter list).`</p>
-  <p>**Function Prototype:** `type identifier function_name (param1 type, param2 type...).`</p>
+  <p><strong>Function Call vs. Function Definition:</strong></p>
+  <p>- <strong>Definition:</strong> `type identifier function_name (type identifier param1, type identifier param2...);`
+- <strong>Call:</strong> `function_name (actual parameter list).`</p>
+  <p><strong>Function Prototype:</strong> `type identifier function_name (param1 type, param2 type...).`</p>
   <p>↓</p>
-  <p>**The essence is to describe the function being called in the calling function.**</p>
+  <p><strong>The essence is to describe the function being called in the calling function.</strong></p>
   <p>↓</p>
   <p>**The purpose is to make the compiler easy to check "function type", "parameter count", and "parameter type" with the function being called.**</p>
-  <p>**Note:**
+  <p><strong>Note:</strong>
 1. Function calls can appear in expressions: they return a value.
 2. They can also be used as statements: they do not return a value, just perform an operation.
 3. For example, `void` type.</p>
@@ -1636,13 +1636,13 @@ main()
     hanoi(n, x, y, z);
 }
 </code></pre>
-  <p>- **Data Types**
-  - **Non-derived types**: void type, integer type, floating-point type.
-  - **Derived types**: functions, arrays, pointers, structures, unions, enumerations.
-- **Storage Types**
-  - **Automatic**: auto or none
-  - **Register**: register
-  - **Static (file scope)**: static</p>
+  <p>- <strong>Data Types</strong>
+  - <strong>Non-derived types</strong>: void type, integer type, floating-point type.
+  - <strong>Derived types</strong>: functions, arrays, pointers, structures, unions, enumerations.
+- <strong>Storage Types</strong>
+  - <strong>Automatic</strong>: auto or none
+  - <strong>Register</strong>: register
+  - <strong>Static (file scope)</strong>: static</p>
   <pre><code class="language-c"></code></pre>
   </div>
   <hr />
@@ -1652,35 +1652,35 @@ main()
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 38</div>
   <h3>Arrays</h3>
   <h3># Arrays:
-- **Arrays**: A collection of elements of the same data type.
-- **One-dimensional array definition**: `type arrayName[constantExpression];`
-- **Two-dimensional array definition**: `type arrayName[constantExpression1][constantExpression2];`</h3>
+- <strong>Arrays</strong>: A collection of elements of the same data type.
+- <strong>One-dimensional array definition</strong>: `type arrayName[constantExpression];`
+- <strong>Two-dimensional array definition</strong>: `type arrayName[constantExpression1][constantExpression2];`</h3>
   <h3># Notes:
-1. **Array elements**: Also known as subscripts. `a[i]` represents the `i`th element of array `a[]`.
-2. **Constant expression**: The value of the constant expression is the number of elements in the array. For a two-dimensional array, the element count is `m * (sizeof(arrayName) / sizeof(dataType))`.
-3. **Array naming rules**: Same as variable names.
-4. **Constant expression**: Must be of integer type, can include symbolic constants (ASCII codes), but not variables or parameters!
-5. **In multi-dimensional arrays, count from the last dimension to the first**: 
+1. <strong>Array elements</strong>: Also known as subscripts. `a[i]` represents the `i`th element of array `a[]`.
+2. <strong>Constant expression</strong>: The value of the constant expression is the number of elements in the array. For a two-dimensional array, the element count is `m * (sizeof(arrayName) / sizeof(dataType))`.
+3. <strong>Array naming rules</strong>: Same as variable names.
+4. <strong>Constant expression</strong>: Must be of integer type, can include symbolic constants (ASCII codes), but not variables or parameters!
+5. <strong>In multi-dimensional arrays, count from the last dimension to the first</strong>: 
    - For example, `a[3][4]` storage order: `a[0][0] -> a[0][1] -> a[0][2] -> a[1][0] -> a[1][1] -> a[1][2] -> a[2][0] -> a[2][1] -> a[2][2] -> a[2][3] -> a[2][4]`.</h3>
   <h3># 1. Providing data to array elements:
-1. **Using assignment statements**: `a[i] = xx`
-2. **Using input functions in loop structures**: `scanf("%d", &a[i]);`
-3. **Directly in declaration**: Can only initialize "static" arrays, i.e., external (extern) and static (static) types. Example:</h3>
+1. <strong>Using assignment statements</strong>: `a[i] = xx`
+2. <strong>Using input functions in loop structures</strong>: `scanf("%d", &a[i]);`
+3. <strong>Directly in declaration</strong>: Can only initialize "static" arrays, i.e., external (extern) and static (static) types. Example:</h3>
   <pre><code class="language-c">static int a[5] = {1, 3, 5, 6, 10};
 </code></pre>
-  <p>- **Note**: In most machine systems, you can also initialize local dynamic (auto) arrays at declaration time. Example:</p>
+  <p>- <strong>Note</strong>: In most machine systems, you can also initialize local dynamic (auto) arrays at declaration time. Example:</p>
   <pre><code class="language-c">int a[5] = {1, 3, 5, 6, 10};
 </code></pre>
-  <p>- **Note**: At compile time, the space is allocated.</p>
+  <p>- <strong>Note</strong>: At compile time, the space is allocated.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-39">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 39</div>
-  <p>**Note:**</p>
+  <p><strong>Note:</strong></p>
   <p>The note discusses array initialization and matrix multiplication in C programming. It explains that arrays not initialized with a specific value will be automatically initialized to zero. It also demonstrates a simple example of matrix multiplication.</p>
-  <p>**Code:**</p>
+  <p><strong>Code:</strong></p>
   <pre><code class="language-c">#include &lt;stdio.h&gt;
 
 void main(void)
@@ -1712,7 +1712,7 @@ void main(void)
     }
 }
 </code></pre>
-  <p>**Explanation:**</p>
+  <p><strong>Explanation:</strong></p>
   <p>The code initializes two 2x4 and 4x3 matrices, `a` and `b`, respectively. It then calculates the product of these matrices and stores the result in a 2x3 matrix `c`. The result is printed out in a formatted manner.</p>
   </div>
   <hr />
@@ -1745,20 +1745,20 @@ void main(void)
     
   <div class="page" id="c-page-41">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 41</div>
-  <p>**Note on String Input/Output Examples from Textbook P202-204**</p>
+  <p><strong>Note on String Input/Output Examples from Textbook P202-204</strong></p>
   <p>4) String Processing Functions in `&lt;string.h>`</p>
   <p>- **puts(char *str):** Outputs a string to the screen. Stops at '\0'.
 - **Functionality similar to `printf("%s", str)` or `putchar(str[i])` (where `i` is the index of the character in the string).**</p>
   <p>- **gets(char *str):** Reads a string into a defined dynamic string array and returns the string address. Stops at '\n'.
-- **Functionality similar to `scanf("%s", str)` or `getchar()` (reading character by character).**</p>
+- <strong>Functionality similar to `scanf("%s", str)` or `getchar()` (reading character by character).</strong></p>
   <p>- **strcat(char *dest, const char *src):** Concatenates.
-- **The destination array must be large enough to hold the concatenated string.**
-- **The source string can be a string constant, e.g., `strcat(a, "abcdefg")`.**</p>
+- <strong>The destination array must be large enough to hold the concatenated string.</strong>
+- <strong>The source string can be a string constant, e.g., `strcat(a, "abcdefg")`.</strong></p>
   <p>- **strncpy(char *dest, const char *src, size_t n):** Copies.
-- **The destination array must be large enough to hold the copied string.**
+- <strong>The destination array must be large enough to hold the copied string.</strong>
 - **Initialization can only be done using assignment statements, not declarations. However, the function can be used to copy up to `n` characters from `src` to `dest`.**</p>
   <p>- **strcmp(char *str1, const char *str2):** Compares strings.
-- **Compares strings in lexicographical order (ASCII values).**
+- <strong>Compares strings in lexicographical order (ASCII values).</strong>
 - **Returns 0 if equal, a negative value if `str1` is less than `str2`, and a positive value if `str1` is greater than `str2`.**</p>
   </div>
   <hr />
@@ -1948,11 +1948,11 @@ return;
     
   <div class="page" id="c-page-48">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 48</div>
-  <p>**Note:** A pointer of a certain type can only point to variables of that type because the addresses of variables of different types are different.</p>
+  <p><strong>Note:</strong> A pointer of a certain type can only point to variables of that type because the addresses of variables of different types are different.</p>
   <p>(3) Initialize pointer variables.
 During the startup program, all uninitialized variables contain garbage.
 Similarly, uninitialized pointers will contain unknown memory addresses.</p>
-  <p>**Diagram:**</p>
+  <p><strong>Diagram:</strong></p>
   <p>Unknown variable: a [???]</p>
   <p>Pointer to unknown variable: p [???]</p>
   <p>Therefore, just as we initialize variables, we should initialize pointers when declaring and defining them:</p>
@@ -2141,9 +2141,6 @@ int main(void)
   int (*p)[4];
   p = a;
   p[0] = &amp;a[0][0];
-  p[1] = &amp;a[0][1];
-  p[2] = &amp;a[1][0];
-  p[3] = &amp;a[1][1];
   </code></pre>
   <p>5. Pointer as Function Parameter
 - This has been discussed in "Pointer Application". It's an effective way of passing addresses.</p>
@@ -2160,7 +2157,7 @@ int main(void)
     
   <div class="page" id="c-page-55">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 55</div>
-  <p>**Note:** The function returns a pointer within the function's scope. It must not return a pointer to the function's local variables or a pointer to `void`.</p>
+  <p><strong>Note:</strong> The function returns a pointer within the function's scope. It must not return a pointer to the function's local variables or a pointer to `void`.</p>
   <p>7. Pointer to a function — Function pointer.</p>
   <p>Function type: return type of the function
 Address: entry address.
@@ -2188,13 +2185,13 @@ field list
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 56</div>
   <h3>Fifteen. Storage Allocation Functions</h3>
   <p>When needing to reserve storage space for an object, C language provides two options:</p>
-  <p>1. **Static Storage Allocation**
-2. **Dynamic Storage Allocation**</p>
+  <p>1. <strong>Static Storage Allocation</strong>
+2. <strong>Dynamic Storage Allocation</strong></p>
   <h3># 1. Storage Usage</h3>
-  <p>- **Program Storage**: Main and all function arguments used in memory.
-- **Data Storage**: Global variables and constants, local variables, dynamic data storage.
-- **Stack Storage**: At any given moment, the same function may have multiple versions in the stack. When the function is in use (i.e., during execution), it may have multiple copies of its local variables. These copies are stored in the stack. When the function returns, the stack is deallocated.
-- **Heap Storage**: Allocates a block of memory for the program. Used during program execution for dynamic memory allocation. When the memory is no longer needed, it must be deallocated.</p>
+  <p>- <strong>Program Storage</strong>: Main and all function arguments used in memory.
+- <strong>Data Storage</strong>: Global variables and constants, local variables, dynamic data storage.
+- <strong>Stack Storage</strong>: At any given moment, the same function may have multiple versions in the stack. When the function is in use (i.e., during execution), it may have multiple copies of its local variables. These copies are stored in the stack. When the function returns, the stack is deallocated.
+- <strong>Heap Storage</strong>: Allocates a block of memory for the program. Used during program execution for dynamic memory allocation. When the memory is no longer needed, it must be deallocated.</p>
   <h3># 2. Static Storage Allocation</h3>
   <p>When defining variables, arrays, pointers, and structures, the source program must reserve space for them. The amount of memory reserved cannot be changed during program execution.</p>
   <h3># 3. Dynamic Storage Allocation</h3>
@@ -2205,7 +2202,7 @@ field list
     
   <div class="page" id="c-page-57">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 57</div>
-  <p>**Diagram:**</p>
+  <p><strong>Diagram:</strong></p>
   <p>Stack</p>
 Static memory allocation: `int x;` 
   <div class="figure"><img src="images/c_page_57_diag_1.png" class="diagram" alt="Page 57 Diagram 1" /></div>
@@ -2229,23 +2226,23 @@ Static memory allocation: `int x;`
     
   <div class="page" id="c-page-58">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 58</div>
-  <p>2. **Dynamic Memory Allocation (calloc)**</p>
-  <p>- **Mainly for arrays, takes parameters as element count and size of each element.**
-   - **Example:**</p>
+  <p>2. <strong>Dynamic Memory Allocation (calloc)</strong></p>
+  <p>- <strong>Mainly for arrays, takes parameters as element count and size of each element.</strong>
+   - <strong>Example:</strong></p>
   <pre><code class="language-c">     int *p;
      p = (int*)calloc(200, sizeof(int));
      </code></pre>
-  <p>- **Stack Heap**</p>
-  <p>3. **Memory Re-allocation (realloc)**</p>
-  <p>- **For memory allocated in the heap using malloc. realloc deletes or expands this space, changing the block size.**
-   - **Example:**</p>
+  <p>- <strong>Stack Heap</strong></p>
+  <p>3. <strong>Memory Re-allocation (realloc)</strong></p>
+  <p>- <strong>For memory allocated in the heap using malloc. realloc deletes or expands this space, changing the block size.</strong>
+   - <strong>Example:</strong></p>
   <pre><code class="language-c">     p = realloc(original_address, n * sizeof(type));
      </code></pre>
-  <p>- **If original block size is m.**
+  <p>- <strong>If original block size is m.</strong>
      - If n > m, allocate n - m space.
      - If n &lt; m, delete m - n space.</p>
-  <p>4. **Freeing Allocated Memory (free)**</p>
-  <p>- **free declaration:**</p>
+  <p>4. <strong>Freeing Allocated Memory (free)</strong></p>
+  <p>- <strong>free declaration:</strong></p>
   <pre><code class="language-c">     void free(void *p); /* p is the address of the allocated memory */
      </code></pre>
   <p>- **free does not free the pointer, but free the memory in the heap. free does not change the pointer's value (address). After free, using the pointer will cause a logical error.**</p>
@@ -2286,7 +2283,7 @@ Static memory allocation: `int x;`
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 60</div>
   <h3>Function 2: Fill each row of the 2D array according to the number of elements specified in the first row.
 # Parameters:
-- **table**: Pointer to the 2D array.
+- <strong>table</strong>: Pointer to the 2D array.
 # Return:
 - None.</h3>
   <pre><code class="language-c">void fill(int** table) {
@@ -2324,23 +2321,23 @@ int main(void) {
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 61</div>
   <h3>Chapter 16: Enumerations, Structures, Unions, and Type Definitions</h3>
   <h3># 1. Type Definitions:
-- **Type Definition**: Any type (basic or derived) can be defined as a new name for better understanding. It is recommended to use uppercase for type names to distinguish them from existing data types.</h3>
+- <strong>Type Definition</strong>: Any type (basic or derived) can be defined as a new name for better understanding. It is recommended to use uppercase for type names to distinguish them from existing data types.</h3>
   <pre><code class="language-c">  typedef int INTEGER;
   typedef char* STRING;
   </code></pre>
-  <p>- **Example**: Using the new name to declare variables:</p>
+  <p>- <strong>Example</strong>: Using the new name to declare variables:</p>
   <pre><code class="language-c">  STRING strArray[20];
   </code></pre>
-  <p>- **Analogous to**: `#define PI 3.1415926`.</p>
+  <p>- <strong>Analogous to</strong>: `#define PI 3.1415926`.</p>
   <h3># 2. Enumerations:
-- **Enumerations**: Based on standard integer types, each integer value is assigned a specific name (enumeration constant) to improve program readability. If not explicitly defined, enumeration constants default to 0, 1, 2, etc.
-  - **Declaration**: `enum type_name { enumeration_constants};`</h3>
+- <strong>Enumerations</strong>: Based on standard integer types, each integer value is assigned a specific name (enumeration constant) to improve program readability. If not explicitly defined, enumeration constants default to 0, 1, 2, etc.
+  - <strong>Declaration</strong>: `enum type_name { enumeration_constants};`</h3>
   <pre><code class="language-c">    enum color { red, blue, green, white };
     </code></pre>
-  <p>- **Variable Declaration**: `enum color skyColor; enum color flagColor;`
-  - **Assignment**: `skyColor = blue; flagColor = red;`
-  - **Comparison**: Enumerations can be compared using `==`, `>`, `&lt;` relationships.
-  - **Switch Case**: Since enumeration constants correspond to integers, they can be used in any integer data operations.</p>
+  <p>- <strong>Variable Declaration</strong>: `enum color skyColor; enum color flagColor;`
+  - <strong>Assignment</strong>: `skyColor = blue; flagColor = red;`
+  - <strong>Comparison</strong>: Enumerations can be compared using `==`, `>`, `&lt;` relationships.
+  - <strong>Switch Case</strong>: Since enumeration constants correspond to integers, they can be used in any integer data operations.</p>
   <pre><code class="language-c">    enum day { Sun, Mon, Tue, Wed, Thu, Fri, Sat };
     enum state day date; // Define enumeration variable
     switch (date) {
@@ -2355,8 +2352,8 @@ int main(void) {
   <div class="page" id="c-page-62">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 62</div>
   <h3>Conversion of Enum Types</h3>
-  <p>- **Implicit Assignment**: `int x; enum color y; x = blue; y = 2; /* may be warning */`
-- **Explicit Assignment**: `enum color y; y = (enum color)2;`</p>
+  <p>- <strong>Implicit Assignment</strong>: `int x; enum color y; x = blue; y = 2; /* may be warning */`
+- <strong>Explicit Assignment</strong>: `enum color y; y = (enum color)2;`</p>
   <h3>Initialization</h3>
   <p>- If not initialized manually, the system automatically initializes enums in order 0, 1, 2, ...
 - Manually initialized enums only need to be initialized in the definition. If a specific enum is initialized, subsequent enums will be initialized automatically.
@@ -2496,8 +2493,8 @@ struct student xx6
     
   <div class="page" id="c-page-66">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 66</div>
-  <p>**17. Text Input/Output**</p>
-  <p>1. **File:**
+  <p><strong>17. Text Input/Output</strong></p>
+  <p>1. <strong>File:</strong>
    - For storing data records and related external data.
    - When the system is turned off, the content in memory will be lost. Files store data.
    - Files are stored in auxiliary storage (magnetic disk, hard disk, CD, DVD, tape).
@@ -2509,12 +2506,12 @@ struct student xx6
    - The place where the data required by the program is stored.
    - File information table: defined in stdio.h of FILE type structure, containing
    - File corresponding to the operating system name and the current position in the file.</p>
-  <p>2. **Stream:**
+  <p>2. <strong>Stream:</strong>
    - Data source or destination is a file (including program source code) or
    - Physical device (keyboard, printer), data input and output in the form of streams.
    - Text stream: formed by character sequences, each line ends with a '\n' (line feed).
    - Binary stream: formed by integer, real numbers, etc., using their own storage representation.</p>
-  <p>3. **Stream-File Processing:**
+  <p>3. <strong>Stream-File Processing:</strong>
    - File: a logical entity in the program, with a name and a file name in the operating system.
    - Stream: a logical entity created by the program.</p>
   </div>
@@ -2803,29 +2800,29 @@ int main(void) {
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 75</div>
   <h3>Chapter 18: Binary Input/Output</h3>
   <h3># Text:
-- **Text**: Uses ASCII values stored in memory. End: EOF. feof(p) = 0 (end of file).
-- **Binary**: Data in binary form. End: feof(p) = 1.</h3>
+- <strong>Text</strong>: Uses ASCII values stored in memory. End: EOF. feof(p) = 0 (end of file).
+- <strong>Binary</strong>: Data in binary form. End: feof(p) = 1.</h3>
   <h3># Modes:
-- **r+**: Read/Write. File exists: Open, set file pointer to beginning.
-- **w+**: Read/Write. File exists: Delete original content, open.
-- **a+**: Read/Append. File exists: Open, set file pointer to end.
-- **rb**: Read/Write. File exists: Open, set file pointer to beginning.
-- **wb**: Read/Write. File exists: Open, set file pointer to beginning.
-- **ab**: Read/Write. File exists: Open, set file pointer to beginning.
-- **rb+**: Read/Write. File exists: Open, set file pointer to beginning.
-- **wb+**: Read/Write. File exists: Open, set file pointer to beginning.
-- **ab+**: Read/Write. File exists: Open, set file pointer to beginning.</h3>
+- <strong>r+</strong>: Read/Write. File exists: Open, set file pointer to beginning.
+- <strong>w+</strong>: Read/Write. File exists: Delete original content, open.
+- <strong>a+</strong>: Read/Append. File exists: Open, set file pointer to end.
+- <strong>rb</strong>: Read/Write. File exists: Open, set file pointer to beginning.
+- <strong>wb</strong>: Read/Write. File exists: Open, set file pointer to beginning.
+- <strong>ab</strong>: Read/Write. File exists: Open, set file pointer to beginning.
+- <strong>rb+</strong>: Read/Write. File exists: Open, set file pointer to beginning.
+- <strong>wb+</strong>: Read/Write. File exists: Open, set file pointer to beginning.
+- <strong>ab+</strong>: Read/Write. File exists: Open, set file pointer to beginning.</h3>
   <h3># Functions:
-- **fread()**: int fread(char *ptr, unsigned size, unsigned n, FILE *p).
-  - **ptr**: Pointer to the memory location to store the data.
-  - **size**: Size of each data item in bytes.
-  - **n**: Number of data items.
-  - **p**: Pointer to the file stream.
-- **fwrite()**: int fwrite(char *ptr, unsigned size, unsigned n, FILE *p).
-  - **ptr**: Pointer to the memory location to store the data.
-  - **size**: Size of each data item in bytes.
-  - **n**: Number of data items.
-  - **p**: Pointer to the file stream.</h3>
+- <strong>fread()</strong>: int fread(char *ptr, unsigned size, unsigned n, FILE *p).
+  - <strong>ptr</strong>: Pointer to the memory location to store the data.
+  - <strong>size</strong>: Size of each data item in bytes.
+  - <strong>n</strong>: Number of data items.
+  - <strong>p</strong>: Pointer to the file stream.
+- <strong>fwrite()</strong>: int fwrite(char *ptr, unsigned size, unsigned n, FILE *p).
+  - <strong>ptr</strong>: Pointer to the memory location to store the data.
+  - <strong>size</strong>: Size of each data item in bytes.
+  - <strong>n</strong>: Number of data items.
+  - <strong>p</strong>: Pointer to the file stream.</h3>
   </div>
   <hr />
 
@@ -2893,7 +2890,7 @@ int main(int argc, char *argv[])
   <div class="page" id="c-page-78">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 78</div>
   <h3>Twenty. Bit Operations in Operations</h3>
-  <p>1. **Priority Table**</p>
+  <p>1. <strong>Priority Table</strong></p>
   <p>| Operator | Description | Example | Side Effects | Associativity | Priority |
 |----------|-------------|---------|--------------|---------------|----------|
 | Identifier | data | - | - | - | 16 |
@@ -2938,15 +2935,15 @@ int main(int argc, char *argv[])
 | &= ^= |= | Bitwise AND, XOR, OR | a &= b | N            | Left to Right | 1          |
 | ,        | Comma       | a, b, c | N            | Left to Right | 1          |</p>
   <h3>Bitwise Operations</h3>
-  <p>1. **Bitwise Operations**
-   - **Bitwise AND (&)**: 2 & 1 = 0
-   - **Bitwise OR (|)**: 2 | 1 = 3
-   - **Bitwise XOR (^)**: 2 ^ 1 = 3
-   - **Bitwise NOT (~)**: ~2 = -3</p>
-  <p>2. **Shift Operations**
-   - **Right Shift (>>)**: Left operand is the number to be shifted, right operand is the number of positions to shift. Overflow is discarded, shifted to 0.
-   - **Left Shift (&lt;&lt;)**: Left operand is the number to be shifted, right operand is the number of positions to shift. Overflow is discarded, shifted to 0.</p>
-  <p>3. **Rotation Operation**
+  <p>1. <strong>Bitwise Operations</strong>
+   - <strong>Bitwise AND (&)</strong>: 2 & 1 = 0
+   - <strong>Bitwise OR (|)</strong>: 2 | 1 = 3
+   - <strong>Bitwise XOR (^)</strong>: 2 ^ 1 = 3
+   - <strong>Bitwise NOT (~)</strong>: ~2 = -3</p>
+  <p>2. <strong>Shift Operations</strong>
+   - <strong>Right Shift (>>)</strong>: Left operand is the number to be shifted, right operand is the number of positions to shift. Overflow is discarded, shifted to 0.
+   - <strong>Left Shift (&lt;&lt;)</strong>: Left operand is the number to be shifted, right operand is the number of positions to shift. Overflow is discarded, shifted to 0.</p>
+  <p>3. <strong>Rotation Operation</strong>
    - Rotate a number left or right by n positions.</p>
   </div>
   <hr />
@@ -2990,24 +2987,24 @@ uint16_t rotate16Left(uint16_t num, int n)
     
   <div class="page" id="c-page-81">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 81</div>
-  <p>**Twenty-One. Linked List.**</p>
-  <p>1. **Structure.**</p>
+  <p><strong>Twenty-One. Linked List.</strong></p>
+  <p>1. <strong>Structure.</strong></p>
   <p>HEAD -> [Node1] -> [Node2] -> ... -> [NodeN]</p>
   <p>Data Field: Stores data elements. Pointer Field: Stores the address of the next node element.</p>
-  <p>**Node Structure:**</p>
+  <p><strong>Node Structure:</strong></p>
   <pre><code class="language-c">   struct Node {
        int data;
        struct Node *next;
    };
    </code></pre>
-  <p>2. **Initialization:**</p>
+  <p>2. <strong>Initialization:</strong></p>
   <pre><code class="language-c">   struct Node *head = NULL;  // Head pointer; NULL: null pointer. HEAD = NULL is an empty list.
    </code></pre>
-  <p>2. **Application:**</p>
+  <p>2. <strong>Application:</strong></p>
   <pre><code class="language-c">   struct Node *malloc(size_t size);  // Allocate memory for a node.
    free(p);  // Free memory allocated for a node.
    </code></pre>
-  <p>2. **Example:**</p>
+  <p>2. <strong>Example:</strong></p>
   <pre><code class="language-c">   #include &lt;stdio.h&gt;
    #include &lt;stdlib.h&gt;
 
@@ -3172,7 +3169,7 @@ void delete(struct node **head, ET x) {
         printf("node not in the list.\n"); return;
 }
 </code></pre>
-  <p>$q = lookup(*head, x) /* Find the node containing element x before the node q. */</p>
+  <p><code>q = lookup(*head, x);</code> /* find the node containing element x, before node q */</p>
 
   <div class="figure"><img src="images/c_page_85_diag_1.png" class="diagram" alt="Page 85 Fallback Diagram" /></div>
 
@@ -3218,7 +3215,7 @@ where \( a_k \neq 0 \) for \( k = 1, 2, ..., m \), and \( e_m > e_{m-1} > ... > 
     
   <div class="page" id="c-page-87">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 87</div>
-  <p>1. **Polynomial Linked List Generation**</p>
+  <p>1. <strong>Polynomial Linked List Generation</strong></p>
   <pre><code class="language-c">struct node *create() /* Returns the head pointer of the linked list */
 {
     struct node *head = NULL, *p, *k = NULL;
@@ -3241,7 +3238,7 @@ where \( a_k \neq 0 \) for \( k = 1, 2, ..., m \), and \( e_m > e_{m-1} > ... > 
     return head;
 }
 </code></pre>
-  <p>2. **Polynomial Linked List Deletion**</p>
+  <p>2. <strong>Polynomial Linked List Deletion</strong></p>
   <pre><code class="language-c">void throw(struct node *head) /* Takes the head of the linked list as parameter */
 {
     struct node *p, *k = head;
@@ -3371,24 +3368,24 @@ void main()
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 1</div>
   <pre><code class="language-cpp">C++
 </code></pre>
-  <p>**1. Variables:**
+  <p><strong>1. Variables:</strong>
 - Variables: Values do not change during program execution.
 - Types: Integer, Real, Character, String, Bit.</p>
-  <p>**Variables:**
+  <p><strong>Variables:</strong>
 - `auto`: Temporary storage (stack mode).
 - `static`: Fixed address in memory, valid throughout the program execution.
 - `extern`: Can be referenced in all functions and programs.
 - `register`: General-purpose register.</p>
-  <p>**Symbolic Constants:**
+  <p><strong>Symbolic Constants:</strong>
 - `const` Data Type Identifier Symbol Name = Symbol Value.
 - [Forced Types]: char, short, int, unsigned, long, unsigned long, float, double</p>
-  <p>**2. Functions:**
-1. **Parameter Passing:**
+  <p><strong>2. Functions:</strong>
+1. <strong>Parameter Passing:</strong>
    - Value Passing (Unidirectional)
    - Reference Passing (When calling, it is converted to a pointer to the existing object).</p>
-  <p>2. **Inline Functions:**
+  <p>2. <strong>Inline Functions:</strong>
    - Inserted at the call site during compilation. Saves on parameter passing and control transfer.</p>
-  <p>3. **Default Parameters:**
+  <p>3. <strong>Default Parameters:</strong>
    - Parameters can be declared with default values. From right to left declaration.
    - Different scopes within the same function can have different default parameters.</p>
   <pre><code class="language-c"></code></pre>
@@ -3428,22 +3425,22 @@ void main()
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 3</div>
   <h3>Notes on C++ Concepts</h3>
   <h3># 1. Function Declaration
-- **Return Value Type**: `void` or `function name (parameter list) { ... }`
-- **Default Parameter Values**: (See previous notes)
-- **Inline Function**: Inlined at each point of use.
-  - **Implicit Declaration**: Inside the function body.
-  - **Explicit Declaration**: `inline` outside the function body.</h3>
+- <strong>Return Value Type</strong>: `void` or `function name (parameter list) { ... }`
+- <strong>Default Parameter Values</strong>: (See previous notes)
+- <strong>Inline Function</strong>: Inlined at each point of use.
+  - <strong>Implicit Declaration</strong>: Inside the function body.
+  - <strong>Explicit Declaration</strong>: `inline` outside the function body.</h3>
   <h3># 2. Objects
-- **Class Name**: `ClassName`
-- **Accessing Object Members**: `ClassName::public member function name (parameter list)`</h3>
+- <strong>Class Name</strong>: `ClassName`
+- <strong>Accessing Object Members</strong>: `ClassName::public member function name (parameter list)`</h3>
   <h3># 3. Constructor
-- **Data Member Initialization**: Called when the object is created.
-- **Default Constructor**: If no constructor is defined, the compiler generates a default constructor (does nothing).
-- **Inline Constructor**: Can have parameters, can have default parameters, can be overloaded.
-- **Object's internal data members**: Not stored as function member code.</h3>
+- <strong>Data Member Initialization</strong>: Called when the object is created.
+- <strong>Default Constructor</strong>: If no constructor is defined, the compiler generates a default constructor (does nothing).
+- <strong>Inline Constructor</strong>: Can have parameters, can have default parameters, can be overloaded.
+- <strong>Object's internal data members</strong>: Not stored as function member code.</h3>
   <h3># 4. Copy Constructor
-- **Copy Constructor**: Copies each data member's value into a new object. (Same class)
-- **Copy Constructor**: Copies the object's data members, not function member code.</h3>
+- <strong>Copy Constructor</strong>: Copies each data member's value into a new object. (Same class)
+- <strong>Copy Constructor</strong>: Copies the object's data members, not function member code.</h3>
   </div>
   <hr />
 
@@ -3462,27 +3459,27 @@ void main()
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 5</div>
   <h3>Notes on C++ Programming</h3>
   <h3># Section 1: Copy Constructor
-- **Form**:</h3>
+- <strong>Form</strong>:</h3>
   <pre><code class="language-cpp">  C::C(C &amp;c1): b(c1.b)
   </code></pre>
-  <p>- **Explanation**: 
+  <p>- <strong>Explanation</strong>: 
   - `C` class contains an object `b` of class `B` as a member.
   - `c1` is an instance of `C`.</p>
   <h3># Note:
-- **Circular Dependency**: Forward declaration required.</h3>
+- <strong>Circular Dependency</strong>: Forward declaration required.</h3>
   <h3># Section 2: C++ Program Structure</h3>
-  <p>1. **Scope**: 
-   - **Local Scope**: (within the function)
-   - **Block Scope**: (within curly braces)
-   - **Class Scope**: (if the variable is declared in a class but not in a function, it can be accessed within the class)
-   - **File Scope**: (begins at the declaration point (external), ends at the end of the file) -> Global variable</p>
-  <p>2. **Visibility**: 
-   - **Accessibility**: Whether the symbol can be referenced.
-   - **No Declaration**: (local variable)
-   - **Global Scope**: (internal scope)</p>
-  <p>3. **Lifetime**:
-   - **Static Lifetime**: `static` object type variable name (address fixed)
-   - **Dynamic Lifetime**: (dynamic object)</p>
+  <p>1. <strong>Scope</strong>: 
+   - <strong>Local Scope</strong>: (within the function)
+   - <strong>Block Scope</strong>: (within curly braces)
+   - <strong>Class Scope</strong>: (if the variable is declared in a class but not in a function, it can be accessed within the class)
+   - <strong>File Scope</strong>: (begins at the declaration point (external), ends at the end of the file) -> Global variable</p>
+  <p>2. <strong>Visibility</strong>: 
+   - <strong>Accessibility</strong>: Whether the symbol can be referenced.
+   - <strong>No Declaration</strong>: (local variable)
+   - <strong>Global Scope</strong>: (internal scope)</p>
+  <p>3. <strong>Lifetime</strong>:
+   - <strong>Static Lifetime</strong>: `static` object type variable name (address fixed)
+   - <strong>Dynamic Lifetime</strong>: (dynamic object)</p>
   </div>
   <hr />
 
@@ -3529,23 +3526,23 @@ void main()
     <li>A const member function is an overload of the non-const member function of the same name.</li>
   </ul>
 
-  <p>**1. Const data members:** (constant or const reference)</p>
+  <p><strong>1. Const data members:</strong> (constant or const reference)</p>
   <ul>
     <li>No function is allowed to assign values to it.</li>
     <li>The constructor must initialize it using the initialization list.</li>
   </ul>
 
-  <p>**8. Discussion**</p>
-  <p>**Object array:** distinguished by array name subscripts<br>
+  <p><strong>8. Discussion</strong></p>
+  <p><strong>Object array:</strong> distinguished by array name subscripts<br>
   Access: <code>array_name[index].member_name</code></p>
 
-  <p>**Object pointer:** variable used to store object address variable (only data members, no function members)<br>
+  <p><strong>Object pointer:</strong> variable used to store object address variable (only data members, no function members)<br>
   <code>class_name *pointer_name</code><br>
   Access: <code>object_pointer-&gt;member_name</code></p>
 
-  <p>**this pointer:** points to the object currently operated on by the member function</p>
+  <p><strong>this pointer:</strong> points to the object currently operated on by the member function</p>
 
-  <p>**5. Dynamic Memory Allocation**</p>
+  <p><strong>5. Dynamic Memory Allocation</strong></p>
   <ul>
     <li><code>new type_name(initial_values)</code> returns pointer</li>
     <li><code>delete pointer_name</code></li>
@@ -3557,24 +3554,24 @@ void main()
   <div class="page" id="cpp-page-8">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 8</div>
   <h3>Notes on Dynamic Arrays and Inheritance</h3>
-  <p>**Dynamic Arrays (Dynamic):**
+  <p><strong>Dynamic Arrays (Dynamic):</strong>
 - `new type_name [subscript / dimension1] [subscript / dimension2] ...`
 - `n` elements</p>
-  <p>**Pointer to Array (Pointer):**
+  <p><strong>Pointer to Array (Pointer):</strong>
 - `type_name (*p) [subscript / dimension2] ...`
 - `n-1` elements
 - `p` points to the dynamic array of type `type_name`.</p>
-  <p>**Delete Array:**
+  <p><strong>Delete Array:</strong>
 - `delete []p;`</p>
-  <p>**Array of Pointers:**
+  <p><strong>Array of Pointers:</strong>
 - `Array`
-- **Note:** Arrays share the same memory area, so `delete` will delete the same memory area twice.
-- **Note:** Create a new memory area, delete different memory areas, you must write it yourself!</p>
-  <p>**Six. Inheritance and Derivation:**</p>
-  <p>1. **Declaration:**
+- <strong>Note:</strong> Arrays share the same memory area, so `delete` will delete the same memory area twice.
+- <strong>Note:</strong> Create a new memory area, delete different memory areas, you must write it yourself!</p>
+  <p><strong>Six. Inheritance and Derivation:</strong></p>
+  <p>1. <strong>Declaration:</strong>
    - `class derived_class_name: inheritance_mode base_class_name1, inheritance_mode base_class_name2 ...`
    - `{ ... };`</p>
-  <p>2. **Rules:**
+  <p>2. <strong>Rules:</strong>
    - Inheritance of all members except constructors and destructors (including copy constructors).
    - The derived class must include the new members and new member functions.</p>
   </div>
@@ -3583,13 +3580,13 @@ void main()
     
   <div class="page" id="cpp-page-9">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 9</div>
-  <p>**Type Compatibility Rule:**</p>
+  <p><strong>Type Compatibility Rule:</strong></p>
   <p>Any problem that can be solved by the base class can be solved by a public derived class.</p>
-  <p>- **Base Class Objects:** Can be assigned to base class objects.
-- **Base Class References:** Can be referenced by base class references. → Inheritance (derived class) is involved.
-- **Base Class Pointers:** Can be assigned to base class pointers.</p>
+  <p>- <strong>Base Class Objects:</strong> Can be assigned to base class objects.
+- <strong>Base Class References:</strong> Can be referenced by base class references. → Inheritance (derived class) is involved.
+- <strong>Base Class Pointers:</strong> Can be assigned to base class pointers.</p>
   <h3>3. Derived Class Constructors and Destructors</h3>
-  <p>- **Default Constructor:** Only initializes the new data members of the derived class.
+  <p>- <strong>Default Constructor:</strong> Only initializes the new data members of the derived class.
 - If you want to initialize the members inherited from the base class, you need to write a constructor.
 - Destructors are similar.</p>
   <h3># 1. Constructor Sequence:
@@ -3602,7 +3599,7 @@ void main()
   <h3># 3. Destructor:</h3>
   <pre><code class="language-cpp">C::~C()
 </code></pre>
-  <p>**Note:** The derived class destructor calls the base class destructor.</p>
+  <p><strong>Note:</strong> The derived class destructor calls the base class destructor.</p>
   </div>
   <hr />
 
@@ -3611,25 +3608,25 @@ void main()
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 10</div>
   <h3>Notes on Object-Oriented Programming</h3>
   <h3># 3. Inheritance
-- **Order**: Base class -> Derived class
-- **Inheritance**:
-  - **Virtual Members**: Members of the derived class that can be overridden in the derived class.
-  - **Base Class**: The class that is inherited from.</h3>
+- <strong>Order</strong>: Base class -> Derived class
+- <strong>Inheritance</strong>:
+  - <strong>Virtual Members</strong>: Members of the derived class that can be overridden in the derived class.
+  - <strong>Base Class</strong>: The class that is inherited from.</h3>
   <h3># 7. Polymorphism
-- **Static Binding**: 
-  - **Strong Typing**: Type checking (compile-time)
-  - **Weak Typing**: Function overloading, virtual functions.
-  - **Template**: Templates
-- **Dynamic Binding**: 
-  - **Weak Typing**: Virtual functions</h3>
+- <strong>Static Binding</strong>: 
+  - <strong>Strong Typing</strong>: Type checking (compile-time)
+  - <strong>Weak Typing</strong>: Function overloading, virtual functions.
+  - <strong>Template</strong>: Templates
+- <strong>Dynamic Binding</strong>: 
+  - <strong>Weak Typing</strong>: Virtual functions</h3>
   <h3># 1. Operator Overloading:
-- **Operator Overloading**:
-  - **Operator** (operator symbol) (formal parameter)
-  - **Function Name**:
+- <strong>Operator Overloading</strong>:
+  - <strong>Operator</strong> (operator symbol) (formal parameter)
+  - <strong>Function Name</strong>:
     - As a member function: One operator, another by pointer/reference.
     - As a friend function: Same as the operator in the class declaration.</h3>
   <h3># 2. Virtual Functions:
-- **Virtual Functions**:
+- <strong>Virtual Functions</strong>:
   -</h3>
   <pre><code class="language-cpp">  virtual function type function_name() = 0;
   </code></pre>
@@ -3788,44 +3785,44 @@ catch (...) {
     
   <div class="page" id="arch-page-1">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 1</div>
-  <p>**Computer System Overview**</p>
-  <p>1. **Computer Components**</p>
-  <p>- **Memory**
-     - **Address**: Unit of memory is byte. Unit of memory address is binary.
-     - **Byte**: 8 bits. Size of byte varies between different computers.
-     - **Word**: Number of bits that CPU can process at once. Determined by the number of bits in the general-purpose register and the data bus width.
-     - **Word Size**: Size of data stored in memory. For example, in a 32-bit system, a word is 4 bytes.
-     - **Little Endian**: Low-order byte stored in low memory address. (Data stored in reverse order).
-     - **X86**: Little Endian. ARM: Big Endian. MIPS: Both.</p>
-  <p>- **Arithmetic Logic Unit (ALU)**</p>
-  <p>- **Data Bus**: Data bus connects ALU and memory. The data bus is the path through which data is transferred between the CPU and memory.</p>
-  <p>- **Controller**</p>
-  <p>- **Basic Components**: Operation controller OC, instruction decoder ID, instruction register IR, program counter PC, memory address register MAR, memory data register MD.</p>
-  <p>2. **Computer System**</p>
-  <p>- **Hardware**: Physical components and devices required by the computer. Function: Execute instructions.
-   - **Software**: Programs and data that control the computer. Machine language: All binary machine instructions. Assembly language: A set of instructions in a specific format. Compiler: Assembly language → Machine language. Interpreter: Sequentially check each instruction in the high-level language and execute it. High-level language execution on a machine that runs binary machine instructions: Compilation and interpretation.</p>
-  <p>3. **Computer Performance Evaluation**</p>
-  <p>- **Response Time**: Time from submission to completion. Individual.
-   - **Throughput**: Workload per unit time. Enterprise-level.
-   - **CPU Execution Time**: Time required to execute a specific program. CPU clock cycle.</p>
+  <p><strong>Computer System Overview</strong></p>
+  <p>1. <strong>Computer Components</strong></p>
+  <p>- <strong>Memory</strong>
+     - <strong>Address</strong>: Unit of memory is byte. Unit of memory address is binary.
+     - <strong>Byte</strong>: 8 bits. Size of byte varies between different computers.
+     - <strong>Word</strong>: Number of bits that CPU can process at once. Determined by the number of bits in the general-purpose register and the data bus width.
+     - <strong>Word Size</strong>: Size of data stored in memory. For example, in a 32-bit system, a word is 4 bytes.
+     - <strong>Little Endian</strong>: Low-order byte stored in low memory address. (Data stored in reverse order).
+     - <strong>X86</strong>: Little Endian. ARM: Big Endian. MIPS: Both.</p>
+  <p>- <strong>Arithmetic Logic Unit (ALU)</strong></p>
+  <p>- <strong>Data Bus</strong>: Data bus connects ALU and memory. The data bus is the path through which data is transferred between the CPU and memory.</p>
+  <p>- <strong>Controller</strong></p>
+  <p>- <strong>Basic Components</strong>: Operation controller OC, instruction decoder ID, instruction register IR, program counter PC, memory address register MAR, memory data register MD.</p>
+  <p>2. <strong>Computer System</strong></p>
+  <p>- <strong>Hardware</strong>: Physical components and devices required by the computer. Function: Execute instructions.
+   - <strong>Software</strong>: Programs and data that control the computer. Machine language: All binary machine instructions. Assembly language: A set of instructions in a specific format. Compiler: Assembly language → Machine language. Interpreter: Sequentially check each instruction in the high-level language and execute it. High-level language execution on a machine that runs binary machine instructions: Compilation and interpretation.</p>
+  <p>3. <strong>Computer Performance Evaluation</strong></p>
+  <p>- <strong>Response Time</strong>: Time from submission to completion. Individual.
+   - <strong>Throughput</strong>: Workload per unit time. Enterprise-level.
+   - <strong>CPU Execution Time</strong>: Time required to execute a specific program. CPU clock cycle.</p>
   </div>
   <hr />
 
     
   <div class="page" id="arch-page-2">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 2</div>
-  <p>**Mathematical formulas and notes:**</p>
+  <p><strong>Mathematical formulas and notes:</strong></p>
   <p>CPU clock cycles per instruction (CPI) = (program instructions / clock cycles) = (number of instructions / clock cycles)</p>
   <p>CPI = Σ CPIi * Pi</p>
-  <p>**Instruction Set Architecture (ISA) concepts:**</p>
-  <p>1. **Overview:**
+  <p><strong>Instruction Set Architecture (ISA) concepts:</strong></p>
+  <p>1. <strong>Overview:</strong>
    - Instruction: A command that specifies the operation to be performed by the computer.
    - Instruction set / instruction system (IS): All instructions.
    - Instruction set architecture (ISA): 
      - Register structure, memory structure and addressing modes,
      - I/O system structure, data types and representation, instructions, interrupt mechanism, machine state definition and switching, protection mechanism.
    - Backward compatibility: backward; Forward compatibility: forward.</p>
-  <p>2. **ISA types:**
+  <p>2. <strong>ISA types:</strong>
    - Stack model: Polish.
      - Stack in memory: Push/pop: 2 ALU: 3
      - Stack in register: Push/pop: 1 ALU: 0.
@@ -3833,14 +3830,14 @@ catch (...) {
    - Register-to-register model: MOV/ALU: 1 ALU: 0.
    - Register-to-memory model: Load/store: 1 ALU: 0.
      - (Register-to-memory): RISC.</p>
-  <p>3. **Basic instruction set:**
+  <p>3. <strong>Basic instruction set:</strong>
    - Data transfer class:
      - Register-to-register: MOV/ALU: 1 ALU: 0.
    - ALU
    - Control class: 
      - Procedure call and return, interrupt, loop, branch, jump.
    - I/O</p>
-  <p>4. **Computer memory representation:**
+  <p>4. <strong>Computer memory representation:</strong>
    - Machine code: Used within the machine, including signed and unsigned values.
    - Original code: -(2^(n-1) - 1) ~ 2^(n-1) - 1
    - Two's complement: -(2^(n-1) - 1) ~ 2^(n-1) - 1
@@ -3857,51 +3854,51 @@ catch (...) {
     
   <div class="page" id="arch-page-3">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 3</div>
-  <p>**Page 3 of a Math Assignment**</p>
+  <p><strong>Page 3 of a Math Assignment</strong></p>
   <p>4. Addressing Modes
-- **Formal Address**: Instruction address.
-- **Effective Address (EA)**: Calculated from formal address to get physical address.</p>
+- <strong>Formal Address</strong>: Instruction address.
+- <strong>Effective Address (EA)</strong>: Calculated from formal address to get physical address.</p>
   <p>III. Instruction Format Design
-1. **Instruction Code Encoding**:
-   - **Huffman**: H = -ΣP * log₂P
-   - **Remainder**: R = 1 + H / average code length
-   - **Fixed Length**: log₂n
-   - **Huffman**: Variable-length encoding
-   - **Extension**: Fixed-length prefix</p>
-  <p>2. **Address Code Encoding**:
-   - **Register Direct**: Instruction only specifies register
-   - **Register Indirect**: Address stored in register</p>
-  <p>3. **Address Code and Instruction Code Combination**:
-   - **Instruction Code Extension Encoding Method**</p>
-  <p>4. **CISC vs RISC**
-   - **CISC**: Complex Instruction Set Computer: Instructions
-   - **RISC**: Reduced Instruction Set Computer: CP1
-   - **Instruction Cycle**: Load/store cycle
-   - **Instruction Cycle**: Load/store cycle</p>
+1. <strong>Instruction Code Encoding</strong>:
+   - <strong>Huffman</strong>: H = -ΣP * log₂P
+   - <strong>Remainder</strong>: R = 1 + H / average code length
+   - <strong>Fixed Length</strong>: log₂n
+   - <strong>Huffman</strong>: Variable-length encoding
+   - <strong>Extension</strong>: Fixed-length prefix</p>
+  <p>2. <strong>Address Code Encoding</strong>:
+   - <strong>Register Direct</strong>: Instruction only specifies register
+   - <strong>Register Indirect</strong>: Address stored in register</p>
+  <p>3. <strong>Address Code and Instruction Code Combination</strong>:
+   - <strong>Instruction Code Extension Encoding Method</strong></p>
+  <p>4. <strong>CISC vs RISC</strong>
+   - <strong>CISC</strong>: Complex Instruction Set Computer: Instructions
+   - <strong>RISC</strong>: Reduced Instruction Set Computer: CP1
+   - <strong>Instruction Cycle</strong>: Load/store cycle
+   - <strong>Instruction Cycle</strong>: Load/store cycle</p>
   <p>IV. ALU Design
-1. **ALU Overview**
-2. **Arithmetic Logic Unit**
-3. **Shifters**
-   - **MSB** determines arithmetic/logic/circular shift
-   - **2-1 MUX**: 0/1 - 0/2 - 0/4...
-   - **4-1 MUX**: 0/4/8/12 - 0/1/2/3...
-   - **Funnel**: Left: Left funnel; Right: Right funnel; Control: Select
-   - **Barrel**: Left: Left barrel; Right: Right barrel; Control: Select</p>
+1. <strong>ALU Overview</strong>
+2. <strong>Arithmetic Logic Unit</strong>
+3. <strong>Shifters</strong>
+   - <strong>MSB</strong> determines arithmetic/logic/circular shift
+   - <strong>2-1 MUX</strong>: 0/1 - 0/2 - 0/4...
+   - <strong>4-1 MUX</strong>: 0/4/8/12 - 0/1/2/3...
+   - <strong>Funnel</strong>: Left: Left funnel; Right: Right funnel; Control: Select
+   - <strong>Barrel</strong>: Left: Left barrel; Right: Right barrel; Control: Select</p>
   <p>V. Adder and Subtractor
-1. **Carry-lookahead Adder (CLA)**: 2T/cycle
-2. **Carry-lookahead Subtractor (CLA)**:
-   - **Carry Generation**: g_i = a_i ⊕ b_i
-   - **Carry Propagation**: p_i = a_i ⊕ b_i
-   - **Carry Propagation**: c_i = g_i + p_i ⊕ c_i = g_i + g_{i-1} ⊕ p_i + ... ⊕ c_{i-1} ⊕ p_i
-   - **Sum**: s_i = a_i ⊕ b_i ⊕ c_i = p_i ⊕ c_i</p>
-  <p>3. **Inter-Stage Carry-lookahead Adder**: 3T + 2T + 2T + T
-4. **Inter-Stage Carry-lookahead Adder**: Carry Pipeline
-   - **Inter-Stage Carry Generation**: g_i = a_i ⊕ b_i
-   - **Inter-Stage Carry Propagation**: p_i = a_i ⊕ b_i
-   - **Inter-Stage Carry Propagation**: c_i = g_i + p_i ⊕ c_i = g_i + g_{i-1} ⊕ p_i + ... ⊕ c_{i-1} ⊕ p_i
-   - **Inter-Stage Carry Propagation**: c_i = G_i + P_i ⊕ Inter-Stage Carry: 2T/CIN
-   - **Sum**: s_i = a_i ⊕ b_i ⊕ c_i = p_i ⊕ c_i</p>
-  <p>5. **Subtractor**: a - b = a + b + 1: c_i = 1</p>
+1. <strong>Carry-lookahead Adder (CLA)</strong>: 2T/cycle
+2. <strong>Carry-lookahead Subtractor (CLA)</strong>:
+   - <strong>Carry Generation</strong>: g_i = a_i ⊕ b_i
+   - <strong>Carry Propagation</strong>: p_i = a_i ⊕ b_i
+   - <strong>Carry Propagation</strong>: c_i = g_i + p_i ⊕ c_i = g_i + g_{i-1} ⊕ p_i + ... ⊕ c_{i-1} ⊕ p_i
+   - <strong>Sum</strong>: s_i = a_i ⊕ b_i ⊕ c_i = p_i ⊕ c_i</p>
+  <p>3. <strong>Inter-Stage Carry-lookahead Adder</strong>: 3T + 2T + 2T + T
+4. <strong>Inter-Stage Carry-lookahead Adder</strong>: Carry Pipeline
+   - <strong>Inter-Stage Carry Generation</strong>: g_i = a_i ⊕ b_i
+   - <strong>Inter-Stage Carry Propagation</strong>: p_i = a_i ⊕ b_i
+   - <strong>Inter-Stage Carry Propagation</strong>: c_i = g_i + p_i ⊕ c_i = g_i + g_{i-1} ⊕ p_i + ... ⊕ c_{i-1} ⊕ p_i
+   - <strong>Inter-Stage Carry Propagation</strong>: c_i = G_i + P_i ⊕ Inter-Stage Carry: 2T/CIN
+   - <strong>Sum</strong>: s_i = a_i ⊕ b_i ⊕ c_i = p_i ⊕ c_i</p>
+  <p>5. <strong>Subtractor</strong>: a - b = a + b + 1: c_i = 1</p>
   </div>
   <hr />
 
@@ -3962,7 +3959,7 @@ catch (...) {
     
   <div class="page" id="arch-page-5">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 5</div>
-  <p>**Read after write: write → read**</p>
+  <p><strong>Read after write: write → read</strong></p>
   <p>4. Pipelinehazard problems.
    ① Structural hazard (Resource hazard)
    Phenomenon: Multiple instructions access the same component
@@ -3976,7 +3973,7 @@ catch (...) {
   <p>③ Control hazard.
    Phenomenon: Branch instructions cause hazards and delay path condition issues.
    Solution: Delayed branch, branch prediction...</p>
-  <p>**8. Memory System (1)**</p>
+  <p><strong>8. Memory System (1)</strong></p>
   <p>1. Basic Concepts
    Access Time TA: Request → Read.
    Storage Cycle TM: Request → Request.
@@ -4020,31 +4017,31 @@ catch (...) {
     
   <div class="page" id="arch-page-6">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 6</div>
-  <p>**Replacement Strategy:**</p>
+  <p><strong>Replacement Strategy:</strong></p>
   <p>When new data needs to be written into Cache, if there is an empty row, write it into the empty row. Otherwise, replace a row.</p>
-  <p>1. **FIFO (First In, First Out):** First in, first out. Does not follow the principle of locality.
-2. **LRU (Least Recently Used):** Replace the least recently used row. More reasonable than FIFO.
-3. **Random:** Each Cache row has a counter. When replaced, choose the row with the highest counter. When loading or replacing a row, the counter is incremented. When a row is hit, the counter is reset to 0. If the row is not a hit, the counter is incremented by 1. If the row is a hit and the row is not in the Cache, the counter is incremented by 10.</p>
-  <p>**Writeback Strategy:**</p>
+  <p>1. <strong>FIFO (First In, First Out):</strong> First in, first out. Does not follow the principle of locality.
+2. <strong>LRU (Least Recently Used):</strong> Replace the least recently used row. More reasonable than FIFO.
+3. <strong>Random:</strong> Each Cache row has a counter. When replaced, choose the row with the highest counter. When loading or replacing a row, the counter is incremented. When a row is hit, the counter is reset to 0. If the row is not a hit, the counter is incremented by 1. If the row is a hit and the row is not in the Cache, the counter is incremented by 10.</p>
+  <p><strong>Writeback Strategy:</strong></p>
   <p>When the CPU accesses Cache and hits, the writeback strategy is used.</p>
-  <p>1. **Writeback:** Write to Cache and write to memory. Writeback is consistent; replacement does not require writeback; reduces speed.
-2. **Writeback with buffer:** Write the data to the write buffer first. Does not affect CPU speed. Write buffer stores data for a short time before writing.
-3. **Writeback:** Write the hit row to memory and mark it as dirty. It will not be written back to memory until the row is replaced. Reduces writeback time; the row and Cache are not consistent.
-4. **Writeback:** Write to memory directly and invalidate the Cache row. The row will be invalid until it is replaced.</p>
-  <p>**Allocation Strategy:**</p>
+  <p>1. <strong>Writeback:</strong> Write to Cache and write to memory. Writeback is consistent; replacement does not require writeback; reduces speed.
+2. <strong>Writeback with buffer:</strong> Write the data to the write buffer first. Does not affect CPU speed. Write buffer stores data for a short time before writing.
+3. <strong>Writeback:</strong> Write the hit row to memory and mark it as dirty. It will not be written back to memory until the row is replaced. Reduces writeback time; the row and Cache are not consistent.
+4. <strong>Writeback:</strong> Write to memory directly and invalidate the Cache row. The row will be invalid until it is replaced.</p>
+  <p><strong>Allocation Strategy:</strong></p>
   <p>When the CPU accesses Cache and misses, the allocation strategy is used.</p>
-  <p>1. **Writeback:** If there is an empty row, write it into the empty row and mark it as dirty. If there is no empty row, use the replacement strategy to replace the row and mark it as dirty. Writeback is consistent.
-2. **No writeback:** Write to memory, do not write to Cache. Generally used for read-only access.</p>
-  <p>**Storage System (2):**</p>
-  <p>1. **Storage Management Overview:**</p>
-  <p>- **Process (Task):** A task has an independent function and exists in a certain data set.
-   - **Logical Address Space:** The space of addresses corresponding to the physical address when translating programs.
-   - **Memory Management Unit (MMU):** The part of the CPU that translates logical addresses to physical addresses. Segment management uses segment tables; page management uses page tables. Each segment or page is stored in memory, and each segment or page has a segment or page table.
-2. **Segmented Storage Management:**</p>
-  <p>- **Segment:** Divide memory into a series of fixed-length blocks, each segment occupying a block.
-   - **Segment Table:** The base register of the segment table gives the segment's starting address in memory. Each entry is a base and limit.
-   - **Segment Address:** [Segment base + Segment selector] + Offset
-   - **Physical Address:** [Segment base + Segment selector] + Offset</p>
+  <p>1. <strong>Writeback:</strong> If there is an empty row, write it into the empty row and mark it as dirty. If there is no empty row, use the replacement strategy to replace the row and mark it as dirty. Writeback is consistent.
+2. <strong>No writeback:</strong> Write to memory, do not write to Cache. Generally used for read-only access.</p>
+  <p><strong>Storage System (2):</strong></p>
+  <p>1. <strong>Storage Management Overview:</strong></p>
+  <p>- <strong>Process (Task):</strong> A task has an independent function and exists in a certain data set.
+   - <strong>Logical Address Space:</strong> The space of addresses corresponding to the physical address when translating programs.
+   - <strong>Memory Management Unit (MMU):</strong> The part of the CPU that translates logical addresses to physical addresses. Segment management uses segment tables; page management uses page tables. Each segment or page is stored in memory, and each segment or page has a segment or page table.
+2. <strong>Segmented Storage Management:</strong></p>
+  <p>- <strong>Segment:</strong> Divide memory into a series of fixed-length blocks, each segment occupying a block.
+   - <strong>Segment Table:</strong> The base register of the segment table gives the segment's starting address in memory. Each entry is a base and limit.
+   - <strong>Segment Address:</strong> [Segment base + Segment selector] + Offset
+   - <strong>Physical Address:</strong> [Segment base + Segment selector] + Offset</p>
   </div>
   <hr />
 
@@ -4144,34 +4141,34 @@ catch (...) {
     
   <div class="page" id="arch-page-10">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 10</div>
-  <p>**Segment Definition:**</p>
+  <p><strong>Segment Definition:</strong></p>
   <p>- Segment: segment
 - Ends: ends</p>
-  <p>**Segment Declaration and Variable Initialization:**</p>
+  <p><strong>Segment Declaration and Variable Initialization:</strong></p>
   <p>- Assume segment: segment...
 - Procedure End: end procedure</p>
-  <p>**Procedure Definition:**</p>
+  <p><strong>Procedure Definition:</strong></p>
   <p>- Procedure proc near/far; push IP/CS, IP...
 - ret (n); n-byte return value, missing 2...
 - Procedure End: endp.</p>
-  <p>**Basic Methods of Programming in Assembly Language:**</p>
+  <p><strong>Basic Methods of Programming in Assembly Language:</strong></p>
   <p>1. Branching: single branch / double branch.
 2. Looping: do-while / while-do.</p>
-  <p>**Procedure Call:**</p>
+  <p><strong>Procedure Call:</strong></p>
   <p>- Near Call: call procedure name. (push IP)
 - Far Call: call far ptr procedure name (push CS, IP).
 - Return: sp &lt;- sp + 2
 - Return n: sp &lt;- sp + n + 2</p>
-  <p>**Parameter Passing:**</p>
+  <p><strong>Parameter Passing:</strong></p>
   <p>- Through registers, memory, stack.
 - Call stack protection: call before push call after pop.</p>
-  <p>**Common DOS and BIOS Function Usage:**</p>
+  <p><strong>Common DOS and BIOS Function Usage:</strong></p>
   <p>- DOS and BIOS functions are used in interrupt service routines.
 - DOS: mov AH, function number
 - BIOS: int 1AH
 - Parameter settings: int 21H
 - Parameter analysis: int 2DH</p>
-  <p>**Computer Input/Output System:**</p>
+  <p><strong>Computer Input/Output System:</strong></p>
   <p>1. I/O Devices and Interfaces:
    - I/O Devices: Mechanical part, electronic part (device controller, interface)
    - Device Controller: Realizes device and system communication.
@@ -4235,78 +4232,78 @@ Bus: Devices (Components) Communicate Through a Set of Common Bus Lines</p>
   <div class="page" id="arch-page-12">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 12</div>
   <p>**Mathematical Interrupts: Random, unrelated to program flow, can be preempted. Fifteen. Serial Interface and Timing Techniques.**</p>
-  <p>**Programs: Scheduling, task control, single program call. 1. Software timing: timing program, CPU time.**</p>
+  <p><strong>Programs: Scheduling, task control, single program call. 1. Software timing: timing program, CPU time.</strong></p>
   <p>**Interrupts: Each instruction execution response, CPU interruption, hardware I/O start. Hardware timing: timing counter, not CPU time.**</p>
-  <p>**DMA: After each bus cycle, not CPU time, hardware I/O mode. Programmable timer 8253: status register.**</p>
-  <p>**Interrupt → Obtain Interrupt Service Program (ISP) entry.**</p>
-  <p>**Interrupt Vector Table: Each interrupt has an interrupt service program.**</p>
-  <p>**Interrupt Cause Register (ICR): General interrupt service program.**</p>
-  <p>**→ Protect CS, IP, FLAGS... → Interrupt Handler Stack.**</p>
-  <p>**Fourteen. DMA Technology.**</p>
-  <p>**1. DMA Technology Overview.**</p>
-  <p>**1) Third-Party DMA (Standard DMA).**</p>
-  <p>**Address Register: CPU increments, initial value++.**</p>
-  <p>**Data Count Register: CPU decrements, initial value--.**</p>
-  <p>**Data Buffer Register:**</p>
-  <p>**Control/Status Register:**</p>
-  <p>**Interrupt Mechanism: Complete then CPU interrupt.**</p>
-  <p>**1) Data Transfer (CPU): Software.**</p>
-  <p>**2) Data Transfer (DMA): Hardware.**</p>
-  <p>**a. Peripheral → DMA Controller (DMAC) → CPU → Memory.**</p>
-  <p>**b. Peripheral → DMAC → CPU → Memory.**</p>
-  <p>**c. Peripheral → DMAC → CPU → Memory.**</p>
-  <p>**d. Peripheral → DMAC → CPU.**</p>
-  <p>**2) Serial Communication Basics.**</p>
-  <p>**Peripheral → Controller: Serial**</p>
-  <p>**CPU → Controller: Parallel.**</p>
-  <p>**Baud Rate: Number of bits transferred per second.**</p>
-  <p>**Baud Rate Factor: Clock frequency of receiver/transmitter / baud rate.**</p>
-  <p>**Full Duplex → Half Duplex → Half Duplex.**</p>
-  <p>**Data Terminal Equipment (DTE): Data transmission equipment.**</p>
-  <p>**Data Terminal Equipment (DTE): Data transmission equipment.**</p>
-  <p>**Serial Communication: Bit-by-bit transmission.**</p>
-  <p>**Frame - Stop - Data - Stop - Frame - Stop - Data - Stop.**</p>
-  <p>**Serial communication is faster than parallel.**</p>
+  <p><strong>DMA: After each bus cycle, not CPU time, hardware I/O mode. Programmable timer 8253: status register.</strong></p>
+  <p><strong>Interrupt → Obtain Interrupt Service Program (ISP) entry.</strong></p>
+  <p><strong>Interrupt Vector Table: Each interrupt has an interrupt service program.</strong></p>
+  <p><strong>Interrupt Cause Register (ICR): General interrupt service program.</strong></p>
+  <p><strong>→ Protect CS, IP, FLAGS... → Interrupt Handler Stack.</strong></p>
+  <p><strong>Fourteen. DMA Technology.</strong></p>
+  <p><strong>1. DMA Technology Overview.</strong></p>
+  <p><strong>1) Third-Party DMA (Standard DMA).</strong></p>
+  <p><strong>Address Register: CPU increments, initial value++.</strong></p>
+  <p><strong>Data Count Register: CPU decrements, initial value--.</strong></p>
+  <p><strong>Data Buffer Register:</strong></p>
+  <p><strong>Control/Status Register:</strong></p>
+  <p><strong>Interrupt Mechanism: Complete then CPU interrupt.</strong></p>
+  <p><strong>1) Data Transfer (CPU): Software.</strong></p>
+  <p><strong>2) Data Transfer (DMA): Hardware.</strong></p>
+  <p><strong>a. Peripheral → DMA Controller (DMAC) → CPU → Memory.</strong></p>
+  <p><strong>b. Peripheral → DMAC → CPU → Memory.</strong></p>
+  <p><strong>c. Peripheral → DMAC → CPU → Memory.</strong></p>
+  <p><strong>d. Peripheral → DMAC → CPU.</strong></p>
+  <p><strong>2) Serial Communication Basics.</strong></p>
+  <p><strong>Peripheral → Controller: Serial</strong></p>
+  <p><strong>CPU → Controller: Parallel.</strong></p>
+  <p><strong>Baud Rate: Number of bits transferred per second.</strong></p>
+  <p><strong>Baud Rate Factor: Clock frequency of receiver/transmitter / baud rate.</strong></p>
+  <p><strong>Full Duplex → Half Duplex → Half Duplex.</strong></p>
+  <p><strong>Data Terminal Equipment (DTE): Data transmission equipment.</strong></p>
+  <p><strong>Data Terminal Equipment (DTE): Data transmission equipment.</strong></p>
+  <p><strong>Serial Communication: Bit-by-bit transmission.</strong></p>
+  <p><strong>Frame - Stop - Data - Stop - Frame - Stop - Data - Stop.</strong></p>
+  <p><strong>Serial communication is faster than parallel.</strong></p>
   </div>
   <hr />
 
     
   <div class="page" id="arch-page-13">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 13</div>
-  <p>**Subject: Mathematics Assignment Paper**</p>
-  <p>**Page: 13**</p>
-  <p>**Section: Parallel Interface and Analog-to-Digital Conversion**</p>
-  <p>1. **Parallel Interface Overview**</p>
-  <p>**Advantages:**
+  <p><strong>Subject: Mathematics Assignment Paper</strong></p>
+  <p><strong>Page: 13</strong></p>
+  <p><strong>Section: Parallel Interface and Analog-to-Digital Conversion</strong></p>
+  <p>1. <strong>Parallel Interface Overview</strong></p>
+  <p><strong>Advantages:</strong>
    - Fast, no need for CPU intervention, simple protocol.</p>
-  <p>**Disadvantages:**
+  <p><strong>Disadvantages:</strong>
    - Clock skew, noise, DC offset.</p>
-  <p>**Input Interface:**
+  <p><strong>Input Interface:</strong>
    - Chip select & read enable. e.g. 74LS244</p>
-  <p>**Output Interface:**
+  <p><strong>Output Interface:</strong>
    - Chip select & write enable. e.g. 74LS373</p>
-  <p>2. **DAC0832**</p>
-  <p>**Dual-Buffer Mode:**
+  <p>2. <strong>DAC0832</strong></p>
+  <p><strong>Dual-Buffer Mode:</strong>
    - Two registers are selected once: CS → XFER. (First AL register is for conversion, second AL register is for value)</p>
-  <p>**Single-Buffer Mode:**
+  <p><strong>Single-Buffer Mode:</strong>
    - Only one selection: XFER = WR2 = 0: CS.</p>
-  <p>**Data Input Register:**
+  <p><strong>Data Input Register:</strong>
    - LE1 = 1, CS = WR1 = 0: Direct LE1 = 1
    - WR1 = 1, Store LE1 = 0.</p>
-  <p>**DAC Register:**
+  <p><strong>DAC Register:</strong>
    - XFER = WR2 = 0: Direct LE2 = 1
    - WR2 = 1, Store LE2 = 0.</p>
-  <p>3. **ADC0809**</p>
-  <p>**Channel Selection (Channel selection is the low three bits of the terminal address).**</p>
+  <p>3. <strong>ADC0809</strong></p>
+  <p><strong>Channel Selection (Channel selection is the low three bits of the terminal address).</strong></p>
   <pre><code class="language-assembly">   MOV DX, 220H+n ; n=0~7
    OUT DX, AL     ; AL value irrelevant.
    </code></pre>
-  <p>**Read Converted Data:**</p>
+  <p><strong>Read Converted Data:</strong></p>
   <pre><code class="language-assembly">   MOV DX, 220H   ; Select ADC, any pin can be used.
    IN AL, DX     ; Read converted data.
    </code></pre>
-  <p>**EOC: Conversion Complete Signal, High Effective**</p>
-  <p>**Note:** The interrupt request pin is DB. The CPU queries the status of the data register to determine if the ADC has completed the conversion.</p>
+  <p><strong>EOC: Conversion Complete Signal, High Effective</strong></p>
+  <p><strong>Note:</strong> The interrupt request pin is DB. The CPU queries the status of the data register to determine if the ADC has completed the conversion.</p>
   </div>
   <hr />
 
@@ -4325,7 +4322,7 @@ Bus: Devices (Components) Communicate Through a Set of Common Bus Lines</p>
   <h3>Lecture 1: Introduction to Computer Networks</h3>
   <p>Computers, information resources, and people are the three main elements of the network world. Network integration and universality are the main characteristics of modern networks. Connectivity, economy, scalability, reliability, and adaptability are the basic requirements of the network. The telephone network is a circuit-switched network with a hierarchical addressing scheme. The telegraph network is a message-switched network with storage forwarding and message switching. The computer network is a packet-switched network with statistical time division, circuit switching, and routing, and it is a distributed network.</p>
   <h3>Lecture 2: Network Architecture Design</h3>
-  <p>1. **Concept of Services and Protocols in Layered Models**</p>
+  <p>1. <strong>Concept of Services and Protocols in Layered Models</strong></p>
   <pre><code class="language-plaintext">   PDU
    │
    │PCI + SDU
@@ -4333,13 +4330,13 @@ Bus: Devices (Components) Communicate Through a Set of Common Bus Lines</p>
        │PCI SDU
        └───PCI SDU
    </code></pre>
-  <p>2. **OSI Seven-Layer Model: Physical Layer, Data Link Layer, Network Layer, and Transport Layer Services**</p>
-  <p>- **Physical Layer**: Handles direct point-to-point bit stream transmission.
-   - **Data Link Layer**: Handles point-to-point frame transmission, error handling, and medium access control.
-   - **Network Layer**: Handles indirect point-to-point data transmission and routing.
-   - **Transport Layer**: Provides end-to-end communication and provides certain service quality.</p>
+  <p>2. <strong>OSI Seven-Layer Model: Physical Layer, Data Link Layer, Network Layer, and Transport Layer Services</strong></p>
+  <p>- <strong>Physical Layer</strong>: Handles direct point-to-point bit stream transmission.
+   - <strong>Data Link Layer</strong>: Handles point-to-point frame transmission, error handling, and medium access control.
+   - <strong>Network Layer</strong>: Handles indirect point-to-point data transmission and routing.
+   - <strong>Transport Layer</strong>: Provides end-to-end communication and provides certain service quality.</p>
   <h3>Lecture 3: Reliable Communication</h3>
-  <p>1. **Physical Layer Services**</p>
+  <p>1. <strong>Physical Layer Services</strong></p>
   <p>- NRZ: 0 low 1 high, baseband transmission, clock recovery, continuous 0.
    - MRZI: 0 no change, 1 change, clock recovery, continuous 0.
    - NRZI: 0 no change, 1 change, clock recovery, continuous 0.
@@ -4437,20 +4434,20 @@ CSMA-CD + Binary Exponential Backoff (Divide the time after a collision into 2T 
   <div class="page" id="net-page-5">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 5</div>
   <h3>Network Expansion</h3>
-  <p>1. **Collision Control Algorithm Scalability Issues**</p>
-  <p>- **Frame Structure**: 6B Destination Address, 6B Source Address, 2B Length/Type, 46~1500B Data, 4B CRC.
-   - **Transmission Method**: Broadcast + Selective Reception
-   - **Physical Layer**: Signal Transmission
-   - **MAC Layer**: Transmission Delay</p>
-  <p>2. **Repeater, Hub, Ethernet Bridge, Ethernet Switch Differences**</p>
-  <p>- **Repeater**: Physical Layer. Amplify
-   - **Hub**: Physical Layer. Multi-port repeater, no collision domain.
-   - **Bridge**: MAC Layer. MAC frame forwarding, no collision domain (Ethernet to Ethernet)
-   - **Switch**: MAC Layer. Fragmented network, collision domain limited to one node, full-duplex, no collision (due to switch internal switching)</p>
-  <p>3. **Ethernet Bridge Working Principle (Expanding the number of collision domains in Ethernet)**</p>
-  <p>- **Self-Learning**
+  <p>1. <strong>Collision Control Algorithm Scalability Issues</strong></p>
+  <p>- <strong>Frame Structure</strong>: 6B Destination Address, 6B Source Address, 2B Length/Type, 46~1500B Data, 4B CRC.
+   - <strong>Transmission Method</strong>: Broadcast + Selective Reception
+   - <strong>Physical Layer</strong>: Signal Transmission
+   - <strong>MAC Layer</strong>: Transmission Delay</p>
+  <p>2. <strong>Repeater, Hub, Ethernet Bridge, Ethernet Switch Differences</strong></p>
+  <p>- <strong>Repeater</strong>: Physical Layer. Amplify
+   - <strong>Hub</strong>: Physical Layer. Multi-port repeater, no collision domain.
+   - <strong>Bridge</strong>: MAC Layer. MAC frame forwarding, no collision domain (Ethernet to Ethernet)
+   - <strong>Switch</strong>: MAC Layer. Fragmented network, collision domain limited to one node, full-duplex, no collision (due to switch internal switching)</p>
+  <p>3. <strong>Ethernet Bridge Working Principle (Expanding the number of collision domains in Ethernet)</strong></p>
+  <p>- <strong>Self-Learning</strong>
      - Forward frames based on source address learning, destination address forwarding, unknown address broadcast → forwarding (address learning)
-   - **Spanning Tree**
+   - <strong>Spanning Tree</strong>
      - BPDU (Bridge Protocol Data Unit) (root ID, source ID, cost).
      - 1) Assume it's a bridge. Insert own ID into root ID and source ID. Set cost to 0.
      - 2) Broadcast and receive BPDU. Select optimal BPDU (root ID smallest, root ID equal to source ID).
@@ -4458,9 +4455,9 @@ CSMA-CD + Binary Exponential Backoff (Divide the time after a collision into 2T 
      - Root port: Port with the lowest cost to the root.
      - Forward port: Revert BPDU with a cost lower than the port's cost (the port's root ID is the root's BPDU root ID).
      - Disable port: Revert BPDU with a cost higher than or equal to the port's cost (the port's root ID is the revert BPDU's root ID).
-   - **Step 2**:
+   - <strong>Step 2</strong>:
      - Construct a spanning tree. The path to the root bridge has the lowest cost, while other paths are uncertain.
-   - **Impact**: The forwarding table's size is limited by the number of end nodes; the broadcast limit restricts network scale.</p>
+   - <strong>Impact</strong>: The forwarding table's size is limited by the number of end nodes; the broadcast limit restricts network scale.</p>
   </div>
   <hr />
 
@@ -4468,34 +4465,34 @@ CSMA-CD + Binary Exponential Backoff (Divide the time after a collision into 2T 
   <div class="page" id="net-page-6">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 6</div>
   <h3>Chapter Eight: IP Address Structure</h3>
-  <p>1. **IP Address Evolution**  
+  <p>1. <strong>IP Address Evolution</strong>  
    ABC Class → Classless Inter-Domain Routing (CIDR)</p>
-  <p>2. **CIDR Basics and Advantages**  
+  <p>2. <strong>CIDR Basics and Advantages</strong>  
    CIDR principle and its advantages (disadvantages: block-based address allocation, may cause address waste).  
-   **No Classless Inter-Domain Routing**: Network ID + Prefix Length. In routers, it reduces routing tables and maximizes prefix matching.</p>
-  <p>3. **Simple Network Address Planning and IP Allocation**  
+   <strong>No Classless Inter-Domain Routing</strong>: Network ID + Prefix Length. In routers, it reduces routing tables and maximizes prefix matching.</p>
+  <p>3. <strong>Simple Network Address Planning and IP Allocation</strong>  
    Number of hosts + 2 ≤ 2^(number of bits), gateways and servers have no IP allocation constraints.</p>
   <h3>Chapter Nine: Routing Algorithms in Indirectly Connected Networks  
-1. **Distance Vector Algorithm for Calculating Shortest Paths**  
-   - **Basic Principle**:  
+1. <strong>Distance Vector Algorithm for Calculating Shortest Paths</strong>  
+   - <strong>Basic Principle</strong>:  
      - The routing table lists the best distance and path to each destination.  
      - Update the routing table through neighbor exchanges.  
-   - **Disadvantages**:  
+   - <strong>Disadvantages</strong>:  
      - Slow convergence when links are down.  
      - Limited by memory, bandwidth, and delay.  
-2. **Link State Algorithm for Calculating Shortest Paths**  
-   - **Basic Principle**:  
+2. <strong>Link State Algorithm for Calculating Shortest Paths</strong>  
+   - <strong>Basic Principle</strong>:  
      - Link State Packet (LSP): Neighbor node name and cost.  
      - Dijkstra's algorithm for single-source shortest path.  
-3. **Link State Algorithm's LSP Data Diffusion Mechanism**  
-   - **LSP Diffusion**:  
+3. <strong>Link State Algorithm's LSP Data Diffusion Mechanism</strong>  
+   - <strong>LSP Diffusion</strong>:  
      - Forwarding in a loop, incrementing TTL and sequence number (round-trip).  
      - If the sequence number is new, replace the existing LSP and forward to neighbors; otherwise, no action.</h3>
   <h3>Chapter Ten: Heterogeneous Network Interconnection  
-1. **Basic Process of Connection-Oriented and Connectionless Data Forwarding**  
-   - **Connection-Oriented Data Forwarding**  
+1. <strong>Basic Process of Connection-Oriented and Connectionless Data Forwarding</strong>  
+   - <strong>Connection-Oriented Data Forwarding</strong>  
      - Connection Establishment (requires routing selection) → Data Transmission (routers store input and output interfaces and their corresponding paths) → Connection Termination.  
-     - **Connectionless Data Forwarding**  
+     - <strong>Connectionless Data Forwarding</strong>  
        - Data transmission (routers store input and output interfaces and their corresponding paths) → Data Fragmentation → Fragment Transmission, Independent Routing (using the destination address as the forwarding address) → Reception, Reassembly.</h3>
   </div>
   <hr />
@@ -4597,31 +4594,31 @@ MAC → IP</p>
   <div class="page" id="net-page-9">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 9</div>
   <h3>Lecture 12: Transport Layer and Congestion Control</h3>
-  <p>1. **Transport Layer's Basic Services and Their Implementation Methods:**</p>
-  <p>- **Multiplexing and Demultiplexing:** Using (source port, destination port, network layer port) to establish connections.
-   - **Service Switching:** Selective retransmission ARQ, through measuring each RTT and RTT statistics.
-   - **Congestion Control:** AIMD.</p>
-  <p>2. **TCP Reliable Transmission and Data Link Layer ARQ Differences:**</p>
+  <p>1. <strong>Transport Layer's Basic Services and Their Implementation Methods:</strong></p>
+  <p>- <strong>Multiplexing and Demultiplexing:</strong> Using (source port, destination port, network layer port) to establish connections.
+   - <strong>Service Switching:</strong> Selective retransmission ARQ, through measuring each RTT and RTT statistics.
+   - <strong>Congestion Control:</strong> AIMD.</p>
+  <p>2. <strong>TCP Reliable Transmission and Data Link Layer ARQ Differences:</strong></p>
   <p>| TCP | LLC |
    |----|-----|
    | Reliable Transmission Range | Entire Network | Collision Domain |
    | Protocol | Selective Repeat | Selective Repeat |
    | RTT | Estimated | 2Dpmax |
    | Packet Loss | Router Buffer Overflow | Link Layer Protocol Conflict |</p>
-  <p>3. **Transport Layer Congestion Control Objectives:**</p>
+  <p>3. <strong>Transport Layer Congestion Control Objectives:</strong></p>
   <p>- Determine appropriate user rate to send data, avoiding congestion caused by overloading.
    - Make the network work as much as possible in the congestion avoidance state. SR = W x MSS / RTT</p>
-  <p>4. **TCP Tahoe and TCP Reno's Window Adjustment Process:**</p>
-  <p>- **TCP Tahoe:**
+  <p>4. <strong>TCP Tahoe and TCP Reno's Window Adjustment Process:</strong></p>
+  <p>- <strong>TCP Tahoe:</strong>
      1. When the transport layer is just exiting the congestion state,enable Slow Start, cwnd = 1, cwnd = cwnd x 2 (RTT)
      2. From cwnd = ssthresh,enable Congestion Avoidance, cwnd = cwnd + 1 (RTT)
      3. Packet loss, ssthresh = cwnd / 2.
-   - **TCP Reno:**
+   - <strong>TCP Reno:</strong>
      1. When the transport layer is in the congestion state,enable Slow Start, cwnd = 1, cwnd = cwnd x 2 (RTT)
      2. Same as (1) and (2).
      3. Discovering duplicate ACK (three), immediately retransmit, cwnd = cwnd / 2, reinitialize congestion avoidance
      4. Continuous packet loss causing timeout, ssthresh = cwnd / 2.</p>
-  <p>5. **TCP Transmission Rate and Packet Loss Rate Relationship:**</p>
+  <p>5. <strong>TCP Transmission Rate and Packet Loss Rate Relationship:</strong></p>
   <p>$$ \frac{2}{3}w = \frac{1}{p} - 1 \Rightarrow w \approx \sqrt{\frac{3}{2p}} $$</p>
 
   <div class="figure"><img src="images/net_page_9_diag_1.png" class="diagram" alt="Page 9 Fallback Diagram" /></div>
@@ -4703,33 +4700,33 @@ Sequentially traverse the nodes on the ring, find the resource pointer node, and
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 12</div>
   <h3>Computer Network Architecture</h3>
   <h3># Layers:
-- **Layer n**: Protocol
-- **Layer n+1**: Service</h3>
+- <strong>Layer n</strong>: Protocol
+- <strong>Layer n+1</strong>: Service</h3>
   <h3># Data Flow:
-- **IDU**: Interface Data Unit
-- **SDU**: Service Data Unit
-- **LCI**: Layer Control Information
-- **SAP**: Service Access Point</h3>
+- <strong>IDU</strong>: Interface Data Unit
+- <strong>SDU</strong>: Service Data Unit
+- <strong>LCI</strong>: Layer Control Information
+- <strong>SAP</strong>: Service Access Point</h3>
   <h3># Service Classification:
-- **Connection-oriented**: Connection-oriented
-- **Connectionless**: Connectionless</h3>
+- <strong>Connection-oriented</strong>: Connection-oriented
+- <strong>Connectionless</strong>: Connectionless</h3>
   <h3># Protocol Principles:
 - Request, Indication, Response, Confirmation</h3>
   <h3># TCP/IP Reference Model:
-- **Data**: Data
-- **Segment Header**: Segment Header
-- **Network Header**: Network Header
-- **Frame Header**: Frame Header
-- **Frame Trailer**: Frame Trailer</h3>
+- <strong>Data</strong>: Data
+- <strong>Segment Header</strong>: Segment Header
+- <strong>Network Header</strong>: Network Header
+- <strong>Frame Header</strong>: Frame Header
+- <strong>Frame Trailer</strong>: Frame Trailer</h3>
   <h3># Physical Layer Interface and Protocol:
-- **Bit Rate**: Bits per second
-- **Transmission Mode**: Serial, Parallel, Full-duplex</h3>
+- <strong>Bit Rate</strong>: Bits per second
+- <strong>Transmission Mode</strong>: Serial, Parallel, Full-duplex</h3>
   <h3># Transmission Mode:
-- **Serial**: Point-to-point
-- **Parallel**: Point-to-point
-- **Full-duplex**: Point-to-point</h3>
+- <strong>Serial</strong>: Point-to-point
+- <strong>Parallel</strong>: Point-to-point
+- <strong>Full-duplex</strong>: Point-to-point</h3>
   <h3># Bit Rate:
-- **Bit Rate**: Bits per second, changes every second</h3>
+- <strong>Bit Rate</strong>: Bits per second, changes every second</h3>
 
   <div class="figure"><img src="images/net_page_12_diag_1.png" class="diagram" alt="Page 12 Fallback Diagram" /></div>
 
@@ -4742,27 +4739,27 @@ Sequentially traverse the nodes on the ring, find the resource pointer node, and
     
   <div class="page" id="net-page-13">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 13</div>
-  <p>**Chapter 3: Physical Layer Technology**</p>
-  <p>1. **Data Communication Theory Foundation**</p>
-  <p>- **Baud Rate (baud):** The number of signal changes per second.
-   - **Bit Rate (bit):** The number of binary digits transmitted per second.</p>
-  <p>2. **Data Communication Technology**</p>
-  <p>- **Encoding Techniques**</p>
-  <p>- **NRZ:** No distinction between 1 and 0, no synchronization, direct current level change.
-     - **Manchester:** 0 right 1 left.
-     - **Differential:** 1 before 0/1, 0 before 1/0.
-     - **Manchester Encoding:** 1 NRZ:
-     - **Manchester Encoding:** 0 NRZ:</p>
-  <p>- **Multiplexing Techniques**</p>
-  <p>- **TDM:** Time Division Multiplexing
-     - **FDM:** Frequency Division Multiplexing
-     - **WDM:** Wavelength Division Multiplexing</p>
-  <p>- **Switching Techniques**</p>
-  <p>- **1) Circuit Switching:** Packet switching
-     - **2) Packet Switching:** Packet switching
-     - **3) Virtual Circuit Switching:** Virtual circuit switching
-     - **4) Circuit Switching:** Circuit switching
-     - **5) Virtual Circuit Switching:** Virtual circuit switching</p>
+  <p><strong>Chapter 3: Physical Layer Technology</strong></p>
+  <p>1. <strong>Data Communication Theory Foundation</strong></p>
+  <p>- <strong>Baud Rate (baud):</strong> The number of signal changes per second.
+   - <strong>Bit Rate (bit):</strong> The number of binary digits transmitted per second.</p>
+  <p>2. <strong>Data Communication Technology</strong></p>
+  <p>- <strong>Encoding Techniques</strong></p>
+  <p>- <strong>NRZ:</strong> No distinction between 1 and 0, no synchronization, direct current level change.
+     - <strong>Manchester:</strong> 0 right 1 left.
+     - <strong>Differential:</strong> 1 before 0/1, 0 before 1/0.
+     - <strong>Manchester Encoding:</strong> 1 NRZ:
+     - <strong>Manchester Encoding:</strong> 0 NRZ:</p>
+  <p>- <strong>Multiplexing Techniques</strong></p>
+  <p>- <strong>TDM:</strong> Time Division Multiplexing
+     - <strong>FDM:</strong> Frequency Division Multiplexing
+     - <strong>WDM:</strong> Wavelength Division Multiplexing</p>
+  <p>- <strong>Switching Techniques</strong></p>
+  <p>- <strong>1) Circuit Switching:</strong> Packet switching
+     - <strong>2) Packet Switching:</strong> Packet switching
+     - <strong>3) Virtual Circuit Switching:</strong> Virtual circuit switching
+     - <strong>4) Circuit Switching:</strong> Circuit switching
+     - <strong>5) Virtual Circuit Switching:</strong> Virtual circuit switching</p>
   </div>
   <hr />
 
@@ -4903,23 +4900,23 @@ Data frame.</p>
   <div class="page" id="net-page-19">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 19</div>
   <h3>Ethernet Technology</h3>
-  <p>- **MAC Frame Format:**
+  <p>- <strong>MAC Frame Format:</strong>
   - 7B Preamble | 1B Start Frame Delimiter | 6B Source MAC | 6B Destination MAC | 2B Length | 0~1500B Data | 0~46B Fill | 4B Frame Check Sequence (FCS)
-- **Minimum Frame Length (Collision Detection):** 64 bytes
-- **CSMA/CD + Binary Exponential Backoff:** (Collision detection time is divided into 2^n time slots)</p>
-  <p>1. **Bridge Operation Principle (Local Area Network Switching: Multimode Bridge):**
+- <strong>Minimum Frame Length (Collision Detection):</strong> 64 bytes
+- <strong>CSMA/CD + Binary Exponential Backoff:</strong> (Collision detection time is divided into 2^n time slots)</p>
+  <p>1. <strong>Bridge Operation Principle (Local Area Network Switching: Multimode Bridge):</strong>
    - Extend local network segments, isolate collision domains
    - Source address learning → forwarding
    - Same address forwarding
    - Unknown address forwarding</p>
-  <p>2. **Spanning Tree Protocol (STP):**
-   - **BPDU (Bridge Protocol Data Unit):**
+  <p>2. <strong>Spanning Tree Protocol (STP):</strong>
+   - <strong>BPDU (Bridge Protocol Data Unit):</strong>
      - Broadcast BPDU, smallest cost as root, root bridge sends BPDU
      - Compare the cost of each port receiving BPDU from the root
      - Compare the cost of the port's own reception and transmission, determine the receiving port
      - Close the port that receives BPDU with the highest cost</p>
   <h3>Chapter 2: Network Layer Technology</h3>
-  <p>1. **Network Layer Functionality:**
+  <p>1. <strong>Network Layer Functionality:</strong>
    - Routing, switching: routing and switching provide services for the data link layer.</p>
   </div>
   <hr />
@@ -4928,34 +4925,34 @@ Data frame.</p>
   <div class="page" id="net-page-20">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 20</div>
   <h3>IP Protocol</h3>
-  <p>**bit:**</p>
+  <p><strong>bit:</strong></p>
   <pre><code class="language-c">4 Version | 4 IP Header Length | 8 Service Type | 16 Total Length | 16 Identification | 1 Flags
 1 DF | 1 MF | 13 offset (8-byte boundary) | 8 TTL | 8 Protocol | 16 Header Checksum
 32 Source | 32 Destination
 </code></pre>
-  <p>**IP Address:**
+  <p><strong>IP Address:</strong>
 - Classless Inter-Domain Routing (CIDR): Longest Prefix Matching.
 - {All 0s: Local/Host}
 - {All 1s: Broadcast}</p>
-  <p>**ICMP:**
+  <p><strong>ICMP:</strong>
 - Internet Control Message Protocol: Ping; used for IP packets.</p>
-  <p>**ARP:**
+  <p><strong>ARP:</strong>
 - Address Resolution Protocol: IP => MAC: ARP table</p>
-  <p>**RARP:**
+  <p><strong>RARP:</strong>
 - Reverse Address Resolution Protocol: Network Workstation: MAC => IP</p>
   <p>---</p>
   <h3>Routing Protocol</h3>
-  <p>1. **Static Routing:**
+  <p>1. <strong>Static Routing:</strong>
    - Manually configured; default routes (not reachable automatically) are configured.</p>
-  <p>2. **Dynamic Routing:**</p>
-  <p>1) **Distance Vector Method:**
+  <p>2. <strong>Dynamic Routing:</strong></p>
+  <p>1) <strong>Distance Vector Method:</strong>
    - Periodic exchange of routing tables (address | port | cost).
    - Converges slowly.
    - Split horizon: Does not retransmit information learned from neighbors back to them.
    - Poison Reverse: Set the cost of a failed route to infinity.
    - Triggered Update: Sends updates immediately when network state changes, without waiting for timers.
    - RIP: Hop count as cost (max = 15), 30s update, TTL = 180s.</p>
-  <p>2) **Link State Method:**
+  <p>2) <strong>Link State Method:</strong>
    - Periodic exchange of LSPs (link state | port | cost | sequence number | TTL) => Dijkstra algorithm.
    - OSPF: Area-local LSPs are updated, area-wide distance vector method. (Area divided into sub-areas).</p>
   </div>
@@ -4964,16 +4961,16 @@ Data frame.</p>
     
   <div class="page" id="net-page-21">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 21</div>
-  <p>**2. Virtual Circuits and Datagrams**</p>
-  <p>**Issue:** Datagram vs. VC Subnet</p>
+  <p><strong>2. Virtual Circuits and Datagrams</strong></p>
+  <p><strong>Issue:</strong> Datagram vs. VC Subnet</p>
   <p>| Circuit Establishment | X | √ |
 |-----------------------|---|---|
 | Addressing            | Source IP & Destination IP | Short VC number |
 | State Information     | X | √ |
 | Routing               | Independent routing per segment | VC routing |
 | Congestion Control    | See Transport Layer | Each VC has its own buffer |</p>
-  <p>**2. Internet Network Layer Protocols**</p>
-  <p>**1. IP**</p>
+  <p><strong>2. Internet Network Layer Protocols</strong></p>
+  <p><strong>1. IP</strong></p>
   <p>| Field Name           | Bit Length | Description |
 |----------------------|------------|-------------|
 | Version              | 4 bits     | Version of the IP protocol |
@@ -4989,12 +4986,12 @@ Data frame.</p>
 | Source Address       | 32 bits    | Source IP address |
 | Destination Address  | 32 bits    | Destination IP address |
 | Options              | ≤ 40 bytes | Options (mod 4 = 0) |</p>
-  <p>**CIDR: Classless Inter-Domain Routing: Subnet Mask, Longest Match**</p>
-  <p>**2. ARP / RARP**</p>
+  <p><strong>CIDR: Classless Inter-Domain Routing: Subnet Mask, Longest Match</strong></p>
+  <p><strong>2. ARP / RARP</strong></p>
   <p>| IP → MAC | Intra-network: Use ARP table to find the MAC address; Inter-network: Query gateway. Booting network broadcast. |
 |---------|-----------------------------------------------------------|
 | MAC → IP | Used to resolve MAC addresses. |</p>
-  <p>**3. ICMP: Internet Control Message Protocol**</p>
+  <p><strong>3. ICMP: Internet Control Message Protocol</strong></p>
   <p>- Internet Control Message Protocol</p>
   </div>
   <hr />
@@ -5084,12 +5081,12 @@ The connection is established through a three-way handshake + timer mechanism.</
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 25</div>
   <p>Here's the extracted English text, code, and math from the handwritten note:</p>
   <p>---</p>
-  <p>**TSAP Connection States:**</p>
+  <p><strong>TSAP Connection States:</strong></p>
   <ul>
     <li>Service program exists on this TSAP &rarr; connect.</li>
     <li>No service program on this TSAP &rarr; process server spawns service program to handle the connection, process server returns to listen.</li>
   </ul>
-  <p>**Handwritten Notes:**</p>
+  <p><strong>Handwritten Notes:</strong></p>
   <p>- Three-way handshake scheme for connection
 - Three-way handshake + timeout scheme for releasing connection
 - Sliding window protocol for flow control, periodically sending TPDU</p>
@@ -5190,15 +5187,15 @@ No connection, no handshake, no congestion control, no flow control</p>
   <h3>Information Network Overview</h3>
   <h3># I. Communication and Network Technology Development</h3>
   <h3># II. Communication and Network Development and Evolution</h3>
-  <p>1. **Communication Network Composition**
+  <p>1. <strong>Communication Network Composition</strong>
    - Multiplexing + Switching + Transmission</p>
-  <p>2. **Communication Network Classification**
+  <p>2. <strong>Communication Network Classification</strong>
    - Information Content: Telephone Network, Computer Network, Television Network
    - Multiplexing Methods: TDM, FDM, CDM, WDM
    - Switching Methods: Circuit, Packet, Frame Relay, ATM
    - Transmission Methods: Analog/Digital, Wired/Wireless, Fiber Optic/Cable
    - Coverage Areas: Local Area Network, Metropolitan Area Network, Wide Area Network, Global Network, Personal Area Network, Body Area Network, Micro Network</p>
-  <p>3. **Communication Network Development**
+  <p>3. <strong>Communication Network Development</strong>
    - (1) Analog Communication -> Digital Communication (Long-Distance Transmission,resist interference); Multimedia Communication (Multimedia Integration); Confidential Communication; High Capacity (High Compression Ratio))
      - Example 1: Analog Television
      - Example 2: Integrated Services Digital Network (ISDN); Computer
@@ -5212,13 +5209,13 @@ No connection, no handshake, no congestion control, no flow control</p>
      - Example 1: Local Area Network (Ethernet, FDDI), Wide Area Network (Internet)
      - Example 2: Wireless Local Area Network (802.11), Wireless Personal Area Network (Bluetooth, ZigBee, UWB), Wireless Ad-Hoc Network (Ad-Hoc), Cellular Network (1G->4G), Wireless Sensor Network</p>
   <h3># III. New Requirements for Network Interconnection</h3>
-  <p>1. **Development Directions:**
+  <p>1. <strong>Development Directions:</strong>
    - Heterogeneous Network Interconnection; Network Scalability; Network Reliability; Network Security
    - Information: Multimedia, Mobility
    - Switching: High-Speed, Flexible
    - Transmission: Digital, High-Speed
    - Network: Integrated, Intelligent, Personalized
-2. **Constraints:**
+2. <strong>Constraints:</strong>
    - Energy Consumption</p>
   </div>
   <hr />
@@ -5273,32 +5270,32 @@ No connection, no handshake, no congestion control, no flow control</p>
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 3</div>
   <h3>Channel Sharing and Multiple Access Techniques</h3>
   <h3># I. Basic Principles of Digital Communication and Physical Interfaces</h3>
-  <p>1. **Source:**
+  <p>1. <strong>Source:</strong>
    - (1) Sampling: Nyquist Sampling
    - (2) Quantization: Analog-to-digital conversion, reducing quantization noise, logarithmic compression
    - (3) Encoding: Source encoding (data compression), channel encoding (error detection and correction)
    - (4) Modulation: For multiplexing and multiple access</p>
-  <p>2. **Channel:**
+  <p>2. <strong>Channel:</strong>
    - (1) Wired Channels: Twisted Pair, Coaxial Cable, Fiber Optics
    - (2) Wireless Channels: Shortwave, Groundwave, Satellite</p>
-  <p>**Problems:**
+  <p><strong>Problems:</strong>
    - 1) Fading (Multipath & Delay) &lt;--- Direct, Reflection, Scattering, Diffraction
      - Delay Spread: Selective Frequency Fading
      - Frequency Spread: Selective Time Fading
      - Angle Spread: Selective Space Fading
    - 2) Time Variation (Time & Doppler) &lt;--- Motion
      - Solution: Diversity (Orthogonal Space)!!</p>
-  <p>3. **Protocol:** Automatic Repeat Request (ARQ)</p>
+  <p>3. <strong>Protocol:</strong> Automatic Repeat Request (ARQ)</p>
   <h3># II. Multiplexing & Multiple Access</h3>
-  <p>1. **Multiplexing:**
+  <p>1. <strong>Multiplexing:</strong>
    - (1) Concept: Single user in the transmission end has exclusive access
    - (2) Reasons: Resource utilization; Random and economic resource demand; Can tolerate delay
    - (3) Categories: Fixed Multiplexing; Statistical Multiplexing</p>
-  <p>2. **Multiple Access:**
+  <p>2. <strong>Multiple Access:</strong>
    - (1) Concept: Multiple users share the channel
    - (2) Reasons: Shared medium (usually uplink)
    - (3) Categories: Competitive Multiple Access; Coordinated Multiple Access</p>
-  <p>3. **Fixed Multiplexing and Coordinated Multiple Access:**
+  <p>3. <strong>Fixed Multiplexing and Coordinated Multiple Access:</strong>
    - (1) Concept:
      - Fixed Multiplexing: Fixed channel division, fixed use
      - Coordinated Multiple Access: Users obtain independent channel resources through orthogonal division within the domain
@@ -5495,10 +5492,10 @@ Features: Load balancing; reduced congestion; improved reliability</p>
   <div class="page" id="net2-page-8">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 8</div>
   <h3>Concept: Self-routing Banyan Switches Have Internal Conflicts (Blocking) Problem</h3>
-  <p>**Characteristics:** Due to the non-fixed routing of each link, it is impossible to predict blocking. When blocked, only buffering or dropping packets can be done.</p>
+  <p><strong>Characteristics:</strong> Due to the non-fixed routing of each link, it is impossible to predict blocking. When blocked, only buffering or dropping packets can be done.</p>
   <p>(2) Speed</p>
-  <p>**Concept:** Store-and-forward mechanism is slow</p>
-  <p>**Characteristics:** Error detection and correction mechanism is complex</p>
+  <p><strong>Concept:</strong> Store-and-forward mechanism is slow</p>
+  <p><strong>Characteristics:</strong> Error detection and correction mechanism is complex</p>
   <p>5. Resolution</p>
   <p>(1) Blocking</p>
   <p>1) Input/intermediate/output buffering -> expensive; hard to achieve zero packet loss rate</p>
@@ -5536,17 +5533,17 @@ Features: Load balancing; reduced congestion; improved reliability</p>
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 9</div>
   <h3>Routing and Mobility Management Techniques</h3>
   <h3># I. Basic Principles of Routing</h3>
-  <p>1. **Concept**: Finding the path from source to destination.
+  <p>1. <strong>Concept</strong>: Finding the path from source to destination.
    - (1) Information Collection (Topology, Addresses)
    - (2) Routing Algorithm (Optimization Techniques, Decision Time, Decision Location)</p>
-  <p>3. **Circuit Switching Routing**
+  <p>3. <strong>Circuit Switching Routing</strong>
    - (1) Characteristics: Fixed Load; Path Reservation; Single-Center Control
    - (2) Classification
      - 1) Hierarchical Routing
      - 2) Backup Routing
      - 3) Dynamic Non-Hierarchical Routing
      - 4) Self-Adaptive Real-Time Routing</p>
-  <p>4. **Packet Switching Routing**
+  <p>4. <strong>Packet Switching Routing</strong>
    - (1) Characteristics: Unfixed Load; No Path Reservation; Distributed Control
    - (2) Classification
      - 1) Datagram: Destination Address Determines Next Hop; Route May Change During Transmission
@@ -5556,11 +5553,11 @@ Features: Load balancing; reduced congestion; improved reliability</p>
 - Prim Algorithm, Kruskal Algorithm
 - Each independent node -> Spanning Tree (Minimum Spanning Tree)</p>
   <h3># III. Routing Algorithms (Optimization Techniques, Decision Time, Decision Location)</h3>
-  <p>1. **Concept**
+  <p>1. <strong>Concept</strong>
    - (1) Measurement: Delay, Throughput, Hops
    - (2) Protocol: How to Inform Other Nodes of Information
    - (3) Calculation: Calculate Single-Source Shortest Path Based on Collected Information</p>
-  <p>2. **Classification**
+  <p>2. <strong>Classification</strong>
    - (1) Distance Vector Method
      - Concept: Bellman-Ford
      - Characteristics: Distributed Algorithm; Three-Stage Complexity; Exchanges Information Only with Neighbors
@@ -5572,7 +5569,7 @@ Features: Load balancing; reduced congestion; improved reliability</p>
      - Good: All Nodes Have Global Information, Faster Convergence, Easier Discovery of New Topologies and Faulty Nodes, QoS Guaranteed
      - Bad: Each Node Stores Large Amount of Information
    - (3) Alternative: Floyd-Warshall; Three-Stage Complexity</p>
-  <p>3. **Implementation**
+  <p>3. <strong>Implementation</strong>
    - (1) AS Internal Routing</p>
   </div>
   <hr />
@@ -5657,47 +5654,47 @@ Examples: EGP, BGP-4</p>
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 12</div>
   <h3>Network Traffic Control Techniques</h3>
   <h3># 1. Network Congestion and Traffic Control</h3>
-  <p>1. **Challenges in Broadband Networks: Network Resource Management and Service Quality Control**</p>
-  <p>2. **QoS (Quality of Service)**</p>
-  <p>(1) **Concepts:**</p>
-  <p>- **General Parameters:** Bandwidth, delay, jitter, packet loss
-   - **Specific Transmission/Application Parameters:** Jitter, important data packet loss rate
-   - **User Perspective (Network Edge):** Connectivity, flexibility, security
-   - **Network Perspective (Network Core):** Resource utilization, redundancy for reliability</p>
-  <p>(2) **Classification:**</p>
-  <p>- **Strict:** Hard
-   - **Soft:** Soft
-   - **Perceptual:** Perceptual
-   - **Best-Effort Service Model:** Best-Effort service
-   - **Integrated Service (Int-Serv):** Integrated service
-   - **Differentiated Service (Diff-Serv):** Differentiated service</p>
-  <p>(3) **Necessity:**</p>
-  <p>- **Traffic Growth Faster Than Bandwidth Growth:** Bandwidth expansion cannot solve congestion
+  <p>1. <strong>Challenges in Broadband Networks: Network Resource Management and Service Quality Control</strong></p>
+  <p>2. <strong>QoS (Quality of Service)</strong></p>
+  <p>(1) <strong>Concepts:</strong></p>
+  <p>- <strong>General Parameters:</strong> Bandwidth, delay, jitter, packet loss
+   - <strong>Specific Transmission/Application Parameters:</strong> Jitter, important data packet loss rate
+   - <strong>User Perspective (Network Edge):</strong> Connectivity, flexibility, security
+   - <strong>Network Perspective (Network Core):</strong> Resource utilization, redundancy for reliability</p>
+  <p>(2) <strong>Classification:</strong></p>
+  <p>- <strong>Strict:</strong> Hard
+   - <strong>Soft:</strong> Soft
+   - <strong>Perceptual:</strong> Perceptual
+   - <strong>Best-Effort Service Model:</strong> Best-Effort service
+   - <strong>Integrated Service (Int-Serv):</strong> Integrated service
+   - <strong>Differentiated Service (Diff-Serv):</strong> Differentiated service</p>
+  <p>(3) <strong>Necessity:</strong></p>
+  <p>- <strong>Traffic Growth Faster Than Bandwidth Growth:</strong> Bandwidth expansion cannot solve congestion
      - Memory is cheaper -> longer delays and packet loss
      - Connecting devices are cheaper -> bandwidth-limited wireless environments are more congested
      - High-speed routers are cheaper -> low-speed links are more congested
-   - **Limited Bandwidth at Network Edge and Wireless Environment**
-   - **End-to-end bandwidth is not infinite, always has bottlenecks**
-   - **Interzone switching and mobile host roaming require strict QoS**
-   - **QoS differentiation and tariffs require QoS guarantees**</p>
-  <p>(4) **Costs:**</p>
-  <p>- **Traffic Control and Management**
-   - **End-to-end QoS guarantees**
-   - **Wireless environment bandwidth guarantees**</p>
+   - <strong>Limited Bandwidth at Network Edge and Wireless Environment</strong>
+   - <strong>End-to-end bandwidth is not infinite, always has bottlenecks</strong>
+   - <strong>Interzone switching and mobile host roaming require strict QoS</strong>
+   - <strong>QoS differentiation and tariffs require QoS guarantees</strong></p>
+  <p>(4) <strong>Costs:</strong></p>
+  <p>- <strong>Traffic Control and Management</strong>
+   - <strong>End-to-end QoS guarantees</strong>
+   - <strong>Wireless environment bandwidth guarantees</strong></p>
   <h3># 2. Congestion</h3>
-  <p>(1) **Concept:** For established connections and new connection requests, the network cannot guarantee the agreed QoS.
-- **No Congestion:** Management
-- **Congestion:** Avoidance
-- **Severe Congestion:** Recovery</p>
-  <p>(2) **Characteristics:** Congestion is not a buffer overflow, not long delays</p>
+  <p>(1) <strong>Concept:</strong> For established connections and new connection requests, the network cannot guarantee the agreed QoS.
+- <strong>No Congestion:</strong> Management
+- <strong>Congestion:</strong> Avoidance
+- <strong>Severe Congestion:</strong> Recovery</p>
+  <p>(2) <strong>Characteristics:</strong> Congestion is not a buffer overflow, not long delays</p>
   <h3># 3. Single-Business Network Traffic Control and Resource Allocation</h3>
-  <p>1. **Circuit Switching Network Traffic Control and Resource Allocation**</p>
-  <p>- **Characteristics:** Optimized bandwidth for QoS (example: 64 kbps)
-   - **QoS:** For voice optimization, needs to establish connections, may block, no queue delay
-   - **Traffic Control:** Blocks new connections when resources are insufficient; dynamic replaceable routing; trunk lines for interzone switching and wideband connections reserved resources</p>
-  <p>2. **Packet Switching Network Traffic Control and Resource Allocation**</p>
-  <p>(1) **LAN/MAN (Local Area Network/ Metropolitan Area Network)**</p>
-  <p>- **Characteristics:** Shared medium free access</p>
+  <p>1. <strong>Circuit Switching Network Traffic Control and Resource Allocation</strong></p>
+  <p>- <strong>Characteristics:</strong> Optimized bandwidth for QoS (example: 64 kbps)
+   - <strong>QoS:</strong> For voice optimization, needs to establish connections, may block, no queue delay
+   - <strong>Traffic Control:</strong> Blocks new connections when resources are insufficient; dynamic replaceable routing; trunk lines for interzone switching and wideband connections reserved resources</p>
+  <p>2. <strong>Packet Switching Network Traffic Control and Resource Allocation</strong></p>
+  <p>(1) <strong>LAN/MAN (Local Area Network/ Metropolitan Area Network)</strong></p>
+  <p>- <strong>Characteristics:</strong> Shared medium free access</p>
   </div>
   <hr />
 

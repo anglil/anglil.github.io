@@ -41,99 +41,99 @@
 Date.</p>
 <img class="diagram" src="images/diagrams/crop_ch04_page_001_1.png"/><img class="diagram" src="images/diagrams/crop_ch04_page_001_2.png"/><img class="diagram" src="images/diagrams/crop_ch04_page_001_3.png"/><img class="diagram" src="images/diagrams/crop_ch04_page_001_4.png"/></div><hr/>
 <div class="page" id="page-2">
-<p>### Logic Gates and Encoding</p>
+<h3>Logic Gates and Encoding</h3>
 <p>#### Logic Gates:
-- **TTL Gates:**
-  - **2-input AND Gate:**
+- <strong>TTL Gates:</strong>
+  - <strong>2-input AND Gate:</strong>
     $$ A \cdot B = F $$
-  - **2-input OR Gate:**
+  - <strong>2-input OR Gate:</strong>
     $$ A + B = F $$
-  - **2-input NAND Gate:**
+  - <strong>2-input NAND Gate:</strong>
     $$ \overline{A \cdot B} = F $$
-  - **2-input NOR Gate:**
+  - <strong>2-input NOR Gate:</strong>
     $$ \overline{A + B} = F $$
-  - **2-input XOR Gate:**
+  - <strong>2-input XOR Gate:</strong>
     $$ A \oplus B = F $$
-  - **2-input XNOR Gate:**
+  - <strong>2-input XNOR Gate:</strong>
     $$ A \otimes B = F $$</p>
 <p>#### CMOS Gates:
-- **2-input AND Gate:**
+- <strong>2-input AND Gate:</strong>
   $$ A \cdot B = F $$
-- **2-input OR Gate:**
+- <strong>2-input OR Gate:</strong>
   $$ A + B = F $$
-- **2-input NAND Gate:**
+- <strong>2-input NAND Gate:</strong>
   $$ \overline{A \cdot B} = F $$
-- **2-input NOR Gate:**
+- <strong>2-input NOR Gate:</strong>
   $$ \overline{A + B} = F $$
-- **2-input XOR Gate:**
+- <strong>2-input XOR Gate:</strong>
   $$ A \oplus B = F $$
-- **2-input XNOR Gate:**
+- <strong>2-input XNOR Gate:</strong>
   $$ A \otimes B = F $$</p>
 <img class="diagram" src="images/diagrams/crop_ch04_page_002_1.png"/><img class="diagram" src="images/diagrams/crop_ch04_page_002_3.png"/><img class="diagram" src="images/diagrams/crop_ch04_page_002_4.png"/></div><hr/>
 <div class="page" id="page-3">
-<p>### IV. Combination Circuit Analysis and Design</p>
-<p>1. **Analysis**</p>
-<p>- **① Encoders and Priority Encoders**
+<h3>IV. Combination Circuit Analysis and Design</h3>
+<p>1. <strong>Analysis</strong></p>
+<p>- <strong>① Encoders and Priority Encoders</strong>
      - 1) Binary Encoders: \( n \rightarrow 2^n \)
      - 2) Priority Encoders: \( 2^n \rightarrow n \). Not completely determined.
      - 3) Medium-Scale Integrated Encoders: 74148. Capacity expansion: \( (8-3) \times 2 \rightarrow (16-4) \)</p>
-<p>- **② Decoders**
+<p>- <strong>② Decoders</strong>
      - 1) Binary Decoders: \( n \rightarrow 2^n \)
      - 2) Medium-Scale Integrated Decoders: 74139(54). Capacity expansion: Not specified.
      - 3) Digital Display Decoders: Not specified.</p>
-<p>- **③ Multiplexers and Demultiplexers**
+<p>- <strong>③ Multiplexers and Demultiplexers</strong>
      - 1) Multiplexer: Select data source by address code.
      - 2) Medium-Scale Integrated Multiplexer: 74153. Capacity expansion: Not specified.
      - 3) Demultiplexer: Select data source by address code.</p>
-<p>- **④ Comparator**
+<p>- <strong>④ Comparator</strong>
      - 1) Binary Comparator: \( A &gt; B \) = \( AB \), \( A &lt; B \) = \( \overline{A}B \), \( A = B \) = \( \overline{A} \overline{B} \)
      - 2) Binary Comparator: Not specified.
      - 3) Medium-Scale Integrated Comparator: 7485. Capacity expansion: Not specified.</p>
-<p>- **⑤ Adders**
+<p>- <strong>⑤ Adders</strong>
      - 1) Full Adder: \( A_n, B_n, C_{n-1} \rightarrow S_n, C_n \)
      - 2) Ripple-Carry Adder: Propagate carry.
      - 3) Look-Ahead Carry Adder: \( P_n = A_n \oplus B_n \), \( S_n = P_n \oplus C_{n-1} \), \( C_n = P_n \cdot C_{n-1} + G_n \)</p>
-<p>- **⑥ 8421 BCD Code Adder Circuit**: Not specified. Needs correction.</p>
+<p>- <strong>⑥ 8421 BCD Code Adder Circuit</strong>: Not specified. Needs correction.</p>
 </div><hr/>
 <div class="page" id="page-4">
 <p>### Design
-- **Truth Table** -&gt; **Simplified Logic Expression** -&gt; **Eliminate Race Conditions** -&gt; **Logic Diagram**</p>
-<p>- **Race and Hazard: Transitionality**
-  - **1. Algebraic Elimination**: Add don't cares, eliminate possible forms of A + A' or A · A' forms.
-  - **2. Karnaugh Map Elimination**: Add don't cares, connect all adjacent minimum terms.</p>
+- <strong>Truth Table</strong> -&gt; <strong>Simplified Logic Expression</strong> -&gt; <strong>Eliminate Race Conditions</strong> -&gt; <strong>Logic Diagram</strong></p>
+<p>- <strong>Race and Hazard: Transitionality</strong>
+  - <strong>1. Algebraic Elimination</strong>: Add don't cares, eliminate possible forms of A + A' or A · A' forms.
+  - <strong>2. Karnaugh Map Elimination</strong>: Add don't cares, connect all adjacent minimum terms.</p>
 <p>### Sequential Logic Circuit Analysis and Design
-1. **Analysis**
-  - **1) Flip-Flops and Latchers**
-    - **1) Flip-Flops**: Edge-sensitive type. No CP
-      - **D Flip-Flop**: Asynchronous, single transition, race condition
-    - **2) Latchers**: Edge-sensitive type. Has CP
-      - **Master-slave type:**
-        - **Master-slave J-K Flip-Flop**: Asynchronous, single transition
+1. <strong>Analysis</strong>
+  - <strong>1) Flip-Flops and Latchers</strong>
+    - <strong>1) Flip-Flops</strong>: Edge-sensitive type. No CP
+      - <strong>D Flip-Flop</strong>: Asynchronous, single transition, race condition
+    - <strong>2) Latchers</strong>: Edge-sensitive type. Has CP
+      - <strong>Master-slave type:</strong>
+        - <strong>Master-slave J-K Flip-Flop</strong>: Asynchronous, single transition
           - Q^(n+1) = S^n + Q^n * ~R^n (R^n * S^n = 0)
-        - **Master-slave D Flip-Flop**: Single transition
+        - <strong>Master-slave D Flip-Flop</strong>: Single transition
           - Q^(n+1) = J^n * ~Q^n + R^n * Q^n
-        - **Master-slave D Flip-Flop**: Single transition
+        - <strong>Master-slave D Flip-Flop</strong>: Single transition
           - Q^(n+1) = D^n
-      - **Edge-sensitive type:**</p>
-<p>- **2) Registers**: 1 bit register; asynchronous: CP无关; synchronous: CP有关.
-  - **3) Counters**: 74161: asynchronous reset, synchronous count. Capacity extension: connect to the next lower level.
+      - <strong>Edge-sensitive type:</strong></p>
+<p>- <strong>2) Registers</strong>: 1 bit register; asynchronous: CP无关; synchronous: CP有关.
+  - <strong>3) Counters</strong>: 74161: asynchronous reset, synchronous count. Capacity extension: connect to the next lower level.
     - 74160: up, down, up-down counter. Capacity extension: same.
-  - **4) Shift Registers**: Store, serial-parallel conversion, parallel-serial conversion. Capacity extension: connect to the next lower level.
-  - **5) Sequential Signal Generator**: Clock pulse
-    - **Shift Register (Right Shift)**: Feedback logic only contains AND or OR, then produces "race condition"
+  - <strong>4) Shift Registers</strong>: Store, serial-parallel conversion, parallel-serial conversion. Capacity extension: connect to the next lower level.
+  - <strong>5) Sequential Signal Generator</strong>: Clock pulse
+    - <strong>Shift Register (Right Shift)</strong>: Feedback logic only contains AND or OR, then produces "race condition"
     - Q1 ---- Qn ----&gt; out
     - Feedback logic F = f(Q1...Qn)</p>
 <img class="diagram" src="images/diagrams/crop_ch04_page_004_10.png"/><img class="diagram" src="images/diagrams/crop_ch04_page_004_4.png"/><img class="diagram" src="images/diagrams/crop_ch04_page_004_8.png"/><img class="diagram" src="images/diagrams/crop_ch04_page_004_9.png"/></div><hr/>
 <div class="page" id="page-5">
 <p>(有限状态机: Finite State Machine)</p>
-<p>**Example: Synchronous Circuit Analysis**</p>
-<p>- **Mealy Model:** Input, State → Output
-- **Moore Model:** State → Output</p>
+<p><strong>Example: Synchronous Circuit Analysis</strong></p>
+<p>- <strong>Mealy Model:</strong> Input, State → Output
+- <strong>Moore Model:</strong> State → Output</p>
 <p>Trigger Type → Trigger State Equation → Output Function → State Table → Waveform Diagram
 Trigger Count → State Count → State Function → State Diagram → Function</p>
 <p>2. (Synchronous Circuit Design)</p>
-<p>- **Draw Out Initial State Diagram and Initial State Table.**
-- **State Simplification**</p>
+<p>- <strong>Draw Out Initial State Diagram and Initial State Table.</strong>
+- <strong>State Simplification</strong></p>
 <p>1) Complete Deterministic State Machine State Simplification:
 - Truth Table → Association Comparison → Maximum Equivalence Class → Minimum State Table
 2) Incomplete Deterministic State Machine State Simplification:
