@@ -3147,35 +3147,56 @@
     
   <div class="page" id="comm-page-4">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 4</div>
-  <p>2. Proportional Current Source</p>
-  <p>1) Negative Feedback Proportional Current Source</p>
-  <p>$$ Z_0 = (1 - \frac{2}{\beta + 2\beta + 2}) I_R, I_R = \frac{V_{CC} - 2V_{BE}}{R} $$
-$$ R_0 \approx \frac{1}{2} (\beta + 1) R_{CE3} $$</p>
-<div class="figure"><img src="images/comm_page_4_diag_1.png" class="diagram" alt="Page 4 Diagram 1" /></div>
-  <p>$$ R_{E1} \neq R_{E2} $$
-$$ I_0 \approx \frac{V_{BE1} - V_{BE2} + I_R R_{E1}}{R_{E2}} $$
-$$ I_R R_{E1} \gg (V_{EE1} - V_{EE2}) $$</p>
-  <p>$$ I_0 \approx \frac{R_{E1}}{R_{E2}} I_R $$
-$$ I_R = \frac{V_{CC} - V_{BE2} - V_{RE1}}{R} $$
-$$ R_0 \approx R_{CE2} (1 + \frac{\beta R_{E2}}{R_{EE} + R_{B} + R_{E2}}) $$</p>
-  <p>2) Simple Proportional Current Source</p>
-  <p>$$ \frac{I_0}{I_R} \approx \frac{I_{E2}}{I_{E1}} \propto \frac{I_{E2} e^{V_{BE2}/V_T}}{I_{E1} e^{V_{BE1}/V_T}} $$
-$$ = \frac{I_{E2}}{I_{E1}} = \frac{S_2}{S_1} $$</p>
-<div class="figure"><img src="images/comm_page_4_diag_2.png" class="diagram" alt="Page 4 Diagram 2" /></div>
-  <p>T1, T2 characteristics not equal.</p>
-  <p>3. Micropower Current Source</p>
-  <p>$$ I_0 \propto \frac{V_{T}}{R_{E}} \ln \frac{I_R}{I_0} $$
-$$ I_R = \frac{V_{CC} - V_{BE1}}{R} $$</p>
-<div class="figure"><img src="images/comm_page_4_diag_3.png" class="diagram" alt="Page 4 Diagram 3" /></div>
-  <p>$$ V_{BE1} - V_{BE2} \approx V_T \ln \left( \frac{I_R}{I_0} \right) $$
-$$ \propto V_T \ln \left( \frac{I_R}{I_0} \right) $$</p>
-  <p>4. Wilson Current Source</p>
-  <p>$$ I_0 \propto \frac{V_{T}}{R_{E}} \ln \frac{I_R}{I_0} $$
-$$ I_R = \frac{V_{CC} - V_{BE1}}{R} $$</p>
-  <p>$$ \left\{ \begin{array}{l} V_{BE1} = V_{BE2} \\ 2I_1 = I_{B1} \\ 2I_2 = I_{B2} \\ R_1 = R_{BE1} \\ R_2 = R_{BE2} \\ R_0 = R_{CE1} // R_{CE2} \end{array} \right. $$</p>
-  <p>$$ \left\{ \begin{array}{l} A_V = - \frac{R_1 (R_{CE1} / R_{CE2})}{R_{BE1}} \\ R_1 = R_{BE1} \\ R_2 = R_{BE2} \\ R_0 = R_{CE1} // R_{CE2} \end{array} \right. $$</p>
+    <p><strong>2. The ratioed current source.</strong></p>
+    <p><strong>1) With negative-feedback resistors in the emitters.</strong></p>
+    <div class="figure"><img src="images/comm_page_4_diag_1.png" class="diagram" alt="Ratioed current source: R from V_CC carrying I_R into the diode-connected transistor T1 with R_E1 in its emitter, and T2 with R_E2 in its emitter supplying the output current" /><div class="caption">Here $R_{E1} \neq R_{E2}$, and the ratio of the two emitter resistors sets the ratio of the currents.</div></div>
+    <p>Neglecting the base currents,</p>
+    <p>$$ I_O \approx \frac{(V_{BE1} - V_{BE2}) + I_R R_{E1}}{R_{E2}} $$</p>
+    <p>and when $I_R R_{E1} \gg (V_{BE1} - V_{BE2})$,</p>
+    <p>$$ I_O \approx \frac{R_{E1}}{R_{E2}}\, I_R, \qquad I_R = \frac{V_{CC} - V_{BE1} - V_{R_{E1}}}{R} $$</p>
+    <p>$$ R_O \approx r_{ce2} \left( 1 + \frac{\beta R_{E2}}{r_{be} + R_B + R_{E2}} \right) $$</p>
+    <p style="font-size:0.9rem; color:var(--text-light);">The notebook writes the reference current as $(V_{CC} - V_{BE2} - V_{R_{E2}})/R$. The subscripts are corrected here to $1$: $I_R$ flows down through $R$ and the <em>left</em> branch, so the drops it meets are those of $T_1$ and $R_{E1}$.</p>
 
-  <div class="figure"><img src="images/comm_page_4_diag_4.png" class="diagram" alt="Page 4 Fallback Diagram" /></div>
+    <p><strong>2) The simple ratioed current source.</strong></p>
+    <div class="figure"><img src="images/comm_page_4_diag_2.png" class="diagram" alt="Simple ratioed current source: R from V_CC into the diode-connected transistor T1, whose base and emitter are tied to those of T2; no emitter resistors" /><div class="caption">No emitter resistors: the ratio now comes from the emitter areas of the two transistors, which are deliberately unequal.</div></div>
+    <p>Neglecting the base currents,</p>
+    <p>$$ \frac{I_O}{I_R} \approx \frac{I_{E2}}{I_{E1}} \approx \frac{I_{ES2}\, e^{V_{BE}/V_T}}{I_{ES1}\, e^{V_{BE}/V_T}} = \frac{I_{ES2}}{I_{ES1}} = \frac{S_2}{S_1} $$</p>
+    <p>so here $T_1$ and $T_2$ are deliberately <em>not</em> identical.</p>
+
+    <p><strong>3. The micro-current source.</strong></p>
+    <div class="figure"><img src="images/comm_page_4_diag_3.png" class="diagram" alt="Micro-current source: R from V_CC into the diode-connected transistor T1, with the output transistor T2 carrying a single resistor R_E in its emitter" /><div class="caption">A single emitter resistor $R_E$ on the output side drops the output current far below the reference current.</div></div>
+    <p>Neglecting $I_{B2}$,</p>
+    <p>$$ I_O \approx \frac{V_{BE1} - V_{BE2}}{R_E} $$</p>
+    <p>and neglecting $I_{B1}$ and $I_{B2}$ as well,</p>
+    <p>$$ V_{BE1} - V_{BE2} \approx V_T \ln\!\left(\frac{I_{E1}}{I_{E2}}\right) \approx V_T \ln\!\left(\frac{I_R}{I_O}\right) $$</p>
+    <p>so that</p>
+    <p>$$ I_O \approx \frac{V_T}{R_E} \ln \frac{I_R}{I_O}, \qquad I_R = \frac{V_{CC} - V_{BE1}}{R} $$</p>
+    <p>and $R_O$ is very high.</p>
+
+    <p><strong>4. The Wilson current source.</strong></p>
+    <div class="figure"><img src="images/comm_page_4_diag_4.png" class="diagram" alt="Wilson current source: R from V_CC, T3 stacked above the mirror pair T1 and T2 with its emitter at the collector of T2 and its base fed from the collector of T1, output current taken from the collector of T3" /><div class="caption">$T_3$ closes a feedback loop around the mirror; $T_1$, $T_2$ and $T_3$ have identical characteristics.</div></div>
+    <p>$$ \left\{ \begin{aligned} V_{BE1} &= V_{BE2} \\ I_{B1} &= I_{B2} \\ I_{C1} &= I_{C2} \\ I_O &\approx I_{E3} \end{aligned} \right. $$</p>
+    <p>$$ I_O = \left( 1 - \frac{2}{\beta^2 + 2\beta + 2} \right) I_R, \qquad I_R = \frac{V_{CC} - 2 V_{BE}}{R}, \qquad R_O \approx \tfrac{1}{2}(\beta + 1)\, r_{ce3} $$</p>
+
+    <h3>V. The Main Uses of Current Sources</h3>
+    <p><strong>1) As a d.c. bias circuit</strong> &mdash; for the common-collector stage and for the differential amplifier.</p>
+    <p><strong>2) As an active load resistance.</strong> For a common-emitter stage the ideal load is one whose d.c. resistance is small and whose a.c. resistance is large, because the two requirements pull in opposite directions:</p>
+    <p>$$ \left\{ \begin{aligned} A_v &= \frac{\beta R_C}{r_{be}} && \text{a large } R_C \text{ gives a large } A_v && \text{(dynamic)} \\ V_{CC} &= I_C R_C + V_{CEQ} && \text{a small } R_C \text{ allows a small } V_{CC} && \text{(static)} \end{aligned} \right. $$</p>
+    <div class="figure"><img src="images/comm_page_4_diag_5.png" class="diagram" alt="Common-emitter stage T1 loaded by a PNP current mirror T2 and T3 hanging from V_CC, with the reference current set by R; the output is taken from the junction of T1 and T2" /><div class="caption">The PNP mirror $T_2$&ndash;$T_3$ is the active load of the common-emitter stage $T_1$; $R$ sets the reference current $I_R$.</div></div>
+    <p>&#9312;&nbsp; a suitable quiescent operating point is obtained without raising the supply voltage;</p>
+    <p>&#9313;&nbsp; the voltage gain is higher and the dynamic range wider.</p>
+    <p><strong>D.C. analysis.</strong> $V_{CEQ1}$ is fixed by $I_{BQ1}$.</p>
+    <div class="figure"><img src="images/comm_page_4_diag_6.png" class="diagram" alt="D.C. equivalent: a current source I_O = I_C2 with internal resistance R_O = r_ce2 hanging from V_CC, feeding the collector of T1, whose base carries I_B1 and whose collector is the output V_O" /><div class="caption">The active load seen as a current source $I_O = I_{C2}$ with internal resistance $R_O = r_{ce2}$.</div></div>
+    <p>The load on $T_1$ is</p>
+    <p>$$ i_{C2} = f(i_{B2},\, V_{EC2}) $$</p>
+    <p>and the constraint equations are</p>
+    <p>$$ \left\{ \begin{aligned} I_{C2} &= I_{C1}, \qquad i_{C1} = f(V_{CE1}) \\ V_{EC2} &+ V_{CE1} = V_{CC} \end{aligned} \right. $$</p>
+    <p>so the two characteristics $i_{C1}$&ndash;$V_{CE1}$ and $i_{C2}$&ndash;$(-V_{EC2})$ can be drawn on one set of axes; where they cross is the operating point.</p>
+    <p><strong>Dynamic analysis.</strong></p>
+    <div class="figure"><img src="images/comm_page_4_diag_7.png" class="diagram" alt="Small-signal equivalent: source V_i driving r_bb' and the base current i_b1 into r_b'e, a controlled current source feeding r_ce1 in parallel with R_O = r_ce2, output V_o across them" /><div class="caption">The small-signal equivalent of the actively loaded stage: the output sees $r_{ce1}$ in parallel with $R_O = r_{ce2}$.</div></div>
+    <p>$$ \dot{A}_V = -\frac{\beta_1 (r_{ce1} \parallel r_{ce2})}{r_{be1}}, \qquad R_i = r_{be}, \qquad R_O = r_{ce1} \parallel r_{ce2} $$</p>
+    <p>$$ \left\{ \begin{aligned} &\text{the voltage gain is high} \\ &\text{the conflict between the d.c. and a.c. requirements is resolved} \\ &\text{the output impedance is high} \end{aligned} \right. $$</p>
+    <p><strong>3) For the transmission and amplification of current.</strong></p>
 
   </div>
   <hr />
