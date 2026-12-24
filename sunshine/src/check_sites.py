@@ -178,7 +178,7 @@ def score_drawn_line(fine_sites):
     """
     import base64, gzip, json
     sun = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    path = os.path.join(sun, "coconut_boundary_v12.geojson.gz.b64")
+    path = os.path.join(sun, "coconut_boundary_v13.geojson.gz.b64")
     if not os.path.exists(path):
         print("\n  (no boundary file on disk; skipping the drawn-line score)")
         return 0

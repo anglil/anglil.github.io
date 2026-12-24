@@ -474,8 +474,11 @@
        lapse-correcting them would invent structure the source does not
        have. So fine detail enters through the night minimum alone, which is
        the criterion the mountain valleys bind on. The tint is the share of
-       each 0.25° cell's land that passes; the line is contoured where that
-       share crosses a half.</p>
+       each 0.25° cell's land that passes. The line is a different question
+       — it asks whether half of a <i>cell's</i> land passes, and the answer
+       depends on how big that cell is — so it is contoured on
+       1&nbsp;arc-minute cells, about 1.9&nbsp;km, fine enough that a valley
+       floor is not averaged away with the ridges around it.</p>
     <p><b>What the resolution bought.</b> Three misses were a 0.25° cell
        averaging its terrain, and the night minimum climbs as the grid
        tightens. Medellín sits at 1,495&nbsp;m on the floor of the Aburrá
@@ -501,25 +504,25 @@
        Brasília by 0.15, so several genuine sites sit within a sixth of a
        degree of the line.</p>
     <p><b>Score against field reports.</b> On 91 sites with explicit
-       palmtalk.org reports, two scores are worth separating, because they
-       measure different things. Evaluated at each site's own
-       30&nbsp;arc-second cell, the <i>rule</i> is 90/91 and keeps all 55
-       coconut sites; Baguio is the only miss. The <i>line actually drawn</i>
-       is 89/91, because it is contoured where half of a 0.25° cell's land
-       passes, and that is a coarser question than whether a given valley
-       floor passes. Medellín is the one site where the two part company: it
-       clears the rule by 0.08&nbsp;°C, but the Aburrá valley is a narrow
-       strip of a cell otherwise filled by ground above 2,500&nbsp;m, so its
-       cell is nowhere near half passing and the line runs outside the city.
-       Cali, in a wider valley, is inside on both. Closing that gap means
-       contouring on the fine grid rather than on a 0.25° share, which would
-       redraw every narrow valley and coastal strip on the map, so it is
-       left as a known limit rather than patched for one city. The standard
-       throughout is <i>unassisted</i> survival: irrigation is assumed, as
-       everywhere here, but a stand that persists only because it is tended,
-       wrapped or replanted does not count. That is why Matamoros is
-       excluded, and on the same standard so are Taipei, Keelung and
-       Yilan.</p>
+       palmtalk.org reports the rule is 90/91 and keeps all 55 coconut
+       sites, and the line drawn on the map scores the same 90/91 against
+       the same list. Baguio is the only miss in both. Those two numbers
+       are worth stating separately because they measure different things
+       and, for one release, disagreed: the rule asks whether a site's own
+       cell passes, the line asks whether half of a cell's land passes, and
+       at 2.5&nbsp;arc-minutes Medellín cleared the first and failed the
+       second — its 0.28 of a cell left the drawn line outside a city the
+       rule admitted. Contouring on 1&nbsp;arc-minute cells closes that:
+       Medellín's cell then passes outright rather than marginally. The
+       same change was checked at three cell sizes against all 91 sites
+       before it was made, and the miss list only shrinks — 88/91 at
+       2.5&nbsp;arc-minutes, 89 at 1&nbsp;arc-minute, 90 at
+       30&nbsp;arc-seconds — so no site is admitted by drawing finer that
+       the field reports say should be out. The standard throughout is
+       <i>unassisted</i> survival: irrigation is assumed, as everywhere
+       here, but a stand that persists only because it is tended, wrapped
+       or replanted does not count. That is why Matamoros is excluded, and
+       on the same standard so are Taipei, Keelung and Yilan.</p>
     <p><b>The gate that excluded northern Taiwan.</b> Taipei, Keelung and
        Yilan resisted every temperature threshold, and the reason is worth
        stating: they are not the coolest sites on that coast. Yilan should
@@ -1599,12 +1602,13 @@ map.on('mousemove click',e=>{
 //     unchanged, L1 native ~0.70deg on-grid)
 //  coconut_deep_bay_v1.b64    Bay-only modelled 2.5' L2/L3 subset
 //    (51x93, latTop 38.95833, lonLeft -125.0) + land bitmask
-//  coconut_boundary_v12.geojson.gz.b64  decisive line, no band; two features,
+//  coconut_boundary_v13.geojson.gz.b64  decisive line, no band; two features,
 //    boundary_S0 and boundary_S0_pockets (closed rings whose interior fails):
 //    S=min(L1-1.2,L2cap-l2floor,L3-17.8,WQn-16.35; the last where land),
 //    capped at -0.5 where the cool-wet growing-season gate fires, with
-//    l2floor=15-0.1*max(0,WQn-20) on land and a flat 15 over water; contour
-//    of the real field, vertices thinned after (Douglas-Peucker only)
+//    l2floor=15-0.1*max(0,WQn-20) on land and a flat 15 over water;
+//    decided per 30 arc-sec cell, then contoured where half of a 1 arc-min
+//    cell's land passes; vertices thinned after (Douglas-Peucker only)
 //  coconut_bio_025_v3.b64  three planes, same grid/format:
 //    0 = warmest-quarter mean, tenths degC
 //    1 = 1 where WorldClim had land data for the cell, else 0
@@ -1726,8 +1730,11 @@ let viabPyr=null;
 // The tint is the share of each 0.25 deg cell's land that passes, worked
 // out on the 2.5 arc-min grid in src/build_fine_coconut.py and shipped as
 // coconut_frac_025_v1. Recomputing it here from the 0.25 deg planes would
-// put a different answer under the line, which is drawn from the same fine
-// field: Cali's cell passes on 69% of its land but fails as a cell mean.
+// put a different answer under the line: Cali's cell passes on 69% of its
+// land but fails as a cell mean. The line comes from the same 30 arc-sec
+// decision but is aggregated to 1 arc-min rather than 0.25 deg, so tint and
+// line answer the same question at different cell sizes and the tint is the
+// coarser of the two.
 function buildViabPyramid(){
   const plane=TEMP_ROWS*TEMP_COLS,F=TEMP_DATA.frac;
   const base=new Float32Array(plane);
@@ -1814,7 +1821,7 @@ async function ensureTempLoaded(){
     const [natBuf,deepBuf,bndBuf,bioBuf,fracBuf,wetBuf]=await Promise.all([
       fetchGzB64('coconut_temp_025_v3.b64'),
       fetchGzB64('coconut_deep_bay_v1.b64'),
-      fetchGzB64('coconut_boundary_v12.geojson.gz.b64'),
+      fetchGzB64('coconut_boundary_v13.geojson.gz.b64'),
       fetchGzB64('coconut_bio_025_v3.b64'),
       fetchGzB64('coconut_frac_025_v1.b64'),
       fetchGzB64('coconut_wet_025_v1.b64')]);
