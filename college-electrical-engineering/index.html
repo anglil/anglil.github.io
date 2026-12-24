@@ -3627,57 +3627,50 @@
     
   <div class="page" id="comm-page-14">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 14</div>
-  <p>3. Source Follower Amplifier Circuit</p>
-  <p>1. NMOS E/D
-   $$V_{2} = V_{bs1} > V_{th}$$
-   $$V_{0} = V_{bs1} > V_{bs1} - V_{th}$$
-   $$V_{DD} - V_{0} = V_{bs2} > -V_{off}$$</p>
-  <p>2. NMOS E/E
-   $$A_{V} = -g_{m1} \cdot (g_{ds1} + g_{ds2} + g_{mb2})^{-1} = -g_{m1} R_{o}$$</p>
-  <p>3. CMOS C/S
-   $$V_{2} = V_{bs1} > V_{th1}$$
-   $$V_{0} = V_{bs1} > V_{bs1} - V_{th1}$$
-   $$V_{bs1} - V_{DD} = V_{bs2} &lt; V_{bs1} - V_{bs2}$$</p>
-  <p>4. Source Follower Amplifier Circuit</p>
-  <p>1. Low Frequency:
-   $$A_{V} = -g_{m1} \cdot (g_{ds1} + g_{ds2} + g_{mb2})^{-1} = -g_{m1} R_{o}$$</p>
-  <p>2. High Frequency:
-   $$A_{V} = -g_{m1} \cdot (g_{ds1} + g_{ds2} + g_{mb2})^{-1} = -g_{m1} R_{o}$$</p>
-  <p>5. Source Follower Amplifier Circuit</p>
-  <p>1. Low Frequency:
-   $$V_{2} = V_{bs1} > V_{th1}$$
-   $$V_{0} = V_{bs1} > V_{bs1} - V_{th1}$$
-   $$V_{bs1} - V_{DD} = V_{bs2} &lt; V_{bs1} - V_{bs2}$$</p>
-  <p>2. High Frequency:
-   $$A_{V} = -g_{m1} \cdot (g_{ds1} + g_{ds2} + g_{mb2})^{-1} = -g_{m1} R_{o}$$</p>
-  <p>6. Source Follower Amplifier Circuit</p>
-  <p>1. Low Frequency:
-   $$A_{V} = -g_{m1} \cdot (g_{ds1} + g_{ds2} + g_{mb2})^{-1} = -g_{m1} R_{o}$$</p>
-  <p>2. High Frequency:
-   $$A_{V} = -g_{m1} \cdot (g_{ds1} + g_{ds2} + g_{mb2})^{-1} = -g_{m1} R_{o}$$</p>
-  <p>7. MOS Differential Pair</p>
-  <p>$$V_{DD} = \frac{k_{p}}{2} \frac{W}{L} (V_{gs1} - V_{gs2})^{2}$$
-$$V_{DD} = V_{gs1} - V_{gs2}$$</p>
-  <p>$$i_{D1} + i_{D2} = I_{SS}$$
-$$i_{D1} = \frac{k_{p}}{2} \frac{W}{L} (V_{gs1} - V_{gs2})^{2}$$
-$$i_{D2} = \frac{k_{p}}{2} \frac{W}{L} (V_{gs2} - V_{gs1})^{2}$$</p>
+    <p><strong>3. The common-source amplifier.</strong></p>
+    <p><strong>&#9312; NMOS E/D.</strong></p>
+    <div class="figure"><img src="images/comm_page_14_diag_1.png" class="diagram" alt="NMOS E/D common-source stage: the depletion device T2 as the load from V_DD, the enhancement device T1 below it driven through R_S by the source V_2, output V_o taken at their junction" /><div class="caption">An enhancement driver $T_1$ under a depletion load $T_2$.</div></div>
+    <p>$$ V_2 = v_{GS1} > V_{th}, \qquad V_o = v_{DS1} > v_{GS1} - V_{th}, \qquad V_{DD} - V_o = v_{DS2} > -V_{off} $$</p>
+    <p><strong>1) Low frequency.</strong></p>
+    <p>$$ A_v = -g_{m1}\,\big( g_{ds1} + g_{ds2} + g_{mb2} \big)^{-1} = -g_{m1} R_o $$</p>
+    <p><strong>2) High frequency.</strong> Use the Miller equivalent, computing $C_M$ from the mid-band gain.</p>
 
-  <div class="figure"><img src="images/comm_page_14_diag_1.png" class="diagram" alt="Page 14 Fallback Diagram" /></div>
+    <p><strong>&#9313; NMOS E/E.</strong> Analysed just as E/D is, but the gain comes out much smaller, because $g_{m2}$ now enters as well.</p>
 
+    <p><strong>&#9314; CMOS CS.</strong></p>
+    <div class="figure"><img src="images/comm_page_14_diag_2.png" class="diagram" alt="CMOS common-source stage: a PMOS mirror T3 and T3-prime across the top from V_DD setting the load current from the reference I_R, with the NMOS driver T1 below driven through R_S by the source v_i, output V_o at the drain junction" /><div class="caption">A PMOS mirror as the active load of an NMOS common-source stage; $V_{G2}$ is the common gate line.</div></div>
+    <p>The PMOS and NMOS substrates sit at the high and the low rail respectively, so there is no body effect.</p>
+    <p>$$ V_2 = V_{GS1} > V_{th1}, \qquad V_o = V_{DS1} > V_{GS1} - V_{th1} $$</p>
+    <p>$$ V_{GS2} - V_{DD} = V_{DS2} < V_{th2}, \qquad V_{DS1} - V_{DD} = V_{DS2} < V_{GS2} - V_{th2} $$</p>
+    <p><strong>1) The d.c. transfer characteristic,</strong> $V_2$ against $V_o$:</p>
+    <div class="figure"><img src="images/comm_page_14_diag_3.png" class="diagram" alt="Transfer characteristic: V_o high and flat at small V_2, dropping steeply over a narrow band and flattening again at the bottom" /><div class="caption">The output falls steeply over a narrow band of input &mdash; the shaded strip is where the stage amplifies.</div></div>
+    <p><strong>2) Low frequency.</strong></p>
+    <p>$$ A_v = -g_{m1}\,(r_{ds1} \parallel r_{ds2}) = -g_{m1} R_o \;\propto\; \frac{1}{\sqrt{I_{DQ}}} $$</p>
+    <p><strong>3) High frequency.</strong> Miller equivalent again, with $C_M$ from the mid-band gain.</p>
 
-  <div class="figure"><img src="images/comm_page_14_diag_2.png" class="diagram" alt="Page 14 Fallback Diagram" /></div>
+    <p><strong>4. The common-drain amplifier.</strong></p>
+    <div class="figure"><img src="images/comm_page_14_diag_4.png" class="diagram" alt="Common-drain stage: T1 with its drain at V_DD and its gate driven from the source, T2 below it biased at V_GS, the output V_o taken at the joined source and drain" /><div class="caption">The source follower, with $T_2$ as its current-source tail.</div></div>
+    <p><strong>1) Low frequency.</strong></p>
+    <p>$$ A_v = \frac{g_{m1}}{g_{ds1} + g_{ds2} + g_{m1} + g_{mb1}} \approx \frac{1}{1 + \eta_1} = g_{m1} R_o $$</p>
+    <p><strong>2) High frequency.</strong> There is no Miller effect, so the high-frequency behaviour is good; what gain is lost is lost through $C_{gs1}$.</p>
 
+    <p><strong>5. The common-gate amplifier.</strong></p>
+    <p><strong>&#9312; NMOS E/D.</strong> At low frequency $v_{gs1} = v_{bs1} = -v_i$, and the circuit is then analysed term by term. At high frequency it behaves much like the BJT common-base stage, so the input node and the output node are treated separately.</p>
+    <p><strong>&#9313; CMOS CG.</strong> At low frequency the load loses its $g_{mb2}$ term. At high frequency it is much like NMOS E/D, and again the in and out nodes are analysed separately.</p>
 
-  <div class="figure"><img src="images/comm_page_14_diag_3.png" class="diagram" alt="Page 14 Fallback Diagram" /></div>
+    <p><strong>6. The common-source&ndash;common-gate (cascode) amplifier.</strong></p>
+    <p><strong>&#9312; NMOS.</strong></p>
+    <div class="figure"><img src="images/comm_page_14_diag_5.png" class="diagram" alt="NMOS cascode: T1 at the bottom driven by V_2, T2 above it with its gate at V_G2, T3 above that carrying the output V_o, and T4 to the left supplying the bias current, all between V_DD and ground" /><div class="caption">$T_1$ in common source under $T_2$ in common gate; $T_3$ is the load and $T_4$ carries most of the quiescent current.</div></div>
+    <p><strong>1) Low frequency.</strong></p>
+    <p>$$ i_{d1} = g_{m1} v_i, \qquad v_o = -R_o'\, i_{d2} \approx -g_{m1} R_o'\, v_i \approx -g_{m1}\left( r_{ds3} \parallel \frac{1}{g_{mb3}} \right) v_i $$</p>
+    <p>$$ A_v \approx -\frac{g_{m1}}{g_{ds3} + g_{mb3}} $$</p>
+    <p>Using a $T_4$ with a large dynamic resistance means $T_1$'s quiescent current comes mostly from $T_4$, without touching $T_3$'s dynamic resistance &mdash; which is what raises the gain.</p>
+    <p><strong>2) High frequency.</strong> The output pole dominates; the notebook leaves the rest unanalysed.</p>
+    <p><strong>&#9313; CMOS.</strong> At low frequency $A_v \approx -g_{m1}/g_{ds3}$; at high frequency it behaves like the NMOS version.</p>
 
-
-  <div class="figure"><img src="images/comm_page_14_diag_4.png" class="diagram" alt="Page 14 Fallback Diagram" /></div>
-
-
-  <div class="figure"><img src="images/comm_page_14_diag_5.png" class="diagram" alt="Page 14 Fallback Diagram" /></div>
-
-
-  <div class="figure"><img src="images/comm_page_14_diag_6.png" class="diagram" alt="Page 14 Fallback Diagram" /></div>
+    <p><strong>7. The MOS differential amplifier.</strong></p>
+    <div class="figure"><img src="images/comm_page_14_diag_6.png" class="diagram" alt="MOS differential pair: T1 and T2 with equal drain resistors R_D to V_DD, inputs v_i1 and v_i2 at the gates, output taken between the drains, and the tail current I_SS returning to minus V_SS" /><div class="caption">The MOS pair, with the tail current $I_{SS}$.</div></div>
+    <p>$$ \left\{ \begin{aligned} i_{D1} &= \frac{K_p}{2}\,\frac{W}{L}\,(v_{GS1} - V_{th})^2 \\ i_{D2} &= \frac{K_p}{2}\,\frac{W}{L}\,(v_{GS2} - V_{th})^2 \\ i_{D1} &+ i_{D2} = I_{SS} \\ v_{ID} &= v_{GS1} - v_{GS2} \end{aligned} \right. $$</p>
 
   </div>
   <hr />
