@@ -3953,56 +3953,45 @@
     
   <div class="page" id="comm-page-20">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 20</div>
-  <p>1. Single-ended comparator: no feedback.
-2. Single-ended comparator (capacitor trigger): positive feedback.
-   {Inverting input: left up -> right down.
-   Non-inverting input: left down -> right up.
-   ΔVth = Vref - Vout ∝ feedback depth.}
-3. Comparator.
-   Note: Limiting measures: input-output (negative feedback stabilization).
-   Input (diode in series); output (diode in parallel).</p>
-  <p>4. Pulse waveforms generation and processing circuit.
-   Single-ended amplifier ~ RC low-pass:
-   Charging: Vout = Vm(1 - e^(-Rt/C))
-   tr = RCLn(Vm - 0.1Vm) / (Vm - 0.9Vm) ≈ 2.2RC
-   Discharging: Vout = Vm e^(-Rt/C)
-   tf = RCLn(0 - 0.9Vm) / (0 - 0.1Vm) ≈ 2.2RC.
-   tr/fH = 1/2πRC ≈ 0.35.</p>
-  <p>5. Single-ended comparator (capacitor trigger):
-   Level trigger; bistable state.
-   V1 -> Comparator -> Vout.
-   Vref1 = R2 / (R1 + R2) Vcc
-   Vref2 = -R2 / (R1 + R2) Vcc.
-   Vout1 = 1/3 Vcc
-   Vout2 = -1/3 Vcc.</p>
-  <p>6. Capacitor trigger bistable trigger.
-   Edge trigger; bistable; bistable state -> pulse generator.
-   Vref1 = R2 / (R1 + R2) Vcc
-   Vref2 = -R2 / (R1 + R2) Vcc.
-   T = RCLn(V2 - Vref2) / (V1 - Vref1)
-   + RCLn(V1 - Vref1) / (V2 - Vref2)
-   = 2RC ln(1 + R2 / R1).
-   T = (R1 + R2) CLn(Vcc - Vref1) / (Vcc - Vref2)
-   + R2 CLn(Vref2 - 0) / (0 - Vref1)
-   = (R1 + 2R2) CLn 2.
-   First: Vc = 0, Vout = Vcc.</p>
+    <p><strong>&#9312; The single-threshold voltage comparator:</strong> no feedback.</p>
+    <p><strong>&#9313; The hysteresis comparator (Schmitt trigger):</strong> positive feedback.</p>
+    <p>$$ \left\{ \begin{aligned} &\text{inverting input: the characteristic runs upper-left} \rightarrow \text{lower-right} \\ &\text{non-inverting input: lower-left} \rightarrow \text{upper-right} \end{aligned} \right. $$</p>
+    <p>$$ \Delta V_{th} = V_{th1} - V_{th2} \;\propto\; \text{the depth of the feedback} $$</p>
+    <p><strong>&#9314; The window comparator.</strong></p>
+    <p><em>Note on limiting.</em> At the input and the output, a Zener in the negative-feedback path; at the input alone, a diode between the two terminals; at the output alone, a Zener to ground.</p>
 
-  <div class="figure"><img src="images/comm_page_20_diag_1.png" class="diagram" alt="Page 20 Fallback Diagram" /></div>
+    <h3>VIII. Generating and Shaping Pulse Waveforms</h3>
+    <p>A single-pole amplifier behaves like an RC low-pass. Charging,</p>
+    <p>$$ V_o = V_m \left( 1 - e^{-t/RC} \right), \qquad t_r = RC \ln \frac{V_m - 0.1 V_m}{V_m - 0.9 V_m} \approx 2.2\,RC $$</p>
+    <p>and discharging,</p>
+    <p>$$ V_o = V_m\, e^{-t/RC}, \qquad t_f = RC \ln \frac{0 - 0.9 V_m}{0 - 0.1 V_m} \approx 2.2\,RC $$</p>
+    <p>so that</p>
+    <p>$$ t_r f_H \approx \frac{\ln 9}{2\pi} \approx 0.35 $$</p>
 
+    <p><strong>1. The hysteresis comparator (Schmitt trigger):</strong> level-triggered, with two stable states.</p>
+    <div class="figure"><img src="images/comm_page_20_diag_1.png" class="diagram" alt="Op-amp Schmitt trigger: input v_2 at the inverting terminal, R_2 and R_3 feeding part of the output back to the non-inverting terminal, and R_1 with a pair of back-to-back Zeners clamping the output" /><div class="caption">Built from an op-amp: $R_2$ and $R_3$ set the hysteresis, the back-to-back Zeners fix the output levels at $\pm V_Z$.</div></div>
+    <p>$$ V_{th1} = \frac{R_2}{R_2 + R_3}\, V_Z, \qquad V_{th2} = -\frac{R_2}{R_2 + R_3}\, V_Z $$</p>
+    <div class="figure"><img src="images/comm_page_20_diag_2.png" class="diagram" alt="A 555 timer wired as a Schmitt trigger: supply V_CC1 on pins 8 and 4, the input v_2 taken to pins 6 and 2 together, R_2 from V_CC2 to pin 7, the output on pin 3 and a 0.01 microfarad capacitor on pin 5" /><div class="caption">The same function from a 555, with pins 6 and 2 tied together as the input.</div></div>
+    <p>$$ V_{th1} = \tfrac{2}{3} V_{CC1}, \qquad V_{th2} = \tfrac{1}{3} V_{CC1} $$</p>
 
-  <div class="figure"><img src="images/comm_page_20_diag_2.png" class="diagram" alt="Page 20 Fallback Diagram" /></div>
+    <p><strong>2. The monostable.</strong> Edge-triggered; one stable state and one quasi-stable state &mdash; which is what makes pulse-width modulation possible.</p>
+    <div class="figure"><img src="images/comm_page_20_diag_3.png" class="diagram" alt="Op-amp monostable: the input v_2 differentiated by C_d and R_d into the inverting terminal, a timing capacitor C across to the output, R to a negative reference V_REF at the non-inverting terminal, and R_1 with back-to-back Zeners at the output" /><div class="caption">The differentiating network $C_d R_d$ takes the edge; $R$, $C$ and $V_{REF} &lt; 0$ set the pulse width.</div></div>
+    <p>Starting from $V_P = V_{REF}$, $V_o = V_Z$,</p>
+    <p>$$ t_w = RC \ln\left| \frac{V_{REF} - (V_{REF} + V_Z)}{V_{REF} - 0} \right| = RC \ln\left| \frac{2 V_Z}{V_{REF}} \right|, \qquad t_{re} \approx 3RC $$</p>
+    <div class="figure"><img src="images/comm_page_20_diag_4.png" class="diagram" alt="A 555 timer wired as a monostable: R from V_CC to pins 7 and 6 with the timing capacitor C to ground, the trigger through R_d and a capacitor to pin 2, the output on pin 3 and 0.01 microfarad on pin 5" /><div class="caption">The 555 monostable: $R$ and $C$ set the width, the trigger arrives at pin 2.</div></div>
+    <p>Starting from $V_{21} = 0$, $V_o = V_{OL}$,</p>
+    <p>$$ t_w = RC \ln\left| \frac{V_{CC} - 0}{V_{CC} - \tfrac{2}{3} V_{CC}} \right| = RC \ln 3, \qquad t_{re} \approx 0 $$</p>
 
-
-  <div class="figure"><img src="images/comm_page_20_diag_3.png" class="diagram" alt="Page 20 Fallback Diagram" /></div>
-
-
-  <div class="figure"><img src="images/comm_page_20_diag_4.png" class="diagram" alt="Page 20 Fallback Diagram" /></div>
-
-
-  <div class="figure"><img src="images/comm_page_20_diag_5.png" class="diagram" alt="Page 20 Fallback Diagram" /></div>
-
-
-  <div class="figure"><img src="images/comm_page_20_diag_6.png" class="diagram" alt="Page 20 Fallback Diagram" /></div>
+    <p><strong>3. The astable multivibrator.</strong> Two quasi-stable states &mdash; and, with the threshold made controllable, a voltage-controlled oscillator.</p>
+    <div class="figure"><img src="images/comm_page_20_diag_5.png" class="diagram" alt="Op-amp astable: R from the output back to the inverting terminal with C from there to ground, R_2 and R_3 feeding the non-inverting terminal, and R_1 with back-to-back Zeners at the output" /><div class="caption">$R$ and $C$ charge and discharge between the two thresholds set by $R_2$ and $R_3$.</div></div>
+    <p>Starting from $V_C = 0$, $V_o = V_Z$,</p>
+    <p>$$ V_{th1} = \frac{R_2}{R_2 + R_3}\, V_Z, \qquad V_{th2} = -\frac{R_2}{R_2 + R_3}\, V_Z $$</p>
+    <p>$$ T = RC \ln \frac{V_Z - V_{th2}}{V_Z - V_{th1}} + RC \ln \frac{-V_Z - V_{th1}}{-V_Z - V_{th2}} = 2 RC \ln\left( 1 + \frac{2 R_2}{R_3} \right) $$</p>
+    <div class="figure"><img src="images/comm_page_20_diag_6.png" class="diagram" alt="A 555 timer wired as an astable: R_1 from V_CC to pin 7, R_2 from pin 7 to pins 6 and 2, the timing capacitor C from there to ground, output on pin 3" /><div class="caption">The 555 astable: $C$ charges through $R_1 + R_2$ and discharges through $R_2$.</div></div>
+    <p>Starting from $V_C = 0$, $V_o = V_{OH}$,</p>
+    <p>$$ V_{th1} = \tfrac{2}{3} V_{CC}, \qquad V_{th2} = \tfrac{1}{3} V_{CC} $$</p>
+    <p>$$ T = (R_1 + R_2) C \ln \frac{V_{CC} - V_{th2}}{V_{CC} - V_{th1}} + R_2 C \ln \frac{0 - V_{th1}}{0 - V_{th2}} = (R_1 + 2 R_2)\, C \ln 2 $$</p>
+    <p>Make the two charging time constants different and add an integrator, and the result is a sawtooth generator: the amplitude follows from $V_{th1}$ and $V_{th2}$, and the period from $I\,\Delta t = C\,\Delta V$.</p>
 
   </div>
   <hr />
