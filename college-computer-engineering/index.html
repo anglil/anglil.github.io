@@ -2766,62 +2766,76 @@
     
   <div class="page" id="c-page-62">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 62</div>
-  <h3>Conversion of Enum Types</h3>
-  <p>- <strong>Implicit Assignment</strong>: `int x; enum color y; x = blue; y = 2; /* may be warning */`
-- <strong>Explicit Assignment</strong>: `enum color y; y = (enum color)2;`</p>
-  <h3>Initialization</h3>
-  <p>- If not initialized manually, the system automatically initializes enums in order 0, 1, 2, ...
-- Manually initialized enums only need to be initialized in the definition. If a specific enum is initialized, subsequent enums will be initialized automatically.
-- Example: `enum month {Jan=1, Feb, Mar, ..., Dec};`</p>
-  <h3>Anonymous Enum Types</h3>
-  <p>- Example: `enum {space=' ', comma=',', colon=':', ...};`
-- `enum {OFF, ON};`</p>
-  <h3>Input and Output</h3>
-  <p>- At this time, C automatically converts enums to the format required for input and output. The input format is the same.
-- Example: `enum day {Sun, Mon, ..., Sat};`
-- `enum date1;`
-- `scanf("%d", &date1);`
-- `printf("%d", date1);`</p>
+      <p>&#9316; <strong>Converting an enumerated type.</strong></p>
+      <table>
+        <tr><td><em>implicit</em> &mdash; by assignment</td><td><code>int x;  enum color y;  x = blue;  y = 2;</code> &nbsp; <span style="font-size:0.9rem;">/* may be warned */</span></td></tr>
+        <tr><td><em>explicit</em> &mdash; by a cast</td><td><code>enum color y;  y = (enum color) 2;</code></td></tr>
+      </table>
+
+      <p>&#9317; <strong>Giving starting values.</strong></p>
+      <ul>
+        <li>With no values set by hand, the system takes the enumeration constants in order as 0, 1, 2, &hellip;</li>
+        <li>To set them by hand it is enough to write an assignment against an enumeration constant where the type is defined. If some constant is given the value $a$ and the ones after it are given none, the system gives those in turn $a+1$, $a+2$, $a+3$, &hellip;, until another constant with a value of its own is met.</li>
+      </ul>
+  <pre><code>enum month {Jan=1, Feb, Mar, ...., Dec};
+                        |    |          |
+                        2    3         12</code></pre>
+
+      <p>&#9318; <strong>Nameless enumerated types</strong> &mdash; an enumerated type with no type name.</p>
+  <pre><code>enum {space=' ', comma=',', colon=':', ......};
+  enum {OFF, ON};
+         |    |
+         0    1</code></pre>
+
+      <p>&#9319; <strong>Reading and printing.</strong></p>
+      <p>Here C turns the enumerated type into the format wanted for printing by itself, and reading works the same way.</p>
+  <pre><code>enum day {Sun, Mon, ... Sat};
+  enum day date1;
+  scanf("%d", &amp;date1);
+  printf("%d", date1);</code></pre>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-63">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 63</div>
-  <p>3. Structure:
-A collection of related elements with a single name. Element types may differ.</p>
-  <p>1. Definition Method 1:</p>
-  <pre><code class="language-c">struct structureTypeName {
-    element1; element2; element3; ...;
-};
-</code></pre>
-  <p>2. Definition Method 2:</p>
-  <pre><code class="language-c">typedef struct {
-    element1; element2; ...;
-} structureTypeName;
-</code></pre>
-  <p>2. Structure Variable Declaration:</p>
-  <pre><code class="language-c">struct structureTypeName structureVariableName;
-</code></pre>
-  <p>or:</p>
-  <pre><code class="language-c">struct structureTypeName {
-    elementVariable1, elementVariable2 ...;
-};
-</code></pre>
-  <p>3. Initialization:</p>
-  <pre><code class="language-c">struct everytype {
-    int a; double b; char c; int d[]; char *p;
-};
-struct everytype k = {
-    1, 2.4, 'A', {5, 6, 7, 8, 9}, &amp;"lucky"
-};
-</code></pre>
-  <p>4. Accessing Elements in Structure:
-The highest precedence operator is `.`.</p>
-  <pre><code class="language-c">scanf("%d %f %c", &amp;k.a, &amp;k.b, &amp;k.c);
-</code></pre>
-  <p>5. Structure Copying:
-Elements of the same type in different structures can be copied, but they must be of the same type.</p>
+      <p><strong>3. Structures.</strong></p>
+      <p>A collection of related elements under one single name; the elements may be of different types.</p>
+
+      <p>&#9312; <strong>Two ways of defining one.</strong></p>
+      <table>
+        <tr><th style="text-align:left;">way 1</th><th style="text-align:left;">way 2</th></tr>
+        <tr>
+          <td><pre><code>struct structure-type-name
+  { element 1; element 2;
+    element 3; ....; };</code></pre></td>
+          <td><pre><code>typedef struct
+  { element 1; element 2;
+    ....; } structure-type-name;</code></pre></td>
+        </tr>
+      </table>
+
+      <p>&#9313; <strong>Declaring a structure variable.</strong></p>
+      <table>
+        <tr><td>after way 1</td><td><code>struct structure-type-name structure-variable-name;</code></td></tr>
+        <tr><td>after way 2</td><td><code>structure-type-name structure-variable-name;</code></td></tr>
+      </table>
+      <p>Or else, both at once:</p>
+  <pre><code>struct structure-type-name      &lt;-- (the name may be there or not)
+  { ..... } structure-variable-name 1, structure-variable-name 2, ... ;</code></pre>
+
+      <p>&#9314; <strong>Giving starting values.</strong></p>
+  <pre><code>struct everytype
+  { int a;  double b;  char c;  int d[5];  char *p; };
+
+  struct everytype K = { 1, 2.4, 'A', {5,6,7,8,9}, "luckey" };</code></pre>
+
+      <p>&#9315; <strong>Reaching an element inside a structure.</strong></p>
+      <p>The operator of highest precedence of all, <code>.</code>:</p>
+  <pre><code>scanf("%d %f %c", &amp;K.a, &amp;K.b, &amp;K.c);</code></pre>
+
+      <p>&#9316; <strong>Copying a structure.</strong></p>
+      <p>Two different structure variables of the same type may be copied one into the other; a plain <code>=</code> is all it takes.</p>
   </div>
   <hr />
 
