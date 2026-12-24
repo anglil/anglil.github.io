@@ -3051,62 +3051,56 @@
     
   <div class="page" id="c-page-68">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 68</div>
-  <p>File Name: Microsoft Windows is a string of up to 8 characters + 3 character extension.</p>
-  <p>Open Mode: Tells C how to use this file (r, w, a...).</p>
-  <p>Example:</p>
-  <pre><code class="language-c">#include &lt;stdio.h&gt;
-int main(void)
-{
-    FILE *p;
+      <p><strong>The file name.</strong> Under Microsoft Windows it is a string made of at most 8 characters plus a 3-character extension.</p>
+      <p><strong>The opening mode</strong> tells C how the file is to be used: <code>r</code>, <code>w</code>, <code>a</code>, &hellip;</p>
+  <pre><code>#include &lt;stdio.h&gt;
+  int main(void)
+  { FILE *p;
     p = fopen("A:\\MYFILE.DAT", "w");
     ...
-}
-</code></pre>
-  <p>Note: Backslash (\) is an escape character. To output a literal backslash, use two backslashes.</p>
-  <p>r: Read mode.
-- File exists: Returns file pointer.
-- File does not exist: Returns NULL.</p>
-  <p>w: Write mode.
-- File exists: Opens and deletes existing data.
-- File does not exist: Creates new file.</p>
-  <p>a: Append mode.
-- File exists: Appends at the end (new data is added to the end of the file).
-- File does not exist: Creates new file. Logically equivalent to write mode.</p>
+  }
+  /* the backslash \ is the escape character, so to get one backslash
+     printed, two are written when the code is typed */</code></pre>
+
+      <table>
+        <tr><th style="text-align:left;">mode</th><th style="text-align:left;">the file is there</th><th style="text-align:left;">the file is not there</th></tr>
+        <tr><td><code>r</code> &mdash; read</td><td>the mark is set at the beginning</td><td>a <code>NULL</code> pointer comes back</td></tr>
+        <tr><td><code>w</code> &mdash; write only</td><td>it is opened and whatever was in it is thrown away</td><td>it is created</td></tr>
+        <tr><td><code>a</code> &mdash; append</td><td>the mark is set at the end, so new data is added at the end of the file</td><td>it is created &mdash; which comes to the same thing as the write-only mode</td></tr>
+      </table>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-69">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 69</div>
-  <pre><code class="language-c">fclose (file pointer);
-Returns: 0 on successful close, EOF (from stdio.h) on failure.
+      <p style="text-align:center;"><code>fclose(stream pointer);</code></p>
+      <p><em>Returns:</em> 0 if the file was closed, and <code>EOF</code> &mdash; which is defined in <code>stdio.h</code> &mdash; if it was not.</p>
 
-Open and close error testing.
-</code></pre>
-  <pre><code class="language-c">#include &lt;stdio.h&gt;
-#include &lt;stdlib.h&gt;
-
-int main(void)
-{
-    FILE *p;
-
-    if ((p = fopen("xx.DAT", "r")) == NULL)
-    {
-        printf("ERROR"); exit(100);
-    }
-
+      <p><strong>Testing for errors on opening and closing.</strong></p>
+  <pre><code>#include &lt;stdio.h&gt;
+  #include &lt;stdlib.h&gt;
+  ...
+  int main(void)
+  { FILE *p;
+    ...
+    if ((p = fopen("XX.DAT", "r")) == NULL)
+      { printf("ERROR");  exit(100); }
+    ...
     if (fclose(p) == EOF)
-    {
-        printf("ERR"); exit(102);
-    }
-}
-</code></pre>
-  <pre><code class="language-c">scanf: reads text stream from keyboard and stores values in variables.
-printf: reads values from program and outputs them as text stream to screen.
-</code></pre>
-  <pre><code class="language-c">scanf("format control string", address list);
-printf("format control string", variable list);
-</code></pre>
+      { printf("ERR");  exit(102); }
+    ...
+  }</code></pre>
+
+      <p>&#9313; <strong>Formatted input and output.</strong></p>
+      <table>
+        <tr><td><code>scanf</code></td><td>takes a text stream from the keyboard, turns it into values, and puts them into variables</td></tr>
+        <tr><td><code>printf</code></td><td>takes values from the program, turns them into a text stream, and shows it on the screen</td></tr>
+      </table>
+      <p>That is</p>
+  <pre><code>scanf("format control string", address list);
+  printf("format control string", variable list);</code></pre>
+      <p>&mdash; input and output at the terminal.</p>
   </div>
   <hr />
 
