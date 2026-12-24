@@ -3583,48 +3583,44 @@
     
   <div class="page" id="comm-page-13">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 13</div>
-  <p><strong>Subject:</strong></p>
-  <p><strong>Math Assignment</strong></p>
-  <p><strong>Number:</strong></p>
-  <p><strong>Class:</strong></p>
-  <p><strong>Name:</strong></p>
-  <p><strong>Page:</strong></p>
-  <p><strong>Section 9 - MOSFET Model</strong></p>
-  <p>1. <strong>Static</strong>
-   - <strong>Variable Resistance Region:</strong> \( I_D = \frac{K}{2} \frac{W}{L} [2(V_{GS} - V_{TH})V_{DS} - V_{DS}^2] \)
-   - <strong>Saturation Region:</strong> \( I_D = \frac{K}{2} \frac{W}{L} (V_{GS} - V_{TH})^2 (1 + \lambda V_{DS}) \)</p>
-  <p>2. <strong>Low-Frequency Small Signal</strong>
-   - \( g_m = \frac{\partial i_D}{\partial V_{GS}} = 2 \sqrt{\frac{K}{2}} \frac{W}{L} I_D \)
-   - \( g_{mb} = \eta g_m \)
-   - \( g_{ds} = \frac{1}{r_{ds}} = \frac{I_D}{V_A + V_{DS}} = \frac{\lambda I_D}{1 + \lambda V_{DS}} \)</p>
-  <p>3. <strong>High-Frequency Small Signal</strong>
-   - \( g_{gb} = g_{gd} \)
-   - \( g_{gs} = g_{gb} + g_{gs} \)
-   - \( g_{gd} = g_{bd} \)
-   - \( C_{gs} = C_{gb} + C_{gs} \)
-   - \( C_{gd} = C_{bd} \)
-   - \( C_{gd} = C_{bd} \)
-   - \( I_{D} = I_{S} \frac{g_{m}}{2 \pi (C_{gs} + C_{gd})} \)</p>
-  <p>4. **Three Basic Fixed Bias Circuits: R0 Fixed</p>
-  <p><strong>Section 10 - MOSFET with Active Resistor and Current Source</strong></p>
-  <p>1. <strong>Active Resistor (Frequency)</strong>
-   - <strong>Enhancement Type: GD Shorted: Ensures Saturation Region</strong>
-     - <strong>DC:</strong> \( R_0 = \frac{V_{DS}}{2 \alpha} \)
-     - <strong>AC:</strong> \( r = r_{ds} \parallel \frac{1}{g_m} \) (b-s shorted)
-   - <strong>Depletion Type: GS Shorted: Ensures Saturation Region</strong>
-     - <strong>DC:</strong> \( R_0 = \frac{V_{DS}}{2 \alpha} \)
-     - <strong>AC:</strong> \( r = r_{ds} \) (b-s shorted)
-   - <strong>Application: Voltage Divider: Wide Input Range, Stable Characteristics</strong>
-   - <strong>Current Source (Frequency)</strong>
-     - <strong>Basic Current Source / Proportional Current Source</strong>
-       - **Active Resistor Obtains Reference Current \( I_R \):** \( Z_0 = \left[ \frac{W_1}{L_1} \right] \left[ \frac{W_2}{L_2} \right] R_0 \)
-       - <strong>Neglecting Channel Length Modulation:</strong> \( Z_0 = \frac{W_1 L_2}{W_2 L_1} \left[ \frac{W_1}{L_1} \right] R_0 \)
-       - <strong>Output Impedance:</strong> \( R_0 = r_{ds} \)
-     - <strong>Current Mirror / Proportional Current Source</strong>
-       - <strong>Feedback, Good Temperature Stability:</strong> \( R_0 = (g_m r_{ds}) r_{ds} \)
-       - **In Reference Branch: Active Resistor \( T_4 \):** \( V_{DS4} = V_{SS3} \), Improves Accuracy
-       - <strong>Deficiency:</strong> Basic Current Source Dynamic Range Small (When \( V_{DS} \) is Large)</p>
-<div class="figure"><img src="images/comm_page_13_diag_1.png" class="diagram" alt="Page 13 Diagram 1" /></div>
+    <h3>IX. Models of the MOSFET</h3>
+    <p><strong>1. Static.</strong></p>
+    <p>$$ \text{variable-resistance region:} \qquad I_D = \frac{K_p}{2}\,\frac{W}{L}\Big[ 2 (V_{GS} - V_{th}) V_{DS} - V_{DS}^2 \Big] $$</p>
+    <p>$$ \text{saturation region:} \qquad I_D = \frac{K_p}{2}\,\frac{W}{L}\, (V_{GS} - V_{th})^2 (1 + \lambda V_{DS}) $$</p>
+
+    <p><strong>2. Low-frequency small signal.</strong></p>
+    <p>$$ g_m = \frac{\partial i_D}{\partial v_{GS}} = 2 \sqrt{\frac{K_p}{2}\,\frac{W}{L}\, I_D}, \qquad g_{mb} = \eta\, g_m $$</p>
+    <p>$$ g_{ds} = \frac{1}{r_{ds}} = \frac{I_D}{V_A + V_{DSQ}} = \frac{\lambda I_D}{1 + \lambda V_{DSQ}} $$</p>
+    <div class="figure"><img src="images/comm_page_13_diag_1.png" class="diagram" alt="Low-frequency small-signal MOSFET model: gate and bulk terminals carrying v_gs and v_bs, two controlled current sources and r_ds between drain and source, with i_D leaving the drain and v_ds across the output" /><div class="caption">The low-frequency model: one controlled source for $g_m v_{gs}$, one for $g_{mb} v_{bs}$, and $r_{ds}$ across them.</div></div>
+
+    <p><strong>3. High-frequency small signal.</strong></p>
+    <div class="figure"><img src="images/comm_page_13_diag_2.png" class="diagram" alt="High-frequency small-signal MOSFET model: the low-frequency model with C_gd from gate to drain, C_gs from gate to source, C_gb from gate to bulk, C_bd from bulk to drain and C_bs from bulk to source" /><div class="caption">The same model with the five capacitances added.</div></div>
+    <p>When the source $S$ and the substrate $B$ are tied together, $C_{bs} = 0$ and</p>
+    <p>$$ C_{gs}' = C_{gb} + C_{gs}, \qquad C_{sd}' = C_{bd} $$</p>
+    <p>With the output a.c. short-circuited &mdash; drain shorted to source &mdash; the frequency at which the current gain $i_d / i_g$ falls to $1$ is defined as</p>
+    <p>$$ f_T \approx \frac{g_m}{2\pi (C_{gs} + C_{gd})} $$</p>
+    <p><strong>4.</strong> The three basic amplifier configurations, with $R_D$ fixed.</p>
+
+    <h3>X. MOSFET Active Resistors and Current Sources</h3>
+    <p>&mdash; and from them, integrated single-stage MOSFET amplifiers and the MOSFET differential amplifier.</p>
+    <p><strong>1. The active resistor</strong> (mid-band).</p>
+    <p><strong>&#9312; Enhancement type:</strong> short gate to drain, which keeps the device in saturation.</p>
+    <p>$$ \left\{ \begin{aligned} \text{d.c.:} \;\; & R_D = \frac{V_{DSQ}}{I_{DQ}} \\ \text{a.c.:} \;\; & r = r_{ds} \parallel \frac{1}{g_m} \end{aligned} \right. \qquad (b \text{ and } S \text{ shorted}) $$</p>
+    <p><strong>&#9313; Depletion type:</strong> short gate to source, which again keeps it in saturation.</p>
+    <p>$$ \left\{ \begin{aligned} \text{d.c.:} \;\; & R_D = \frac{V_{DSQ}}{I_{DSS}} \\ \text{a.c.:} \;\; & r = r_{ds} \end{aligned} \right. \qquad (b \text{ and } S \text{ shorted}) $$</p>
+    <p><strong>Uses.</strong> As a voltage divider, where the width-to-length ratio sets the division ratio. As the load of an amplifier, where it is small for d.c. &mdash; which keeps the required supply voltage down &mdash; and large for a.c., which makes $A_v$ large.</p>
+
+    <p><strong>2. Current sources</strong> (mid-band).</p>
+    <p><strong>&#9312; The basic current mirror and the ratioed current source.</strong> An active resistor sets up the reference current $I_R$, and</p>
+    <p>$$ I_O = \frac{(W_2/L_2)}{(W_1/L_1)}\, I_R $$</p>
+    <p>Without neglecting channel-length modulation,</p>
+    <p>$$ I_O = \frac{(W/L)_2\,(1 + \lambda V_{DS2})}{(W/L)_1\,(1 + \lambda V_{DS1})}\, I_R, \qquad R_O = r_{ds2} $$</p>
+    <p><strong>&#9313; The Wilson current source and the ratioed current source.</strong></p>
+    <div class="figure"><img src="images/comm_page_13_diag_3.png" class="diagram" alt="MOSFET Wilson source: T4 and T1 in the reference branch carrying I_R on the left, T3 stacked above T2 in the output branch carrying I_O on the right, with the gates cross-connected" /><div class="caption">$T_3$ sits above $T_2$ and closes the feedback loop; $T_4$ is the matching active resistor in the reference branch.</div></div>
+    <p>$T_3$ provides the negative feedback, and the temperature behaviour is good:</p>
+    <p>$$ R_O \approx (g_{m1} r_{ds1})\, r_{ds3} $$</p>
+    <p>Putting the active resistor $T_4$ in series in the reference branch makes $V_{GS4} = V_{GS3}$, which improves the accuracy of the mirror.</p>
+    <p><strong>Drawback.</strong> A smaller dynamic range than the basic mirror, because $T_2$ has to carry a large $V_{DS}$.</p>
   </div>
   <hr />
 
