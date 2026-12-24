@@ -1949,92 +1949,89 @@
     
   <div class="page" id="c-page-44">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 44</div>
-  <p>4. Algorithm Examples:</p>
-  <p>1. Binary Search in an Ordered Array (1D array):</p>
-  <pre><code class="language-c">/* Function bsearch() returns the index of element x in the linear array, i.e., the array index.
-If x does not exist in the linear array, return -1. */
-int bsearch(ET v[], int n, ET x)
-{
-    int i, j, k;
-    i = 1; j = n; /* Initialize array head and tail */
-    while (i &lt; j)
-    {
-        k = (i + j) / 2;
-        if (v[k] == x) return (k - 1);
-        if (v[k] &gt; x) j = k - 1; else i = k + 1;
+      <p><strong>4. Worked algorithms.</strong></p>
+      <p>&#9312; <strong>Binary search of an ordered list</strong> &mdash; an ordered list kept in sequential storage, that is an ordered one-dimensional array.</p>
+  <pre><code>/* bserch() hands back the place of the element x being looked for in the
+     linear list -- that is, its subscript in the one-dimensional array.
+     If x is not in the list at all, it hands back -1 */
+  int bserch(ET v[], int n, ET x)
+  { int i, j, k;    /* i is the head of the sub-list, j its tail, k its
+                       middle, rounded down */
+    i = 1;  j = n;  /* head and tail set to start with */
+    while (i &lt;= j)
+    { k = (i+j)/2;
+      if (v[k-1] == x) return (k-1);
+      if (v[k-1] &gt; x) j = k-1;  else  i = k+1;
     }
     return (-1);
-}
-</code></pre>
-  <p>2. Bubble Sort:</p>
-  <pre><code class="language-c">/* Sorting object: linear array (1D array) */
-/* Principle: adjacent data exchange, gradually turning the linear array into an ordered array.
-Workload: in the worst case, n passes from front to back and n/2 passes from back to front.
-Number of comparisons required is 1/2n(n-1). */
-void bsort(ET p[], int n)
-{
-    int m, k, j, i;
-    ET ds;
-    k = 0; m = n - 1;
-    while (k &lt; m) /* Subarray is not empty. */
-</code></pre>
+  }</code></pre>
+
+      <p>&#9313; <strong>Bubble sort.</strong></p>
+      <p><em>What is sorted:</em> a linear list, that is a one-dimensional array.</p>
+      <p><em>How it works:</em> swapping neighbouring items turns the linear list, step by step, into an ordered one.</p>
+      <p><em>How much work:</em> let the list be $n$ long. At worst it takes $\tfrac{n}{2}$ sweeps running forward and $\tfrac{n}{2}$ sweeps running back, and the number of comparisons needed is $\tfrac{1}{2}n(n-1)$.</p>
+  <pre><code>bubsort(ET p[], int n)
+  { int m, k, j, i;
+    ET d;
+    k = 0;  m = n-1;
+    while (k &lt; m)   /* the sub-list is not yet empty */</code></pre>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-45">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 45</div>
-  <pre><code class="language-c">{
-    j = m - 1; m = 0;
-    for (i = k; i &lt;= j; i++) /* Scan sublist from front to back */
-        if (p[i] &gt; p[i+1]) /* Swap if out of order */
-            { d = p[i]; p[i] = p[i+1]; p[i+1] = d; m = i; }
-    j = k + 1; k = 0;
-    for (i = m; i &gt;= j; i--) /* Scan sublist from back to front */
-        if (p[i-1] &gt; p[i]) /* Swap if out of order */
-            { d = p[i]; p[i] = p[i-1]; p[i-1] = d; k = i; }
-}
-return;
-</code></pre>
-  <p>3. Selection Sort.
-Principle: From the linear list, select the smallest element, move it to the front, and then recursively sort the remaining sub-list until the sub-list is empty.
-Workload: For a sequence of length n, it needs to scan n-1 times. In the worst case, it needs to compare n(n-1) times.</p>
-  <pre><code class="language-c">seleSort(p, n)
-    int n; ET p[];
-    { int i, j, k; ET d;
-        for (i = 0; i &lt;= n-2; i++)
-            { k = i;
-                for (j = i+1; j &lt;= n-1; j++)
-                    { if (p[j] &lt; p[k]) k = j; }
-                if (k != i) { d = p[i]; p[i] = p[k]; p[k] = d; }
-            }
+  <pre><code>  { j = m-1;  m = 0;
+      for (i=k; i&lt;=j; i++)        /* sweep the sub-list from front to back */
+        if (p[i] &gt; p[i+1])        /* an inversion found: swap */
+          { d = p[i];  p[i] = p[i+1];  p[i+1] = d;  m = i; }
+      j = k+1;  k = 0;
+      for (i=m; i&gt;=j; i--)        /* sweep the sub-list from back to front */
+        if (p[i-1] &gt; p[i])        /* an inversion found: swap */
+          { d = p[i];  p[i] = p[i-1];  p[i-1] = d;  k = i; }
     }
-return;
-</code></pre>
+    return;
+  }</code></pre>
+
+      <p>&#9314; <strong>Selection sort.</strong></p>
+      <p><em>How it works:</em> pick the smallest element out of the linear list and move it to the very front; then do the same to the sub-list that is left, and so on until that sub-list is empty.</p>
+      <p><em>How much work:</em> a sequence $n$ long has to be swept $n-1$ times, and at worst $\tfrac{1}{2}n(n-1)$ comparisons are needed.</p>
+  <pre><code>selesort(p, n)
+  int n;  ET p[];
+  { int i, j, k;  ET d;
+    for (i=0; i&lt;=n-2; i=i+1)
+    { k = i;
+      for (j=i+1; j&lt;=n-1; j=j+1)
+        { if (p[j] &lt; p[k]) k = j; }
+      if (k != i) { d = p[i];  p[i] = p[k];  p[k] = d; }
+    }
+    return;
+  }</code></pre>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-46">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 46</div>
-  <p>4. Insertion Sort</p>
-  <p>Content: Insert elements of an unordered sequence into an already ordered linear list.</p>
-  <p>Principle:
-- If the list has only one element, it is ordered.
-- If the first j-1 elements are ordered, insert the jth element into the ordered sub-list.
-- Workload: Similar to Bubble Sort, needs n-1 comparisons.</p>
-  <pre><code class="language-c">insert(p, n)
-    int n; ET p[];
-    { int j, k; ET t;
-        for (j = 1; j &lt; n; j++)
-            ft = p[j]; k = j - 1;
-            while ((k &gt;= 0) &amp;&amp; (p[k] &gt; t))
-                { p[k+1] = p[k]; k = k - 1; }
-            p[k+1] = t;
+      <p>&#9315; <strong>Insertion sort.</strong></p>
+      <p><em>What it is:</em> take the elements of the unordered sequence one at a time and put each into its place in a linear list that is already in order.</p>
+      <p><em>How it works:</em></p>
+      <ul>
+        <li>A list holding only one element is an ordered list.</li>
+        <li>If the first $j-1$ elements of the list are already in order, put the $j$-th element into its place in that ordered sub-list in front of it.</li>
+      </ul>
+      <p><em>How much work:</em> the same as the bubble sort &mdash; $\tfrac{1}{2}n(n-1)$ comparisons.</p>
+  <pre><code>insort(p, n)
+  int n;  ET p[];
+  { int j, k;  ET t;
+    for (j=1; j&lt;n; j++)
+    { t = p[j];  k = j-1;
+      while ((k &gt;= 0) &amp;&amp; (p[k] &gt; t))
+        { p[k+1] = p[k];  k = k-1; }
+      p[k+1] = t;
     }
     return;
-}
-</code></pre>
+  }</code></pre>
   </div>
   <hr />
 
