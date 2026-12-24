@@ -2444,43 +2444,118 @@
     
   <div class="page" id="c-page-56">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 56</div>
-  <h3>Fifteen. Storage Allocation Functions</h3>
-  <p>When needing to reserve storage space for an object, C language provides two options:</p>
-  <p>1. <strong>Static Storage Allocation</strong>
-2. <strong>Dynamic Storage Allocation</strong></p>
-  <h3># 1. Storage Usage</h3>
-  <p>- <strong>Program Storage</strong>: Main and all function arguments used in memory.
-- <strong>Data Storage</strong>: Global variables and constants, local variables, dynamic data storage.
-- <strong>Stack Storage</strong>: At any given moment, the same function may have multiple versions in the stack. When the function is in use (i.e., during execution), it may have multiple copies of its local variables. These copies are stored in the stack. When the function returns, the stack is deallocated.
-- <strong>Heap Storage</strong>: Allocates a block of memory for the program. Used during program execution for dynamic memory allocation. When the memory is no longer needed, it must be deallocated.</p>
-  <h3># 2. Static Storage Allocation</h3>
-  <p>When defining variables, arrays, pointers, and structures, the source program must reserve space for them. The amount of memory reserved cannot be changed during program execution.</p>
-  <h3># 3. Dynamic Storage Allocation</h3>
-  <p>Use `malloc()`, `calloc()`, and `realloc()` to allocate dynamic memory. These functions return a pointer to the allocated memory. The memory must be deallocated after use to avoid memory leaks.</p>
+      <h3>XV. The storage-allocation functions</h3>
+      <p>When storage has to be set aside for an object, C offers two ways of doing it:</p>
+      <ul>
+        <li>static allocation;</li>
+        <li>dynamic allocation.</li>
+      </ul>
+
+      <p><strong>1. How the store is used.</strong></p>
+      <table>
+        <tr><td><strong>program store</strong></td><td>the memory used by <code>main</code> and by every function it calls.</td></tr>
+        <tr><td><strong>data store</strong></td><td>global variables and constants, local variables, and dynamically stored data.</td></tr>
+      </table>
+      <table>
+        <tr><td><strong>stack store</strong></td><td>at any one moment several versions of the same function may be in a called state &mdash; as happens when it is recursive &mdash; and space then has to be handed out for several copies of that function's local variables. This kind of storage is the stack.</td></tr>
+        <tr><td><strong>heap store</strong></td><td>a block of memory handed to the program that has not yet been used. It serves for assignments made while the program is running: when a request comes from one of the storage-allocation functions, storage space is handed out of it.</td></tr>
+      </table>
+
+      <p><strong>2. Static allocation.</strong></p>
+      <p>When a variable, an array, a pointer or a stream is defined, the storage space for it is settled in full in the source program; while the program runs, the number of bytes set aside cannot be altered.</p>
+
+      <p><strong>3. Dynamic allocation.</strong></p>
+      <p>The functions <code>malloc()</code>, <code>calloc()</code> and <code>realloc()</code> hand out storage space for data. Each of them returns an address, so a pointer must be used to reach data held in dynamic storage &mdash; that is, to refer to memory handed out on the heap. Once the data has been dealt with, the memory must be given back with <code>free()</code>.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-57">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 57</div>
-  <p><strong>Diagram:</strong></p>
-  <p>Stack</p>
-Static memory allocation: `int x;` 
-  <div class="figure"><img src="images/c_page_57_diag_1.png" class="diagram" alt="Page 57 Diagram 1" /></div>
- `int ary[3];` [DIAGRAM 2]
-  <p>Dynamic memory allocation: `int *x;` `int *ary;` `x = malloc(...);` `ary = calloc(...);`</p>
-  <p>Stack Stack</p>
-  <p>---</p>
-  <p>Malloc, calloc, realloc, free ∈ stdlib.h</p>
-  <p>1. Block memory allocation (malloc)</p>
-  <p>`malloc()` allocates a block of memory, in the parameter specifies the number of bytes (usually using `n * sizeof(type)`). It returns a `void` pointer to the first byte of the allocated memory. The user must initialize this pointer to a non-null value.</p>
-  <p>If allocation fails, `malloc` returns a NULL pointer.</p>
-  <p>Example: `int *p;` `p = (int*) malloc(6 * sizeof(int));` Convert the `void` pointer to an `int` pointer.</p>
-  <p>Check if allocation succeeded:</p>
-  <pre><code class="language-c">if (!p = (int*) malloc(6 * sizeof(int)))
+      <p><strong>In pictures.</strong></p>
+      <figure>
+        <svg viewBox="0 0 560 168" style="width:100%;max-width:560px;height:auto" role="img" aria-label="Static allocation: int x takes one cell at the top of the stack, int ary[3] takes three." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="h57a" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 L6 0" stroke="#171719" stroke-width="1"/></pattern>
+          </defs>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="170" y="24" width="46" height="84"/>
+            <path d="M170 52 H216 M170 80 H216"/>
+            <rect x="170" y="24" width="46" height="28" fill="url(#h57a)"/>
+            <path d="M193 112 V128" stroke-dasharray="3 4"/>
+            <rect x="450" y="24" width="46" height="112"/>
+            <path d="M450 52 H496 M450 80 H496 M450 108 H496"/>
+            <rect x="450" y="24" width="46" height="84" fill="url(#h57a)"/>
+            <path d="M473 140 V156" stroke-dasharray="3 4"/>
+          </g>
+          <g font-family="inherit" font-size="14" fill="#171719">
+            <text x="10" y="70">static allocation:</text>
+            <text x="120" y="70">int x;</text>
+            <text x="222" y="42">x</text>
+            <text x="340" y="70">int ary[3];</text>
+            <text x="502" y="42">ary</text>
+          </g>
+          <g font-family="inherit" font-size="12" fill="#171719" text-anchor="middle">
+            <text x="193" y="18">stack</text>
+            <text x="473" y="18">stack</text>
+          </g>
+        </svg>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 600 236" style="width:100%;max-width:600px;height:auto" role="img" aria-label="Dynamic allocation: the pointer x sits on the stack and points at one cell on the heap; the pointer ary sits on the stack and points at three cells on the heap." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="h57b" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 L6 0" stroke="#171719" stroke-width="1"/></pattern>
+            <marker id="d57h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="250" y="16" width="44" height="76"/>
+            <path d="M250 44 H294 M250 68 H294"/>
+            <rect x="250" y="16" width="44" height="28" fill="url(#h57b)"/>
+            <path d="M318 30 H364" marker-end="url(#d57h)"/>
+            <ellipse cx="434" cy="44" rx="56" ry="36"/>
+            <rect x="416" y="20" width="36" height="28" fill="url(#h57b)"/>
+            <rect x="250" y="134" width="44" height="76"/>
+            <path d="M250 162 H294 M250 186 H294"/>
+            <rect x="250" y="134" width="44" height="28" fill="url(#h57b)"/>
+            <path d="M318 148 H364" marker-end="url(#d57h)"/>
+            <ellipse cx="434" cy="168" rx="56" ry="46"/>
+            <rect x="416" y="128" width="36" height="78" fill="url(#h57b)"/>
+            <path d="M416 154 H452 M416 180 H452" stroke="#ffffff"/>
+            <path d="M416 154 H452 M416 180 H452"/>
+          </g>
+          <g font-family="inherit" font-size="14" fill="#171719">
+            <text x="10" y="28">dynamic allocation:</text>
+            <text x="10" y="54">int *x;&#160; x = malloc(&#8230;);</text>
+            <text x="10" y="160">int *ary;&#160; ary = calloc(&#8230;);</text>
+            <text x="300" y="36">x</text>
+            <text x="300" y="154">ary</text>
+          </g>
+          <g font-family="inherit" font-size="12" fill="#171719" text-anchor="middle">
+            <text x="272" y="108">stack</text>
+            <text x="434" y="96">heap</text>
+            <text x="272" y="226">stack</text>
+            <text x="434" y="228">heap</text>
+          </g>
+        </svg>
+      </figure>
+
+      <p><code>malloc</code>, <code>calloc</code>, <code>realloc</code> and <code>free</code> all live in <code>stdlib.h</code>.</p>
+      <p>&#9312; <strong>Allocation on the heap: <code>malloc</code>.</strong></p>
+      <p><code>malloc()</code> hands out one block of memory, the number of bytes in it being given as its argument &mdash; usually written as $n \times$ <code>sizeof(type)</code>. It returns a <code>void</code> pointer to the first byte of the storage it has handed out, and the user gives that returned pointer whatever starting value is wanted outside <code>malloc</code>. If it does not succeed, <code>malloc</code> returns a <code>NULL</code> pointer.</p>
+  <pre><code>int *p;
+  p = (int *) malloc(6 * sizeof(int));
+       ^                ^
+       cast the void    the number of bytes
+       pointer to an    being asked for
+       int pointer</code></pre>
+      <p>Checking that the request did succeed:</p>
+  <pre><code>if (!(p = (int *) malloc(6*sizeof(int))))
     exit(100);
-</code></pre>
-  <p>If the allocation succeeds, `p` points to a block of memory; if it fails, `p` contains no valid data.</p>
+  /* if the request succeeded, p points at a piece of storage on the heap;
+     if it did not, p holds nothing of any use, and the program is left
+     with the error code 100 */</code></pre>
   </div>
   <hr />
 
