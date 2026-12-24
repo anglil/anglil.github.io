@@ -4858,49 +4858,45 @@
     
   <div class="page" id="comm-page-38">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 38</div>
-  <p>2) Transmission line equivalent capacitance and inductance.
-$$ Z_L|_{z=0} = j Z_0 \tan \beta l $$
-$$ Z_L|_{z=\infty} = -j Z_0 \cot \beta l $$
-$$ Z_L|_{z_0 \gg z_L} \approx Z_L + j Z_0 \tan \beta l $$
-$$ Z_L|_{z_0 \ll z_L} \approx \frac{1}{1/Z_L + j \tan \beta l / Z_0} $$</p>
-  <p>3) Transmission line transformer
-Odd mode: upper conductor current = lower conductor current
-Even mode: Z_L = Z_0, V_L = V_0. (α = β ≠ 0)
-Unbalanced: each pair of conductors is independent.</p>
-  <p>---</p>
-  <p>2. Filter
-1. Filter basic concepts
-Function: limit signal bandwidth; demodulation;
-Impedance matching, impedance transformation;
-Frequency characteristic correction.
-$$ H(s) = T_p(s) = 2 \sqrt{\frac{R_L}{R_2}} \frac{V_2}{V_3} \frac{R_L}{R_2} = 2 \frac{V_2}{V_3} $$
-Attenuation characteristic: α(ω) = 20lg(1 + H(ω)).</p>
-  <p>2. LC filter design
-Example: Butterworth low-pass
-From α_p ≤ α_pmax, α_S ≥ α_Smin, get n.
-From n, get ω_c (usually take the minimum value).
-From n, ω_c, get g_k: g_0 = g_{n+1} = 1, g_k = 2sin(2πk - 1) / 2n.
-R = g_p R_L, L = g_k R_L, C = g_c / ω_c R_L.</p>
-  <p>2. Frequency transformation.
-Low-pass to high-pass (l → h).
-$$ S = \frac{w_c}{w_p} $$
-High-pass prototype indicators:
-α_p = α_ph, α_S = α_sh. w_p = w_ch / w_ph, w_S = w_ch / w_ph</p>
-  <p>Low-pass to band-pass (l → b)
-$$ S_p = \frac{1}{B_w} \left( \frac{S}{w_0} + \frac{w_0}{S} \right) $$
-B_w = (w_2 - w_1) / w_0. w_0 = √(w_1 w_2).
-Low-pass prototype indicators:
-α_p = α_pb, α_S = α_sb,
-w_p = max{1 / B_w (w_p1w2 - w_0 / w_p1w2)}.
-w_S = max{1 / B_w (w_S1w2 - w_0 / w_S1w2)}.</p>
-  <p>Band-pass components:
-L_p → 1 / B_w (S / w_0 + w_0 / S). B_w, w_0 similar.
-w_p = ... w_S = ... similar, pass and stop frequency adjustment.
-B_w = ... w_0 = ... similar.</p>
-  <p>Low-pass to band-stop (l → h).
-$$ \frac{1}{S_p} = \frac{1}{B_w} \left( \frac{S}{w_0} + \frac{w_0}{S} \right) $$
-B_w, w_0 similar.
-L_p → 1 / B_w w_0 L_p and 4pBw / w_0, C_p → 1 / B_w w_0 C_p and C_pBw / w_0.</p>
+    <p><strong>2) A length of line used as a capacitance or an inductance.</strong></p>
+    <p>$$ \left. Z_i \right|_{Z_L = 0} = j Z_0 \tan \beta l, \qquad \left. Z_i \right|_{Z_L \rightarrow \infty} = -j Z_0 \cot \beta l $$</p>
+    <p>$$ \left. Z_i \right|_{Z_0 \gg Z_L} \approx Z_L + j Z_0 \tan \beta l, \qquad \left. Z_i \right|_{Z_0 \ll Z_L} \approx \frac{1}{\dfrac{1}{Z_L} + j \dfrac{\tan \beta l}{Z_0}} $$</p>
+    <p><strong>3) The transmission-line transformer.</strong></p>
+    <p>$$ \left\{ \begin{aligned} &\text{odd mode:} && \text{the current in the upper conductor equals that in the lower} \\ &\text{electrical length:} && I_i = I_o,\; V_i = V_o \quad (\theta = \beta l \approx 0) \\ &\text{no coupling:} && \text{each pair of conductors acts on its own} \end{aligned} \right. $$</p>
+
+    <h3>II. Filters</h3>
+    <p><strong>1. What a filter is for.</strong> Limiting a signal's band; discriminating frequency; matching and transforming impedance; and correcting a frequency response.</p>
+    <p>$$ H(s) = T_p(s) = 2 \sqrt{\frac{R_S}{R_L}}\,\frac{V_o}{V_s} \;\xrightarrow{\;R_L = R_S\;}\; 2\,\frac{V_o}{V_s} $$</p>
+    <p>and the attenuation characteristic is</p>
+    <p>$$ \alpha(\omega) = 20 \lg \frac{1}{|H(j\omega)|} $$</p>
+
+    <p><strong>2. Synthesising an LC filter.</strong></p>
+    <p><strong>&#9312; Example: the Butterworth low-pass.</strong></p>
+    <p>From $\alpha_p \leq \alpha_{p\max}$ and $\alpha_s \geq \alpha_{s\min}$ comes the order $n$; from $n$ comes $\omega_c$, where the smallest value that will do is the one to take; and from $n$ and $\omega_c$ come the element values $g_k$:</p>
+    <p>$$ g_0 = g_{n+1} = 1, \qquad g_k = 2 \sin \frac{(2k-1)\pi}{2n} $$</p>
+    <p>$$ R = g_k R_L, \qquad L = \frac{g_k R_L}{\omega_c}, \qquad C = \frac{g_k}{\omega_c R_L} $$</p>
+
+    <p><strong>&#9313; Frequency transformation.</strong> The low-pass prototype has $\omega_{cl} = 1$ and $s_p = s / \omega_c$.</p>
+    <p><strong>1) Low-pass &rarr; high-pass.</strong></p>
+    <p>$$ s = \frac{\omega_{ch}}{s_p} $$</p>
+    <p>The prototype specification:</p>
+    <p>$$ \alpha_{pl} = \alpha_{ph}, \qquad \alpha_{sl} = \alpha_{sh}, \qquad \omega_{pl} = \frac{\omega_{ch}}{\omega_{ph}}, \qquad \omega_{sl} = \frac{\omega_{ch}}{\omega_{sh}} $$</p>
+    <p style="font-size:0.9rem; color:var(--text-light);">The notebook writes the two denominators the other way round. The mapping $s = \omega_{ch}/s_p$ sends each high-pass edge to $\omega_{ch}$ divided by itself, so the passband edge goes with the passband edge.</p>
+    <p>and the high-pass elements:</p>
+    <p>$$ L = \frac{1}{\omega_{ch} C_p}, \qquad C = \frac{1}{\omega_{ch} L_p} $$</p>
+
+    <p><strong>2) Low-pass &rarr; band-pass.</strong></p>
+    <p>$$ s_p = \frac{1}{BW}\left( \frac{s}{\omega_0} + \frac{\omega_0}{s} \right), \qquad BW = \frac{\omega_2 - \omega_1}{\omega_0}, \qquad \omega_0 = \sqrt{\omega_1 \omega_2} $$</p>
+    <p>The prototype specification:</p>
+    <p>$$ \alpha_{pl} = \alpha_{pb}, \qquad \alpha_{sl} = \alpha_{sb} $$</p>
+    <p>$$ \omega_{pl} = \max\left\{ \frac{1}{BW}\left( \frac{\omega_{pb\,1,2}}{\omega_0} - \frac{\omega_0}{\omega_{pb\,1,2}} \right) \right\}, \qquad \omega_{sl} = \max\left\{ \frac{1}{BW}\left( \frac{\omega_{sb\,1,2}}{\omega_0} - \frac{\omega_0}{\omega_{sb\,1,2}} \right) \right\} $$</p>
+    <p>and the band-pass elements:</p>
+    <p>$$ L_p \;\rightarrow\; \frac{L_p}{BW\,\omega_0} \;\text{in series with}\; \frac{BW}{\omega_0 L_p}, \qquad C_p \;\rightarrow\; \frac{C_p}{BW\,\omega_0} \;\text{in parallel with}\; \frac{BW}{\omega_0 C_p} $$</p>
+
+    <p><strong>3) Low-pass &rarr; band-stop.</strong></p>
+    <p>$$ \frac{1}{s_p} = \frac{1}{BW}\left( \frac{s}{\omega_0} + \frac{\omega_0}{s} \right) $$</p>
+    <p>with $BW$ and $\omega_0$ defined as before. The prototype specification follows the same pattern, with the passband and the stopband exchanged, and the band-stop elements are</p>
+    <p>$$ L_p \;\rightarrow\; \frac{1}{BW\,\omega_0 L_p} \;\text{in parallel with}\; \frac{L_p\, BW}{\omega_0}, \qquad C_p \;\rightarrow\; \frac{1}{BW\,\omega_0 C_p} \;\text{in series with}\; \frac{C_p\, BW}{\omega_0} $$</p>
   </div>
   <hr />
 
