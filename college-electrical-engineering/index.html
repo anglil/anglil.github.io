@@ -6239,26 +6239,27 @@
     
   <div class="page" id="ant-page-8">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 8</div>
-  <p>$$\approx j\frac{\eta kZ\varphi}{4\pi r}e^{jkr}\sin\theta\left[e^{j\left(kd\cos\theta+\beta\right)/2}+e^{-j\left(kd\cos\theta+\beta\right)/2}\right]$$
-$$=j\frac{\eta kZ\varphi}{4\pi r}e^{jkr}\sin\theta\cdot2\cdot\cos\left(kd\cos\theta+\beta\right)/2$$
-$$=j\frac{\eta kZ\varphi}{4\pi r}e^{jkr}f(\theta,\varphi)$$</p>
-  <p>2. N-element array
-$$f_A(\psi)=a_0+a_1e^{j\psi}+\ldots+a_Ne^{j(N-1)\psi},\quad\psi=kd\cos\theta+\beta$$
-When equal amplitude: $$f_A(\psi)=\frac{\sin\left(N\psi/2\right)}{\sin\left(\psi/2\right)}$$
-Normalization: $$f_A(\psi)=\frac{1}{N}\frac{\sin\left(N\psi/2\right)}{\sin\left(\psi/2\right)}=\text{Sa}\left(N\psi/2\right)$$
-Main lobe maximum: $$\psi=0$$
-Null points: $$\frac{N\psi}{2}=p\pi,\quad p=\pm1,\pm2,\ldots,\pm\frac{N}{2}$$
-Side lobe maximum: $$\frac{N\psi}{2}=2p+1\pi,\quad p=1,\pm2,\ldots,-\frac{N}{2}$$</p>
-  <p>7. Horn antenna
-$$\begin{cases} \text{Azimuth: } r\approx r_0-r'\cos\beta=r_0-\vec{r'}\cdot\hat{F} \\ \text{Elevation: } r\approx r_0 \end{cases}$$
-$$\begin{cases} \vec{A_e}=\frac{\mu}{4\pi}\int_S\vec{J_{es}}\frac{e^{jkr}}{r}ds' \approx\frac{\mu e^{jkr_0}}{4\pi r_0}\int_S\vec{J_{es}}\cdot e^{jkr_0}ds' \\ \vec{A_m}=\frac{\varepsilon}{4\pi}\int_S\vec{J_{ms}}\frac{e^{jkr}}{r}ds' \approx\frac{\varepsilon e^{-jkr_0}}{4\pi r_0}\int_S\vec{J_{ms}}\cdot e^{jkr_0}ds' \end{cases}$$
-$$r'\cos\beta=\vec{r'}\cdot\hat{F}=x'\sin\theta\cos\varphi+y'\sin\theta\sin\varphi$$
-By the principle of equivalent current density: $$\vec{J_{ms}}=-2\hat{x}\times\vec{E_a},\quad\vec{J_{es}}=0$$</p>
-  <p>Rectangular horn, uniform field distribution: $$\vec{J_{ms}}=-2\hat{x}\times\vec{E_a}=\hat{x}\cdot2\vec{E_0}$$
-$$\vec{A_m}=\hat{x}\frac{\varepsilon e^{-jkr_0}}{4\pi r_0}\int_{-\frac{a}{2}}^{\frac{a}{2}}\int_{-\frac{b}{2}}^{\frac{b}{2}}2\vec{E_0}e^{-jkr_0}(\cos\varphi\cos\varphi+\sin\varphi\sin\varphi)dx'dy'$$
-$$\vec{A_e}=\hat{x}\frac{\mu e^{jkr_0}}{4\pi r_0}\int_{-\frac{a}{2}}^{\frac{a}{2}}\int_{-\frac{b}{2}}^{\frac{b}{2}}2\vec{E_0}e^{jkr_0}(\cos\varphi\cos\varphi+\sin\varphi\sin\varphi)dx'dy'$$
-$$\vec{E_\varphi}\approx-j\omega\eta A_m\varphi=j\frac{\omega\mu kE_0e^{-jkr_0}}{2\pi r_0}\cos\varphi\cos\varphi\sin\varphi\sin\varphi$$
-$$H_\varphi\approx-\vec{E_\varphi}/\eta$$</p>
+    <p>$$ \begin{aligned} &\approx j\, \frac{\eta k I l}{4\pi r}\, e^{-jkr} \sin\theta \left[ e^{j(kd\cos\theta + \beta)/2} + e^{-j(kd\cos\theta + \beta)/2} \right] \\[4pt] &= j\, \frac{\eta k I l}{4\pi r}\, e^{-jkr} \sin\theta \cdot 2 \cdot \cos \frac{kd\cos\theta + \beta}{2} \\[4pt] &= j\, \frac{\eta k I l}{4\pi r}\, e^{-jkr} f(\theta, \varphi) \end{aligned} $$</p>
+
+    <p><strong>2. The linear array of $N$ elements.</strong></p>
+    <p>$$ f_a(\psi) = a_0 + a_1 e^{j\psi} + \cdots + a_{N-1} e^{j(N-1)\psi}, \qquad \psi = kd \cos\theta + \beta $$</p>
+    <p>When all the elements are fed equally,</p>
+    <p>$$ f_a(\psi) = \frac{\sin \frac{N\psi}{2}}{\sin \frac{\psi}{2}} $$</p>
+    <p>and normalised,</p>
+    <p>$$ f_{an}(\psi) = \frac{1}{N}\, \frac{\sin \frac{N\psi}{2}}{\sin \frac{\psi}{2}} = \mathrm{Sa}\!\left( \frac{N\psi}{2} \right) $$</p>
+    <p>$$ \begin{aligned} \text{the main lobe's maximum:} \;\; & \psi = 0 \\[2pt] \text{the nulls:} \;\; & \frac{N\psi_0}{2} = p\pi, && p = \pm 1,\, \pm 2,\, \ldots,\, \pm \frac{N}{2} \\[2pt] \text{the side lobes' maxima:} \;\; & \frac{N\psi_M}{2} = \frac{2p+1}{2}\, \pi, && p = 1,\, \pm 2,\, \ldots,\, -\frac{N}{2} \end{aligned} $$</p>
+
+    <p><strong>VII. Aperture antennas.</strong></p>
+    <div class="figure"><img src="images/ant_page_8_diag_1.png" class="diagram" alt="Coordinates for an aperture in the x-y plane: the angles theta and phi to the field point, and phi-prime in the plane of the aperture" /><div class="caption">The aperture lies in the $x$&ndash;$y$ plane; $\theta$ and $\varphi$ fix the direction of the field point, $\varphi'$ a point in the aperture.</div></div>
+    <p>$$ \left\{ \begin{aligned} \text{for the phase:} \;\; & r \approx r_0 - r' \cos\xi = r_0 - \vec{r}\,' \cdot \hat{r} \\ \text{for the amplitude:} \;\; & r \approx r_0 \end{aligned} \right. $$</p>
+    <p>$$ \left\{ \begin{aligned} \vec{A}_e &= \frac{\mu}{4\pi} \int_S \vec{J}_{es}\, \frac{e^{-jkr}}{r}\, ds' \approx \frac{\mu\, e^{-jkr_0}}{4\pi r_0} \int_S \vec{J}_{es}\, e^{jkr' \cos\xi}\, ds' \\[4pt] \vec{A}_m &= \frac{\varepsilon}{4\pi} \int_S \vec{J}_{ms}\, \frac{e^{-jkr}}{r}\, ds' \approx \frac{\varepsilon\, e^{-jkr_0}}{4\pi r_0} \int_S \vec{J}_{ms}\, e^{jkr' \cos\xi}\, ds' \end{aligned} \right. $$</p>
+    <p>$$ r' \cos\xi = \vec{r}\,' \cdot \hat{r} = x' \sin\theta \cos\varphi + y' \sin\theta \sin\varphi $$</p>
+    <p>Replacing the conductor by its equivalent and using images,</p>
+    <p>$$ \vec{J}_{ms} = -2 \hat{n} \times \vec{E}_a, \qquad \vec{J}_{es} = 0 $$</p>
+    <p>For a rectangular aperture over which the field is uniform,</p>
+    <p>$$ \vec{J}_{ms} = -2 \hat{n} \times \vec{E}_a = \hat{x} \cdot 2 E_0 $$</p>
+    <p>$$ \begin{aligned} \vec{A}_m &= \hat{x}\, \frac{\varepsilon\, e^{-jkr_0}}{4\pi r_0} \int_{-b/2}^{b/2} \int_{-a/2}^{a/2} 2 E_0\, e^{jk(x' \sin\theta \cos\varphi + y' \sin\theta \sin\varphi)}\, dx'\, dy' \\[4pt] &= \hat{x}\, \frac{\varepsilon\, e^{-jkr_0}}{2\pi r_0}\, E_0\, ab\, \mathrm{Sa}\!\left( \frac{ka}{2} \sin\theta \cos\varphi \right) \mathrm{Sa}\!\left( \frac{kb}{2} \sin\theta \sin\varphi \right) \end{aligned} $$</p>
+    <p>$$ \begin{aligned} \therefore\;\; E_\theta &\approx -j\omega\eta\, A_{m\varphi} = j\, \frac{ab k E_0\, e^{-jkr_0}}{2\pi r_0} \sin\varphi\, \mathrm{Sa}\!\left( \frac{ka}{2} \sin\theta \cos\varphi \right) \mathrm{Sa}\!\left( \frac{kb}{2} \sin\theta \sin\varphi \right) \\[4pt] E_\varphi &\approx -j\omega\eta\, A_{m\theta} = j\, \frac{ab k E_0\, e^{-jkr_0}}{2\pi r_0} \cos\theta \cos\varphi\, \mathrm{Sa}\!\left( \frac{ka}{2} \sin\theta \cos\varphi \right) \mathrm{Sa}\!\left( \frac{kb}{2} \sin\theta \sin\varphi \right) \\[4pt] H_\theta &\approx -\frac{E_\varphi}{\eta} \\[4pt] H_\varphi &\approx \frac{E_\theta}{\eta} \end{aligned} $$</p>
   </div>
   <hr />
 
