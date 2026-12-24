@@ -4228,25 +4228,54 @@
     
   <div class="page" id="comm-page-26">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 26</div>
-  <p>3.8.5. From A_v, find parameters and Bode diagram. Two poles and one zero system.
-Mid-frequency voltage gain: f >> f_p1; f &lt;&lt; f_p2 (zero is also f_p2).
-Thus A_vmid = A_m.
-f_H = f_p2; f_L = f_p1. Note: there's a zero on the Bode diagram corresponding to f_p1.</p>
-  <p>3.8.6. CE frequency response.
-High frequency: large capacitor shorted. (Capacitor ratio)
-f_H = 1 / [2π(R_s // R_B + R_00') // (V_be' // (1 + g_m R_e') R_e)]
-≈ 1 / [2π(R_s + r_be) // R_be'] [C_be' // (1 + g_m (R_e' // R_s)) R_s].</p>
-  <p>Low frequency: small capacitor open. (B-E equivalent resistance method, ignore R_b)
-f_L = √(f_L1^2 + f_L2^2).
-f_L1 = 1 / [2πC1 (R_s + r_be)], f_L2 = 1 / [2πC2 (R_C + R_L)].</p>
-  <p>3.8.7. CE frequency response.
-From the Bode diagram and Bode diagram to find the cutoff frequency.
-f_H = √(f_p1^2 + f_p2^2).</p>
-  <p>(1) Transfer function & Bode diagram.
-A = A_m / (1 + jf/f_p).... Bode diagram: one pole produces a -20dB/dec drop.
-{ f_p ≈ f_T }</p>
-  <p>(2) Specific frequency gain and phase values.
-(3) f_H: Solve the third-order equation for f_H.</p>
+    <p><strong>3.7.5 The balanced push-pull power amplifier</strong> &mdash; a symmetric class-B complementary output stage.</p>
+    <p><strong>(1) How it works:</strong> just like the class-B complementary output stage, except that $R_L$ becomes $R_L/2$.</p>
+    <p><strong>(2) Maximum output power and the efficiency of the stage.</strong></p>
+    <p>$$ P_{o,\text{left}} = P_{o,\text{right}} = \frac{V_{om}^2}{2 \cdot \dfrac{R_L}{2}}, \qquad\text{so}\qquad P_o = \frac{4 V_{om}^2}{2 R_L} = 4 P_o\big|_{\text{single-ended}} $$</p>
+    <p>and the efficiency is unchanged.</p>
+    <p><strong>(3) Designing a complete power amplifier:</strong> follow the class-AB complementary output stage, adding the compensating diodes; use composite transistors to raise the gain and to balance the gains of the two large transistors on either side; and use bootstrapping to widen the positive-going dynamic range.</p>
+
+    <p><strong>3.8.1 The parameters of the hybrid-$\pi$ model.</strong></p>
+    <div class="figure"><img src="images/comm_page_26_diag_1.png" class="diagram" alt="Hybrid-pi model: r_bb' in series with the base, r_b'e in parallel with C_b'e down to the emitter, C_b'c from b' to the collector, the controlled current source and r_ce across the output, v_be at the input and v_ce at the output" /><div class="caption">The model whose parameters are listed below.</div></div>
+    <p>$$ g_m = \frac{\beta}{r_{b'e}} = \frac{\beta}{\dfrac{\beta V_T}{I_{CQ}}} = \frac{I_{CQ}}{V_T}, \qquad r_{bb'} = r_{be} - r_{b'e} = r_{be} - \frac{\beta V_T}{I_{CQ}} $$</p>
+    <p>$$ f_T = \frac{g_m}{2\pi (C_{b'e} + C_{b'c})}, \qquad r_{ce} = \frac{V_{CEQ} + V_A}{I_{CQ}} $$</p>
+    <p>$$ f_\beta = \frac{1}{2\pi\, r_{b'e}\, (C_{b'e} + C_{b'c})}, \qquad f_\alpha = (\beta + 1)\, f_\beta $$</p>
+
+    <p><strong>3.8.2 Linear and non-linear distortion.</strong> It is the energy-storage elements that cause linear distortion.</p>
+
+    <p><strong>3.8.3 A three-pole system with no zeros.</strong></p>
+    <p><strong>(1) The transfer function and the Bode plot.</strong></p>
+    <p>$$ A = \frac{A_m}{\left(1 + j f / f_{p1}\right) \cdots} $$</p>
+    <p>On the Bode plot each pole contributes one $-20\,\text{dB}$ per decade.</p>
+    <p><strong>(2)</strong> The gain magnitude and the phase at a given frequency.</p>
+    <p><strong>(3) $f_H$:</strong> solve the cubic for it.</p>
+
+    <p><strong>3.8.4 The amplitude-frequency Bode plot.</strong></p>
+    <p><strong>(1) The coupling:</strong> there is no low-frequency pole and so no coupling capacitor &mdash; the amplifier is direct-coupled.</p>
+    <p><strong>(2) The expression for $A_v$:</strong> write it straight down from the mid-band gain and the pole frequencies.</p>
+    <p><strong>(3) $f_H$:</strong> $f_{p1}$ and $f_{p2}$ are a decade apart, so $f_H \approx f_{p1}$.</p>
+    <p><strong>(4) The phase at a given frequency:</strong> put the frequency into $A_v$ and work it out.</p>
+
+    <p><strong>3.8.5 From $A_v$ to the parameters and the Bode plot &mdash; a two-pole, one-zero system.</strong></p>
+    <p>For the mid-band voltage gain, take $f \gg f_{p1}$ and $f \ll f_{p2}$ (the zero sits about $3 f_{p2}$ away too), so that</p>
+    <p>$$ |A_v|_{\text{mid}} = A_m, \qquad f_H = f_{p2}, \qquad f_L = f_{p1} $$</p>
+    <p>and on the overall Bode plot the zeros and poles line up against $f_H$.</p>
+
+    <p><strong>3.8.6 The frequency response of the common-emitter stage.</strong></p>
+    <p>At high frequency the large capacitors are shorts, and the Miller capacitance is made unilateral:</p>
+    <p>$$ f_H = \frac{1}{2\pi \Big[ \big( R_S \parallel R_B + r_{bb'} \big) \parallel r_{b'e} \Big] \Big[ C_{b'e} + \big( 1 + g_m R_L' \big) C_{b'c} \Big]} $$</p>
+    <p>$$ \approx \frac{1}{2\pi \Big[ \big( R_S + r_{bb'} \big) \parallel r_{b'e} \Big] \Big[ C_{b'e} + \big( 1 + g_m (R_C \parallel R_L) \big) C_{b'c} \Big]} $$</p>
+    <p>At low frequency the small capacitors are open circuits (B&ndash;E equivalent-polarity method, $R_B$ neglected):</p>
+    <p>$$ f_L = \sqrt{f_{L1}^2 + f_{L2}^2}, \qquad f_{L1} = \frac{1}{2\pi C_1 (R_S + r_{be})}, \qquad f_{L2} = \frac{1}{2\pi C_2 (R_C + R_L)} $$</p>
+
+    <p><strong>3.8.7 The frequency response of the common-base stage.</strong> Fix the component values from the circuit diagram and the Bode plot together.</p>
+
+    <p><strong>3.8.8 The frequency response of the RC-coupled common-collector stage</strong> (resistor bias).</p>
+    <p><strong>(1) Quiescent point:</strong> the current-source splitting method, and Th&eacute;venin.</p>
+    <p><strong>(2) $f_H$:</strong> short the large capacitors and drop $C_{b'c}$, which leaves one zero and one pole.</p>
+    <p>$$ \left\{ \begin{aligned} f_z &\approx f_T \\ f_p &= \frac{1}{2\pi \left[ \dfrac{R_S + r_{bb'} + R_L'}{1 + g_m R_L'} \parallel r_{b'e} \right] C_{b'e}} \end{aligned} \right. $$</p>
+    <p>$$ f_H = \left( \sqrt{\frac{1}{f_p^2} - \frac{2}{f_z^2}} \right)^{-1} $$</p>
+    <p style="font-size:0.9rem; color:var(--text-light);">The factor of $2$ here is the exact $-3\,\text{dB}$ condition for one pole and one zero. The same formula appears earlier in the notebook with a $1$ in its place.</p>
   </div>
   <hr />
 
