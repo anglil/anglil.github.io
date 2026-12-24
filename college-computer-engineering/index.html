@@ -566,117 +566,208 @@
     
   <div class="page" id="c-page-18">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 18</div>
-  <h3>10. Selection Structures</h3>
-  <p><strong>1. Single-Branch Selection Structure</strong></p>
-  <pre><code class="language-c">if (expression) statement;</code></pre>
-  <p><strong>Function:</strong> If the value of the expression is non-zero (true), execute the statement. If it is zero (false), skip the statement and execute the code following the <code>if</code> structure.</p>
+      <h3>X. Selection structures</h3>
 
-  <p><strong>2. Two-Branch Selection Structure</strong></p>
-  <pre><code class="language-c">if (expression)
-    statement1;
-else
-    statement2;</code></pre>
-  <p><strong>Function:</strong> If the expression evaluates to true (non-zero), <code>statement1</code> is executed. If it evaluates to false (zero), <code>statement2</code> is executed.</p>
+      <p><strong>1. The one-branch selection structure.</strong></p>
+      <figure>
+        <svg viewBox="0 0 346 116" width="346" role="img" aria-label="Nassi-Shneiderman box: the expression at the top, with the non-zero branch on the left leading to a statement and the zero branch on the right leading to no operation." xmlns="http://www.w3.org/2000/svg">
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="3" y="3" width="340" height="110"/>
+            <path d="M3 3 L173 73 L343 3"/>
+            <path d="M3 73 H343"/>
+            <path d="M173 73 V113"/>
+          </g>
+          <g font-family="inherit" font-size="15" fill="#171719" text-anchor="middle">
+            <text x="173" y="22">expression</text>
+            <text x="40" y="66">&#8800; 0</text>
+            <text x="306" y="66">= 0</text>
+            <text x="88" y="98">statement</text>
+            <text x="258" y="98">no operation</text>
+          </g>
+        </svg>
+      </figure>
+      <p style="text-align:center;"><code>if (expression) statement / compound statement;</code></p>
+      <p><em>What it does:</em> if the expression is non-zero (true), the statement that follows the expression is carried out, and then the statement that follows the whole <code>if</code>. If the expression is 0, the statement after the <code>if</code> is carried out straight away.</p>
 
-  <p><strong>3. Multi-Branch Selection Structure</strong></p>
-  <pre><code class="language-c">if (expression1)
-    statement1;
-else if (expression2)
-    statement2;
-else
-    statement3;</code></pre>
-  <p><strong>Function:</strong> Evaluates expressions sequentially. The first one that is true triggers the execution of its corresponding statement. If none are true, the statement under <code>else</code> is executed.</p>
+      <p><strong>2. The two-branch selection structure.</strong></p>
+      <figure>
+        <svg viewBox="0 0 346 116" width="346" role="img" aria-label="Nassi-Shneiderman box: the expression at the top, the non-zero branch leading to statement 1 and the zero branch to statement 2." xmlns="http://www.w3.org/2000/svg">
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="3" y="3" width="340" height="110"/>
+            <path d="M3 3 L173 73 L343 3"/>
+            <path d="M3 73 H343"/>
+            <path d="M173 73 V113"/>
+          </g>
+          <g font-family="inherit" font-size="15" fill="#171719" text-anchor="middle">
+            <text x="173" y="22">expression</text>
+            <text x="40" y="66">&#8800; 0</text>
+            <text x="306" y="66">= 0</text>
+            <text x="88" y="98">statement 1</text>
+            <text x="258" y="98">statement 2</text>
+          </g>
+        </svg>
+      </figure>
+  <pre><code>if (expression) statement 1;
+  else            statement 2;</code></pre>
+      <p>The <code>else</code> means exactly $\overline{\text{expression}}$.</p>
+      <p><em>What it does</em> is plain enough.</p>
+      <p><em>Note.</em> To be strict about it, all three of these are legal:</p>
+      <table>
+        <tr><td><code>if (expression) statement; else ;</code></td><td>$\Longleftrightarrow$</td><td><code>if (expression) statement;</code></td></tr>
+        <tr><td><code>if (expression) ; else statement;</code></td><td>$\Longleftrightarrow$</td><td><code>if (!(expression)) statement;</code></td></tr>
+        <tr><td><code>if (expression) ; else ;</code></td><td>$\Longleftrightarrow$</td><td>no operation at all, just <code>;</code></td></tr>
+      </table>
+
+      <p><strong>3. The many-branch selection structure.</strong></p>
+      <p><strong>1)</strong></p>
+  <pre><code>if (expression 1) statement 1;
+  if (expression 2) statement 2;
+     ...</code></pre>
+      <p><em>Mind:</em> the conditions of the several expressions must exclude one another, with no overlap &mdash; unless an overlap is what is wanted.</p>
+      <p><strong>2)</strong></p>
+  <pre><code>if (expression 1)      statement 1;
+  else if (expression 2) statement 2;
+     ...
+  else if (expression n) statement n;
+  else                   statement n+1;</code></pre>
+      <p><em>Mind:</em> here the conditions need not exclude one another &mdash; they may overlap &mdash; because the <code>else</code> has already taken away from expression $i$ whatever it had in common with expression $i-1$.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-19">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 19</div>
-  <p>3) switch (expression)</p>
-  <pre><code class="language-c">{
-    case constant_expression1: statement1;
-    case constant_expression2: statement2;
-    ...
-    case constant_expressionn: statementn;
-    default: statementn+1;
-}
-</code></pre>
-  <p>Explanation:
-1. Statements can be compound statements.
-2. If you want to exit the switch structure after executing statement i, add break after statement i; otherwise, after executing statement i, the system will enter the execution of "case constant_expressionn". → Multiple cases can share a group of statements. → At the end of each case statement, generally add a break statement, unless you want to share the statement after case i.
-3. You can omit "default", but if the expression value does not match any case constant expression value, it will exit the switch. default and case i can be interchanged, but the subsequent statements may need to be modified.
-4. The values in "case i" should be different (similar to mapping: constant_expressioni → statementi). Each i must be finite and non-overlapping (only int or char).</p>
-  <p>4) Algorithm Example: Solving a Quadratic Equation</p>
-  <p>1. Natural Language Description: A quadratic equation Ax^2 + Bx + C = 0 is determined by A, B, and C. First, input A, B, C.</p>
-  <pre><code class="language-c">if A == 0 -&gt; Bx + C = 0. if B == 0 -&gt; The equation is meaningless, output "ERR".
-if A != 0 and B != 0 -&gt; Ax^2 + C = 0. if A*C &lt; 0, the equation has two real roots.
-if A != 0 and B == 0 -&gt; Ax^2 + C = 0. if A*C &lt; 0, the equation has two real roots.
-</code></pre>
+      <p><strong>3)</strong></p>
+  <pre><code>switch (expression)
+  { case constant expression 1:  statement 1;
+    case constant expression 2:  statement 2;
+            ...
+    case constant expression n:  statement n;
+    default:                     statement n+1;
+  }</code></pre>
+      <p><em>Notes.</em></p>
+      <p>&#9312; Any statement $i$ may be a compound statement.</p>
+      <p>&#9313; To leave the <code>switch</code> once statement $i$ has been carried out, put a <code>break;</code> after it. Without one, the system goes straight on into the statements of <code>case</code> constant expression $i+1$ when statement $i$ is done.</p>
+      <ul>
+        <li>So several <code>case</code> labels can share one group of statements.</li>
+        <li>And a <code>break</code> is put at the end of each <code>case</code>'s statements as a matter of course, unless the statements after <code>case</code> $i+1$ are meant to be shared.</li>
+      </ul>
+      <p>&#9314; The <code>default</code> may be left out; then, if the value of the expression equals none of the constant expressions after the <code>case</code> labels, the system simply leaves the <code>switch</code>. The <code>default</code> and any <code>case</code> $i$ may trade places, though the statements after them may then need changing.</p>
+      <p>&#9315; The values $i$ in the <code>case</code> labels must all differ from one another &mdash; it is a mapping of a kind, constant expression $i \mapsto$ statement $i$ &mdash; and they must be finite and discrete, which is why only <code>int</code> or <code>char</code> will serve.</p>
+
+      <p><strong>4) A worked algorithm: solving the quadratic equation.</strong></p>
+      <p>&#9312; <em>In plain words.</em> The quadratic $Ax^2 + Bx + C = 0$ is settled once and for all by $A$, $B$ and $C$, so $A$, $B$, $C$ are read in first.</p>
+      <ul>
+        <li>If $A = 0$, the equation becomes $Bx + C = 0$:
+          <ul>
+            <li>$B = 0$ &mdash; the equation means nothing; print <code>"ERR"</code>;</li>
+            <li>$B \neq 0$ &mdash; one real root, $x = -\dfrac{C}{B}$.</li>
+          </ul>
+        </li>
+        <li>If $A \neq 0$, take $D = B^2 - 4AC$ &mdash; continued on the next page.</li>
+      </ul>
+      <p style="font-size:0.9rem; color:var(--text-light);">In the original, a first attempt at the $A \neq 0$ branch &mdash; splitting on $B = 0$ into $Ax^2 + C = 0$ with two real roots when $AC &lt; 0$ &mdash; is struck out and replaced by the discriminant $D = B^2 - 4AC$.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-20">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 20</div>
-  <p>The page contains a flowchart and a C programming code snippet. Here's the extracted content:</p>
-  <p>---</p>
-  <p>$C=0$, $x_{1}=0$, $x_{2}=-\frac{B}{A}$ (and real roots)</p>
-  <p>$C\neq 0$, $D=B^{2}-4AC$. $\left\{\begin{array}{ll}D\geqslant 0, & x_{1}=\frac{-B-\operatorname{sgn}(B)\sqrt{D}}{2A}, x_{2}=\frac{C}{A x_{1}} \\ D&lt;0, & x_{1,2}=\frac{-B\pm\mathrm{j}\sqrt{-D}}{2A} \text{. Conjugate complex roots.}\end{array}\right.$</p>
-  <p><strong>2. Flowchart</strong></p>
-  <p>Input A B C</p>
-  <p>- If A = 0?
-  - If B = 0?
-    - Output ERR
-    - $x_{1}=-\frac{C}{B}$, $x_{2}=0$
-  - If C = 0?
-    - Output ERR
-    - $x_{1}=-\frac{C}{B}$, $x_{2}=-\frac{B}{A}$
-  - Calculate D = B^2 - 4AC
-  - If D >= 0?
-    - $x_{1}=\frac{-B-\operatorname{sgn}(B)\sqrt{D}}{2A}$, $x_{2}=\frac{C}{A x_{1}}$
-  - If D &lt; 0?
-    - $x_{1,2}=\frac{-B\pm\mathrm{j}\sqrt{-D}}{2A}$</p>
-  <p>Output $x_{1}$, $x_{2}$</p>
-  <p><strong>3. Source Code</strong></p>
-  <pre><code class="language-c">#include &lt;stdio.h&gt;
-#include &lt;math.h&gt;
+      <p>(continuing the $A \neq 0$ branch)</p>
+      <ul>
+        <li>$C = 0$ &mdash; two real roots, $x_1 = 0$, $x_2 = -\dfrac{B}{A}$;</li>
+        <li>$C \neq 0$ &mdash; take $D = B^2 - 4AC$:
+          <ul>
+            <li>$D \geq 0$: $\quad x_1 = \dfrac{-B - \operatorname{sgn}(B)\sqrt{D}}{2A}, \qquad x_2 = \dfrac{C}{A\,x_1}$;</li>
+            <li>$D &lt; 0$: $\quad x_{1,2} = \dfrac{-B \pm j\sqrt{-D}}{2A}$ &mdash; a conjugate complex pair.</li>
+          </ul>
+        </li>
+      </ul>
 
-int main()
-{
-    double A, B, C, D, x1, x2;
-    printf("please input A, B, C:");
+      <p>&#9313; <em>The flowchart.</em></p>
+      <figure>
+        <svg viewBox="0 0 1240 520" style="width:100%;max-width:1240px;height:auto" role="img" aria-label="Flowchart for solving the quadratic: read A, B, C; if A = 0 branch on B = 0 to print ERR or x1 = -C/B; otherwise branch on C = 0 to the roots 0 and -B/A, or compute the discriminant D and branch on its sign for the two real roots or the conjugate complex pair; finally print x1 and x2." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="fc20h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="480" y="14" width="160" height="28"/>
+            <path d="M560 42 V60" marker-end="url(#fc20h)"/>
+            <path d="M502 86 L560 62 L618 86 L560 110 z"/>
+            <path d="M502 86 H240 V126" marker-end="url(#fc20h)"/>
+            <path d="M618 86 H880 V126" marker-end="url(#fc20h)"/>
+            <path d="M186 152 L240 130 L294 152 L240 174 z"/>
+            <path d="M826 152 L880 130 L934 152 L880 174 z"/>
+            <path d="M186 152 H110 V194" marker-end="url(#fc20h)"/>
+            <rect x="50" y="198" width="120" height="30"/>
+            <path d="M294 152 H370 V194" marker-end="url(#fc20h)"/>
+            <rect x="300" y="198" width="140" height="30"/>
+            <path d="M370 228 V262" marker-end="url(#fc20h)"/>
+            <rect x="310" y="266" width="120" height="30"/>
+            <path d="M826 152 H730 V190" marker-end="url(#fc20h)"/>
+            <rect x="655" y="194" width="150" height="46"/>
+            <path d="M934 152 H1000 V194" marker-end="url(#fc20h)"/>
+            <rect x="920" y="198" width="160" height="30"/>
+            <path d="M1000 228 V254" marker-end="url(#fc20h)"/>
+            <path d="M946 278 L1000 256 L1054 278 L1000 300 z"/>
+            <path d="M946 278 H850 V322" marker-end="url(#fc20h)"/>
+            <rect x="735" y="326" width="230" height="56"/>
+            <path d="M1054 278 H1120 V322" marker-end="url(#fc20h)"/>
+            <rect x="1005" y="326" width="230" height="56"/>
+            <path d="M730 240 V450"/>
+            <path d="M850 382 V450"/>
+            <path d="M1120 382 V450"/>
+            <path d="M730 450 H1120"/>
+            <path d="M925 450 V476" marker-end="url(#fc20h)"/>
+            <rect x="830" y="480" width="190" height="30"/>
+          </g>
+          <g font-family="inherit" font-size="15" fill="#171719" text-anchor="middle">
+            <text x="560" y="33">input A, B, C</text>
+            <text x="560" y="91">A = 0 ?</text>
+            <text x="240" y="157">B = 0 ?</text>
+            <text x="880" y="157">C = 0 ?</text>
+            <text x="1000" y="283">D &#8805; 0 ?</text>
+            <text x="110" y="218">print ERR</text>
+            <text x="370" y="218">x&#8321; = &#8722;C/B</text>
+            <text x="370" y="286">print x&#8321;</text>
+            <text x="730" y="213">x&#8321; = 0</text>
+            <text x="730" y="233">x&#8322; = &#8722;B/A</text>
+            <text x="1000" y="218">D = B&#178; &#8722; 4AC</text>
+            <text x="925" y="500">print x&#8321;, x&#8322;</text>
+          </g>
+          <g font-family="inherit" font-size="13" fill="#171719" text-anchor="middle">
+            <text x="850" y="348">x&#8321; = ( &#8722;B &#8722; sgn(B)&#8730;D ) / (2A)</text>
+            <text x="850" y="370">x&#8322; = C / (A x&#8321;)</text>
+            <text x="1120" y="348">x&#8321; = ( &#8722;B + j&#8730;(&#8722;D) ) / (2A)</text>
+            <text x="1120" y="370">x&#8322; = ( &#8722;B &#8722; j&#8730;(&#8722;D) ) / (2A)</text>
+          </g>
+          <g font-family="inherit" font-size="12.5" fill="#171719">
+            <text x="496" y="80" text-anchor="end">yes</text>
+            <text x="624" y="80">no</text>
+            <text x="180" y="146" text-anchor="end">yes</text>
+            <text x="300" y="146">no</text>
+            <text x="820" y="146" text-anchor="end">yes</text>
+            <text x="940" y="146">no</text>
+            <text x="940" y="272" text-anchor="end">yes</text>
+            <text x="1060" y="272">no</text>
+          </g>
+        </svg>
+      </figure>
+
+      <p>&#9314; <em>The source program.</em></p>
+  <pre><code>#include &lt;stdio.h&gt;
+  #include &lt;math.h&gt;
+  main()
+  { double A, B, C, D, X1, X2;
+    printf("please input A, B, C: ");
     scanf("%lf %lf %lf", &amp;A, &amp;B, &amp;C);
     if (A == 0)
-    {
-        if (B == 0)
-            printf("ERR\n");
-        else
-            printf("x1=%f\n", -C/B);
-    }
-    else
-    {
-        D = B * B - 4 * A * C;
-        if (D &gt;= 0)
-        {
-            x1 = (-B - B * B &gt; 0 ? -B - B * B : -B + B * B) / (2 * A);
-            x2 = C / (A * x1);
-            printf("x1=%f\n", x1);
-            printf("x2=%f\n", x2);
-        }
-        else
-        {
-            x1 = (-B - sqrt(-D) * B) / (2 * A);
-            x2 = (-B + sqrt(-D) * B) / (2 * A);
-            printf("x1=%f\n", x1);
-            printf("x2=%f\n", x2);
-        }
-    }
-    return 0;
-}
-</code></pre>
-  <p>---</p>
-
-  <div class="figure"><img src="images/c_page_20_diag_1.png" class="diagram" alt="Page 20 Fallback Diagram" /></div>
+      { if (B == 0) printf("ERR\n");
+        else        printf("X1 = %f\n", -C/B);
+      }</code></pre>
+      <p style="font-size:0.9rem; color:var(--text-light);">The form $x_1 = \bigl(-B - \operatorname{sgn}(B)\sqrt{D}\bigr)/2A$ with $x_2 = C/(Ax_1)$ is the numerically stable pair: taking the sign of $B$ for the first root keeps the two terms of the numerator from cancelling, and the second root then comes from the product of the roots $x_1 x_2 = C/A$ rather than from a second subtraction.</p>
 
   </div>
   <hr />
@@ -684,569 +775,254 @@ int main()
     
   <div class="page" id="c-page-21">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 21</div>
-  <pre><code class="language-c">else
-{
-    if (C == 0)
-    {
-        x1 = 0; x2 = -B / A;
-    }
-    else
-    {
-        D = B * B - 4 * A * C;
-        if (D &gt;= 0)
-        {
-            if (B &gt;= 0) x1 = (-B - sqrt(D)) / (2 * A);
-            else x1 = (-B + sqrt(D)) / (2 * A);
-            x2 = C / (A * x1);
+  <pre><code>  else
+    { if (C == 0)
+        { X1 = 0;  X2 = -B/A; }
+      else
+        { D = B*B - 4*A*C;
+          if (D &gt;= 0) { if (B &gt;= 0) X1 = (-B - sqrt(D))/(2*A);
+                        else        X1 = (-B + sqrt(D))/(2*A);
+                        X2 = C/(A*X1);
+                      }
+          else { printf("X1 = (-%f + j*sqrt(-%f))/(2*%f)\n", B, D, A);
+                 printf("X2 = (-%f - j*sqrt(-%f))/(2*%f)",   B, D, A);
+               }
         }
-        else
-        {
-            printf("x1 = %f\n x2 = %f", B, D, A);
-            printf("x2 = -%f - jsqrt(%f) / (2 * %f)", B, D, A);
-        }
+      printf("X1=%f\n X2=%f", X1, X2);
     }
-    printf("x1 = %f\n x2 = %f", x1, x2);
-}
-</code></pre>
-  <p>11. Loop Structures</p>
-  <p>while-type loop
-logical expression (condition satisfied)
-loop body</p>
-  <p>until-type loop
-loop body
-logical expression (until condition is satisfied)
-Execute loop body first, then check the condition
-(evaluate the logical expression), if the logical expression != 0
-Execute loop body; after execution,
-return to the logical expression (check condition) again
-if the logical expression == 0 (condition satisfied)
-then exit the loop</p>
+  }</code></pre>
+
+      <h3>XI. Loop structures</h3>
+      <table>
+        <tr>
+          <th style="text-align:left;">The <em>while</em> kind of loop</th>
+          <th style="text-align:left;">The <em>until</em> kind of loop</th>
+        </tr>
+        <tr>
+          <td>
+            <svg viewBox="0 0 426 92" style="width:100%;max-width:426px;height:auto" role="img" aria-label="Nassi-Shneiderman loop box: the logical expression is tested first, across the top, and the loop body sits below it, indented." xmlns="http://www.w3.org/2000/svg">
+              <g fill="none" stroke="#171719" stroke-width="1.6">
+                <rect x="3" y="3" width="420" height="86"/>
+                <path d="M3 37 H423"/>
+                <path d="M33 37 V89"/>
+              </g>
+              <g font-family="inherit" font-size="13.5" fill="#171719" text-anchor="middle">
+                <text x="213" y="25">logical expression (while the condition holds)</text>
+                <text x="228" y="68">loop body</text>
+              </g>
+            </svg>
+          </td>
+          <td>
+            <svg viewBox="0 0 426 92" style="width:100%;max-width:426px;height:auto" role="img" aria-label="Nassi-Shneiderman loop box: the loop body sits at the top, indented, and the logical expression is tested below it, across the bottom." xmlns="http://www.w3.org/2000/svg">
+              <g fill="none" stroke="#171719" stroke-width="1.6">
+                <rect x="3" y="3" width="420" height="86"/>
+                <path d="M3 57 H423"/>
+                <path d="M33 3 V57"/>
+              </g>
+              <g font-family="inherit" font-size="13.5" fill="#171719" text-anchor="middle">
+                <text x="228" y="34">loop body</text>
+                <text x="213" y="79">logical expression (until the condition holds)</text>
+              </g>
+            </svg>
+          </td>
+        </tr>
+        <tr>
+          <td>While the logical expression is non-zero the loop body is carried out; once it has run through, control comes back to the logical expression and the condition is judged again, and so on &mdash; until the logical expression is 0, that is until the condition fails.</td>
+          <td>The loop body is carried out first and the condition judged afterwards, by working out the logical expression. If the logical expression is $\neq 0$ the loop is left; if it is $= 0$ the loop body is carried out again &mdash; and so on, until the logical expression is $\neq 0$, that is until the condition holds.</td>
+        </tr>
+      </table>
+      <p style="font-size:0.9rem; color:var(--text-light);">Two notes. In the program above, the final <code>printf</code> of <code>X1</code> and <code>X2</code> stands inside the $A \neq 0$ branch and runs in the $D &lt; 0$ case too, where the two values were never assigned &mdash; the complex roots having already been printed by the two <code>printf</code>s just before it. And C's own <code>do &hellip; while (expression);</code> repeats <em>while</em> the expression is non-zero, so the "until" box above is written in C as <code>do { &hellip; } while (!(expression));</code>.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-22">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 22</div>
-  <h3>1. Loop Statements: <code>while</code> and <code>for</code></h3>
-  
-  <p><strong>1.1 <code>while</code> Loop Structure</strong></p>
-  <pre><code class="language-c">while (expression)
-    loop_body;</code></pre>
-  <p><strong>Execution Order:</strong> Evaluate the expression. If it is true (non-zero), execute the loop body. Repeat this process until the expression is false (zero), then exit the loop.</p>
+      <p><strong>1. The <code>while</code> statement and the <code>for</code> statement &mdash; both of the <em>while</em> kind.</strong></p>
 
-  <p><strong>1.2 <code>for</code> Loop Structure</strong></p>
-  <pre><code class="language-c">for (expression1; expression2; expression3)
-    loop_body;</code></pre>
-  <p><strong>Execution Order:</strong>
-  <ol>
-    <li>Evaluate <code>expression1</code> (usually initialization, executed only once).</li>
-    <li>Evaluate <code>expression2</code> (loop condition). If it is false (zero), exit the loop.</li>
-    <li>If it is true (non-zero), execute the <code>loop_body</code>.</li>
-    <li>Evaluate <code>expression3</code> (usually loop counter increment/update).</li>
-    <li>Go back to step 2.</li>
-  </ol>
-  </p>
+      <p><strong>1)</strong> <code>while (expression) loop-body statement;</code></p>
+      <p><em>Order of execution:</em></p>
+      <figure>
+        <svg viewBox="0 0 560 246" style="width:100%;max-width:560px;height:auto" role="img" aria-label="Trace of a while loop: the logical expression is tested, the loop body runs, control returns to the test, and so on until the condition fails and the loop is left." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="w22h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g font-family="inherit" font-size="13.5" fill="#171719" text-anchor="middle">
+            <text x="200" y="16">logical expression</text>
+            <text x="470" y="16">loop body</text>
+          </g>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <path d="M200 40 H462" marker-end="url(#w22h)"/>
+            <path d="M470 40 V64"/>
+            <path d="M470 64 H208" marker-end="url(#w22h)"/>
+            <path d="M200 64 V88"/>
+            <path d="M200 88 H462" marker-end="url(#w22h)"/>
+            <path d="M470 88 V112"/>
+            <path d="M470 112 H208" marker-end="url(#w22h)"/>
+            <path d="M200 112 V136" stroke-dasharray="4 5"/>
+            <path d="M200 172 L124 216" marker-end="url(#w22h)"/>
+          </g>
+          <g fill="#171719">
+            <circle cx="200" cy="40" r="3.4"/><circle cx="470" cy="40" r="3.4"/>
+            <circle cx="200" cy="64" r="3.4"/><circle cx="470" cy="88" r="3.4"/>
+            <circle cx="200" cy="112" r="3.4"/><circle cx="200" cy="166" r="3.4"/>
+          </g>
+          <g font-family="inherit" font-size="13.5" fill="#171719">
+            <text x="200" y="152" text-anchor="middle">&#8942;</text>
+            <text x="188" y="170" text-anchor="end">the condition fails</text>
+            <text x="112" y="236" text-anchor="middle">leave the loop</text>
+          </g>
+        </svg>
+      </figure>
+      <p>A <code>break;</code> reached inside the loop body leaves the loop there and then, whatever the test would have said:</p>
+      <figure>
+        <svg viewBox="0 0 700 120" style="width:100%;max-width:700px;height:auto" role="img" aria-label="Trace of a while loop cut short: on the third pass the loop body reaches a break and control leaves the loop instead of returning to the test." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="b22h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g font-family="inherit" font-size="13.5" fill="#171719" text-anchor="middle">
+            <text x="150" y="16">logical expression</text>
+            <text x="360" y="16">loop body</text>
+          </g>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <path d="M150 40 H352" marker-end="url(#b22h)"/>
+            <path d="M360 40 V64"/>
+            <path d="M360 64 H158" marker-end="url(#b22h)"/>
+            <path d="M150 64 V88"/>
+            <path d="M150 88 H372" marker-end="url(#b22h)"/>
+            <path d="M424 88 H536" marker-end="url(#b22h)"/>
+          </g>
+          <g fill="#171719">
+            <circle cx="150" cy="40" r="3.4"/><circle cx="360" cy="40" r="3.4"/>
+            <circle cx="150" cy="64" r="3.4"/><circle cx="380" cy="88" r="3.4"/>
+          </g>
+          <g font-family="inherit" font-size="13.5" fill="#171719">
+            <text x="398" y="93">; break;</text>
+            <text x="548" y="93">leave the loop</text>
+          </g>
+        </svg>
+      </figure>
 
-  <div class="figure"><img src="images/c_page_22_diag_1.png" class="diagram" alt="Page 22 Diagram" /></div>
+      <p><strong>2)</strong> <code>for (expression 1; expression 2; expression 3) loop body</code></p>
+      <p><em>Order of execution:</em></p>
+      <figure>
+        <svg viewBox="0 0 640 206" style="width:100%;max-width:640px;height:auto" role="img" aria-label="Flow of a for loop: expression 1 sets the starting value, expression 2 is the loop condition; if false the loop is left, if true the loop body runs, then expression 3 changes the loop condition and control returns to expression 2." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="f22h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <path d="M240 48 V72" marker-end="url(#f22h)"/>
+            <path d="M226 120 L152 152" marker-end="url(#f22h)"/>
+            <path d="M254 120 L336 152" marker-end="url(#f22h)"/>
+            <path d="M408 168 H462" marker-end="url(#f22h)"/>
+            <path d="M576 168 H606 V90 H306" marker-end="url(#f22h)"/>
+          </g>
+          <g font-family="inherit" font-size="14" fill="#171719" text-anchor="middle">
+            <text x="240" y="22">expression 1</text>
+            <text x="240" y="94">expression 2</text>
+            <text x="140" y="172">leave the loop</text>
+            <text x="368" y="172">loop body</text>
+            <text x="520" y="172">expression 3</text>
+          </g>
+          <g font-family="inherit" font-size="11.5" fill="#171719" text-anchor="middle">
+            <text x="240" y="38">(the loop's starting value)</text>
+            <text x="240" y="110">(the loop condition)</text>
+            <text x="520" y="190">(changes the loop condition)</text>
+            <text x="176" y="134">false</text>
+            <text x="302" y="134">true</text>
+          </g>
+        </svg>
+      </figure>
+
+      <p><em>Notes.</em></p>
+      <p>&#9312; The loop body of a <code>while</code> or a <code>for</code> may be a compound statement.</p>
+      <p>&#9313; <code>for (expression 1; expression 2; expression 3) loop-body statement</code> $\Longleftrightarrow$</p>
+  <pre><code>expression 1;
+  while (expression 2)
+  { { loop-body statement }
+    expression 3;        /* changes the loop condition, until expression 2 fails */
+  }</code></pre>
+      <p>and in the same way</p>
+  <pre><code>expression 1; for ( ; expression 2; expression 3) loop...;
+         is the same as
+  expression 1; for ( ; expression 2; ) { loop...; expression 3; }</code></pre>
+      <p>&#9314; In a <code>for</code> statement, expression 1 and expression 2 may be left out &mdash; put outside the <code>for</code> &mdash; but the two semicolons inside it may not!</p>
+      <p>&#9315; With a <code>for</code>, the number of times round the loop is settled in advance; with a <code>while</code> it is not easily known beforehand. The <code>for</code> forms in common use are</p>
+  <pre><code>for (i = start; i &lt;= end; i = i + step)  loop body
+  for (i = start; i &gt;= end; i = i - step)  loop body</code></pre>
+      <p>&mdash; both of the <em>while</em> kind, the test coming first.</p>
+      <p style="font-size:0.9rem; color:var(--text-light);">On note &#9314;: in C all three expressions of a <code>for</code> may in fact be left out. Expression 1 moves out in front of the <code>for</code>, as the page shows; expression 3 moves to the end of the loop body rather than outside; and leaving out expression 2 makes the condition permanently true, giving the endless <code>for ( ; ; )</code>.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-23">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 23</div>
-  <p>2. `do-while` statement - special until type.
-   do loop body while (expression);
-   Execution order: → ≠ 0
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓
-   ↓</p>
+      <p><strong>2. The <code>do-while</code> statement</strong> &mdash; a special case of the <em>until</em> kind.</p>
+      <p style="text-align:center;"><code>do loop-body while (expression);</code></p>
+      <p><em>Order of execution:</em></p>
+      <figure>
+        <svg viewBox="0 0 560 214" style="width:100%;max-width:560px;height:auto" role="img" aria-label="Trace of a do-while loop: the loop body runs first, the logical expression is tested; while it is non-zero control returns to the body, and when it is zero the loop is left." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="d23h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g font-family="inherit" font-size="13.5" fill="#171719" text-anchor="middle">
+            <text x="180" y="16">loop body</text>
+            <text x="450" y="16">logical expression</text>
+          </g>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <path d="M180 44 H442" marker-end="url(#d23h)"/>
+            <path d="M450 44 V68"/>
+            <path d="M450 68 H188" marker-end="url(#d23h)"/>
+            <path d="M180 68 V96" stroke-dasharray="4 5"/>
+            <path d="M180 132 H442" marker-end="url(#d23h)"/>
+            <path d="M450 140 V176" marker-end="url(#d23h)"/>
+          </g>
+          <g fill="#171719">
+            <circle cx="180" cy="44" r="3.4"/><circle cx="450" cy="44" r="3.4"/>
+            <circle cx="180" cy="68" r="3.4"/><circle cx="180" cy="132" r="3.4"/>
+            <circle cx="450" cy="132" r="3.4"/>
+          </g>
+          <g font-family="inherit" font-size="13.5" fill="#171719">
+            <text x="180" y="116" text-anchor="middle">&#8942;</text>
+            <text x="462" y="62">&#8800; 0</text>
+            <text x="462" y="150">= 0</text>
+            <text x="450" y="198" text-anchor="middle">leave the loop</text>
+          </g>
+        </svg>
+        <figcaption style="font-size:0.9rem;">The loop is left as soon as the condition holds.</figcaption>
+      </figure>
+      <p><em>Notes.</em></p>
+      <p>&#9312; In a <code>while</code> the loop body may not be carried out even once &mdash; when the logical expression is 0 from the start. In a <code>do-while</code> the loop body is carried out at least once.</p>
+      <p>&#9313; Plainly, the loop body of a <code>while</code> or of a <code>do-while</code> must hold a statement that changes the condition.</p>
+      <p>&#9314; In <code>do { loop body; } while (expression);</code> a semicolon must be put after the <code>(expression)</code>!</p>
+
+      <p><strong>3. Nested loops: print in order all the primes between 3 and 100.</strong></p>
+      <p><em>The algorithm.</em> <code>for (n=3; n&lt;100; n=n+2)</code>: divide $N$ by every integer from 2 up to $\sqrt{N}$. If none of them goes in exactly, $N$ is prime; if one of them does, $N$ is composite. At the same time, keep the printed list of primes neatly laid out.</p>
+  <pre><code>#include &lt;stdio.h&gt;
+  #include &lt;math.h&gt;
+  main()
+  { int j=0, n, i, flag;    /* j counts the primes printed so far, n runs over the
+                               odd numbers from 3 to 100, i runs over the integers
+                               from 2 to [sqrt(n)] and is the trial divisor of n,
+                               flag is set from 0 to 1 when n is prime. */
+    for (n=3; n&lt;100; n=n+2)
+    { i=2; flag=0;
+      for ( ; i &lt; sqrt((double)n); i=i+1)
+      { if (n%i==0) flag=1;
+        if (flag==0) { j=j+1; printf("%d", n); }
+      } if (j%10==0) printf("\n");
+    }
+  }</code></pre>
+      <p style="font-size:0.9rem; color:var(--text-light);">Three things in this program as the page has it. The comment says <code>flag</code> is set to 1 when $n$ is prime, but the line <code>if (n%i==0) flag=1;</code> sets it when $n$ is <em>composite</em>, which is what the test below uses. The printing <code>if (flag==0)</code> sits inside the inner <code>for</code>, so a prime is printed once for every trial divisor rather than once; it belongs after the inner loop's closing brace. And the condition <code>i &lt; sqrt(n)</code> should be <code>i &lt;= sqrt(n)</code>: with the strict <code>&lt;</code>, the square of a prime &mdash; 9, 25, 49 &mdash; never meets its own divisor and is taken for a prime.</p>
   </div>
   <hr />
 
