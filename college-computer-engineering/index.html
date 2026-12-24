@@ -218,281 +218,348 @@
     
   <div class="page" id="c-page-9">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 9</div>
-  <p>2. Real Variables
-- Single Precision: 6-7 significant digits
-- Double Precision: 15-16 significant digits
-- float: 4B
-- double: 8B</p>
-  <p>3. Character Variables
-char ~ 1B ~ ASCII code ~ integer constant (lowest 8 bits: 1B)</p>
-  <p>- %c: output character data format specifier
-- %d: output basic integer data format specifier
-- Therefore, C's character data (ASCII code) and integer (1B: 0~2^8-1) cannot be used interchangeably.
-- (0~126) ↔ (original code takes the lowest 8 bits (0~255) → (0~126))</p>
-  <p>6. Data Input and Output
-- Input/Output Devices: Keyboard/Display...
-- Input/Output Data Formats: Integer, Real, Character...
-- Specific Input/Output Content</p>
-  <p>- Using "stdio.h" library input/output
-- printf("%format...", content) format output
-- scanf("%format...", &Address) format input
-- putchar(...) character output
-- getchar(...) character input</p>
-  <p>1. Format Output Functions
-- Integer Format Specifiers
-  - Decimal: %d (basic), %ld (long), %u (unsigned basic), %lu (unsigned long)
-  - Octal: %o (basic), %lo (long), %u (unsigned basic), %lu (unsigned long)
-  - Hexadecimal: %x (basic), %lx (long), %u (unsigned basic), %lu (unsigned long)
-- After the percent sign, you can add + (for positive), - (for left alignment), m (total width), etc.</p>
+      <p><strong>2. Real variables.</strong></p>
+      <table>
+        <tr><th></th><th>significant digits in the mantissa</th><th>type</th><th>size</th></tr>
+        <tr><td>single precision</td><td>6&ndash;7</td><td><code>float</code></td><td>4 B</td></tr>
+        <tr><td>double precision</td><td>15&ndash;16</td><td><code>double</code></td><td>8 B</td></tr>
+      </table>
+
+      <p><strong>3. Character variables.</strong></p>
+      <p><code>char</code> &mdash; 1 B &mdash; an ASCII code &mdash; an integer constant (only 8 bits wide, 1 B).</p>
+      <ul>
+        <li><code>%c</code>: the format specifier that prints character data;</li>
+        <li><code>%d</code>: the format specifier that prints plain integer data.</li>
+      </ul>
+      <p>So in C, character data (the ASCII code) and integers (1 B: $0 \sim 2^{8}-1$) are interchangeable: the character range $(0 \sim 126)$ maps one-to-one onto the value of the low 8 bits of the sign-magnitude form, $(0 \sim 255) \to (0 \sim 126)$.</p>
+
+      <h3>VI. Input and output of data</h3>
+      <p>Three things have to be settled for any transfer:</p>
+      <ul>
+        <li>the device the data comes from or goes to &mdash; keyboard, display, &hellip;;</li>
+        <li>the format of the data going in or out &mdash; integer, real, character, &hellip;;</li>
+        <li>the actual content going in or out.</li>
+      </ul>
+      <p>The input and output routines of the <code>"stdio.h"</code> library are called for this:</p>
+      <table>
+        <tr><td><code>printf("%format&hellip;", content)</code></td><td>formatted output</td></tr>
+        <tr><td><code>scanf("%format&hellip;", &amp;address)</code></td><td>formatted input</td></tr>
+        <tr><td><code>putchar(&hellip;)</code></td><td>character output</td></tr>
+        <tr><td><code>getchar(&hellip;)</code></td><td>character input</td></tr>
+      </table>
+
+      <p><strong>1. The formatted output function.</strong></p>
+      <p><strong>1) Integer format specifiers.</strong></p>
+      <table>
+        <tr><th>base</th><th>plain (2 B)</th><th>long (4 B)</th><th>unsigned</th><th>prefix</th></tr>
+        <tr><td>decimal</td><td><code>%d</code></td><td><code>%ld</code></td><td><code>%u</code> plain, <code>%lu</code> long</td><td>&mdash;</td></tr>
+        <tr><td>octal</td><td><code>%o</code></td><td><code>%lo</code></td><td></td><td>put <code>#</code> after the <code>%</code> to print a leading <code>0</code>&hellip;</td></tr>
+        <tr><td>hexadecimal</td><td><code>%x</code></td><td><code>%lx</code></td><td></td><td>put <code>#</code> after the <code>%</code> to print a leading <code>0x</code>&hellip;</td></tr>
+      </table>
+      <p>After the percent sign one may also put <code>+</code> (print the sign), <code>-</code> (align left), and <code>m</code> (the total field width).</p>
+      <p style="font-size:0.9rem; color:var(--text-light);">Note on the page: standard ASCII runs 0&ndash;127, not 0&ndash;126; 127 is the DEL control code, which is why the printable range stops at 126.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-10">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 10</div>
-  <p>8B (as double precision)</p>
-  
-  <p><strong>2) Real type format specifier:</strong></p>
-  <ul>
-    <li>Fixed-point real number: <code>%f</code></li>
-    <li>Exponential: <code>%e</code></li>
-    <li>System guarantees minimum width m: <code>%g</code></li>
-    <li><code>%</code> can be followed by <code>m.n</code>, where <code>m</code> is the total width (including decimal point), and <code>n</code> is the number of digits after the decimal point (default is six digits, rounded if necessary).</li>
-  </ul>
-  
-  <p><strong>3) Character type format specifier:</strong> <code>%c</code></p>
-  
-  <p><strong>Note:</strong></p>
-  <ol>
-    <li>Except for <code>%</code>, <code>d</code>, <code>f</code>, <code>c</code>, <code>s</code> (string), <code>l</code>, etc., other double-quoted characters are output as they are.</li>
-    <li>First calculate the values of each item (constant/variable/expression), then store them in the output buffer according to their byte size. Extract data from the output buffer according to the format specifier. If it's not a format specifier, output the original character.</li>
-    <li>When storing integers (two's complement), real numbers (IEEE floating-point), and characters (ASCII), the low-order byte part of the data (from right to left) is stored at the end of the storage space. The high-order byte part is stored at the beginning.
-       For example: <code>0x0000 00 01</code> &rarr; <code>0x01 00 00 00</code> (stored in memory as two's complement).</li>
-    <li>When converting long to int, only the first 2B (from right to left) is stored in the storage space. (Reversed two's complement form).</li>
-  </ol>
-  
-  <p><strong>2. Format input function:</strong></p>
-  <ol>
-    <li>Integer: Same as output</li>
-    <li>Real type:
-      <ul>
-        <li>Single precision 4B: <code>%f</code> or <code>%e</code></li>
-        <li>Double precision 8B: <code>%lf</code></li>
-      </ul>
-    </li>
-  </ol>
+      <p><strong>2) Real format specifiers</strong> (8 B &mdash; everything is promoted to double).</p>
+      <table>
+        <tr><td>decimal-fraction (plain real) form</td><td><code>%f</code></td></tr>
+        <tr><td>exponent form</td><td><code>%e</code></td></tr>
+        <tr><td>whichever keeps the width $m$ smallest</td><td><code>%g</code></td></tr>
+      </table>
+      <p>After the <code>%</code> one may write <code>m.n</code>: $m$ is the width, that is the total number of places (the decimal point counts as one), and $n$ is the number of places after the point. Left out, six places after the point are taken by default, and the value is rounded to the nearest when the digits are taken.</p>
+
+      <p><strong>3) Character format specifier</strong> &mdash; 1 B: <code>%c</code>.</p>
+
+      <p><strong>Mind this.</strong></p>
+      <p>&#9312; Apart from <code>%</code>, <code>d</code>, <code>f</code>, <code>c</code>, <code>s</code> (string), <code>l</code> and so on, every other character inside the double quotes is printed exactly as it stands.</p>
+      <p>&#9313; The value of each item &mdash; constant, variable or expression &mdash; is worked out first. The items are put into the "output buffer" one after another, each taking up the number of bytes it is due; the data is then taken back out of the output buffer one item at a time as the format specifiers call for it, and anything that is not a format specifier is printed as the plain character it is.</p>
+      <p>&#9314; What the machine keeps in memory is always: integers as two's complement, reals as sign-magnitude mantissa plus biased exponent, characters as the two's complement of the ASCII code. The low-byte part of the data &mdash; counting one byte at a time from the left &mdash; is kept at the back of the "storage space", and the high-byte part at the front. For instance</p>
+      <table>
+        <tr><td style="text-align:center;"><code>0x&nbsp;00&nbsp;00&nbsp;00&nbsp;01</code><br><span style="font-size:0.85rem;">(1 B each, as written on input)</span></td><td style="text-align:center;">$\Longrightarrow$</td><td style="text-align:center;"><code>0x&nbsp;01&nbsp;00&nbsp;00&nbsp;00</code><br><span style="font-size:0.85rem;">(in the storage space: two's complement)</span></td></tr>
+      </table>
+      <p>&#9315; When a <code>long</code> is forced into an <code>int</code>, only the first 2 B in the storage space are taken, counting from the left &mdash; the order having already been turned round into the stored two's-complement form.</p>
+
+      <p><strong>2. The formatted input function.</strong></p>
+      <p><strong>1) Integers:</strong> the same as for output.</p>
+      <p><strong>2) Reals:</strong></p>
+      <table>
+        <tr><td>single precision, 4 B</td><td><code>%f</code> or <code>%e</code></td></tr>
+        <tr><td>double precision, 8 B</td><td><code>%lf</code></td></tr>
+      </table>
+      <p>Here <code>m.n</code> cannot be used to fix the number of places.</p>
+      <p style="font-size:0.9rem; color:var(--text-light);">Note on the page: the worked example is little-endian order &mdash; the low-order byte sits at the lowest address, which is why the literal comes out byte-reversed when memory is written low address first. The page's "front" and "back" are read the other way round, from the far end of the storage space.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-11">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 11</div>
-  <p>3) Character type: `%c`, `%mc`.</p>
-  <p>Note: ① The items in the internal address table are variable addresses, separated by commas. For example, &a, &b, &c.
-② The format specifier does not contain other characters. When inputting data, use a space or a tab to separate the data. If there are other characters, input them first and then the data.
-③ A character variable can only store one character. The first character is assigned to char (%mc).
-④ Do not use m.n to specify the width after the decimal point.</p>
-  <p>⑤ When a C program starts executing, the system allocates an input buffer in memory to store data entered from the keyboard. When executing a scanf() function, it checks if there is data in the input buffer.
-If there is (remaining data from the previous scanf()), it retrieves the data according to the format specifier and converts it to ASCII code, storing it in the corresponding address in the memory address table (from high to low).
-Else if there is no data in the input buffer, wait for the user to input data from the keyboard and press Enter or Return. Retrieve the data according to the format specifier that has not been used yet from the input buffer.
-If data is retrieved from the input buffer and a newline or return is entered, the input buffer is cleared.
-So in the input function's "format control" parameter, you cannot add a newline '\n'!</p>
-  <p>3. Character output function
-Outputs the character c at the current cursor position.
-putchar(c) where c is a character constant, character variable, integer variable, integer expression, or character literal (must be prefixed with a single quote) (converted to ASCII code).</p>
-  <p>4. Character input function
-Receives a character from the keyboard. char x; x = getchar();
-char x; scanf("%c", &x);</p>
-  <p>A getchar() function only retrieves a character from the input buffer in sequence and stores it in the variable. The remaining characters are stored in the buffer for the next use. The input ends with a newline.</p>
+      <p><strong>3) Character format:</strong> <code>%c</code>, <code>%mc</code>.</p>
+
+      <p><strong>Mind this.</strong></p>
+      <p>&#9312; The entries in the address list are the addresses of variables, separated from one another by commas: <code>&amp;a, &amp;b, &amp;c</code>.</p>
+      <p>&#9313; Put no other character between the format specifiers. When the data is typed, the separate values are parted by a space &#9633;, a Tab, or a &#8629;. If other characters do appear in the control string, those characters have to be typed first and the value after them.</p>
+      <p>&#9314; A character variable can hold only one character: the first character is taken and given to the <code>char</code> &mdash; this is what <code>%mc</code> does, keeping the leading 1 B.</p>
+      <p>&#9315; <code>m.n</code> cannot be used here to fix the width after the point.</p>
+      <p>&#9316; When a C program starts to run, the C system opens an "input buffer" in the machine's memory to hold what is typed at the keyboard. Each time a <code>scanf()</code> is reached, the buffer is looked at to see whether there is anything in it.</p>
+      <div style="margin-left:1.5rem;">
+        <p><strong>if</strong> there is &mdash; what the previous <code>scanf</code> left unread &mdash; the values are taken out of it one at a time as the format specifiers call for them, turned into binary, and put at the matching addresses in the address list. (The digits are taken from the high end down to the low end.)</p>
+        <p><strong>else</strong> there is not &mdash; the buffer is empty &mdash; wait for the user to type at the keyboard and press &lt;Enter&gt; or &lt;newline&gt;, then take the data out of the input buffer, going through whichever format specifiers have not been used yet&hellip;</p>
+        <p><strong>if</strong> while taking data out of the input buffer an &lt;Enter&gt; or &lt;newline&gt; is met, <strong>then</strong> the input buffer is emptied.</p>
+        <p><strong>so</strong> the control string of an input function must not end with a newline <code>'\n'</code>!</p>
+      </div>
+
+      <p><strong>3. The character output function.</strong></p>
+      <p>Prints, at the place the cursor now stands, the single character that <code>c</code> stands for:</p>
+      <p><code>putchar(c)</code>, where <code>c</code> is a character constant (which must be wrapped in single quotes), a character variable, an integer variable, an integer expression (either of these being turned into the character of that ASCII code), or an escape sequence.</p>
+
+      <p><strong>4. The character input function.</strong></p>
+      <p>Takes one character typed at the keyboard:</p>
+      <pre><code>{ char x;  x = getchar(); }
+     is the same as
+  { char x;  scanf("%c", &amp;x); }</code></pre>
+      <p>One <code>getchar()</code> takes exactly one character from the input buffer, in order; what is left stays there for the next one. The line ends at &lt;Enter&gt;.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-12">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 12</div>
-  <h3>Chapter 7: Operators - Expressions</h3>
-  <p>1. <strong>Assignment Operator " = "</strong>
-   - <strong>Syntax</strong>: `left_value (variable) = expression`
-   - <strong>Function</strong>: Assigns the value of the expression on the right to the variable on the left.
-   - <strong>Note</strong>: If the data types on both sides of the assignment operator are different, the system automatically converts the data type.
-   - <strong>Example</strong>: `x = x / 2` is equivalent to `x /= 2`.</p>
-  <p>2. <strong>Arithmetic Operators</strong>
-   - <strong>Addition</strong>: `+` (double: addition; single: increment)
-   - <strong>Subtraction</strong>: `-` (double: subtraction; single: decrement)
-   - <strong>Multiplication</strong>: `*` (double: multiplication)
-   - <strong>Division</strong>: `/` (double: division; integer division, truncates towards zero)
-   - <strong>Modulo</strong>: `%` (double: modulo, only used for integer division)
-   - <strong>Arithmetic Expression</strong>: A combination of operands and operators.
-   - <strong>Note</strong>: When different data types are mixed in arithmetic operations, the system automatically converts data types during the operation.
-   - <strong>Type Conversion Order</strong>: `char` (ASCII value operation) → `short` → `int` → `unsigned` → `long` → `double` (C language type conversion rules)
-   - <strong>Example</strong>: `(int)(x - y)` converts the result of `x - y` to `int`.
-   - <strong>Example</strong>: `(double)x / y` converts `x` to `double`.</p>
-  <p>3. <strong>Relational Operators</strong>
-   - `&lt;` (less than)
-   - `&lt;=` (less than or equal to)
-   - `>` (greater than)
-   - `>=` (greater than or equal to)</p>
+      <h3>VII. Operations &mdash; operators &mdash; expressions</h3>
+
+      <p><strong>1. The assignment operation "=".</strong></p>
+      <table>
+        <tr><th>assignment expression</th><th>assignment statement</th></tr>
+        <tr><td><code>lvalue (a variable name) = expression</code></td><td><code>lvalue (a variable name) = expression;</code></td></tr>
+      </table>
+      <p><em>What it does:</em> works out the value of the expression on the right and gives it to the left &mdash; that is, it runs from right to left.</p>
+      <p><em>Notes.</em></p>
+      <p>&#9312; When the data types on the two sides of the <code>=</code> do not agree, the system converts the type by itself.</p>
+      <p>&#9313; Another operator may be put in front of the <code>=</code> to make a compound assignment operator: <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>. So <code>x = x/2</code> is the same as <code>x /= 2</code>.</p>
+
+      <p><strong>2. Arithmetic operations.</strong></p>
+      <table>
+        <tr><td><code>+</code></td><td>binary: add; unary: take positive</td></tr>
+        <tr><td><code>-</code></td><td>binary: subtract; unary: take negative</td></tr>
+        <tr><td><code>*</code></td><td>binary: multiply</td></tr>
+        <tr><td><code>/</code></td><td>binary: divide &mdash; an integer divided by an integer takes the integer part of the quotient</td></tr>
+        <tr><td><code>%</code></td><td>binary: remainder &mdash; only for one integer divided by another</td></tr>
+      </table>
+      <p><em>An arithmetic expression</em> is a form made by joining the operands with these operators.</p>
+      <p><em>Notes.</em></p>
+      <p>&#9312; When types are mixed in one operation, the C system converts the data types by itself, step by step as the operation proceeds, in a fixed order:</p>
+      <p style="text-align:center;">(low) &nbsp; <code>int</code> &rarr; <code>unsigned</code> &rarr; <code>long</code> &rarr; <code>double</code> &nbsp; (all the real formats of C)</p>
+      <p style="text-align:center; font-size:0.9rem;">&uarr; <code>char</code> (which takes part by its ASCII value) or <code>short</code> enter at <code>int</code>; &nbsp; &uarr; <code>float</code> enters at <code>double</code>.</p>
+      <p>&#9313; <em>Forced type conversion</em> (a cast): <code>(type name)(expression)</code>.</p>
+      <ul>
+        <li><code>(int)(x-y)</code> &mdash; forces the result of the expression $x-y$ to <code>int</code>.</li>
+        <li><code>(double)x/y</code> &mdash; forces $x$ alone to <code>double</code>.</li>
+      </ul>
+
+      <p><strong>3. Relational operations.</strong></p>
+      <table>
+        <tr><td><code>&lt;</code></td><td>less than</td><td><code>&lt;=</code></td><td>less than or equal to</td></tr>
+        <tr><td><code>&gt;</code></td><td>greater than</td><td><code>&gt;=</code></td><td>greater than or equal to</td></tr>
+      </table>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-13">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 13</div>
-  <p>== equals != not equal</p>
-  <p>Explanation: The value of a relational expression is 1 (condition satisfied, statement is true) or 0 (condition not satisfied, statement is false).</p>
-  <p>4. Logical operations (operations on true values "non-zero" and "zero"). True is represented as 1, false as 0. Both are general decimal numbers. "&&" and "||" represent "and" and "or" respectively.
-- !non-zero && zero = 0
-- !non-zero && !zero = 1
-- zero && zero = 0
-- !zero == 1
-- !zero = 1</p>
-  <p>Explanation: The order of operations (left to right).</p>
-  <p>! -> arithmetic operations -> relational operations -> && || -> logical operations:</p>
-  <p>5. Increment and decrement operations.
-- Function: x = ++n
-  - n = n + 1; x = n;
-- x = n++
-  - x = n; n = n + 1;
-Explanation: ++-- can only be used with int or char (ASCII values), not with constants or expressions.</p>
-  <p>6. sizeof operation.
-- Function: Calculates the number of bytes occupied by a variable of a certain type.
-- sizeof(expression), sizeof(type)
-Explanation: The sizeof operator can appear in expressions.
-Example:</p>
-  <pre><code class="language-c">#include &lt;stdio.h&gt;
-main
-{
-    char a, b;
-    scanf("%d%d", &amp;a, &amp;b);
+      <table>
+        <tr><td><code>==</code></td><td>equal to</td><td><code>!=</code></td><td>not equal to</td></tr>
+      </table>
+      <p><em>Note.</em> The value of a relational expression is 1 &mdash; the condition holds, the proposition is true &mdash; or 0 &mdash; the condition fails, the proposition is false.</p>
+
+      <p><strong>4. Logical operations</strong> &mdash; operations on the truth values "non-zero" and "0". Non-zero stands for true and 0 for false; a truth value is, after all, just an ordinary decimal number.</p>
+      <table>
+        <tr><td><code>&amp;&amp;</code></td><td>and</td><td><code>||</code></td><td>or</td><td><code>!</code></td><td>not</td></tr>
+      </table>
+      <table>
+        <tr><td><code>non-0 &amp;&amp; 0 == 0</code></td><td><code>non-0 &amp;&amp; non-0 == 1</code></td><td><code>0 &amp;&amp; 0 == 0</code></td></tr>
+        <tr><td><code>non-0 || 0 == 1</code></td><td><code>non-0 || non-0 == 1</code></td><td><code>0 || 0 == 0</code></td></tr>
+        <tr><td><code>! non-0 == 0</code></td><td><code>! 0 == 1</code></td><td></td></tr>
+      </table>
+      <p><em>Note.</em> The precedence of the operations, worked out first to last:</p>
+      <p style="text-align:center;"><code>!</code> &rarr; arithmetic operators &rarr; relational operators &rarr; <code>&amp;&amp;</code> and <code>||</code> &rarr; the assignment operator.</p>
+
+      <p><strong>5. Increment and decrement.</strong></p>
+      <p><em>What they do:</em></p>
+      <table>
+        <tr><td><code>x = ++n</code></td><td>$\Leftrightarrow$</td><td><code>n = n+1; x = n;</code></td></tr>
+        <tr><td><code>x = n++</code></td><td>$\Leftrightarrow$</td><td><code>x = n; n = n+1;</code></td></tr>
+      </table>
+      <p><em>Note.</em> <code>++</code> and <code>--</code> are used only on an <code>int</code> or a <code>char</code> (on the value of its ASCII code); they cannot be used on a constant or on an expression.</p>
+
+      <p><strong>6. The <code>sizeof</code> operation.</strong></p>
+      <p><em>What it does:</em> takes the result of the expression as a quantity of some type, and works out the number of bytes that quantity takes up.</p>
+      <p style="text-align:center;"><code>sizeof(expression)</code>, &nbsp; <code>sizeof(type name)</code></p>
+      <p><em>Note.</em> The <code>sizeof</code> operator may appear inside an expression.</p>
+  <pre><code>#include &lt;stdio.h&gt;
+  main
+  { char a, b;  scanf("%d %d", &amp;a, &amp;b);
     b = a + sizeof((a+b)/a);
     putchar(b);
-}
-</code></pre>
+  }</code></pre>
+      <p style="font-size:0.9rem; color:var(--text-light);">Two notes on the page. In standard C, <code>++</code> and <code>--</code> apply to any scalar lvalue, floating-point variables and pointers included &mdash; the restriction to <code>int</code> and <code>char</code> is the course's simplification. And in the example, <code>%d</code> is given the address of a <code>char</code>: <code>scanf</code> will write a whole <code>int</code> through it, so <code>%c</code>, or <code>int a, b;</code>, is what the program means. The <code>sizeof</code> itself yields the size of an <code>int</code>, since <code>a</code> and <code>b</code> are promoted before the division.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-14">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 14</div>
-  <p>7. Comma Operator (Sequential Evaluation Operator)</p>
-  <p>Function: `,` as a separator; as a sequential evaluation operator.</p>
-  <p>As a separator: eg1: A variable declaration statement can define multiple variables at the same time, with commas as separators.
-eg2: In `printf()`, parameters are separated by commas.</p>
-  <p>As a sequential operator: Sub-expression 1, sub-expression 2, ..., sub-expression n.
-Evaluate each sub-expression from left to right, calculating the value of each sub-expression (variables can be the same, but their values will change as they are evaluated, affecting the values of subsequent sub-expressions). This is the value of the comma expression!</p>
-  <p>Note: `,` has the lowest precedence of all operators (last operation).</p>
-  <p>Example:</p>
-  <pre><code class="language-c">#include &lt;stdio.h&gt;
-main()
-{
-    int a, k;
-    scanf("%d", &amp;a);
-    printf("%d\n", a = ((k = 3, 4 * k), k + sizeof(int)));
-}
-</code></pre>
-  <p>8. Conditional Operator (Ternary Operator or Ternary Operator).</p>
-  <p>Expression1 ? Expression2 : Expression3.</p>
-  <p>Function: If Expression1 is non-zero (true), take the value of Expression2; if zero (false), take the value of Expression3.</p>
-  <p>Note: 1) Operator precedence: unary > binary > ternary > ...
-2) The evaluation order of the conditional operator is from right to left (assignment operator is also evaluated from right to left).</p>
-  <p>Example:</p>
-  <pre><code class="language-c">a &gt; b ? a : (c &gt; d ? c : d)
-</code></pre>
-  <p>$$
-a > b ? a : (c > d ? c : d)
-$$</p>
+      <p><strong>7. The comma operation</strong> (sequential evaluation).</p>
+      <p><em>What it does:</em> the comma serves either as a separator or as the sequential-evaluation operator.</p>
+      <p><em>As a separator:</em></p>
+      <ul>
+        <li>several variables defined at once in one declaration are parted by commas;</li>
+        <li>the arguments of <code>printf()</code> are parted by commas.</li>
+      </ul>
+      <p><em>As the sequencing operator:</em></p>
+      <p style="text-align:center;"><code>sub-expression 1, sub-expression 2, &hellip;, sub-expression n</code></p>
+      <p>The sub-expressions are worked out from left to right, down to the value of the $n$-th. The sub-expressions may well hold the same variables, so as the evaluation runs left to right a variable's value changes and is carried on to colour the value of every sub-expression after it. The value of the $n$-th is the value of the whole comma expression.</p>
+      <p><em>Note.</em> The comma is the lowest-ranking of all the operators &mdash; it is worked out last.</p>
+  <pre><code>#include &lt;stdio.h&gt;
+  main()
+  { int a, k;
+    printf("%d\n", a = ((k=3, 4*k), k + sizeof(int)));
+  }</code></pre>
+
+      <p><strong>8. The conditional operation</strong> (the three-operand, or ternary, operation).</p>
+      <p style="text-align:center;"><code>expression 1 ? expression 2 : expression 3</code></p>
+      <p><em>What it does:</em> when the value of expression 1 is non-zero (true), the value of expression 2 is taken; when it is 0 (false), the value of expression 3 is taken.</p>
+      <p><em>Notes.</em></p>
+      <p>1) Precedence: unary &gt; binary &gt; ternary &gt; &hellip;, that is</p>
+      <p style="text-align:center;"><code>!</code>, <code>++</code>, <code>--</code> and <code>sizeof</code> &nbsp;&gt;&nbsp; arithmetic operators &nbsp;&gt;&nbsp; relational operators &nbsp;&gt;&nbsp; <code>&amp;&amp;</code> and <code>||</code> &nbsp;&gt;&nbsp; the conditional operator &nbsp;&gt;&nbsp; the assignment operator &nbsp;&gt;&nbsp; the comma operator.</p>
+      <p>2) The conditional operator groups from right to left &mdash; so does assignment. Thus</p>
+      <p style="text-align:center;"><code>a&gt;b ? a : c&gt;d ? c : d</code> &nbsp; $\Longleftrightarrow$ &nbsp; <code>a&gt;b ? a : (c&gt;d ? c : d)</code></p>
+      <p style="font-size:0.9rem; color:var(--text-light);">Note on the example: the inner comma expression <code>(k=3, 4*k)</code> comes to 12, and that value is then thrown away by the outer comma, so <code>a</code> ends up as <code>k + sizeof(int)</code> = $3+2 = 5$ on the 2-byte <code>int</code> of these notes (and $3+4 = 7$ where <code>int</code> is 4 B). A <code>scanf("%d", &amp;a)</code> stood on the first line of the body and is struck out in the original.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-15">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 15</div>
-  <p><strong>Chapter Eight: Preprocessing</strong></p>
-  <h3>1. Macro Definition</h3>
-  <h3># 1) Symbolic Constants</h3>
-  <p>Function: To reduce the amount of repeated writing of certain characters in the program, define this character string as a symbolic constant.</p>
-  <pre><code class="language-c">#define symbol_name character_string
-</code></pre>
-  <p>(usually uppercase) (no semicolon at the end, each line alone)
-Its scope is until the appearance of `#undef symbol_name`.</p>
-  <p>Example:</p>
-  <pre><code class="language-c">#define PI 3.14159
-main()
-{
-    ...
-}
-</code></pre>
-  <pre><code class="language-c">#undef PI
-</code></pre>
-  <h3># 2) Macro Definitions with Parameters</h3>
-  <p>Function: `#define macro_name (parameter_list) character_string (with parameters)`.
-Note: To ensure that the calculation does not produce errors due to the order of operations,</p>
-  <pre><code class="language-c">{ Surround the parameters in parentheses }
-{ Surround the entire character string in parentheses }
-</code></pre>
-  <h3>2. File Include Command</h3>
-  <p>File include: A source file (.c) can include another source file.</p>
-  <pre><code class="language-c">#include &lt;filename.extension&gt;
-</code></pre>
-  <p>Function: Read the content of the specified file to the location of this command and include it in the compilation to avoid repetition.</p>
-  <pre><code class="language-c">.h: header file (library function).
-</code></pre>
-  <p>c
-.c: source file: can be used to define new functions or variables.</p>
-  <pre><code class="language-c">
-Note: 1) `#include` will include the content of the file being included.
-2) `#include` can be nested.
-3) Generally, formulas, constants, function definitions with parameters, external variables, etc., are placed in such files.</code></pre>
+      <h3>VIII. Compiler pre-processing</h3>
+
+      <p><strong>1. Macro definitions.</strong></p>
+
+      <p><strong>1) Defining a symbolic constant.</strong></p>
+      <p><em>What it is for:</em> to cut down the work of writing the same string over and over in a program, that string is made into a symbolic constant.</p>
+      <p style="text-align:center;"><code>#define SYMBOLIC_NAME string</code></p>
+      <p style="text-align:center; font-size:0.9rem;">(the name is usually in capitals) &nbsp; (no <code>;</code> at the end; it stands on a line of its own)</p>
+      <p>Its scope runs on until a <code>#undef SYMBOLIC_NAME</code> appears, which cuts it off.</p>
+  <pre><code>#define PI 3.14159
+  main()
+  { ... }
+  #undef PI</code></pre>
+
+      <p><strong>2) Macro definitions with parameters.</strong></p>
+      <p style="text-align:center;"><code>#define macro_name(parameter list) string (holding the parameters)</code></p>
+      <p><em>Note.</em> To keep errors of evaluation order out of the arithmetic:</p>
+      <ul>
+        <li>wrap each parameter inside the string in parentheses;</li>
+        <li>wrap the whole string in parentheses as well;</li>
+      </ul>
+      <p>and a sound order of evaluation follows.</p>
+
+      <p><strong>2. The file-inclusion command.</strong></p>
+      <p><em>File inclusion:</em> one source file (<code>.c</code>) may pull a named second source file into itself.</p>
+      <p style="text-align:center;"><code>#include &lt;file name.extension&gt;</code></p>
+      <p><em>What it does:</em> reads the content of the named file in at the place the command stands, and the two are then compiled together &mdash; which saves writing the same thing twice.</p>
+      <table>
+        <tr><td><code>.h</code></td><td>a header file (library functions)</td></tr>
+        <tr><td><code>.c</code></td><td>a source file &mdash; it may be used to define new functions or variables</td></tr>
+      </table>
+      <p><em>Notes.</em></p>
+      <p>1) Once the content of an included file is changed, every source file that includes it has to be compiled afresh.</p>
+      <p>2) <code>#include</code> may be nested.</p>
+      <p>3) Symbolic constants of the nature of formulae, macro definitions with parameters, external variables and the like are usually put into a file of this kind.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-16">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 16</div>
-  <p>3. Conditional Compilation Commands:</p>
-  <p>Function: Compiles part of the source code in the C program only when certain conditions are met. Or, compiles part of the code when a certain condition is met. When the condition is not met, it compiles another part of the code. The goal is to generate different object files (.obj) from the same source code under different compilation conditions.</p>
-  <p>1) `#ifdef` directive</p>
-  <p>Program segment 1 (no curly braces) or Program segment 1;</p>
-  <pre><code class="language-c">#else
-Program segment 2 (no curly braces).
-#endif
-</code></pre>
-  <p>If the identifier is defined, compile program 1; otherwise, compile program 2.</p>
-  <p>2) `#ifndef` directive</p>
-  <p>Program segment 1 or Program segment 1;</p>
-  <pre><code class="language-c">#else
-Program segment 2
-#endif
-</code></pre>
-  <p>If the identifier is not defined, compile program 1; otherwise, compile program 2. This is the opposite of `#ifdef`.</p>
-  <p>3) `#if` constant expression</p>
-  <p>Program segment 1 or Program segment 1;</p>
-  <pre><code class="language-c">#else
-Program segment 2
-#endif
-</code></pre>
-  <p>Any constant expression can be evaluated to a boolean value (non-zero for true). If the value is non-zero, compile program 1; otherwise, compile program 2.</p>
+      <p><strong>3. Conditional-compilation commands.</strong></p>
+      <p><em>What they do:</em> some part of the source program <code>.c</code> is compiled only when a given condition holds; or, when one condition holds one group of statements is compiled, and when it fails the other group is compiled instead. The aim is that one and the same source file <code>.c</code> can give different object files <code>.obj</code> under different compiling conditions.</p>
+
+      <p><strong>1)</strong></p>
+      <table>
+        <tr>
+          <td><pre><code>#ifdef identifier
+      program part 1   (no braces)
+  #else
+      program part 2   (no braces)
+  #endif</code></pre></td>
+          <td style="text-align:center;">or</td>
+          <td><pre><code>#ifdef identifier
+      program part 1;
+  #endif</code></pre></td>
+        </tr>
+      </table>
+      <p>If the identifier has been defined, part 1 is compiled; otherwise part 2.</p>
+
+      <p><strong>2)</strong></p>
+      <table>
+        <tr>
+          <td><pre><code>#ifndef identifier
+      program part 1
+  #else
+      program part 2
+  #endif</code></pre></td>
+          <td style="text-align:center;">or</td>
+          <td><pre><code>#ifndef identifier
+      program part 1;
+  #endif</code></pre></td>
+        </tr>
+      </table>
+      <p>If the identifier has <em>not</em> been defined, part 1 is compiled; otherwise part 2 &mdash; exactly the other way round from 1).</p>
+
+      <p><strong>3)</strong></p>
+      <table>
+        <tr>
+          <td><pre><code>#if constant expression
+      program part 1
+  #else
+      program part 2
+  #endif</code></pre></td>
+          <td style="text-align:center;">or</td>
+          <td><pre><code>#if constant expression
+      program part 1;
+  #endif</code></pre></td>
+        </tr>
+      </table>
+      <p>If the constant expression is true (non-zero), part 1; otherwise part 2. Any constant expression at all can have its value worked out &mdash; non-zero takes the <code>#if</code> branch, 0 takes the <code>#else</code> branch.</p>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-17">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 17</div>
-  <h3>Nine. Sequential Structure</h3>
-  <p>1. Statements
-   1.1. Expression Statements: eg1: y = x * x + 3; c = getchar();
-      eg2: printf("%d,%d\n", a, c > d ? c : d);
-   1.2. Empty Statements: Only a semicolon.
-   1.3. Control Statements: break; continue; ...
-   1.4. Function Return Statements: return;</p>
-  <p>2. Compound Statements: {Statement; Statement; ...}
-   - Example: Variable type declaration, a series of statements executed.</p>
-  <p>Explanation:
-2.1. A compound statement is syntactically equivalent to an independent statement.
-2.2. A compound statement can be placed inside another compound statement.
-2.3. A statement within a compound statement only applies to the part of the compound statement after the statement (including inner compound statements). It does not apply outside the compound statement.
-   - If the compound statement does not declare 'x' (the outer layer has already declared 'x'), 'x' will be passed to the outer layer (and can be passed to the inner layer).
-   - Treat the current layer as an outer layer's statement block.</p>
+      <h3>IX. Sequential structure</h3>
+
+      <p><strong>1. Statements.</strong></p>
+      <p><strong>1) Expression statements:</strong> <code>expression;</code></p>
+  <pre><code>y = x*x + 3;      c = getchar();
+  printf("%d, %d\n", a, c&gt;d ? c : d);</code></pre>
+      <p><strong>2) The empty statement:</strong> nothing but a semicolon.</p>
+      <p><strong>3) Flow-control statements:</strong> <code>break;</code>, <code>continue;</code>, &hellip;</p>
+      <p><strong>4) The function-return statement:</strong> <code>return;</code></p>
+
+      <p><strong>2. The compound statement.</strong></p>
+      <p style="text-align:center;"><code>{ declarations;  statements; }</code></p>
+      <p style="text-align:center; font-size:0.9rem;">&darr; such as declarations of variable types &nbsp;&nbsp;&nbsp; &darr; a run of executable statements</p>
+      <p><em>Notes.</em></p>
+      <p>1) A compound statement counts, as far as the grammar is concerned, as one single statement.</p>
+      <p>2) Being one statement, a compound statement may be put inside another compound statement.</p>
+      <p>&#9733; 3) A declaration inside a compound statement holds good only for the part of that same level which comes after the declaration &mdash; including any compound statement nested within it &mdash; and has no force at all outside that compound statement.</p>
+      <p>If <code>x</code> is <em>not</em> declared in the compound statement, the outer level having already declared it, then the value given to <code>x</code> at this level is carried out to the outer level (and in the same way down into the levels nested inside this one). So this level is nothing more than one assignment statement belonging to the outer level.</p>
   </div>
   <hr />
 
