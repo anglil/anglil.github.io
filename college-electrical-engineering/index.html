@@ -5176,73 +5176,42 @@
     
   <div class="page" id="comm-page-45">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 45</div>
-  
-  <h3>LC Oscillator Circuits and Conditions</h3>
-  
-  <h4>Left Column</h4>
-  <p><strong>1. Mutual Coupling:</strong><br>
-  $F = \frac{1}{2}$</p>
-  
-  <p><strong>2. Oscillation Conditions:</strong><br>
-  - Amplitude: $|A(\omega_0)F(\omega_0)| > 1$<br>
-  - Phase: $\varphi_A(\omega_0) + \varphi_F(\omega_0) = 0$</p>
-  
-  <p><strong>3. Stability Conditions:</strong><br>
-  - Amplitude: $\left| \frac{\partial T}{\partial V_i} \right|_{\text{equilibrium}} &lt; 0, \quad T = A \cdot F$<br>
-  - Phase: $\left| \frac{\partial \varphi}{\partial \omega} \right|_{\text{equilibrium}} &lt; 0, \quad \varphi_F = \varphi_A + \varphi_F$</p>
-  
-  <p><strong>4. Feedback:</strong><br>
-  - Self-Feedback: $\frac{\partial T}{\partial V_i} \downarrow \quad \text{and} \quad \frac{\partial \varphi}{\partial \omega} \downarrow$</p>
-  
-  <p><strong>5. Problem:</strong><br>
-  - How to stabilize and prevent Q from decreasing.</p>
-  
-  <p><strong>6. Solutions:</strong><br>
-  1) Differential Amplifier: High Q, no parasitic oscillation.<br>
-  2) Automatic Frequency Control.<br>
-  3) Negative Feedback: Self-bias effect, DC negative feedback.</p>
-  
-  <div class="figure"><img src="images/comm_page_45_diag_1.png" class="diagram" alt="Page 45 Diagram 1" /></div>
-  
-  <p><strong>7. Circuit Diagram:</strong><br>
-  $V_{be} = E_b - I_b R_b - Z_e R_e$<br>
-  $\text{Positive Feedback} \rightarrow I_e \rightarrow I_b \rightarrow$<br>
-  $\text{Negative Feedback} \rightarrow g_m \downarrow$</p>
-  
-  <p><strong>8. Observation:</strong><br>
-  - A Class to C Class: Pole: Right Half to Imaginary Axis</p>
+    <p>$\varphi_{g_m} + \varphi_F$ hardly changes with $\omega$, and the higher the $Q$, the closer the oscillation frequency sits to $\omega_0$.</p>
+    <p><strong>&#9313; The condition for the oscillation to start.</strong></p>
+    <p>$$ \left\{ \begin{aligned} \text{amplitude:} \;\; & \big| A(j\omega_0) F(j\omega_0) \big| > 1 \\ \text{phase:} \;\; & \varphi_{A(j\omega_0)} + \varphi_{F(j\omega_0)} = 0 \end{aligned} \right. $$</p>
+    <p><strong>The problem:</strong> how to hold the amplitude steady, and keep the transistor out of saturation, which would drag $Q$ down.</p>
+    <p><strong>The remedies.</strong></p>
+    <p><strong>1) Put a differential pair in place of the single transistor:</strong> a high $Q$, and no even harmonics.</p>
+    <p><strong>2) Automatic level control.</strong></p>
+    <p><strong>3) Negative feedback,</strong> using the self-bias effect &mdash; d.c. negative feedback.</p>
+    <div class="figure"><img src="images/comm_page_45_diag_1.png" class="diagram" alt="Self-bias network: the base fed through C_b with R_b from the supply E_b, the emitter returned through R_e bypassed by C_e" /><div class="caption">The self-bias network that sets the amplitude.</div></div>
+    <p>$$ V_{be} = E_b - I_b R_b - I_e R_e $$</p>
+    <p>$$ \text{positive feedback} \rightarrow I_e \uparrow \rightarrow I_b \uparrow \rightarrow V_{be} \downarrow \rightarrow g_m \downarrow $$</p>
+    <p>What happens in the end: the stage slides from class A towards class C, and the poles move from the right half-plane onto the imaginary axis.</p>
 
-  <h4>Right Column</h4>
-  <p><strong>1. Mutual Coupling:</strong><br>
-  $F = \frac{1}{2}$</p>
-  
-  <p><strong>2. Three-Point Formula:</strong><br>
-  $V_F = \frac{X_2}{X_2 + X_3} \quad V_{ce} = -\frac{X_2}{X_1} \left( g_m R_p V_{be} \right) = \left( \frac{X_2}{X_1} g_m R_p \right) V_i$</p>
-  
-  <p><strong>3. Compensation:</strong><br>
-  1) Capacitive Compensation (Capacitive Three-Point Formula):<br>
-  2) Inductive Compensation (Inductive Three-Point Formula):<br>
-  3) Capacitive Compensation (Capacitive Compensation):<br>
-  $\frac{1}{C} = \frac{1}{C_3} + \frac{1}{C_1 + C_{ee}} + \frac{1}{C_2 + C_{ee}}$<br>
-  $C_3 \ll C_1 + C_{ee}, C_2 + C_{ee}$<br>
-  $f \approx \frac{1}{2 \pi \sqrt{L C_3}} \quad R_F = \left( \frac{C_3}{C_1 + C_3} \right)^2 R_P \quad (\text{partially inserted})$</p>
-  
-  <p><strong>4. Advantages:</strong><br>
-  - Feedback adjustment (C/C_2) and frequency adjustment (C_3) are separated.</p>
-  
-  <p><strong>5. Disadvantages:</strong><br>
-  - Frequency adjustment affects amplitude.</p>
-  
-  <p><strong>6. Capacitive Compensation:</strong><br>
-  $C \approx C_3 + C_{ee}, \text{adjust} C_3, \text{fixed oscillation frequency, stable amplitude}$<br>
-  $f \approx \frac{1}{2 \pi \sqrt{C_3 + C_{ee}}}$</p>
-  
-  <p><strong>7. Capacitance Range:</strong><br>
-  - $C_3 \text{ cannot be too large, } C_{ee} \text{ adjustment range is small.}$<br>
-  - $C_3 \text{ cannot be too small, insertion coefficient is small, oscillation amplitude is small.}$</p>
-  
-  <p><strong>8. Transformer Impedance Conversion:</strong><br></p>
-  $R_F \uparrow$
+    <p><strong>&#9314; The condition for stability.</strong></p>
+    <p>$$ \left\{ \begin{aligned} \text{amplitude:} \;\; & \left.\frac{\partial T}{\partial V_i}\right|_{\text{balance}} < 0, && T = A \cdot F \\ \text{phase:} \;\; & \left.\frac{\partial \varphi_T}{\partial \omega}\right|_{\text{balance}} < 0, && \varphi_T = \varphi_A + \varphi_F \end{aligned} \right. $$</p>
+    <p>$$ \left\{ \begin{aligned} &\text{self-bias makes } \left.\frac{\partial T}{\partial V_i}\right|_{\omega_0} \text{ more negative} \\ &\text{a higher } Q \text{ makes } \left.\frac{\partial \varphi_T}{\partial \omega}\right|_{\omega_0} \text{ more negative} \end{aligned} \right. $$</p>
+
+    <p><strong>3. Analysing an LC oscillator.</strong></p>
+    <p>$$ \left\{ \begin{aligned} &\text{common base: positive feedback} \\ &\text{common emitter: negative feedback, so the sign must be inverted} \end{aligned} \right. $$</p>
+    <p><strong>The trouble:</strong> $R_i$ is small, and loading the tank directly pulls its $Q$ down. <strong>The remedy:</strong> transform the impedance before connecting it back.</p>
+    <p><strong>&#9312; Mutual-inductance coupling:</strong> $F = M/L$.</p>
+    <p><strong>&#9313; The three-point circuits.</strong></p>
+    <p>$$ V_F = \frac{X_2}{X_2 + X_3}\, V_{ce} = -\frac{X_2}{X_1}\left( -g_m R_p V_{be} \right) = \left( \frac{X_2}{X_1}\, g_m R_p \right) V_i $$</p>
+    <p>For the feedback to be positive, $X_1$ and $X_2$ &mdash; the two reactances meeting at the emitter &mdash; must be of the same kind.</p>
+    <p><strong>1) Colpitts:</strong> the capacitive three-point circuit.</p>
+    <p><strong>2) Hartley:</strong> the inductive three-point circuit.</p>
+    <p><strong>3) Clapp.</strong></p>
+    <p>$$ \frac{1}{C} = \frac{1}{C_3} + \frac{1}{C_1 + C_{ce}} + \frac{1}{C_2 + C_{be}}, \qquad C_3 \ll C_1 + C_{ce},\; C_2 + C_{be} $$</p>
+    <p>$$ f \approx \frac{1}{2\pi \sqrt{L C_3}}, \qquad R_p' = \left( \frac{C_3}{C_1 + C_3} \right)^{2} R_p \quad \text{(tapped in only partly)} $$</p>
+    <p>$$ \left\{ \begin{aligned} \text{its merit:} \;\; & \text{the feedback ratio } (C_1/C_2) \text{ and the frequency } (C_3) \text{ are adjusted separately} \\ \text{its fault:} \;\; & \text{tuning the frequency still moves the amplitude} \end{aligned} \right. $$</p>
+    <p><strong>4) Seiler.</strong></p>
+    <p>$$ C \approx C_3 + C_0, \qquad f \approx \frac{1}{2\pi \sqrt{L (C_3 + C_0)}} $$</p>
+    <p>so tuning $C_0$ sets the frequency while the amplitude stays put.</p>
+    <p>$$ \left\{ \begin{aligned} &C_3 \text{ must not be too large, or } C_0 \text{ has too little range to tune} \\ &C_3 \text{ must not be too small, or the tapping ratio and the amplitude both fall} \end{aligned} \right. $$</p>
+    <p><strong>&#9314; An emitter follower as the impedance transformer.</strong></p>
+    <div class="figure"><img src="images/comm_page_45_diag_2.png" class="diagram" alt="Negative-resistance LC oscillator: a cross-coupled transistor pair over the tank, with the follower presenting one plus beta times R_i to the tank and R_o looking in from the left" /><div class="caption">The negative-resistance LC oscillator, with the follower raising the resistance the tank sees to $(1+\beta) R_i$.</div></div>
 </div>
 <hr />
 
