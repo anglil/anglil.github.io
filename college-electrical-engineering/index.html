@@ -3389,53 +3389,51 @@
     
   <div class="page" id="comm-page-9">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 9</div>
-  <p><strong>Mathematical Note on Circuit Frequency Response</strong></p>
-  <p><strong>7. Amplifier Circuit Frequency Response Characteristics</strong></p>
-  <p>1. <strong>Frequency Response Analysis Methods</strong></p>
-  <p>- <strong>Small Signal Amplifier Circuit</strong>:
-     - <strong>Medium Frequency</strong>: Linear time-invariant system.
-     - <strong>Low Frequency</strong>: Capacitors dominate.
-     - <strong>High Frequency</strong>: Capacitors dominate.</p>
-  <p>- <strong>Zero State Condition</strong>: 
-     - \( V_R(t) = R_i i_R(t) \)
-     - \( V_L(t) = L \frac{di_L(t)}{dt} \)
-     - \( i_L = \frac{1}{L} \int_0^t i_C(t) dt \)</p>
-  <p>- <strong>Laplace Transform</strong>:
-     - \( V_R(s) = R_i i_R(s) \)
-     - \( V_L(s) = L \frac{di_L(s)}{ds} \)
-     - \( V_C(s) = \frac{1}{sC} i_C(s) \)</p>
-  <p>- <strong>Element Model</strong>: \( R \), \( sL \), \( \frac{1}{sC} \). All are real positive numbers.</p>
-  <p>- <strong>Impulse Response</strong>: \( h(t) = r(t) * e(t) \)
-     - \( R(s) = H(s) * E(s) \)
-     - \( H(s) = \frac{R(s)}{E(s)} \)</p>
-  <p>- <strong>Steady State Model</strong>: \( H(s) \) in the amplifier circuit is a general rational function. Further,
-     - \( H(s) = \frac{K \prod_{i=1}^n (s - z_i)}{\prod_{i=1}^n (s - p_i)} \)</p>
-  <p>- <strong>Sinusoidal Input</strong>: \( e(t) = E_m \sin(\omega_0 t) \)
-     - \( E(s) = \frac{E_m \omega_0}{s^2 + \omega_0^2} \)
-     - \( R(s) = \frac{E_m \omega_0}{s^2 + \omega_0^2} H(s) \)
-     - \( = \frac{K_1 \omega_0}{s + j \omega_0} + \frac{K_2 \omega_0}{s - j \omega_0} + \frac{K_3}{s - p_1} + \ldots + \frac{K_n}{s - p_n} \)</p>
-  <p>- <strong>Among them</strong>: \( K_{-j \omega_0} = (s + j \omega_0) R(s) \big|_{s = j \omega_0} = \frac{E_m \omega_0 H(j \omega_0)}{-2j \omega_0} \)
-     - \( K_{j \omega_0} = (s - j \omega_0) R(s) \big|_{s = j \omega_0} = \frac{E_m \omega_0 H(j \omega_0)}{2j \omega_0} \)</p>
-  <p>- <strong>System Response</strong>: \( h(t) = L^{-1}[R(s)] = E_m H_0 \sin(\omega_0 t + \varphi_0) \)
-     - \( + K_1 e^{p_1 t} + \ldots + K_n e^{p_n t} \)</p>
-  <p>- **When \( t \to \infty \)**:
-     - \( r(t) = E_m H_0 \sin(\omega_0 t + \varphi_0) \)</p>
-  <p>- **Based on the above, in the steady state, \( H(s) \) is equivalent to \( H(j \omega) \).**</p>
-  <p>- <strong>Conclusion</strong>: \( f_\alpha = (\beta_0 + 1) f_\beta = \frac{1}{2 \pi r_{be} (C_{be} + C_{bc})} \). \( f_\alpha > f_\beta > f_\beta \)</p>
-  <p>2. <strong>BJT Amplifier Circuit Frequency Response</strong></p>
-  <p>- <strong>Low, Medium, High Frequency Mixed Model</strong>:
-     - \( \beta_0 \): Low frequency current amplification factor (emitter)
-     - \( \beta \): Common emitter output current amplification factor (collector)
-     - \( \alpha \): Low frequency current amplification factor (base)
-     - \( \alpha \): Common base output current amplification factor.
-     - \( f_\beta \): Frequency at which \(\beta\) drops to 1/2.
-     - \( f_T \): Frequency at which \(\beta = 1\), transistor characteristic frequency.
-     - \( f_2 = (\beta_0 + 1) - f_\beta \).</p>
-  <p>- <strong>Range of Application</strong>: \( f_\beta &lt; f &lt; f_T \).</p>
-<div class="figure"><img src="images/comm_page_9_diag_1.png" class="diagram" alt="Page 9 Diagram 1" /></div>
- shows a circuit diagram with labeled components such as \( V_{be} \), \( V_{re} \), \( C_{be} \), \( C_{re} \), \( r_{be} \), and \( r_{ce} \).
-<div class="figure"><img src="images/comm_page_9_diag_2.png" class="diagram" alt="Page 9 Diagram 2" /></div>
- shows a circuit diagram with labeled components such as \( V_{be} \), \( V_{re} \), \( C_{be} \), \( C_{re} \), \( r_{be} \), and \( r_{ce} \).
+    <h3>VII. The Frequency Response of an Amplifier</h3>
+    <p><strong>1. How the frequency response is analysed.</strong></p>
+    <p>A small-signal amplifier &mdash; at mid, low and high frequency alike &mdash; is a linear time-invariant system. With zero initial state,</p>
+    <p>$$ v_R(t) = R\, i_R(t), \qquad v_L(t) = L\, \frac{d i_L(t)}{dt}, \qquad v_C(t) = \frac{1}{C} \int_{-\infty}^{t} i_C(\tau)\, d\tau $$</p>
+    <p>and the Laplace transform turns these into</p>
+    <p>$$ V_R(s) = R\, I_R(s), \qquad V_L(s) = sL\, I_L(s), \qquad V_C(s) = \frac{1}{sC}\, I_C(s) $$</p>
+    <p>so the elements become $R$, $sL$ and $1/(sC)$. From $r(t) = h(t) * e(t)$,</p>
+    <p>$$ R(s) = H(s) \cdot E(s), \qquad\text{so}\qquad H(s) = \frac{R(s)}{E(s)} $$</p>
+    <p>With the $s$-domain element models, KCL and KVL turn $H(s)$ in an amplifier into an ordinary rational function, and further</p>
+    <p>$$ H(s) = \frac{K \prod\limits_{j=1}^{m} (s - z_j)}{\prod\limits_{i=1}^{n} (s - p_i)} $$</p>
+    <p>Take the driving source to be $e(t) = E_m \sin \omega_0 t$, so that</p>
+    <p>$$ E(s) = \frac{E_m \omega_0}{s^2 + \omega_0^2} $$</p>
+    <p>$$ R(s) = \frac{E_m \omega_0}{s^2 + \omega_0^2}\, H(s) = \frac{K_{-j\omega_0}}{s + j\omega_0} + \frac{K_{j\omega_0}}{s - j\omega_0} + \frac{K_1}{s - p_1} + \cdots + \frac{K_n}{s - p_n} $$</p>
+    <p>where</p>
+    <p>$$ \begin{aligned} K_{-j\omega_0} &= (s + j\omega_0) R(s)\big|_{s = -j\omega_0} = \frac{E_m \omega_0 H(-j\omega_0)}{-2 j \omega_0} \\ K_{j\omega_0} &= (s - j\omega_0) R(s)\big|_{s = j\omega_0} = \frac{E_m \omega_0 H(j\omega_0)}{2 j \omega_0} \end{aligned} $$</p>
+    <p>so that</p>
+    <p>$$ r(t) = \mathcal{L}^{-1}\big[R(s)\big] = E_m H_0 \sin(\omega_0 t + \varphi_0) + K_1 e^{p_1 t} + \cdots + K_n e^{p_n t} $$</p>
+    <p>Because the element values are all positive, $p_1 \ldots p_n$ all have negative real parts, so as $t \rightarrow \infty$</p>
+    <p>$$ r(t) = E_m H_0 \sin(\omega_0 t + \varphi_0) $$</p>
+    <p>In the sinusoidal steady state, then, $H(s)$ is the same thing as $H(j\omega_0)$. And since a general input can be written</p>
+    <p>$$ e(t) = \frac{1}{2\pi} \int \mathcal{F}\big[e(t)\big]\, e^{j\omega t}\, d\omega $$</p>
+    <p>the frequency response of the system is</p>
+    <p>$$ H(s)\big|_{s = j\omega} = \big| H(j\omega) \big|\, e^{\,j \varphi(\omega)} $$</p>
+    <p>From</p>
+    <p>$$ H(j\omega) = \frac{K \prod\limits_{j=1}^{m} (j\omega - z_j)}{\prod\limits_{i=1}^{n} (j\omega - p_i)}, \qquad \text{with every } p_i \text{ in the left half-plane,} $$</p>
+    <p>follows</p>
+    <p>$$ H(j\omega) \approx K\, \frac{N_1 \cdots N_m}{M_1 \cdots M_n}\; e^{\,j\left[(\psi_1 + \cdots + \psi_m) - (\theta_1 + \cdots + \theta_n)\right]} $$</p>
+    <p>If the amplifier contains only capacitors &mdash; those of the hybrid-$\pi$ model, the coupling capacitors and the bypass capacitors &mdash; then the $p_i$ lie on the negative real axis, and</p>
+    <p>$$ H(j\omega) \sim \frac{\prod\limits_{m} \sqrt{\omega^2 + z_j^2}}{\prod\limits_{n} \sqrt{\omega^2 + p_i^2}}\; e^{\,j\left[\sum \arctan\frac{\omega}{z_j} - \sum \arctan\frac{\omega}{p_i}\right]} $$</p>
+    <p style="font-size:0.9rem; color:var(--text-light);">The notebook writes $\sum$ for the two products in the last expression. They are products: the magnitude of a product of factors is the product of their magnitudes, while the phases, which the notebook also marks $\sum$, do add.</p>
+    <p>The amplitude- and phase-frequency curves can then be drawn. To spread the range out they are drawn as Bode plots against a decade scale, as $20 \lg |H(j\omega)|$ and $\varphi(\omega)$.</p>
+
+    <p><strong>2. The frequency response of a BJT's current gain.</strong></p>
+    <p>The hybrid-$\pi$ model, at low, mid and high frequency:</p>
+    <div class="figure"><img src="images/comm_page_9_diag_1.png" class="diagram" alt="Hybrid-pi model with r_bb' at the base, node b', r_b'e in parallel with C_b'e to the emitter, C_b'c from b' to the collector, a controlled current source and r_ce across the output, with V_be at the input, V_ce at the output and i_c leaving the collector" /><div class="caption">The model used for the whole frequency range; $i_c$ is taken with the output a.c. short-circuited.</div></div>
+    <p>$$ \begin{aligned} \beta_0 &: \text{the low-frequency current gain (common emitter)} \\ \dot{\beta} &: \text{the current gain with the common-emitter output a.c. short-circuited} \\ \alpha &: \text{the low-frequency current gain (common base)} \\ \dot{\alpha} &: \text{the current gain in the common-base connection} \\ f_\beta &: \text{the frequency at which } |\beta| \text{ has fallen to } \tfrac{1}{\sqrt{2}}\beta_0 \\ f_T &: \text{the frequency at which } |\beta| = 1 \text{, the transistor's characteristic frequency} \end{aligned} $$</p>
+    <p>$$ f_\alpha = (\beta_0 + 1)\, f_\beta $$</p>
+    <p>From</p>
+    <p>$$ \dot{\beta} = \left.\frac{\dot{I}_c}{\dot{I}_b}\right|_{V_{ce} = 0} = \frac{(g_m - j\omega C_{b'c})\, r_{b'e}}{1 + j\omega r_{b'e}(C_{b'e} + C_{b'c})} \approx \frac{\beta_0}{1 + j\omega r_{b'e}(C_{b'e} + C_{b'c})} $$</p>
+    <p>comes</p>
+    <p>$$ f_\beta = \frac{1}{2\pi r_{b'e}(C_{b'e} + C_{b'c})} $$</p>
+    <p>and setting $|\beta| = 1$,</p>
+    <p>$$ f_T \approx \beta_0 f_\beta = \frac{g_m}{2\pi (C_{b'e} + C_{b'c})} $$</p>
+    <p>$$ f_\alpha = (\beta_0 + 1) f_\beta = \frac{\beta_0 + 1}{2\pi r_{b'e}(C_{b'e} + C_{b'c})}, \qquad f_\alpha > f_T > f_\beta $$</p>
+    <p><strong>Range of validity:</strong> small signals, and $f < \tfrac{1}{3} f_T$.</p>
   </div>
   <hr />
 
