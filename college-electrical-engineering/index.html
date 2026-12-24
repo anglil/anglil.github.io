@@ -5455,37 +5455,34 @@
     
   <div class="page" id="comm-page-49">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 49</div>
-  <p>2) Upconversion: After modulation, the carrier frequency increases.
-b. Variable capacitor part connected.</p>
-  <p>$$\begin{cases}
-\text{Amplitude modulation: } w_c + k_F u_F(t) \rightarrow w_c + w_0 + k_F u_F(t) \\
-\text{Frequency modulation: } w_c + k_F u_F(t) \rightarrow Nw_c + Nk_F u_F(t)
-\end{cases}$$</p>
-  <p>3) Direct frequency modulation circuit.</p>
-  <p>$$\text{Given } u_F(t) = V_{am} \cos \omega t, \text{ then}$$
-$$C_j = \frac{C_0}{\left[1 + \left(\frac{V_B + V_{am} \cos \omega t}{\phi}\right)^2\right]^2}$$
-$$= \frac{C_0}{\left[1 + \left(\frac{V_{am} \cos \omega t}{V_B + \phi}\right)^2\right]^2}$$
-$$= \frac{C_0}{\left(1 + m_c \cos \omega t\right)^2}$$
-$$C_0': \text{DC bias voltage } V_B \text{ under the capacitor}$$
-$$m_c = \frac{V_{am}}{V_B + \phi} &lt; 1: \text{Capacitive modulation}$$</p>
-  <p>a. Variable capacitor fully connected.</p>
-  <p>$$\begin{aligned}
-f &= \frac{1}{2\pi \sqrt{LC_j}} = \frac{1}{2\pi \sqrt{L \cdot C_0'/(1 + m_c \cos \omega t)^2}} \\
-&= f_c (1 + \frac{1}{2} m_c \cos \omega t + \frac{1}{2!} \frac{1}{2} (\frac{1}{2} - 1) (m_c \cos \omega t)^2 + \cdots) \\
-&= f_c \left(1 + \frac{1}{2} m_c \cos \omega t + \frac{1}{2!} \frac{1}{2} (\frac{1}{2} - 1) (m_c \cos \omega t)^2 + \cdots\right)
-\end{aligned}$$</p>
-  <p>$$\text{Advantages:}$$
-$$\text{Frequency stability improved } C_0' C_{20} / C_1^2 \text{ times.}$$
-$$\text{But due to the variable capacitor part connected, the high-frequency voltage added to the variable capacitor is only a part of the output voltage, further improving the carrier frequency stability.}$$
-$$\text{Disadvantages:}$$
-$$\text{Frequency deviation } C_0' C_{20} / C_1^2 \text{ times.}$$
-$$\text{Modulation efficiency drops } C_0' C_{20} / C_1^2 \text{ times.}$$
-$$\text{The variable capacitor part is partially short-circuited. The resistance drops, Q drops.}$$</p>
+    <p><em>Written in red across the top of the page, on how to take such a circuit apart: the d.c. path &rarr; the d.c. voltage; the modulating-signal path &rarr; the modulating signal; the high-frequency path &rarr; the frequency-modulated signal.</em></p>
 
-  <div class="figure"><img src="images/comm_page_49_diag_1.png" class="diagram" alt="Page 49 Fallback Diagram" /></div>
+    <p><strong>2) Converting upwards:</strong> once modulated, the wave is carried up in frequency.</p>
+    <p>$$ \left\{ \begin{aligned} \text{by heterodyning:} \;\; & \omega_c + K_F U_{\Omega}(t) \rightarrow \omega_c + \omega_{LO} + K_F U_{\Omega}(t) \\ \text{by multiplying:} \;\; & \omega_c + K_F U_{\Omega}(t) \rightarrow N \omega_c + N K_F U_{\Omega}(t) \end{aligned} \right. $$</p>
 
+    <p><strong>3) Circuits that modulate the frequency directly.</strong></p>
+    <div class="figure"><img src="images/comm_page_49_diag_1.png" class="diagram" alt="Junction capacitance of a varactor against the reverse voltage, falling as the reverse bias grows" /><div class="caption">The junction capacitance $C_j$ against the voltage across the varactor.</div></div>
+    <p>Let $U_{\Omega}(t) = V_{\Omega m} \cos \Omega t$. Then</p>
+    <p>$$ \begin{aligned} C_j &= \frac{C_0}{\left[ 1 + \dfrac{V_B + V_{\Omega m} \cos \Omega t}{\phi} \right]^{\gamma}} \\[4pt] &= \frac{C_0}{\left( 1 + \dfrac{V_B}{\phi} \right)^{\gamma} \left[ 1 + \dfrac{V_{\Omega m} \cos \Omega t}{V_B + \phi} \right]^{\gamma}} \\[4pt] &= \frac{C_0'}{\big( 1 + m_c \cos \Omega t \big)^{\gamma}} \end{aligned} $$</p>
+    <p>$C_0'$ is the capacitance at the d.c. bias $V_B$, and</p>
+    <p>$$ m_c = \frac{V_{\Omega m}}{V_B + \phi} < 1 \qquad \text{the depth of the capacitance modulation.} $$</p>
 
-  <div class="figure"><img src="images/comm_page_49_diag_2.png" class="diagram" alt="Page 49 Fallback Diagram" /></div>
+    <p><strong>a. The varactor tapped fully in.</strong></p>
+    <div class="figure"><img src="images/comm_page_49_diag_2.png" class="diagram" alt="A varactor straight across the tank inductance with the control voltage applied, and beside it a worked example of an oscillator built that way" /><div class="caption">The varactor straight across the tank, and beside it an example of an oscillator built that way.</div></div>
+    <p>$$ \begin{aligned} f &= \frac{1}{2\pi \sqrt{L C_j}} = \frac{1}{2\pi \sqrt{L \cdot C_0' \big/ \big( 1 + m_c \cos \Omega t \big)^{\gamma}}} \\[4pt] &= f_c \big( 1 + m_c \cos \Omega t \big)^{\gamma/2} \\[4pt] &= f_c \left( 1 + \frac{\gamma}{2} m_c \cos \Omega t + \frac{1}{2!}\, \frac{\gamma}{2} \left( \frac{\gamma}{2} - 1 \right) \big( m_c \cos \Omega t \big)^{2} + \cdots \right) \end{aligned} $$</p>
+    <p><strong>In its favour:</strong> the frequency deviation is large and the modulation sensitivity is high, with $\Delta f_m = m_c f_c$ and $S_F = \dfrac{m_c f_c}{V_{\Omega m}}$.</p>
+    <p style="font-size:0.9rem; color:var(--text-light);">The expansion on the line above gives $\Delta f_m = \frac{\gamma}{2} m_c f_c$; the notebook drops the factor $\gamma/2$ in both of these, which is right only for $\gamma = 2$.</p>
+    <p><strong>Against it:</strong> the whole high-frequency voltage of the tank stands across the varactor, which may turn part of it on; its resistance then falls and the $Q$ with it.</p>
+
+    <p><strong>b. The varactor tapped partly in.</strong></p>
+    <div class="figure"><img src="images/comm_page_49_diag_3.png" class="diagram" alt="A tank of inductance and C_1 with the varactor connected through a series capacitor C_2, so that only part of the tank voltage reaches it" /><div class="caption">$C_2$ in series with the varactor, so that only part of the tank voltage reaches it.</div></div>
+    <p>$$ \text{from} \quad C_j = \frac{C_0'}{\big( 1 + m_c \cos \Omega t \big)^{\gamma}} $$</p>
+    <p>$$ \text{put} \quad C_{\Sigma 0} = C_1 + \frac{C_2 C_0'}{C_2 + C_0'}, \qquad C_{\Sigma} = C_1 + \frac{C_2 C_j}{C_2 + C_j} $$</p>
+    <p>$$ \text{so that} \quad f_c = \frac{1}{2\pi \sqrt{L C_{\Sigma 0}}} $$</p>
+    <p>$$ f = \frac{1}{2\pi \sqrt{L C_{\Sigma}}} = \frac{1}{2\pi \sqrt{L C_{\Sigma 0} \cdot \dfrac{C_{\Sigma}}{C_{\Sigma 0}}}} \approx f_c \left( 1 + \frac{\gamma}{2}\, \frac{C_2'}{C_0'} \cdot \frac{C_2'}{C_{\Sigma 0}}\, m_c \cos \Omega t + \cdots \right) $$</p>
+    <p>where $C_2' = \dfrac{C_2 C_0'}{C_2 + C_0'}$ is what $C_2$ and the varactor make together.</p>
+    <p><strong>In its favour:</strong> the centre frequency is $\dfrac{C_0' C_{\Sigma 0}}{C_2'^{\,2}}$ times steadier; and because the varactor is only partly tapped in, the high-frequency voltage reaching it is a fraction of what the tank swings, which steadies the carrier frequency further.</p>
+    <p><strong>Against it:</strong> the frequency deviation falls by $\dfrac{C_0' C_{\Sigma 0}}{C_2'^{\,2}}$, and the modulation sensitivity falls by the same factor.</p>
 
   </div>
   <hr />
