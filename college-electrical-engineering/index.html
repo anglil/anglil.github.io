@@ -5490,23 +5490,79 @@
     
   <div class="page" id="comm-page-50">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 50</div>
-  <p>C. Double Capacitor Back-to-Back Connection</p>
-  <p>$$C_{20} = \frac{C_2C_3}{C_2+C_3} + \frac{0.5C_0'C_6}{0.5C_0'+C_6}$$</p>
-  <p>$$f_c = \frac{1}{2\pi\sqrt{LC_{20}}}$$</p>
-<div class="figure"><img src="images/comm_page_50_diag_1.png" class="diagram" alt="Page 50 Diagram 1" /></div>
-  <p>Advantages: High-frequency oscillation signals, each capacitor bears half the voltage, direct current and frequency modulation signals. Capacitors connected in parallel, power and load status are the same.</p>
-  <p>Summary: Direct Frequency Modulation Transmitter</p>
-  <p>1. Varactor Diode Direct Frequency Modulation Circuit Simple, High Frequency
-2. Large Frequency Deviation</p>
-  <p>1. Insufficient Frequency Stability. Varactor diode in the circuit will conduct under oscillation voltage, causing the Q value of the circuit to decrease.
-2. Using a crystal oscillator: small frequency deviation.
-3. Using AFC: large frequency deviation.
-4. Using PLL: large frequency deviation, center frequency stable.</p>
-  <p>4. Indirect Frequency Modulation Circuit. First integrate then phase shift.
-a. Variable Phase Shift Method. (m_p &lt; π/6)</p>
-  <p>$$V_0(t) = V_{cm} \cos(\omega t + K_p \int u(t) dt)$$</p>
+    <p><strong>c. Two varactors back to back.</strong></p>
+    <p>$$ C_{\Sigma 0} = \frac{C_2 C_3}{C_2 + C_3} + \frac{0.5\, C_0' C_5}{0.5\, C_0' + C_5}, \qquad f_c = \frac{1}{2\pi \sqrt{L C_{\Sigma 0}}} $$</p>
+    <div class="figure"><img src="images/comm_page_50_diag_1.png" class="diagram" alt="Tank circuit with two varactors connected back to back between coupling capacitors" /><div class="caption">The two varactors back to back, between their coupling capacitors.</div></div>
+    <p><strong>In its favour:</strong> as far as the high-frequency oscillation goes, each varactor takes only half the voltage; as far as the d.c. and the modulating signal go, the two are in parallel, so their operating points, and the way each is modulated, are the same.</p>
 
-  <div class="figure"><img src="images/comm_page_50_diag_2.png" class="diagram" alt="Page 50 Fallback Diagram" /></div>
+    <p><strong>In summary: the transmitter that modulates the frequency directly.</strong></p>
+    <p><strong>&#9312;</strong> A varactor modulating the frequency directly makes a simple circuit, and one that works at a high frequency.</p>
+    <p><strong>&#9313;</strong> The frequency deviation is large.</p>
+    <p><strong>&#9312;</strong> The frequency is not steady enough: under the tank's own oscillating voltage the varactor can turn on, and the tank's $Q$ falls with it.</p>
+    <p>$$ \left\{ \begin{aligned} \text{with a crystal oscillator:} \;\; & \text{a small deviation} \\ \text{with automatic frequency control:} \;\; & \text{a large deviation} \\ \text{with a phase-locked loop:} \;\; & \text{a large deviation, and a steady centre frequency} \end{aligned} \right. $$</p>
+    <p>The first of these is marked with a star in the notebook, with an arrow across the page to &#9316; below: that is where the deviation is widened again.</p>
+
+    <p><strong>4) Circuits that modulate the frequency indirectly</strong> &mdash; integrate first, then modulate the phase.</p>
+    <p><strong>a. The variable phase shift</strong> $\left( m_P < \dfrac{\pi}{6} \right)$.</p>
+    <p>$$ V_0(t) = V_{cm} \cos \big( \omega_c t + K_P U_{\Omega}(t) \big) $$</p>
+    <div class="figure">
+    <svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="A tuned circuit driven by a carrier current source, with a varactor and coupling capacitor across it, biased through a choke from a d.c. source in series with the modulating signal"
+         style="max-width:100%; height:auto; color:inherit;">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M100 70 H330"/><path d="M100 255 H580"/>
+        <circle cx="100" cy="162" r="22"/><path d="M82 162 H118"/>
+        <path d="M100 70 V140 M100 184 V255"/>
+        <path d="M215 70 V118"/>
+        <path d="M215 118 a11 11 0 0 1 0 22 a11 11 0 0 1 0 22 a11 11 0 0 1 0 22"/>
+        <path d="M215 184 V255"/>
+        <path d="M320 70 V104"/>
+        <path d="M306 104 H334 L320 130 Z"/><path d="M304 132 H336"/>
+        <path d="M320 132 V164"/>
+        <path d="M302 184 H338 M302 198 H338"/>
+        <path d="M320 164 V184 M320 198 V255"/>
+        <circle cx="320" cy="168" r="3.4" fill="currentColor"/>
+        <path d="M320 168 H408"/>
+        <path d="M408 168 a11 11 0 0 1 22 0 a11 11 0 0 1 22 0 a11 11 0 0 1 22 0"/>
+        <path d="M474 168 H580 V190"/>
+        <path d="M566 190 H594 M573 198 H587 M566 206 H594 M573 214 H587"/>
+        <path d="M580 214 V222"/>
+        <circle cx="580" cy="239" r="17"/>
+        <path d="M571 239 q4.5 -6 9 0 q4.5 6 9 0" stroke-width="1.4"/>
+      </g>
+      <g fill="currentColor" font-size="15" font-family="Georgia, 'Times New Roman', serif">
+        <text x="44" y="156"><tspan font-style="italic">i</tspan><tspan font-size="10" dy="4">c</tspan></text>
+        <text x="6" y="300"><tspan font-style="italic">i</tspan><tspan font-size="10" dy="4">c</tspan><tspan font-size="15" dy="-4"> = </tspan><tspan font-style="italic">I</tspan><tspan font-size="10" dy="4">cm</tspan><tspan font-size="15" dy="-4"> cos </tspan><tspan font-style="italic">&#969;</tspan><tspan font-size="10" dy="4">c</tspan><tspan font-size="15" dy="-4" font-style="italic">t</tspan><tspan>, the carrier</tspan></text>
+        <text x="228" y="166" font-style="italic">L</text>
+        <text x="268" y="122"><tspan font-style="italic">C</tspan><tspan font-size="10" dy="4">j</tspan></text>
+        <text x="266" y="198"><tspan font-style="italic">C</tspan><tspan font-size="10" dy="4">c</tspan></text>
+        <text x="418" y="152"><tspan font-style="italic">L</tspan><tspan font-size="10" dy="4">c</tspan></text>
+        <text x="602" y="206"><tspan font-style="italic">V</tspan><tspan font-size="10" dy="4">B</tspan></text>
+        <text x="604" y="245"><tspan font-style="italic">U</tspan><tspan font-size="10" dy="4">&#937;</tspan><tspan font-size="15" dy="-4">, the modulating signal</tspan></text>
+        <text x="350" y="84">+</text>
+        <text x="350" y="250">&#8722;</text>
+        <text x="350" y="46"><tspan font-style="italic">e</tspan><tspan>, the modulated wave</tspan></text>
+      </g>
+    </svg>
+    <div class="caption">The carrier is driven into the tank as a current; the varactor swings the tank's resonance, and the voltage across it comes out phase-modulated.</div></div>
+    <p>The voltage at the output is</p>
+    <p>$$ I_{cm} \big| Z_0(j\omega_c) \big| \cos \big( \omega_c t + \varphi_{Z_0}(\omega_c) \big) $$</p>
+    <p>in which</p>
+    <p>$$ \begin{aligned} \varphi_{Z_0}(\omega_c) &= -\arctan Q \left( \frac{f_c}{f_0} - \frac{f_0}{f_c} \right) \\ &\approx -Q\, \frac{(f_c - f_0)(f_c + f_0)}{f_0 f_c} \\ &\approx 2Q\, \frac{f_0 - f_c}{f_c} \end{aligned} $$</p>
+    <p>and since $f_0 \approx f_c \left( 1 + \dfrac{\gamma}{2} m_c \cos \Omega t \right)$,</p>
+    <p>$$ \varphi_{Z}(\omega_c) \approx Q \gamma m_c \cos \Omega t = m_P \cos \Omega t, \qquad m_P = Q \gamma \frac{V_{\Omega m}}{V_B + \phi} $$</p>
+    <p>while $\big| Z_0(j\omega_c) \big|$ is held steady by a limiter or by automatic gain control. To make $m_P$ larger, several tanks may be put in cascade.</p>
+
+    <p><strong>b. The variable delay</strong> (a large $m_P$).</p>
+    <p>$$ V_0(t) = V_{cm} \cos \Big( \omega_c \big( t - k\, U_{\Omega}(t) \big) \Big) = V_{cm} \cos \big( \omega_c t - k \omega_c U_{\Omega}(t) \big) $$</p>
+
+    <p><strong>c. Adding vectors</strong> $\left( m_P < \dfrac{\pi}{6} \right)$ &mdash; Armstrong's method, that is, modulating by a small amount.</p>
+    <p>$$ \begin{aligned} V_0(t) &= \cos \big( \omega_c t + m_P \cos \Omega t \big) \\ &\approx \cos \omega_c t - m_P \cos \Omega t \, \sin \omega_c t \end{aligned} $$</p>
+    <div class="figure"><img src="images/comm_page_50_diag_2.png" class="diagram" alt="Armstrong modulator: the modulating signal is scaled by K_P, multiplied by the carrier shifted by minus ninety degrees, and subtracted from the carrier itself" /><div class="caption">The modulating signal, scaled by $K_P$, is multiplied by the carrier turned through $-\pi/2$, and that product is taken away from the carrier itself.</div></div>
+
+    <p><strong>5) The problem of the deviation.</strong></p>
+    <p>$$ \left\{ \begin{aligned} \Delta \omega^{\,\text{direct FM}} &= \sigma_1 \omega_c V_{\Omega m} && \rightarrow \;\; \omega_c \uparrow \;\Rightarrow\; \text{deviation} \uparrow \\ \Delta \omega^{\,\text{indirect FM}} &= P_1 V_{\Omega m} && \rightarrow \;\; \text{multiply the frequency} \;\Rightarrow\; \text{deviation} \uparrow \end{aligned} \right. $$</p>
+    <p>One may multiply the frequency and change it in turn, so that the carrier frequency and the deviation grow by different factors.</p>
 
   </div>
   <hr />
