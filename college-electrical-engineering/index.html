@@ -4282,54 +4282,53 @@
     
   <div class="page" id="comm-page-27">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 27</div>
-  <p>(3) Each capacitor引起的f1. Calculate one at another short circuit.</p>
-  <p>3.8.9 CB effect.
-(1) Calculate f1: Including Rbb'; current source division; gm Vbe equivalent resistance Ygm; two-terminal zero system.
-f1 = (√Vf1² + Vf2²)⁻¹.</p>
-  <p>3.8.10 Differential frequency.
-f1: Half circuit analysis: CE → f1 = [2x[(R1 + R2) // R3]]. Av1 = (βRc) / (R1 + R2).</p>
-  <p>3.9.1 Two-stage direct coupling amplifier circuit DC.
-Voltage source division method; load resistance.
-Summary: As long as the base resistance is biased, use voltage source division method to solve the static problem.</p>
-  <p>3.9.2 CC-CE dynamic performance. (Mid-term)
-First stage CC: Ri1 = (Rs + Rbe) * [(β + 1) * R11 // R12]
-Ro1 = R11 // R12 // Rbe.
-Av1 = (β + 1) * R11 / (Rs + Rbe + (β + 1) * R11).</p>
-  <p>Second stage CE: Ri2 = Rbe + (β + 1) * R2.
-Ro2 = R2.
-Av2 = β * R2 / Rbe.</p>
-  <p>3.9.3 Current source bias differential amplifier - CE two-stage amplifier dynamic performance. (Mid-term)
-Second stage CE: Ri2 = Rbe + (β + 1) * R10.
-Ro2 = R10.
-Av2 = β * R10 / Rbe.</p>
-  <p>(2) Common mode: Calculate the current source output resistance:
-Re = Rbe * (1 + β * R2) / (Rbe + R1 + R2 // R3).
-Calculate the common mode gain:
-Ac1 = β * R3 // [(Rbe + β + 1) * R1] / (R1 + Rbe + (β + 1) * (R3 + 2 * Re)).
-Common mode rejection ratio:
-KCMR = Av1 * Av2 / (Ac1 * Av2) = Av1 / Ac1 = 48.
-Summary: Differential mode gain and single-ended input and differential input
-The input method is irrelevant;
-Only single-ended output has common mode gain, differential output is 0;
-Single-ended output common mode gain is 1/2, differential output is 1.</p>
-  <p>3.9.4 Base resistance biasing of CE-CB.
-(1) Static operating point: Solve the cubic equation (can also use voltage source division method)
-(2) Dynamic performance:
-First stage CE: Ri1 = Rbe + (β + 1) * R1
-Ro1 = ∞.
-Av1 = -β * R1 / R1.
-Second stage CB: Ri2 = Rbe + (β + 1) * R2.
-Ro2 = R2.
-Av2 = -β * R2 / Rbe.</p>
-  <p>(3) Dynamic range: Not to be saturated or截止.
-3.9.5 CC-CB (voltage source/biasing) - CC-CC.</p>
-  <p>(1) Static operating point.
-Solve the cubic equation using the voltage source division method and then solve the other operating points.
-(2) Dynamic performance.
-Av1 = β * R1 / R1.
-R1 = R1 + Rbe + (β + 1) * (R1 + R2).
-Av2 = β * R2 / Rbe.
-R2 = R2 + Rbe + (β + 1) * (R2 + R1).</p>
+    <p><strong>(3) The $f_L$ each capacitor causes.</strong> When working one out, short the other first.</p>
+
+    <p><strong>3.8.9 The frequency response of the common-base stage.</strong></p>
+    <p>For $f_H$: keep $r_{bb'}$ in, use the current-source splitting method, and treat the controlled source $g_m V_{be}$ as an equivalent resistance $1/g_m$. The result is a two-pole system with no zeros, so</p>
+    <p>$$ f_H = \left( \sqrt{\frac{1}{f_{p1}^2} + \frac{1}{f_{p2}^2}} \right)^{-1} $$</p>
+
+    <p><strong>3.8.10 The frequency response of the differential amplifier.</strong></p>
+    <p>For $f_H$, analyse the half-circuit, which is a common-emitter stage:</p>
+    <p>$$ f_H = \frac{1}{2\pi \Big[ \big( R_B + r_{bb'} \big) \parallel r_{b'e} \Big] \Big[ C_{b'e} + \big( 1 + g_m R_C \big) C_{b'c} \Big]}, \qquad A_{vm} = \frac{\beta R_C}{R_B + r_{be}} $$</p>
+
+    <p><strong>3.9.1 The d.c. side of a two-stage direct-coupled amplifier.</strong></p>
+    <p>The voltage-source splitting method, then Th&eacute;venin. In short: wherever the base is biased through a resistor, use the voltage-source splitting method to find the quiescent point.</p>
+
+    <p><strong>3.9.2 The mid-band dynamic behaviour of a CC&ndash;CE pair.</strong></p>
+    <p><strong>First stage, common collector:</strong></p>
+    <p>$$ R_{i1} = (R_S + r_{be}) + \Big[ (\beta+1) R_{E1} \parallel R_{i2} \Big], \qquad R_{o1} = R_{E1} \parallel \frac{R_S + r_{be}}{\beta + 1} $$</p>
+    <p>$$ A_{v1} = \frac{(\beta+1) R_{E1}}{R_S + r_{be} + (\beta+1) R_{E1}} $$</p>
+    <p><strong>Second stage, common emitter:</strong></p>
+    <p>$$ R_{i2} = r_{be} + (\beta+1) R_{E2}, \qquad R_{o2} = R_C, \qquad A_{v2} = \frac{\beta\,(R_C \parallel R_L)}{r_{be} + (\beta+1) R_{E2}} $$</p>
+
+    <p><strong>3.9.3 A current-source-biased differential amplifier followed by a common-emitter stage.</strong></p>
+    <p><strong>First stage &mdash; the pair driven single-ended, differential mode:</strong></p>
+    <p>$$ R_{i1} = 2 R_1 + 2 r_{be} + 2(\beta+1) R_3, \qquad R_{o1} = R_3, \qquad A_{v1} \approx -\frac{\beta\,(R_3 \parallel R_L)}{R_1 + r_{be}} $$</p>
+    <p><strong>Second stage, common emitter:</strong></p>
+    <p>$$ R_{i2} = r_{be3} + (\beta+1) R_{10}, \qquad R_{o2} = R_{11}, \qquad A_{v2} = -\frac{\beta R_{11}}{R_{i2}} $$</p>
+    <p><strong>Common mode.</strong> First find the output resistance of the current source:</p>
+    <p>$$ R_E = r_{ce10} \left( 1 + \frac{\beta R_7}{r_{be10} + R_7 + R_8 \parallel R_9} \right) $$</p>
+    <p>then the common-mode gain:</p>
+    <p>$$ A_{c1} = \frac{\beta \Big[ R_3 \parallel \big( r_{be3} + (\beta+1) R_{10} \big) \Big]}{R_1 + r_{be1} + (\beta+1)\big( R_3 + 2 R_E \big)} $$</p>
+    <p>and the rejection ratio:</p>
+    <p>$$ K_{CMR} = \frac{A_{v1} A_{v2}}{A_{c1} A_{v2}} = \frac{A_{v1}}{A_{c1}} = 6748 $$</p>
+    <p><strong>In summary.</strong> The gain of a differential amplifier does not depend on whether it is driven single-ended or double-ended. A common-mode gain exists only when the output is taken single-ended; taken double-ended it is zero. And with a single-ended output the differential gain has to be halved, while with a double-ended output it does not.</p>
+
+    <p><strong>3.9.4 A CE&ndash;CB pair with base-resistor bias.</strong></p>
+    <p><strong>(1) Quiescent point:</strong> write out the equations (the voltage-source splitting method also works).</p>
+    <p><strong>(2) Dynamic behaviour.</strong></p>
+    <p><strong>First stage, common emitter:</strong></p>
+    <p>$$ R_{i1} = r_{be3} + (\beta+1) R_6, \qquad R_{o1} = \infty, \qquad A_{v1} = -\frac{\beta R_{i2}}{R_{i1}} $$</p>
+    <p><strong>Second stage, common base:</strong></p>
+    <p>$$ R_{i2} = \frac{r_{be2}}{\beta + 1}, \qquad R_{o2} = R_5, \qquad A_{v2} = \frac{\beta R_5}{(\beta+1)\, r_{be2}} $$</p>
+    <p><strong>(3) Dynamic range:</strong> keep $T_2$ out of saturation and out of cut-off.</p>
+
+    <p><strong>3.9.5 CC&ndash;CB (with voltage-source or resistor bias) and CC&ndash;CC.</strong></p>
+    <p><strong>(1) Quiescent point.</strong> Apply the voltage-source splitting method to the common-base stage, then Th&eacute;venin; the values that come out of that stage then give the operating points of the other transistors.</p>
+    <p><strong>(2) Dynamic behaviour.</strong></p>
+    <p>$$ A_{v1} = \frac{(\beta+1)\,(R_1 \parallel R_{i2})}{r_{be1} + (\beta+1)(R_1 \parallel R_{i2})}, \qquad R_{i1} = R_S + r_{be1} + (\beta+1)\,(R_1 + R_{i2}) $$</p>
+    <p>$$ A_{v2} = \frac{\beta\,(R_2 \parallel R_{i3})}{r_{be2}} $$</p>
   </div>
   <hr />
 
