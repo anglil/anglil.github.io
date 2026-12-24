@@ -988,95 +988,112 @@
   
   <div class="page" id="page-26">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 26</div>
-  <p>3. Comparator.</p>
-  <p>$$u_{1}^{+}$$
-$$u_{n1}$$
-$$u_{n1} \geq u$$
-$$u_{1}^{+}$$
-$$u_{n2}$$
-$$u_{n2} \leq u$$</p>
-<div class="figure"><img src="images/page_26_diag_1.png" class="diagram" alt="Page 26 Diagram 1" /></div>
-  <p>$$u_{1}^{+}$$
-$$u_{n1}$$
-$$u_{n1} \geq u$$
-$$u_{1}^{+}$$
-$$u_{n2}$$
-$$u_{n2} \leq u$$</p>
-<div class="figure"><img src="images/page_26_diag_2.png" class="diagram" alt="Page 26 Diagram 2" /></div>
-  <p>4. Voltage Regulation.</p>
-  <p>$$-U_{Z}$$
-$$-I_{Z_{\text{min}}}$$
-$$+U_{Z}$$
-$$-I_{Z_{\text{max}}}$$</p>
-  <p>Do not allow reverse current in a certain range ($I_{Z_{\text{min}}} &lt; |I| &lt; I_{Z_{\text{max}}}$), the terminal voltage will always be at $U = -U_{Z}$.</p>
-  <p>5. Utilize non-linear resistance to produce new frequency components. Requires complex mathematical calculations.</p>
-  <p>6. Use MOSFET to form an amplifier and gate circuit.</p>
-  <p>2. Simplify MOSFET circuit model:
-$$i_{DS} = \frac{1}{2}U_{DS}^{2}$$</p>
-  <p>$$G_{n}$$ (N-channel enhancement type)
-$$S$$
-$$U_{T}, K$$</p>
-  <p>$$U_{DS}$$</p>
-  <p>When $U_{GS} &lt; U_{T}$, $i_{DS} = 0$, it is disconnected.
-When $U_{GS} > U_{T}$, it is conducting. At this point, $U_{DS} &lt; U_{GS} - U_{T}$, D-S is a resistor. $R$ is constant.
-When $U_{DS} > U_{GS} - U_{T}$, D-S is a voltage-controlled current source:
-$$i_{DS} = \frac{1}{2}K(U_{GS} - U_{T})^{2}$$</p>
-  <p>$$R = \frac{U_{DS}}{i_{DS}} = \frac{U_{GS} - U_{T}}{\frac{1}{2}K(U_{GS} - U_{T})^{2}} = \frac{2}{K} \cdot \frac{1}{U_{GS} - U_{T}} = \frac{2}{K} \cdot \frac{1}{U_{DS}}$$</p>
+  <p><strong>&#9314; Clamping.</strong></p>
+  <div class="figure"><img src="images/page_26_diag_1.png" class="diagram" alt="Clamping circuit: a source u feeding a diode whose anode is at the source, the output taken at the cathode" /><div class="caption">With the anode at the source, the diode conducts whenever the node is driven below $u$, so that $u_{n1} \ge u$.</div></div>
+  <div class="figure"><img src="images/page_26_diag_2.png" class="diagram" alt="Clamping circuit: a source u feeding a diode whose cathode is at the source, the output taken at the anode" /><div class="caption">With the cathode at the source, the diode conducts whenever the node is driven above $u$, so that $u_{n2} \le u$.</div></div>
+  <div class="figure"><img src="images/page_26_diag_3.png" class="diagram" alt="Diode AND gate: two inputs through diodes to a common node pulled up to the supply through R" /><div class="caption">The AND gate: both inputs reach the common node through diodes, and $R$ pulls that node up to $U_s$, so the output follows whichever input is the lower.</div></div>
+  <div class="figure"><img src="images/page_26_diag_4.png" class="diagram" alt="Diode OR gate: two inputs through diodes to a common node pulled down to the common terminal through R" /><div class="caption">The OR gate: $R$ now pulls the common node down to the common terminal, so the output follows whichever input is the higher.</div></div>
+  <p><strong>&#9315; Voltage regulation.</strong></p>
+  <div class="figure"><img src="images/page_26_diag_5.png" class="diagram" alt="Zener diode characteristic: forward conduction on the right, reverse breakdown at minus U_z with the currents I_zmin and I_zmax marked" /><div class="caption">Characteristic of the Zener diode. The steeply rising branch on the right is forward conduction; on the left the device breaks down at $-U_z$, and the breakdown branch is nearly vertical between $-I_{z\,\min}$ and $-I_{z\,\max}$.</div></div>
+  <div class="figure"><img src="images/page_26_diag_6.png" class="diagram" alt="Circuit symbol of the Zener diode with the reference directions of u and i marked" /><div class="caption">Reference directions at the port.</div></div>
+  <p>So long as the reverse current through the device stays inside a certain range,</p>
+  <p>$$ I_{z\,\min} &lt; |i| &lt; I_{z\,\max} $$</p>
+  <p>the port voltage is held throughout at</p>
+  <p>$$ u = -U_z $$</p>
+  <p><strong>&#9316; Using a non-linear resistance to generate new frequency components.</strong> This needs no comment: it is a matter of straightforward mathematical computation.</p>
+  <p><strong>6. Building amplifiers and logic gates with MOSFETs.</strong></p>
+  <p><strong>&#9312; The simplified MOSFET circuit model.</strong></p>
+  <div class="figure"><img src="images/page_26_diag_7.png" class="diagram" alt="Circuit symbol of the N-channel enhancement MOSFET with gate, drain and source" /><div class="caption">The N-channel enhancement-mode MOSFET. Its parameters are $U_T$ and $K$.</div></div>
+  <div class="figure"><img src="images/page_26_diag_8.png" class="diagram" alt="Drain current against drain-source voltage, with the operating point and the parabola of saturation currents marked" /><div class="caption">The drain current against $u_{DS}$. The dashed parabola $i_{DS0} = \frac{K}{2}u_{DS0}^2$ is the locus of the points at which the device passes from the resistive region into saturation; $(u_{DS0},\, i_{DS0})$ is one such point.</div></div>
+  <p>When $u_{GS} &lt; U_T$, $\ i_{DS} = 0$: the device is cut off.</p>
+  <p>When $u_{GS} > U_T$ the device conducts, and then:</p>
+  <p>for $u_{DS} &lt; u_{GS} - U_T$, D&ndash;S behaves as a resistance $R$, still to be determined;</p>
+  <p>for $u_{DS} > u_{GS} - U_T$, D&ndash;S behaves as a voltage-controlled current source,</p>
+  <p>$$ i_{DS} = \frac{K}{2}\,(u_{GS} - U_T)^2 $$</p>
+  <p>Hence the resistance is</p>
+  <p>$$ R = \frac{u_{DS0}}{i_{DS0}} = \frac{u_{GS} - U_T}{\dfrac{K}{2}(u_{GS} - U_T)^2} = \frac{2}{K}\cdot\frac{1}{u_{GS} - U_T} = \frac{2}{K}\cdot\frac{1}{u_{DS0}} $$</p>
+  <p>$$ \therefore\quad i_{DS0} = \frac{K}{2}\,u_{DS0}^{\,2} $$</p>
   </div>
   <hr />
 
   
   <div class="page" id="page-27">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 27</div>
-  <p>1. <strong>Amplifier</strong></p>
-  <p>When Ugs is a small signal, according to the "one assumption, one verification" segmented linearity method, solve the operating point. When Ugs contains a small signal, ΔUgs is the output, ΔUgs is the input, then the amplification factor is:</p>
-  <p>$$\frac{\Delta Ugs}{\Delta Ugs} = \frac{\Delta Ugs}{\Delta Ugs} \cdot \frac{\Delta Ugs}{\Delta Ugs} = \frac{\Delta Ugs}{\Delta Ugs} \cdot \frac{\Delta Ugs}{\Delta Ugs} = k \cdot \frac{Ugs - Ugs}{Ugs - Ugs} \cdot R_L$$</p>
-  <p>Where R_L is the equivalent resistance seen from the DS terminal.</p>
-  <p>When Ugs = U + ΔU, the combination of the above two is called a common-source amplifier circuit.</p>
-  <p>2. <strong>Gate Circuit</strong></p>
-  <p>According to the truth table (n+1 columns, 2^n+1 rows, n being the number of logical variables),</p>
-  <p>↓</p>
-  <p>Find all combinations of inputs that make the output true.</p>
-  <p>↓</p>
-  <p>Combine these combinations using logical operations to form a new unified logical expression.</p>
-  <p>↓</p>
-  <p>Simplify the logical expression.</p>
-  <p>↓</p>
-  <p>Use logical basic units to implement the expression:</p>
-  <p>Inverter: A → Y: U_i → U_o Y = A</p>
-  <p>Buffer: A → Y: A → Y: Y = A. Prevent signal attenuation during transmission.</p>
-  <p>NAND Gate: A → Y: Y = A̅B̅; NOR Gate: A → Y: Y = A̅ + B̅</p>
-<div class="figure"><img src="images/page_27_diag_1.png" class="diagram" alt="Page 27 Diagram 1" /></div>
+  <p><strong>&#9312; The amplifier.</strong></p>
+  <p>When $u_{GS}$ is not a small signal, solve for the operating point by the piecewise-linear method &mdash; &ldquo;assume, then verify&rdquo;.</p>
+  <p>When $u_{GS}$ carries a small signal on top of that, $\Delta u_{DS}$ is the output and $\Delta u_{GS}$ the input, and the amplification is</p>
+  <p>$$ \frac{\Delta u_{DS}}{\Delta u_{GS}} = \frac{\Delta u_{DS}}{\Delta i_{DS}}\cdot\frac{\Delta i_{DS}}{\Delta u_{GS}} = \frac{\Delta u_{DS}}{\Delta i_{DS}}\cdot\frac{d\left[\dfrac{K}{2}(u_{GS} - U_T)^2\right]}{d u_{GS}} $$</p>
+  <p>$$ = K\,(u_{GS} - U_T)\,\frac{\Delta u_{DS}}{\Delta i_{DS}} = K\,(u_{GS} - U_T)\,R_L $$</p>
+  <p>where $R_L$ is the equivalent resistance seen looking in at the D&ndash;S terminals.</p>
+  <p>When $u_{GS} = U + \Delta u$, the behaviour is the composition of the two cases above; this is the <em>common-source amplifier circuit</em>.</p>
+  <p><strong>&#9313; Logic gates.</strong></p>
+  <p>From the requirement, write the truth table &mdash; $n+1$ columns and $2^n + 1$ rows, $n$ being the number of logic variables.</p>
+  <p>&darr;</p>
+  <p>Find every combination of inputs that makes the output logically true.</p>
+  <p>&darr;</p>
+  <p>Join those combinations with the OR operation into a single unified logic expression.</p>
+  <p>&darr;</p>
+  <p>Simplify the logic expression.</p>
+  <p>&darr;</p>
+  <p>Realise the expression with the basic logic units.</p>
+  <p><strong>Inverter.</strong></p>
+  <div class="figure"><img src="images/page_27_diag_1.png" class="diagram" alt="Inverter: logic symbol beside its MOSFET realisation, a transistor with a load resistance to the supply" /><div class="caption">The inverter and its MOSFET realisation: one transistor with the load resistance $R_L$ to the supply.</div></div>
+  <p>$$ Y = \overline{A} $$</p>
+  <p><strong>Buffer.</strong></p>
+  <div class="figure"><img src="images/page_27_diag_2.png" class="diagram" alt="Buffer: logic symbol beside its MOSFET realisation, two inverter stages in cascade" /><div class="caption">The buffer, realised as two inverter stages in cascade.</div></div>
+  <p>$$ Y = A $$</p>
+  <p>Its purpose is to stop the signal from being attenuated as it is passed along.</p>
+  <p><strong>NAND gate.</strong></p>
+  <div class="figure"><img src="images/page_27_diag_3.png" class="diagram" alt="NAND gate: logic symbol beside its MOSFET realisation, two transistors in series" /><div class="caption">The NAND gate: the two transistors are in series, so the output is pulled down only when both inputs are high.</div></div>
+  <p>$$ Y = \overline{AB} $$</p>
+  <p><strong>NOR gate.</strong></p>
+  <div class="figure"><img src="images/page_27_diag_4.png" class="diagram" alt="NOR gate: logic symbol beside its MOSFET realisation, two transistors in parallel" /><div class="caption">The NOR gate: the two transistors are in parallel, so the output is pulled down when either input is high.</div></div>
+  <p>$$ Y = \overline{A + B} $$</p>
   </div>
   <hr />
 
   
   <div class="page" id="page-28">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 28</div>
-  <p><strong>Six. Dynamic Circuit Time Domain Analysis</strong></p>
-  <p>1. Dynamic Components (Energy Storage Components) (Linear Non-Time-Varying)</p>
-  <p>| Component | Capacitor | Inductor |
-|-----------|-----------|----------|
-| Charge Equation | q = Cu, i = dq/dt | Ψ = Li, u = dΨ/dt |
-| Memory and Continuity | u = 1/C ∫ dt + 1/L ∫ dt | i = 1/L ∫ dt + 1/C ∫ dt |
-| Relation | u + i = 0 | u - i = 0 |
-| Energy | w = ∫ pdt = ∫ u dt | w = ∫ pdt = ∫ u dt |
-| Actual (DC/AC) | u = C ∫ dt | u = L ∫ dt |
-| Series | 1/C = Σ 1/Ci | L = Σ Li |
-| Parallel | C = Σ Ci | 1/L = Σ 1/Li |
-| Switching | u(0+) = u(0-) + 1/C ∫ dt | i(0+) = i(0-) + 1/L ∫ dt |
-| High Frequency Effects | Capacitive Reactance, MOSFET Gate Capacitance (e.g., Cgs) | Inductive Reactance |
-| High Voltage Effects | Breakdown (Needs Rated Voltage) | Magnetic Force Exceeds Mechanical Strength, Core Overheats (Needs Rated Current) |</p>
-  <p><strong>Description</strong></p>
-  <p>The system of linear constant coefficient ordinary differential equations (ODEs) is:</p>
-  <p>$$
-\begin{cases}
-\frac{d^2q}{dt^2} + R\frac{dq}{dt} + \frac{1}{C}q = 0 \\
-\frac{d^2i}{dt^2} + R\frac{di}{dt} + \frac{1}{L}i = 0
-\end{cases}
-$$</p>
-
-  <div class="figure"><img src="images/page_28_diag_1.png" class="diagram" alt="Page 28 Fallback Diagram" /></div>
+  <h3>Time-Domain Analysis of Dynamic Circuits</h3>
+  <p><strong>1. The dynamic elements</strong> (the energy-storing elements). They are not instantaneous elements: what they do now depends on their past.</p>
+  <table>
+  <thead><tr><th></th><th>Capacitor</th><th>Inductor</th></tr></thead>
+  <tbody>
+  <tr><td><strong>Constraint equations</strong></td>
+  <td>$q = C u, \qquad i = \dfrac{dq}{dt}$</td>
+  <td>$\psi = L i, \qquad u = \dfrac{d\psi}{dt}$</td></tr>
+  <tr><td><strong>&ldquo;Memory&rdquo; and<br />&ldquo;continuity&rdquo;</strong></td>
+  <td>$u = \dfrac{1}{C}\displaystyle\int_{-\infty}^{t_0} i\,dt + \dfrac{1}{C}\int_{t_0}^{t} i\,dt = u(t_0) + \dfrac{1}{C}\int_{t_0}^{t} i\,dt$</td>
+  <td>$i = \dfrac{1}{L}\displaystyle\int_{-\infty}^{t_0} u\,dt + \dfrac{1}{L}\int_{t_0}^{t} u\,dt = i(t_0) + \dfrac{1}{L}\int_{t_0}^{t} u\,dt$</td></tr>
+  <tr><td><strong>Associated directions</strong></td>
+  <td><img src="images/page_28_diag_1.png" class="diagram" alt="Capacitor symbol with the current entering the positive terminal and the charges plus q and minus q marked" /></td>
+  <td><img src="images/page_28_diag_2.png" class="diagram" alt="Inductor symbol with the current entering the positive terminal" /></td></tr>
+  <tr><td><strong>Stored energy</strong></td>
+  <td>$w = \displaystyle\int_{-\infty}^{t} p\,dt = \int_{-\infty}^{t} u i\,dt = C\!\!\int_{u(-\infty)}^{u(t)}\!\! u\,du = \tfrac{1}{2}C u^2(t) - \tfrac{1}{2}C u^2(-\infty)$</td>
+  <td>$w = \displaystyle\int_{-\infty}^{t} p\,dt = \int_{-\infty}^{t} u i\,dt = L\!\!\int_{i(-\infty)}^{i(t)}\!\! i\,di = \tfrac{1}{2}L i^2(t) - \tfrac{1}{2}L i^2(-\infty)$</td></tr>
+  <tr><td><strong>The practical element</strong><br />(d.c. / low frequency)</td>
+  <td><img src="images/page_28_diag_3.png" class="diagram" alt="Practical capacitor: C in parallel with a leakage resistance R" /></td>
+  <td><img src="images/page_28_diag_4.png" class="diagram" alt="Practical inductor: L in series with the winding resistance R" /></td></tr>
+  <tr><td><strong>In series</strong></td>
+  <td>$\dfrac{1}{C} = \displaystyle\sum_{i=1}^{n} \dfrac{1}{C_i}$</td>
+  <td>$L = \sum L_i$</td></tr>
+  <tr><td><strong>In parallel</strong></td>
+  <td>$C = \sum C_i$</td>
+  <td>$\dfrac{1}{L} = \sum \dfrac{1}{L_i}$</td></tr>
+  <tr><td><strong>At switching</strong></td>
+  <td>$u_C(0^+) = u_C(0^-) + \dfrac{1}{C}\displaystyle\int_{0^-}^{0^+} i_C\,dt$<br />$q(0^+) = q(0^-) + \displaystyle\int_{0^-}^{0^+} i_C\,dt$</td>
+  <td>$i_L(0^+) = i_L(0^-) + \dfrac{1}{L}\displaystyle\int_{0^-}^{0^+} u_L\,dt$<br />$\psi(0^+) = \psi(0^-) + \displaystyle\int_{0^-}^{0^+} u_L\,dt$</td></tr>
+  <tr><td><strong>What shows up at<br />high frequency</strong></td>
+  <td>the distributed capacitance of a transmission line; the parasitic capacitance between the electrodes of a MOSFET, such as $C_{GS}$</td>
+  <td>parasitic inductance, and the like</td></tr>
+  <tr><td><strong>What shows up at<br />high voltage or<br />heavy current</strong></td>
+  <td>breakdown &mdash; a rated voltage has to be given</td>
+  <td>electromagnetic forces large enough to deform the element mechanically, and overheating that burns the winding out &mdash; a rated current has to be given</td></tr>
+  <tr><td><strong>Description</strong></td>
+  <td colspan="2" style="text-align:center;">a linear ordinary differential equation (or system of them) with constant coefficients</td></tr>
+  </tbody>
+  </table>
 
   </div>
   <hr />
