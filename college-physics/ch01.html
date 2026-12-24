@@ -186,7 +186,7 @@
 
   <p>Differential relations:</p>
   $$ dE = \sum n_i d\varepsilon_i + \sum \varepsilon_i dn_i = dW + dQ $$
-  $$ dW = \sum_k Y_k dy_k = \sum_k n_i \frac{\partial \varepsilon_i}{\partial y_k} dy_k = \frac{N}{z} \left(\sum_i n_i \frac{\partial \varepsilon_i}{\partial y_k}\right) dy_k $$
+  $$ dW = \sum_k Y_k dy_k = \sum_i n_i \sum_k \frac{\partial \varepsilon_i}{\partial y_k} dy_k = \sum_k \left(\sum_i n_i \frac{\partial \varepsilon_i}{\partial y_k}\right) dy_k $$
   $$ Y_k = \sum n_i \frac{\partial \varepsilon_i}{\partial y_k} = -\frac{N}{\beta} \frac{\partial \ln z}{\partial y_k} \quad \text{e.g., } P = \frac{N}{\beta} \frac{\partial \ln z}{\partial V} $$
   $$ dQ = dE - \sum Y_k dy_k = \frac{N}{\beta} d\left(\ln z - \beta \frac{\partial \ln z}{\partial \beta}\right) = T dS $$
   $$ S = Nk\left(\ln z - \beta \frac{\partial \ln z}{\partial \beta}\right) + S' \quad \text{where } \beta = \frac{1}{kT} $$
@@ -198,7 +198,7 @@
   $$ F = E - TS = -NkT \ln \frac{ez}{N} $$
   $$ \mu = \left(\frac{\partial F}{\partial N}\right)_{T,V} = -kT \ln \frac{z}{N} = -kT\alpha \implies \alpha = -\frac{\mu}{kT} $$
 
-  <p><strong>In Boltzmann distribution,</strong> $z = z(\beta, V)$:</p>
+  <p><strong>In Boltzmann distribution,</strong> $z = z\left(\beta, \frac{V}{N}\right)$:</p>
   $$ \ln W_{Bol} \approx N\left(\ln z - \beta \frac{\partial \ln z}{\partial \beta}\right) $$
   $$ S = k \ln W_{Bol}\{n_i\} = Nk\left(\ln z - \beta \frac{\partial \ln z}{\partial \beta}\right) $$
   $$ S' = 0 $$
@@ -250,7 +250,7 @@
     <li><strong>2D:</strong>
       $$ z^\nu = \sum_{n=0}^\infty e^{-\beta(n+1)h\nu} \cdot (n+1) = \frac{e^{\beta h\nu}}{(e^{\beta h\nu}-1)^2} $$
       $$ E^\nu = -N \frac{\partial}{\partial \beta} \ln z^\nu = N\left[\frac{2h\nu}{1 - e^{-\beta h\nu}} - h\nu\right] $$
-      $$ C_V^\nu = \left(\frac{\partial E^\nu}{\partial T}\right)_V = 2Nk \left(\frac{\Theta^\nu}{T}\right)^2 \frac{e^{\frac{\Theta^\nu}{T}}}{(1 - e^{-\frac{\Theta^\nu}{T}})^2} $$
+      $$ C_V^\nu = \left(\frac{\partial E^\nu}{\partial T}\right)_V = 2Nk \left(\frac{\Theta^\nu}{T}\right)^2 \frac{e^{-\frac{\Theta^\nu}{T}}}{(1 - e^{-\frac{\Theta^\nu}{T}})^2} $$
       $$ \begin{cases} T \ll \Theta^\nu: C_V^\nu \approx 2Nk \left(\frac{\Theta^\nu}{T}\right)^2 e^{-\frac{\Theta^\nu}{T}} \\ T \gg \Theta^\nu: C_V^\nu \approx 2Nk \end{cases} \quad P = 0 $$
     </li>
   </ul>
@@ -301,7 +301,7 @@
     <li><strong>3D:</strong>
       $$ \Phi = -\sum g_i \ln(1 - e^{-\alpha - \beta\varepsilon_i}) \approx -g_0 \ln(1 - e^{-\alpha}) - CV \int_0^\infty \sqrt{\varepsilon} \ln(1 - e^{-\alpha-\beta\varepsilon}) d\varepsilon $$
       $$ N = -\frac{\partial \Phi}{\partial \alpha} = CV \int_0^\infty \frac{\sqrt{\varepsilon} d\varepsilon}{e^{\alpha+\beta\varepsilon} - 1} $$
-      <p>When $T \le T_c$, $\alpha = \mu = 0$, this leads to <strong>Bose-Einstein Condensation (BEC)</strong>.</p>
+      <p>When $T \le T_c$, $\alpha = \mu = 0$: a <strong>phase transition</strong> (Bose-Einstein condensation, BEC).</p>
       $$ N = CV(kT_c)^{\frac{3}{2}} \frac{\sqrt{\pi}}{2} \zeta\left(\frac{3}{2}\right), \quad T_c = \frac{h^2}{2\pi mk} \left(\frac{N}{2.612 V g}\right)^{2/3} $$
       $$ N_{\varepsilon \neq 0}(T) = N \left(\frac{T}{T_c}\right)^{3/2} $$
       $$ N_{\varepsilon=0}(T) = N \left[1 - \left(\frac{T}{T_c}\right)^{3/2}\right] $$
@@ -358,14 +358,14 @@
       $$ \begin{cases} T \ll \Theta^D: C_V \sim T^3 \\ T \gg \Theta^D: C_V \approx 3Nk \end{cases} \quad P = \frac{E}{3V} $$
     </li>
     <li><strong>2D:</strong>
-      $$ g(\varepsilon) d\varepsilon = \frac{d\Omega_l + d\Omega_t}{h^2} = \frac{2\pi A}{h^2} \left(\frac{1}{v_l^2} + \frac{1}{v_t^2}\right) \varepsilon d\varepsilon $$
-      <p>From $\int_0^{\nu_D} g(\nu) d\nu = 3N$ we get $\nu_D = \left[\frac{3N}{\pi A(\frac{1}{v_l^2} + \frac{1}{v_t^2})}\right]^{1/2}$ and $B = \frac{6N}{\nu_D^2}$.</p>
+      $$ g(\varepsilon) d\varepsilon = \frac{d\Omega_l + d\Omega_t}{h^2} = \frac{2\pi A}{h^2} \left(\frac{1}{v_l^2} + \frac{2}{v_t^2}\right) \varepsilon d\varepsilon $$
+      <p>From $\int_0^{\nu_D} g(\nu) d\nu = \int_0^{\nu_D} B\nu \, d\nu = 3N$ we get $\nu_D = \left[\frac{3N}{\pi A(\frac{1}{v_l^2} + \frac{2}{v_t^2})}\right]^{1/2}$ and $B = \frac{6N}{\nu_D^2}$.</p>
       $$ E = \frac{6N}{(h\nu_D)^2} \int_0^{h\nu_D} \frac{\varepsilon^2}{e^{\beta\varepsilon} - 1} d\varepsilon $$
       $$ \begin{cases} T \ll \Theta^D: C_V \sim T^2 \\ T \gg \Theta^D: C_V \approx 3Nk \end{cases} \quad P = \frac{E}{2A} $$
     </li>
     <li><strong>1D:</strong>
-      $$ g(\varepsilon) d\varepsilon = \frac{d\Omega_l + d\Omega_t}{h} = \frac{2L}{h} \left(\frac{1}{v_l} + \frac{1}{v_t}\right) d\varepsilon $$
-      <p>From $\int_0^{\nu_D} g(\nu) d\nu = 3N$ we get $\nu_D = \frac{3N}{2L(\frac{1}{v_l} + \frac{1}{v_t})}$ and $B = \frac{3N}{\nu_D}$.</p>
+      $$ g(\varepsilon) d\varepsilon = \frac{d\Omega_l + d\Omega_t}{h} = \frac{2L}{h} \left(\frac{1}{v_l} + \frac{2}{v_t}\right) d\varepsilon $$
+      <p>From $\int_0^{\nu_D} g(\nu) d\nu = \int_0^{\nu_D} B \, d\nu = 3N$ we get $\nu_D = \frac{3N}{2L(\frac{1}{v_l} + \frac{2}{v_t})}$ and $B = \frac{3N}{\nu_D}$.</p>
       $$ E = \frac{3N}{h\nu_D} \int_0^{h\nu_D} \frac{\varepsilon}{e^{\beta\varepsilon} - 1} d\varepsilon $$
       $$ \begin{cases} T \ll \Theta^D: C_V \sim T \\ T \gg \Theta^D: C_V \approx 3Nk \end{cases} \quad P = \frac{E}{L} $$
     </li>
@@ -374,23 +374,35 @@
   <p><strong>Note: Sommerfeld Expansion</strong></p>
   <p>Calculate the integral of $f(\varepsilon) \varphi(\varepsilon)$ under $0 < T \ll T_F$:</p>
   $$ I = \int_0^\infty \varphi(\varepsilon) f(\varepsilon) d\varepsilon = \int_0^\mu \varphi(\varepsilon) d\varepsilon + \frac{\pi^2}{6} (kT)^2 \varphi'(\mu) + \dots $$
-  <p>Proof: using integration by parts $I = -[g(\varepsilon) f(\varepsilon)]_0^\infty - \int_0^\infty g(\varepsilon) \frac{df}{d\varepsilon} d\varepsilon$. Since $f$ is non-zero only near $\varepsilon = \mu$, expand $g(\varepsilon)$ near $\mu$ and substitute. Let $x = \frac{\varepsilon - \mu}{kT}$. Since $T \ll \frac{\mu}{k}$, the lower bound approaches $-\infty$, and since $\frac{\partial f}{\partial x}$ is an even function, we integrate over the whole axis to get the expansion formula.</p>
+
+  <p><strong>Proof:</strong> let $g(\varepsilon)$ be an antiderivative of $\varphi(\varepsilon)$, so $\frac{dg}{d\varepsilon} = \varphi(\varepsilon)$. Integrating by parts:</p>
+  $$ I = \int_0^\infty \varphi(\varepsilon) f(\varepsilon) d\varepsilon = \int_0^\infty f(\varepsilon) \frac{dg(\varepsilon)}{d\varepsilon} d\varepsilon = -g(0) - \int_0^\infty g(\varepsilon) \frac{df}{d\varepsilon} d\varepsilon $$
+  <p>$\frac{df}{d\varepsilon} \neq 0$ only near $\varepsilon = \mu$, so expand $g(\varepsilon)$ about $\varepsilon = \mu$:</p>
+  $$ g(\varepsilon) = g(\mu) + g'(\mu)(\varepsilon - \mu) + \frac{1}{2} g''(\mu)(\varepsilon - \mu)^2 + \dots $$
+  <p>Substituting into $I$:</p>
+  $$ I = -g(0) - g(\mu) \int_0^\infty \frac{df}{d\varepsilon} d\varepsilon - g'(\mu) \int_0^\infty (\varepsilon - \mu) \frac{df}{d\varepsilon} d\varepsilon - \frac{1}{2} g''(\mu) \int_0^\infty (\varepsilon - \mu)^2 \frac{df}{d\varepsilon} d\varepsilon - \dots $$
+  <p>Let $\xi = \frac{\varepsilon - \mu}{kT}$:</p>
+  $$ I \approx g(\mu) - g(0) - g'(\mu) kT \int_{-\frac{\mu}{kT}}^\infty \xi \frac{\partial f}{\partial \xi} d\xi - \frac{1}{2} g''(\mu) k^2 T^2 \int_{-\frac{\mu}{kT}}^\infty \xi^2 \frac{\partial f}{\partial \xi} d\xi - \dots $$
+  <p>Since $T \ll \frac{\mu}{k}$, the lower limit $-\frac{\mu}{kT} \to -\infty$; and since $\frac{\partial f}{\partial \xi}$ is an even function of $\xi$, the odd term integrates to zero. Hence:</p>
+  $$ I \approx g(\mu) - g(0) - \frac{1}{2} g''(\mu) k^2 T^2 \int_{-\infty}^\infty \xi^2 \frac{\partial f}{\partial \xi} d\xi $$
+  $$ = g(\mu) - g(0) - \frac{1}{2} g''(\mu) k^2 T^2 \int_{-\infty}^\infty (-1) \frac{\xi^2 e^{-\xi}}{(1 + e^{-\xi})^2} d\xi = \int_0^\mu \varphi(\varepsilon) d\varepsilon + \frac{\pi^2}{6} (kT)^2 \varphi'(\mu) + \dots $$
 
   <p><strong>4. Strongly Degenerate Fermi Gas: Fermi Distribution, Classical Limit</strong></p>
   <p><strong>① At $T = 0K$:</strong></p>
   $$ \frac{n_i}{g_i} = \frac{1}{e^{\frac{\varepsilon_i-\mu}{kT}} + 1} = \begin{cases} 1 & \varepsilon \le \mu_0 \\ 0 & \varepsilon > \mu_0 \end{cases}, \quad S_0 = 0 $$
+  <p>(below, $J$ is the spin degeneracy, $J = 2$ for spin-$\tfrac{1}{2}$ fermions)</p>
   <ul>
     <li><strong>3D:</strong>
-      $$ N_0 = \frac{2}{3} \cdot \frac{2\pi V \cdot 2(2m)^{3/2}}{h^3} \cdot \mu_0^{3/2} \implies \mu_0 = \frac{h^2}{2m} \left(\frac{3N_0}{8\pi V}\right)^{2/3} $$
+      $$ N_0 = \frac{2}{3} \cdot \frac{2\pi V J (2m)^{3/2}}{h^3} \cdot \mu_0^{3/2} \implies \mu_0 = \frac{h^2}{2m} \left(\frac{3N_0}{4\pi J V}\right)^{2/3} $$
       $$ E_0 = \int_0^{\mu_0} \varepsilon g(\varepsilon) d\varepsilon = \frac{3}{5} N_0 \mu_0 $$
       $$ P_0 = -\frac{\partial E_0}{\partial V} = \frac{2E_0}{3V} $$
     </li>
     <li><strong>2D:</strong>
-      $$ N_0 = \frac{2\pi A \cdot 2 m}{h^2} \mu_0 \implies \mu_0 = \frac{h^2}{2m} \frac{N_0}{2\pi A} $$
+      $$ N_0 = \frac{2\pi A J m}{h^2} \mu_0 \implies \mu_0 = \frac{h^2}{2m} \cdot \frac{N_0}{\pi J A} $$
       $$ E_0 = \int_0^{\mu_0} \varepsilon g(\varepsilon) d\varepsilon = \frac{1}{2} N_0 \mu_0, \quad P_0 = -\frac{\partial E_0}{\partial A} = \frac{E_0}{A} $$
     </li>
     <li><strong>1D:</strong>
-      $$ N_0 = 2 \cdot \frac{L \sqrt{2m}}{h} \cdot \mu_0^{1/2} \implies \mu_0 = \frac{h^2}{2m} \left(\frac{N_0}{2L}\right)^2 $$
+      $$ N_0 = 2 \cdot \frac{L J \sqrt{2m}}{h} \cdot \mu_0^{1/2} \implies \mu_0 = \frac{h^2}{2m} \left(\frac{N_0}{2JL}\right)^2 $$
       $$ E_0 = \int_0^{\mu_0} \varepsilon g(\varepsilon) d\varepsilon = \frac{1}{3} N_0 \mu_0, \quad P_0 = -\frac{\partial E_0}{\partial L} = \frac{2E_0}{L} $$
     </li>
   </ul>
@@ -412,25 +424,25 @@
   <p>At $T = 0K, S_0 = 0$:</p>
   <ul>
     <li><strong>3D:</strong>
-      $$ N_0 = \frac{8\pi V}{(hc)^3} \cdot \frac{1}{3} \mu_0^3 \implies \mu_0 = \frac{hc}{2} \left(\frac{3N_0}{\pi V}\right)^{1/3} $$
+      $$ N_0 = \frac{4\pi V J}{(hc)^3} \cdot \frac{1}{3} \mu_0^3 \implies \mu_0 = \sqrt[3]{\frac{3N_0}{4\pi J}} \cdot \frac{hc}{V^{1/3}} $$
       $$ E_0 = \frac{3}{4} N_0 \mu_0, \quad P_0 = \frac{E_0}{3V} $$
     </li>
     <li><strong>2D:</strong>
-      $$ N_0 = \frac{4\pi A}{(hc)^2} \cdot \frac{1}{2} \mu_0^2 \implies \mu_0 = \frac{hc}{2\pi} \left(\frac{N_0}{A}\right)^{1/2} $$
+      $$ N_0 = \frac{2\pi A J}{(hc)^2} \cdot \frac{1}{2} \mu_0^2 \implies \mu_0 = \sqrt{\frac{N_0}{\pi J}} \cdot \frac{hc}{A^{1/2}} $$
       $$ E_0 = \frac{2}{3} N_0 \mu_0, \quad P_0 = \frac{E_0}{2A} $$
     </li>
     <li><strong>1D:</strong>
-      $$ N_0 = \frac{4L}{hc} \cdot \mu_0 \implies \mu_0 = \frac{hc}{4} \frac{N_0}{L} $$
+      $$ N_0 = \frac{2LJ}{hc} \cdot \mu_0 \implies \mu_0 = \frac{N_0}{2J} \cdot \frac{hc}{L} $$
       $$ E_0 = \frac{1}{2} N_0 \mu_0, \quad P_0 = \frac{E_0}{L} $$
     </li>
   </ul>
   
-  <p>Energy scaling and pressure relations (from Schrödinger equation):</p>
-  <p>$$ E \sim p^L $$</p>
-  <p>For a 3D infinite potential well, solving the Schrödinger equation $\mathcal{H}\Psi = E\Psi$ gives boundary conditions containing $V^{-1/3}$. In general, for an $n$-dimensional infinite potential well:</p>
-  $$ \varepsilon_i \sim V^{-L/n}, \quad P = -\sum n_i \frac{\partial \varepsilon_i}{\partial V} $$
+  <p><strong>Note:</strong> for $E \sim p^L$ (Schrödinger), in a <strong>3D infinite potential well</strong>:</p>
+  $$ P = \frac{LE}{3V}, \quad \frac{C_P}{C_V} = \frac{3+L}{3} \quad (H = E + PV) $$
+  <p>And for an <strong>$n$-dimensional infinite potential well</strong>:</p>
   $$ P = \frac{LE}{nV}, \quad \frac{C_P}{C_V} = \frac{n+L}{n} $$
-  <p>(Assuming $H = E + PV$ holds).</p>
+  $$ \varepsilon_i \sim V^{-\frac{L}{n}}, \quad P = -\sum n_i \frac{\partial \varepsilon_i}{\partial V} $$
+  <p>(solving the Schrödinger equation $\mathcal{H}\Psi = E\Psi$ for the $n$-dimensional infinite potential well, the boundary conditions contain $V^{\frac{1}{n}}$)</p>
 
 </main>
 </body>
