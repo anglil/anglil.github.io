@@ -4574,27 +4574,25 @@
     
   <div class="page" id="comm-page-33">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 33</div>
-  <p>4.6.1 CD互补输出级</p>
-  <p>(1) 静态工作点(忽略R)
-key: 静态时Vo及其对称点电位为0
-$$I_{DQ3} = I_{DQ1} = \frac{k}{2} \frac{w}{L} (V_{GS1} - V_{th})^2$$
-$$V_{SS3} = V_{G3} = \sqrt{\frac{I_{DQ3}}{2} \frac{w}{L}}$$
-$$I_{DQ1} = I_{DQ2} = \frac{k}{2} \frac{w}{L} (V_{GS1} - V_{th})^2$$</p>
-  <p>(2) 动态范围.
-正向时
-$$V_{o} = iR_{L} = x(V_{GS1} - V_{th})^2 = x(V_{G1} - V_{th})^2$$
-若Vo大至使T6进入动态电阻区, 正向最大
-$$V_{DSS6} = V_{GS6} - V_{th}, V_{S6} = 10, V_{D6} = V_{G1}, V_{S1} = V_{o}$$</p>
-  <p>4.6.2 CS互补输出级</p>
-  <p>(1) 静态工作点
-key: Vo=0
-$$I_{DQ1} (乙级) \rightarrow V_{G1} \rightarrow V_{i} \rightarrow I_{o}$$
-$$I_{DQ2} (乙级) \rightarrow V_{G2} \rightarrow V_{o}$$</p>
-  <p>(2) 动态性能
-第一级CD, Av1≈1
-第二级CS, Av2 = -$$\frac{g_{m1}}{g_{ds1} + g_{ds2} + \frac{1}{R_{L}}}$$</p>
-<div class="figure"><img src="images/comm_page_33_diag_1.png" class="diagram" alt="Page 33 Diagram 1" /></div>
-<div class="figure"><img src="images/comm_page_33_diag_2.png" class="diagram" alt="Page 33 Diagram 2" /></div>
+    <p><strong>4.6.1 The common-drain complementary output stage.</strong></p>
+    <div class="figure"><img src="images/comm_page_33_diag_1.png" class="diagram" alt="CMOS common-drain output stage: T6 biased at V_G6 of 8 volts from the 10 volt rail, the bias chain T3 and T4 down the middle, the complementary followers T1 and T2 on the right feeding R_L, the input V_2 at the bottom left, supplies plus and minus 10 volts" /><div class="caption">$T_1$ and $T_2$ are the complementary source followers; $T_3$, $T_4$ and $T_6$ set their bias.</div></div>
+    <p><strong>(1) Quiescent point</strong> (with $\lambda$ neglected).</p>
+    <p>The key: at quiescence $V_o$, and the point symmetric to it, both sit at zero. Then</p>
+    <p>$$ I_{DQ6} = I_{DQ3} = \frac{K_p}{2}\,\frac{W}{L}\,(V_{GS1} - V_{th})^2 $$</p>
+    <p>$$ V_{GS3} = V_{G3} = \sqrt{\frac{I_{DQ3}}{\dfrac{K_p}{2}\,\dfrac{W_3}{L_3}}} + V_{th} = V_{GS1} $$</p>
+    <p>$$ I_{DQ1} = I_{DQ2} = \frac{K_p}{2}\,\frac{W_1}{L_1}\,(V_{GS1} - V_{th})^2 $$</p>
+    <p><strong>(2) Dynamic range.</strong> Going positive,</p>
+    <p>$$ V_o = i R_L = x\,(V_{GS1} - V_{th})^2 = x\,(V_{G6} - V_{th})^2 $$</p>
+    <p>If $V_o$ grows until $T_6$ enters its variable-resistance region, the positive swing is at its largest, and</p>
+    <p>$$ \left\{ \begin{aligned} V_o &= i R_L, \qquad i = \frac{K_p}{2}\,\frac{W_1}{L_1}\,(V_{GS1} - V_{th})^2 \\ V_{DS6} &= V_{GS6} - V_{th}, \qquad V_{S6} = 10, \qquad V_{D6} = V_{G1}, \qquad V_{S1} = V_o \end{aligned} \right. $$</p>
+
+    <p><strong>4.6.2 The common-source complementary output stage.</strong></p>
+    <div class="figure"><img src="images/comm_page_33_diag_2.png" class="diagram" alt="CMOS common-source output stage: the PMOS T1 from V_DD and the NMOS T2 below it, their joined drains giving V_o into R_L, with T3 and a current source on the left shifting the input V_i down to the gate voltage V_G2" /><div class="caption">$T_1$ and $T_2$ work in common source on their respective half-cycles; $T_3$ with the current source shifts the level.</div></div>
+    <p><strong>(1) Quiescent point.</strong> The key is $V_o = 0$. Then, with $I_{DQ1}$ known,</p>
+    <p>$$ I_{DQ1} \;\longrightarrow\; V_{G1} \;\longrightarrow\; V_i \;\longrightarrow\; I_o, \qquad I_{DQ1} \;\longrightarrow\; V_{G2} \;\longrightarrow\; I_o $$</p>
+    <p><strong>(2) Dynamic behaviour.</strong> The first stage is a common-drain stage with $A_{v1} \approx 1$; the second is a common-source stage with</p>
+    <p>$$ A_{v2} = -\frac{g_{m1}}{g_{ds1} + g_{ds2} + \dfrac{1}{R_L}} $$</p>
+    <p>When $T_1$ conducts, $T_2$ is cut off, so only $r_{ds2}$ acts as the output resistance; and the other way round when $T_2$ conducts.</p>
   </div>
   <hr />
 
