@@ -50,7 +50,8 @@ K = FINE // 4                  # 6 fine cells per 0.25 deg cell
 ROWS, COLS = 720, 1440
 
 BASE = "https://geodata.ucdavis.edu/climate/worldclim/2_1/base/"
-URLS = {"tavg": BASE + "wc2.1_2.5m_tavg.zip", "tmin": BASE + "wc2.1_2.5m_tmin.zip"}
+URLS = {"tavg": BASE + "wc2.1_2.5m_tavg.zip", "tmin": BASE + "wc2.1_2.5m_tmin.zip",
+        "prec": BASE + "wc2.1_2.5m_prec.zip"}
 # 30 arc-sec is 25x the cells of 2.5 arc-min. Only tmin is fetched at that
 # size: the warmest-quarter index is a seasonal phase that barely moves over
 # a few km, so it is taken from the 2.5 arc-min tavg and upsampled. That
@@ -61,7 +62,18 @@ BAND_ROWS = 2160               # rows of the 30s grid processed at a time
 PROBE_R = 5                    # 30s cells to search for land around a site
 
 THRESHOLDS = {"L1": 1.2, "L2": 15.0, "L3": 17.8, "WQN": 16.2,
-              "WQ0": 20.0, "WREL": 0.10}
+              "WQ0": 20.0, "WREL": 0.10,
+              # Cool-season leaf wetness. Bud rot needs the crown to stay wet
+              # at cool temperatures, so the gate is conjunctive: a cold
+              # quarter is survivable if it is dry, and a wet quarter if it is
+              # warm. Neither half works alone -- winter VPD alone would
+              # exclude Lima (0.68 kPa) and Funchal (0.77), and winter rain
+              # alone would exclude Medellin (277 mm) and Cali (188), all four
+              # real coconut sites. Together they remove Taipei, Keelung and
+              # Yilan and nothing else on the list. Not a fitted pair: every
+              # threshold in CQT 16.8-18.6 with CQP 100-175 gives the same
+              # verdict on all 89 sites, 286 combinations; these sit mid-range.
+              "CQT": 17.7, "CQP": 135.0}
 NO_CONSTRAINT = 99.0
 SIMPLIFY_TOL = 0.006           # deg; half a fine cell
 MIN_RING = 3                   # a triangle is the smallest real ring; v11 keeps these
@@ -113,13 +125,20 @@ def warmest_quarter():
 
     best = np.full((H, W), -(1 << 30), dtype=np.int32)
     start = np.zeros((H, W), dtype=np.int8)
+    worst = np.full((H, W), (1 << 30), dtype=np.int32)
+    cstart = np.zeros((H, W), dtype=np.int8)
     for i in range(12):
         s = (tavg[i].astype(np.int32) + tavg[(i+1) % 12] + tavg[(i+2) % 12])
         better = s > best
         best = np.where(better, s, best)
         start = np.where(better, np.int8(i), start)
-        del s, better
+        colder = s < worst
+        worst = np.where(colder, s, worst)
+        cstart = np.where(colder, np.int8(i), cstart)
+        del s, better, colder
     del tavg, best
+    cq_tavg = (worst/3.0/10.0).astype(np.float32)
+    del worst
     print("  warmest quarter chosen", flush=True)
 
     acc = np.zeros((H, W), dtype=np.int32)
@@ -133,7 +152,20 @@ def warmest_quarter():
     assert int(cnt[land].min()) == 3, int(cnt[land].min())
     wqn = np.where(land, acc//3, 0).astype(np.int16)
     del acc, cnt
-    return wqn, land, start
+
+    pacc = np.zeros((H, W), dtype=np.int32)
+    pcnt = np.zeros((H, W), dtype=np.int8)
+    for mo, a in fetch_months("prec"):
+        inq = (cstart == mo) | (cstart == (mo-1) % 12) | (cstart == (mo-2) % 12)
+        pacc += np.where(inq, np.maximum(a.astype(np.int32), 0), 0)
+        pcnt += inq
+        del a, inq
+        print(f"  prec {mo+1:02d} folded", flush=True)
+    cq_prec = (pacc/3.0/10.0).astype(np.float32)   # fetch_months scaled by 10
+    del pacc, pcnt, cstart
+    print(f"  coldest-quarter tavg {np.nanmin(cq_tavg[land]):.1f}..{np.nanmax(cq_tavg[land]):.1f} C, "
+          f"prec {np.nanmin(cq_prec[land]):.0f}..{np.nanmax(cq_prec[land]):.0f} mm/month", flush=True)
+    return wqn, land, start, cq_tavg, cq_prec
 
 
 def encode_plane(plane):
@@ -155,7 +187,7 @@ def encode_plane(plane):
     return bytes(out)
 
 
-def refine_wqn_30s(start_25, land_25, probes=None):
+def refine_wqn_30s(start_25, land_25, probes=None, gate_25=None):
     """Warmest-quarter night minimum on the 30 arc-sec grid, banded.
 
     Returns (viable_count, land_count) summed into 2.5 arc-min cells, so the
@@ -247,6 +279,8 @@ def refine_wqn_30s(start_25, land_25, probes=None):
             np.where(ln, wqn-THRESHOLDS["WQN"], NO_CONSTRAINT)])
         wqn_keep = wqn
         del era, floor
+        vb = (Sb >= 0) & ln
+
         # A coastal or island site's exact 30 arc-sec cell is often water --
         # Miami, Bermuda and Florianopolis all landed on one -- and WorldClim
         # has no night minimum there, so a bare point sample reads them as
@@ -273,7 +307,11 @@ def refine_wqn_30s(start_25, land_25, probes=None):
                              "S30": round(float(Sb[br, bc]), 2),
                              "land": True, "dist2": int(d2[k]),
                              "snapped_km": round(float(np.sqrt(d2[k]))*0.927, 1)}
-        vb = (Sb >= 0) & ln
+        if gate_25 is not None:
+            g = np.repeat(np.repeat(gate_25[r0//SUB30:(r0+nr)//SUB30], SUB30, 0),
+                          SUB30, 1)[:nr]
+            Sb = np.where(g, np.minimum(Sb, -0.5), Sb)
+            del g
         del Sb
         rows25 = nr//SUB30
         vcount[r0//SUB30:r0//SUB30+rows25] += \
@@ -301,9 +339,10 @@ def main():
         bio = load_scaled(os.path.join(SUNSHINE, "coconut_bio_025_v3.b64"), 3, 1.0)
         wqn = (bio[2]/10.0).astype(np.float32)
         land = bio[1] > 0.5
+        cq_tavg = cq_prec = None
         print(f"selftest: {H}x{W} grid, land {int(land.sum()):,}", flush=True)
     else:
-        wqn_t, land, start_25 = warmest_quarter()
+        wqn_t, land, start_25, cq_tavg, cq_prec = warmest_quarter()
         wqn = wqn_t.astype(np.float32)/10.0
         del wqn_t
 
@@ -321,6 +360,13 @@ def main():
         np.where(land, wqn - THRESHOLDS["WQN"], NO_CONSTRAINT),
     ]).astype(np.float32)
     del l1, l2, l3, floor
+    # cool-season leaf-wetness gate (conjunctive; see THRESHOLDS)
+    gate = None
+    if cq_tavg is not None:
+        gate = (cq_tavg < THRESHOLDS["CQT"]) & (cq_prec > THRESHOLDS["CQP"]) & land
+        print(f"  cool-wet gate removes {int(gate.sum()):,} land cells "
+              f"({gate.sum()/max(int(land.sum()), 1)*100:.2f}% of land)", flush=True)
+        S = np.where(gate, np.minimum(S, -0.5), S).astype(np.float32)
     viable = S >= 0
     print(f"  fine viable cells {int(viable.sum()):,}; "
           f"viable land {int((viable & land).sum()):,}", flush=True)
@@ -334,7 +380,7 @@ def main():
         # 16.2 floor, so the Aburra valley is only just unresolved here.
         from check_sites import COCONUT as _CO, NON_COCONUT as _NC
         probes = {n: (la, lo) for n, la, lo in list(_CO)+list(_NC)+SITES}
-        vcount, lcount, probe30 = refine_wqn_30s(start_25, land, probes)
+        vcount, lcount, probe30 = refine_wqn_30s(start_25, land, probes, gate)
         frac25 = np.where(lcount > 0, vcount/np.maximum(lcount, 1), 0.0)
         land = lcount > 0
         viable = frac25 >= 0.5
