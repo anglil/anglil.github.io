@@ -6615,29 +6615,57 @@
     
   <div class="page" id="ant-page-22">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 22</div>
-  <p>The note discusses the transmission line model and wave equations. It starts by defining the forward and backward waves as \( e^{-jkz} \) and \( e^{jkz} \) respectively. The phase condition is given as \( \Delta \phi = -2kz = 2k\pi \), leading to a wave number \( k = \frac{\pi}{z} \).</p>
-  <p>The note then delves into the wave equation for the electric field \( E \) and magnetic field \( H \):
-$$ \frac{\partial^2 E}{\partial z^2} + k^2 E = 0 $$
-$$ \frac{\partial^2 H}{\partial z^2} + k^2 H = 0 $$</p>
-  <p>The solution is expressed as:
-$$ E = E_T e^{jkz} + E_{T+} e^{-jkz} $$
-$$ H = H_T e^{jkz} + H_{T+} e^{-jkz} $$</p>
-  <p>The note introduces the concept of voltage \( V \) and current \( I \) as:
-$$ V = V_T e^{jkz} + V_{T+} e^{-jkz} $$
-$$ I = I_T e^{jkz} + I_{T+} e^{-jkz} $$</p>
-  <p>The impedance \( Z \) is defined as:
-$$ Z = \frac{V}{I} = \frac{V_T}{I_T} = \frac{V_{T+}}{I_{T+}} $$</p>
-  <p>The reflection coefficient \( \Gamma \) is given by:
-$$ \Gamma = \frac{V_{T+} - V_T}{V_{T+} + V_T} = \frac{I_T - I_{T+}}{I_T + I_{T+}} $$</p>
-  <p>The note also discusses the power ratio \( p \):
-$$ p = \frac{V_{max}}{V_{min}} = \frac{1 + \Gamma}{1 - \Gamma} $$</p>
-  <p>The minimum phase angle \( \phi \) is defined as:
-$$ \phi = \frac{\pi}{2kz} $$</p>
-  <p>The reflection coefficient \( \Gamma \) is related to the impedance \( Z \) and admittance \( Y \) as:
-$$ \Gamma = \frac{Z - Z_0}{Z + Z_0} = \frac{Y - Y_0}{Y + Y_0} $$</p>
-  <p>The note concludes with the reflection and transmission coefficients for the wave:
-$$ \Gamma = \frac{V_{T+} - V_T}{V_{T+} + V_T} = \frac{I_T - I_{T+}}{I_T + I_{T+}} $$
-$$ \Gamma = \frac{Z - Z_0}{Z + Z_0} = \frac{Y - Y_0}{Y + Y_0} $$</p>
+    <p><em>At the top of the page: the forward wave carries $e^{-jk_z z}$, the backward one $e^{\,jk_z z}$. A crossed-out line adds that the antinodes are where $\varphi_F - 2k_z z = 2k\pi$ and the nodes where $\varphi_F - 2k_z z = \pi + 2k\pi$.</em></p>
+
+    <p><strong>6. The waveguide described as a transmission line</strong> &mdash; the wave equation.</p>
+    <p>From 1, 2 and 3, the modes are orthogonal, and for each one separation of the variables gives</p>
+    <p>$$ \left\{ \begin{aligned} \frac{\partial^{2} \vec{E}_T}{\partial z^{2}} + k_z^{2} \vec{E}_T &= 0 \\ \frac{\partial^{2} \vec{H}_T}{\partial z^{2}} + k_z^{2} \vec{H}_T &= 0 \end{aligned} \right. \;\Longrightarrow\; \left\{ \begin{aligned} \vec{E}_{T\pm}(T, z) &= \vec{E}_{T\pm}(T)\, e^{\mp jk_z z}, && \vec{E}_T = \vec{E}_{T+} + \vec{E}_{T-} \\ \vec{H}_{T\pm}(T, z) &= \vec{H}_{T\pm}(T)\, e^{\mp jk_z z}, && \vec{H}_T = \vec{H}_{T+} + \vec{H}_{T-} \end{aligned} \right. $$</p>
+    <p>Writing</p>
+    <p>$$ \vec{E}_T \triangleq V \hat{e}(x,y), \quad \vec{H}_T \triangleq I \hat{h}(x,y), \qquad \vec{E}_{T\pm} \triangleq V_{\pm} \hat{e}(x,y), \quad \vec{H}_{T\pm} \triangleq I_{\pm} \hat{h}(x,y) $$</p>
+    <p>$$ V \triangleq \int \vec{E} \cdot d\vec{l}, \qquad I \triangleq \oint_c \vec{H} \cdot d\vec{l} $$</p>
+    <p>gives</p>
+    <p>$$ \left\{ \begin{aligned} \frac{\partial^{2} V}{\partial z^{2}} + k_z^{2} V &= 0 \\ \frac{\partial^{2} I}{\partial z^{2}} + k_z^{2} I &= 0 \end{aligned} \right. $$</p>
+    <p>whose solutions are</p>
+    <p>$$ \left\{ \begin{aligned} V &= V_{+} + V_{-} = V_{0+} e^{\,jk_z z} + V_{0-} e^{-jk_z z} && \text{(1)} \\ I &= I_{+} + I_{-} = I_{0+} e^{\,jk_z z} + I_{0-} e^{-jk_z z} && \text{(2)} \end{aligned} \right. $$</p>
+    <p>and it is easy to show that $\dfrac{V_{+}}{I_{+}} = -\dfrac{V_{-}}{I_{-}}$. So:</p>
+    <p><strong>(1)</strong> $$ Z_c \triangleq \frac{V_{+}}{I_{+}} = -\frac{V_{-}}{I_{-}}, \qquad Y_c = \frac{1}{Z_c} $$</p>
+    <p>for a coaxial line, say, $Z_c = 60 \sqrt{\dfrac{\mu_r}{\varepsilon_r}} \ln \dfrac{D}{d}$.</p>
+    <p><strong>(2)</strong> $$ \Gamma \triangleq \frac{V_{-}}{V_{+}} = -\frac{I_{-}}{I_{+}} = \frac{V_{0-} e^{-jk_z z}}{V_{0+} e^{\,jk_z z}} = \Gamma_F e^{-j 2 k_z z} = |\Gamma_F|\, e^{\,j(\varphi_F - 2k_z z)} \qquad \text{(3)} $$</p>
+    <p>Since</p>
+    <p>$$ \Gamma_F = \frac{Z_F - Z_c}{Z_F + Z_c} = \frac{R_F + jX_F - Z_c}{R_F + jX_F + Z_c}, \qquad |\Gamma| = \sqrt{\frac{(R_F - Z_c)^{2} + X_F^{2}}{(R_F + Z_c)^{2} + X_F^{2}}} $$</p>
+    <p>and a passive load has $R_F \ge 0$, it follows that $|\Gamma_F| \le 1$ and so $|\Gamma| \le 1$.</p>
+    <p><strong>(3)</strong> $$ \bar{z}_i \triangleq \frac{V/I}{Z_c} = \frac{(V_{+} + V_{-})}{(I_{+} + I_{-})}\Big/ Z_c = \frac{V_{+}(1 + \Gamma)}{I_{+}(1 - \Gamma)} \Big/ Z_c = \frac{1 + \Gamma}{1 - \Gamma} = \frac{\bar{z}_F + j \tan k_z z}{1 + j \bar{z}_F \tan k_z z} \qquad \text{(4)} $$</p>
+    <p><strong>(4)</strong> $$ \bar{y}_i \triangleq \frac{I/V}{Y_c} = \frac{1 - \Gamma}{1 + \Gamma} = \frac{\bar{y}_F + j \tan k_z z}{1 + j \bar{y}_F \tan k_z z} \qquad \text{(5)} $$</p>
+    <p>so that</p>
+    <p>$$ \Gamma = \frac{\bar{z}_i - 1}{\bar{z}_i + 1} = \frac{1 - \bar{y}_i}{1 + \bar{y}_i} \qquad \text{(6)} $$</p>
+    <p><strong>(5)</strong> $$ \rho \triangleq \frac{V_{max}}{V_{min}} = \frac{1 + |\Gamma|}{1 - |\Gamma|} \in [1, \infty) $$</p>
+    <p><strong>(6)</strong> $$ l_{min} \triangleq \frac{\varphi_F - \pi}{2 k_z} $$</p>
+
+    <p><strong>&#9312; The travelling-wave state:</strong> $\bar{z}_F = \bar{y}_F = 1$, $\Gamma_F = 0$.</p>
+    <p>$$ \left\{ \begin{aligned} V(z) &= V_{+} = V_{0+} e^{\,jk_z z}, && |V(z)| = |V_{0+}| \\ I(z) &= I_{+} = I_{0+} e^{\,jk_z z}, && |I(z)| = |I_{0+}| \\ \Gamma(z) &= 0 \\ \bar{z}_i(z) &= \bar{y}_i(z) = 1 \end{aligned} \right. $$</p>
+    <div class="figure">
+    <svg viewBox="0 0 420 270" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="Four flat lines against z: the magnitudes of the voltage, the current, the reflection coefficient and the normalised impedance, all constant along a matched line"
+         style="max-width:100%; height:auto; color:inherit;">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M330 250 V28"/><path d="M324 36 L330 24 L336 36 Z" fill="currentColor" stroke="none"/>
+        <path d="M330 60 H70"/><path d="M78 54 L66 60 L78 66 Z" fill="currentColor" stroke="none"/>
+        <path d="M330 118 H70"/><path d="M78 112 L66 118 L78 124 Z" fill="currentColor" stroke="none"/>
+        <path d="M330 176 H70"/><path d="M78 170 L66 176 L78 182 Z" fill="currentColor" stroke="none"/>
+        <path d="M330 234 H70"/><path d="M78 228 L66 234 L78 240 Z" fill="currentColor" stroke="none"/>
+      </g>
+      <g fill="currentColor" font-size="15" font-family="Georgia, 'Times New Roman', serif">
+        <text x="88" y="52" font-style="italic">z</text>
+        <text x="88" y="110" font-style="italic">z</text>
+        <text x="88" y="168" font-style="italic">z</text>
+        <text x="88" y="226" font-style="italic">z</text>
+        <text x="342" y="54">|<tspan font-style="italic">V</tspan>(<tspan font-style="italic">z</tspan>)|</text>
+        <text x="342" y="112">|<tspan font-style="italic">I</tspan>(<tspan font-style="italic">z</tspan>)|</text>
+        <text x="342" y="170">|&#915;(<tspan font-style="italic">z</tspan>)|</text>
+        <text x="342" y="228">|<tspan font-style="italic">z&#772;</tspan><tspan font-size="10" dy="4">i</tspan><tspan font-size="15" dy="-4">(</tspan><tspan font-style="italic">z</tspan>)|</text>
+      </g>
+    </svg>
+    <div class="caption">On a matched line nothing varies along $z$.</div></div>
   </div>
   <hr />
 
