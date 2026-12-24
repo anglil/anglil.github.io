@@ -4142,7 +4142,48 @@
     
   <div class="page" id="comm-page-24">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 24</div>
-  <p>3.6.1 Single-ended input dual-ended output differential amplifier. Draw output waveform: (1) Amplification region, no distortion. (2) Transition region, no distortion. (3) Saturation region, distortion. 3.6.5 With feedback differential amplifier. 3.6.6 Ratio current source bias, with load differential amplifier. (1) Differential mode voltage gain, common mode output resistance, differential input resistance. (2) With load differential amplifier, the output resistance of the transistor. (3) Vcm (Vcm &lt; Vc, Vcm > Vce). 3.7.1 Class AB and Class B complementary output. (1) Static operating point: input static bias voltage makes Vo = 0. (2) Dynamic range. (3) Maximum output power.</p>
+    <p><strong>3.6.1 The differential amplifier driven single-ended, taken double-ended.</strong></p>
+    <p>Drawing the output waveform:</p>
+    <p>$$ \left\{ \begin{aligned} &\text{amplifying region:} && \text{no distortion} \\ &\text{transition region:} && \text{irregular distortion} \\ &\text{limiting region:} && \text{clipped flat} \end{aligned} \right. $$</p>
+
+    <p><strong>3.6.2 The differential amplifier biased by a ratioed current source.</strong></p>
+    <p><strong>(1) Quiescent point:</strong> the current source's output current &rarr; the symmetry of the pair &rarr; the quiescent base potentials of the two amplifying transistors.</p>
+    <p><strong>(2) Double-ended output and the differential-mode voltage gain:</strong> the half-circuit method. The differential-mode input impedance is $2 r_{be}$. With a single-ended output,</p>
+    <p>$$ K_{CMR} = \frac{\beta R_{EE}}{r_{be}} $$</p>
+    <p>which means the output resistance of the ratioed current source has to be worked out:</p>
+    <p>$$ R_{EE} = r_{ce} \left( 1 + \frac{\beta R_{E3}}{r_{be3} + R_{E3} + R_1 \parallel R_2} \right) $$</p>
+    <p><strong>(3) $V_{IDM}$ and $V_{ICM}$:</strong> the first must not break down the amplifying transistors of the pair; the second must not drive the upper or lower BJT into saturation.</p>
+
+    <p><strong>3.6.3 The resistor-biased differential amplifier.</strong></p>
+    <p><strong>(1) Quiescent point:</strong> as above.</p>
+    <p><strong>(2) The output voltage</strong>, double-ended or single-ended: take the instantaneous value and split it into a differential and a common-mode part. The differential part gets its signs and goes through the formula; the common-mode part is treated as a large signal and taken from the quiescent analysis. It is only with resistor bias that the instantaneous common-mode value means anything at the output.</p>
+    <p><strong>(3)</strong> $$ K_{CMR} = \frac{\beta R_E}{r_{be}} $$</p>
+
+    <p><strong>3.6.4 The differential amplifier biased by a ratioed current source, with emitter feedback resistors.</strong></p>
+    <p>The order of work:</p>
+    <p>$$ \text{quiescent state} \;\longrightarrow\; \text{differential-mode gain} \;\longrightarrow\; K_{CMR} $$</p>
+    <p>$$ \text{quiescent state} \;\longrightarrow\; R_o \text{ of the current source} \;\longrightarrow\; K_{CMR} $$</p>
+    <p>and from those, the differential-mode input resistance (minding the base bias resistor and the emitter feedback resistor) and the common-mode input resistance (put $R_o$ into the formula), with</p>
+    <p>$$ R_o = r_{ce3} \left( 1 + \frac{\beta R_{E3}}{R_{B3} + r_{be3} + R_1 \parallel R_2} \right) $$</p>
+
+    <p><strong>3.6.5 The differential amplifier with an adjustment.</strong> $A_{vd}$ by the half-circuit method; for the common-emitter part, the B&ndash;E equivalent-polarity method.</p>
+
+    <p><strong>3.6.6 The differential amplifier with a ratioed-current-source bias and an active load.</strong></p>
+    <p><strong>(1)</strong> The differential-mode voltage gain, the differential-mode output resistance and the common-mode input resistance. The output resistance of the active load, the output resistance of the amplifying transistor and $R_L$ together give $A_{vd}$ and $R_o$, and</p>
+    <p>$$ R_{id} = 2 r_{be} $$</p>
+    <p><strong>(2)</strong> The dynamic behaviour once the active load's feedback resistor is taken out &mdash; worked out the same way.</p>
+    <p><strong>(3)</strong> $V_{ICM}$, bounded by $V_{ICM}^{+} &lt; V_{IC}$ and $V_{ICM}^{-} > V_{EB}$.</p>
+
+    <p><strong>3.7.1 The class-AB complementary output stage with diode compensation.</strong></p>
+    <p><strong>(1) Quiescent point:</strong> the quiescent bias at the input is what makes $V_o = 0$; a symmetric potential is applied, and everything else follows from it.</p>
+    <p><strong>(2) Dynamic range.</strong></p>
+    <p>$$ \left\{ \begin{aligned} &\text{negative-going:} && \text{the class-A amplifying transistor saturates} \\ &\text{positive-going:} && \text{the compensating diodes cut off, so take the upper half of the loop} \end{aligned} \right. $$</p>
+    <p><strong>(3) Maximum output power</strong> &mdash; average power, not instantaneous.</p>
+    <p>$$ \left\{ \begin{aligned} P_o &= \tfrac{1}{2} V_{om} I_{om} \\ P_{DC} &= \frac{2 V_{CC}}{\pi}\, \frac{V_{om}}{R_L} \end{aligned} \right. \qquad \eta = \frac{P_o}{P_{DC}} $$</p>
+    <p>where $V_{om}$ is whichever of $V_{om1}$ and $V_{om2}$ is the smaller.</p>
+    <p><strong>(4) $A_v$, $R_i$ and $R_o$ for a small input signal.</strong></p>
+    <p>Neglect the dynamic resistance of the diodes and the circuit becomes a CE&ndash;CC pair. The first stage's load is $R_C \parallel R_{i2}$ and the second's is $R_L$; the first stage's output resistance $R_C$ is what the second stage sees as its source; and the second stage's output resistance is</p>
+    <p>$$ \frac{R_C}{\beta + 1} \parallel R_L $$</p>
   </div>
   <hr />
 
