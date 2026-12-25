@@ -6153,53 +6153,68 @@
     
   <div class="page" id="net-page-17">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 17</div>
-  <p>3. Basic Data Link Layer Protocol
-   - Unidirectional, bidirectional, half-duplex channels</p>
-  <p>4. Sliding Window Protocol
-   - Unidirectional to bidirectional; retransmission reduces "frame arrival" interruptions.
-   - 1-bit sliding window
-     - Win = 1, sequence number: 0, 1
-   - Retransmit several frames
-     - RWin = 1, receiver sends retransmission request
-   - Selective retransmission
-     - Sender window: MaxSeq, receiver window: (MaxSeq + 1) / 2, non-overlapping windows</p>
-  <p>5. Common Data Link Layer Protocols
-   - Frame structure: start delimiter, address field, control field, data field, checksum
-   - Frame types: data frames, control frames, unnumbered frames</p>
-  <p>6. Token Ring Technology
-   - 1) Competitive Data Link Layer Protocol
-     - Pure ALOHA, slotted ALOHA
-     - Collision random retransmission (collision window: 2D/D), contention-free
-     - CSMA/CD
-     - CSMA/CD: 1-P, P-P, n-P</p>
+      <p><strong>3. The basic data-link protocols:</strong> the unconstrained simplex, the simplex stop-and-wait, and the simplex protocol for a noisy channel.</p>
+
+      <p><strong>4. The sliding-window protocols.</strong></p>
+      <p>Simplex gives way to full duplex; the acknowledgement rides piggyback, which cuts down the "frame arrived" interrupts.</p>
+      <p>&#9312; <strong>The one-bit sliding window:</strong> $\text{win} = 1$; the sending and receiving sequence numbers are 0 and 1.</p>
+      <p>&#9313; <strong>Go back $n$ frames:</strong> the receive window is 1, so the receiver keeps no buffer for frames sent again.</p>
+      <p>&#9314; <strong>Selective repeat:</strong> the send window is $MaxSeq$ and the receive window $(MaxSeq+1)/2$, so that the receive window does not overlap itself from one round to the next.</p>
+
+      <p><strong>5. The data-link protocols in common use.</strong></p>
+      <table>
+        <tr><td>the shape of a frame</td><td>delimiter, address field, control field, data field, checksum</td></tr>
+        <tr><td>the kinds of frame</td><td>information frames, supervisory frames, unnumbered frames</td></tr>
+      </table>
+
+      <p><strong>6. The local-area network.</strong></p>
+      <p>&#9312; <strong>The data-link protocols of a contention system.</strong></p>
+      <table>
+        <tr><td>1) pure ALOHA and slotted ALOHA</td><td>on a collision, send again after a random time; the window of danger is $2D$ or $D$; send as soon as there is something to send</td></tr>
+        <tr><td>2) CSMA &mdash; 1-persistent, $p$-persistent, non-persistent</td><td>on a collision wait a random time. If the channel is idle: send / send with probability $p$ / send. If it is busy: wait for it to go idle / wait for it to go idle / wait a random time</td></tr>
+        <tr><td>3) CSMA/CD</td><td>on a collision wait a random time and send a jamming signal; everything else as in CSMA</td></tr>
+      </table>
   </div>
   <hr />
 
     
   <div class="page" id="net-page-18">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 18</div>
-  <p>MAC layer: no confirmation mechanism and flow control
-LLC sublayer: has confirmation mechanism and flow control => HDLC protocol.</p>
-  <p>Six. Ethernet technology, bridge technology and token ring technology.</p>
-  <p>802.3:
-Physical layer: Manchester encoding; repeaters; cable standards; concentrators. (bit rate = 2 x bit rate)
-MAC layer: 7 prefixes; start delimiter; 6 bytes; 12 bytes; 0~1500 Data; 0~46 padding; 4 checksums.
-CSMA/CD + binary exponential backoff</p>
-  <p>Bridge: expand local area network; isolate collision domain: in a series of LANs, store and forward.
-{Source address learning
-Destination address forwarding => forwarding table (destination address and bridge port mapping table)
-Unknown address flooding
-Spanning tree algorithm: broadcast BPDU, smallest root bridge,to generate the minimum spanning tree
-Root bridge (bridge) broadcasts its own BPDU
-Compare the cost of receiving BPDU at each port
-Compare the cost of receiving and sending
-Close the port with the highest cost.</p>
-  <p>Token ring: 3-byte token ring, when information is sent, the token is obtained. After the end of the ring, the station releases the token.</p>
-  <p>Seven. Network layer technology</p>
-  <p>Function: select routes; provide services for the transport layer; split the network into broadcast domains.
-{Connectionless service
-Virtual circuit
-Data frame.</p>
+      <table>
+        <tr><td>the MAC sub-layer</td><td>no acknowledgement and no flow control</td></tr>
+        <tr><td>the LLC sub-layer</td><td>acknowledgement and flow control &mdash; the HDLC protocol</td></tr>
+      </table>
+
+      <h3>VI. Ethernet, bridges and the token ring</h3>
+      <p><strong>802.3.</strong></p>
+      <table>
+        <tr><td>the physical layer</td><td>Manchester coding; repeaters; the cable standards; hubs &mdash; the baud rate being twice the bit rate</td></tr>
+        <tr><td>the MAC sub-layer</td><td>7 B preamble | 1 B start-of-frame | 6 B destination | 6 B source | 2 B length | 0&ndash;1500 B data | 0&ndash;46 B padding | 4 B checksum; and CSMA/CD with binary exponential back-off</td></tr>
+      </table>
+
+      <p><strong>The bridge.</strong> It extends the local-network segments and parts one collision domain from another: it stores and forwards between the LANs it joins.</p>
+      <ul>
+        <li>it learns the source address;</li>
+        <li>it forwards by the destination address;</li>
+        <li>an address not yet learnt is flooded;</li>
+      </ul>
+      <p>and so the forwarding table &mdash; a table of destination addresses against the bridge's ports &mdash; is built.</p>
+      <p><strong>The spanning-tree algorithm:</strong> BPDUs are broadcast, the smallest becomes the root bridge, and a minimum spanning tree is built on it.</p>
+      <ul>
+        <li>each bridge broadcasts a BPDU of its own;</li>
+        <li>the costs of the BPDUs received at the several ports are compared;</li>
+        <li>its own cost of sending and receiving is compared;</li>
+        <li>the port whose cost is larger is blocked.</li>
+      </ul>
+
+      <p><strong>The token ring.</strong> A 3-byte token goes round the ring; a station with something to send takes the token, and when the message has gone right round the ring the sending station lets the token go again.</p>
+
+      <h3>VII. The network layer</h3>
+      <p>What it does: it chooses the route; it gives the transport layer its service; and it parts one broadcast domain from another.</p>
+      <table>
+        <tr><td>connection-oriented service</td><td>the virtual circuit</td></tr>
+        <tr><td>connectionless service</td><td>the datagram</td></tr>
+      </table>
   </div>
   <hr />
 
