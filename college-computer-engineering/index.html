@@ -3867,68 +3867,59 @@
     
   <div class="page" id="c-page-87">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 87</div>
-  <p>1. <strong>Polynomial Linked List Generation</strong></p>
-  <pre><code class="language-c">struct node *create() /* Returns the head pointer of the linked list */
-{
-    struct node *head = NULL, *p, *k = NULL;
-    int e;
+      <p>&#9312; <strong>Building the polynomial's linked list.</strong></p>
+  <pre><code>struct node *creat()     /* hands back the head pointer of the list built */
+  { struct node *head = NULL, *p, *k = NULL;
+    int    e;
     double a;
     printf("Enter exp and coef: ");
     scanf("%d%lf", &amp;e, &amp;a);
-    while (e &gt;= 0) /* Terminate on a negative input */
-    {
-        p = (struct node *)malloc(sizeof(struct node));
-        p-&gt;exp = e;
-        p-&gt;coef = a;
-        p-&gt;next = NULL;
-        if (head == NULL) head = p;
-        else k-&gt;next = p;
-        k = p;
-        printf("Enter exp and coef: ");
-        scanf("%d%lf", &amp;e, &amp;a);
+    while (e &gt;= 0)         /* a negative number typed in is the sign to stop */
+    { p = (struct node *) malloc(sizeof(struct node));
+      p-&gt;exp = e;  p-&gt;coef = a;  p-&gt;next = NULL;
+      if (head == NULL) head = p;
+      else              k-&gt;next = p;
+      k = p;
+      printf("Enter exp and coef: ");
+      scanf("%d%lf", &amp;e, &amp;a);
     }
     return head;
-}
-</code></pre>
-  <p>2. <strong>Polynomial Linked List Deletion</strong></p>
-  <pre><code class="language-c">void throw(struct node *head) /* Takes the head of the linked list as parameter */
-{
-    struct node *p, *k = head;
-    while (k != NULL) {
-        p = k-&gt;next;
-        free(k);
-        k = p;
+  }</code></pre>
+
+      <p>&#9313; <strong>Giving the polynomial's linked list back.</strong></p>
+  <pre><code>void throw(struct node *head)   /* the list to be given back is
+                                     its parameter */
+  { struct node *p, *k = head;
+    while (k != NULL)
+    { p = k-&gt;next;
+      free(k);
+      k = p;
     }
-}
-</code></pre>
+  }</code></pre>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-88">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 88</div>
-  <h3>Output of Polynomial</h3>
-  <pre><code class="language-c">void output(struct node *head) {
-    struct node *p = head; /* Initialize structure pointer */
-    while (p != NULL) {
-        printf("%d, %lf\n", p-&gt;exp, p-&gt;coef);
-        p = p-&gt;next;
+      <p>&#9314; <strong>Printing the polynomial.</strong></p>
+  <pre><code>void output(struct node *head)
+  { struct node *p = head;   /* set the structure pointer going */
+    while (p != NULL)
+    { printf("%d, %lf\n", p-&gt;exp, p-&gt;coef);
+      p = p-&gt;next;
     }
-}
-</code></pre>
-  <h3>Adding Polynomials</h3>
-  <p>Algorithm: Assume polynomials \(A_n(x)\) and \(B_m(x)\) are represented by linked lists. Head pointers are \(AH\) and \(BH\). Polynomial \(C(x)\) is represented by another linked list, head pointer is \(CH\).</p>
-  <p>1. From the first node of \(A(x)\) and \(B(x)\):
-    - If the exponents of the corresponding nodes are equal, add their coefficients. If the sum is not zero, create a new node with the sum of coefficients and append it to the end of the \(CH\) linked list. Then check the next nodes in both linked lists.
-    - If the exponents of the corresponding nodes are not equal, append the node with the larger exponent and its coefficient to the end of the \(CH\) linked list. Then check the next node in the linked list with the smaller exponent.</p>
-  <p>Code:</p>
-  <pre><code class="language-c">struct node *addpoly(struct node *ah, struct node *bh) {
-    /* Parameters are two polynomials to be added. */
-    struct node *k = NULL, *p, *m, *n, *ch = NULL;
-    int e; double d;
-    m = ah; n = bh;
-}
-</code></pre>
+  }</code></pre>
+
+      <p>&#9315; <strong>Adding two polynomials.</strong></p>
+      <p><em>The algorithm.</em> Let the polynomials $A_m(x)$ and $B_n(x)$ already be written as linked lists, with head pointers <code>AH</code> and <code>BH</code>; the polynomial $C(x)$ is to be written as a third list, with head pointer <code>CH</code>. Start at the first node of $A_m(x)$ and of $B_n(x)$ and work along:</p>
+      <p>1) If the two nodes being looked at have the same exponent, add their coefficients. If the sum is not zero, make it the data of a new node; then go on to the next node of each list.</p>
+      <p>2) If the two nodes have different exponents, take the exponent and the coefficient of the node with the <em>larger</em> exponent as the data of a new node, and link that node on at the tail of the <code>CH</code> list. Then compare the node still standing in the list with the smaller exponent against the <em>next</em> node of the list with the larger one.</p>
+  <pre><code>struct node *addpoly(struct node *ah, struct node *bh)
+  /* the parameters are the two polynomials being added */
+  { struct node *k = NULL, *p, *m, *n, *ch = NULL;
+    int e;  double d;
+    m = ah;  n = bh;</code></pre>
   </div>
   <hr />
 
