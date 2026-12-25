@@ -5318,37 +5318,77 @@
     
   <div class="page" id="net-page-1">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 1</div>
-  <h3>Lecture 1: Introduction to Computer Networks</h3>
-  <p>Computers, information resources, and people are the three main elements of the network world. Network integration and universality are the main characteristics of modern networks. Connectivity, economy, scalability, reliability, and adaptability are the basic requirements of the network. The telephone network is a circuit-switched network with a hierarchical addressing scheme. The telegraph network is a message-switched network with storage forwarding and message switching. The computer network is a packet-switched network with statistical time division, circuit switching, and routing, and it is a distributed network.</p>
-  <h3>Lecture 2: Network Architecture Design</h3>
-  <p>1. <strong>Concept of Services and Protocols in Layered Models</strong></p>
-  <pre><code class="language-plaintext">   PDU
-   │
-   │PCI + SDU
-   └───PCI SDU
-       │PCI SDU
-       └───PCI SDU
-   </code></pre>
-  <p>2. <strong>OSI Seven-Layer Model: Physical Layer, Data Link Layer, Network Layer, and Transport Layer Services</strong></p>
-  <p>- <strong>Physical Layer</strong>: Handles direct point-to-point bit stream transmission.
-   - <strong>Data Link Layer</strong>: Handles point-to-point frame transmission, error handling, and medium access control.
-   - <strong>Network Layer</strong>: Handles indirect point-to-point data transmission and routing.
-   - <strong>Transport Layer</strong>: Provides end-to-end communication and provides certain service quality.</p>
-  <h3>Lecture 3: Reliable Communication</h3>
-  <p>1. <strong>Physical Layer Services</strong></p>
-  <p>- NRZ: 0 low 1 high, baseband transmission, clock recovery, continuous 0.
-   - MRZI: 0 no change, 1 change, clock recovery, continuous 0.
-   - NRZI: 0 no change, 1 change, clock recovery, continuous 0.
-   - 4B/5B: 5b encoding 4b, continuous 0 not enough, no clock recovery problem.
-   - Cyclic Redundancy Check (CRC): Error detection and correction.</p>
-  <pre><code class="language-c">NRZ: 0 low 1 high, baseband transmission, clock recovery, continuous 0.
-MRZI: 0 no change, 1 change, clock recovery, continuous 0.
-NRZI: 0 no change, 1 change, clock recovery, continuous 0.
-4B/5B: 5b encoding 4b, continuous 0 not enough, no clock recovery problem.
-CRC: Error detection and correction.
-</code></pre>
+      <h3>Lecture 1. Introduction</h3>
+      <p>Computing equipment, information resources and people are the three basic elements that make up the networked world; the network knits them into one.</p>
+      <p><strong>Interworking</strong> is the chief mark of the modern network. Being joined up, cheap, extensible, dependable and adaptable &mdash; these are its basic problems.</p>
+      <table>
+        <tr><td>the telephone network</td><td>switching, multiplexing, structured addressing &mdash; circuit switching and time-division multiplexing, on a tree topology</td></tr>
+        <tr><td>the telegraph network</td><td>switching by hand, store and forward &mdash; message switching</td></tr>
+        <tr><td>the computer network</td><td>packet switching, statistical time-division multiplexing, connectionless working, a flat topology and flat routing &mdash; an open network of unlike parts</td></tr>
+      </table>
 
-  <div class="figure"><img src="images/net_page_1_diag_1.png" class="diagram" alt="Page 1 Fallback Diagram" /></div>
+      <h3>Lecture 2. Designing the architecture of a network</h3>
+      <p><strong>1. Service and protocol in the layered model.</strong></p>
+      <figure>
+        <svg viewBox="0 0 600 236" style="width:100%;max-width:600px;height:auto" role="img" aria-label="At layer N the PCI and the SDU together make the N-PDU; passed down across the service boundary with interface control information, that PDU becomes the SDU of layer N minus 1, which adds its own PCI to make the next PDU." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="n1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="130" y="24" width="320" height="34"/>
+            <path d="M250 24 V58"/>
+            <path d="M130 64 V74 H450 V64"/>
+            <path d="M290 96 V126" marker-end="url(#n1h)"/>
+            <rect x="90" y="150" width="420" height="34"/>
+            <path d="M190 150 V184"/>
+            <path d="M90 190 V200 H510 V190"/>
+          </g>
+          <g fill="none" stroke="#171719" stroke-width="1.3" stroke-dasharray="6 5">
+            <path d="M40 112 H268"/>
+            <path d="M312 112 H560"/>
+          </g>
+          <g font-family="inherit" font-size="14" fill="#171719" text-anchor="middle">
+            <text x="190" y="46">(N)-PCI</text>
+            <text x="350" y="46">(N)-SDU</text>
+            <text x="290" y="92">(N)-PDU</text>
+            <text x="140" y="172">(N&#8722;1)-PCI</text>
+            <text x="350" y="172">(N&#8722;1)-SDU&#160; =&#160; (N)-PDU</text>
+            <text x="300" y="218">(N&#8722;1)-PDU</text>
+          </g>
+          <g font-family="inherit" font-size="12.5" fill="#171719">
+            <text x="300" y="116">ICI</text>
+            <text x="40" y="46">layer N</text>
+            <text x="20" y="172">layer N&#8722;1</text>
+            <text x="400" y="108">the service boundary</text>
+          </g>
+        </svg>
+      </figure>
+      <table>
+        <tr><td><em>a service</em></td><td>the interface relation between one layer and another</td></tr>
+        <tr><td><em>a protocol</em></td><td>the interface relation between the communicating entities of one and the same layer</td></tr>
+      </table>
+
+      <p><strong>2. Telling apart the services of the physical, data-link, network and transport layers of the seven-layer OSI model.</strong></p>
+      <table>
+        <tr><td>the physical layer</td><td>it deals with carrying bits between directly joined nodes</td></tr>
+        <tr><td>the data-link layer</td><td>it carries frames between directly joined nodes, deals with errors, and settles the multiple-access problem where the medium is shared</td></tr>
+        <tr><td>the network layer</td><td>it carries data between nodes that are joined only indirectly &mdash; packet switching</td></tr>
+        <tr><td>the transport layer</td><td>it gives end-to-end communication, with some settled quality of service</td></tr>
+      </table>
+
+      <h3>Lectures 3 and 4. Dependable communication from point to point</h3>
+      <p><strong>1. The abstract service of the physical layer.</strong></p>
+      <table>
+        <tr><th>code</th><th>what it does</th><th>its troubles</th></tr>
+        <tr><td>NRZ</td><td>0 low, 1 high</td><td>baseline drift; recovering the clock; runs of 1s and runs of 0s</td></tr>
+        <tr><td>NRZI</td><td>0 no change, 1 a change</td><td>recovering the clock; runs of 1s and of 0s</td></tr>
+        <tr><td>Manchester</td><td>0 one way round, 1 the other</td><td>the bit rate is half the baud rate; it takes more bandwidth than 4B/5B</td></tr>
+        <tr><td>4B/5B</td><td>4 bits coded in 5</td><td>no more than three 0s in a row, so there is no trouble recovering the clock &mdash; long runs of 1s or 0s pile up an error that pulls the clock out of step</td></tr>
+      </table>
+      <p><strong>Error checking:</strong> the parity check, and then the two-dimensional parity check; and the cyclic redundancy check, CRC &mdash; exclusive-or, with as many places added on as the highest power of the generator polynomial.</p>
+      <p style="font-size:0.9rem; color:var(--text-light);">In Manchester coding each bit is a transition in the middle of its own bit period: by the usual convention 0 is a high-to-low transition and 1 a low-to-high one, and the other convention has them the other way about.</p>
 
   </div>
   <hr />
@@ -5356,18 +5396,44 @@ CRC: Error detection and correction.
     
   <div class="page" id="net-page-2">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 2</div>
-  <p>2. Various framing techniques, advantages and disadvantages, and their application scope</p>
-  <p>1. Time interval method: frame interleave
-2. Control character method: frame header inserted, frame delimiter (STX, ETX)
-3. Character fill boundary method: control characters or special characters in the text are placed at the beginning of the frame.
-4. Bit fill boundary method: 01111110 as frame boundary marker, 5 consecutive 1s or 6 consecutive 0s in the text are added.
-5. Total bits = M + ⌊M/K_max⌋</p>
-  <p>3. Stop-and-wait, selective retransmission ARQ, and their working principles and sequence space size selection (CC3)</p>
-  <p>1. Stop-and-wait ARQ
-2. Backoff N ARQ
-3. Selective retransmission ARQ</p>
-  <p>1. Medium access control algorithm basic classification
-2. Medium access control algorithm basic classification</p>
+      <p><strong>2. The ways of marking off a frame, what is good and bad about each, and where each serves.</strong></p>
+      <table>
+        <tr><td>&#9312; by a gap in time</td><td>the line stands idle between frames</td><td>how long it stands idle is not settled</td></tr>
+        <tr><td>&#9313; by counting characters</td><td>the length of the frame is put into its head, with frame delimiters <code>STX</code> and <code>ETX</code></td><td>a delimiter appearing in the body of the text confuses it</td></tr>
+        <tr><td>&#9314; by delimiters with character stuffing</td><td>when a flag or an escape character turns up in the body, an escape character is put in front of it</td><td>the frame's length must then be a whole multiple of the character length</td></tr>
+        <tr><td>&#9315; by delimiters with bit stuffing</td><td><code>01111110</code> marks the frame's bounds; after five 1s in a row in the body a 0 is put in &mdash; six would be the flag</td><td>a frame in error is told by the error-checking machinery</td></tr>
+      </table>
+      <p>$$\text{total bits} = M + \left\lfloor \frac{M}{K_{\max}} \right\rfloor V$$</p>
+
+      <p><strong>3. How stop-and-wait ARQ, go-back-$N$ ARQ and selective-repeat ARQ work, and how large the sequence-number space must be</strong> &mdash; this is the LLC sub-layer.</p>
+      <p>&#9312; <strong>Stop-and-wait ARQ.</strong></p>
+      <table>
+        <tr><td>receive window</td><td>0 or 1</td></tr>
+        <tr><td>send window</td><td>0 or 1</td></tr>
+        <tr><td>sequence-number space</td><td>$SN = i$ or $i+1$; &nbsp; $RN = i$ or $i+1$</td></tr>
+      </table>
+      <p>$$\text{efficiency} = \frac{D_{TP}}{D_{TP} + D_{TA} + 2D_{P}}, \qquad RTT = 2D_{P}$$</p>
+      <p>and the efficiency can be raised by running several stop-and-wait ARQs side by side.</p>
+      <p>&#9313; <strong>Go-back-$N$ ARQ.</strong></p>
+      <table>
+        <tr><td>receive window</td><td>$= 1$</td></tr>
+        <tr><td>send window</td><td>$SN_{\max} - SN_{\min}$</td></tr>
+        <tr><td>sequence-number space</td><td>$m \geq 1 + SN_{\max} - SN_{\min}$</td></tr>
+      </table>
+      <p>&#9314; <strong>Selective-repeat ARQ.</strong></p>
+      <table>
+        <tr><td>receive window = send window</td><td>$SN_{\max} - SN_{\min} = RN_{\max} - RN_{\min} + 1$</td></tr>
+        <tr><td>sequence-number space</td><td>$m \geq 2(SN_{\max} - SN_{\min})$</td></tr>
+      </table>
+      <p>It is bettered by making the window larger and by repeating several times over.</p>
+
+      <h3>Lectures 5 and 6. Networks on a shared medium</h3>
+      <p><strong>1. The basic kinds of medium-access control.</strong></p>
+      <table>
+        <tr><td><em>random access</em></td><td>use the resource, watch for a collision, and recover from one</td></tr>
+        <tr><td><em>reservation</em></td><td>ask for the resource; time slots are handed out; there is no collision</td></tr>
+        <tr><td><em>taking turns</em></td><td>the order in which the resource is reached is settled beforehand; there is no collision</td></tr>
+      </table>
   </div>
   <hr />
 
