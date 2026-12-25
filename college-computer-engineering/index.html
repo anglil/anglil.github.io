@@ -5505,67 +5505,74 @@
     
   <div class="page" id="net-page-5">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 5</div>
-  <h3>Network Expansion</h3>
-  <p>1. <strong>Collision Control Algorithm Scalability Issues</strong></p>
-  <p>- <strong>Frame Structure</strong>: 6B Destination Address, 6B Source Address, 2B Length/Type, 46~1500B Data, 4B CRC.
-   - <strong>Transmission Method</strong>: Broadcast + Selective Reception
-   - <strong>Physical Layer</strong>: Signal Transmission
-   - <strong>MAC Layer</strong>: Transmission Delay</p>
-  <p>2. <strong>Repeater, Hub, Ethernet Bridge, Ethernet Switch Differences</strong></p>
-  <p>- <strong>Repeater</strong>: Physical Layer. Amplify
-   - <strong>Hub</strong>: Physical Layer. Multi-port repeater, no collision domain.
-   - <strong>Bridge</strong>: MAC Layer. MAC frame forwarding, no collision domain (Ethernet to Ethernet)
-   - <strong>Switch</strong>: MAC Layer. Fragmented network, collision domain limited to one node, full-duplex, no collision (due to switch internal switching)</p>
-  <p>3. <strong>Ethernet Bridge Working Principle (Expanding the number of collision domains in Ethernet)</strong></p>
-  <p>- <strong>Self-Learning</strong>
-     - Forward frames based on source address learning, destination address forwarding, unknown address broadcast → forwarding (address learning)
-   - <strong>Spanning Tree</strong>
-     - BPDU (Bridge Protocol Data Unit) (root ID, source ID, cost).
-     - 1) Assume it's a bridge. Insert own ID into root ID and source ID. Set cost to 0.
-     - 2) Broadcast and receive BPDU. Select optimal BPDU (root ID smallest, root ID equal to source ID).
-     - 3) Revert BPDU (root ID = smallest root ID, source ID = root ID, cost = smallest root ID corresponding cost + 1)
-     - Root port: Port with the lowest cost to the root.
-     - Forward port: Revert BPDU with a cost lower than the port's cost (the port's root ID is the root's BPDU root ID).
-     - Disable port: Revert BPDU with a cost higher than or equal to the port's cost (the port's root ID is the revert BPDU's root ID).
-   - <strong>Step 2</strong>:
-     - Construct a spanning tree. The path to the root bridge has the lowest cost, while other paths are uncertain.
-   - <strong>Impact</strong>: The forwarding table's size is limited by the number of end nodes; the broadcast limit restricts network scale.</p>
+      <h3>Lecture 7. Extending a shared-medium network</h3>
+      <p><strong>1. How well the medium-access control algorithms scale.</strong></p>
+      <p><em>The frame's shape:</em> 6 B of destination address, 6 B of source address, 2 B of length or type, 46 to 1500 B of data, 4 B of check.</p>
+      <p><em>How it is carried:</em> sent to all, taken by those it is for.</p>
+      <table>
+        <tr><td>the physical layer</td><td>sets the bound by how far the signal can go before it fades</td></tr>
+        <tr><td>the MAC layer</td><td>sets the bound by the propagation delay</td></tr>
+      </table>
+
+      <p><strong>2. Telling apart the repeater, the hub, the Ethernet bridge and the Ethernet switch.</strong></p>
+      <table>
+        <tr><td><em>repeater</em></td><td>physical layer; it amplifies</td><td rowspan="2">shared</td></tr>
+        <tr><td><em>hub</em></td><td>physical layer; it repeats on many ports, and does not part one collision domain from another</td></tr>
+        <tr><td><em>bridge</em></td><td>MAC layer; it filters and forwards MAC frames, and does part the collision domains &mdash; Ethernet to Ethernet</td><td rowspan="2">switched</td></tr>
+        <tr><td><em>switch</em></td><td>MAC layer; a bridge that cuts the network very fine, each collision domain holding a single node, full duplex, with no collisions &mdash; collisions are now inside the switch</td></tr>
+      </table>
+
+      <p><strong>3. How an Ethernet bridge works</strong> &mdash; it multiplies the collision domains of an Ethernet.</p>
+      <p>&#9312; <strong>Learning.</strong> The source address is learnt; a frame whose destination address is known is forwarded; a frame whose destination address is not known is sent out of every other port. That builds the forwarding table of addresses against ports.</p>
+      <p>&#9313; <strong>The spanning tree.</strong></p>
+      <p>The BPDU &mdash; bridge protocol data unit &mdash; carries the root ID, the sender's ID and the cost.</p>
+      <p>1) Each bridge takes itself for the root: it puts its own ID in both the root ID and the sender ID, and sets the cost to 0.</p>
+      <p>2) It broadcasts and receives BPDUs, and picks out the best one: the smallest root ID; or, where the root IDs are equal, the smallest cost; or, where root ID and cost are equal, the smallest sender ID.</p>
+      <p>3) It re-makes its BPDU: the root ID becomes the best root ID, the sender ID its own ID, and the cost the smallest cost towards that best root ID, plus 1.</p>
+      <table>
+        <tr><td><em>the root port</em></td><td>the port whose cost to the root node is lowest</td></tr>
+        <tr><td><em>a forwarding port</em></td><td>one whose own cost is higher than the cost in the re-made BPDU &mdash; that port's root ID being the root ID of the re-made BPDU</td></tr>
+        <tr><td><em>a blocked port</em></td><td>one whose own cost is lower than, or equal to, the cost in the re-made BPDU</td></tr>
+      </table>
+      <p>4) Back to step 2.</p>
+      <p><em>What comes of it:</em> a spanning tree is built; the cost to the root bridge is the least it can be, but to the other bridges it need not be.</p>
+      <p><em>What it costs:</em> the size of the forwarding table sets a bound on the number of terminals, and the broadcasting done while learning sets a bound on how large the network may be.</p>
   </div>
   <hr />
 
     
   <div class="page" id="net-page-6">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 6</div>
-  <h3>Chapter Eight: IP Address Structure</h3>
-  <p>1. <strong>IP Address Evolution</strong>  
-   ABC Class → Classless Inter-Domain Routing (CIDR)</p>
-  <p>2. <strong>CIDR Basics and Advantages</strong>  
-   CIDR principle and its advantages (disadvantages: block-based address allocation, may cause address waste).  
-   <strong>No Classless Inter-Domain Routing</strong>: Network ID + Prefix Length. In routers, it reduces routing tables and maximizes prefix matching.</p>
-  <p>3. <strong>Simple Network Address Planning and IP Allocation</strong>  
-   Number of hosts + 2 ≤ 2^(number of bits), gateways and servers have no IP allocation constraints.</p>
-  <h3>Chapter Nine: Routing Algorithms in Indirectly Connected Networks  
-1. <strong>Distance Vector Algorithm for Calculating Shortest Paths</strong>  
-   - <strong>Basic Principle</strong>:  
-     - The routing table lists the best distance and path to each destination.  
-     - Update the routing table through neighbor exchanges.  
-   - <strong>Disadvantages</strong>:  
-     - Slow convergence when links are down.  
-     - Limited by memory, bandwidth, and delay.  
-2. <strong>Link State Algorithm for Calculating Shortest Paths</strong>  
-   - <strong>Basic Principle</strong>:  
-     - Link State Packet (LSP): Neighbor node name and cost.  
-     - Dijkstra's algorithm for single-source shortest path.  
-3. <strong>Link State Algorithm's LSP Data Diffusion Mechanism</strong>  
-   - <strong>LSP Diffusion</strong>:  
-     - Forwarding in a loop, incrementing TTL and sequence number (round-trip).  
-     - If the sequence number is new, replace the existing LSP and forward to neighbors; otherwise, no action.</h3>
-  <h3>Chapter Ten: Heterogeneous Network Interconnection  
-1. <strong>Basic Process of Connection-Oriented and Connectionless Data Forwarding</strong>  
-   - <strong>Connection-Oriented Data Forwarding</strong>  
-     - Connection Establishment (requires routing selection) → Data Transmission (routers store input and output interfaces and their corresponding paths) → Connection Termination.  
-     - <strong>Connectionless Data Forwarding</strong>  
-       - Data transmission (routers store input and output interfaces and their corresponding paths) → Data Fragmentation → Fragment Transmission, Independent Routing (using the destination address as the forwarding address) → Reception, Reassembly.</h3>
+      <h3>Lecture 8. The structure of the IP address</h3>
+      <p><strong>1. A short history of the IP address:</strong> classes A, B, C &rarr; subnetting &rarr; CIDR.</p>
+      <p><strong>2. How CIDR works, and what is good about it.</strong></p>
+      <p><em>What is not good:</em> addresses are handed out a block at a time, which may waste them.</p>
+      <p><em>Routing between regions that are far apart</em> goes by network number and prefix length; it is carried out in the routers, which makes the routing table smaller; the longest prefix wins.</p>
+      <p><strong>3. Laying out the addresses of a simple network, and handing out the IP addresses.</strong></p>
+      <p>$$\text{number of hosts} + 2 \;\leq\; 2^{\text{number of places left after the mask}}$$</p>
+      <p>and the gateway, the servers and the like are each bound to an IP address.</p>
+
+      <h3>Lecture 9. Routing algorithms for indirectly joined networks</h3>
+      <p>&mdash; each router works out a spanning tree of its own.</p>
+      <p><strong>1. How the distance-vector method finds the shortest path, and what is wrong with it.</strong></p>
+      <p>&#9312; The routing table lists, for each destination this router knows of, the best distance and the route &mdash; the port &mdash; by which it is reached.</p>
+      <p>&#9313; Routing tables are swapped with the neighbours, and each router brings its own up to date from them.</p>
+      <p><em>What is wrong:</em> when a link breaks, it is slow to settle down &mdash; the convergence problem.</p>
+      <p><em>What is right:</em> only local information is swapped, and the information is squeezed small, which is kind to memory, to bandwidth and to computation.</p>
+
+      <p><strong>2. How the link-state method finds the shortest path.</strong></p>
+      <p>A link-state packet, LSP, carries the names of the neighbouring nodes and the cost of reaching each. Dijkstra's algorithm then gives the shortest paths from that one source.</p>
+
+      <p><strong>3. How the LSPs are spread about in the link-state method.</strong></p>
+      <p>&#9312; An LSP is flooded: each node passes it on, having added to it a TTL that is lowered as it goes and a 32-bit sequence number that counts up &mdash; a ring being turned into a tree.</p>
+      <p>&#9313; If the sequence number is newer, the LSP held is replaced and passed on to the neighbours; otherwise nothing at all is done with it.</p>
+
+      <h3>Lecture 10. Joining unlike networks together</h3>
+      <p><strong>1. How data is forwarded, with connections and without.</strong></p>
+      <p>&#9312; <strong>Connection-oriented forwarding &mdash; the virtual circuit.</strong></p>
+      <p>The connection is set up, which calls for a route to be chosen and costs one RTT &rarr; the data is carried, each router holding, for the incoming port, the matching connection mark, unique along that whole path &rarr; the connection is taken down.</p>
+      <p>&#9313; <strong>Connectionless forwarding &mdash; the datagram.</strong></p>
+      <p>The packet is sent &rarr; it is forwarded hop by hop, each hop routed on its own, the network address being what the forwarding goes by &rarr; it is received and the pieces put back together.</p>
   </div>
   <hr />
 
