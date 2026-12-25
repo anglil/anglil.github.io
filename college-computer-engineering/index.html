@@ -4153,67 +4153,67 @@
     
   <div class="page" id="cpp-page-6">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 6</div>
-  <h3>Notes on C++ Concepts</h3>
-  
-  <p><strong>1. Class Static Members</strong></p>
-  <ul>
-    <li><strong>Static Member Variables:</strong> Declared with <code>static</code> inside the class. They have static storage duration (lifetime of the program) and are shared by all objects of the class. They must be initialized outside the class definition and can be accessed using <code>ClassName::member_name</code>.</li>
-    <li><strong>Static Member Functions:</strong> Declared with <code>static</code>. They can only access static member variables and static member functions directly. They do not have a <code>this</code> pointer because they are not associated with any specific object.</li>
-  </ul>
-
-  <p><strong>2. Friend Functions and Friend Classes</strong></p>
-  <ul>
-    <li><strong>Friend Functions:</strong> Non-member functions that are granted permission to access the private and protected members of a class using the <code>friend</code> keyword.</li>
-    <li><strong>Friend Classes:</strong> If class A is declared as a friend of class B, then all member functions of class A can access the private and protected members of class B.</li>
-    <li><strong>Friendship Properties:</strong>
+      <h3>III. Classes and objects (continued)</h3>
+      <p><strong>5. Static and non-static members.</strong></p>
       <ul>
-        <li>Not symmetric: If A is a friend of B, B is not automatically a friend of A.</li>
-        <li>Not transitive: If A is a friend of B, and B is a friend of C, A is not automatically a friend of C.</li>
-        <li>Not inheritable: Friendships are not passed down to derived classes.</li>
+        <li><em>a static member of a class:</em> declared <code>static</code>, it has a static lifetime and is reached as <code>class-name::identifier</code>;</li>
+        <li><em>a non-static member of a class:</em> every object carries a copy of its own;</li>
+        <li><em>a static function member of a class:</em> it reaches the static data and function members of that class &mdash; it keeps hold of the data shared between the objects, and depends on no object in particular.</li>
       </ul>
-    </li>
-  </ul>
 
-  <p><strong>3. References and Const Qualifiers</strong></p>
-  <ul>
-    <li><strong>References:</strong> Once initialized, a reference cannot be rebound to refer to another object.</li>
-    <li><strong>Const References:</strong> Used to read-only access the referred object.</li>
-    <li><strong>Const Member Functions:</strong> Declared with <code>const</code> at the end of the function signature (e.g., <code>void display() const;</code>). They promise not to modify any non-static data members of the class.</li>
-  </ul>
+      <p><strong>6. Friends of a class.</strong></p>
+      <table>
+        <tr><td><em>a friend function</em></td><td>an ordinary function, or a member function of another class, declared a friend</td><td rowspan="2">may reach the private and protected members</td></tr>
+        <tr><td><em>a friend class</em></td><td>a whole class declared a friend, all of whose member functions are then friend functions</td></tr>
+      </table>
+      <p>The friend relation</p>
+      <ul>
+        <li>does not pass on,</li>
+        <li>does not run both ways,</li>
+        <li>is not inherited.</li>
+      </ul>
+
+      <p><strong>7.</strong></p>
+      <p>&#9312; <strong>A constant reference:</strong> the object referred to cannot be changed through it, so an actual argument given to such a formal parameter will not be touched.</p>
+      <p style="text-align:center;"><code>const</code> <em>type-specifier</em> <code>&amp;</code> <em>reference-name</em></p>
+      <p>&#9313; <strong>A constant object:</strong> it must be given its starting value, and cannot be changed again for as long as it lives.</p>
+      <p style="text-align:center;"><em>class-name</em> <code>const</code> <em>object-name</em><code>;</code></p>
+      <p>&#9314; <strong>A constant member function:</strong></p>
+      <p style="text-align:center;"><em>return-type</em> <em>function-name</em><code>(parameter list) const;</code></p>
   </div>
   <hr />
 
     
   <div class="page" id="cpp-page-7">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 7</div>
-  <ul>
-    <li>Cannot modify object's data members.</li>
-    <li>Cannot call non-const member functions.</li>
-    <li>Const objects can only call const member functions, which serve as their only external interface.</li>
-    <li>A const member function is an overload of the non-const member function of the same name.</li>
-  </ul>
+      <p>A constant member function</p>
+      <ul>
+        <li>cannot change the data members of the object;</li>
+        <li>cannot call any other, non-constant, member function of the class.</li>
+      </ul>
+      <p>A constant object can only call constant member functions, which are therefore its only doorway to the outside. A constant member function may be overloaded against a non-constant member function of the same name.</p>
 
-  <p><strong>1. Const data members:</strong> (constant or const reference)</p>
-  <ul>
-    <li>No function is allowed to assign values to it.</li>
-    <li>The constructor must initialize it using the initialization list.</li>
-  </ul>
+      <p>&#9315; <strong>Constant data members</strong> &mdash; constants, or constant references.</p>
+      <ul>
+        <li>no function at all may assign to them;</li>
+        <li>the constructor can only give them their value through the initialiser list &mdash; the colon-and-brackets form.</li>
+      </ul>
 
-  <p><strong>8. Discussion</strong></p>
-  <p><strong>Object array:</strong> distinguished by array name subscripts<br>
-  Access: <code>array_name[index].member_name</code></p>
+      <p><strong>8. Odds and ends.</strong></p>
+      <p><strong>Arrays of objects.</strong></p>
+      <p style="text-align:center;"><em>class-name</em> <em>array-name</em><code>[</code><em>constant expression for the subscript</em><code>]</code></p>
+      <p>reached by <code>array-name[subscript].member-name</code>.</p>
+      <p><strong>Pointers to objects:</strong> a variable holding the address of an object &mdash; only the data members are there, for the member functions have no need of one.</p>
+      <p style="text-align:center;"><em>class-name</em> <code>*</code> <em>object-pointer-name</em></p>
+      <p>reached by <code>object-pointer-name-&gt;member-name</code>.</p>
+      <p><strong>The <code>this</code> pointer</strong> points at the object on which the member function is at this moment working.</p>
 
-  <p><strong>Object pointer:</strong> variable used to store object address variable (only data members, no function members)<br>
-  <code>class_name *pointer_name</code><br>
-  Access: <code>object_pointer-&gt;member_name</code></p>
-
-  <p><strong>this pointer:</strong> points to the object currently operated on by the member function</p>
-
-  <p><strong>5. Dynamic Memory Allocation</strong></p>
-  <ul>
-    <li><code>new type_name(initial_values)</code> returns pointer</li>
-    <li><code>delete pointer_name</code></li>
-  </ul>
+      <h3>V. Dynamic memory allocation</h3>
+      <table>
+        <tr><td><code>new</code> <em>type-name</em><code>(initialiser list)</code></td><td>hands back a pointer</td></tr>
+        <tr><td><code>delete</code> <em>pointer-name</em></td><td></td></tr>
+      </table>
+      <p>The type name may of course be the name of a class &mdash; a class type &mdash; and then the pointer is a pointer to an object.</p>
   </div>
   <hr />
 
