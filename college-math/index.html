@@ -1656,7 +1656,7 @@ $$ d^n z = \left(\frac{\partial}{\partial x}dx + \frac{\partial}{\partial y}dy\r
 <li>Surface and Curve Representation, Tangent Plane and Normal Line</li>
 </ul>
 <ul>
-<li>Surface by Implicit Function Method:</li>
+<li>1. Surface given explicitly:</li>
 </ul>
 <p>$$ S: z = f(x, y) $$</p>
 <p>Tangent Plane: $$ z - z_0 = \frac{\partial f}{\partial x}(x - x_0) + \frac{\partial f}{\partial y}(y - y_0) $$</p>
@@ -1668,7 +1668,7 @@ $$ d^n z = \left(\frac{\partial}{\partial x}dx + \frac{\partial}{\partial y}dy\r
 <p>Normal Vector: $$ \vec{n} = \left( \frac{D(y, z)}{D(u, v)}, \frac{D(z, x)}{D(u, v)}, \frac{D(x, y)}{D(u, v)} \right) \Big|_{(u_0, v_0)} $$</p>
 <p>Normal Line: $$ \frac{x - x_0}{\frac{D(y, z)}{D(u, v)}} = \frac{y - y_0}{\frac{D(z, x)}{D(u, v)}} = \frac{z - z_0}{\frac{D(x, y)}{D(u, v)}} $$</p>
 <ul>
-<li>Surface by Implicit Function Method:</li>
+<li>3. Surface given implicitly:</li>
 </ul>
 <p>$$ S: F(x, y, z) = 0 $$</p>
 <p>Tangent Plane: $$ \frac{\partial F}{\partial x}(x - x_0) + \frac{\partial F}{\partial y}(y - y_0) + \frac{\partial F}{\partial z}(z - z_0) = 0 $$</p>
@@ -1681,26 +1681,27 @@ $$ d^n z = \left(\frac{\partial}{\partial x}dx + \frac{\partial}{\partial y}dy\r
   <div class="page-card" id="p1-pg60">
     <div class="page-number">Page 60</div>
     <div class="page-content">
-      <ul>
-<li>Parametric Representation of Space Curves</li>
-</ul>
-<p>$$L: \begin{cases} x = x(t) \\ y = y(t) \\ z = z(t) \end{cases} t \in [a, b]$$</p>
-<p>Tangent Line:</p>
-<p>$$\begin{cases} x - x_0 = x'(t - t_0) \\ y - y_0 = y'(t - t_0) \\ z - z_0 = z'(t - t_0) \end{cases}$$</p>
-<p>Normal Plane:</p>
-<p>$$x'(x - x_0) + y'(y - y_0) + z'(z - z_0) = 0$$</p>
-<p>5. Parametric Representation of Space Curves Using Surface Intersections:</p>
-<p>$$L: \begin{cases} F_1(x, y, z) = 0 \\ F_2(x, y, z) = 0 \end{cases}$$</p>
-<p>If F1 and F2 are differentiable at P0(x0, y0, z0), then the tangent planes at P0 are:</p>
-<p>$$\begin{cases} \frac{\partial F_1}{\partial x}(x - x_0) + \frac{\partial F_1}{\partial y}(y - y_0) + \frac{\partial F_1}{\partial z}(z - z_0) = 0 \\ \frac{\partial F_2}{\partial x}(x - x_0) + \frac{\partial F_2}{\partial y}(y - y_0) + \frac{\partial F_2}{\partial z}(z - z_0) = 0 \end{cases}$$</p>
-<p>The tangent plane at P0 is the plane containing these two tangent planes. The tangent direction is:</p>
-<p>$$\vec{T} = (\frac{\partial F_1}{\partial x}, \frac{\partial F_1}{\partial y}, \frac{\partial F_1}{\partial z}) \times (\frac{\partial F_2}{\partial x}, \frac{\partial F_2}{\partial y}, \frac{\partial F_2}{\partial z})$$</p>
-<ul>
-<li>Taylor Formula for Multivariable Functions</li>
-</ul>
-<p>$$f(x) = f(x_0) + J(f(x_0)) \Delta x + \frac{1}{2!}(A x)^T H(x^*) A x$$</p>
-<p>$$J(f(x_0)) = (\frac{\partial f}{\partial x_1}, \frac{\partial f}{\partial x_2}, \ldots, \frac{\partial f}{\partial x_n})|_{x_0}$$</p>
-<p>$$H(x) = \begin{bmatrix} \frac{\partial^2 f}{\partial x_1^2} & \frac{\partial^2 f}{\partial x_1 \partial x_2} & \ldots & \frac{\partial^2 f}{\partial x_1 \partial x_n} \\ \frac{\partial^2 f}{\partial x_2 \partial x_1} & \frac{\partial^2 f}{\partial x_2^2} & \ldots & \frac{\partial^2 f}{\partial x_2 \partial x_n} \\ \vdots & \vdots & \ddots & \vdots \\ \frac{\partial^2 f}{\partial x_n \partial x_1} & \frac{\partial^2 f}{\partial x_n \partial x_2} & \ldots & \frac{\partial^2 f}{\partial x_n^2} \end{bmatrix}$$</p>
+<p><strong>4. Space curves given parametrically</strong></p>
+$$ L: \begin{cases} x = x(t) \\ y = y(t) \\ z = z(t)\end{cases} \qquad t \in [a, b] $$
+<p>At a regular point $P_0 = \big(x(t_0), y(t_0), z(t_0)\big)$ the tangent direction is $\vec{T} = \big(x'(t_0),\, y'(t_0),\, z'(t_0)\big)$, so</p>
+$$ \text{tangent line:}\quad \frac{x - x_0}{x'(t_0)} = \frac{y - y_0}{y'(t_0)} = \frac{z - z_0}{z'(t_0)}, \qquad \text{normal plane:}\quad x'(t_0)(x - x_0) + y'(t_0)(y - y_0) + z'(t_0)(z - z_0) = 0 $$
+
+<p><strong>5. Space curves as the intersection of two surfaces</strong></p>
+$$ L: \begin{cases} F_1(x, y, z) = 0 \\ F_2(x, y, z) = 0 \end{cases} $$
+<p>If $F_1$ and $F_2$ are differentiable at $P_0(x_0, y_0, z_0)$, each gives a tangent plane there:</p>
+$$ \begin{cases} \dfrac{\partial F_1}{\partial x}(x - x_0) + \dfrac{\partial F_1}{\partial y}(y - y_0) + \dfrac{\partial F_1}{\partial z}(z - z_0) = 0 \\[8pt] \dfrac{\partial F_2}{\partial x}(x - x_0) + \dfrac{\partial F_2}{\partial y}(y - y_0) + \dfrac{\partial F_2}{\partial z}(z - z_0) = 0 \end{cases} $$
+<p>and the tangent line of $L$ is the <em>intersection</em> of these two planes. Its direction is perpendicular to both normals, hence</p>
+$$ \vec{T} = \nabla F_1 \times \nabla F_2 = \left(\frac{\partial F_1}{\partial x},\ \frac{\partial F_1}{\partial y},\ \frac{\partial F_1}{\partial z}\right) \times \left(\frac{\partial F_2}{\partial x},\ \frac{\partial F_2}{\partial y},\ \frac{\partial F_2}{\partial z}\right) $$
+<p>which is non-zero exactly when the two surfaces cross transversally.</p>
+
+<p><strong>Taylor's formula for functions of several variables</strong></p>
+<p>With $\Delta X = X - X_0$ and $f \in C^2$ near $X_0$, there is an $X^{*}$ on the segment from $X_0$ to $X$ with</p>
+$$ f(X) = f(X_0) + J\big(f(X_0)\big)\,\Delta X + \frac{1}{2!}\,(\Delta X)^{\mathsf{T}}\,H(X^{*})\,\Delta X $$
+<p>where the <strong>gradient (Jacobian) row</strong> and the <strong>Hessian matrix</strong> are</p>
+$$ J\big(f(X_0)\big) = \left(\frac{\partial f}{\partial x_1},\ \frac{\partial f}{\partial x_2},\ \ldots,\ \frac{\partial f}{\partial x_n}\right)\bigg|_{X_0} $$
+$$ H(X) = \begin{bmatrix} \dfrac{\partial^2 f}{\partial x_1^2} & \dfrac{\partial^2 f}{\partial x_1\partial x_2} & \cdots & \dfrac{\partial^2 f}{\partial x_1 \partial x_n} \\[6pt] \dfrac{\partial^2 f}{\partial x_2 \partial x_1} & \dfrac{\partial^2 f}{\partial x_2^2} & \cdots & \dfrac{\partial^2 f}{\partial x_2 \partial x_n} \\[4pt] \vdots & \vdots & \ddots & \vdots \\[4pt] \dfrac{\partial^2 f}{\partial x_n \partial x_1} & \dfrac{\partial^2 f}{\partial x_n \partial x_2} & \cdots & \dfrac{\partial^2 f}{\partial x_n^2}\end{bmatrix} $$
+<p>$H$ is symmetric because the mixed partials commute for $f \in C^2$.</p>
+    
     </div>
   </div>
 
@@ -1708,17 +1709,33 @@ $$ d^n z = \left(\frac{\partial}{\partial x}dx + \frac{\partial}{\partial y}dy\r
   <div class="page-card" id="p1-pg61">
     <div class="page-number">Page 61</div>
     <div class="page-content">
-      <p>Proof: Define a function g(t) = f(x_0 + tΔx). Since g(1) = f(x) and g(0) = f(x_0), g(t) at t=0 follows the first-order Taylor formula. Thus, g(t) = g(0) + g'(0)t + 1/2 g''(0)t^2 for t ∈ (0,1). Where g'(t) = ∂f/∂x_1 Δx_1 + ∂f/∂x_2 Δx_2 + ... + ∂f/∂x_n Δx_n = J(f(x_0 + tΔx)) Δx. g'(0) = J(f(x_0)) Δx. g''(t) = ∂/∂t (∂f/∂x_1 Δx_1) = ∑ (∂f/∂x_i) Δx_i = ∑ ∑ (∂^2f/∂x_i ∂x_j) Δx_i Δx_j = (∆x)^T H(x_0 + tΔx) (∆x). g''(0t) = (∆x)^T H(x_0 + otΔx) (∆x).</p>
-<p>Take t=1, we get:</p>
-<p>If x_0 is a local maximum (minimum) of f, then ∇f(x_0) = 0. The condition is that f is differentiable at x_0. x_0 is a critical point, it is a necessary condition for local extremum. Suppose f is twice continuously differentiable in a neighborhood B(x_0, δ) of x_0. If the Hessian matrix H(x_0) is positive definite, then x_0 is a local minimum; otherwise, x_0 is a local maximum.</p>
-<p>Conditional Extremum Problem:</p>
-<p>Find min(max) f(x_1, x_2, ..., x_n) subject to φ(x_1, x_2, ..., x_n) = 0.</p>
-<p>Given f: Ω ⊂ R^n → R, φ: Ω ⊂ R^n → R are both continuously differentiable functions, and ∂φ/∂x_i is not zero. Then the extremum of the conditional extremum problem in Ω is a Lagrange function:</p>
-<p>L(x_1, x_2, ..., x_n, λ) = f(x_1, x_2, ..., x_n) + λφ(x_1, x_2, ..., x_n).</p>
-<p>The Lagrange function satisfies:</p>
-<p>∂L/∂x_i = ∂f/∂x_i + λ ∂φ/∂x_i = 0 for i = 1, 2, ..., n-1.</p>
-<p>∂L/∂λ = φ(x_1, x_2, ..., x_n) = 0.</p>
-<p>Thus, ∂f/∂x_i = -λ ∂φ/∂x_i for i = 1, 2, ..., n-1. Therefore, ∂f/∂x_i / ∂φ/∂x_i = -λ.</p>
+<p><strong>Proof.</strong> Put $g(t) = f(X_0 + t\,\Delta X)$ for $t \in [0, 1]$, so that $g(0) = f(X_0)$ and $g(1) = f(X)$. This is a function of one variable, and the one-variable Taylor formula with Lagrange remainder gives, for some $\theta \in (0,1)$,</p>
+$$ g(1) = g(0) + g'(0) + \tfrac{1}{2}g''(\theta) $$
+<p>By the chain rule,</p>
+$$ g'(t) = \sum_{i=1}^{n}\frac{\partial f}{\partial x_i}\big(X_0 + t\Delta X\big)\,\Delta x_i = J\big(f(X_0 + t\Delta X)\big)\,\Delta X, \qquad g'(0) = J\big(f(X_0)\big)\,\Delta X $$
+$$ g''(t) = \sum_{i=1}^{n}\sum_{j=1}^{n}\frac{\partial^2 f}{\partial x_i \partial x_j}\big(X_0 + t\Delta X\big)\,\Delta x_i\,\Delta x_j = (\Delta X)^{\mathsf{T}}H\big(X_0 + t\Delta X\big)\,\Delta X $$
+<p>Writing $X^{*} = X_0 + \theta\,\Delta X$ gives the formula of the previous page. $\blacksquare$</p>
+
+<p><strong>Unconstrained extrema.</strong> If $f$ is differentiable at $X_0$ and $X_0$ is a local extremum, then</p>
+$$ \nabla f(X_0) = \vec{0} $$
+<p>&mdash; a <em>necessary</em> condition, since each partial derivative is the derivative of a one-variable function with an extremum there. A point with $\nabla f = \vec{0}$ is a <strong>critical point</strong>.</p>
+<p>Let $f \in C^2$ on some $B(X_0, \delta)$ with $\nabla f(X_0) = \vec{0}$. Then Taylor's formula reads $f(X) - f(X_0) = \tfrac12 (\Delta X)^{\mathsf{T}}H(X^{*})\Delta X$, and by continuity of the second derivatives the sign near $X_0$ is governed by $H(X_0)$:</p>
+<ul>
+<li>$H(X_0)$ <strong>positive definite</strong> &mdash; $X_0$ is a strict local <em>minimum</em>;</li>
+<li>$H(X_0)$ <strong>negative definite</strong> &mdash; a strict local <em>maximum</em>;</li>
+<li>$H(X_0)$ <strong>indefinite</strong> &mdash; a <em>saddle</em>, no extremum;</li>
+<li>$H(X_0)$ semidefinite but singular &mdash; the test is inconclusive and higher terms must be examined.</li>
+</ul>
+<p>For $n = 2$ this is the familiar $AC - B^2$ test, $A = f_{xx}$, $B = f_{xy}$, $C = f_{yy}$: $AC - B^2 > 0$ with $A > 0$ a minimum, with $A &lt; 0$ a maximum, and $AC - B^2 &lt; 0$ a saddle.</p>
+
+<p><strong>Constrained extrema &mdash; Lagrange multipliers.</strong> To extremise $f(x_1, \ldots, x_n)$ subject to $\varphi(x_1, \ldots, x_n) = 0$, with $f, \varphi \in C^1$ and $\nabla\varphi \neq \vec{0}$ on the constraint set, form the Lagrange function</p>
+$$ L(x_1, \ldots, x_n, \lambda) = f(x_1, \ldots, x_n) + \lambda\,\varphi(x_1, \ldots, x_n) $$
+<p>and set all its partial derivatives to zero:</p>
+$$ \frac{\partial L}{\partial x_i} = \frac{\partial f}{\partial x_i} + \lambda\frac{\partial\varphi}{\partial x_i} = 0, \quad i = 1, 2, \ldots, n, \qquad \frac{\partial L}{\partial \lambda} = \varphi(x_1, \ldots, x_n) = 0 $$
+<p>$n+1$ equations in $n+1$ unknowns. The first $n$ say</p>
+$$ \nabla f = -\lambda\,\nabla\varphi \qquad\text{that is}\qquad \frac{\partial f/\partial x_1}{\partial \varphi/\partial x_1} = \cdots = \frac{\partial f/\partial x_n}{\partial \varphi/\partial x_n} = -\lambda $$
+<p>so the two gradients are parallel: at a constrained extremum the level set of $f$ touches the constraint surface instead of crossing it. With $m$ constraints $\varphi_1 = \cdots = \varphi_m = 0$ one multiplier is introduced per constraint, and the condition becomes $\nabla f = -\sum_k \lambda_k \nabla\varphi_k$.</p>
+    
     </div>
   </div>
 
@@ -1726,33 +1743,37 @@ $$ d^n z = \left(\frac{\partial}{\partial x}dx + \frac{\partial}{\partial y}dy\r
   <div class="page-card" id="p1-pg62">
     <div class="page-number">Page 62</div>
     <div class="page-content">
-      <h3>Double Integrals</h3>
-<h4>Double Integral Algorithms:</h4>
+<h3>Double Integrals</h3>
+<h4>Evaluating a double integral</h4>
 <ul>
-<li><strong>Iterated Integration Method:</strong></li>
+<li><strong>By iterated integration.</strong> Over a region bounded above and below by graphs,</li>
 </ul>
-<p>$$\iint_{D} f(x, y) \, dx dy = \int_{a}^{b} dx \int_{g(x)}^{h(x)} f(x, y) \, dy$$</p>
-<p>$$= \int_{c}^{d} dy \int_{x(y)}^{x(y)} f(x, y) \, dx$$</p>
+$$ \iint_{D} f(x, y)\,dx\,dy = \int_{a}^{b}dx\int_{y_1(x)}^{y_2(x)} f(x, y)\,dy = \int_{c}^{d}dy\int_{x_1(y)}^{x_2(y)} f(x, y)\,dx $$
+<p>the two orders agreeing when $f$ is continuous on $D$ (Fubini). Choosing the convenient order, or splitting $D$ into pieces of the two types, is the whole of the technique.</p>
 <ul>
-<li><strong>Change of Variables Method:</strong></li>
+<li><strong>By change of variables.</strong> If $(u,v) \mapsto (x,y)$ is one-to-one with non-vanishing Jacobian,</li>
 </ul>
-<p>$$\iint_{D} f(x, y) \, dx dy = \iint_{D'} f(x(u, v), y(u, v)) \left| \frac{\partial(x, y)}{\partial(u, v)} \right| \, du dv$$</p>
-<h4>Triple Integrals</h4>
-<h4>Triple Integral Algorithms:</h4>
-<p>1. <strong>Iterated Integration Method:</strong></p>
-<p>$$\iiint_{D} f(x, y, z) \, dv = \int_{a}^{b} dx \int_{g(x)}^{h(x)} dy \int_{z(x, y)}^{z(x, y)} f(x, y, z) \, dz$$</p>
-<ul>
-<li><strong>Change of Variables Method:</strong></li>
-</ul>
-<p>$$\iiint_{D} f(x, y, z) \, dv = \iiint_{D'} f(x(u, v, w), y(u, v, w), z(u, v, w)) \left| \frac{\partial(x, y, z)}{\partial(u, v, w)} \right| \, du dv dw$$</p>
-<h4>Cylindrical Coordinates:</h4>
-<p>$$x = \rho \cos \phi, \quad y = \rho \sin \phi, \quad z = z$$</p>
-<p>$$\frac{\partial(x, y, z)}{\partial(\rho, \phi, z)} = \begin{vmatrix} \cos \phi & -\rho \sin \phi & 0 \\ \sin \phi & \rho \cos \phi & 0 \\ 0 & 0 & 1 \end{vmatrix} = \rho$$</p>
-<p>$$\therefore \iiint_{D} f(x, y, z) \, dv = \iiint_{D'} f(\rho \cos \phi, \rho \sin \phi, z) \, \rho \, d\rho d\phi dz$$</p>
-<h4>Spherical Coordinates:</h4>
-<p>$$x = r \cos \theta \cos \phi, \quad y = r \cos \theta \sin \phi, \quad z = r \sin \theta$$</p>
-<p>$$\frac{\partial(x, y, z)}{\partial(r, \theta, \phi)} = \begin{vmatrix} \cos \theta \cos \phi & -r \sin \theta \cos \phi & r \cos \theta \cos \phi \\ \cos \theta \sin \phi & -r \sin \theta \sin \phi & r \cos \theta \sin \phi \\ \sin \theta & 0 & r \cos \theta \end{vmatrix} = r^2 \sin \theta$$</p>
-<p>$$\therefore \iiint_{D} f(x, y, z) \, dv = \iiint_{D'} f(r \cos \theta \cos \phi, r \cos \theta \sin \phi, r \sin \theta) r^2 \sin \theta \, dr d\theta d\phi$$</p>
+$$ \iint_{D} f(x, y)\,dx\,dy = \iint_{D'} f\big(x(u,v),\, y(u,v)\big)\left|\frac{\partial(x,y)}{\partial(u,v)}\right|du\,dv $$
+<p>In polar coordinates $x = \rho\cos\varphi$, $y = \rho\sin\varphi$ the Jacobian is $\rho$, giving $dx\,dy = \rho\,d\rho\,d\varphi$.</p>
+
+<h4>Triple integrals</h4>
+<p><strong>1. Iterated integration.</strong></p>
+$$ \iiint_{\Omega} f(x, y, z)\,dv = \int_{a}^{b}dx\int_{y_1(x)}^{y_2(x)}dy\int_{z_1(x,y)}^{z_2(x,y)} f(x, y, z)\,dz $$
+<p><strong>2. Change of variables.</strong></p>
+$$ \iiint_{\Omega} f(x,y,z)\,dv = \iiint_{\Omega'} f\big(x(u,v,w),\, y(u,v,w),\, z(u,v,w)\big)\left|\frac{\partial(x,y,z)}{\partial(u,v,w)}\right|du\,dv\,dw $$
+
+<h4>Cylindrical coordinates</h4>
+$$ x = \rho\cos\varphi, \qquad y = \rho\sin\varphi, \qquad z = z $$
+$$ \frac{\partial(x,y,z)}{\partial(\rho,\varphi,z)} = \begin{vmatrix} \cos\varphi & -\rho\sin\varphi & 0 \\ \sin\varphi & \rho\cos\varphi & 0 \\ 0 & 0 & 1\end{vmatrix} = \rho $$
+$$ \therefore\ \iiint_{\Omega} f(x,y,z)\,dv = \iiint_{\Omega'} f\big(\rho\cos\varphi,\, \rho\sin\varphi,\, z\big)\,\rho\;d\rho\,d\varphi\,dz $$
+
+<h4>Spherical coordinates</h4>
+<p>With $\theta$ measured from the positive $z$-axis (the colatitude), $0 \le \theta \le \pi$, $0 \le \varphi &lt; 2\pi$,</p>
+$$ x = r\sin\theta\cos\varphi, \qquad y = r\sin\theta\sin\varphi, \qquad z = r\cos\theta $$
+$$ \frac{\partial(x,y,z)}{\partial(r,\theta,\varphi)} = \begin{vmatrix} \sin\theta\cos\varphi & r\cos\theta\cos\varphi & -r\sin\theta\sin\varphi \\ \sin\theta\sin\varphi & r\cos\theta\sin\varphi & \phantom{-}r\sin\theta\cos\varphi \\ \cos\theta & -r\sin\theta & 0 \end{vmatrix} = r^2\sin\theta $$
+$$ \therefore\ \iiint_{\Omega} f(x,y,z)\,dv = \iiint_{\Omega'} f\big(r\sin\theta\cos\varphi,\, r\sin\theta\sin\varphi,\, r\cos\theta\big)\,r^2\sin\theta\;dr\,d\theta\,d\varphi $$
+<p>(If instead $\theta$ is taken as the latitude, so that $z = r\sin\theta$, the factor becomes $r^2\cos\theta$. The columns of the determinant must be the derivatives with respect to $r$, $\theta$, $\varphi$ in that order.)</p>
+    
     </div>
   </div>
 
@@ -1760,23 +1781,23 @@ $$ d^n z = \left(\frac{\partial}{\partial x}dx + \frac{\partial}{\partial y}dy\r
   <div class="page-card" id="p1-pg63">
     <div class="page-number">Page 63</div>
     <div class="page-content">
-      <p><strong>Surface Area Problem:</strong></p>
-<p>Space surface parametric equations: x = x(u, v), y = y(u, v), z = z(u, v). It determines a vector-valued function F:</p>
-<p>F(u, v) = (x, y, z) = (x(u, v), y(u, v), z(u, v))</p>
-<p>When ∂(x, y, z) / ∂(u, v) is non-zero, O-uv is O-xyz in the point-to-point correspondence.</p>
-<p>(Surface) (Surface)</p>
-<p>Given S = ∫∫ √(EG - F²) dudv. Where</p>
-<p>E = F_u² = (∂x/∂u)² + (∂y/∂u)² + (∂z/∂u)²</p>
-<p>G = F_v² = (∂x/∂v)² + (∂y/∂v)² + (∂z/∂v)²</p>
-<p>F = F_u - F_v = (∂x/∂u - ∂x/∂v)² + (∂y/∂u - ∂y/∂v)² + (∂z/∂u - ∂z/∂v)²</p>
-<p>Specifically, for x, y parametric equations, F(x, y) = (x, y, f(x, y)), (x, y) ∈ Dxy</p>
-<p>Then S = ∬ √(1 + (∂z/∂x)² + (∂z/∂y)²) dxdy. Where</p>
-<p>E = 1 + (∂z/∂x)²</p>
-<p>G = 1 + (∂z/∂y)²</p>
-<p>F = (∂z/∂x)² + (∂z/∂y)²</p>
-<p>(∂z/∂x)² = (∂z/∂x)² + (∂z/∂x)² + (∂z/∂x)²</p>
-<p>(∂z/∂y)² = (∂z/∂y)² + (∂z/∂y)² + (∂z/∂y)²</p>
-<p>(∂z/∂x)² + (∂z/∂y)² = (∂z/∂x)² + (∂z/∂y)² + (∂z/∂x)² + (∂z/∂y)²</p>
+<p><strong>Area of a surface</strong></p>
+<p>A surface given parametrically by $x = x(u,v)$, $y = y(u,v)$, $z = z(u,v)$ determines the vector function</p>
+$$ \vec{r}(u, v) = \big(x(u,v),\, y(u,v),\, z(u,v)\big), \qquad (u,v) \in D_{uv} $$
+<p>Where $\vec{r}_u \times \vec{r}_v \neq \vec{0}$ the correspondence between $D_{uv}$ and the surface is one-to-one, and a small coordinate rectangle $du\,dv$ maps to a parallelogram with sides $\vec{r}_u\,du$ and $\vec{r}_v\,dv$, of area $\|\vec{r}_u \times \vec{r}_v\|\,du\,dv$. Hence</p>
+$$ S = \iint_{D_{uv}} \big\|\vec{r}_u \times \vec{r}_v\big\|\,du\,dv = \iint_{D_{uv}} \sqrt{EG - F^2}\;du\,dv $$
+<p>using Lagrange's identity $\|\vec{r}_u \times \vec{r}_v\|^2 = \|\vec{r}_u\|^2\|\vec{r}_v\|^2 - (\vec{r}_u\cdot\vec{r}_v)^2$, where</p>
+$$ E = \vec{r}_u \cdot \vec{r}_u = \left(\frac{\partial x}{\partial u}\right)^2 + \left(\frac{\partial y}{\partial u}\right)^2 + \left(\frac{\partial z}{\partial u}\right)^2 $$
+$$ G = \vec{r}_v \cdot \vec{r}_v = \left(\frac{\partial x}{\partial v}\right)^2 + \left(\frac{\partial y}{\partial v}\right)^2 + \left(\frac{\partial z}{\partial v}\right)^2 $$
+$$ F = \vec{r}_u \cdot \vec{r}_v = \frac{\partial x}{\partial u}\frac{\partial x}{\partial v} + \frac{\partial y}{\partial u}\frac{\partial y}{\partial v} + \frac{\partial z}{\partial u}\frac{\partial z}{\partial v} $$
+<p>These are the coefficients of the first fundamental form of Chapter 7 &mdash; the area of a surface is part of its intrinsic geometry.</p>
+<p><strong>The graph of a function.</strong> For $z = f(x,y)$ take $u = x$, $v = y$, so that $\vec{r}(x,y) = \big(x,\, y,\, f(x,y)\big)$ and</p>
+$$ \vec{r}_x = \left(1,\, 0,\, \frac{\partial z}{\partial x}\right), \qquad \vec{r}_y = \left(0,\, 1,\, \frac{\partial z}{\partial y}\right) $$
+$$ E = 1 + \left(\frac{\partial z}{\partial x}\right)^2, \qquad F = \frac{\partial z}{\partial x}\frac{\partial z}{\partial y}, \qquad G = 1 + \left(\frac{\partial z}{\partial y}\right)^2 $$
+$$ EG - F^2 = \left[1 + \left(\frac{\partial z}{\partial x}\right)^2\right]\left[1 + \left(\frac{\partial z}{\partial y}\right)^2\right] - \left(\frac{\partial z}{\partial x}\right)^2\left(\frac{\partial z}{\partial y}\right)^2 = 1 + \left(\frac{\partial z}{\partial x}\right)^2 + \left(\frac{\partial z}{\partial y}\right)^2 $$
+<p>so that</p>
+$$ S = \iint_{D_{xy}} \sqrt{1 + \left(\frac{\partial z}{\partial x}\right)^2 + \left(\frac{\partial z}{\partial y}\right)^2}\;dx\,dy $$
+    
     </div>
   </div>
 
@@ -1792,15 +1813,15 @@ $$ d^n z = \left(\frac{\partial}{\partial x}dx + \frac{\partial}{\partial y}dy\r
 <ul>
 <li>First-Kind Line Integral</li>
 </ul>
-<p>$$\int_{L} f(x, y, z) dl = \sum_{i=1}^{n} f(\xi_i, \eta_i, \zeta_i) \Delta l$$</p>
+<p>$$\int_{L} f(x, y, z)\,dl = \lim_{\Delta \to 0}\sum_{i=1}^{n} f(\xi_i, \eta_i, \zeta_i)\,\Delta l_i$$</p>
 <p>(1) $$\int_{AB} f(x, y, z) dl = \int_{BA} f(x, y, z) dl$$</p>
 <p>(2) $$\int_{L} f(x, y, z) dl = \int_{L_1} f(x, y, z) dl + \int_{L_2} f(x, y, z) dl$$</p>
 <p>(3) Mean Value Theorem: If the function f(x, y, z) is continuous on L, then there exists a point (ξ, η, ζ) in L such that $$\int_{L} f(x, y, z) dl = f(\xi, \eta, \zeta) L$$</p>
 <p>$$dl = \sqrt{[x'(t)]^2 + [y'(t)]^2 + [z'(t)]^2} dt$$</p>
 <p>$$\therefore \int_{L} f(x, y, z) dl = \int_{a}^{b} f(x(t), y(t), z(t)) \sqrt{[x'(t)]^2 + [y'(t)]^2 + [z'(t)]^2} dt$$</p>
 <p>2. First-Kind Surface Integral</p>
-<p>$$\iint_{S} f(x, y, z) ds = \sum_{i=1}^{n} f(\xi_i, \eta_i, \zeta_i) \Delta S_i$$</p>
-<p>Assume S is smooth, its parametric equation is F(x, y, z) = F(u, v)</p>
+<p>$$\iint_{S} f(x, y, z)\,dS = \lim_{\Delta \to 0}\sum_{i=1}^{n} f(\xi_i, \eta_i, \zeta_i)\,\Delta S_i$$</p>
+<p>If $S$ is smooth with parametrisation $\vec{r} = \vec{r}(u,v)$, then $dS = \sqrt{EG-F^2}\,du\,dv$ and</p>
 <p>$$\iint_{S} f(x, y, z) ds = \iint_{D_{uv}} f(x(u, v), y(u, v), z(u, v)) \sqrt{EG - F^2} du dv$$</p>
     </div>
   </div>
@@ -1809,22 +1830,29 @@ $$ d^n z = \left(\frac{\partial}{\partial x}dx + \frac{\partial}{\partial y}dy\r
   <div class="page-card" id="p1-pg65">
     <div class="page-number">Page 65</div>
     <div class="page-content">
-      <h3>Chapter IV. Second Kind Line Integrals and Second Kind Surface Integrals</h3>
-<h4>1. Second Kind Line Integrals</h4>
-<p>$$\int_{L(A)}^{(B)} F \cdot d\vec{r} = \int_{L(B)}^{(B)} X(x, y, z) dx + Y(x, y, z) dy + Z(x, y, z) dz$$</p>
-<p>$$= \lim_{\Delta \to 0} \sum_{i=1}^{n} [X(\xi_i, \eta_i, \zeta_i) \Delta x_i + Y(\xi_i, \eta_i, \zeta_i) \Delta y_i + Z(\xi_i, \eta_i, \zeta_i) \Delta z_i]$$</p>
-<p>(1) $$\int_{L(A)}^{(B)} F \cdot d\vec{r} = -\int_{L(B)}^{(A)} F \cdot d\vec{r}$$</p>
-<p>(2) $$\int_{L(A)}^{(A)} F \cdot d\vec{r} = \int_{L(A_1)}^{(A_2)} F \cdot d\vec{r} + \int_{L(A_2)}^{(A_1)} F \cdot d\vec{r}$$</p>
-<p>(3) When the path L is a closed curve, the counterclockwise direction is the positive direction: $$\oint_{L^+} F \cdot d\vec{r}$$</p>
-<p>$$\oint_{L^+} F \cdot d\vec{r} = \oint_{L^+} F \cdot d\vec{r} + \oint_{L^+} F \cdot d\vec{r}$$</p>
-<p>Given L is a smooth curve in R^3: $$x = x(t), y = y(t), z = z(t)$$</p>
-<p>Vector function $$F(x, y, z) = (P(x, y, z), Q(x, y, z), R(x, y, z))$$</p>
-<p>Then $$\int_{L(A)}^{(B)} P(x, y, z) dx = \int_{a}^{b} P(x(t), y(t), z(t)) x'(t) dt$$</p>
-<p>$$\int_{L(A)}^{(B)} Q(x, y, z) dy = \int_{a}^{b} Q(x(t), y(t), z(t)) y'(t) dt$$</p>
-<p>$$\int_{L(A)}^{(B)} R(x, y, z) dz = \int_{a}^{b} R(x(t), y(t), z(t)) z'(t) dt$$</p>
-<p>The sum of these is $$\int_{L(A)}^{(B)} (P, Q, R) \left(\frac{dx}{dt}, \frac{dy}{dt}, \frac{dz}{dt}\right) dt$$</p>
-<p>Simultaneously, $$\int_{L(A)}^{(B)} F \cdot d\vec{r} = \int_{L(A)}^{(B)} P dx + Q dy + R dz = \int_{L(A)}^{(B)} (P \cos \alpha + Q \cos \beta + R \cos \gamma) dl$$</p>
-<p>This is related to the first kind line integral.</p>
+<h3>Chapter IV. Line and surface integrals of the second kind</h3>
+<h4>1. Line integrals of the second kind</h4>
+<p>These integrate a <em>vector</em> field along an <em>oriented</em> curve &mdash; the work done by $\vec{F}$ along $L$ from $A$ to $B$:</p>
+$$ \int_{L(A)}^{(B)} \vec{F}\cdot d\vec{r} = \int_{L(A)}^{(B)} X\,dx + Y\,dy + Z\,dz = \lim_{\Delta \to 0}\sum_{i=1}^{n}\Big[X(\xi_i,\eta_i,\zeta_i)\Delta x_i + Y(\xi_i,\eta_i,\zeta_i)\Delta y_i + Z(\xi_i,\eta_i,\zeta_i)\Delta z_i\Big] $$
+<p><strong>Properties.</strong></p>
+<ol>
+<li><strong>Orientation.</strong> Reversing the path reverses the sign &mdash; unlike a first-kind integral, which is unchanged:
+  $$ \int_{L(A)}^{(B)} \vec{F}\cdot d\vec{r} = -\int_{L(B)}^{(A)} \vec{F}\cdot d\vec{r} $$
+</li>
+<li><strong>Additivity.</strong> Splitting the path at an intermediate point $C$,
+  $$ \int_{L(A)}^{(B)} \vec{F}\cdot d\vec{r} = \int_{L(A)}^{(C)} \vec{F}\cdot d\vec{r} + \int_{L(C)}^{(B)} \vec{F}\cdot d\vec{r} $$
+</li>
+<li><strong>Closed paths.</strong> For a closed curve the positive sense is anticlockwise (the interior on the left), written $\oint_{L^{+}}\vec{F}\cdot d\vec{r}$.</li>
+</ol>
+<p><strong>Computation.</strong> Let $L$ be smooth in $\mathbb{R}^3$, $x = x(t)$, $y = y(t)$, $z = z(t)$ with $t$ running from $a$ to $b$ in the direction of the orientation, and $\vec{F} = \big(P, Q, R\big)$. Then</p>
+$$ \int_{L(A)}^{(B)} P\,dx = \int_{a}^{b} P\big(x(t), y(t), z(t)\big)\,x'(t)\,dt $$
+$$ \int_{L(A)}^{(B)} Q\,dy = \int_{a}^{b} Q\big(x(t), y(t), z(t)\big)\,y'(t)\,dt, \qquad \int_{L(A)}^{(B)} R\,dz = \int_{a}^{b} R\big(x(t), y(t), z(t)\big)\,z'(t)\,dt $$
+<p>and adding,</p>
+$$ \int_{L(A)}^{(B)} \vec{F}\cdot d\vec{r} = \int_{a}^{b}\big(P,\, Q,\, R\big)\cdot\left(\frac{dx}{dt},\, \frac{dy}{dt},\, \frac{dz}{dt}\right)dt $$
+<p><strong>Relation to the first kind.</strong> Since $d\vec{r} = \vec{T}\,dl$ with $\vec{T} = (\cos\alpha, \cos\beta, \cos\gamma)$ the unit tangent in the direction of the orientation,</p>
+$$ \int_{L(A)}^{(B)} \vec{F}\cdot d\vec{r} = \int_{L} P\,dx + Q\,dy + R\,dz = \int_{L}\big(P\cos\alpha + Q\cos\beta + R\cos\gamma\big)\,dl $$
+<p>so a second-kind integral is a first-kind integral of the tangential component of $\vec{F}$; the orientation is carried entirely by $\vec{T}$.</p>
+    
     </div>
   </div>
 
@@ -1839,7 +1867,7 @@ $$ d^n z = \left(\frac{\partial}{\partial x}dx + \frac{\partial}{\partial y}dy\r
 <p>$$\begin{cases} x = x(u, v) \\ y = y(u, v) \\ z = z(u, v) \end{cases} (u, v) \in D_{uv} \subset R^2$$</p>
 <p>$$\vec{n}_2 = \pm \left( \frac{\partial x}{\partial u}, \frac{\partial y}{\partial u}, \frac{\partial z}{\partial u} \right) \times \left( \frac{\partial x}{\partial v}, \frac{\partial y}{\partial v}, \frac{\partial z}{\partial v} \right) \neq \vec{0}$$</p>
 <p>$$\iint \vec{V}(x, y, z) \cdot d\vec{S} = \lim_{\Delta S \to 0} \sum_{i=1}^n \vec{V}(Q_i) \cdot \Delta \vec{S}_i = \iint \vec{V} \cdot d\vec{S} \cdot \vec{n}^0$$</p>
-<p>$$= \iint \left( \begin{array}{c} \cos \alpha \\ \cos \beta \\ \cos \gamma \end{array} \right) \cdot d\vec{S} = \iint (P, Q, R) \left( \begin{array}{c} \cos \alpha \\ \cos \beta \\ \cos \gamma \end{array} \right) \cdot d\vec{S} = \iint (P \cos \alpha + Q \cos \beta + R \cos \gamma) d\vec{S}$$</p>
+<p>$$= \iint_{S} (P,\, Q,\, R)\cdot\big(\cos\alpha,\, \cos\beta,\, \cos\gamma\big)\,dS = \iint_{S} \big(P\cos\alpha + Q\cos\beta + R\cos\gamma\big)\,dS$$</p>
 <p>$$= \iint P dy \wedge dz + Q dz \wedge dx + R dx \wedge dy$$</p>
 <p>$$\left\{ \begin{array}{l} \text{Orientation:} \quad \iint \vec{V} \cdot d\vec{S} = -\iint \vec{V} \cdot d\vec{S} \\ \text{Additivity (consistent side):} \quad \iint \vec{V} \cdot d\vec{S} = \iint_{S_1} \vec{V} \cdot d\vec{S} + \iint_{S_2} \vec{V} \cdot d\vec{S} \end{array} \right.$$</p>
 <p>$$\because \vec{n}^0 = \pm \frac{\vec{r}_u \times \vec{r}_v}{\|\vec{r}_u \times \vec{r}_v\|} = \pm \frac{(A, B, C)}{\sqrt{A^2 + B^2 + C^2}} = \pm (\cos \alpha, \cos \beta, \cos \gamma)$$</p>
