@@ -6290,67 +6290,95 @@
     
   <div class="page" id="net-page-21">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 21</div>
-  <p><strong>2. Virtual Circuits and Datagrams</strong></p>
-  <p><strong>Issue:</strong> Datagram vs. VC Subnet</p>
-  <p>| Circuit Establishment | X | √ |
-|-----------------------|---|---|
-| Addressing            | Source IP & Destination IP | Short VC number |
-| State Information     | X | √ |
-| Routing               | Independent routing per segment | VC routing |
-| Congestion Control    | See Transport Layer | Each VC has its own buffer |</p>
-  <p><strong>2. Internet Network Layer Protocols</strong></p>
-  <p><strong>1. IP</strong></p>
-  <p>| Field Name           | Bit Length | Description |
-|----------------------|------------|-------------|
-| Version              | 4 bits     | Version of the IP protocol |
-| Header Length        | 4 bits     | Total length of the header in 32-bit words |
-| Type of Service      | 8 bits     | Type of service (TOS) |
-| Total Length         | 16 bits    | Total length of the packet in 16-bit words |
-| Identification       | 16 bits    | Packet identification number |
-| Flags                 | 3 bits     | Flags: DF (Don't Fragment), MF (More Fragments), and RF (Router Alert) |
-| Fragment Offset      | 13 bits    | Fragment offset in 16-bit words (mod 8 = 0) |
-| Time to Live         | 8 bits     | Time to live (TTL) |
-| Protocol             | 8 bits     | Protocol type |
-| Header Checksum      | 16 bits    | Header checksum |
-| Source Address       | 32 bits    | Source IP address |
-| Destination Address  | 32 bits    | Destination IP address |
-| Options              | ≤ 40 bytes | Options (mod 4 = 0) |</p>
-  <p><strong>CIDR: Classless Inter-Domain Routing: Subnet Mask, Longest Match</strong></p>
-  <p><strong>2. ARP / RARP</strong></p>
-  <p>| IP → MAC | Intra-network: Use ARP table to find the MAC address; Inter-network: Query gateway. Booting network broadcast. |
-|---------|-----------------------------------------------------------|
-| MAC → IP | Used to resolve MAC addresses. |</p>
-  <p><strong>3. ICMP: Internet Control Message Protocol</strong></p>
-  <p>- Internet Control Message Protocol</p>
+      <p>&#9313; <strong>The virtual circuit against the datagram.</strong></p>
+      <table>
+        <tr><th>Issue</th><th>Datagram Subnet</th><th>VC Subnet</th></tr>
+        <tr><td>setting up a circuit</td><td>&#10007;</td><td>&#10003;</td></tr>
+        <tr><td>addressing</td><td>source IP and destination IP</td><td>a short VC number</td></tr>
+        <tr><td>state kept</td><td>&#10007;</td><td>&#10003;</td></tr>
+        <tr><td>routing</td><td>each packet routed on its own</td><td>routed by the VC</td></tr>
+        <tr><td>congestion control</td><td>hard to come by</td><td>buffers set aside beforehand for each VC</td></tr>
+      </table>
+
+      <p><strong>2. The network-layer protocols of the Internet.</strong></p>
+      <p>&#9312; <strong>IP.</strong></p>
+      <table>
+        <tr><td>4 b version</td><td>4 b length of the packet header</td><td>8 b type of service</td><td>16 b total length</td></tr>
+        <tr><td>16 b identification</td><td>1 b null</td><td>1 b DF &mdash; do not fragment</td><td>1 b MF &mdash; more fragments</td></tr>
+        <tr><td colspan="4">13 b fragment offset &mdash; a multiple of 8 B</td></tr>
+        <tr><td>8 b time to live</td><td>8 b protocol</td><td colspan="2">16 b header checksum</td></tr>
+        <tr><td colspan="4">32 b source address</td></tr>
+        <tr><td colspan="4">32 b destination address</td></tr>
+        <tr><td colspan="4">at most 40 B of options, a multiple of 4 B</td></tr>
+      </table>
+      <table>
+        <tr><td>all 0s</td><td>this network, or this host</td></tr>
+        <tr><td>all 1s</td><td>the broadcast address</td></tr>
+      </table>
+      <p>CIDR, classless inter-domain routing: a sub-network mask, and the longest match wins.</p>
+      <p>&#9313; <strong>ARP and RARP.</strong></p>
+      <table>
+        <tr><td>IP &rarr; MAC</td><td>inside the sub-network, the destination IP is looked for in the ARP table; outside it, the gateway is asked. When nothing is found, an ARP broadcast goes out over the sub-network.</td></tr>
+        <tr><td>MAC &rarr; IP</td><td>for a diskless workstation starting up</td></tr>
+      </table>
+      <p>&#9314; <strong>ICMP</strong> &mdash; the Internet control message protocol. Its messages are wrapped inside IP packets; <code>ping</code> uses it.</p>
   </div>
   <hr />
 
     
   <div class="page" id="net-page-22">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 22</div>
-  <p>3) Border Gateway Protocol (BGP).</p>
-  <p>Hierarchical routing reduces the size of the routing table and reduces the amount of routing updates.
-Inter-domain routing: emphasizes policies.
-Transmits routing information through TCP, distance vector method.</p>
-  <p>IPv6.
-128-bit address, 13 to 7 bits. No IHL, Protocol, Checksum. Hosts and routers are not segmented.
-IPv4 to IPv6: dual stack; tunneling; tunnel (used as a IPv4 tunnel)</p>
-  <p>Transmission layer technology.
-Function: eliminate the unreliability of the network layer.
-Services:
-- Connection-oriented: service model: connection-oriented service
-- Connectionless: Berkeley Sockets.</p>
-<div class="figure"><img src="images/net_page_22_diag_1.png" class="diagram" alt="Page 22 Diagram 1" /></div>
-  <p>Address: Transport Service Access Point (TSAP) (IP address, port).</p>
-  <p>{Pre-arranged access
-- Name server or domain server lookup: => initial connection protocol.</p>
-  <p>Establishing connection three-way handshake:
-A sends a CR TPDU with sequence number X.
-B sends a CC TPDU with sequence number Y, confirming the CR TPDU with sequence number X.
-A sends a CR TPDU with sequence number X+1 and the first data TPDU, confirming the sequence number Y of the CR TPDU.
-The connection is established through a three-way handshake + timer mechanism.</p>
+      <p>&#9315; <strong>The border gateway protocol, BGP.</strong></p>
+      <p>Routing in layers makes the routing tables smaller and cuts down the traffic of routing updates.</p>
+      <p>Routing between domains turns on policy. The routing information is carried over TCP, and the method is the distance-vector one.</p>
 
-  <div class="figure"><img src="images/net_page_22_diag_2.png" class="diagram" alt="Page 22 Fallback Diagram" /></div>
+      <p><strong>IPv6.</strong></p>
+      <p>A 128-bit address; 13 fields come down to 7; there is no IHL, no Protocol and no Checksum field. The host fragments; the routers do not fragment at all.</p>
+      <p>Going from IPv4 to IPv6: a double stack; translation; or tunnelling &mdash; the IPv4 packet carried as the payload.</p>
+
+      <h3>VIII. The techniques of the transport layer</h3>
+      <p><em>What it does:</em> it takes away the undependability of the network layer.</p>
+      <table>
+        <tr><td><em>the service</em></td><td>connection-oriented, or connectionless</td></tr>
+        <tr><td><em>the service primitives</em></td><td>how the transport service is reached &mdash; Berkeley sockets</td></tr>
+      </table>
+      <figure>
+        <svg viewBox="0 0 620 160" style="width:100%;max-width:620px;height:auto" role="img" aria-label="The DPDU header, the NPDU header, the TPDU header and the TPDU payload laid out in a row; the NPDU payload spans the TPDU, and the DPDU payload spans the NPDU." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="pd22" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="20" y="22" width="580" height="38"/>
+            <path d="M160 22 V60 M300 22 V60 M420 22 V60"/>
+            <path d="M306 88 H594" marker-start="url(#pd22)" marker-end="url(#pd22)"/>
+            <path d="M166 128 H594" marker-start="url(#pd22)" marker-end="url(#pd22)"/>
+            <path d="M300 60 V94 M420 60 V94 M600 60 V134 M160 60 V134"/>
+          </g>
+          <g font-family="inherit" font-size="13.5" fill="#171719" text-anchor="middle">
+            <text x="90" y="46">DPDU header</text>
+            <text x="230" y="46">NPDU header</text>
+            <text x="360" y="46">TPDU header</text>
+            <text x="510" y="46">TPDU payload</text>
+            <text x="420" y="82">NPDU payload</text>
+            <text x="340" y="122">DPDU payload</text>
+          </g>
+        </svg>
+      </figure>
+      <p><em>Addressing:</em> the transport service access point, TSAP &mdash; an IP address and a port.</p>
+      <ul>
+        <li>a port settled beforehand, and reached as such;</li>
+        <li>or got from a name server or a directory server &mdash; the initial connection protocol.</li>
+      </ul>
+
+      <p><strong>Setting a connection up: the three-way handshake.</strong></p>
+      <ol>
+        <li>A sends a CR TPDU with sequence number $x$.</li>
+        <li>B sends a CC TPDU with sequence number $y$, acknowledging A's CR TPDU of sequence number $x$.</li>
+        <li>A sends its first data TPDU with sequence number $x+1$, acknowledging B's CR TPDU of sequence number $y$.</li>
+      </ol>
+      <p><strong>Letting a connection go:</strong> a three-way handshake with a timer.</p>
 
   </div>
   <hr />
