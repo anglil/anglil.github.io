@@ -4566,105 +4566,158 @@
     
   <div class="page" id="arch-page-3">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 3</div>
-  <p><strong>Page 3 of a Math Assignment</strong></p>
-  <p>4. Addressing Modes
-- <strong>Formal Address</strong>: Instruction address.
-- <strong>Effective Address (EA)</strong>: Calculated from formal address to get physical address.</p>
-  <p>III. Instruction Format Design
-1. <strong>Instruction Code Encoding</strong>:
-   - <strong>Huffman</strong>: H = -ΣP * log₂P
-   - <strong>Remainder</strong>: R = 1 + H / average code length
-   - <strong>Fixed Length</strong>: log₂n
-   - <strong>Huffman</strong>: Variable-length encoding
-   - <strong>Extension</strong>: Fixed-length prefix</p>
-  <p>2. <strong>Address Code Encoding</strong>:
-   - <strong>Register Direct</strong>: Instruction only specifies register
-   - <strong>Register Indirect</strong>: Address stored in register</p>
-  <p>3. <strong>Address Code and Instruction Code Combination</strong>:
-   - <strong>Instruction Code Extension Encoding Method</strong></p>
-  <p>4. <strong>CISC vs RISC</strong>
-   - <strong>CISC</strong>: Complex Instruction Set Computer: Instructions
-   - <strong>RISC</strong>: Reduced Instruction Set Computer: CP1
-   - <strong>Instruction Cycle</strong>: Load/store cycle
-   - <strong>Instruction Cycle</strong>: Load/store cycle</p>
-  <p>IV. ALU Design
-1. <strong>ALU Overview</strong>
-2. <strong>Arithmetic Logic Unit</strong>
-3. <strong>Shifters</strong>
-   - <strong>MSB</strong> determines arithmetic/logic/circular shift
-   - <strong>2-1 MUX</strong>: 0/1 - 0/2 - 0/4...
-   - <strong>4-1 MUX</strong>: 0/4/8/12 - 0/1/2/3...
-   - <strong>Funnel</strong>: Left: Left funnel; Right: Right funnel; Control: Select
-   - <strong>Barrel</strong>: Left: Left barrel; Right: Right barrel; Control: Select</p>
-  <p>V. Adder and Subtractor
-1. <strong>Carry-lookahead Adder (CLA)</strong>: 2T/cycle
-2. <strong>Carry-lookahead Subtractor (CLA)</strong>:
-   - <strong>Carry Generation</strong>: g_i = a_i ⊕ b_i
-   - <strong>Carry Propagation</strong>: p_i = a_i ⊕ b_i
-   - <strong>Carry Propagation</strong>: c_i = g_i + p_i ⊕ c_i = g_i + g_{i-1} ⊕ p_i + ... ⊕ c_{i-1} ⊕ p_i
-   - <strong>Sum</strong>: s_i = a_i ⊕ b_i ⊕ c_i = p_i ⊕ c_i</p>
-  <p>3. <strong>Inter-Stage Carry-lookahead Adder</strong>: 3T + 2T + 2T + T
-4. <strong>Inter-Stage Carry-lookahead Adder</strong>: Carry Pipeline
-   - <strong>Inter-Stage Carry Generation</strong>: g_i = a_i ⊕ b_i
-   - <strong>Inter-Stage Carry Propagation</strong>: p_i = a_i ⊕ b_i
-   - <strong>Inter-Stage Carry Propagation</strong>: c_i = g_i + p_i ⊕ c_i = g_i + g_{i-1} ⊕ p_i + ... ⊕ c_{i-1} ⊕ p_i
-   - <strong>Inter-Stage Carry Propagation</strong>: c_i = G_i + P_i ⊕ Inter-Stage Carry: 2T/CIN
-   - <strong>Sum</strong>: s_i = a_i ⊕ b_i ⊕ c_i = p_i ⊕ c_i</p>
-  <p>5. <strong>Subtractor</strong>: a - b = a + b + 1: c_i = 1</p>
+      <p><strong>4. Addressing modes.</strong></p>
+      <table>
+        <tr><td><em>the formal address</em></td><td>the address of the operand as it stands in the instruction</td></tr>
+        <tr><td><em>the effective address, EA</em></td><td>the physical address worked out from the formal address</td></tr>
+      </table>
+
+      <h3>III. Designing the format of an instruction</h3>
+      <p><strong>1. Encoding the operation code.</strong></p>
+      <p>$$\text{entropy } H = -\sum_{i=1}^{n} P_i \log_2 P_i, \qquad \text{redundancy } R = 1 + \frac{H}{\text{the mean code length of the encoding used}}$$</p>
+      <ul>
+        <li>&#9312; fixed length: $\log_2 n$;</li>
+        <li>&#9313; Huffman: a prefix code of varying length;</li>
+        <li>&#9314; extended: a prefix code of fixed lengths.</li>
+      </ul>
+
+      <p><strong>2. Encoding the address code.</strong></p>
+      <ul>
+        <li>&#9312; base addressing: the instruction holds nothing but the displacement;</li>
+        <li>&#9313; register indirect addressing: the address is kept in a register.</li>
+      </ul>
+
+      <p><strong>3. Joining the address code to the operation code</strong> &mdash; the extended-opcode method.</p>
+
+      <p><strong>4. CISC and RISC.</strong></p>
+      <table>
+        <tr><td><strong>CISC</strong> &mdash; complex instruction set computer: the instruction count &darr;</td><td>several clock cycles to one instruction; many instructions reach memory; there are special-purpose registers; it is hard to optimise the compiling</td></tr>
+        <tr><td><strong>RISC</strong> &mdash; reduced instruction set computer: CPI &darr;</td><td>one cycle to an instruction, memory accesses apart; only <code>load</code> and <code>store</code> reach memory; there are more general-purpose registers; the control logic is hard-wired; the compiling is optimised</td></tr>
+      </table>
+
+      <h3>IV. Designing the ALU</h3>
+      <p><strong>1. The ALU in outline. 2. The logic unit.</strong></p>
+      <p><strong>3. The shifter.</strong> The most significant bit settles whether the shift is arithmetic, logical or circular.</p>
+      <ul>
+        <li>&#9312; a tree of 2-to-1 multiplexers: 0/1 &ndash; 0/2 &ndash; 0/4 &hellip;;</li>
+        <li>&#9313; a tree of 4-to-1 multiplexers: 0/4/8/12 &ndash; 0/1/2/3 &hellip;;</li>
+        <li>&#9314; the funnel shifter;</li>
+        <li>&#9315; the barrel shifter: to the left, a left funnel; downwards, a right funnel; the control bits pick the column.</li>
+      </ul>
+
+      <p><strong>4. The adder and subtractor.</strong></p>
+      <p>&#9312; <strong>The ripple-carry adder, RCA:</strong> 2T per stage of addition.</p>
+      <p>&#9313; <strong>The carry-look-ahead adder, CLA.</strong></p>
+      <table>
+        <tr><td>1) carry generate</td><td>$g_i = a_i \cdot b_i$</td><td rowspan="2">1T for $g$ and $p$; 2T for $c_{in}$</td></tr>
+        <tr><td>2) carry propagate</td><td>$p_i = a_i \oplus b_i$</td></tr>
+        <tr><td>3) the carry</td><td colspan="2">$c_{in,i+1} = g_i + p_i\,c_{in,i} = g_i + g_{i-1}p_i + \cdots + c_{in,0}\prod_j p_j$</td></tr>
+        <tr><td>4) the sum</td><td colspan="2">$\mathrm{sum}_i = a_i \oplus b_i \oplus c_{in,i} = p_i \oplus c_{in,i}$ &nbsp;&mdash; 1T for the sum</td></tr>
+      </table>
+      <p>&#9314; <strong>Parallel within a group, serial between groups:</strong> $3T + 2T + \cdots + 2T + T$.</p>
+      <p>&#9315; <strong>Parallel within a group and parallel between groups</strong> &mdash; the carry is pipelined.</p>
+      <table>
+        <tr><td>1) the group's generate</td><td>$=$ the carry generated within the group, $G_i$</td><td rowspan="2">3T for $G$ and $P$</td></tr>
+        <tr><td>2) the group's propagate</td><td>$=\prod$ of the propagates within the group, $P_i$</td></tr>
+        <tr><td>3) the carry between groups</td><td colspan="2">$C_{i+1} = G_i + P_i\,C_i$ &nbsp;&mdash; 2T per group carry</td></tr>
+        <tr><td>4) the sum</td><td colspan="2">$\mathrm{sum}_i$, each group making its own &mdash; a further 2T for the carry within the group and 1T for the sum</td></tr>
+      </table>
+      <p>&#9316; <strong>The subtractor:</strong> $a - b = a + \bar{b} + 1$, with $c_{in,0} \equiv 1$.</p>
   </div>
   <hr />
 
     
   <div class="page" id="arch-page-4">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 4</div>
-  <h3>Data Path Design</h3>
-  <p><strong>1. Basic Concepts</strong></p>
-  <ul>
-    <li><strong>CPU System:</strong> Consists of Memory, ALU, and Controller.</li>
-    <li><strong>CPU:</strong> Consists of ALU and Controller.</li>
-    <li><strong>Data Path:</strong> The internal path within the CPU through which data and control signals are transmitted.</li>
-    <li><strong>Data Path Components:</strong> Registers, ALU, buses, multiplexers, and internal wiring.</li>
-    <li><strong>Structure:</strong> Typically based on a single-bus, multi-bus, or dedicated point-to-point connections.</li>
-  </ul>
+      <h3>V. Designing the data path</h3>
+      <p><strong>1. The basic ideas.</strong></p>
+      <table>
+        <tr><td>the host system</td><td>memory, the ALU, the control unit</td></tr>
+        <tr><td>the CPU</td><td>the arithmetic unit and the control unit</td></tr>
+        <tr><td>the data path</td><td>the paths along which information travels between the parts inside the CPU</td></tr>
+        <tr><td>the data path, taken widely</td><td>between the CPU, memory and I/O</td></tr>
+        <tr><td>what the data path is made of</td><td>the wires inside the CPU, and the helper registers</td></tr>
+        <tr><td>how the data path is built</td><td>as a bus, or as dedicated paths</td></tr>
+      </table>
 
-  <h3>Controller Design</h3>
-  <p><strong>1. Overview</strong></p>
-  <ul>
-    <li><strong>Main Functions of Controller:</strong>
+      <h3>VI. Designing the control unit</h3>
+      <p><strong>1. The control unit in outline.</strong></p>
+      <p>&#9312; <strong>What it chiefly does:</strong></p>
       <ul>
-        <li>Fetch instruction from memory and calculate next PC address.</li>
-        <li>Decode instruction to determine the operation to perform.</li>
-        <li>Generate sequential control signals to execute the instruction.</li>
-        <li>Manage exceptions and interrupts.</li>
+        <li>fetch the instruction from memory and work out the next address;</li>
+        <li>decode the instruction and raise the control signals;</li>
+        <li>control the steps of execution, and control which way the data flows;</li>
+        <li>deal with exceptions.</li>
       </ul>
-    </li>
-    <li><strong>Key Timing Units:</strong>
-      <ul>
-        <li><strong>Instruction Cycle:</strong> The total time taken to fetch, decode, and execute an instruction.</li>
-        <li><strong>Machine Cycle:</strong> The time required to complete a basic sub-operation (e.g., fetch memory, ALU operation). Usually equivalent to a CPU memory access cycle.</li>
-        <li><strong>Clock Cycle (T-state):</strong> The basic unit of time defined by the CPU clock frequency. A machine cycle contains multiple clock cycles.</li>
-      </ul>
-    </li>
-    <li><strong>Implementation Methods:</strong>
-      <ul>
-        <li><strong>Hardwired Controller:</strong> Built using combinational logic gates. Fast execution, but complex design and difficult to modify.</li>
-        <li><strong>Microprogram Controller:</strong> Uses a control memory storing microinstructions. Flexible and easy to modify, but slower execution.</li>
-      </ul>
-    </li>
-  </ul>
+      <p>&#9313; <strong>What it is made of.</strong> The control signals are a function of the instruction, of the timing, of the condition codes, and so on.</p>
+      <table>
+        <tr><td>the instruction cycle</td><td>the time an instruction takes from being fetched to being finished</td></tr>
+        <tr><td>the machine cycle</td><td>the time a micro-operation takes</td></tr>
+        <tr><td>the clock period</td><td>the unit of time the machine cycle is built of</td></tr>
+        <tr><td>the timing-control part</td><td>one beat, one machine cycle</td></tr>
+      </table>
+      <p>&#9314; <strong>The hard-wired control unit:</strong> fast, being combinational logic; but complicated, and hard to extend with new instructions.</p>
+      <p>&#9315; <strong>The microprogrammed control unit:</strong> slow; but regular, and easy to extend with new instructions. A machine instruction &rarr; microinstructions &rarr; micro-operation control signals.</p>
 
-  <h3>Instruction-Level Parallelism (ILP)</h3>
-  <p><strong>1. Overview and Concepts</strong></p>
-  <ul>
-    <li><strong>Pipelining:</strong> Overlapping the execution of multiple instructions by dividing the instruction path into multiple stages.</li>
-    <li><strong>Superscalar:</strong> Multiple execution units are used to issue and execute multiple instructions per clock cycle.</li>
-  </ul>
-  <p><strong>2. Pipeline Performance Metrics:</strong></p>
-  <ul>
-    <li><strong>Throughput (TP):</strong> The number of instructions completed per unit time.</li>
-    <li><strong>Speedup:</strong> The ratio of time taken by non-pipelined execution to pipelined execution.</li>
-    <li><strong>Efficiency:</strong> The utilization rate of the pipeline stages.</li>
-  </ul>
+      <h3>VII. Instruction-level parallelism, ILP</h3>
+      <p><strong>1. In outline.</strong></p>
+      <table>
+        <tr><td>pipelining</td><td>the instruction is broken into parts</td><td><em>pipeline</em></td></tr>
+        <tr><td>superscalar issue</td><td>instructions run in parallel</td><td><em>superscalar</em></td></tr>
+        <tr><td>very long instruction word</td><td>one instruction of many fields</td><td><em>VLIW</em></td></tr>
+      </table>
+
+      <p><strong>2. The basic ideas of the pipeline.</strong></p>
+      <p>The stages: fetch, decode, execute, reach memory, write back.</p>
+      <table>
+        <tr><td>the bottleneck</td><td>the sub-stage of the pipeline that takes longest to run</td></tr>
+        <tr><td>the fill time</td><td>the first task, from going in to coming out</td></tr>
+        <tr><td>the drain time</td><td>the last task, from going in to coming out</td></tr>
+      </table>
+
+      <p><strong>3. How a pipeline is measured</strong> &mdash; $n$ tasks through a $k$-stage pipeline.</p>
+      <figure>
+        <svg viewBox="0 0 420 260" style="width:100%;max-width:420px;height:auto" role="img" aria-label="A space-time chart of a four-stage pipeline with four tasks: the shaded cells form a parallelogram of k by n cells inside the k by (k+n-1) rectangle of the whole space-time area." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="a4ph" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+            <pattern id="p4sh" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 L6 0" stroke="#171719" stroke-width="0.8"/></pattern>
+          </defs>
+          <g fill="url(#p4sh)" stroke="#171719" stroke-width="1">
+            <rect x="70" y="166" width="36" height="34"/><rect x="106" y="132" width="36" height="34"/><rect x="142" y="98" width="36" height="34"/><rect x="178" y="64" width="36" height="34"/>
+            <rect x="106" y="166" width="36" height="34"/><rect x="142" y="132" width="36" height="34"/><rect x="178" y="98" width="36" height="34"/><rect x="214" y="64" width="36" height="34"/>
+            <rect x="142" y="166" width="36" height="34"/><rect x="178" y="132" width="36" height="34"/><rect x="214" y="98" width="36" height="34"/><rect x="250" y="64" width="36" height="34"/>
+            <rect x="178" y="166" width="36" height="34"/><rect x="214" y="132" width="36" height="34"/><rect x="250" y="98" width="36" height="34"/><rect x="286" y="64" width="36" height="34"/>
+          </g>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="70" y="64" width="252" height="136"/>
+            <path d="M70 212 V218 H322 V212"/>
+            <path d="M70 206 V38" marker-end="url(#a4ph)"/>
+            <path d="M62 200 H360" marker-end="url(#a4ph)"/>
+          </g>
+          <g font-family="inherit" font-size="12" fill="#171719" text-anchor="end">
+            <text x="62" y="187">stage 1</text>
+            <text x="62" y="153">stage 2</text>
+            <text x="62" y="119">stage 3</text>
+            <text x="62" y="85">stage k</text>
+          </g>
+          <g font-family="inherit" font-size="12" fill="#171719" text-anchor="middle">
+            <text x="196" y="234">(k + n &#8722; 1) &#916;t</text>
+            <text x="352" y="218">time</text>
+          </g>
+        </svg>
+      </figure>
+      <p>&#9312; <strong>Throughput</strong> &mdash; the number of instructions in unit time:</p>
+      <p>$$TP = \frac{n}{(k+n-1)\,\Delta t}, \qquad TP_{\max} = \lim_{n\to\infty} TP = \frac{1}{\Delta t}$$</p>
+      <p>and where the stages take unequal times,</p>
+      <p>$$TP = \frac{n}{\sum_{i=1}^{k}\Delta t_i + (n-1)\max\{\Delta t_i\}}, \qquad TP_{\max} = \frac{1}{\max\{\Delta t_i\}}$$</p>
+      <p>&#9313; <strong>Speed-up</strong> &mdash; the time without the pipeline over the time with it:</p>
+      <p>$$S = \frac{k\,n\,\Delta t}{(k+n-1)\,\Delta t} = \frac{k\,n}{k+n-1}, \qquad S_{\max} = k$$</p>
+      <p>$$S = \frac{n\sum_{i=1}^{k}\Delta t_i}{\sum_{i=1}^{k}\Delta t_i + (n-1)\max\{\Delta t_i\}}, \qquad S_{\max} = \frac{\sum_{i=1}^{k}\Delta t_i}{\max\{\Delta t_i\}}$$</p>
+      <p>&#9314; <strong>Efficiency</strong> &mdash; the space-time area the tasks fill over the whole space-time area:</p>
+      <p>$$E = \frac{k\,n\,\Delta t}{k\,(k+n-1)\,\Delta t} = \frac{n}{k+n-1}, \qquad E_{\max} = 1$$</p>
+      <p>$$E = \frac{n\sum_{i=1}^{k}\Delta t_i}{k\left[\sum_{i=1}^{k}\Delta t_i + (n-1)\max\{\Delta t_i\}\right]}, \qquad E_{\max} = \frac{\sum_{i=1}^{k}\Delta t_i}{k\,\max\{\Delta t_i\}}$$</p>
   </div>
   <hr />
 
