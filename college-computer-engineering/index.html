@@ -6451,54 +6451,90 @@
     
   <div class="page" id="net-page-25">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 25</div>
-  <p>Here's the extracted English text, code, and math from the handwritten note:</p>
-  <p>---</p>
-  <p><strong>TSAP Connection States:</strong></p>
-  <ul>
-    <li>Service program exists on this TSAP &rarr; connect.</li>
-    <li>No service program on this TSAP &rarr; process server spawns service program to handle the connection, process server returns to listen.</li>
-  </ul>
-  <p><strong>Handwritten Notes:</strong></p>
-  <p>- Three-way handshake scheme for connection
-- Three-way handshake + timeout scheme for releasing connection
-- Sliding window protocol for flow control, periodically sending TPDU</p>
-  <p>3. Internet's transport layer protocol</p>
-  <p>1. TCP: Transmission Control
-1.1 Connection Management
-- Establish connection: Server Listen, accept; Client Connect, TCP: SYN=1, ACK=0.
-- Server RST (process listening) or SYN=1, ACK=1 (process listening)
-- Client SYN=0, ACK=1.
-- Release connection: FIN=1, start timer; other side (FIN=1) ACK=1, start timer ACK=1, close connection, timeout also closes connection.
-2. Reliable transmission
-- Based on confirmation and window size; URG (1 BYTE) to prevent deadlock.
-- Send in large segments and retransmit if not ACKed.
-- Send ACK without delay if not ACKed.
-- The receiver has half of the window stored and updates the window size when ACKed.</p>
-  <p>---</p>
-  <p>The content discusses the establishment and management of TCP connections, including the three-way handshake and the sliding window protocol for flow control. It also touches on reliable transmission and the handling of urgent data.</p>
+      <table>
+        <tr><td>a service program is already at that TSAP</td><td>&rarr;</td><td>the connection is made</td></tr>
+        <tr><td>no service program is at that TSAP</td><td>&rarr;</td><td>the process server raises a service program, which inherits the connection with the client, and the process server goes back to listening</td></tr>
+      </table>
+      <ul>
+        <li>the connection is set up by the three-way handshake;</li>
+        <li>the connection is let go by the three-way handshake with a timer;</li>
+        <li>flow control is got by the sliding-window protocol with a window that changes size, and TPDUs are sent on a regular beat.</li>
+      </ul>
+
+      <p><strong>3. The transport protocols of the Internet.</strong></p>
+      <p>&#9312; <strong>TCP: controlling the carriage.</strong></p>
+      <p><strong>1) Managing the connection.</strong></p>
+      <table>
+        <tr><td rowspan="3"><em>setting it up</em></td><td>the server does <code>listen</code> and <code>accept</code>; the client does <code>connect</code>, and TCP sends <code>SYN=1, ACK=0</code></td></tr>
+        <tr><td>the server answers <code>RST</code> if no process is listening, or <code>SYN=1, ACK=1</code> if a process is</td></tr>
+        <tr><td>the client then sends <code>SYN=0, ACK=1</code></td></tr>
+        <tr><td rowspan="2"><em>letting it go</em></td><td><code>FIN=1</code> and a timer is started; the other side answers <code>FIN=1</code>, <code>ACK=1</code> and starts a timer of its own</td></tr>
+        <tr><td><code>ACK=1</code> closes the connection; the time-out closes it as well</td></tr>
+      </table>
+      <p><strong>2) Dependable carriage.</strong></p>
+      <p>It rests on acknowledgement and on a window whose size may change; the URG pointer, one byte at a time, keeps it from deadlock.</p>
+      <p><em>Making the transport layer work better:</em></p>
+      <ul>
+        <li>wait until a biggish segment has gathered before sending;</li>
+        <li>when the window is not full, hold the ACK back a little;</li>
+        <li>in a burst, send one byte and then send the rest once it has been acknowledged;</li>
+        <li>the receiver waits until half the buffer is empty, or until a largest-sized segment will fit, before telling the sender the new window size.</li>
+      </ul>
   </div>
   <hr />
 
     
   <div class="page" id="net-page-26">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 26</div>
-  <p>DNS server UDP connection
-UDP packet to local DNS server sends request
-Local DNS server cannot resolve when DNS server is not available, becomes upper DNS server client
-Resolution successful -> sends UDP resource record (RR) to client, local DNS server also stores it
-Email: SMTP protocol TCP connection
-SMTP server process: 25 port
-Message queue &lt; as UDP proxy to target SMTP server
-Login receive -> mailbox &lt; from client service to client proxy
-SPOP3: download
-LMAP: download
-MIME: support for graphics etc.
-WWW service: HTTP protocol TCP connection FTP TELNET
-Web server process: 80 port
-URL includes
-{protocol type}
-{webpage's host address (domain/IP)}
-{filename of webpage}</p>
+      <p><strong>The DNS server</strong> &mdash; over UDP.</p>
+      <ul>
+        <li>a UDP packet carries the request to the local DNS server;</li>
+        <li>when the local DNS server cannot resolve it, that server becomes the client of a DNS server above it;</li>
+        <li>on a successful resolution a UDP answer comes back with the resource record &mdash; five fields &mdash; and the local DNS server keeps a copy of it too.</li>
+      </ul>
+
+      <p><strong>Electronic mail</strong> &mdash; the SMTP protocol, over a TCP connection.</p>
+      <p>The SMTP server process listens on port 25.</p>
+      <figure>
+        <svg viewBox="0 0 640 150" style="width:100%;max-width:640px;height:auto" role="img" aria-label="The message queue passes mail on to the SMTP server of the other side; the mailbox is where mail from the other side's server arrives, and the user logs in to read it." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="m26" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <path d="M194 32 H440 V104 H194" marker-end="url(#m26)"/>
+            <path d="M140 96 H186" marker-start="url(#m26)"/>
+            <rect x="446" y="18" width="180" height="94"/>
+          </g>
+          <g font-family="inherit" font-size="14" fill="#171719">
+            <text x="110" y="37" text-anchor="end">message queue</text>
+            <text x="110" y="101" text-anchor="end">mailbox</text>
+            <text x="10" y="101">log in and read &rarr;</text>
+            <text x="536" y="70" text-anchor="middle">the other side's</text>
+            <text x="536" y="90" text-anchor="middle">SMTP server</text>
+            <text x="536" y="46" text-anchor="middle">sending mail</text>
+          </g>
+          <g font-family="inherit" font-size="11.5" fill="#171719" text-anchor="middle">
+            <text x="310" y="26">passed on as the output to the other side's SMTP server</text>
+            <text x="310" y="124">what the other side's server has carried over</text>
+          </g>
+        </svg>
+      </figure>
+      <table>
+        <tr><td>POP3</td><td>downloads the mail</td></tr>
+        <tr><td>IMAP</td><td>does not download it</td></tr>
+        <tr><td>MIME</td><td>carries pictures and the like</td></tr>
+      </table>
+
+      <p><strong>The World Wide Web</strong> &mdash; the HTTP protocol, over a TCP connection; and FTP and TELNET.</p>
+      <p>The web server process listens on port 80.</p>
+      <p><strong>What a URL holds:</strong></p>
+      <ul>
+        <li>the kind of protocol;</li>
+        <li>the address of the machine the page is on &mdash; a domain name or an IP address;</li>
+        <li>the file name of the page.</li>
+      </ul>
   </div>
   <hr />
 
