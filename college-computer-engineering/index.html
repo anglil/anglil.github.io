@@ -6994,92 +6994,111 @@
     
   <div class="page" id="net2-page-9">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 9</div>
-  <h3>Routing and Mobility Management Techniques</h3>
-  <h3># I. Basic Principles of Routing</h3>
-  <p>1. <strong>Concept</strong>: Finding the path from source to destination.
-   - (1) Information Collection (Topology, Addresses)
-   - (2) Routing Algorithm (Optimization Techniques, Decision Time, Decision Location)</p>
-  <p>3. <strong>Circuit Switching Routing</strong>
-   - (1) Characteristics: Fixed Load; Path Reservation; Single-Center Control
-   - (2) Classification
-     - 1) Hierarchical Routing
-     - 2) Backup Routing
-     - 3) Dynamic Non-Hierarchical Routing
-     - 4) Self-Adaptive Real-Time Routing</p>
-  <p>4. <strong>Packet Switching Routing</strong>
-   - (1) Characteristics: Unfixed Load; No Path Reservation; Distributed Control
-   - (2) Classification
-     - 1) Datagram: Destination Address Determines Next Hop; Route May Change During Transmission
-     - 2) Virtual Circuit: VC Determines Next Hop; Path Fixed During Call Establishment, Route Maintained Throughout Call</p>
-  <h3># II. Information Collection (Topology, Addresses)</h3>
-  <p>- Flooding
-- Prim Algorithm, Kruskal Algorithm
-- Each independent node -> Spanning Tree (Minimum Spanning Tree)</p>
-  <h3># III. Routing Algorithms (Optimization Techniques, Decision Time, Decision Location)</h3>
-  <p>1. <strong>Concept</strong>
-   - (1) Measurement: Delay, Throughput, Hops
-   - (2) Protocol: How to Inform Other Nodes of Information
-   - (3) Calculation: Calculate Single-Source Shortest Path Based on Collected Information</p>
-  <p>2. <strong>Classification</strong>
-   - (1) Distance Vector Method
-     - Concept: Bellman-Ford
-     - Characteristics: Distributed Algorithm; Three-Stage Complexity; Exchanges Information Only with Neighbors
-     - Good: Local Information Exchange, Low Maintenance Information
-     - Bad: Convergence Issues in Network State Changes or Node Failures
-   - (2) Link State Method
-     - Concept: Dijkstra
-     - Characteristics: Centralized Algorithm; Two-Stage Complexity; Interacts with All Nodes LSP
-     - Good: All Nodes Have Global Information, Faster Convergence, Easier Discovery of New Topologies and Faulty Nodes, QoS Guaranteed
-     - Bad: Each Node Stores Large Amount of Information
-   - (3) Alternative: Floyd-Warshall; Three-Stage Complexity</p>
-  <p>3. <strong>Implementation</strong>
-   - (1) AS Internal Routing</p>
+      <h2>Routing, and managing mobility</h2>
+
+      <h3>I. How routing works</h3>
+      <p><strong>1. What it is:</strong> finding a path from the source to the destination.</p>
+      <ol>
+        <li>gathering the information &mdash; the topology and the addresses;</li>
+        <li>the routing algorithm &mdash; what it optimises, when it decides, and where it decides.</li>
+      </ol>
+      <p><strong>3. Routing in circuit switching.</strong></p>
+      <p><em>What marks it:</em> a fixed load; the path set aside beforehand; control from a single centre.</p>
+      <p><em>The kinds:</em></p>
+      <ol>
+        <li>routing in layers;</li>
+        <li>a spare route;</li>
+        <li>dynamic routing not in layers;</li>
+        <li>routing that adapts itself in real time.</li>
+      </ol>
+      <p><strong>4. Routing in packet switching.</strong></p>
+      <p><em>What marks it:</em> the load is not fixed; no path is set aside; control is spread about.</p>
+      <table>
+        <tr><td>1) the datagram</td><td>the destination address settles the next hop; the route may change while the data is being carried</td></tr>
+        <tr><td>2) the virtual circuit</td><td>the VC settles the next hop; the path is fixed when the call is set up, and the route holds for the whole of the call</td></tr>
+      </table>
+
+      <h3>II. Gathering the information &mdash; the topology and the addresses</h3>
+      <p style="text-align:center;">separate nodes &nbsp;&mdash;flooding&rarr;&nbsp; a spanning tree &nbsp;&mdash;Prim's algorithm, Kruskal's algorithm&rarr;&nbsp; the minimum spanning tree</p>
+
+      <h3>III. The routing algorithm</h3>
+      <p>&mdash; what it optimises, when it decides, and where it decides.</p>
+      <p><strong>1. What it is.</strong></p>
+      <ol>
+        <li><em>measuring:</em> delay, throughput, hop count;</li>
+        <li><em>the protocol:</em> how what has been gathered is told to the other nodes;</li>
+        <li><em>the computation:</em> working out the shortest paths from one source, given what has been gathered.</li>
+      </ol>
+      <p><strong>2. The kinds.</strong></p>
+      <p><strong>(1) The distance-vector method</strong> &mdash; Bellman&ndash;Ford.</p>
+      <p><em>What marks it:</em> the computation is spread about; it is of third-order complexity; information is swapped only with the neighbours.</p>
+      <table>
+        <tr><td>good</td><td>only local information is swapped, and little of it has to be kept up</td></tr>
+        <tr><td>bad</td><td>when the state of the network changes, or a node fails, it is slow to settle down</td></tr>
+      </table>
+      <p><strong>(2) The link-state method</strong> &mdash; Dijkstra.</p>
+      <p><em>What marks it:</em> the computation is gathered in one place; it is of second-order complexity; LSPs are swapped with every node.</p>
+      <table>
+        <tr><td>good</td><td>every node knows the whole picture; it settles down faster; a new topology or a failed node is found more easily; and the quality of service can be promised</td></tr>
+        <tr><td>bad</td><td>each node has a great deal of information to keep</td></tr>
+      </table>
+      <p><strong>(3) And besides:</strong> Floyd&ndash;Warshall, of third-order complexity.</p>
+
+      <p><strong>3. How it is built.</strong></p>
+      <p><strong>(1) Routing within an autonomous system.</strong> <em>What is asked of it:</em> that the algorithm settles down; that it is not too complicated to manage; flow control; and that it scales.</p>
   </div>
   <hr />
 
     
   <div class="page" id="net2-page-10">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 10</div>
-  <h3>Example: OSPF (Link State), RIP (Distance Vector)</h3>
-  <p>(2) AS Inter-domain Routing
-Requirements: Reachability, Address Aggregation, Topological Flexibility, Focus on Policy
-Examples: EGP, BGP-4</p>
-  <h3>Three, Mobility Management in Stateless Networks</h3>
-  <p>1. Problem: IPv4 Address Allocation Pressure; Routing Tables Increasing in Size
-2. Solution: IPv6; Stateless Inter-domain Routing
-3. Problem: Hosts Become Unreachable After Moving
-4. Solution: Tunneling Technology; Foreign Agent
-   - Reception: Register Foreign Agent in Local Agent -> Local Agent Uses Tunneling Technology to Forward -> Foreign Agent Transfers to Mobile Host
-   - Transmission: Use Local (Home) Address Directly for Communication with Remote End, No Need for Encapsulation
-5. Problem: Foreign Agent's Availability and Stability are Insufficient
-6. Solution: Decouple Terminal Identifier (ID) and Location (Locator)
-   - Reception: Register Foreign Address in Local Agent -> Local Agent Uses Tunneling Technology to Forward -> Mobile Host Can Decapsulate
-   - Transmission: Use Local (Home) Address Directly for Communication with Remote End, No Need for Encapsulation</p>
-  <h3>Four, Mobility Management in Mobile Ad-Hoc Networks</h3>
-  <p>1. Concept: No Fixed Structure, Dynamic Topology; Distributed Routing, Dynamic Resource Allocation (Bandwidth, Power, Routing)
-2. Characteristics:
-   - FD (Frequency Division) / TD (Time Division) / Code Division (CD) + SD (Space Division)
-   - Simple Deployment
-   - Suitable for Small-Scale Emergency Communication, Low Rate, Low Traffic
-3. Ways to Improve Capacity:
-   - Inter-Node Interaction Weighted, Self-Organized Discovery of Transmission Opportunities
-4. Problem: Fixed Stateless Network Routing Protocols are Not Suitable
-   - (1) Topology Changes
-   - (2) Asymmetric Upstream and Downstream
-   - (3) Redundant Connections
-   - (4) Interference from Other Nodes
-5. Solution: Wireless Ad-Hoc Network On-Demand Vector Routing Protocol (AODV):
-   - Broadcast RREQ -> Receive</p>
-  <pre><code class="language-c">   if (destination_node)
-   {
-       if (first_time_received)
-           receive, and notify the sender along the found path;
-       else
-           discard;
-   }
-   else
-       append this node address to the broadcast packet and continue broadcasting;
-   </code></pre>
+      <p><em>Examples:</em> OSPF (the link-state method), RIP (the distance-vector method).</p>
+      <p><strong>(2) Routing between autonomous systems.</strong> <em>What is asked of it:</em> that the destination can be reached; that addresses gather together; that the topology is supple; and it leans on policy. <em>Examples:</em> EGP, BGP-4.</p>
+
+      <h3>III. Managing mobility in a connectionless network</h3>
+      <ol>
+        <li><em>The trouble:</em> the strain of handing out IPv4 addresses, and a routing table that grows and grows.</li>
+        <li><em>The cure:</em> IPv6; classless inter-domain routing.</li>
+        <li><em>The trouble:</em> once the host moves, it cannot be reached.</li>
+        <li><em>The cure:</em> tunnelling, and the foreign agent.
+          <table>
+            <tr><td>receiving</td><td>the foreign agent is registered with the home agent &rarr; the home agent forwards by tunnelling &rarr; the foreign agent passes it on to the mobile host. If the host moves again, a packet already on its way goes from the old foreign agent to the new one.</td></tr>
+            <tr><td>sending</td><td>the home address is used to talk to the peer straight off, with no wrapping at all.</td></tr>
+          </table>
+        </li>
+        <li><em>The trouble:</em> the foreign agent is not always there, and is not steady enough.</li>
+        <li><em>The cure:</em> part the terminal's identifier (the ID) from its address (the locator), and use no foreign agent at all.
+          <table>
+            <tr><td>receiving</td><td>the foreign address is registered with the home agent &rarr; the home agent forwards by tunnelling &rarr; the mobile host can unwrap it for itself.</td></tr>
+            <tr><td>sending</td><td>the home address is used to talk to the peer straight off, with no wrapping.</td></tr>
+          </table>
+        </li>
+      </ol>
+
+      <h3>IV. Managing mobility in a mobile self-organising network</h3>
+      <p><strong>1. What it is:</strong> there is no fixed structure, and the topology changes as it goes; the routing is spread about, and the resources &mdash; bandwidth, power, routes &mdash; are handed out as the need arises.</p>
+      <p><strong>2. What marks it:</strong> frequency division (FD), time division (TD) or code division (CD) together with space division (SD); it is simple to lay out; and it suits small-scale emergency communication, at low rates and with little traffic.</p>
+      <p><strong>3. How its capacity may be raised:</strong> the nodes weigh their collisions against one another, and find chances to carry by organising themselves.</p>
+      <p><strong>4. The trouble:</strong> the routing protocols of a fixed connectionless network will not serve.</p>
+      <ol>
+        <li>the topology changes;</li>
+        <li>the way up and the way down are not alike;</li>
+        <li>the connections are redundant;</li>
+        <li>there is a great deal of interference from the other nodes.</li>
+      </ol>
+      <p><strong>5. The cure:</strong> the ad-hoc on-demand distance-vector routing protocol, AODV.</p>
+  <pre><code>broadcast RREQ -&gt; on receiving it
+  {
+      if (this is the destination node)
+      {
+          if (this is the first time it is received)
+              take it, and tell the sender the path already found;
+          else
+              throw it away;
+      }
+      else
+          add this node's address to the broadcast packet and go on broadcasting;
+  }</code></pre>
   </div>
   <hr />
 
