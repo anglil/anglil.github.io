@@ -6698,98 +6698,108 @@
     
   <div class="page" id="net2-page-3">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 3</div>
-  <h3>Channel Sharing and Multiple Access Techniques</h3>
-  <h3># I. Basic Principles of Digital Communication and Physical Interfaces</h3>
-  <p>1. <strong>Source:</strong>
-   - (1) Sampling: Nyquist Sampling
-   - (2) Quantization: Analog-to-digital conversion, reducing quantization noise, logarithmic compression
-   - (3) Encoding: Source encoding (data compression), channel encoding (error detection and correction)
-   - (4) Modulation: For multiplexing and multiple access</p>
-  <p>2. <strong>Channel:</strong>
-   - (1) Wired Channels: Twisted Pair, Coaxial Cable, Fiber Optics
-   - (2) Wireless Channels: Shortwave, Groundwave, Satellite</p>
-  <p><strong>Problems:</strong>
-   - 1) Fading (Multipath & Delay) &lt;--- Direct, Reflection, Scattering, Diffraction
-     - Delay Spread: Selective Frequency Fading
-     - Frequency Spread: Selective Time Fading
-     - Angle Spread: Selective Space Fading
-   - 2) Time Variation (Time & Doppler) &lt;--- Motion
-     - Solution: Diversity (Orthogonal Space)!!</p>
-  <p>3. <strong>Protocol:</strong> Automatic Repeat Request (ARQ)</p>
-  <h3># II. Multiplexing & Multiple Access</h3>
-  <p>1. <strong>Multiplexing:</strong>
-   - (1) Concept: Single user in the transmission end has exclusive access
-   - (2) Reasons: Resource utilization; Random and economic resource demand; Can tolerate delay
-   - (3) Categories: Fixed Multiplexing; Statistical Multiplexing</p>
-  <p>2. <strong>Multiple Access:</strong>
-   - (1) Concept: Multiple users share the channel
-   - (2) Reasons: Shared medium (usually uplink)
-   - (3) Categories: Competitive Multiple Access; Coordinated Multiple Access</p>
-  <p>3. <strong>Fixed Multiplexing and Coordinated Multiple Access:</strong>
-   - (1) Concept:
-     - Fixed Multiplexing: Fixed channel division, fixed use
-     - Coordinated Multiple Access: Users obtain independent channel resources through orthogonal division within the domain
-   - (2) Characteristics:
-     - Fixed Multiplexing: High efficiency, needs synchronization; Suitable for streaming media
-     - Coordinated Multiple Access: Good scalability; Suitable for heavy load networks
-   - (3) Categories:
-     - 1) Frequency Division Multiplexing (FDM) & Frequency Division Multiple Access (FDMA)
-       - FDM: Examples: Asymmetric Digital Subscriber Line (ADSL), Wavelength Division Multiplexing (WDM)
-       - FDMA: Example: American AMPS
-       - Concept: Users share the frequency spectrum
-       - Characteristics:
-         - Symbol period is much longer than the delay; Low user capacity; No equalization required
-         - No need for bandpass filters;</p>
+      <h2>Sharing a channel, and multiple access</h2>
+
+      <h3>I. How digital communication works, and the physical interface</h3>
+      <p><strong>1. The source.</strong></p>
+      <table>
+        <tr><td>(1) sampling</td><td>Nyquist sampling</td></tr>
+        <tr><td>(2) quantising</td><td>turning analogue into digital; cutting down the quantising noise; logarithmic companding</td></tr>
+        <tr><td>(3) coding</td><td>source coding, which squeezes the data; channel coding, which finds and puts right errors</td></tr>
+        <tr><td>(4) modulating</td><td>for multiplexing and for multiple access</td></tr>
+      </table>
+      <p><strong>2. The channel.</strong></p>
+      <table>
+        <tr><td>(1) wired channels</td><td>twisted pair, coaxial cable, optical fibre</td></tr>
+        <tr><td>(2) wireless channels</td><td>short wave, terrestrial microwave relay, satellite</td></tr>
+      </table>
+      <p><em>The troubles of a wireless channel.</em></p>
+      <table>
+        <tr><td rowspan="3">1) fading &mdash; many paths and the delays between them, from the direct ray, reflection, diffraction and scattering</td><td>delay spread</td><td>fading that picks out frequencies</td></tr>
+        <tr><td>frequency spread</td><td>fading that picks out times</td></tr>
+        <tr><td>angle spread</td><td>fading that picks out places</td></tr>
+        <tr><td colspan="3">2) the parameters change &mdash; they vary in time, and there is Doppler shift &mdash; because things move</td></tr>
+      </table>
+      <p><em>The cure:</em> diversity &mdash; an orthogonal space!</p>
+      <p><strong>3. The protocol:</strong> automatic repeat request, ARQ.</p>
+
+      <h3>II. Multiplexing and multiple access</h3>
+      <p><strong>1. Multiplexing.</strong></p>
+      <table>
+        <tr><td>(1) what it is</td><td>one user holds a diversity branch to itself at the sending end</td></tr>
+        <tr><td>(2) why</td><td>the resources are fully used; the demand for them is random, and it is cheaper; and some delay can be borne</td></tr>
+        <tr><td>(3) the kinds</td><td>fixed multiplexing; statistical multiplexing</td></tr>
+      </table>
+      <p><strong>2. Multiple access.</strong></p>
+      <table>
+        <tr><td>(1) what it is</td><td>many users share a diversity branch in the channel</td></tr>
+        <tr><td>(2) why</td><td>the medium is shared &mdash; usually on the way up</td></tr>
+        <tr><td>(3) the kinds</td><td>multiple access by contention; multiple access by arrangement</td></tr>
+      </table>
+      <p><strong>3. Fixed multiplexing and multiple access by arrangement.</strong></p>
+      <table>
+        <tr><td rowspan="2">(1) what they are</td><td>fixed multiplexing</td><td>the channel is divided once and for all, and used so</td></tr>
+        <tr><td>multiple access by arrangement</td><td>each user gets a channel resource of its own by an orthogonal division of some domain</td></tr>
+        <tr><td rowspan="2">(2) what marks them</td><td>fixed multiplexing</td><td>efficient, but the stations must be kept in step; it suits streaming media</td></tr>
+        <tr><td>multiple access by arrangement</td><td>it scales well; it suits a heavily loaded network</td></tr>
+      </table>
+      <p><strong>(3) The kinds.</strong></p>
+      <p><strong>1) Frequency-division multiplexing (FDM) and frequency-division multiple access (FDMA).</strong></p>
+      <table>
+        <tr><td>FDM</td><td>the asymmetric digital subscriber line (ADSL); wavelength-division multiplexing (WDM)</td></tr>
+        <tr><td>FDMA</td><td>the American AMPS</td></tr>
+      </table>
+      <p><em>What it is:</em> the users share the spectrum.</p>
+      <p><em>What marks it:</em> the symbol period is far longer than the delay, so no equaliser is needed, but the number of users it holds is low; band-pass filters are needed; and the channel's non-linearity works against it.</p>
   </div>
   <hr />
 
     
   <div class="page" id="net2-page-4">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 4</div>
-  <p>2) Time Division Multiplexing (TDM) & Time Division Multiple Access (TDMA)</p>
-  <p>TDM: Example: Synchronous Digital Hierarchy (SDH), Synchronous Optical Network (SONET)</p>
-  <p>TDMA: Example: Integrated Services Digital Network (ISDN)</p>
-  <p>Concept: Users share time slots</p>
-  <p>Features:
-- Symbol period depends on bandwidth and modulation technology; user capacity higher than FDMA; needs equalizers
-- Needs switches for group transmission
-- Has protection slots and synchronization slots</p>
-  <p>3) Code Division Multiple Access (CDMA) & Code Division Multiple Access (CDMA) & Interleaved Multiple Access (IDMA)</p>
-  <p>CDMA:
-CDMA: Example: 3G</p>
-  <p>Concept: Users distinguish through different spreading sequences (code orthogonal) --resist random errors;
-Users distinguish through interleaving in the time domain --resist burst errors</p>
-  <p>Features: User capacity higher than TDMA;</p>
-  <p>IDMA:
-Concept: Users distinguish through different interleaving sequences (code uncorrelated) --distinguish
-Features: Users do not distinguish through spreading sequences</p>
-  <p>4) Orthogonal Frequency Division Multiplexing (OFDM) & Orthogonal Frequency Division Multiple Access (OFDMA): orthogonal frequency division</p>
-  <p>OFDM: Example: WLAN</p>
-  <p>OFDMA: Example: 3G-LTE, 4G</p>
-  <p>Concept: QAM (orthogonal) + FD (frequency division)</p>
-  <p>Features:
-- User capacity higher than CDMA;
-- Reduce multipath interference (channel fading becomes flat); reduce adjacent channel interference (code element duration increases)</p>
-  <p>5) Space Division Multiple Access (SDMA) and Space Division Multiple Access (SDMA)</p>
-  <p>SDMA:
-SDMA: Example: TD-SCDMA, optical space division</p>
-  <p>Concept: Users are separated in space</p>
-  <p>Features:
-- Can be used with any modulation method, combined with the aforementioned multiple access technologies
-- Requires directional antennas, multi-beam antennas, MIMO (multiple input multiple output)</p>
-  <p>4. Statistical Multiplexing and Competitive Multiple Access</p>
-  <p>(1) Concept:
-- Statistical Multiplexing: Fixed channel division, not fixed usage
-- Competitive Multiple Access: Users obtain channel resources through non-coordinated or partial coordination</p>
-  <p>(2) Features:
-- Statistical Multiplexing: Has labels, no synchronization; suitable for bursty services
-- Competitive Multiple Access: Simple, poor scalability; suitable for lightly loaded local area networks</p>
-  <p>(3) Classification:
-1) Non-coordinated: Asynchronous Time Division Multiplexing (ATDM): Asynchronous Asynchronous
-Example: ATM
-Features: Only applicable to packet networks, fixed packet length</p>
-  <p>2) Non-coordinated: Pure Competitive Access Technology (ALOHA with Time Slot ALOHA)
-Example: Pure ALOHA -> Time Slot ALOHA -> Captured Time Slot ALOHA</p>
+      <p><strong>2) Time-division multiplexing (TDM) and time-division multiple access (TDMA).</strong></p>
+      <table>
+        <tr><td>TDM</td><td>the synchronous digital hierarchy (SDH); the synchronous optical network (SONET)</td></tr>
+        <tr><td>TDMA</td><td>the all-digital integrated services network (ISDN)</td></tr>
+      </table>
+      <p><em>What it is:</em> the users share the time slots.</p>
+      <p><em>What marks it:</em> the symbol period turns on the bandwidth and the modulation; it holds more users than FDMA, but an equaliser is needed; a switch is needed to send in packets; and guard slots and synchronising slots cost something.</p>
+
+      <p><strong>3) Code-division multiplexing (CDM), code-division multiple access (CDMA), and interleave-division multiple access (IDMA).</strong></p>
+      <table>
+        <tr><td>CDMA</td><td>3G</td></tr>
+      </table>
+      <p><em>What it is:</em> the users are told apart by different spreading sequences, the code words being orthogonal, which stands up to errors at random; and the users are scattered in time by interleaving, which stands up to bursts of errors.</p>
+      <p><em>What marks it:</em> it holds more users than TDMA.</p>
+      <p><strong>IDMA.</strong> <em>What it is:</em> the users are told apart by different interleaving sequences, the code words being decorrelated. <em>What marks it:</em> the users are not told apart by a spreading sequence at all.</p>
+
+      <p><strong>4) Orthogonal frequency-division multiplexing (OFDM) and orthogonal frequency-division multiple access (OFDMA).</strong></p>
+      <table>
+        <tr><td>OFDM</td><td>WLAN</td></tr>
+        <tr><td>OFDMA</td><td>3G-LTE, 4G</td></tr>
+      </table>
+      <p><em>What it is:</em> QAM, which is orthogonal, together with frequency division.</p>
+      <p><em>What marks it:</em> it holds more users than CDMA; it cuts down interference between paths, the channel's fading becoming flat; and it cuts down interference between neighbouring channels, the symbol lasting longer.</p>
+
+      <p><strong>5) Space-division multiplexing (SDM) and space-division multiple access (SDMA).</strong></p>
+      <table>
+        <tr><td>SDMA</td><td>TD-SCDMA; space-division multiplexing in optics</td></tr>
+      </table>
+      <p><em>What it is:</em> the users are parted in space.</p>
+      <p><em>What marks it:</em> it serves with any manner of modulation and may be used alongside the multiple-access methods above; it calls for directional antennae, multi-beam antennae, and MIMO &mdash; many in, many out.</p>
+
+      <p><strong>4. Statistical multiplexing and multiple access by contention.</strong></p>
+      <table>
+        <tr><td rowspan="2">(1) what they are</td><td>statistical multiplexing</td><td>the channel is divided once and for all, but not used so</td></tr>
+        <tr><td>multiple access by contention</td><td>the users get the channel's resources with no arrangement at all, or with only a part of one</td></tr>
+        <tr><td rowspan="2">(2) what marks them</td><td>statistical multiplexing</td><td>it carries labels and needs no keeping in step; it suits bursty traffic</td></tr>
+        <tr><td>multiple access by contention</td><td>simple, but it scales badly; it suits a lightly loaded local-area network</td></tr>
+      </table>
+      <p><strong>(3) The kinds.</strong></p>
+      <table>
+        <tr><td>1) with no arrangement: asynchronous time-division multiplexing, ATDM</td><td>ATM</td><td>it serves only a packet network, and the packets must be of a fixed length</td></tr>
+        <tr><td>2) with no arrangement: plain contention access &mdash; ALOHA and slotted ALOHA</td><td colspan="2">pure ALOHA &rarr; slotted ALOHA &rarr; slotted ALOHA with capture</td></tr>
+      </table>
   </div>
   <hr />
 
