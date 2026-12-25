@@ -6386,50 +6386,65 @@
     
   <div class="page" id="net-page-23">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 23</div>
-  <p>3. Dynamic Routing Protocol
-   ① Intra-area routing protocol
-   - Distance Vector: Exchanges all routing information with neighboring nodes (Routing Table). RIPv2
-   - Link State: Exchanges link state information with all nodes (LSR). OSPF
-   Slow convergence → Level Splitting (Split Horizon), Poison Reverse (Infinite Loop), Triggered Update (Clock)
-   Fast Convergence → Area Division, Layered Routing, Border Routing Table</p>
-  <p>② Inter-area routing protocol
-   - Border Gateway: TCP connection, path vector algorithm, strategy. BGP (Next Hop, Metric)</p>
-  <p>4. IPv6
-   - 128 bits, 7 fields:
-   - 4 bits version, 4 bits flow control, 24 bits port number
-   - 16 bits total length, 8 bits extension header, 8 bits lifetime
-   - 16 bits source
-   - 16 bits destination</p>
-  <p>Chapter 6 Transmission Layer Technology
-1. Transmission Layer Services
-   - Eliminate network layer's unreliability. Connection-oriented service, connectionless service.
-   - Transmission User (Application Program) through transmission layer services, using socket access.</p>
-  <p>2. Transmission Layer Protocol</p>
+      <p><strong>3. The dynamic routing protocols.</strong></p>
+      <p>&#9312; <strong>Routing within a domain</strong> &mdash; IGP.</p>
+      <table>
+        <tr><td>1) distance vector</td><td>the whole routing table is swapped with the neighbouring nodes</td><td>RIP</td></tr>
+        <tr><td>2) link state</td><td>what each node knows of its own direct links is swapped with every node &mdash; the LSP</td><td>OSPF</td></tr>
+      </table>
+      <table>
+        <tr><td>it settles down slowly</td><td>&rarr;</td><td>split horizon (do not chew it back), poison reverse (set the broken one to $\infty$), triggered update (sooner than the clock)</td></tr>
+        <tr><td>it costs a great deal</td><td>&rarr;</td><td>cut the network into regions and route in layers, swapping routing tables at the borders</td></tr>
+      </table>
+      <p>&#9313; <strong>Routing between domains.</strong></p>
+      <p>The border gateway: a TCP connection; the path-vector method; and policy. The BGP table holds destination, next hop and cost.</p>
+
+      <p><strong>4. IPv6.</strong> A 128-bit address and seven fields:</p>
+      <table>
+        <tr><td>4 b version</td><td>4 b flow control</td><td>24 b pseudo-connection</td></tr>
+        <tr><td>16 b total length</td><td>8 b extension header</td><td>8 b time to live</td></tr>
+        <tr><td colspan="3">128 b source</td></tr>
+        <tr><td colspan="3">128 b destination</td></tr>
+      </table>
+
+      <h2>Chapter 6. The techniques of the transport layer</h2>
+      <p><strong>1. The transport service.</strong></p>
+      <p>It takes away the undependability of the network layer. The service is connection-oriented or connectionless. The user of the transport service &mdash; the application program &mdash; reaches it through the transport service primitives, that is through sockets.</p>
+
+      <p><strong>2. The transport protocols.</strong></p>
+      <p><em>The initial connection protocol:</em> the process server listens on a number of ports; the client then sends its request to the TSAP, that is to an IP address and a port.</p>
   </div>
   <hr />
 
     
   <div class="page" id="net-page-24">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 24</div>
-  <p>Transport entity (transport entity) for each connection has its own buffer, storing TPDU.</p>
-  <p>Flow control: sliding window protocol, receiver decides sender's window size.</p>
-  <p>TCP:
-- Access mode: both parties create sockets (IP address, port number).
-- Each connection: (socket1, socket2) point-to-point full-duplex.
-- No broadcast, no multicasting.
-- Segments are allocated sequence numbers.
-- Segment size limited by IP packet header length limit and data link layer MTU limit (e.g., 1500).
-- Reliable transmission: sliding window protocol.
-- Flow control and congestion control: slow start + congestion avoidance.
-- MSS: Max Segment Size.
-- TCP Reno: fast retransmit + fast recovery.</p>
-  <p>UDP:
-- No need to establish, no congestion control: used for P2P, DNS, SNMP.
-- Applications: RTP: network media.
-- RTCP: transport control information, RTP stream synchronization.</p>
-  <p>Application layer protocols:
-- Part of the application, providing services through lower-level protocols.
-- API: application programming interface.</p>
+      <p>The transport entity keeps a buffer of its own for each connection, in which the TPDUs are held.</p>
+      <p><em>Flow control:</em> a sliding-window protocol with a window that changes size, the receiver's buffer settling how large the sender's send window may be.</p>
+
+      <p><strong>TCP.</strong></p>
+      <ul>
+        <li><em>how it is reached:</em> both sides make a socket &mdash; an IP address and a host port number;</li>
+        <li><em>each connection</em> is the pair (socket 1, socket 2): point to point, full duplex;</li>
+        <li>there is no multicast and no broadcast;</li>
+        <li>sequence numbers are handed out by the byte;</li>
+        <li>the size of a segment is bounded by the 65535-byte payload of an IP packet and by the data-link layer's MTU &mdash; 1500, say;</li>
+        <li><em>dependable carriage:</em> the sliding-window protocol;</li>
+        <li><em>flow control and congestion control:</em> slow start and congestion avoidance &mdash; AIMD, which saws up and down.</li>
+      </ul>
+      <p>It sends by the smaller of the send window and the congestion window. MSS is the maximum segment size.</p>
+      <p><strong>TCP Reno:</strong> fast retransmit and fast recovery.</p>
+
+      <p><strong>UDP.</strong> No connection need be set up and there is no congestion control; it serves RIP, DNS and SNMP.</p>
+      <table>
+        <tr><td>RTP</td><td>network multimedia</td></tr>
+        <tr><td>RTCP</td><td>carries control information, and keeps the RTP streams in step</td></tr>
+      </table>
+
+      <h3>IX. The application-layer protocols</h3>
+      <p>They are a part of the application program itself, and use the services the layers below them give.</p>
+      <p>API: application programming interface.</p>
+      <p>The client/server model; a service is marked out by its port number.</p>
   </div>
   <hr />
 
