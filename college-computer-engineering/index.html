@@ -4339,77 +4339,83 @@
     
   <div class="page" id="cpp-page-12">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 12</div>
-  <p>2) Member functions of template classes must themselves be template functions.</p>
-  <p>3) To declare an object of a template class: <code>ClassName&lt;type&gt; object1, ...;</code></p>
-  
-  <h3>8. C++ Stream Library and Input/Output</h3>
-  <p>C++ uses streams to perform input and output operations. A stream is an abstraction that represents a device on which input and output operations are performed (like keyboards, screens, files, etc.).</p>
-  
-  <p><strong>Common stream classes and inheritance:</strong></p>
-  <ul>
-    <li><code>ios_base</code>: The base class that defines format flags and state variables common to all stream classes.</li>
-    <li><code>basic_ios</code>: Base class template defining stream state and buffers.</li>
-    <li><code>istream</code> (Input Stream): Keyboard, screen, disk files can act as input devices. Performs extraction (read) operations.</li>
-    <li><code>ostream</code> (Output Stream): Performs insertion (write) operations to files, screen, printer, etc.</li>
-    <li><code>iostream</code>: Inherits from both <code>istream</code> and <code>ostream</code> to support bidirectional stream operations.</li>
-  </ul>
+      <p>2) The member functions of a template class must themselves be function templates.</p>
+      <p>3) Declaring an object of one:</p>
+      <p style="text-align:center;"><em>class-template</em><code>&lt;</code><em>template argument list, made concrete</em><code>&gt;</code> <em>object-name-1</em>, &hellip; <code>;</code></p>
 
-  <p><strong>Standard stream objects in <code>&lt;iostream&gt;</code>:</strong></p>
-  <ul>
-    <li><code>cout</code>: Standard output stream (buffered, typically linked to stdout/screen).</li>
-    <li><code>cerr</code>: Standard error stream (unbuffered, typically stdout/screen).</li>
-    <li><code>clog</code>: Standard log stream (buffered error/log stream).</li>
-  </ul>
+      <h3>VIII. The stream library, and input and output</h3>
+      <figure>
+        <svg viewBox="0 0 720 226" style="width:100%;max-width:720px;height:auto" role="img" aria-label="Outside devices on the left and memory on the right: reading extracts from the device into memory through istream, ifstream and istringstream; writing inserts from memory out to the device through ostream, ofstream and ostringstream." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="s12h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="20" y="70" width="320" height="72"/>
+            <rect x="630" y="70" width="80" height="72"/>
+            <path d="M350 96 H616" marker-end="url(#s12h)"/>
+            <path d="M620 128 H354" marker-end="url(#s12h)"/>
+            <path d="M470 52 L418 36 M490 52 L546 36"/>
+            <path d="M470 176 L418 194 M490 176 L546 194"/>
+          </g>
+          <g font-family="inherit" font-size="14" fill="#171719" text-anchor="middle">
+            <text x="180" y="100">keyboard, screen, printer,</text>
+            <text x="180" y="124">communication port, disc file &#8230;</text>
+            <text x="670" y="112">memory</text>
+            <text x="480" y="66">istream</text>
+            <text x="480" y="172">ostream</text>
+            <text x="400" y="28">ifstream</text>
+            <text x="566" y="28">istringstream</text>
+            <text x="400" y="210">ofstream</text>
+            <text x="566" y="210">ostringstream</text>
+            <text x="483" y="88">read: extract</text>
+            <text x="483" y="148">write: insert</text>
+          </g>
+        </svg>
+      </figure>
+      <p>The class templates are the <code>basic_xxxx</code>, declared in <code>&lt;iosfwd&gt;</code>.</p>
 
-  <p><strong>Formatted I/O Manipulators:</strong></p>
-  <ul>
-    <li><code>fixed</code>: Write floating-point values in fixed-point notation.</li>
-    <li><code>scientific</code>: Write floating-point values in scientific notation.</li>
-    <li><code>setw(int n)</code>: Set field width for output.</li>
-    <li><code>setprecision(int n)</code>: Set decimal precision for floating-point values.</li>
-  </ul>
+      <p><strong><code>&lt;istream&gt;</code>, <code>&lt;fstream&gt;</code>.</strong> The output stream: <code>ostream</code> is the base, <code>ofstream</code> derives from it. Their operations &mdash; member functions &mdash; are</p>
+      <table>
+        <tr><td><code>cout</code>, <code>cerr</code>, <code>clog</code></td></tr>
+        <tr><td><code>open</code>, <code>close</code></td></tr>
+        <tr><td><code>put</code>, <code>write</code></td></tr>
+        <tr><td><code>seekp</code>, <code>tellp</code></td></tr>
+        <tr><td><code>fail</code>, <code>eof</code>, <code>clear</code>, <code>bad</code>, &hellip;</td></tr>
+      </table>
+      <p>&#9312; <code>cout &lt;&lt; &hellip; &lt;&lt; &hellip;</code>, with the manipulators of <code>ios_base</code>: <code>fixed</code>, <code>scientific</code>, <code>left</code>, <code>right</code>, <code>dec</code>, <code>oct</code>, <code>hex</code>; and those of <code>&lt;iomanip&gt;</code>: <code>fill</code>, <code>setw</code>, <code>width</code>, <code>setiosflags</code>, <code>resetiosflags</code>.</p>
+      <p>&#9313; <code>open("filename", ios mode)</code>, the mode being one of <code>ios_base</code>'s: <code>app</code>, <code>ate</code>, <code>in</code>, <code>out</code>, <code>trunc</code>, <code>binary</code>.</p>
   </div>
   <hr />
 
     
   <div class="page" id="cpp-page-13">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 13</div>
-  <pre><code class="language-c">put('A');
-</code></pre>
-  <p>`close()` is a macro, used to close a file.</p>
-  <pre><code class="language-c">write((char*)&amp;x, int size);
-</code></pre>
-  <p>`seekp(int)`.</p>
-  <pre><code class="language-c">eof. (returns non-zero) Returns 0 if end-of-file has not been met.
-</code></pre>
-  <p>`&lt;iostream>` input stream: `iostream` (base).</p>
-  <pre><code class="language-c">cin.
-</code></pre>
-  <pre><code class="language-c">ifstream. open, close.
-</code></pre>
-  <pre><code class="language-c">get, getline.
-</code></pre>
-  <pre><code class="language-c">read, good.
-</code></pre>
-  <pre><code class="language-c">seekg, tellg.
-</code></pre>
-  <pre><code class="language-c">cin &gt;&gt; ... &gt;&gt;.
-</code></pre>
-  <pre><code class="language-c">ios_base::in (default)
-</code></pre>
-  <pre><code class="language-c">ios_base::binary
-</code></pre>
-  <pre><code class="language-c">get also reads empty lines.
-</code></pre>
-  <pre><code class="language-c">getline (address, count, delimiter)
-</code></pre>
-  <pre><code class="language-c">good() (returns non-zero) Returns 0 if no error has occurred.
-</code></pre>
-  <pre><code class="language-c">read ((char*) address, byte_count).
-</code></pre>
-  <pre><code class="language-c">seekg (int).
-</code></pre>
-  <pre><code class="language-c"></code></pre>
+      <p>&#9314; <code>put('A')</code>.</p>
+      <p>&#9315; <code>close()</code> &mdash; when the writing is done; the object must be closed before it can be reached again.</p>
+      <p>&#9316; <code>write((char *)&amp;x, int size)</code> &mdash; the first argument being the address, the second the number of bytes.</p>
+      <p>&#9317; <code>seekp(int)</code>.</p>
+      <p>&#9318; <code>eof()</code> &mdash; returns non-zero when the end of the file has been reached, meaning the contents have all been read, and 0 when it has not.</p>
+
+      <p><strong><code>&lt;istream&gt;</code>, <code>&lt;fstream&gt;</code>.</strong> The input stream: <code>istream</code> is the base, with <code>cin</code> among its objects, and <code>ifstream</code> derives from it. Its objects, or member functions, are</p>
+      <table>
+        <tr><td><code>open</code>, <code>close</code></td></tr>
+        <tr><td><code>get</code>, <code>getline</code></td></tr>
+        <tr><td><code>read</code>, <code>good</code></td></tr>
+        <tr><td><code>seekg</code>, <code>tellg</code></td></tr>
+      </table>
+      <p>&#9312; <code>cin &gt;&gt; &hellip; &gt;&gt;</code>, with the modes</p>
+      <table>
+        <tr><td><code>ios_base::in</code></td><td>the default</td></tr>
+        <tr><td><code>ios_base::binary</code></td><td></td></tr>
+      </table>
+      <p>&#9313; <code>get</code> &mdash; it reads blank characters too.</p>
+      <p>&#9314; <code>getline(address, how many to read, the stopping character)</code> &mdash; the stopping character is removed once the reading is done.</p>
+      <p>&#9315; <code>close()</code>.</p>
+      <p>&#9316; <code>read((char *) address, number of bytes)</code>.</p>
+      <p>&#9317; <code>seekg(int)</code> &mdash; the reading position within the file.</p>
+      <p>&#9318; <code>good()</code> &mdash; returns non-zero while the end of the file has not been read up to, and 0 once it has.</p>
   </div>
   <hr />
 
