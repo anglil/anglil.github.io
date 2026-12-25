@@ -706,7 +706,7 @@
       <h4>② Causal Discrete-Time Sequence ($x(n) = x(n) u(n)$)</h4>
       <p>A causal sequence can be recovered from its even part $x_e(n)$ or odd part $x_o(n)$:</p>
       $$x(n) = 2x_e(n)u(n) - x_e(0)\delta(n) = 2x_o(n)u(n) + x(0)\delta(n)$$
-      <p>Taking the DTFT, where $\text{DTFT}[u(n)] = \pi \sum_{k=-\infty}^{\infty} \delta(\omega - 2\pi k) + \frac{1}{1 - e^{-j\omega}} = \pi \sum_{k=-\infty}^{\infty} \delta(\omega - 2\pi k) + \frac{1}{2} - \frac{j}{2}\cot\left(\frac{\omega}{2}\right)$:</p>
+      <p>Taking the DTFT, where $$ \text{DTFT}[u(n)] = \pi \sum_{k=-\infty}^{\infty} \delta(\omega - 2\pi k) + \frac{1}{1 - e^{-j\omega}} = \pi \sum_{k=-\infty}^{\infty} \delta(\omega - 2\pi k) + \frac{1}{2} - \frac{j}{2}\cot\left(\frac{\omega}{2}\right) $$:</p>
       $$\begin{aligned}
       X(e^{j\omega}) &= \text{DTFT}[2x_e(n)u(n) - x_e(0)\delta(n)] \\
       &= \frac{1}{2\pi} \left[ \text{Re}\,X(e^{j\omega}) * 2\pi \sum_{k=-\infty}^{\infty} \delta(\omega - 2\pi k) + \int_{-\pi}^{\pi} \text{Re}\,X(e^{j\omega}) \, d\omega - \text{Re}\,X(e^{j\omega}) * j\cot\frac{\omega}{2} \right] - \frac{1}{2\pi}\int_{-\pi}^{\pi} \text{Re}\,X(e^{j\omega}) \, d\omega \\
