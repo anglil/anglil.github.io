@@ -7307,102 +7307,125 @@
     
   <div class="page" id="net2-page-15">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 15</div>
-  <p>1) Large bandwidth-delay product</p>
-  <p>2) Unfair bandwidth allocation for long delay connections</p>
-  <p>3) Buffer overflow, packet loss, and handover will cause packet loss/corruption, wired TCP cannot distinguish!</p>
-  <p>(2) Retransmission mechanism</p>
-  <p>1) Low retransmission efficiency</p>
-  <p>2) Limited ability of retransmission confirmation to detect lost packets</p>
-  <p>(3) Timing estimation</p>
-  <p>1) Unable to adapt to sudden changes in end-to-end delay</p>
-  <p>Flow control:</p>
-  <p>(1) Transport layer solution: Differentiate between buffer overflow, packet loss, and handover causing packet loss/corruption</p>
-  <p>Example: TCP Reno</p>
-  <p>(2) Link layer solution: Use a wireless access point (remote proxy) to isolate the sending end from the wireless environment</p>
-  <p>Example: Split TCP (split TCP/indirect TCP)</p>
-  <p>(3) Comparison:</p>
-  <p>1) ACK: Re-transmit all packets after the first error</p>
-  <p>2) SACK: Re-transmit erroneous packets, high efficiency</p>
-  <p>3) Wireless SACK: Reduce the number of re-transmissions caused by high error rates and handovers, improving efficiency</p>
-  <p>Summary and Outlook</p>
-  <p>One, technology development:</p>
-  <p>Overhype: High expectations -> over-criticism: Many implementation issues -> adopt/accept(accelerate): Adapt and accept</p>
-  <p>-> Leapfrogging development: Leapfrog development</p>
-  <p>Origin: Technology leading the market</p>
-  <p>Large investment, little innovation</p>
-  <p>Less centralized resource control</p>
-  <p>Network guiding innovation</p>
-  <p>Spending on technology</p>
-  <p>Market leading technology</p>
-  <p>Innovation everywhere</p>
-  <p>Multiple resources</p>
-  <p>Terminal guiding innovation</p>
-  <p>Many choices, free products' value</p>
-  <p>IP's success: Standards rather than technology, investors' expectations</p>
-  <p>Two, problems and challenges</p>
-  <p>Problems:</p>
-  <p>Three-network convergence: Telecommunications network, television network, and Internet or three-network unification: Providing three services on the Internet</p>
-  <p>NGI: Current Internet extension, IP as the core or NGN: Emphasizing QoS, business and transmission separation</p>
-  <p>Intelligence at the edge or intelligence at the core</p>
-  <p>Challenges:</p>
-  <p>Multimedia services: Real-time, QoS</p>
-  <p>Wireless services: TCP window misoperation, end-to-end control, mobility management</p>
-  <p>Commercialization: QoS, etc.</p>
-  <p>Protocol complexity</p>
+      <ol>
+        <li>the bandwidth&ndash;delay product is large;</li>
+        <li>bandwidth is handed out unfairly to connections of long delay;</li>
+        <li>a buffer overflowing, a bit error and a handover between cells all bring on loss and congestion, and wired TCP cannot tell one from another!</li>
+      </ol>
+      <p><strong>(2) Sending again.</strong></p>
+      <ol>
+        <li>sending again is inefficient;</li>
+        <li>the duplicate-acknowledgement machinery can find only so many lost packets.</li>
+      </ol>
+      <p><strong>(3) Estimating the time-out.</strong></p>
+      <ol>
+        <li>it cannot keep up with a sudden change in the end-to-end delay.</li>
+      </ol>
+      <p><em>Flow control.</em></p>
+      <table>
+        <tr><td>(1) a transport-layer answer</td><td>tell apart the loss and congestion that come of a buffer overflowing, of bit errors, and of handover between cells &mdash; TCP Reno, for instance</td></tr>
+        <tr><td>(2) a link-layer answer</td><td>use the wireless access point &mdash; the foreign agent &mdash; to keep the sender and the wireless surroundings apart &mdash; split TCP, or indirect TCP</td></tr>
+      </table>
+      <p><strong>(3) Side by side.</strong></p>
+      <table>
+        <tr><td>ACK</td><td>every packet after the first bad one is sent again</td></tr>
+        <tr><td>SACK</td><td>only the bad packets are sent again, which is efficient</td></tr>
+        <tr><td>wireless SACK</td><td>it cuts down the repeated sending brought on by a high bit-error rate and by handover between cells, and so is more efficient still</td></tr>
+      </table>
+
+      <h2>In sum, and looking ahead</h2>
+      <h3>I. How the technology has grown</h3>
+      <p style="text-align:center;">overhype &mdash; hopes pitched high &rarr; over-criticism &mdash; many troubles in the building &rarr; adopt / accept (accelerate) &mdash; taken up and settled into &rarr; leapfrogging development &mdash; growth by bounds</p>
+      <table>
+        <tr><th style="text-align:left;">as it was</th><th style="text-align:left;">as it is</th></tr>
+        <tr><td>the technology led the market</td><td>the market leads the technology</td></tr>
+        <tr><td>much money, little invention</td><td>invention everywhere</td></tr>
+        <tr><td>few resources, held in a few hands</td><td>many resources</td></tr>
+        <tr><td>the network drew invention on</td><td>the terminal draws invention on</td></tr>
+        <tr><td>technology was bought with money</td><td>plenty of choice, and the worth of what is free</td></tr>
+      </table>
+      <p><em>Why IP succeeded:</em> it was a standard rather than a technology, and the investors looked for it.</p>
+
+      <h3>II. Troubles and challenges</h3>
+      <p><em>The troubles.</em></p>
+      <table>
+        <tr><td>the three networks brought together: telephone, television and Internet</td><td>or</td><td>the three networks made one: all three services given over the Internet</td></tr>
+        <tr><td>NGI: a stretching-out of today's Internet, with IP at its core</td><td>or</td><td>NGN: with the stress on quality of service, and the service parted from the carriage</td></tr>
+        <tr><td>the cleverness at the edge</td><td>or</td><td>the cleverness at the core</td></tr>
+      </table>
+      <p><em>The challenges.</em></p>
+      <table>
+        <tr><td>multimedia traffic</td><td>working in real time; quality of service</td></tr>
+        <tr><td>wireless traffic</td><td>TCP's window behaving wrongly; control from end to end; managing mobility</td></tr>
+        <tr><td>making a business of it</td><td>quality of service, and so on</td></tr>
+        <tr><td>the protocols</td><td>they grow complicated</td></tr>
+      </table>
   </div>
   <hr />
 
     
   <div class="page" id="net2-page-16">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 16</div>
-  <p>Spectrum resource crisis</p>
-  <p>Trust crisis</p>
-  <p>Energy crisis (energy growth faster than business growth): mobile communication, data center, core router, commercial computer, base station</p>
-  <p>Technology development -> unit performance energy consumption decreases, does not mean total energy consumption decreases -> need to view systemically</p>
-  <p>Theoretical challenges</p>
-  <p>"Go all out, edge complex, core simple" concept's applicability</p>
-  <p>Formal description, verification, testing, and reusability</p>
-  <p>Poisson process Markov process limitations in describing data flow</p>
-  <p>Decoupling host's locator and identifier (MAC: identifier) (IP: identifier+locator)</p>
-  <p>IPv6: real-time, routing selection, smooth transition</p>
-  <p>Moore's Law: microprocessor speed doubles every 18 months</p>
-  <p>Gilder's Law: bandwidth doubles every 6 months</p>
-  <p>Metcalfe's Law: network value is proportional to the square of the number of users</p>
-  <p>Information, exchange, transmission, network trends: ubiquitous networks, storage, intelligence, and perception, see Chapter 1</p>
-  <p>Trend towards integration and diversified access</p>
-  <p>Trend towards intelligence</p>
-  <p>Computing everywhere</p>
-  <p>Communicating everywhere: mobile communication, mobile networks, mobile multimedia</p>
-  <p>Cloud computing</p>
-  <p>User growth, traffic increase</p>
-  <p>Fiber to the home (not only core routers, edge routers also increase in energy consumption)</p>
-  <p>Coverage priority -> capacity priority -> energy efficiency priority</p>
-  <p>My summary</p>
-  <p>No connection: can introduce MPLS to have connection-oriented advantages</p>
-  <p>Multiplexing: statistical multiplexing and competition multi-address (for datagram switching and virtual circuit switching)</p>
-  <p>Exchange: stateless; unordered arrival; destination address -> large routing table; network changes when routing table entries change; strong error recovery capability; simple equipment;</p>
-  <p>Transmission: no resource reservation; difficult to guarantee QoS; delay jitter; delay hard to predict; good flexibility and scalability; high line utilization; data connection-oriented</p>
-  <p>Multiplexing: fixed multiplexing and coordinated multi-address (for circuit switching, virtual circuit switching is not)</p>
-  <p>Exchange: stateful; ordered arrival; connection number -> small routing table; routing table changes when connection establishment or termination; poor error recovery capability; complex equipment;</p>
-  <p>Transmission: resource reservation; easy to guarantee QoS; small delay jitter; delay easy to predict; poor flexibility and scalability; low line utilization; voice and video</p>
-  <p>Wireless issues:</p>
-  <p>1. Wireless channel characteristics: Chapter 2</p>
-  <p>2. Mobility management: Chapter 5</p>
-  <p>3. QoS and traffic control: Chapter 6</p>
-  <p>Cellular network vs mobile ad hoc networks:</p>
-  <p>1. Concepts, characteristics, and mobility management: Chapter 5</p>
-  <p>Circuit switching vs packet switching:</p>
-  <p>1. Concepts and characteristics: Chapter 4</p>
-  <p>2. Routing: Chapter 5</p>
-  <p>3. QoS and traffic control: Chapter 6</p>
-  </div>
-  <hr />
+      <table>
+        <tr><td>the spectrum crisis</td><td></td></tr>
+        <tr><td>the crisis of trust</td><td></td></tr>
+        <tr><td>the energy crisis &mdash; the energy used grows faster than the traffic</td><td>mobile communication, data centres, core routers, commercial computers, base stations. As the technology grows, the energy used for each unit of performance falls; that does not mean the whole energy used falls. It has to be looked at as a system.</td></tr>
+      </table>
+      <p><em>The challenges in theory.</em></p>
+      <ul>
+        <li>how far the idea of "best effort, complication at the edge, simplicity at the core" will serve;</li>
+        <li>formal description, proving, testing, and being able to use the same thing again;</li>
+        <li>the bounds of the Poisson process, the Markov process and the like as descriptions of how data flows;</li>
+        <li>parting a host's locator from its identifier &mdash; the MAC address being an identifier, the IP address both an identifier and a locator.</li>
+      </ul>
+      <p><em>IPv6:</em> working in real time, choosing routes, and a smooth passage over to it.</p>
+      <p><em>The laws.</em></p>
+      <table>
+        <tr><td>Moore</td><td>the speed of a microprocessor doubles every 18 months</td></tr>
+        <tr><td>Gilder</td><td>bandwidth doubles every 6 months</td></tr>
+        <tr><td>Metcalfe</td><td>the worth of a network goes as the square of the number of its users</td></tr>
+      </table>
+      <p><em>Where information, switching, carriage and the network are going</em> &mdash; a network, a store, a cleverness and a sense of things that are everywhere at once; see chapter 1.</p>
+      <ul>
+        <li>towards coming together, and towards getting in by many different ways;</li>
+        <li>towards cleverness;</li>
+        <li>computing everywhere;</li>
+        <li>communication everywhere: mobile communication, mobile networks, mobile multimedia;</li>
+        <li>cloud computing;</li>
+        <li>more users and more traffic;</li>
+        <li>fibre to the home &mdash; not only the core routers but the edge routers too use more energy;</li>
+        <li>covering first &rarr; capacity first &rarr; energy efficiency first.</li>
+      </ul>
 
-    <!-- INSERT NETWORKS2 PAGES HERE -->
-  </div>
-
-  <div class="footer-links" style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
-    <a href="/notes/" style="text-decoration: none; font-weight: 600; color: var(--accent-light);">← Back to Notes</a>
+      <h3>III. My own summing-up</h3>
+      <p><strong>Connectionless.</strong> MPLS may be brought in to give it what is good about being connection-oriented.</p>
+      <table>
+        <tr><td>multiplexing</td><td>statistical multiplexing and multiple access by contention &mdash; so for datagram switching and for virtual-circuit switching alike</td></tr>
+        <tr><td>switching</td><td>no state is kept; packets arrive out of order; the destination address leads to a large routing table; the entries of the routing table change when the network changes; it recovers well from errors; the equipment is simple</td></tr>
+        <tr><td>carriage</td><td>no resources are set aside; the quality of service is hard to promise; the delay jitters a great deal and is hard to foretell; it is supple and scales well; the line is well used; it suits data</td></tr>
+      </table>
+      <p><strong>Connection-oriented.</strong></p>
+      <table>
+        <tr><td>multiplexing</td><td>fixed multiplexing and multiple access by arrangement &mdash; so for circuit switching, but not for virtual-circuit switching</td></tr>
+        <tr><td>switching</td><td>state is kept; packets arrive in order; the connection number leads to a small routing table; the entries change when a connection is set up or taken down; it recovers badly from errors; the equipment is complicated</td></tr>
+        <tr><td>carriage</td><td>resources are set aside; the quality of service is easily promised; the delay jitters little and is easily foretold; it is not supple and scales badly; the line is poorly used; it suits speech and video</td></tr>
+      </table>
+      <p><strong>The wireless questions.</strong></p>
+      <ol>
+        <li>what marks a wireless channel &mdash; chapter 2;</li>
+        <li>managing mobility &mdash; chapter 5;</li>
+        <li>quality of service and flow control &mdash; chapter 6.</li>
+      </ol>
+      <p><strong>The cellular network against the mobile self-organising network.</strong></p>
+      <ol>
+        <li>what they are, what marks them, and managing mobility &mdash; chapter 5.</li>
+      </ol>
+      <p><strong>Circuit switching against packet switching.</strong></p>
+      <ol>
+        <li>what they are and what marks them &mdash; chapter 4;</li>
+        <li>routing &mdash; chapter 5;</li>
+        <li>quality of service and flow control &mdash; chapter 6.</li>
+      </ol>
   </div>
 </main>
 
