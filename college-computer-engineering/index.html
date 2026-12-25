@@ -5271,48 +5271,46 @@
     
   <div class="page" id="arch-page-13">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 13</div>
-  <p><strong>Subject: Mathematics Assignment Paper</strong></p>
-  <p><strong>Page: 13</strong></p>
-  <p><strong>Section: Parallel Interface and Analog-to-Digital Conversion</strong></p>
-  <p>1. <strong>Parallel Interface Overview</strong></p>
-  <p><strong>Advantages:</strong>
-   - Fast, no need for CPU intervention, simple protocol.</p>
-  <p><strong>Disadvantages:</strong>
-   - Clock skew, noise, DC offset.</p>
-  <p><strong>Input Interface:</strong>
-   - Chip select & read enable. e.g. 74LS244</p>
-  <p><strong>Output Interface:</strong>
-   - Chip select & write enable. e.g. 74LS373</p>
-  <p>2. <strong>DAC0832</strong></p>
-  <p><strong>Dual-Buffer Mode:</strong>
-   - Two registers are selected once: CS → XFER. (First AL register is for conversion, second AL register is for value)</p>
-  <p><strong>Single-Buffer Mode:</strong>
-   - Only one selection: XFER = WR2 = 0: CS.</p>
-  <p><strong>Data Input Register:</strong>
-   - LE1 = 1, CS = WR1 = 0: Direct LE1 = 1
-   - WR1 = 1, Store LE1 = 0.</p>
-  <p><strong>DAC Register:</strong>
-   - XFER = WR2 = 0: Direct LE2 = 1
-   - WR2 = 1, Store LE2 = 0.</p>
-  <p>3. <strong>ADC0809</strong></p>
-  <p><strong>Channel Selection (Channel selection is the low three bits of the terminal address).</strong></p>
-  <pre><code class="language-assembly">   MOV DX, 220H+n ; n=0~7
-   OUT DX, AL     ; AL value irrelevant.
-   </code></pre>
-  <p><strong>Read Converted Data:</strong></p>
-  <pre><code class="language-assembly">   MOV DX, 220H   ; Select ADC, any pin can be used.
-   IN AL, DX     ; Read converted data.
-   </code></pre>
-  <p><strong>EOC: Conversion Complete Signal, High Effective</strong></p>
-  <p><strong>Note:</strong> The interrupt request pin is DB. The CPU queries the status of the data register to determine if the ADC has completed the conversion.</p>
+      <h3>XVI. The parallel interface, and analogue I/O</h3>
+      <p><strong>1. The parallel interface in outline.</strong></p>
+      <table>
+        <tr><td><em>good</em></td><td>fast; no serial-to-parallel turning is needed for the CPU; the protocol is simple</td></tr>
+        <tr><td><em>not good</em></td><td>clock skew, crosstalk, and d.c. offset</td></tr>
+      </table>
+      <table>
+        <tr><td>an input interface</td><td>the chip select and the read must both be true &mdash; a 74LS244, for instance</td></tr>
+        <tr><td>an output interface</td><td>the chip select and the write must both be true &mdash; a 74LS373, for instance</td></tr>
+      </table>
+
+      <p><strong>2. The DAC0832.</strong></p>
+      <table>
+        <tr><td>double-buffered</td><td>the two registers are each picked once: $\overline{CS}$ then $\overline{XFER}$. The first time, <code>AL</code> holds the number to be converted; the second time the value in <code>AL</code> means nothing.</td></tr>
+        <tr><td>single-buffered</td><td>only one is picked: $\overline{XFER} = \overline{WR_2} = 0$, and the $\overline{CS}$ does the rest</td></tr>
+      </table>
+      <table>
+        <tr><th colspan="2" style="text-align:left;">the data input register</th></tr>
+        <tr><td>$ILE = 1$, $\overline{CS} = \overline{WR_1} = 0$</td><td>straight through: $LE_1 = 1$</td></tr>
+        <tr><td>$\overline{WR_1} = 1$</td><td>latched: $LE_1 = 0$</td></tr>
+        <tr><th colspan="2" style="text-align:left;">the DAC register</th></tr>
+        <tr><td>$\overline{XFER} = \overline{WR_2} = 0$</td><td>straight through: $LE_2 = 1$</td></tr>
+        <tr><td>$\overline{WR_2} = 1$</td><td>latched: $LE_2 = 0$</td></tr>
+      </table>
+
+      <p><strong>3. The ADC0809.</strong></p>
+      <p><em>Choosing the channel</em> &mdash; the channel-select pins are wired to the low three bits of the address code:</p>
+  <pre><code>MOV  DX, 220H+n      ; n = 0 ... 7
+  out  DX, AL          ; the value in AL does not matter</code></pre>
+      <p><em>Reading the number after the conversion:</em></p>
+  <pre><code>MOV  DX, 220H        ; pick the ADC; any one of its addresses will do
+  IN   AL, DX</code></pre>
+      <p><code>EOC</code> is the end-of-conversion signal, true when high.</p>
+      <ul>
+        <li>wired to an interrupt-request pin, it raises an interrupt when the conversion is done;</li>
+        <li>wired to the data bus, it lets the CPU poll a three-state data buffer to see whether the conversion is done.</li>
+      </ul>
   </div>
   <hr />
 
-    <!-- INSERT ARCHITECTURE PAGES HERE -->
-  </div>
-
-  <!-- CHAPTER 4: COMPUTER NETWORKS -->
-  <div id="chapter-networks" class="chapter-container" style="display: none;">
     <div class="chapter-header" style="margin-bottom: 2rem;">
       <h1>4. Computer Networks</h1>
       <p style="color: var(--text-light); font-style: italic;">English translation of Computer Networks notes</p>
