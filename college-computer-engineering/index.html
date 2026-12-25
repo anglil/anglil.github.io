@@ -4095,39 +4095,58 @@
     
   <div class="page" id="cpp-page-4">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 4</div>
-  <p>The note discusses the concept of copy constructors in C++. It explains that a copy constructor will copy the data members of an object into a temporary object, then assign the temporary object's value to the actual object. If no copy constructor is defined, the compiler will generate a default copy constructor that simply copies the data members. The note also mentions that copy constructors can be virtual and that if not explicitly declared, the system will generate a default copy constructor.</p>
-  <p>The note then discusses the destructor, which is automatically called when an object goes out of scope, releasing the memory. It can be virtual and if not explicitly declared, the system will generate a default destructor.</p>
-  <p>The note also covers the concept of class composition, where the object of one class is used as a data member of another class. It explains that the constructor of the containing class will call the constructors of the contained objects in the initialization list. The note mentions that for basic types, the initialization list can be used for initialization, which is more efficient than assignment.</p>
-  <p>The note also discusses the order of calling constructors and destructors. It states that the constructors of the contained objects are called in the reverse order of their storage in the containing object.</p>
+      <p>4) When the copy constructor is called, the values of the object's data members are copied into a nameless temporary object; the value of that temporary object is then assigned to the caller with <code>=</code>, and when that is done the temporary nameless object vanishes of itself, with no need of a destructor.</p>
+      <p>If no copy constructor is defined for the class, one is made by default, whose work is to copy the data members.</p>
+
+      <p>&#9314; <strong>The destructor.</strong></p>
+      <p>It is called by itself at the end of the object's life, and the memory is given back. It may be a virtual function. If it is not declared explicitly, the system makes an empty one by default.</p>
+
+      <p><strong>4. Composing classes</strong> &mdash; the object of one class is embedded in another class as a data member.</p>
+      <p>&#9312; <strong>The constructor.</strong></p>
+      <p style="text-align:center;"><code>class-name::class-name(parameter list) : embedded-object-1(parameter list), embedded-object-2(parameter list), &hellip;</code></p>
+      <p style="text-align:center;"><code>{ the class's own initialisation }</code></p>
+      <p>&mdash; the part after the colon being the initialiser list.</p>
+      <p>1) Data members of a basic type may be given their starting values in the initialiser list too; that is more efficient than an assignment statement.</p>
+      <p>2) The order in which the constructors are called:</p>
+      <table>
+        <tr><td>the constructors of the embedded objects, in the order in which those objects were declared<br>&darr;<br>the constructor of the class itself</td></tr>
+      </table>
+      <p>&#9313; <strong>The destructor</strong> runs the other way round:</p>
+      <table>
+        <tr><td>the destructor of the class itself<br>&darr;<br>the destructors of the embedded objects, in the reverse order</td></tr>
+      </table>
   </div>
   <hr />
 
     
   <div class="page" id="cpp-page-5">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 5</div>
-  <h3>Notes on C++ Programming</h3>
-  <h3># Section 1: Copy Constructor
-- <strong>Form</strong>:</h3>
-  <pre><code class="language-cpp">  C::C(C &amp;c1): b(c1.b)
-  </code></pre>
-  <p>- <strong>Explanation</strong>: 
-  - `C` class contains an object `b` of class `B` as a member.
-  - `c1` is an instance of `C`.</p>
-  <h3># Note:
-- <strong>Circular Dependency</strong>: Forward declaration required.</h3>
-  <h3># Section 2: C++ Program Structure</h3>
-  <p>1. <strong>Scope</strong>: 
-   - <strong>Local Scope</strong>: (within the function)
-   - <strong>Block Scope</strong>: (within curly braces)
-   - <strong>Class Scope</strong>: (if the variable is declared in a class but not in a function, it can be accessed within the class)
-   - <strong>File Scope</strong>: (begins at the declaration point (external), ends at the end of the file) -> Global variable</p>
-  <p>2. <strong>Visibility</strong>: 
-   - <strong>Accessibility</strong>: Whether the symbol can be referenced.
-   - <strong>No Declaration</strong>: (local variable)
-   - <strong>Global Scope</strong>: (internal scope)</p>
-  <p>3. <strong>Lifetime</strong>:
-   - <strong>Static Lifetime</strong>: `static` object type variable name (address fixed)
-   - <strong>Dynamic Lifetime</strong>: (dynamic object)</p>
+      <p>&#9314; <strong>The copy constructor of a composed class.</strong></p>
+      <p style="text-align:center;"><code>C::C(C &amp;c1) : b(c1.b)</code></p>
+      <p>where the class <code>C</code> holds an object <code>b</code> of the class <code>B</code> as a member, and <code>c1</code> is some object of the class <code>C</code>.</p>
+      <p><em>Mind:</em> where the dependence runs in a circle, a forward reference declaration is needed.</p>
+
+      <h3>IV. The structure of a C++ program</h3>
+      <p><strong>1. Scope</strong> &mdash; the range over which an identifier holds good.</p>
+      <ul>
+        <li><em>function-prototype scope</em> &mdash; within the parentheses of the declaration;</li>
+        <li><em>block scope</em> &mdash; within the braces;</li>
+        <li><em>class scope</em> &mdash; if a member function of class <code>X</code> does not declare an identifier of the same name with a narrower scope, then inside that function the data members may be reached;</li>
+        <li><em>file scope</em> &mdash; it begins at the point of declaration, outside everything else, and reaches to the end of the file: a global variable.</li>
+      </ul>
+      <p>Each of these is contained in the next.</p>
+
+      <p><strong>2. Visibility</strong> &mdash; whether an identifier can be used at this point.</p>
+      <ul>
+        <li>it must be declared before it is used;</li>
+        <li>where names are the same, the hiding rule holds: the inner one takes precedence.</li>
+      </ul>
+
+      <p><strong>3. Lifetime.</strong></p>
+      <ul>
+        <li><em>static lifetime:</em> <code>static</code> class-name object-name &mdash; the address is fixed;</li>
+        <li><em>dynamic lifetime:</em> the usual lifetime, kept only for the time being.</li>
+      </ul>
   </div>
   <hr />
 
