@@ -4422,37 +4422,22 @@
     
   <div class="page" id="cpp-page-14">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 14</div>
-  <h3>Exception Handling:</h3>
-  <pre><code class="language-c">try {
-    throw(expression);
-    throw expression;
-}
-catch (exception type declaration) {
-    Exception handling code;
-}
-catch (exception type declaration) {
-    Exception handling code;
-}
-catch (...) {
-    Catch all exceptions;
-}
-</code></pre>
-  <p>- Once a catch block receives an exception, it exits the try block and executes next.
-- In the catch statement, you can list all possible exception types.</p>
-  <pre><code class="language-c">void fun() throw(A, B, C, D);
-</code></pre>
-  <p>- If not specified, it can throw any type of exception.</p>
-  <pre><code class="language-c">void fun();
-</code></pre>
-  <p>- If you write `void fun() throw();`, it does not throw any type.</p>
+      <h3>IX. Handling exceptions</h3>
+  <pre><code>try { ......  throw expression ......
+        ......  throw expression ...... }
+  catch (declaration of the exception type) { how to deal with it }
+  catch (declaration of the exception type) { how to deal with it }
+        ...
+  catch ( ... )                            { deal with every exception }</code></pre>
+      <p>As soon as a <code>catch</code> takes an exception, it deals with it; then the <code>try</code> block is left and the next statement is carried out.</p>
+      <p>In the declaration of a function every type of exception the function may throw can be listed:</p>
+      <p style="text-align:center;"><code>void fun() throw(A, B, C, D)</code></p>
+      <p>If none is listed, the function may throw an exception of any type at all:</p>
+      <p style="text-align:center;"><code>void fun()</code></p>
+      <p>And if it is written thus &mdash; <code>void fun() throw();</code> &mdash; then it throws no type at all.</p>
   </div>
   <hr />
 
-    <!-- INSERT CPP PAGES HERE -->
-  </div>
-
-  <!-- CHAPTER 3: COMPUTER ARCHITECTURE -->
-  <div id="chapter-architecture" class="chapter-container" style="display: none;">
     <div class="chapter-header" style="margin-bottom: 2rem;">
       <h1>3. Computer Architecture</h1>
       <p style="color: var(--text-light); font-style: italic;">English translation of Computer Architecture notes</p>
