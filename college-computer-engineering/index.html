@@ -5901,40 +5901,112 @@
     
   <div class="page" id="net-page-12">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 12</div>
-  <h3>Computer Network Architecture</h3>
-  <h3># Layers:
-- <strong>Layer n</strong>: Protocol
-- <strong>Layer n+1</strong>: Service</h3>
-  <h3># Data Flow:
-- <strong>IDU</strong>: Interface Data Unit
-- <strong>SDU</strong>: Service Data Unit
-- <strong>LCI</strong>: Layer Control Information
-- <strong>SAP</strong>: Service Access Point</h3>
-  <h3># Service Classification:
-- <strong>Connection-oriented</strong>: Connection-oriented
-- <strong>Connectionless</strong>: Connectionless</h3>
-  <h3># Protocol Principles:
-- Request, Indication, Response, Confirmation</h3>
-  <h3># TCP/IP Reference Model:
-- <strong>Data</strong>: Data
-- <strong>Segment Header</strong>: Segment Header
-- <strong>Network Header</strong>: Network Header
-- <strong>Frame Header</strong>: Frame Header
-- <strong>Frame Trailer</strong>: Frame Trailer</h3>
-  <h3># Physical Layer Interface and Protocol:
-- <strong>Bit Rate</strong>: Bits per second
-- <strong>Transmission Mode</strong>: Serial, Parallel, Full-duplex</h3>
-  <h3># Transmission Mode:
-- <strong>Serial</strong>: Point-to-point
-- <strong>Parallel</strong>: Point-to-point
-- <strong>Full-duplex</strong>: Point-to-point</h3>
-  <h3># Bit Rate:
-- <strong>Bit Rate</strong>: Bits per second, changes every second</h3>
+      <h3>I. The architecture of a computer network</h3>
+      <table>
+        <tr><td>within one layer</td><td>a protocol</td></tr>
+        <tr><td>between layers</td><td>a service</td></tr>
+      </table>
+      <figure>
+        <svg viewBox="0 0 620 300" style="width:100%;max-width:620px;height:auto" role="img" aria-label="Layer n+1 hands the IDU, made of ICI and SDU, down through the service access point in the interface; at layer n the ICI is taken off and a header is put in front of the SDU to make the n-PDU." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="s12b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <path d="M180 48 V38 H330 V48"/>
+            <rect x="180" y="56" width="150" height="34"/>
+            <path d="M250 56 V90"/>
+            <path d="M252 94 V144" marker-end="url(#s12b)"/>
+            <path d="M244 168 L190 206" marker-end="url(#s12b)"/>
+            <path d="M262 168 L300 206" marker-end="url(#s12b)"/>
+            <rect x="150" y="212" width="78" height="32"/>
+            <rect x="248" y="212" width="86" height="32"/>
+            <path d="M340 236 L406 262" marker-end="url(#s12b)"/>
+            <rect x="412" y="242" width="150" height="32"/>
+            <path d="M478 242 V274"/>
+            <path d="M412 280 V288 H562 V280"/>
+            <path d="M320 156 H276" marker-end="url(#s12b)"/>
+            <path d="M400 156 H446" marker-end="url(#s12b)"/>
+          </g>
+          <g fill="none" stroke="#171719" stroke-width="1.4" stroke-dasharray="8 7">
+            <path d="M110 156 H560"/>
+          </g>
+          <g fill="#171719">
+            <circle cx="262" cy="156" r="6" fill="#ffffff" stroke="#171719" stroke-width="1.6"/>
+            <circle cx="458" cy="156" r="6" fill="#ffffff" stroke="#171719" stroke-width="1.6"/>
+          </g>
+          <g font-family="inherit" font-size="14" fill="#171719" text-anchor="middle">
+            <text x="214" y="78">ICI</text>
+            <text x="290" y="78">SDU</text>
+            <text x="189" y="233">ICI</text>
+            <text x="291" y="233">SDU</text>
+            <text x="520" y="263">SDU</text>
+            <text x="255" y="30">IDU</text>
+            <text x="360" y="150">SAP</text>
+            <text x="487" y="302">n-PDU</text>
+          </g>
+          <g font-family="inherit" font-size="12.5" fill="#171719" text-anchor="middle">
+            <text x="445" y="263">header</text>
+          </g>
+          <g font-family="inherit" font-size="14" fill="#171719" text-anchor="end">
+            <text x="104" y="78">Layer n+1</text>
+            <text x="104" y="160">Interface</text>
+            <text x="104" y="233">Layer n</text>
+          </g>
+        </svg>
+        <figcaption style="font-size:0.9rem;">Layer <em>n</em> entities exchange <em>n</em>-PDUs in their layer <em>n</em> protocol.</figcaption>
+      </figure>
+      <table>
+        <tr><td><code>SAP</code></td><td>service access point</td></tr>
+        <tr><td><code>IDU</code></td><td>interface data unit</td></tr>
+        <tr><td><code>SDU</code></td><td>service data unit</td></tr>
+        <tr><td><code>PDU</code></td><td>protocol data unit</td></tr>
+        <tr><td><code>ICI</code></td><td>interface control information</td></tr>
+      </table>
+      <p><strong>The kinds of service.</strong></p>
+      <table>
+        <tr><td><em>connection-oriented</em></td><td>set the connection up first, then carry the data</td></tr>
+        <tr><td><em>connectionless</em></td><td>use the service and carry the data straight away, each packet routed on its own</td></tr>
+      </table>
+      <p><strong>The service primitives:</strong> request, indication, response, confirm.</p>
 
-  <div class="figure"><img src="images/net_page_12_diag_1.png" class="diagram" alt="Page 12 Fallback Diagram" /></div>
+      <h3>II. The TCP/IP reference model</h3>
+      <figure>
+        <svg viewBox="0 0 640 182" style="width:100%;max-width:640px;height:auto" role="img" aria-label="Data is wrapped layer by layer: the segment header is put in front of the data, then the network header, then the frame header, with a frame trailer at the end." xmlns="http://www.w3.org/2000/svg">
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="430" y="14" width="74" height="30"/>
+            <rect x="430" y="54" width="74" height="30"/>
+            <rect x="430" y="94" width="74" height="30"/>
+            <rect x="430" y="134" width="74" height="30"/>
+          </g>
+          <g fill="none" stroke="#171719" stroke-width="1.4" stroke-dasharray="5 4">
+            <path d="M424 54 V84 M424 94 V124 M424 134 V164"/>
+            <path d="M276 94 V124 M276 134 V164"/>
+            <path d="M136 134 V164"/>
+            <path d="M510 134 V164"/>
+          </g>
+          <g font-family="inherit" font-size="13.5" fill="#171719" text-anchor="middle">
+            <text x="467" y="34">Data</text><text x="467" y="74">Data</text><text x="467" y="114">Data</text><text x="467" y="154">Data</text>
+            <text x="350" y="74">Segment Header</text>
+            <text x="350" y="114">Segment Header</text>
+            <text x="350" y="154">Segment Header</text>
+            <text x="206" y="114">Network Header</text>
+            <text x="206" y="154">Network Header</text>
+            <text x="70" y="154">Frame Header</text>
+            <text x="572" y="154">Frame Trailer</text>
+          </g>
+        </svg>
+      </figure>
 
-
-  <div class="figure"><img src="images/net_page_12_diag_2.png" class="diagram" alt="Page 12 Fallback Diagram" /></div>
+      <h3>III. The physical layer's interfaces and protocols</h3>
+      <table>
+        <tr><td>how they are joined</td><td>point to point, point to many points</td></tr>
+        <tr><td>how they talk</td><td>simplex, half duplex, full duplex</td></tr>
+        <tr><td>how they carry</td><td>serial, parallel</td></tr>
+        <tr><td>the baud rate</td><td>the modulation rate &mdash; the number of changes in a second</td></tr>
+        <tr><td>the bit rate</td><td>the number of binary places carried in a second</td></tr>
+      </table>
 
   </div>
   <hr />
