@@ -4724,89 +4724,154 @@
     
   <div class="page" id="arch-page-5">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 5</div>
-  <p><strong>Read after write: write → read</strong></p>
-  <p>4. Pipelinehazard problems.
-   ① Structural hazard (Resource hazard)
-   Phenomenon: Multiple instructions access the same component
-   Solution: Increase the number of execution units, useHarvard...</p>
-  <p>② Data hazard (Data-related)
-   Phenomenon: Multiple instructions access data: RAW, WAR, WAW (alias)
-   Solution: 1) Instruction scheduling: Schedule instructions to avoid hazards.
-            2) Pipeline bypassing: Bypass hazard components.
-            3) Hazard path: stall the pipeline, insert bubbles.
-            4) Instruction reordering.</p>
-  <p>③ Control hazard.
-   Phenomenon: Branch instructions cause hazards and delay path condition issues.
-   Solution: Delayed branch, branch prediction...</p>
-  <p><strong>8. Memory System (1)</strong></p>
-  <p>1. Basic Concepts
-   Access Time TA: Request → Read.
-   Storage Cycle TM: Request → Request.
-   Bandwidth BM = Data Bandwidth (Byte) / TM.
-   SRAM: Fast, expensive.
-   DRAM: Slow, cheap.
-   Locality Principle:
-   Time Locality: ← Decrease.
-   Space Locality: ← Sequential execution; data is stored in a contiguous manner.
-   Cache Hit Rate = 1 - Miss Rate.
-   Hit: in the cache; Miss: in the lower layer; Hit Rate H.</p>
-  <p>2. Cache Technology
-   Cache: A small and fast storage device, storing the most recent data.
-   Direct-mapped Cache: Cache lines are stored in the same memory block.
-   Fully-associative Cache: Load and store operations are executed simultaneously.
-   Cache Basic Structure: Cache memory, Cache address mapping and replacement mechanism, Cache replacement policy.
-   ① Cache and Main Memory Address Format
-   Main Memory: m bits block number, b bits block internal address, total m+b bits.
-   Cache: c bits block number, b bits block internal address, c &lt; m.
-   ② Cache Memory Structure
-   Data Area: Stores Cache lines.
-   Tag: Indicates the correspondence between Cache lines and main memory blocks.
-   Valid Bit: Indicates whether the line is valid.
-   Cache Memory Capacity = (Tag Bits + Valid Bits) × 2^b bits.
-   ③ Address Mapping and Replacement
-   1) Direct Mapping: Low hit rate, low utilization.
-   Main Memory Address:
-   Tag | Cache Block Number | Block Internal Address
-   Cache Block Number</p>
-  <p>2) Fully-Associative Mapping: High hit rate, high utilization, high cost.
-   Main Memory Address:
-   Tag | Block Number
-   Block Number</p>
-  <p>3) 2^(c-k) Way Set-Associative Mapping: (2^k: Set Associativity)
-   Main Memory Address:
-   Tag | Set Number | Block Number
-   Block Number</p>
+      <p><strong>4. The hazards of a pipeline.</strong></p>
+      <p>&#9312; <strong>Structural hazards</strong> &mdash; resource hazards.</p>
+      <ul>
+        <li><em>what happens:</em> several instructions want the same part of the machine;</li>
+        <li><em>the cure:</em> add more of that part, or share it in turns.</li>
+      </ul>
+      <p>&#9313; <strong>Data hazards</strong> &mdash; data dependences.</p>
+      <ul>
+        <li><em>what happens:</em> several instructions reach the same data: read after write, write after read, write after write.</li>
+        <li><em>the cure:</em>
+          <ol>
+            <li>detect them while compiling, and put <code>nop</code>s in where a hazard would arise;</li>
+            <li>stall the pipeline: detect them in the hardware, and blow a bubble into the pipeline where a hazard arises;</li>
+            <li>a dedicated path round the hazard &mdash; forwarding, or a bypass &mdash; which does not hold the pipeline up;</li>
+            <li>scheduling the instructions: renaming the registers settles write-after-read and write-after-write.</li>
+          </ol>
+        </li>
+      </ul>
+      <p>&#9314; <strong>Control hazards.</strong></p>
+      <ul>
+        <li><em>what happens:</em> a branch instruction brings on a hazard, and so does a condition code set just before a branch;</li>
+        <li><em>the cure:</em> the branch delay slot, branch prediction, and so on.</li>
+      </ul>
+
+      <h3>VIII. The storage system (1)</h3>
+      <p><strong>1. The basic ideas.</strong></p>
+      <table>
+        <tr><td>access time $T_A$</td><td>from the request to the data being read out</td></tr>
+        <tr><td>cycle time $T_M$</td><td>from one access to the next</td></tr>
+        <tr><td>bandwidth</td><td>$B_M = \dfrac{\text{width of the data bus in bytes}}{T_M}$</td></tr>
+        <tr><td>SRAM</td><td>fast, sparse, dear</td></tr>
+        <tr><td>DRAM</td><td>slow, dense, cheap</td></tr>
+      </table>
+      <p><em>The principle of locality.</em></p>
+      <ul>
+        <li><em>locality in time</em> &mdash; it comes of loops;</li>
+        <li><em>locality in space</em> &mdash; it comes of running in order, and of data kept gathered together.</li>
+      </ul>
+      <p>The storage system is built in levels, on the principle of locality: registers &ndash; cache &ndash; main store (memory) &ndash; backing store (disc).</p>
+      <p>A hit is finding it at this level; a miss is having to go to the level below; $H$ is the hit rate. The mean access time, the access-time ratio $r$ and the access efficiency $e$ are</p>
+      <p>$$T_A = T_{A1} + (1-H)\,T_{A2}, \qquad r = \frac{T_{A2}}{T_{A1}}, \qquad e = \frac{T_{A1}}{T_A}$$</p>
+
+      <p><strong>2. The cache.</strong></p>
+      <p>A cache is a small, fast store holding the most recent copy of data from memory.</p>
+      <ul>
+        <li><em>a unified cache</em> adjusts of itself how much of the cache holds instructions and how much data;</li>
+        <li><em>a split cache</em> lets a <code>load</code> and a <code>store</code> run at the same time.</li>
+      </ul>
+      <p>What a cache is made of: the cache store itself, the address-mapping and translating machinery, and the machinery that replaces lines.</p>
+
+      <p>&#9312; <strong>The address formats of the cache and of main store.</strong></p>
+      <table>
+        <tr><td>main store</td><td>$m$ bits of block number, $b$ bits of address within the block; $m + b = n$ bits in all</td></tr>
+        <tr><td>cache</td><td>$c$ bits of line number, $b$ bits of address within the line; $c &lt; m$</td></tr>
+      </table>
+      <p>&#9313; <strong>What the cache store holds.</strong></p>
+      <table>
+        <tr><td>the data area</td><td>the data of the cache line</td><td rowspan="3">the cache directory</td></tr>
+        <tr><td>the tag</td><td>it says which block of main store this cache line answers to</td></tr>
+        <tr><td>the valid bit</td><td>whether the line is valid</td></tr>
+      </table>
+      <p>$$\text{size of the cache directory} = (\text{bits of tag} + \text{bits of valid flag}) \times 2^{\text{number of lines}}$$</p>
+
+      <p>&#9314; <strong>Address mapping and translation.</strong></p>
+      <figure>
+        <svg viewBox="0 0 640 344" style="width:100%;max-width:640px;height:auto" role="img" aria-label="Three main-store address formats: direct mapping splits it into a tag of m minus c bits, a cache line number of c bits and b bits within the block; fully associative mapping into a tag of m bits and b bits within the block; set-associative mapping into a tag of m minus k bits, a set number of k bits and b bits within the block. In each, the tag together with the line or set number is the main-store block number." xmlns="http://www.w3.org/2000/svg">
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="140" y="40" width="420" height="36"/>
+            <path d="M300 40 V76 M420 40 V76"/>
+            <path d="M140 82 V92 H420 V82"/>
+            <rect x="140" y="150" width="420" height="36"/>
+            <path d="M420 150 V186"/>
+            <path d="M140 192 V202 H420 V192"/>
+            <rect x="140" y="260" width="420" height="36"/>
+            <path d="M330 260 V296 M420 260 V296"/>
+            <path d="M140 302 V312 H420 V302"/>
+          </g>
+          <g font-family="inherit" font-size="13" fill="#171719" text-anchor="middle">
+            <text x="220" y="32">m &#8722; c</text><text x="360" y="32">c</text><text x="490" y="32">b</text>
+            <text x="220" y="63">tag</text><text x="360" y="63">cache line no.</text><text x="490" y="63">address in block</text>
+            <text x="280" y="108">main-store block number</text>
+            <text x="280" y="142">m</text><text x="490" y="142">b</text>
+            <text x="280" y="173">tag</text><text x="490" y="173">address in block</text>
+            <text x="280" y="218">main-store block number</text>
+            <text x="235" y="252">m &#8722; k</text><text x="375" y="252">k</text><text x="490" y="252">b</text>
+            <text x="235" y="283">tag</text><text x="375" y="283">set no.</text><text x="490" y="283">address in block</text>
+            <text x="280" y="328">main-store block number</text>
+          </g>
+          <g font-family="inherit" font-size="13" fill="#171719" text-anchor="end">
+            <text x="132" y="64">direct:</text>
+            <text x="132" y="174">fully associative:</text>
+            <text x="132" y="284">set-associative:</text>
+          </g>
+        </svg>
+      </figure>
+      <ol>
+        <li><strong>Direct mapping:</strong> a low hit rate, and the cache poorly used.</li>
+        <li><strong>Fully associative mapping:</strong> a high hit rate and the cache well used, but dear.</li>
+        <li><strong>$2^{c-k}$-way set-associative mapping</strong>, with $2^{k}$ sets.</li>
+      </ol>
+      <p>Direct mapping is 1-way set-associative with $2^{c}$ sets; fully associative mapping is $2^{c}$-way set-associative with one set.</p>
+      <p style="font-size:0.9rem; color:var(--text-light);">The original labels $2^{k}$ "the degree of association"; by its own closing line $2^{k}$ is the number of sets and $2^{c-k}$ the number of ways.</p>
   </div>
   <hr />
 
     
   <div class="page" id="arch-page-6">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 6</div>
-  <p><strong>Replacement Strategy:</strong></p>
-  <p>When new data needs to be written into Cache, if there is an empty row, write it into the empty row. Otherwise, replace a row.</p>
-  <p>1. <strong>FIFO (First In, First Out):</strong> First in, first out. Does not follow the principle of locality.
-2. <strong>LRU (Least Recently Used):</strong> Replace the least recently used row. More reasonable than FIFO.
-3. <strong>Random:</strong> Each Cache row has a counter. When replaced, choose the row with the highest counter. When loading or replacing a row, the counter is incremented. When a row is hit, the counter is reset to 0. If the row is not a hit, the counter is incremented by 1. If the row is a hit and the row is not in the Cache, the counter is incremented by 10.</p>
-  <p><strong>Writeback Strategy:</strong></p>
-  <p>When the CPU accesses Cache and hits, the writeback strategy is used.</p>
-  <p>1. <strong>Writeback:</strong> Write to Cache and write to memory. Writeback is consistent; replacement does not require writeback; reduces speed.
-2. <strong>Writeback with buffer:</strong> Write the data to the write buffer first. Does not affect CPU speed. Write buffer stores data for a short time before writing.
-3. <strong>Writeback:</strong> Write the hit row to memory and mark it as dirty. It will not be written back to memory until the row is replaced. Reduces writeback time; the row and Cache are not consistent.
-4. <strong>Writeback:</strong> Write to memory directly and invalidate the Cache row. The row will be invalid until it is replaced.</p>
-  <p><strong>Allocation Strategy:</strong></p>
-  <p>When the CPU accesses Cache and misses, the allocation strategy is used.</p>
-  <p>1. <strong>Writeback:</strong> If there is an empty row, write it into the empty row and mark it as dirty. If there is no empty row, use the replacement strategy to replace the row and mark it as dirty. Writeback is consistent.
-2. <strong>No writeback:</strong> Write to memory, do not write to Cache. Generally used for read-only access.</p>
-  <p><strong>Storage System (2):</strong></p>
-  <p>1. <strong>Storage Management Overview:</strong></p>
-  <p>- <strong>Process (Task):</strong> A task has an independent function and exists in a certain data set.
-   - <strong>Logical Address Space:</strong> The space of addresses corresponding to the physical address when translating programs.
-   - <strong>Memory Management Unit (MMU):</strong> The part of the CPU that translates logical addresses to physical addresses. Segment management uses segment tables; page management uses page tables. Each segment or page is stored in memory, and each segment or page has a segment or page table.
-2. <strong>Segmented Storage Management:</strong></p>
-  <p>- <strong>Segment:</strong> Divide memory into a series of fixed-length blocks, each segment occupying a block.
-   - <strong>Segment Table:</strong> The base register of the segment table gives the segment's starting address in memory. Each entry is a base and limit.
-   - <strong>Segment Address:</strong> [Segment base + Segment selector] + Offset
-   - <strong>Physical Address:</strong> [Segment base + Segment selector] + Offset</p>
+      <p>&#9315; <strong>Replacement policy.</strong></p>
+      <p>When new data has to be written into the cache, an empty line of the set is chosen if there is one; otherwise a line must be replaced.</p>
+      <p>1) <strong>FIFO</strong> &mdash; first in, first out. It does not fit the principle of locality.</p>
+      <p>2) <strong>LRU</strong> &mdash; replace the line least recently used. It is more reasonable than FIFO.</p>
+      <ul>
+        <li>every cache line carries a counter, and on a replacement the line with the largest count is chosen;</li>
+        <li>the line loaded or replaced has its count cleared to 0, and every other line is raised by 1;</li>
+        <li>on a hit, the line hit has its count cleared to 0, the lines whose count was lower than that line's are raised by 1, and the rest are left alone.</li>
+      </ul>
+      <p>3) <strong>Random.</strong></p>
+
+      <p>&#9316; <strong>Update policy</strong> &mdash; how main store is written when the CPU's reach into the cache hits.</p>
+      <p>1) <strong>Write through:</strong> write into the cache and into main store at the same time. The two stay in step, there is no need to write back to main store on a replacement, but the speed drops.</p>
+      <p>2) <strong>Buffered write through:</strong> the data to be written goes first into a write buffer. The CPU's speed is untouched, and the write buffer reaches memory in its own good time.</p>
+      <p>3) <strong>Write back:</strong> the line hit is marked <em>dirty</em> but is not written back to main store; it is written back only when it is to be replaced. The time spent writing is cut short, but main store and the cache disagree until the replacement.</p>
+      <p>4) <strong>Write invalidate:</strong> on a hit, write straight to main store and make the cache line invalid, so that it cannot be read until it has been replaced. This raises the miss rate.</p>
+
+      <p>&#9317; <strong>Allocation policy</strong> &mdash; how main store is written when the CPU's reach into the cache misses.</p>
+      <p>1) <strong>Write allocate:</strong> on a write miss, if there is an empty line, write into it and mark it dirty; if there is none, pick one by the replacement rule, replace it, and mark the line dirty. It goes with write back.</p>
+      <p>2) <strong>No write allocate:</strong> write to main store only, and not into the cache. It goes with write through.</p>
+
+      <h3>IX. The storage system (2)</h3>
+      <p><strong>1. Storage management in outline.</strong></p>
+      <table>
+        <tr><td>a process, or task</td><td>one running of a program that has a function of its own, over some set of data</td></tr>
+        <tr><td>the logical address space</td><td>the space of address serial numbers belonging to a program, as laid out against the physical addresses when the program is compiled</td></tr>
+        <tr><td>the memory management unit, MMU</td><td>the part that turns logical addresses into physical ones while the CPU runs the program</td></tr>
+      </table>
+      <p>Segmented management does the turning through a segment table; paged management through a page table. The segment table or page table lives in memory, one for each process.</p>
+
+      <p><strong>2. Segmented storage management.</strong></p>
+      <table>
+        <tr><td>a segment</td><td>memory is divided into blocks of unequal size; each process holds some number of them</td></tr>
+        <tr><td>the segment table</td><td>the segment-table base register gives its first address in memory; each entry holds a base address and a length limit</td></tr>
+      </table>
+      <table>
+        <tr><td>the logical address</td><td>a segment selector, and the displacement within the segment</td></tr>
+        <tr><td>the physical address</td><td>[segment-table base + segment selector] + displacement within the segment</td></tr>
+      </table>
+      <p><em>External fragmentation:</em> the space between segments comes to be split up, and the operating system can only patch the scattered pieces of memory into one large piece at a low efficiency.</p>
   </div>
   <hr />
 
