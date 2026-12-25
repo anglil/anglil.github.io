@@ -662,28 +662,20 @@ $$ \overrightarrow{A'B'} = A\,\overrightarrow{AB} = A(\lambda\,\overrightarrow{B
   <div class="page-card" id="p1-pg22">
     <div class="page-number">Page 22</div>
     <div class="page-content">
-      <ul>
-<li>Geometric definition implies algebraic definition.</li>
-</ul>
-<ul>
-<li>Given T satisfies the geometric definition, first prove that T can be deduced from the definition. Affine transformation T will map non-collinear points to non-collinear points:</li>
-</ul>
-<p>Proof. Assume T maps A, B, C (non-collinear) to A', B', C' (collinear). Let this line be l. By the geometric definition, the images of A, B, C on l are collinear. For any point D in the plane, there always exists a line DE such that DE intersects AB, BC at E, F. Since E, F and D are collinear, D' must also be collinear with E and F. Thus, D' must be on l. Therefore, T is a mapping from R^2 to R^2, which contradicts the geometric definition. Hence, T maps collinear points to collinear points and non-collinear points to non-collinear points.</p>
-<ul>
-<li>Next, prove that T maps parallel lines to parallel lines:</li>
-</ul>
-<p>Proof. Assume T maps parallel lines to intersecting lines. Let A' ∈ l' and B' ∈ l'. Then T(A') ∈ l1 and T(B') ∈ l2. Since l1 and l2 are parallel, T maps parallel lines to parallel lines.</p>
-<ul>
-<li>Point transformation T can induce a vector transformation. Prove that T is a linear transformation:</li>
-</ul>
-<p>Let T(x) = x', T(y) = y', T(z) = z'.</p>
-<p>Since OA' || BC' and OB' || AC', we should have OA' || BC' and OB' || AC'.</p>
-<p>Thus, C' is a vertex of parallelogram O'A'C'B'. Therefore, OC' = x' + y'.</p>
-<p>Also, T(x + y) = x' + y'.</p>
-<p>Next, prove that ∀x ∈ R, T(λx) = λT(x).</p>
-<p>Consider n ∈ N*. By (4), T(nx) = x' + x' + ... + x' = n x' = n T(x).</p>
-<p>Consider n ∈ Z. If n &lt; 0, T(nx - nx) = T(0) = 0. Therefore, T(nx) = -n T(x).</p>
-<p>Therefore, T is a linear transformation.</p>
+<p><strong>The geometric definition implies the algebraic one.</strong></p>
+<p>Let $T$ be a bijection of the plane carrying collinear points to collinear points.</p>
+<p><strong>1) $T$ carries non-collinear points to non-collinear points.</strong></p>
+<p><strong>Proof.</strong> Suppose some non-collinear $A$, $B$, $C$ had collinear images $A'$, $B'$, $C'$, lying on a line $l$. Take any point $D$ of the plane. Draw a line through $D$ meeting two of the sides of the triangle $ABC$, say $AB$ at $E$ and $BC$ at $F$. Now $E$ lies on $AB$, so $E'$ lies on $A'B' \subseteq l$; likewise $F' \in l$. Since $D$, $E$, $F$ are collinear, $D'$ is collinear with $E'$ and $F'$, hence $D' \in l$. So <em>every</em> point of the plane would map into the single line $l$, and $T$ could not be onto &mdash; contradicting that $T$ is a bijection. $\blacksquare$</p>
+<p><strong>2) $T$ carries parallel lines to parallel lines.</strong></p>
+<p><strong>Proof.</strong> Let $l_1 \parallel l_2$ and suppose the images met at a point $M'$. Since $T$ is a bijection, $M'$ has a unique preimage $M$, and $M$ would have to lie on both $l_1$ and $l_2$ &mdash; impossible, as they are parallel and distinct. $\blacksquare$</p>
+<p><strong>3) The induced map on vectors is additive.</strong> Fix an origin $O$ and define $T(\vec{x}) = \overrightarrow{T(O)\,T(X)}$ for $\vec{x} = \overrightarrow{OX}$. Let $\vec{x} = \overrightarrow{OA}$ and $\vec{y} = \overrightarrow{OB}$ be independent, and let $C$ complete the parallelogram, $\overrightarrow{OC} = \vec{x} + \vec{y}$, so that $OA \parallel BC$ and $OB \parallel AC$.</p>
+<p>By 2) the images satisfy $O'A' \parallel B'C'$ and $O'B' \parallel A'C'$, so $O'A'C'B'$ is again a parallelogram and</p>
+$$ T(\vec{x} + \vec{y}) = \overrightarrow{O'C'} = \overrightarrow{O'A'} + \overrightarrow{O'B'} = T(\vec{x}) + T(\vec{y}) $$
+<p>(If $\vec{x}$ and $\vec{y}$ are parallel, insert an auxiliary vector not parallel to either and apply the parallelogram argument twice.)</p>
+<p><strong>4) The induced map is homogeneous.</strong> For $n \in \mathbb{N}^{*}$, additivity gives</p>
+$$ T(n\vec{x}) = \underbrace{T(\vec{x}) + \cdots + T(\vec{x})}_{n} = n\,T(\vec{x}) $$
+<p>Putting $\vec{x} = \vec{0}$ in additivity gives $T(\vec{0}) = \vec{0}$, so from $T(n\vec{x}) + T(-n\vec{x}) = T(\vec{0}) = \vec{0}$ we get $T(-n\vec{x}) = -n\,T(\vec{x})$, and the rule holds for every $n \in \mathbb{Z}$. The extension to rational and then real $\lambda$ is on the next page.</p>
+    
     </div>
   </div>
 
@@ -727,28 +719,28 @@ $$ \overrightarrow{A'B'} = A\,\overrightarrow{AB} = A(\lambda\,\overrightarrow{B
   <div class="page-card" id="p1-pg25">
     <div class="page-number">Page 25</div>
     <div class="page-content">
-      <ul>
-<li>Any two different lines intersect at a point.</li>
-<li>Original intersecting lines → intersect at ordinary points (two different points)</li>
-<li>Original parallel lines → intersect at infinity points (two identical points)</li>
-<li>Ordinary lines + infinity lines → infinity points</li>
-</ul>
 <ul>
-<li>"Point" and "line" relationships become symmetric.</li>
-<li>On the expanded plane, only the relationship between points and lines and the resulting line of points and lines is maintained. The line of points and lines is the relationship between lines and planes in the usual sense (passing through 0).</li>
+<li><strong>Any two distinct lines of the extended plane meet in exactly one point.</strong>
+  <ul>
+    <li>two lines that met already &mdash; they meet at their ordinary point;</li>
+    <li>two parallel lines &mdash; they meet at the point at infinity of their common direction;</li>
+    <li>an ordinary line and the line at infinity &mdash; they meet at the point at infinity of that line's direction.</li>
+  </ul>
+</li>
+<li><strong>Point and line become symmetric.</strong> On the extended plane the only relation retained is incidence, and the statements "two points determine a line" and "two lines determine a point" become exact duals. The model behind this is the <em>bundle</em> $B(O)$ of all lines and planes through a fixed point $O$ of space: a point of the projective plane is a line of the bundle, a line of the projective plane is a plane of the bundle, and incidence is containment.</li>
 </ul>
-<ul>
-<li>Projective Coordinate System.</li>
-<li>Central Line Projective Coordinate System</li>
-<li>In space, take O as the origin and the affine basis {O; e1, e2, e3} (three non-coplanar vectors) in B(0). Each element in B(0) corresponds to a triple (a1e1 + a2e2 + a3e3) → (a1, a2, a3). This is a one-to-one correspondence. However, since there is no "unit point", the magnitudes of the elements in B(0) are not unique.</li>
-<li>Therefore, define the projective basis:</li>
-<li>Take four points l1, l2, l3, l4 such that any three are not collinear (⇒ general position points), and take the space vector e4. e4 can be decomposed into a linear combination of l1, l2, l3. e4 = e1 + e2 + e3. Thus, when e4 is multiplied by a, e1, e2, e3 all need to be included.</li>
-<li>Therefore, by a1e1 + a2e2 + a3e3 → (a1, a2, a3), the triple completely determines the line.</li>
-<li>Therefore, [l1, l2, l3, l4] is a projective basis, l4 is the unit point.</li>
-<li>l1&lt;1, 0, 0> l2&lt;1, 1, 0> l3&lt;0, 1, 1> l4&lt;1, 1, 1></li>
-</ul>
-<p>B(0) of the line corresponds to a plane in space passing through O. In the above affine basis [O; e1, e2, e3] of the plane, the equation of the line: ax + by + cz = 0. The triple <a, b, c> can be considered as the "line" in the projective coordinate system.</p>
-<p>Therefore, in the projective coordinate system, the set of all lines and points in B(0) is one-to-one corresponding to the set of all triples. Line: <a, b, c> Point: &lt;x, y, z></p>
+
+<p><strong>The projective coordinate system</strong></p>
+<p>In space take $O$ as origin and an affine basis $\{O; \vec{e}_1, \vec{e}_2, \vec{e}_3\}$ of three non-coplanar vectors. Every line of the bundle $B(O)$ is spanned by some $a_1\vec{e}_1 + a_2\vec{e}_2 + a_3\vec{e}_3$, so it corresponds to a triple $(a_1, a_2, a_3) \neq (0,0,0)$. The correspondence is not one-to-one: multiplying the triple by any $\rho \neq 0$ gives the same line. The coordinates are therefore <strong>homogeneous</strong>, written $\langle a_1, a_2, a_3 \rangle$, and are fixed only once a <em>unit point</em> is chosen.</p>
+<p><strong>Projective frame.</strong> Take four points $E_1, E_2, E_3, E$ of the projective plane, no three of them collinear (four points in <em>general position</em>). Choose representative vectors so that</p>
+$$ \vec{e} = \vec{e}_1 + \vec{e}_2 + \vec{e}_3 $$
+<p>Rescaling $\vec{e}$ by $\rho$ forces the same rescaling of all three of $\vec{e}_1, \vec{e}_2, \vec{e}_3$, so the ratios $a_1 : a_2 : a_3$ are now determined. With this normalisation</p>
+$$ E_1\langle 1, 0, 0\rangle, \qquad E_2\langle 0, 1, 0\rangle, \qquad E_3\langle 0, 0, 1\rangle, \qquad E\langle 1, 1, 1\rangle $$
+<p>and $[E_1, E_2, E_3; E]$ is a <strong>projective frame</strong>, $E$ being the unit point.</p>
+<p>A <em>line</em> of the projective plane is a plane of the bundle through $O$, with equation $ax + by + cz = 0$ in the same affine basis. The triple $\langle a, b, c\rangle$, again defined only up to a non-zero factor, is the <strong>line coordinate</strong>. So in projective coordinates</p>
+$$ \text{point } \langle x, y, z\rangle, \qquad \text{line } \langle a, b, c\rangle, \qquad \text{incidence} \quad ax + by + cz = 0 $$
+<p>and the roles of the two triples are interchangeable &mdash; the formal statement of the duality above.</p>
+    
     </div>
   </div>
 
@@ -756,22 +748,27 @@ $$ \overrightarrow{A'B'} = A\,\overrightarrow{AB} = A(\lambda\,\overrightarrow{B
   <div class="page-card" id="p1-pg26">
     <div class="page-number">Page 26</div>
     <div class="page-content">
-      <ul>
-<li>Affine Plane Coordinate System</li>
-</ul>
-<p>An affine plane is a plane with a center line. The basis is [e1, e2, e3]. The origin is [0, e1, e2, e3]. To ensure the affine plane coordinates do not depend on the origin, we should have:</p>
-<p>For all L in B(0), the coordinates of L in [e1, e2, e3] should be the same as the coordinates of f(L) in [e1', e2', e3'] (where f: E^3 -> E^3 is a space affine transformation: f(0) = 0', f(ek) = ek', k = 1, 2, 3, 4).</p>
-<p>Proof: Take a non-zero vector e4' || L such that e4' = e1' + e2' + e3'. The affine frame [0', e1', e2', e3'] is B(0)'. Let e4 = f(e4'). Then e4' || L and e4' = e1' + e2' + e3'. Thus, the coordinates of e4' in [e1', e2', e3'] are the same as the coordinates of f(e4) in [e1', e2', e3']. Therefore, L in the affine coordinate system [e1', e2', e3'] has the same coordinates as B(0) in [e1', e2', e3'].</p>
-<p>A1&lt;0, 0, 1> A2&lt;1, 0, 0> A3&lt;0, 1, 0> A4&lt;1, 1, 1> => [e1, e2, e3, e4].</p>
-<p>Similarly, lines in the affine plane also have coordinates, which are related to the coordinates of points.</p>
+<p><strong>Projective coordinates on the extended affine plane</strong></p>
+<p>An affine plane $\pi$ not through $O$ meets each line of the bundle $B(O)$ in at most one point, which identifies the extended plane with $B(O)$: ordinary points of $\pi$ correspond to the lines of the bundle that meet $\pi$, and points at infinity to the lines parallel to $\pi$. The coordinates must not depend on the particular plane chosen.</p>
+<p><strong>Independence of the frame.</strong> Let $f : E^3 \to E^3$ be a space affine transformation with $f(O) = O'$ and $f(\vec{e}_k) = \vec{e}_k'$, $k = 1, 2, 3$. For a line $L$ of $B(O)$, choose $\vec{e}_4 \parallel L$ with $\vec{e}_4 = \vec{e}_1 + \vec{e}_2 + \vec{e}_3$. Then $f(\vec{e}_4) = \vec{e}_1' + \vec{e}_2' + \vec{e}_3'$ is parallel to $f(L)$, so $f$ carries the frame $[O; \vec{e}_1, \vec{e}_2, \vec{e}_3]$ with unit point $\vec{e}_4$ to the frame $[O'; \vec{e}_1', \vec{e}_2', \vec{e}_3']$ with unit point $f(\vec{e}_4)$, and the coordinates of $L$ in the first equal those of $f(L)$ in the second. The homogeneous coordinates are therefore an invariant of the projective structure, not of the auxiliary affine frame. $\blacksquare$</p>
+<p>With the affine plane taken as $z = 1$, an ordinary point $(x_0, y_0)$ of it has homogeneous coordinates $\langle x_0, y_0, 1\rangle$ and a point at infinity in the direction $(u, v)$ has $\langle u, v, 0\rangle$, the line at infinity being $z = 0$, i.e. $\langle 0, 0, 1\rangle$.</p>
+<p><strong>Incidence formulas.</strong> With $P\langle x, y, z\rangle$ and $l\langle a, b, c\rangle$:</p>
 <ul>
-<li>Point P&lt;\frac{x}{a}, \frac{y}{b}> and line L&lt;\frac{x}{c}, \frac{y}{c}>, their relationship: ax + by + cz = 0.</li>
-<li>A1&lt;\frac{x_1}{a_1}, \frac{y_1}{a_1}> A2&lt;\frac{x_2}{a_2}, \frac{y_2}{a_2}> A3&lt;\frac{x_3}{a_3}, \frac{y_3}{a_3}>. Three points collinear: det\begin{pmatrix} x_1 & x_2 & x_3 \\ y_1 & y_2 & y_3 \\ a_1 & a_2 & a_3 \end{pmatrix} = 0.</li>
-<li>L&lt;\frac{x}{a}, \frac{y}{b}, \frac{z}{c}> L2&lt;\frac{x}{a_2}, \frac{y}{b_2}, \frac{z}{c_2}> L3&lt;\frac{x}{a_3}, \frac{y}{b_3}, \frac{z}{c_3}>. Three lines intersect: det\begin{pmatrix} a_1 & b_1 & c_1 \\ a_2 & b_2 & c_2 \\ a_3 & b_3 & c_3 \end{pmatrix} = 0.</li>
-<li>P&lt;\frac{x_1}{a_1}, \frac{y_1}{b_1}> Q&lt;\frac{x_2}{a_2}, \frac{y_2}{b_2}>. The general form of the line PQ: \lambda\begin{pmatrix} x_1 \\ y_1 \\ z_1 \end{pmatrix} + \mu\begin{pmatrix} x_2 \\ y_2 \\ z_2 \end{pmatrix}.</li>
+<li><strong>Incidence:</strong> $P \in l \iff ax + by + cz = 0$.</li>
+<li><strong>Three points $P_i\langle x_i, y_i, z_i\rangle$ are collinear</strong> $\iff$
+  $$ \det\begin{pmatrix} x_1 & x_2 & x_3 \\ y_1 & y_2 & y_3 \\ z_1 & z_2 & z_3 \end{pmatrix} = 0 $$
+</li>
+<li><strong>Three lines $l_i\langle a_i, b_i, c_i\rangle$ are concurrent</strong> $\iff$
+  $$ \det\begin{pmatrix} a_1 & b_1 & c_1 \\ a_2 & b_2 & c_2 \\ a_3 & b_3 & c_3 \end{pmatrix} = 0 $$
+</li>
+<li><strong>The line through $P\langle x_1, y_1, z_1\rangle$ and $Q\langle x_2, y_2, z_2\rangle$</strong> consists of the points
+  $$ \lambda\begin{pmatrix} x_1 \\ y_1 \\ z_1 \end{pmatrix} + \mu\begin{pmatrix} x_2 \\ y_2 \\ z_2 \end{pmatrix}, \qquad (\lambda, \mu) \neq (0,0) $$
+  and its coordinates $\langle a, b, c\rangle$ are the cross product
+  $$ \begin{pmatrix} a \\ b \\ c \end{pmatrix} = \begin{pmatrix} x_1 \\ y_1 \\ z_1 \end{pmatrix} \times \begin{pmatrix} x_2 \\ y_2 \\ z_2 \end{pmatrix} $$
+  since that vector is orthogonal to both, i.e. $ax_i + by_i + cz_i = 0$ for $i = 1, 2$.</li>
 </ul>
-<p>Thus, P and Q determine the line L&lt;\frac{x}{a}, \frac{y}{b}, \frac{z}{c}>: \lambda\begin{pmatrix} x_1 \\ y_1 \\ z_1 \end{pmatrix} + \mu\begin{pmatrix} x_2 \\ y_2 \\ z_2 \end{pmatrix} = 0. Solving for \lambda and \mu gives:</p>
-<p>\begin{pmatrix} x_1 \\ y_1 \\ z_1 \end{pmatrix} \begin{pmatrix} a \\ b \\ c \end{pmatrix} = \begin{pmatrix} 0 \end{pmatrix}.</p>
+<p>Dually, the intersection point of two lines $l_1\langle a_1, b_1, c_1\rangle$ and $l_2\langle a_2, b_2, c_2\rangle$ is $\langle a_1, b_1, c_1\rangle \times \langle a_2, b_2, c_2\rangle$ &mdash; the same formula, with the roles of points and lines exchanged.</p>
+    
     </div>
   </div>
 
@@ -779,37 +776,29 @@ $$ \overrightarrow{A'B'} = A\,\overrightarrow{AB} = A(\lambda\,\overrightarrow{B
   <div class="page-card" id="p1-pg27">
     <div class="page-number">Page 27</div>
     <div class="page-content">
-      <p>Theorem: Ceva's Theorem: If the lines connecting the vertices of a triangle intersect at a single point, then the lines connecting the vertices to the opposite sides also intersect at a single point.</p>
-<p>Proof: Let A, B, C, and P be arbitrary points. Establish a coordinate system. Let A' be the point of intersection of lines AP and BC. Let B' be the point of intersection of lines BP and AC. Let C' be the point of intersection of lines CP and AB. Let P' be the point of intersection of lines A'B', B'C', and C'A'.</p>
-<p>The coordinates of A, B, C, and P are:</p>
-<p>A(0, 0, 1)</p>
-<p>B(0, 0, 0)</p>
-<p>C(0, 1, 0)</p>
-<p>P(1, 1, 1)</p>
-<p>The vectors AB, BC, and AC are:</p>
-<p>AB(0, 0, 1)</p>
-<p>BC(1, 0, 0)</p>
-<p>AC(0, 1, 0)</p>
-<p>Since A' lies on the line AP, we can set the coordinates of A' as:</p>
-<p>A'(x, y, z)</p>
-<p>Similarly, we can set the coordinates of B' and C' as:</p>
-<p>B'(x', y', z')</p>
-<p>C'(x", y", z")</p>
-<p>The vectors A'B', B'C', and C'A' are:</p>
-<p>A'B'(y', 1, x')</p>
-<p>B'C'(y", 1, x")</p>
-<p>C'A'(x", 1, y")</p>
-<p>The points P', Q', and R' are the points of intersection of lines A'B', B'C', and C'A' respectively. The coordinates of P', Q', and R' are:</p>
-<p>P'(1-x, 0, 0)</p>
-<p>Q'(0, 1-y, 0)</p>
-<p>R'(0, 0, 1-z)</p>
-<p>The determinant of the matrix formed by the coordinates of P', Q', and R' is zero, which implies that P', Q', and R' are collinear.</p>
-<ul>
-<li>Homogeneous Coordinate Transformation:</li>
-</ul>
-<p>Given two points P and P' in the same plane, if their homogeneous coordinates are &lt;(x, y, z)^T> and &lt;(x', y', z')^T> respectively, then there exists a transformation matrix H such that:</p>
-<p>&lt;(x, y, z)^T> = H &lt;(x', y', z')^T></p>
-<p>H is a 3x3 matrix with a determinant of 1.</p>
+<p><strong>The cevian configuration in projective coordinates.</strong> Let $ABC$ be a triangle and $P$ a point on none of its sides. Let</p>
+$$ A' = AP \cap BC, \qquad B' = BP \cap CA, \qquad C' = CP \cap AB $$
+<p><strong>Theorem.</strong> The three points</p>
+$$ X = B'C' \cap BC, \qquad Y = C'A' \cap CA, \qquad Z = A'B' \cap AB $$
+<p>are collinear. (The line $XYZ$ is the <em>polar</em> of $P$ with respect to the triangle, and $X$, $Y$, $Z$ are the harmonic conjugates of $A'$, $B'$, $C'$.)</p>
+<p><strong>Proof.</strong> Four points in general position may be taken as the projective frame, so choose</p>
+$$ A\langle 1, 0, 0\rangle, \qquad B\langle 0, 1, 0\rangle, \qquad C\langle 0, 0, 1\rangle, \qquad P\langle 1, 1, 1\rangle $$
+<p>The side $BC$ is the line $x = 0$, that is $\langle 1, 0, 0\rangle$; similarly $CA = \langle 0, 1, 0\rangle$ and $AB = \langle 0, 0, 1\rangle$. The line $AP$ is $\langle 1,0,0\rangle \times \langle 1,1,1\rangle = \langle 0, -1, 1\rangle$, so</p>
+$$ A' = AP \cap BC = \langle 0, -1, 1\rangle \times \langle 1, 0, 0\rangle = \langle 0, 1, 1\rangle $$
+<p>and in the same way $B'\langle 1, 0, 1\rangle$ and $C'\langle 1, 1, 0\rangle$. Then $B'C' = \langle 1,0,1\rangle \times \langle 1,1,0\rangle = \langle -1, 1, 1\rangle$, so</p>
+$$ X = B'C' \cap BC = \langle -1, 1, 1\rangle \times \langle 1, 0, 0\rangle = \langle 0, 1, -1\rangle $$
+<p>and likewise $Y\langle -1, 0, 1\rangle$, $Z\langle 1, -1, 0\rangle$. Finally</p>
+$$ \det\begin{pmatrix} 0 & -1 & 1 \\ 1 & 0 & -1 \\ -1 & 1 & 0 \end{pmatrix} = 0\,(0 \cdot 0 - (-1)\cdot 1) - (-1)\,(1 \cdot 0 - (-1)(-1)) + 1\,(1 \cdot 1 - 0 \cdot (-1)) = 0 - 1 + 1 = 0 $$
+<p>so $X$, $Y$, $Z$ are collinear. $\blacksquare$ Note that $A' = \langle 0,1,1\rangle$ and $X = \langle 0,1,-1\rangle$ are $B + C$ and $B - C$, which is exactly the statement that $(B, C; A', X) = -1$: the pair $A'$, $X$ divides $BC$ harmonically.</p>
+<div class="figure"><img src="images/cevian_harmonic.png" class="page-img diagram-img" alt="A triangle with cevians through P meeting the opposite sides at A', B', C'; the points X, Y, Z in which B'C', C'A', A'B' meet the sides lie on one line" /></div>
+<p>The corresponding metric statements are <strong>Ceva's theorem</strong> &mdash; $AA'$, $BB'$, $CC'$ are concurrent if and only if</p>
+$$ \frac{\overline{BA'}}{\overline{A'C}}\cdot\frac{\overline{CB'}}{\overline{B'A}}\cdot\frac{\overline{AC'}}{\overline{C'B}} = 1 $$
+<p>and <strong>Menelaus' theorem</strong> &mdash; $X$, $Y$, $Z$ are collinear if and only if the same product equals $-1$. The projective proof above contains both, since the harmonic conjugate reverses exactly one of the three ratios.</p>
+
+<p><strong>Change of projective coordinates.</strong> If $P$ has coordinates $\langle x, y, z\rangle^{\mathsf{T}}$ in a frame $J$ and $\langle x', y', z'\rangle^{\mathsf{T}}$ in a frame $J'$, there is a non-singular $3 \times 3$ matrix $H$ with</p>
+$$ \rho\begin{pmatrix} x \\ y \\ z\end{pmatrix} = H\begin{pmatrix} x' \\ y' \\ z'\end{pmatrix}, \qquad \rho \neq 0 $$
+<p>$H$ is determined only up to a non-zero scalar factor, since the coordinates themselves are; it is <em>not</em> normalised to $\det H = 1$.</p>
+    
     </div>
   </div>
 
@@ -817,32 +806,30 @@ $$ \overrightarrow{A'B'} = A\,\overrightarrow{AB} = A(\lambda\,\overrightarrow{B
   <div class="page-card" id="p1-pg28">
     <div class="page-number">Page 28</div>
     <div class="page-content">
-      <ul>
-<li>Line's Projective Coordinate Transformation Formula: Given H as the transition matrix from J to J', the line in J with coordinates <a, b, c> will have coordinates &lt;x', y', z'> in J' if and only if (a, b, c)H(x', y', z')^T = 0. Thus, &lt;(a, b, c)H> is the coordinates of the line in J'.</li>
-</ul>
+<p><strong>Transformation formula for line coordinates.</strong> Let $H$ be the transition matrix from the frame $J$ to $J'$, so that a point's coordinates satisfy $\rho\,X = H X'$. A point lies on the line $\langle a, b, c\rangle$ of $J$ exactly when $(a, b, c)X = 0$, that is when</p>
+$$ (a, b, c)\,H\,X' = 0 $$
+<p>so in $J'$ the same line has coordinates $\langle (a, b, c)H\rangle$: <strong>point coordinates transform by $H$ acting on the left of a column, line coordinates by $H$ acting on the right of a row.</strong></p>
+
+<p><strong>Projective maps and projective transformations.</strong> A <strong>projective map</strong> is a bijection between two projective planes carrying lines to lines, hence preserving incidence; when the two planes coincide it is a <strong>projective transformation</strong>. In coordinates every such map is given by a non-singular matrix $G$,</p>
+$$ \rho\begin{pmatrix} x' \\ y' \\ z'\end{pmatrix} = G\begin{pmatrix} x \\ y \\ z\end{pmatrix}, \qquad \det G \neq 0 $$
+<p>again defined up to a scalar. On line coordinates it acts as $\langle a', b', c'\rangle = \langle a, b, c\rangle\,G^{-1}$, so that incidence is preserved: $(a,b,c)G^{-1}\,G X = (a,b,c)X$.</p>
+<p><strong>Properties.</strong></p>
 <ul>
-<li>Projective Mapping → Projective Transformation: A one-to-one correspondence between two projective planes, mapping lines to lines and points to points. It preserves line structure and point-line incidence.</li>
+<li>The inverse of a projective transformation is the one given by $G^{-1}$.</li>
+<li>If $G_1$ and $G_2$ are projective transformations, so is the composite, given by $G_2G_1$. Hence the projective transformations form a group, $PGL(3, F)$ &mdash; the non-singular matrices modulo scalars.</li>
+<li>If $G$ is the matrix of a transformation in the frame $J$, and $H$ is the transition matrix from $J$ to $J'$, then its matrix in $J'$ is $H^{-1}GH$. (The conjugation is by $H^{-1}$, not $H^{\mathsf{T}}$; the two agree only for orthogonal $H$.)</li>
 </ul>
-<p>A self-projective mapping → Projective Transformation: Given H as the transition matrix from J to J', if P in J has coordinates &lt;x, y, z>^T, then O(P) in J' also has coordinates &lt;x', y', z'>^T. Thus, O(P) in J has coordinates &lt;x', y', z'>^T = H(x, y, z)^T.</p>
-<p>Line's Projective Transformation: J: <a, b, c>, O(J): J': <a', b', c'>, then <a, b, c> = <a', b', c'>H.</p>
-<p>Properties:</p>
-<ul>
-<li>G is a transformation in J, then G^T is the transformation in J'.</li>
-<li>G1, G2 are transformations in J, then G2G1 is the transformation in J.</li>
-<li>G is a transformation in J, H is the transition matrix from J to J', then the transformation in J' is H^TGH.</li>
-</ul>
-<ul>
-<li>Ratio</li>
-</ul>
-<p>General Geometry Ratio:</p>
+
+<p><strong>Ratios</strong></p>
 <p><strong>Simple ratio</strong> (the affine invariant). For three distinct collinear points $P_1, P_2, P_3$, write $\overrightarrow{P_1P_3} = \lambda \overrightarrow{P_3P_2}$. The number</p>
-<p>$$(P_1 P_2, P_3) = \lambda = \frac{\overrightarrow{P_1P_3}}{\overrightarrow{P_3P_2}}$$</p>
+$$ (P_1 P_2,\, P_3) = \lambda = \frac{\overrightarrow{P_1P_3}}{\overrightarrow{P_3P_2}} $$
 <p>is the simple ratio of the three points. It is invariant under affine transformations, but <em>not</em> under projective ones &mdash; central projection changes it &mdash; so projective geometry needs an invariant built from four points.</p>
 <p><strong>Cross ratio</strong> (the projective invariant). For four distinct collinear points,</p>
-<p>$$(P_1 P_2; P_3 P_4) = \frac{(P_1P_2, P_3)}{(P_1P_2, P_4)} = \frac{\overrightarrow{P_1P_3}}{\overrightarrow{P_3P_2}} \bigg/ \frac{\overrightarrow{P_1P_4}}{\overrightarrow{P_4P_2}}$$</p>
+$$ (P_1 P_2;\, P_3 P_4) = \frac{(P_1P_2,\, P_3)}{(P_1P_2,\, P_4)} = \frac{\overrightarrow{P_1P_3}}{\overrightarrow{P_3P_2}} \bigg/ \frac{\overrightarrow{P_1P_4}}{\overrightarrow{P_4P_2}} $$
 <p>In homogeneous coordinates, if $P_3 = \lambda P_1 + \mu P_2$ and $P_4 = \lambda' P_1 + \mu' P_2$, then</p>
-<p>$$(P_1 P_2; P_3 P_4) = \frac{\mu}{\lambda} \bigg/ \frac{\mu'}{\lambda'} = \frac{\mu \lambda'}{\lambda \mu'}$$</p>
+$$ (P_1 P_2;\, P_3 P_4) = \frac{\mu}{\lambda} \bigg/ \frac{\mu'}{\lambda'} = \frac{\mu \lambda'}{\lambda \mu'} $$
 <p>and this value is unchanged by every projective transformation.</p>
+    
     </div>
   </div>
 
@@ -850,34 +837,30 @@ $$ \overrightarrow{A'B'} = A\,\overrightarrow{AB} = A(\lambda\,\overrightarrow{B
   <div class="page-card" id="p1-pg29">
     <div class="page-number">Page 29</div>
     <div class="page-content">
-      <ul>
-<li>Line intersection: (l1, l2; l3, l4) = (x1, x2; x3, x4) => x3 // l1</li>
-<li>Edge intersection: (A1, A2; A3, A4) = (A1, A2, A3) => A1A3 = λ1A2A2</li>
-<li>Plane intersection: Common plane</li>
-</ul>
-<p>π1, π2, π3, π4 and π (plane passing through this line) intersect at the line of intersection</p>
-<p>(π1, π2; π3, π4) = (l1, l2; l3, l4). And π's choice is irrelevant.</p>
-<p>Extended plane intersection:</p>
-<p>P1, P2, P3, P4 collinear, then P3 = λP1 + μP2. P4 = λ'P1 + μ'P2. Intersection (P1, P2; P3, P4) = x' / x. l1, l2, l3, l4 collinear, then l3 = λl1 + μl2. l4 = λ'l1 + μ'l2. Intersection (l1, l2; l3, l4) = x' / x.</p>
+<p>The cross ratio is defined for each of the three dual kinds of pencil, and the three agree:</p>
 <ul>
-<li>The definition of intersection is independent of the choice of coordinates.</li>
+<li><strong>Four collinear points</strong> $P_1, P_2, P_3, P_4$ &mdash; written $(P_1P_2; P_3P_4)$.</li>
+<li><strong>Four concurrent lines</strong> $l_1, l_2, l_3, l_4$ &mdash; written $(l_1l_2; l_3l_4)$, defined through the coordinates of the lines exactly as for points.</li>
+<li><strong>Four planes of a pencil</strong> $\pi_1, \pi_2, \pi_3, \pi_4$ through a common line &mdash; cut them by any plane $\pi$ not containing that line; the four lines of intersection are concurrent and
+  $$ (\pi_1\pi_2;\, \pi_3\pi_4) = (l_1l_2;\, l_3l_4) $$
+  independently of the choice of $\pi$.</li>
 </ul>
-<p>If the coordinates of P1, P2, P3, P4 are respectively p1, p2, p3, p4. Then:</p>
-<p>$$p_3 = \lambda p_1 + \mu p_2, \qquad p_4 = \lambda' p_1 + \mu' p_2$$</p>
+<p><strong>The cross ratio does not depend on the choice of coordinates.</strong> If $P_1, P_2, P_3, P_4$ are collinear with coordinate vectors $p_1, \ldots, p_4$, then</p>
+$$ p_3 = \lambda p_1 + \mu p_2, \qquad p_4 = \lambda' p_1 + \mu' p_2 $$
 <p>so, by the definition of the cross ratio,</p>
-<p>$$(P_1 P_2; P_3 P_4) = \frac{\mu}{\lambda} \bigg/ \frac{\mu'}{\lambda'} = \frac{\mu \lambda'}{\lambda \mu'}$$</p>
+$$ (P_1 P_2;\, P_3 P_4) = \frac{\mu}{\lambda} \bigg/ \frac{\mu'}{\lambda'} = \frac{\mu \lambda'}{\lambda \mu'} $$
 <p>Replacing each $p_i$ by $c_i p_i$ multiplies $\lambda, \mu, \lambda', \mu'$ by factors that cancel in this quotient, so the cross ratio does not depend on the choice of projective coordinates.</p>
-<ul>
-<li>Line l1, l2, l3, l4 collinear, line l intersects them at points P1, P2, P3, P4. Then:</li>
-</ul>
-<p>(l1, l2; l3, l4) = (P1, P2; P3, P4).</p>
-<p>Let l's coordinates be u, l1's coordinates be u(1), l2's coordinates be u(2), l3's coordinates be u(3), l4's coordinates be u(4). Then P1, P2's coordinates are u x u(1), u x u(2).</p>
-<p>Using l1, l2, l3 collinear, l1, l2, l4 collinear, we can get:</p>
-<p>(u(3) = λu(1) + μu(2), u(4) = λ'u(1) + μ'u(2))</p>
-<p>∴ u(3) = λu(1) + μu(2), u(4) = λ'u(1) + μ'u(2)</p>
-<p>∴ P3 = λP1 + μP2, P4 = λ'P1 + μ'P2</p>
-<p>$$\therefore\ (l_1 l_2; l_3 l_4) = \frac{\mu \lambda'}{\lambda \mu'} = (P_1 P_2; P_3 P_4)$$</p>
-<p>That is, the cross ratio of four concurrent lines equals the cross ratio of the four points in which any transversal cuts them &mdash; and so is independent of the transversal.</p>
+<p><strong>Theorem.</strong> Let $l_1, l_2, l_3, l_4$ be four concurrent lines and let a transversal $l$ cut them at $P_1, P_2, P_3, P_4$. Then</p>
+$$ (l_1l_2;\, l_3l_4) = (P_1P_2;\, P_3P_4) $$
+<p><strong>Proof.</strong> Write $u$ for the coordinates of $l$ and $u^{(i)}$ for those of $l_i$. The intersection of two lines is the cross product of their coordinate triples, so $P_i = u \times u^{(i)}$. The four $l_i$ are concurrent, so their coordinate triples all satisfy one linear condition and any two independent ones span the rest:</p>
+$$ u^{(3)} = \lambda u^{(1)} + \mu u^{(2)}, \qquad u^{(4)} = \lambda' u^{(1)} + \mu' u^{(2)} $$
+<p>Taking the cross product with $u$, which is linear in its second argument,</p>
+$$ P_3 = \lambda P_1 + \mu P_2, \qquad P_4 = \lambda' P_1 + \mu' P_2 $$
+<p>with the <em>same</em> coefficients. Hence</p>
+$$ (l_1 l_2;\, l_3 l_4) = \frac{\mu\lambda'}{\lambda\mu'} = (P_1 P_2;\, P_3 P_4) \qquad \blacksquare $$
+<p>That is, the cross ratio of four concurrent lines equals the cross ratio of the four points in which any transversal cuts them &mdash; and so is independent of the transversal. Since central projection from a point is exactly the passage from one transversal to another, the cross ratio is invariant under central projection, which is what the simple ratio fails to be.</p>
+<div class="figure"><img src="images/cross_ratio.png" class="page-img diagram-img" alt="Four concurrent lines cut by two transversals: the cross ratio of the four points is the same on both, so central projection preserves it" /></div>
+    
     </div>
   </div>
 
