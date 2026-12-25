@@ -3993,81 +3993,102 @@
     
   <div class="page" id="cpp-page-1">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 1</div>
-  <pre><code class="language-cpp">C++
-</code></pre>
-  <p><strong>1. Variables:</strong>
-- Variables: Values do not change during program execution.
-- Types: Integer, Real, Character, String, Bit.</p>
-  <p><strong>Variables:</strong>
-- `auto`: Temporary storage (stack mode).
-- `static`: Fixed address in memory, valid throughout the program execution.
-- `extern`: Can be referenced in all functions and programs.
-- `register`: General-purpose register.</p>
-  <p><strong>Symbolic Constants:</strong>
-- `const` Data Type Identifier Symbol Name = Symbol Value.
-- [Forced Types]: char, short, int, unsigned, long, unsigned long, float, double</p>
-  <p><strong>2. Functions:</strong>
-1. <strong>Parameter Passing:</strong>
-   - Value Passing (Unidirectional)
-   - Reference Passing (When calling, it is converted to a pointer to the existing object).</p>
-  <p>2. <strong>Inline Functions:</strong>
-   - Inserted at the call site during compilation. Saves on parameter passing and control transfer.</p>
-  <p>3. <strong>Default Parameters:</strong>
-   - Parameters can be declared with default values. From right to left declaration.
-   - Different scopes within the same function can have different default parameters.</p>
-  <pre><code class="language-c"></code></pre>
+      <h3>I. Constants</h3>
+      <p>A constant is a quantity whose value does not change while the program runs: integer, real, character, string, boolean.</p>
+
+      <p><strong>Variables.</strong></p>
+      <table>
+        <tr><td><code>auto</code></td><td>kept for the time being &mdash; on the stack</td></tr>
+        <tr><td><code>static</code></td><td>kept at a fixed address in memory, and good for as long as the whole program runs</td></tr>
+        <tr><td><code>extern</code></td><td>may be used in every function and in every program file</td></tr>
+        <tr><td><code>register</code></td><td>a general-purpose register</td></tr>
+      </table>
+
+      <p><strong>Symbolic constants:</strong> <code>const</code> <em>data-type-specifier</em> <em>constant-name</em> <code>=</code> <em>constant-value</em>.</p>
+
+      <p><strong>Promotion of types</strong> &mdash; the order the compiler widens them in:</p>
+      <p style="text-align:center;"><code>char</code> &rarr; <code>short</code> &rarr; <code>int</code> &rarr; <code>unsigned</code> &rarr; <code>long</code> &rarr; <code>unsigned long</code>,</p>
+      <p style="text-align:center;"><code>float</code> &rarr; <code>double</code>.</p>
+
+      <h3>II. Functions</h3>
+      <p><strong>1. Handing arguments over.</strong></p>
+      <ul>
+        <li><em>Call by value</em> &mdash; the data passes one way only.</li>
+        <li><em>Call by reference</em> &mdash; when the reference is declared, it is at the same moment given its starting value, so that it points at an object that already exists.</li>
+      </ul>
+
+      <p><strong>2. Inline functions.</strong></p>
+      <p>At compile time the body is put in at the place of the call, so that there is no handing over of arguments and no transfer of control.</p>
+
+      <p><strong>3. Default parameters.</strong></p>
+      <p>Default values of the formal parameters may be declared in advance, where the function is defined; they are declared from the right towards the left. Different default parameters may be declared in different scopes.</p>
   </div>
   <hr />
 
     
   <div class="page" id="cpp-page-2">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 2</div>
-  <p>4. Function Overloading:
-   - Different parameter types
-   - Different parameter counts
-   - Compiler implements best matching</p>
-  <p>III. Classes and Objects
-- Abstraction (data abstraction) (behavior abstraction)
-- Encapsulation: becomes reusable modules
-- Inheritance:
-- Polymorphism:</p>
-  <p>[Objects are instances of classes]</p>
-  <p>1. Access Control:
-| Base Class | Base Class | Derived Class |
-|------------|------------|--------------|
-| public     | public     | public       |
-| protected  | protected  | protected    |
-| private    | private    | not accessible |</p>
-  <p>| Derived Class | Base Class | Derived Class |
-|---------------|------------|--------------|
-| public       | public     | public       |
-| protected    | protected  | protected    |
-| private      | private    | not accessible |</p>
-  <p>2. Members of a class:</p>
+      <p><strong>4. Overloading a function.</strong></p>
+      <ul>
+        <li>the types of the formal parameters differ, or</li>
+        <li>the number of formal parameters differs.</li>
+      </ul>
+      <p>The compiler picks out the best match.</p>
+
+      <h3>III. Classes and objects</h3>
+      <ul>
+        <li><strong>abstraction</strong> &mdash; of the data, and of the behaviour;</li>
+        <li><strong>encapsulation</strong> &mdash; made into a module that can be used again;</li>
+        <li><strong>inheritance</strong>;</li>
+        <li><strong>polymorphism</strong>.</li>
+      </ul>
+      <p style="text-align:center;"><strong>[ an object is a class made real &mdash; an instance of it ]</strong></p>
+
+      <p><strong>1. Access control.</strong></p>
+      <table>
+        <tr><th>how the base class is inherited</th><th>in the base class</th><th>in the inheriting class</th></tr>
+        <tr><td rowspan="3"><code>public</code></td><td><code>public</code></td><td><code>public</code></td></tr>
+        <tr><td><code>protected</code></td><td><code>protected</code></td></tr>
+        <tr><td><code>private</code></td><td>not reachable directly</td></tr>
+        <tr><td rowspan="3"><code>protected</code></td><td><code>public</code></td><td><code>protected</code></td></tr>
+        <tr><td><code>protected</code></td><td><code>protected</code></td></tr>
+        <tr><td><code>private</code></td><td>not reachable directly</td></tr>
+        <tr><td rowspan="3"><code>private</code></td><td><code>public</code></td><td><code>private</code></td></tr>
+        <tr><td><code>protected</code></td><td><code>private</code></td></tr>
+        <tr><td><code>private</code></td><td>not reachable directly</td></tr>
+      </table>
+
+      <p><strong>2. The member functions of a class.</strong></p>
   </div>
   <hr />
 
     
   <div class="page" id="cpp-page-3">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 3</div>
-  <h3>Notes on C++ Concepts</h3>
-  <h3># 1. Function Declaration
-- <strong>Return Value Type</strong>: `void` or `function name (parameter list) { ... }`
-- <strong>Default Parameter Values</strong>: (See previous notes)
-- <strong>Inline Function</strong>: Inlined at each point of use.
-  - <strong>Implicit Declaration</strong>: Inside the function body.
-  - <strong>Explicit Declaration</strong>: `inline` outside the function body.</h3>
-  <h3># 2. Objects
-- <strong>Class Name</strong>: `ClassName`
-- <strong>Accessing Object Members</strong>: `ClassName::public member function name (parameter list)`</h3>
-  <h3># 3. Constructor
-- <strong>Data Member Initialization</strong>: Called when the object is created.
-- <strong>Default Constructor</strong>: If no constructor is defined, the compiler generates a default constructor (does nothing).
-- <strong>Inline Constructor</strong>: Can have parameters, can have default parameters, can be overloaded.
-- <strong>Object's internal data members</strong>: Not stored as function member code.</h3>
-  <h3># 4. Copy Constructor
-- <strong>Copy Constructor</strong>: Copies each data member's value into a new object. (Same class)
-- <strong>Copy Constructor</strong>: Copies the object's data members, not function member code.</h3>
+      <p>&#9312; <strong>Declaring one.</strong></p>
+      <p style="text-align:center;"><code>return-type class-name::function-member-name(parameter list) { &hellip; }</code></p>
+      <p>&#9313; <strong>Member functions with default parameter values</strong> &mdash; the same as was said above.</p>
+      <p>&#9314; <strong>Inline member functions:</strong> at compile time the body is put in at every place the function is called.</p>
+      <ul>
+        <li><em>declared implicitly:</em> written inside the body of the class;</li>
+        <li><em>declared explicitly:</em> marked <code>inline</code> and written outside the body of the class.</li>
+      </ul>
+      <p>&#9315; <strong>Objects.</strong></p>
+      <p style="text-align:center;"><code>class-name object-name;</code></p>
+      <p>and a public member of the object is reached by</p>
+      <p style="text-align:center;"><code>object-name.public-member-function-name(parameter list)</code></p>
+
+      <p><strong>3.</strong></p>
+      <p>&#9312; <strong>Constructors.</strong></p>
+      <p>1) They give the data members their starting values, and are called by themselves at the moment the object is made.</p>
+      <p>2) If there is no constructor, the compiler makes a default one of its own, which does nothing at all.</p>
+      <p>3) A constructor may be an inline function, may carry a parameter list, may carry default parameter values, and may be overloaded.</p>
+      <p>4) The memory an object takes up holds only its data members; no copy of the code of the member functions is kept there.</p>
+
+      <p>&#9313; <strong>The copy constructor</strong> copies the value of every data member into a new object &mdash; an object of the same class. It is called</p>
+      <p>1) when one object of a class is used to give its starting values to another object of that class;</p>
+      <p>2) when a function whose formal parameter is an object of the class is called, and the formal parameters are bound;</p>
+      <p>3) when a function whose returned value is an object of the class has run to its end and hands that object back to the caller.</p>
   </div>
   <hr />
 
