@@ -118,31 +118,36 @@
   <div class="page-card" id="p1-pg2">
     <div class="page-number">Page 2</div>
     <div class="page-content">
-      <p><strong>Chapter 1. Introduction</strong></p>
-<p>1.1 Data Abstraction and Binary Relations</p>
+<p><strong>Chapter 1. Introduction</strong></p>
+<p><strong>1.1 Data abstraction and binary relations</strong></p>
 <ul>
-<li><strong>Data Abstraction:</strong></li>
-<li>Elements + Relations → Directed Acyclic Graphs</li>
-<li>Cartesian Product of Sets</li>
+<li><strong>Data abstraction:</strong> elements together with relations between them, pictured as a directed graph &mdash; acyclic when the relation admits no cycles.</li>
+<li><strong>Cartesian product:</strong>
+  $$ A \times B = \big\{(a, b) \mid a \in A \ \text{and}\ b \in B\big\} $$
+  extended to $n$ sets as $A_1 \times \cdots \times A_n = \{(a_1, \ldots, a_n) \mid a_i \in A_i\}$.</li>
+<li><strong>Binary relation:</strong> a subset $R \subseteq A \times B$; when $A = B$ it is a relation <em>on</em> $A$,
+  $$ R \subseteq A \times A, \qquad R = \big\{(a, b) \mid a, b \in A \ \text{satisfying some condition}\big\} $$
+</li>
 </ul>
-<p>$$ A \times B = \{(a, b) \mid a \in A \text{ and } b \in B\} $$</p>
-<p>- Extension Concept: n Sets Cartesian Product</p>
-<p>- <strong>Binary Relations:</strong></p>
-<p>- A subset of A × B. A = B is called a binary relation R.</p>
-<p>- A × A ⊃ R = {(a, b) | a ∈ A and b ∈ A and satisfy certain conditions}</p>
-<p>- Reflexivity: ∀a ∈ A, (a, a) ∈ R; Anti-reflexivity: ∀a ∈ A, (a, a) ∉ R.</p>
-<p>- Symmetry: (a, b) ∈ R then (b, a) ∈ R; Anti-symmetry: (a, b) ∈ R and a ≠ b, then (b, a) ∉ R.</p>
-<p>- Transitivity: (a, b) ∈ R and (b, c) ∈ R, then (a, c) ∈ R. The relation R is transitive.</p>
-<p>- Note: Reflexivity and symmetry + anti-symmetry → anti-symmetry: Counterexample.</p>
-<p>- Equivalence Relation: Reflexivity, symmetry, transitivity → equivalence class → partition of the set.</p>
-<p>- Partial Order Relation: Reflexivity, anti-symmetry, transitivity: cannot determine whether any element (a, b) ∈ R (ordering)</p>
-<p>- Total Order Relation: ∀a, b ∈ A, either (a, b) ∈ R or (b, a) ∈ R, where R is a partial order relation → total order.</p>
-<p>- Strict Partial Order Relation (Total Order Relation): Reflexivity, anti-symmetry, transitivity: e.g., ∈.</p>
-<p>1.2 Data Structure Basic Concepts</p>
-<p>- <strong>Data Logical Structure:</strong></p>
-<p>- B = (D, R) where D is a set and R is a relation on D. Linear: list; Non-linear: tree, graph.</p>
-<p>- <strong>Data Storage Structure:</strong></p>
-<p>- Sequential, Linked, Index, Array.</p>
+<p>Properties a relation on $A$ may have:</p>
+<ul>
+<li><strong>Reflexive:</strong> $\forall a \in A,\ (a,a) \in R$. &nbsp; <strong>Irreflexive:</strong> $\forall a \in A,\ (a,a) \notin R$.</li>
+<li><strong>Symmetric:</strong> $(a,b) \in R \Rightarrow (b,a) \in R$. &nbsp; <strong>Antisymmetric:</strong> $(a,b) \in R$ and $a \neq b$ $\Rightarrow (b,a) \notin R$.</li>
+<li><strong>Transitive:</strong> $(a,b) \in R$ and $(b,c) \in R \Rightarrow (a,c) \in R$.</li>
+</ul>
+<p>Note that symmetric and antisymmetric are not opposites: a relation can be both (only the diagonal) or neither.</p>
+<ul>
+<li><strong>Equivalence relation:</strong> reflexive, symmetric and transitive. Its equivalence classes partition $A$, and conversely every partition comes from one.</li>
+<li><strong>Partial order:</strong> reflexive, antisymmetric and transitive. Some pairs may be incomparable &mdash; neither $(a,b)$ nor $(b,a)$ in $R$.</li>
+<li><strong>Total (linear) order:</strong> a partial order in which every pair is comparable: $\forall a, b \in A$, $(a,b) \in R$ or $(b,a) \in R$.</li>
+<li><strong>Strict order:</strong> irreflexive, antisymmetric and transitive &mdash; the relation $&lt;$ beside the relation $\le$.</li>
+</ul>
+<p><strong>1.2 Basic concepts of data structures</strong></p>
+<ul>
+<li><strong>Logical structure:</strong> $B = (D, R)$ with $D$ a set of data items and $R$ a relation on $D$. Linear &mdash; a list; non-linear &mdash; a tree or a graph.</li>
+<li><strong>Storage structure:</strong> sequential, linked, indexed, or hashed.</li>
+</ul>
+    
     </div>
   </div>
 
@@ -188,40 +193,30 @@
   <div class="page-card" id="p1-pg4">
     <div class="page-number">Page 4</div>
     <div class="page-content">
-      <p><strong>Stack Work: Push: push; Pop: pop; Save local variables, actual parameters, return address.</strong></p>
-<p><strong>2.4 Queue</strong></p>
-<p><strong>Linear Queue:</strong></p>
-<p>$$a_1, a_2, \ldots, a_n \rightarrow i$$</p>
-<p><strong>Circular Queue:</strong></p>
-<p>$$0 \text{ element at } m-1 \text{ element after. Clear: delete } front = rear = 0$$</p>
-<p><strong>Queue Empty:</strong></p>
-<p>$$front = rear$$</p>
-<p><strong>Queue Full:</strong></p>
-<p>$$(rear + 1) \% m = front$$</p>
-<p><strong>Priority Queue:</strong></p>
-<p>$$\{ \text{New element in queue tail, dequeue highest priority element.} \}$$</p>
-<p><strong>2.5 Arrays and Matrix Representation</strong></p>
-<p><strong>1. Array Sequential Allocation</strong></p>
-<p><strong>Row Major:</strong></p>
-<p>$$AD(a_{ij}) = AD(a_{11}) + [(i-1)n + j-1] \cdot unit; AD(a_{ij}) = AD(a_{11}) + (in + j) \cdot unit$$</p>
-<p><strong>Column Major:</strong></p>
-<p>$$AD(a_{ij}) = AD(a_{11}) + [(j-1)n + i-1] \cdot unit;$$</p>
-<p><strong>2. Rule of Matrix Storage</strong></p>
-<p><strong>Lower Triangle:</strong></p>
-<p>$$\text{Row: } k = \frac{1}{2} i(i-1) + j$$</p>
-<p>$$\text{Column: } k = \frac{(2n-i-j)}{2} + i - (j-1)$$</p>
-<p><strong>Triangular Matrix:</strong></p>
-<p>$$\text{Row: } k = i(i-1)/2 + j, i > j$$</p>
-<p>$$\text{Column: } k = (j-1)/2 + i, i &lt; j$$</p>
-<p><strong>Triangular Matrix:</strong></p>
-<p>$$\text{Row: } eg: \text{Triangular } k = 5(i-1) - 3 + [j - (i-3)], a_{ij} =$$</p>
-<p>$$k = \left\{ \begin{array}{ll}</p>
-<p>1 & \text{if } i &lt; j \text{ or } i > j \text{ and } i \leq j + \frac{1}{2} \\</p>
-<p>0 & \text{else}</p>
-<p>\end{array} \right.$$</p>
-<p><strong>3. Sparse Matrix in 3D Array Representation - 3D Array Sequential Table B(row, col, value)</strong></p>
-<p>$$\{ pos[i,j]: \text{Sparse matrix first non-zero element in B, } pos[i,j] = pos[i-1] + num[i-1]$$</p>
-<p>$$num[i,j]: \text{Sparse matrix non-zero element count. } num[B[i,j]] = num[B[i,j]] + 1$$</p>
+<p><strong>How the stack is used at run time:</strong> push and pop save local variables, actual parameters and the return address of each call.</p>
+
+<p><strong>2.4 Queues</strong></p>
+<p><strong>Linear queue.</strong> Elements $a_1, a_2, \ldots, a_n$ leave in the order they arrived; the drawback is that $\textit{front}$ drifts upward and the vacated cells cannot be reused.</p>
+<p><strong>Circular queue.</strong> Index arithmetic is taken modulo the capacity $m$, so the cell after $m-1$ is $0$. Initialise with $\textit{front} = \textit{rear} = 0$. Then</p>
+$$ \text{empty:}\quad \textit{front} = \textit{rear}, \qquad \text{full:}\quad (\textit{rear} + 1) \bmod m = \textit{front} $$
+<p>one cell being left unused so that the two conditions can be told apart.</p>
+<p><strong>Priority queue.</strong> Insertion is at the tail, but the element removed is the one of highest priority &mdash; implemented as a heap, giving $O(\log n)$ per operation.</p>
+
+<p><strong>2.5 Arrays and matrix representations</strong></p>
+<p><strong>1. Sequential allocation of an array.</strong> For an $m \times n$ array with unit element size,</p>
+$$ \text{row major:}\quad AD(a_{ij}) = AD(a_{11}) + \big[(i-1)n + (j-1)\big]\cdot\textit{unit} $$
+$$ \text{column major:}\quad AD(a_{ij}) = AD(a_{11}) + \big[(j-1)m + (i-1)\big]\cdot\textit{unit} $$
+<p>(with $0$-based indices the $-1$'s disappear: $AD(a_{ij}) = AD(a_{00}) + (in + j)\cdot\textit{unit}$).</p>
+<p><strong>2. Compressed storage of special matrices.</strong> A symmetric or triangular $n \times n$ matrix needs only $\tfrac{n(n+1)}{2}$ cells. Packing the lower triangle, the element $a_{ij}$ ($i \ge j$) lands at</p>
+$$ \text{by rows:}\quad k = \frac{i(i-1)}{2} + j, \qquad \text{by columns:}\quad k = \frac{(2n - j + 2)(j-1)}{2} + (i - j + 1) $$
+<p>For an <strong>upper</strong> triangular matrix the same formulas apply with $i$ and $j$ exchanged. A <strong>symmetric</strong> matrix is stored as one triangle, with $a_{ij}$ fetched as $a_{ji}$ when $i &lt; j$.</p>
+<p>A <strong>band matrix</strong> of half-bandwidth $b$ stores only the entries with $|i - j| \le b$; for the tridiagonal case $b = 1$ the element $a_{ij}$ sits at $k = 2(i-1) + j - i + 1 = i + j - 1$, and</p>
+$$ a_{ij} = \begin{cases} \text{stored} & |i - j| \le b \\ 0 & |i - j| > b \end{cases} $$
+<p><strong>3. Sparse matrices as a list of triples.</strong> Store only the non-zero entries, as a table $B$ of rows $(\textit{row}, \textit{col}, \textit{value})$ in row-major order. To transpose in $O(\textit{cols} + \textit{nnz})$ rather than $O(\textit{cols} \cdot \textit{nnz})$, first count the non-zeros in each column and then compute where each column's block begins:</p>
+$$ \textit{num}[j] = \text{number of non-zero entries in column } j $$
+$$ \textit{pos}[1] = 1, \qquad \textit{pos}[j] = \textit{pos}[j-1] + \textit{num}[j-1] \quad (j \ge 2) $$
+<p>Then one pass over $B$ places each triple directly at $\textit{pos}[\textit{col}]$, incrementing that counter &mdash; the fast transpose.</p>
+    
     </div>
   </div>
 
@@ -355,7 +350,7 @@
 <p><strong>4.3 Binary Tree Applications</strong></p>
 <p>- Convert Ordered Trees to Binary Trees</p>
 <p>Ordered Tree -> Binary Linked -> Binary Tree: Tree's child-sibling representation; Single branch ordered tree does not distinguish left and right</p>
-<p>- Huffman Binary Tree (Huffman). Height h: 2h-1 ≤ n ≤ 2^h - 1. {n_0 = n_2 + 1} → {n_0 = n/2}</p>
+<p>- <strong>Huffman tree.</strong> A full binary tree, so every internal node has two children and $n_0 = n_2 + 1$: with $n_0$ leaves there are $n_0 - 1$ internal nodes and $2n_0 - 1$ nodes in all. A tree of height $h$ has $h + 1 \le n \le 2^{h+1} - 1$ nodes.</p>
 <p>Weight: $$\sum_{i}^{n} weight(i) \cdot length(i) = min$$</p>
 <p>{n_0 + n_2 = n} {n_2 = n/2}</p>
 <p>Method: Each time from the forest select weight smallest two trees to form a binary tree, root weight = weight + 1</p>
@@ -375,7 +370,7 @@
 <li>Single branch (degree 1): Delete child</li>
 <li>Double branch (degree 2): In-order predecessor replaces -> delete in-order predecessor (single branch: ...)</li>
 </ul>
-<p>IV. Heap (heap). Height h: 2^(n-1) ≤ n ≤ 2^n - 1</p>
+<p>IV. <strong>Heap.</strong> A complete binary tree, so a heap of height $h$ has $2^{h} \le n \le 2^{h+1} - 1$ nodes, i.e. $h = \lfloor\log_2 n\rfloor$. Stored in an array: the children of $i$ are $2i$ and $2i+1$, the parent is $\lfloor i/2 \rfloor$.</p>
 <p>Parent: Up > Down; Child: Up &lt; Down => Complete binary tree stored in order. Level order numbering</p>
 <p>Recursion: Left child 2i+1, right child 2i+2, parent [(i-1)/2]</p>
 <p>Insert: Insert at tail (right end); for this element siftup: O(log n)</p>
@@ -404,161 +399,47 @@
   <div class="page-card" id="p1-pg9">
     <div class="page-number">Page 9</div>
     <div class="page-content">
-      <h3>Chapter 3: Graphs</h3>
-<h4>Section 3.1: Graphs and Their Basic Concepts</h4>
+<h3>Chapter 3: Graphs</h3>
+<h4>3.1 Graphs and their basic concepts</h4>
+$$ G = (V, E) $$
+<p>with $V$ the set of vertices and $E$ the set of edges; $G' \subseteq G$ denotes a subgraph. Write $n = |V|$ and $m = |E|$.</p>
 <ul>
-<li><strong>Definition of a Graph</strong>:</li>
+<li><strong>Degree.</strong> In an undirected graph, $\deg(v)$ is the number of edges incident to $v$, and
+  $$ \sum_{v \in V}\deg(v) = 2m $$
+  &mdash; the handshaking lemma, since each edge is counted at both ends. In a directed graph $\deg(v) = \deg^{-}(v) + \deg^{+}(v)$ (in-degree plus out-degree), and $\sum_v \deg^{-}(v) = \sum_v \deg^{+}(v) = m$.</li>
+<li><strong>Paths and connectivity.</strong> <em>Undirected:</em> $G$ is connected when every pair of vertices is joined by a path; a connected component is a maximal connected subgraph. <em>Directed:</em> $G$ is strongly connected when every ordered pair is joined by a directed path; a strongly connected component is a maximal such subgraph.</li>
+<li><strong>Density.</strong> $0 \le m \le \dfrac{n(n-1)}{2}$ for a simple undirected graph, so an adjacency matrix costs $\Theta(n^2)$ space while adjacency lists cost $\Theta(n + m)$ &mdash; the lists win on sparse graphs, the matrix on dense ones.</li>
 </ul>
-<p>$$ G = (V, E) $$</p>
-<p>Where \( V \) is the set of vertices and \( E \) is the set of edges. \( G' \subseteq G \) represents a subgraph of \( G \).</p>
-<p>- <strong>Degree of a Vertex</strong>:</p>
-<p>- <strong>Undirected Graph</strong>: The degree of a vertex is the number of edges connected to it.</p>
-<p>- <strong>Directed Graph</strong>: The degree of a vertex is the sum of its in-degree and out-degree. The total degree of a graph is twice the number of edges.</p>
-<p>- <strong>Path and Connectivity</strong>:</p>
-<p>- <strong>Undirected Graph</strong>: A connected graph is one where there is a path between every pair of vertices. A connected component is a maximal connected subgraph.</p>
-<p>- <strong>Directed Graph</strong>: A strongly connected graph is one where there is a directed path between every pair of vertices. A strongly connected component is a maximal strongly connected subgraph.</p>
-<h4>Section 3.2: Forests and Tree Traversal</h4>
-<p>- <strong>Forest to Binary Tree Conversion</strong>:</p>
-<p>- Left child-right sibling</p>
-<p>- Binary tree to forest conversion: Left child-right sibling</p>
-<p>- <strong>Tree Traversal</strong>:</p>
-<p>- <strong>Preorder Traversal</strong>: Root-left-right</p>
-<p>- <strong>Postorder Traversal</strong>: Left-right-root</p>
-<p>- <strong>Inorder Traversal</strong>: Left-root-right</p>
-<h4>Section 3.3: Graph Traversal</h4>
-<p>- <strong>Breadth-First Search (BFS)</strong>:</p>
-<p>- Level-by-level traversal</p>
-<p>- Queue-based implementation</p>
-<p>- <strong>Depth-First Search (DFS)</strong>:</p>
-<p>- Recursive implementation</p>
-<p>- Stack-based implementation</p>
-<h4>Section 3.4: Graph Traversal Algorithms</h4>
-<p>- <strong>BFS</strong>:</p>
-<p>- Queue-based implementation</p>
-<p>- Time complexity: O(V + E)</p>
-<p>- Space complexity: O(V)</p>
-<p>- <strong>DFS</strong>:</p>
-<p>- Recursive implementation</p>
-<p>- Stack-based implementation</p>
-<p>- Time complexity: O(V + E)</p>
-<p>- Space complexity: O(V)</p>
-<h4>Section 3.5: Graph Traversal Applications</h4>
-<p>- <strong>BFS</strong>:</p>
-<p>- Used for finding the shortest path in an unweighted graph.</p>
-<p>- Time complexity: O(V + E)</p>
-<p>- Space complexity: O(V)</p>
-<p>- <strong>DFS</strong>:</p>
-<p>- Used for finding cycles in a graph.</p>
-<p>- Time complexity: O(V + E)</p>
-<p>- Space complexity: O(V)</p>
-<h4>Section 3.6: Graph Traversal Variations</h4>
-<p>- <strong>BFS Variations</strong>:</p>
-<p>- Level-by-level traversal</p>
-<p>- Queue-based implementation</p>
-<p>- <strong>DFS Variations</strong>:</p>
-<p>- Recursive implementation</p>
-<p>- Stack-based implementation</p>
-<h4>Section 3.7: Graph Traversal Optimization</h4>
-<p>- <strong>BFS Optimization</strong>:</p>
-<p>- Use of a queue to manage nodes to be visited.</p>
-<p>- Time complexity: O(V + E)</p>
-<p>- Space complexity: O(V)</p>
-<p>- <strong>DFS Optimization</strong>:</p>
-<p>- Use of a stack to manage nodes to be visited.</p>
-<p>- Time complexity: O(V + E)</p>
-<p>- Space complexity: O(V)</p>
-<h4>Section 3.8: Graph Traversal Applications</h4>
-<p>- <strong>BFS Applications</strong>:</p>
-<p>- Finding the shortest path in an unweighted graph.</p>
-<p>- Time complexity: O(V + E)</p>
-<p>- Space complexity: O(V)</p>
-<p>- <strong>DFS Applications</strong>:</p>
-<p>- Finding cycles in a graph.</p>
-<p>- Time complexity: O(V + E)</p>
-<p>- Space complexity: O(V)</p>
-<h4>Section 3.9: Graph Traversal Challenges</h4>
-<p>- <strong>BFS Challenges</strong>:</p>
-<p>- Time complexity: O(V + E)</p>
-<p>- Space complexity: O(V)</p>
-<p>- <strong>DFS Challenges</strong>:</p>
-<p>- Time complexity: O(V + E)</p>
-<p>- Space complexity: O(V)</p>
-<h4>Section 3.10: Graph Traversal Conclusion</h4>
-<p>- <strong>BFS Conclusion</strong>:</p>
-<p>- Used for finding the shortest path in an unweighted graph.</p>
-<p>- Time complexity: O(V + E)</p>
-<p>- Space complexity: O(V)</p>
-<p>- <strong>DFS Conclusion</strong>:</p>
-<p>- Used for finding cycles in a graph.</p>
-<p>- Time complexity: O(V + E)</p>
-<p>- Space complexity: O(V)</p>
-<h4>Section 3.11: Graph Traversal Summary</h4>
-<p>- <strong>BFS Summary</strong>:</p>
-<p>- Time complexity: O(V + E)</p>
-<p>- Space complexity: O(V)</p>
-<p>- <strong>DFS Summary</strong>:</p>
-<p>- Time complexity: O(V + E)</p>
-<p>- Space complexity: O(V)</p>
-<h4>Section 3.12: Graph Traversal Exercises</h4>
-<p>- <strong>BFS Exercises</strong>:</p>
-<p>- Finding the shortest path in an unweighted graph.</p>
-<p>- Time complexity: O(V + E)</p>
-<p>- Space complexity: O(V)</p>
-<p>- <strong>DFS Exercises</strong>:</p>
-<p>- Finding cycles in a graph.</p>
-<p>- Time complexity: O(V + E)</p>
-<p>- Space complexity: O(V)</p>
-<h4>Section 3.13: Graph Traversal Conclusion</h4>
-<p>- <strong>BFS Conclusion</strong>:</p>
-<p>- Used for finding the shortest path in an unweighted graph.</p>
-<p>- Time complexity: O(V + E)</p>
-<p>- Space complexity: O(V)</p>
-<p>- <strong>DFS Conclusion</strong>:</p>
-<p>- Used for finding cycles in a graph.</p>
-<p>- Time complexity: O(V + E)</p>
-<p>- Space complexity: O(V)</p>
-<h4>Section 3.14: Graph Traversal Challenges</h4>
-<p>- <strong>BFS Challenges</strong>:</p>
-<p>- Time complexity: O(V + E)</p>
-<p>- Space complexity: O(V)</p>
-<p>- <strong>DFS Challenges</strong>:</p>
-<p>- Time complexity: O(V + E)</p>
-<p>- Space complexity: O(V)</p>
-<h4>Section 3.15: Graph Traversal Summary</h4>
-<p>- <strong>BFS Summary</strong>:</p>
-<p>- Time complexity: O(V + E)</p>
-<p>- Space complexity: O(V)</p>
-<p>- <strong>DFS Summary</strong>:</p>
-<p>- Time complexity: O(V + E)</p>
-<p>- Space complexity: O(V)</p>
-<h4>Section 3.16: Graph Traversal Exercises</h4>
-<p>- <strong>BFS Exercises</strong>:</p>
-<p>- Finding the shortest path in an unweighted graph.</p>
-<p>- Time complexity: O(V + E)</p>
-<p>- Space complexity: O(V)</p>
-<p>- <strong>DFS Exercises</strong>:</p>
-<p>- Finding cycles in a graph.</p>
-<p>- Time complexity: O(V + E)</p>
-<p>- Space complexity: O(V)</p>
-<h4>Section 3.17: Graph Traversal Conclusion</h4>
-<p>- <strong>BFS Conclusion</strong>:</p>
-<p>- Used for finding the shortest path in an unweighted graph.</p>
-<p>- Time complexity: O(V + E)</p>
-<p>- Space complexity: O(V)</p>
-<p>- <strong>DFS Conclusion</strong>:</p>
-<p>- Used for finding cycles in a graph.</p>
-<p>- Time complexity: O(V + E)</p>
-<p>- Space complexity: O(V)</p>
-<h4>Section 3.18: Graph Traversal Challenges</h4>
-<p>- <strong>BFS Challenges</strong>:</p>
-<p>- Time complexity: O(V + E)</p>
-<p>- Space complexity: O(V)</p>
-<p>- <strong>DFS Challenges</strong>:</p>
-<p>- Time complexity: O(V + E)</p>
-<p>- Space complexity: O(V)</p>
-<h4>Section 3.19: Graph Traversal Summary</h4>
-<p>- <strong>BFS Summary</strong>:</p>
-<p>- Time complexity: O</p>
+
+<h4>3.2 Forests and tree traversal</h4>
+<ul>
+<li><strong>Forest to binary tree.</strong> Left child&ndash;right sibling: a node's first child becomes its left child, its next sibling becomes its right child. The transformation is a bijection, so the inverse converts back.</li>
+<li><strong>Traversals of a binary tree.</strong>
+  <ul>
+    <li><em>Preorder</em> &mdash; root, left, right.</li>
+    <li><em>Inorder</em> &mdash; left, root, right. On a binary search tree this emits the keys in sorted order.</li>
+    <li><em>Postorder</em> &mdash; left, right, root. Used when a node must be processed after its subtrees, as in freeing a tree or evaluating an expression.</li>
+  </ul>
+  Each is $\Theta(n)$. Preorder with inorder, or postorder with inorder, determines the tree uniquely; preorder with postorder does not.</li>
+</ul>
+
+<h4>3.3 Graph traversal</h4>
+<table class="alg-table">
+<tr><th></th><th>BFS</th><th>DFS</th></tr>
+<tr><td>order</td><td>level by level from the source</td><td>as deep as possible, then backtrack</td></tr>
+<tr><td>container</td><td>queue</td><td>stack (or the recursion stack)</td></tr>
+<tr><td>time</td><td>$O(n + m)$ with adjacency lists, $O(n^2)$ with a matrix</td><td>the same</td></tr>
+<tr><td>space</td><td>$O(n)$</td><td>$O(n)$</td></tr>
+<tr><td>tree produced</td><td>BFS tree: a shortest-path tree in an unweighted graph</td><td>DFS tree: classifies edges as tree, back, forward or cross</td></tr>
+</table>
+<p>Both visit every vertex once and examine every edge once (twice in an undirected graph, once from each end), which is where $O(n+m)$ comes from.</p>
+
+<h4>3.4 What each traversal is used for</h4>
+<ul>
+<li><strong>BFS:</strong> shortest paths in an unweighted graph; testing bipartiteness by two-colouring the levels; finding connected components.</li>
+<li><strong>DFS:</strong> cycle detection (a back edge in the DFS tree is a cycle); topological sorting of a DAG by reverse postorder; strongly connected components (Kosaraju or Tarjan); articulation points and bridges, through the $\textit{low}$ values computed during the search.</li>
+</ul>
+    
     </div>
   </div>
 
@@ -645,7 +526,7 @@
 <li>Suitable for sequential tables</li>
 <li>(Pointer Field + Data Field)</li>
 <li>Can use sequential or linked lists for subtables</li>
-<li>Two-level search: Search index (i = g(K), K as key, find subtable) → Search subtable (linked list)</li>
+<li>Two-level search: look up the index ($i = g(K)$ for a key $K$, giving the subtable) $\rightarrow$ then search the subtable, typically a linked list.</li>
 <li>Multi-index (index table too large): Search index table again</li>
 </ul>
 <ul>
@@ -657,7 +538,7 @@
 <li>Index File:</li>
 <li>Index File (Main File): Index item (key) with file record corresponding to: Dense Index</li>
 <li>Index Table: Physical record with file record corresponding to a group of records: Sparse Index</li>
-<li>If index table is too large, rebuild index table → Search table, search item corresponds to a group of index items</li>
+<li>If the index table itself grows too large, index it in turn: a multi-level index, where each entry of the upper level covers a block of the one below.</li>
 <li>Insert operation:</li>
 <li>Insert record into file tail (last block, need to split a new block)</li>
 <li>Insert corresponding index item into index table: i = g(K)</li>
@@ -1234,14 +1115,14 @@ void merge_sort(int *a, int left, int right) {
 </ul>
 <p>1.1 data abstraction & binary relation</p>
 <p>a. data abstraction</p>
-<p>element + relation → directed, weakly connected graph</p>
+<p>elements + a relation $\rightarrow$ a directed graph</p>
 <p>b. Cartesian product</p>
-<p>A × B = {(a, b) | a ∈ A & b ∈ B}</p>
-<p>A1 × ... × An = {(a1, ..., an) | ai ∈ Ai}</p>
+<p>$$A \times B = \{(a, b) \mid a \in A \text{ and } b \in B\}$$</p>
+<p>$$A_1 \times \cdots \times A_n = \{(a_1, \ldots, a_n) \mid a_i \in A_i\}$$</p>
 <p>c. binary relation</p>
-<p>R is a subset of A × B, called an endorelation over A</p>
+<p>$R \subseteq A \times B$ is a binary relation; when $A = B$ it is a relation <em>on</em> $A$.</p>
 <p>when A = B.</p>
-<p>reflexivity: (a, a) ∈ R, symmetry: (a, b) ∈ R ⇒ (b, a) ∈ R</p>
+<p>reflexive: $(a,a) \in R$ for every $a$; &nbsp; symmetric: $(a,b) \in R \Rightarrow (b,a) \in R$; &nbsp; transitive: $(a,b), (b,c) \in R \Rightarrow (a,c) \in R$</p>
     </div>
   </div>
 
@@ -1367,7 +1248,7 @@ void merge_sort(int *a, int left, int right) {
 <li>Full (all leaves present) vs balanced vs complete (leaves present left-right)</li>
 </ul>
 <p>n nodes => depth = ⌊log₂n⌋ + 1</p>
-<p>depth h => n ≤ 2^h - 1</p>
+<p>a binary tree of depth $h$ has at most $n \le 2^{h} - 1$ nodes</p>
 <ul>
 <li>Left child of i = 2i + 1, right child of i = 2i + 2</li>
 </ul>
@@ -1407,7 +1288,7 @@ void merge_sort(int *a, int left, int right) {
 <p>4.8 applications of binary trees</p>
 <p>a. ordered tree -> binary linked list -> binary tree</p>
 <p>b. optimal binary tree (Huffman tree)</p>
-<p>depth h: 2h-1 ≤ n ≤ 2^h-1</p>
+<p>a <em>full</em> binary tree of depth $h$: $n = 2^{h} - 1$ nodes, all $2^{h-1}$ leaves on the last level</p>
 <p>{ n_0 = n_2 + 1 } { n_0 = $\frac{n+1}{2}$ }</p>
 <p>{ n_0 + n_2 = n } { n_2 = $\frac{n-1}{2}$ }</p>
 <p>minimize: $\sum_{i=1}^{n}$ weight(i) * length(i)</p>
@@ -1429,7 +1310,7 @@ void merge_sort(int *a, int left, int right) {
 <p>degree 1 node: delete following child</p>
 <p>degree 2 nodes: replace with in order predecessor -> delete in order predecessor { leaf ... degree 1 ...</p>
 <p>d. Heap (binary sort) findmin/findmax in O(1)</p>
-<p>depth h: 2^(h-1) ≤ n ≤ 2^h - 1</p>
+<p>a <em>complete</em> binary tree of depth $h$: $2^{h-1} \le n \le 2^{h} - 1$ nodes</p>
 <p>{ max-heap: parent > kid } list, complete binary tree</p>
 <p>{ min-heap: parent &lt; kid } index by layer</p>
 <ul>
@@ -1475,9 +1356,9 @@ void merge_sort(int *a, int left, int right) {
 <p>linked representation: (row, column, value, next node)</p>
 <p>5.3 traversal</p>
 <p>a. DFS (DFT): adjacency matrix: $$O(n^2)$$, linked list: $$O(n + e)$$, space: $$O(n)$$</p>
-<p>≈ pre-order traversal of a tree</p>
+<p>DFS on a graph is the analogue of pre-order traversal of a tree</p>
 <p>b. BFS (BFT): adjacency matrix: $$O(n^2)$$, linked list: $$O(n + e)$$, space: $$O(n)$$</p>
-<p>≈ level order traversal of a tree (single source single sink shortest path in an unweighted graph)</p>
+<p>BFS is the analogue of level-order traversal, and gives single-source shortest paths in an unweighted graph</p>
 <p>5.4 MST minimum spanning tree (min $$\sum_{i \in E} e_i$$, $$E \in MST$$)</p>
 <p>$$V(G') = V(G)$$, n vertices, n-1 edges.</p>
 <p>a. Prim: $$O(n^2)$$: greedy, use heap</p>
@@ -1572,160 +1453,41 @@ void merge_sort(int *a, int left, int right) {
   <div class="page-card" id="p3-pg2">
     <div class="page-number">Page 2</div>
     <div class="page-content">
-      <h3>Graphs (adjacency matrix)</h3>
-<h4>Key Concepts:</h4>
+<h3>Graphs &mdash; representations and basic facts</h3>
+<h4>Key topics</h4>
 <ul>
-<li>Relationship between degree and number of edges</li>
-<li>Cycles, trees</li>
-<li>Graph Search (DFS & BFS)</li>
-<li>Algorithms for coloring</li>
-<li>Negative Edge Weights in Directed Graphs</li>
+<li>Degrees and the number of edges</li>
+<li>Cycles and trees</li>
+<li>Graph search: DFS and BFS</li>
+<li>Colouring algorithms</li>
+<li>Negative edge weights in directed graphs</li>
 </ul>
-<h4>Notation:</h4>
+
+<h4>Size: how $m$ compares with $n$</h4>
+<p>For a simple undirected graph on $n$ vertices with $m$ edges,</p>
+$$ 0 \ \le\ m \ \le\ \binom{n}{2} = \frac{n(n-1)}{2} \ =\ O(n^2) $$
+<p>and the two extremes are the cases that matter for complexity:</p>
 <ul>
-<li>\( O(m) \leq m \leq n(n-1)/2 \leq O(n^2) \)</li>
-<li>\( m = n \leq n(n-1)/2 \leq O(n^2) \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m \leq n \)</li>
-<li>\( m \leq n^2 \)</li>
-<li>\( m</li>
+<li><strong>sparse</strong> &mdash; $m = O(n)$, as for a tree ($m = n-1$), a planar graph ($m \le 3n - 6$), or any graph of bounded degree;</li>
+<li><strong>dense</strong> &mdash; $m = \Theta(n^2)$, as for the complete graph $K_n$.</li>
 </ul>
+<p>So $O(n + m)$ is $O(n)$ on sparse graphs and $O(n^2)$ on dense ones, and a bound written $O(m\log n)$ beats one written $O(n^2)$ exactly when the graph is sparse.</p>
+
+<h4>Two representations</h4>
+<table class="alg-table">
+<tr><th></th><th>adjacency matrix</th><th>adjacency lists</th></tr>
+<tr><td>space</td><td>$\Theta(n^2)$</td><td>$\Theta(n + m)$</td></tr>
+<tr><td>is $(u,v)$ an edge?</td><td>$\Theta(1)$</td><td>$\Theta(\deg u)$</td></tr>
+<tr><td>enumerate the neighbours of $u$</td><td>$\Theta(n)$</td><td>$\Theta(\deg u)$</td></tr>
+<tr><td>add an edge</td><td>$\Theta(1)$</td><td>$\Theta(1)$</td></tr>
+<tr><td>full traversal (BFS/DFS)</td><td>$\Theta(n^2)$</td><td>$\Theta(n + m)$</td></tr>
+</table>
+<p>The matrix $A$ also computes: $(A^k)_{uv}$ counts the walks of length $k$ from $u$ to $v$, $\operatorname{tr}(A^3)/6$ counts the triangles, and the eigenvalues of $A$ control expansion and colouring.</p>
+
+<h4>Degrees, cycles and trees</h4>
+$$ \sum_{v \in V}\deg(v) = 2m \qquad\Longrightarrow\qquad \text{the number of odd-degree vertices is even} $$
+<p>A graph on $n$ vertices is a <strong>tree</strong> if any two of the following hold &mdash; and then the third does too: it is connected; it is acyclic; it has $n - 1$ edges. Consequently $m \ge n$ forces a cycle, and $m \le n - 2$ forces disconnection.</p>
+    
     </div>
   </div>
 
@@ -1891,51 +1653,28 @@ $$T(n) = 2T(n/2) + \Theta(n) \implies T(n) = \Theta(n \log n)$$
   <div class="page-card" id="p3-pg8">
     <div class="page-number">Page 8</div>
     <div class="page-content">
-      <p>Randomized Algorithms</p>
-<p>\(\text{cldet}(B) = \sum_{\sigma: \{n\} \rightarrow [n]} \prod_{i=1}^{n} A_{\sigma(i), i}\)</p>
-<p>\(\text{Linearity of Expectation} \quad E\left(\sum_{i=1}^{n} X_i\right) = \sum_{i=1}^{n} E(X_i)\)</p>
-<p>\(\text{Algorithms for Min-Cut, Dominating Set, Flows, Testing when a polynomial is 0.}\)</p>
-<p>\(\text{Hot edges that cross from A to B is minimized.}\)</p>
-<p>\(\text{Let } p(x_1, \ldots, x_n) \text{ be a polynomial of degree d. Let } S \text{ be a finite set of numbers.}\)</p>
-<p>\(\text{The probability that } k \text{ edges of the polynomial are never picked is at least }\)</p>
-<p>\(\left(1 - \frac{2}{n}\right) \cdots \left(1 - \frac{2}{n}\right) = \frac{2^k}{n(n-1)}\)</p>
-<p>\(\text{If } x_1, \ldots, x_n \text{ are sampled uniformly from } S,\)</p>
-<p>\(\text{Then if } x_1, \ldots, x_n \text{ are sampled uniformly from } S,\)</p>
-<p>\(\text{cldet}(B) = \sum_{\sigma: \{n\} \rightarrow [n]} \prod_{i=1}^{n} A_{\sigma(i), i}\)</p>
-<p>\(\text{Linearity of Expectation} \quad E\left(\sum_{i=1}^{n} X_i\right) = \sum_{i=1}^{n} E(X_i)\)</p>
-<p>\(\text{Algorithms for Min-Cut, Dominating Set, Flows, Testing when a polynomial is 0.}\)</p>
-<p>\(\text{Hot edges that cross from A to B is minimized.}\)</p>
-<p>\(\text{Let } p(x_1, \ldots, x_n) \text{ be a polynomial of degree d. Let } S \text{ be a finite set of numbers.}\)</p>
-<p>\(\text{The probability that } k \text{ edges of the polynomial are never picked is at least }\)</p>
-<p>\(\left(1 - \frac{2}{n}\right) \cdots \left(1 - \frac{2}{n}\right) = \frac{2^k}{n(n-1)}\)</p>
-<p>\(\text{If } x_1, \ldots, x_n \text{ are sampled uniformly from } S,\)</p>
-<p>\(\text{Then if } x_1, \ldots, x_n \text{ are sampled uniformly from } S,\)</p>
-<p>\(\text{cldet}(B) = \sum_{\sigma: \{n\} \rightarrow [n]} \prod_{i=1}^{n} A_{\sigma(i), i}\)</p>
-<p>\(\text{Linearity of Expectation} \quad E\left(\sum_{i=1}^{n} X_i\right) = \sum_{i=1}^{n} E(X_i)\)</p>
-<p>\(\text{Algorithms for Min-Cut, Dominating Set, Flows, Testing when a polynomial is 0.}\)</p>
-<p>\(\text{Hot edges that cross from A to B is minimized.}\)</p>
-<p>\(\text{Let } p(x_1, \ldots, x_n) \text{ be a polynomial of degree d. Let } S \text{ be a finite set of numbers.}\)</p>
-<p>\(\text{The probability that } k \text{ edges of the polynomial are never picked is at least }\)</p>
-<p>\(\left(1 - \frac{2}{n}\right) \cdots \left(1 - \frac{2}{n}\right) = \frac{2^k}{n(n-1)}\)</p>
-<p>\(\text{If } x_1, \ldots, x_n \text{ are sampled uniformly from } S,\)</p>
-<p>\(\text{Then if } x_1, \ldots, x_n \text{ are sampled uniformly from } S,\)</p>
-<p>\(\text{cldet}(B) = \sum_{\sigma: \{n\} \rightarrow [n]} \prod_{i=1}^{n} A_{\sigma(i), i}\)</p>
-<p>\(\text{Linearity of Expectation} \quad E\left(\sum_{i=1}^{n} X_i\right) = \sum_{i=1}^{n} E(X_i)\)</p>
-<p>\(\text{Algorithms for Min-Cut, Dominating Set, Flows, Testing when a polynomial is 0.}\)</p>
-<p>\(\text{Hot edges that cross from A to B is minimized.}\)</p>
-<p>\(\text{Let } p(x_1, \ldots, x_n) \text{ be a polynomial of degree d. Let } S \text{ be a finite set of numbers.}\)</p>
-<p>\(\text{The probability that } k \text{ edges of the polynomial are never picked is at least }\)</p>
-<p>\(\left(1 - \frac{2}{n}\right) \cdots \left(1 - \frac{2}{n}\right) = \frac{2^k}{n(n-1)}\)</p>
-<p>\(\text{If } x_1, \ldots, x_n \text{ are sampled uniformly from } S,\)</p>
-<p>\(\text{Then if } x_1, \ldots, x_n \text{ are sampled uniformly from } S,\)</p>
-<p>\(\text{cldet}(B) = \sum_{\sigma: \{n\} \rightarrow [n]} \prod_{i=1}^{n} A_{\sigma(i), i}\)</p>
-<p>\(\text{Linearity of Expectation} \quad E\left(\sum_{i=1}^{n} X_i\right) = \sum_{i=1}^{n} E(X_i)\)</p>
-<p>\(\text{Algorithms for Min-Cut, Dominating Set, Flows, Testing when a polynomial is 0.}\)</p>
-<p>\(\text{Hot edges that cross from A to B is minimized.}\)</p>
-<p>\(\text{Let } p(x_1, \ldots, x_n) \text{ be a polynomial of degree d. Let } S \text{ be a finite set of numbers.}\)</p>
-<p>\(\text{The probability that } k \text{ edges of the polynomial are never picked is at least }\)</p>
-<p>\(\left(1 - \frac{2}{n}\right) \cdots \left(1 - \frac{2}{n}\right) = \frac{2^k}{n(n-1)}\)</p>
-<p>\(\text{If } x_1, \ldots, x_n \text{ are sampled uniformly from } S,\</p>
+<h3>Randomized Algorithms</h3>
+<p>Two tools do most of the work: <strong>linearity of expectation</strong>, which needs no independence,</p>
+$$ E\!\left(\sum_{i=1}^{n} X_i\right) = \sum_{i=1}^{n} E(X_i) $$
+<p>and the observation that an algorithm that is right with probability $p$ can be run $k$ times to push the failure probability down to $(1-p)^k$.</p>
+<p>Typical applications: min-cut, dominating set, maximum flow, and testing whether a polynomial is identically zero.</p>
+
+<h4>Karger's contraction algorithm for min-cut</h4>
+<p>A <strong>cut</strong> splits $V$ into $A$ and $B = V \setminus A$; the goal is to minimise the number of edges crossing from $A$ to $B$. The algorithm repeatedly picks a uniformly random edge and <em>contracts</em> it, merging its endpoints and discarding the self-loops, until two vertices remain; the surviving edges are the cut returned.</p>
+<p><strong>Success probability.</strong> Fix a particular min-cut $C$ of size $k$. Every vertex has degree at least $k$ (otherwise its own star would be a smaller cut), so a graph with $i$ vertices has at least $ik/2$ edges and the probability that the first contraction misses $C$ is at least</p>
+$$ 1 - \frac{k}{ik/2} = 1 - \frac{2}{i} $$
+<p>Multiplying over the $n-2$ contractions,</p>
+$$ \Pr\big[C \text{ survives}\big] \ \ge\ \prod_{i=3}^{n}\left(1 - \frac{2}{i}\right) = \frac{2}{n(n-1)} $$
+<p>a telescoping product. Repeating the whole algorithm $\Theta(n^2\log n)$ times therefore finds a min-cut with high probability &mdash; and, since no two distinct min-cuts can both survive one run, the bound also shows that a graph has at most $\binom{n}{2}$ distinct min-cuts.</p>
+
+<h4>Polynomial identity testing &mdash; Schwartz&ndash;Zippel</h4>
+<p>Let $p(x_1, \ldots, x_n)$ be a non-zero polynomial of total degree $d$ and let $S$ be a finite set of numbers. If $x_1, \ldots, x_n$ are sampled independently and uniformly from $S$, then</p>
+$$ \Pr\big[\,p(x_1, \ldots, x_n) = 0\,\big] \ \le\ \frac{d}{|S|} $$
+<p>So evaluating at one random point tests an identity that may be far too large to expand &mdash; with $|S| \ge 2d$ the test errs on at most half of the samples, and repetition drives that down.</p>
+<p><strong>Example: perfect matchings.</strong> For a bipartite graph build the Edmonds matrix $B$ with $B_{ij} = x_{ij}$ when $ij$ is an edge and $0$ otherwise. Then</p>
+$$ \det(B) = \sum_{\sigma \in S_n}\operatorname{sgn}(\sigma)\prod_{i=1}^{n} B_{i,\,\sigma(i)} $$
+<p>and each non-zero term corresponds to a perfect matching. So $\det B \not\equiv 0$ exactly when a perfect matching exists, and Schwartz&ndash;Zippel tests that by evaluating one determinant at random values &mdash; a problem with no obvious combinatorial shortcut solved by a single $O(n^3)$ evaluation.</p>
+    
     </div>
   </div>
 
@@ -1947,16 +1686,16 @@ $$T(n) = 2T(n/2) + \Theta(n) \implies T(n) = \Theta(n \log n)$$
 <p>problems with "yes" or "no" answers</p>
 <p>NP: Nondeterministic Polynomial-time</p>
 <p>where P() is some poly.</p>
-<p>poly-time: P(x) ≤ poly steps</p>
+<p><strong>poly-time:</strong> the algorithm halts within $p(|x|)$ steps for some polynomial $p$ and every input $x$</p>
 <p>Definition of NP: decision problems for which there exists a poly-time algorithm.</p>
 <p>P: P() algo.</p>
 <p>NP: P() certifier (checker)</p>
 <p>NP-completeness: NP-complete problems for which there exists a poly-time algorithm.</p>
 <p>EXP: EXP() algo.</p>
-<p>P ⊆ NP ⊆ EXP</p>
+<p>$$\mathrm{P} \subseteq \mathrm{NP} \subseteq \mathrm{EXP}$$</p>
 <p>NP = EXP?: is the decision problem as easy as the certification problem?</p>
 <p>NP-Complete: a problem y is NP-complete</p>
-<p>if for every problem X in NP, X ≤ P y</p>
+<p>$Y$ is <strong>NP-hard</strong> if every $X \in \mathrm{NP}$ reduces to it in polynomial time, $X \le_{P} Y$; it is <strong>NP-complete</strong> if in addition $Y \in \mathrm{NP}$.</p>
 <p>(Problem X polynomial reduces to problem y)</p>
 <p>if any instance of problem X can be solved using a polynomial number of standard computational steps, then y is NP-complete.</p>
     </div>
