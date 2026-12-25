@@ -6221,62 +6221,69 @@
     
   <div class="page" id="net-page-19">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 19</div>
-  <h3>Ethernet Technology</h3>
-  <p>- <strong>MAC Frame Format:</strong>
-  - 7B Preamble | 1B Start Frame Delimiter | 6B Source MAC | 6B Destination MAC | 2B Length | 0~1500B Data | 0~46B Fill | 4B Frame Check Sequence (FCS)
-- <strong>Minimum Frame Length (Collision Detection):</strong> 64 bytes
-- <strong>CSMA/CD + Binary Exponential Backoff:</strong> (Collision detection time is divided into 2^n time slots)</p>
-  <p>1. <strong>Bridge Operation Principle (Local Area Network Switching: Multimode Bridge):</strong>
-   - Extend local network segments, isolate collision domains
-   - Source address learning → forwarding
-   - Same address forwarding
-   - Unknown address forwarding</p>
-  <p>2. <strong>Spanning Tree Protocol (STP):</strong>
-   - <strong>BPDU (Bridge Protocol Data Unit):</strong>
-     - Broadcast BPDU, smallest cost as root, root bridge sends BPDU
-     - Compare the cost of each port receiving BPDU from the root
-     - Compare the cost of the port's own reception and transmission, determine the receiving port
-     - Close the port that receives BPDU with the highest cost</p>
-  <h3>Chapter 2: Network Layer Technology</h3>
-  <p>1. <strong>Network Layer Functionality:</strong>
-   - Routing, switching: routing and switching provide services for the data link layer.</p>
+      <p>&#9314; <strong>Ethernet.</strong></p>
+      <p>Repeaters and hubs; Manchester coding.</p>
+      <p><em>The shape of a MAC-sub-layer frame:</em></p>
+      <p style="text-align:center;">7 B preamble | 1 B start-of-frame | 6 B destination MAC | 6 B source MAC | 2 B length | 0&ndash;1500 B data | 0&ndash;46 B padding | 4 B checksum</p>
+      <p>The shortest frame &mdash; so that a collision is neither missed nor wrongly seen &mdash; lasts $2\tau$.</p>
+      <p>CSMA/CD with binary exponential back-off: the time after a collision is cut into slots $2\tau$ long.</p>
+
+      <p><strong>1) How a bridge works</strong> &mdash; a local-network switch being a bridge of many ports. It extends the local-network segments and parts the collision domains.</p>
+      <ul>
+        <li>the source address is learnt, which builds the forwarding table;</li>
+        <li>the frame is forwarded by its destination address;</li>
+        <li>an address not yet known is flooded.</li>
+      </ul>
+      <p><strong>2) The spanning-tree protocol.</strong></p>
+      <p>BPDU: bridge protocol data unit.</p>
+      <ul>
+        <li>BPDUs are broadcast, and the smallest number becomes the root;</li>
+        <li>the costs of the BPDUs received at each port are compared;</li>
+        <li>its own cost of sending and receiving is compared, and the sending and receiving ports settled;</li>
+        <li>the port whose received BPDU has the greater cost is closed.</li>
+      </ul>
+
+      <h2>Chapter 5. The techniques of the network layer</h2>
+      <p><strong>1. The network layer in outline.</strong></p>
+      <p>&#9312; <strong>What the network layer does:</strong> routing and switching &mdash; choosing the route and switching &mdash; and giving the transport layer its service.</p>
   </div>
   <hr />
 
     
   <div class="page" id="net-page-20">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 20</div>
-  <h3>IP Protocol</h3>
-  <p><strong>bit:</strong></p>
-  <pre><code class="language-c">4 Version | 4 IP Header Length | 8 Service Type | 16 Total Length | 16 Identification | 1 Flags
-1 DF | 1 MF | 13 offset (8-byte boundary) | 8 TTL | 8 Protocol | 16 Header Checksum
-32 Source | 32 Destination
-</code></pre>
-  <p><strong>IP Address:</strong>
-- Classless Inter-Domain Routing (CIDR): Longest Prefix Matching.
-- {All 0s: Local/Host}
-- {All 1s: Broadcast}</p>
-  <p><strong>ICMP:</strong>
-- Internet Control Message Protocol: Ping; used for IP packets.</p>
-  <p><strong>ARP:</strong>
-- Address Resolution Protocol: IP => MAC: ARP table</p>
-  <p><strong>RARP:</strong>
-- Reverse Address Resolution Protocol: Network Workstation: MAC => IP</p>
-  <p>---</p>
-  <h3>Routing Protocol</h3>
-  <p>1. <strong>Static Routing:</strong>
-   - Manually configured; default routes (not reachable automatically) are configured.</p>
-  <p>2. <strong>Dynamic Routing:</strong></p>
-  <p>1) <strong>Distance Vector Method:</strong>
-   - Periodic exchange of routing tables (address | port | cost).
-   - Converges slowly.
-   - Split horizon: Does not retransmit information learned from neighbors back to them.
-   - Poison Reverse: Set the cost of a failed route to infinity.
-   - Triggered Update: Sends updates immediately when network state changes, without waiting for timers.
-   - RIP: Hop count as cost (max = 15), 30s update, TTL = 180s.</p>
-  <p>2) <strong>Link State Method:</strong>
-   - Periodic exchange of LSPs (link state | port | cost | sequence number | TTL) => Dijkstra algorithm.
-   - OSPF: Area-local LSPs are updated, area-wide distance vector method. (Area divided into sub-areas).</p>
+      <p><strong>The IP protocol.</strong> The header, in bits:</p>
+      <table>
+        <tr><td>4</td><td>version</td><td>4</td><td>length of the IP header</td><td>8</td><td>type of service</td></tr>
+        <tr><td>16</td><td>total length</td><td>16</td><td>identification</td><td>1</td><td>null</td></tr>
+        <tr><td>1</td><td>DF</td><td>1</td><td>MF</td><td>13</td><td>offset &mdash; in multiples of 8 bytes per fragment</td></tr>
+        <tr><td>8</td><td>TTL</td><td>8</td><td>protocol</td><td>16</td><td>header checksum</td></tr>
+        <tr><td>32</td><td>source</td><td>32</td><td>destination</td><td colspan="2">&hellip;</td></tr>
+      </table>
+      <p><strong>The IP address.</strong> Routing between classless regions &mdash; CIDR &mdash; by the rule of the longest match.</p>
+      <table>
+        <tr><td>all 0s</td><td>this network, or this host</td></tr>
+        <tr><td>all 1s</td><td>broadcast</td></tr>
+      </table>
+      <table>
+        <tr><td>ICMP</td><td>the Internet control message protocol: <code>ping</code>, and the errors of IP packets</td></tr>
+        <tr><td>ARP</td><td>the address resolution protocol: IP &rArr; MAC, by the ARP table</td></tr>
+        <tr><td>RARP</td><td>the reverse address resolution protocol: for a diskless workstation, MAC &rArr; IP</td></tr>
+      </table>
+
+      <p><strong>The routing protocols.</strong></p>
+      <p><strong>1. Static routing:</strong> set by hand; the default route is configured &mdash; it is not brought up to date of itself.</p>
+      <p><strong>2. Dynamic routing.</strong></p>
+      <p><strong>1) The distance-vector method:</strong> the routing tables &mdash; address, port, cost &mdash; are swapped every so often. It settles down slowly.</p>
+      <table>
+        <tr><td>split horizon</td><td>what was learnt from a neighbour is not sent back to that neighbour</td></tr>
+        <tr><td>poison reverse</td><td>the cost of that IP is set to $\infty$ on purpose</td></tr>
+        <tr><td>triggered update</td><td>as soon as the state of the network changes, the update is sent without waiting for the clock</td></tr>
+      </table>
+      <p>RIP takes the hop as its cost, at most 15; it updates every 30 s, and the TTL is 180 s.</p>
+      <p><strong>2) The link-state method:</strong> LSPs &mdash; neighbouring link, node, cost, sequence number, TTL &mdash; are swapped, and Dijkstra's algorithm run on them.</p>
+      <p>OSPF floods its LSP updates within a region and uses the distance-vector method between regions, an autonomous system being cut into regions; and between autonomous systems, &hellip;</p>
+      <p>Routing in layers makes the routing tables smaller and cuts down the traffic of routing updates.</p>
   </div>
   <hr />
 
