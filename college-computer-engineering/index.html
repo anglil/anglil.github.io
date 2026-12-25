@@ -5440,58 +5440,65 @@
     
   <div class="page" id="net-page-3">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 3</div>
-  <p>2. Random access, reservation access, and polling access algorithms. Basic principles and performance analysis.</p>
-  <p>1) Random access.
-1) ALOHA.
-- Collision probability: 2 × frame transmission time. S = G * e^(-2G) ≤ 0.184.
-2) Slotted ALOHA.
-- Slot time. (Hard to synchronize)
-- Collision probability: slot transmission time. S = G * e^(-G) ≤ 0.368.
-3) CSMA.
-- Listen before sending. If idle, send. If busy, listen and wait. If collision, listen and wait.
-- Collision probability: Dpmax.
-4) CSMA/CD.
-- Random waiting.
-- Collision probability: Dpmax. Avoid collisions, maximum frame length 2Dpmax.</p>
-  <p>2. Reservation access (time synchronization).
-1) Basic reservation:
-- M users, M time slots, time division. Listen and reserve within the time slot to determine whether to send.
-- Channel utilization rate: kδ / (N + kδ), k ∈ [1, N].
-2) Slotted reservation.
-- M users, &lt;M time slots, time division. Each time slot is idle (0), busy (1), or collision (>1).
-- CSMA-CD is a form of slotted reservation.
-3) Binary exponential backoff + reservation time slot reservation. (Ignore delay)
-- Reservation phase: address + address reservation. Channel utilization rate: α / (1 + log₂N * k)
-- k = [log₂N] time slots. (Number of users = 1); Nk = N [log₂N] time slots. (Number of users = N).</p>
+      <p><strong>2. How random access, reservation and taking turns work, and how well each performs.</strong></p>
+      <p>&#9312; <strong>Random access.</strong></p>
+      <p><strong>1) ALOHA.</strong> Send; wait $2D_P$; on a collision, send again after a random delay.</p>
+      <table>
+        <tr><td>the window of danger</td><td>twice the time to carry a frame</td></tr>
+        <tr><td>throughput</td><td>$S = G e^{-2G} \leq 0.184$</td></tr>
+      </table>
+      <p><strong>2) Slotted ALOHA.</strong> Time is cut into slots, which is hard to keep in step.</p>
+      <table>
+        <tr><td>the window of danger</td><td>the time to carry a frame</td></tr>
+        <tr><td>throughput</td><td>$S = G e^{-G} \leq 0.368$</td></tr>
+      </table>
+      <p><strong>3) CSMA.</strong> Listen to the channel; if it is idle, send &mdash; with probability $p$ in the $p$-persistent kind; on a collision wait a random time. If the channel is busy, then either give up listening or go on waiting a random time &mdash; non-persistent or persistent.</p>
+      <p>The window of danger is $D_{P\max}$.</p>
+      <p><strong>4) CSMA/CD.</strong> On a collision a jamming signal is sent; everything else is as in CSMA. This is what Ethernet uses &mdash; its MAC method.</p>
+      <p>The window of danger is $D_{P\max}$. To keep a collision from being missed or wrongly seen, the shortest frame must last $2D_{P\max}$.</p>
+
+      <p>&#9313; <strong>Reservation</strong> &mdash; the stations are kept in step in time.</p>
+      <p><strong>1) Plain reservation.</strong> $M$ users, $M$ slots, time-division multiplexed; a station listens during the reservation period and makes sure whether it is to send. When few users are active the slots are wasted.</p>
+      <p>$$\text{channel utilisation} = \frac{k\alpha}{N + k\alpha}, \qquad k \in [1, N]$$</p>
+      <p><strong>2) Reservation by a preamble.</strong> $M$ users, fewer than $M$ slots, time-division multiplexed; in each slot they contend by signal &mdash; 0 idle, 1 taken, more than 1 a collision. CSMA/CD is just reservation by a preamble with one slot.</p>
+      <p><strong>3) Binary countdown with the reservation slots squeezed</strong> &mdash; the propagation delay being left out of account. In the reservation stage the addresses are compared bit by bit, and the addresses take turns.</p>
+      <table>
+        <tr><td>$k = \lceil \log_2 N \rceil$ slots finish a reservation when one user is active</td><td rowspan="2">$$\text{channel utilisation} = \frac{\alpha}{(1 + \lceil\log_2 N\rceil)\,k}$$</td></tr>
+        <tr><td>$Nk = N\lceil \log_2 N \rceil$ slots when all $N$ are active</td></tr>
+      </table>
+
+      <p>&#9314; <strong>Taking turns</strong> &mdash; no keeping in step in time is needed.</p>
   </div>
   <hr />
 
     
   <div class="page" id="net-page-4">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 4</div>
-  <p>1) Centralized Control
-Central Control Query Sequence: 0101020102030
-Total Wander Time = 2(D1 + 2D2 + D3) (Round-robin sequence 0102030, each station sends).</p>
-  <p>2) Distributed
-Introduce intermediate nodes, forming a hierarchical structure. 012121310
-Total Wander Time = 2(D1 + 2D2 + D3) (Round-robin sequence 0121310, each station sends).</p>
-  <p>3) Ring (Logical ring, physical ring).
-No center, nodes maintain ring downstream. 0123210
-Total Wander Time = 2(D1 + D2 + D3) (Round-robin sequence 01230, each station sends).</p>
-  <p>3. Token Ring Network Design and Implementation (Physical ring).
-Frame Boundary
-{01111110: Idle Token
-01111111: Token.</p>
-  <p>Token Ring Frame Confirmation:
-A=0 C=0 Target does not exist
-A=1 C=0 Error frame; receive NAK.
-A=1 C=1 ACK.</p>
-  <p>Ring Delay = Ring Length × Bit Rate / Bit Rate + Node Count × Node Processing Delay (bit).
-Token Ring Time = Active User Count × Token Holding Time + Ring Delay
-Time Interval = Total User Count × Token Holding Time + Ring Delay.
-Throughput = Frame Length / Bit Rate × Frame Length + Ring Delay + Idle Token Transmission Delay.</p>
-  <p>4. Token Ring Network Principles and Implementation (MAC Sublayer).
-CSMA-CD + Binary Exponential Backoff (Divide the time after a collision into 2T time slots).</p>
+      <table>
+        <tr><td><strong>1) with a central station</strong></td><td>the centre keeps the polling order: <code>0 1 0 1 0 2 0 1 0 2 0 3 0</code></td><td>$\text{total walk time} = 2(3D_1 + 2D_2 + D_3)$ &mdash; with the polling order <code>0 1 0 2 0 3 0</code>, every station sending</td></tr>
+        <tr><td><strong>2) with relays</strong></td><td>relay nodes are brought in, making a layered structure: <code>0 1 2 1 2 1 3 1 0</code></td><td>$\text{total walk time} = 2(D_1 + 2D_2 + D_3)$ &mdash; with the polling order <code>0 1 2 1 3 1 0</code>, every station sending</td></tr>
+        <tr><td><strong>3) a ring</strong> &mdash; a ring in its logic, not in its wiring</td><td>no centre; each node keeps hold of the next one downstream: <code>0 1 2 3 2 1 0</code></td><td>$\text{total walk time} = 2(D_1 + D_2 + D_3)$ &mdash; with the polling order <code>0 1 2 3 0</code>, every station sending</td></tr>
+      </table>
+
+      <p><strong>3. Designing and building a token ring</strong> &mdash; a ring in its wiring too.</p>
+      <table>
+        <tr><td colspan="2"><em>the frame delimiters</em></td></tr>
+        <tr><td><code>01111110</code></td><td>the token is free</td></tr>
+        <tr><td><code>01111111</code></td><td>the token is taken</td></tr>
+      </table>
+      <table>
+        <tr><td colspan="2"><em>the token ring's answering bits</em></td></tr>
+        <tr><td>$A = 0$, $C = 0$</td><td>the destination is not there</td></tr>
+        <tr><td>$A = 1$, $C = 0$</td><td>the frame was in error &mdash; the receiver's NAK</td></tr>
+        <tr><td>$A = 1$, $C = 1$</td><td>ACK</td></tr>
+      </table>
+      <p>$$\text{ring delay} = \frac{\text{length of the ring} \times \text{bit rate}}{\text{signal speed}} + \text{number of nodes} \times \text{delay at a node, in bits}$$</p>
+      <p>$$\text{time for the token to go round} = \text{number of active users} \times \text{how long the token is held} + \text{ring delay}$$</p>
+      <p>$$\text{the time-out} = \text{number of users in all} \times \text{how long the token is held} + \text{ring delay}$$</p>
+      <p>$$\text{throughput} = \frac{\text{frame length} / \text{bit rate}}{\text{frame length} + \text{ring delay} + \text{the delay in passing on a free token}}$$</p>
+
+      <p><strong>4. How Ethernet works and how it is built</strong> &mdash; the MAC sub-layer.</p>
+      <p>CSMA/CD with binary exponential back-off: the time after a collision is cut into slots $2\tau$ long.</p>
   </div>
   <hr />
 
