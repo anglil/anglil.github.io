@@ -68,7 +68,7 @@
     <li>Enthalpy: $H = E + PV$, $C_P = \left(\frac{\partial H}{\partial T}\right)_P$</li>
     <li>Helmholtz free energy: $F = E - TS$</li>
     <li>Gibbs free energy: $G = E + PV - TS$</li>
-    <li>Chemical potential: $\mu = \left(\frac{\partial G}{\partial N}\right)_{T,P} = \left(\frac{\partial F}{\partial N}\right)_{T,V} = \left(\frac{\partial H}{\partial N}\right)_{S,P} = \left(\frac{\partial E}{\partial N}\right)_{S,V}$</li>
+    <li>Chemical potential: $$ \mu = \left(\frac{\partial G}{\partial N}\right)_{T,P} = \left(\frac{\partial F}{\partial N}\right)_{T,V} = \left(\frac{\partial H}{\partial N}\right)_{S,P} = \left(\frac{\partial E}{\partial N}\right)_{S,V} $$</li>
   </ol>
 
   <p>Quantities can also be classified as:</p>
@@ -119,19 +119,19 @@
 
   <p><strong>1. Localized Particles: Boltzmann Distribution</strong></p>
   $$ W_{Bol}\{n_i\} = N! \prod \frac{g_i^{n_i}}{n_i!} = \prod C_{N}^{n_i} g_i^{n_i} $$
-  <p>From $\frac{\partial}{\partial n_i} \ln W_{Bol} + \alpha \frac{\partial}{\partial n_i} (N - \sum n_i) + \beta \frac{\partial}{\partial n_i} (E - \sum n_i \varepsilon_i) = 0$</p>
+  <p>From $$ \frac{\partial}{\partial n_i} \ln W_{Bol} + \alpha \frac{\partial}{\partial n_i} (N - \sum n_i) + \beta \frac{\partial}{\partial n_i} (E - \sum n_i \varepsilon_i) = 0 $$</p>
   <p>We get the Boltzmann distribution:</p>
   $$ n_i = g_i e^{-\alpha - \beta \varepsilon_i} $$
 
   <p><strong>2. Non-localized Particles: Bose-Einstein Distribution</strong></p>
   $$ W_{BE}\{n_i\} = \prod C_{n_i + g_i - 1}^{g_i - 1} $$
-  <p>From $\frac{\partial}{\partial n_i} \ln W_{BE} + \alpha \frac{\partial}{\partial n_i} (N - \sum n_i) + \beta \frac{\partial}{\partial n_i} (E - \sum n_i \varepsilon_i) = 0$</p>
+  <p>From $$ \frac{\partial}{\partial n_i} \ln W_{BE} + \alpha \frac{\partial}{\partial n_i} (N - \sum n_i) + \beta \frac{\partial}{\partial n_i} (E - \sum n_i \varepsilon_i) = 0 $$</p>
   <p>We get the Bose-Einstein distribution:</p>
   $$ n_i = \frac{g_i}{e^{\alpha + \beta \varepsilon_i} - 1} $$
 
   <p><strong>3. Non-localized Particles: Fermi-Dirac Distribution</strong></p>
   $$ W_{FD}\{n_i\} = \prod C_{g_i}^{n_i} $$
-  <p>From $\frac{\partial}{\partial n_i} \ln W_{FD} + \alpha \frac{\partial}{\partial n_i} (N - \sum n_i) + \beta \frac{\partial}{\partial n_i} (E - \sum n_i \varepsilon_i) = 0$</p>
+  <p>From $$ \frac{\partial}{\partial n_i} \ln W_{FD} + \alpha \frac{\partial}{\partial n_i} (N - \sum n_i) + \beta \frac{\partial}{\partial n_i} (E - \sum n_i \varepsilon_i) = 0 $$</p>
   <p>We get the Fermi-Dirac distribution:</p>
   $$ n_i = \frac{g_i}{e^{\alpha + \beta \varepsilon_i} + 1} $$
 
@@ -153,9 +153,9 @@
     <div class="box-title">Example 1: Classical Particle</div>
     <p>Energy relation: $\varepsilon = \frac{p^2}{2m}$</p>
     <ul>
-      <li><strong>3D:</strong> $d\Omega(\varepsilon) = V \cdot 4\pi p^2 dp = 2\pi V (2m)^{3/2} \sqrt{\varepsilon} d\varepsilon \implies g(\varepsilon) d\varepsilon = \frac{2\pi V (2m)^{3/2}}{h^3} \sqrt{\varepsilon} d\varepsilon$</li>
+      <li><strong>3D:</strong> $$ d\Omega(\varepsilon) = V \cdot 4\pi p^2 dp = 2\pi V (2m)^{3/2} \sqrt{\varepsilon} d\varepsilon \implies g(\varepsilon) d\varepsilon = \frac{2\pi V (2m)^{3/2}}{h^3} \sqrt{\varepsilon} d\varepsilon $$</li>
       <li><strong>2D:</strong> $d\Omega(\varepsilon) = A \cdot 2\pi p dp = 2\pi A m d\varepsilon \implies g(\varepsilon) d\varepsilon = \frac{2\pi A m}{h^2} d\varepsilon$</li>
-      <li><strong>1D:</strong> $d\Omega(\varepsilon) = L \cdot 2 dp = L \cdot \sqrt{2m} \cdot \frac{1}{\sqrt{\varepsilon}} d\varepsilon \implies g(\varepsilon) d\varepsilon = \frac{L \sqrt{2m}}{h} \frac{1}{\sqrt{\varepsilon}} d\varepsilon$</li>
+      <li><strong>1D:</strong> $$ d\Omega(\varepsilon) = L \cdot 2 dp = L \cdot \sqrt{2m} \cdot \frac{1}{\sqrt{\varepsilon}} d\varepsilon \implies g(\varepsilon) d\varepsilon = \frac{L \sqrt{2m}}{h} \frac{1}{\sqrt{\varepsilon}} d\varepsilon $$</li>
     </ul>
   </div>
 
@@ -163,8 +163,8 @@
     <div class="box-title">Example 2: Ultra-relativistic Particle</div>
     <p>Energy relation: $\varepsilon = cp$</p>
     <ul>
-      <li><strong>3D:</strong> $d\Omega(\varepsilon) = V \cdot 4\pi p^2 dp = \frac{4\pi V}{c^3} \varepsilon^2 d\varepsilon \implies g(\varepsilon) d\varepsilon = \frac{4\pi V}{(hc)^3} \varepsilon^2 d\varepsilon$</li>
-      <li><strong>2D:</strong> $d\Omega(\varepsilon) = A \cdot 2\pi p dp = \frac{2\pi A}{c^2} \varepsilon d\varepsilon \implies g(\varepsilon) d\varepsilon = \frac{2\pi A}{(hc)^2} \varepsilon d\varepsilon$</li>
+      <li><strong>3D:</strong> $$ d\Omega(\varepsilon) = V \cdot 4\pi p^2 dp = \frac{4\pi V}{c^3} \varepsilon^2 d\varepsilon \implies g(\varepsilon) d\varepsilon = \frac{4\pi V}{(hc)^3} \varepsilon^2 d\varepsilon $$</li>
+      <li><strong>2D:</strong> $$ d\Omega(\varepsilon) = A \cdot 2\pi p dp = \frac{2\pi A}{c^2} \varepsilon d\varepsilon \implies g(\varepsilon) d\varepsilon = \frac{2\pi A}{(hc)^2} \varepsilon d\varepsilon $$</li>
       <li><strong>1D:</strong> $d\Omega(\varepsilon) = L \cdot 2 dp = \frac{2L}{c} d\varepsilon \implies g(\varepsilon) d\varepsilon = \frac{2L}{hc} d\varepsilon$</li>
     </ul>
   </div>
