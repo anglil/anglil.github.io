@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Machine Learning | Lecture Notes</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+      window.MathJax = {
+          tex: {
+              inlineMath: [["$", "$"], ["\\(", "\\)"]],
+              displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+              macros: {
+                  bm: ["\\boldsymbol{#1}", 1],
+                  argmax: ["\\operatorname*{arg\\,max}", 0],
+                  argmin: ["\\operatorname*{arg\\,min}", 0],
+                  sign: ["\\operatorname{sign}", 0],
+                  Ind: ["\\mathbb{1}", 0]
+              }
+          }
+      };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    .page { margin-bottom: 3.2rem; }
+    .page-number {
+      font-size: 0.8rem;
+      color: var(--accent-bright);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.3rem;
+      font-family: 'Source Sans 3', sans-serif;
+    }
+    .part-header {
+      margin: 3.5rem 0 1.5rem;
+      padding: 1.1rem 0 0.6rem;
+      border-top: 3px solid var(--accent);
+      border-bottom: 1px solid var(--border);
+    }
+    .part-header .part-kicker {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+    }
+    .part-header h2 { border: none; margin: 0.2rem 0 0; }
+    table.note-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.2rem 0 1.4rem;
+      font-size: 0.93em;
+    }
+    table.note-table th, table.note-table td {
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.6rem;
+      text-align: center;
+      vertical-align: middle;
+    }
+    table.note-table th {
+      color: var(--accent-bright);
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 600;
+      font-size: 0.84em;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    table.note-table td.rowhead {
+      text-align: left;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .marginal {
+      font-size: 0.9em;
+      color: var(--text-light);
+      border-left: 2px solid var(--border);
+      padding-left: 0.8rem;
+      margin: 1rem 0;
+    }
+    .figure img { max-width: 100%; height: auto; }
+    .lead-in { font-size: 0.86em; letter-spacing: 0.08em; text-transform: uppercase;
+               font-family: 'Source Sans 3', sans-serif; color: var(--text-light);
+               margin-bottom: 0.4rem; }
+    @media (max-width: 720px) {
+      table.note-table { font-size: 0.8em; display: block; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<button id="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+
+<aside id="sidebar">
+  <div class="book-title">Machine Learning<span>Angli Liu</span></div>
+  <nav>
+    <ul>
+      <li><a href="index.html" class="active">Lecture Notes</a></li>
+      <li class="part-label">Part I &mdash; Learning</li>
+      <li><a href="#p1-1">1. Linear regression, regularisation</a></li>
+      <li><a href="#p1-2">2. Logistic regression, AdaBoost weights</a></li>
+      <li><a href="#p1-3">3. AdaBoost and its error bound</a></li>
+      <li><a href="#p1-4">4. Decision trees, nearest neighbours</a></li>
+      <li><a href="#p1-5">5. Online learning, the perceptron</a></li>
+      <li><a href="#p1-6">6. The mistake bound</a></li>
+      <li><a href="#p1-7">7. Kernels, SVM, neural networks</a></li>
+      <li><a href="#p1-8">8. EM and PCA</a></li>
+      <li><a href="#p1-9">9. PCA recipe, Bayesian networks</a></li>
+      <li><a href="#p1-10">10. Learning network structure</a></li>
+      <li><a href="#p1-11">11. PAC and Chernoff bounds</a></li>
+      <li><a href="#p1-12">12. MDPs and reinforcement learning</a></li>
+      <li class="part-label">Part II &mdash; Clustering</li>
+      <li><a href="#p2-1">1. Families of clustering, k-means</a></li>
+      <li><a href="#p2-2">2. Limits of k-means, naive Bayes</a></li>
+      <li><a href="#p2-3">3. Jensen's inequality, the EM bound</a></li>
+      <li><a href="#p2-4">4. EM converges; mixture of Gaussians</a></li>
+      <li><a href="#p2-5">5. Hierarchical clustering</a></li>
+    </ul>
+  </nav>
+</aside>
+
+<main id="content">
+  <div class="chapter-header">
+    <h1>Machine Learning</h1>
+    <h2 class="chapter-title">Complete Lecture Notes</h2>
+  </div>
+
+  <p class="marginal">Transcribed from the handwritten notebook of seventeen pages:
+  twelve pages on supervised learning, ensembles, graphical models and learning
+  theory, and five further pages on clustering. Marginal remarks and crossings-out in
+  the original are reproduced where they carry information; where the manuscript
+  slips, the correct statement is given and the slip is noted in brackets.</p>
+
+  <div class="part-header" id="part-1">
+    <div class="part-kicker">Part I</div>
+    <h2>Learning</h2>
+  </div>
+
+  <!-- ===================================================== PART I PAGE 1 -->
+  <div class="page" id="p1-1">
+    <div class="page-number">Part I &middot; Page 1</div>
+
+    <h3>Linear regression</h3>
+
+    <p>With $\theta=\{w,\sigma\}$, the model puts a Gaussian of fixed width about the
+    fitted value, so the likelihood of the whole sample factorises:</p>
+
+    $$P(\vec{y}\mid X,\theta)=\prod_{j}\frac{1}{\sigma\sqrt{2\pi}}
+      \exp\left\{-\frac{1}{2\sigma^{2}}\Big[\,y_j-\sum_i w_i h_i(x_j)\Big]^{2}\right\}$$
+
+    <p>Maximum likelihood,</p>
+
+    $$\frac{\partial \ln P(\vec{y}\mid X,\theta)}{\partial \theta}=0,$$
+
+    <p>has a <strong>closed form</strong> for both $w$ and $\sigma$.</p>
+
+    <div class="figure">
+      <img src="images/linreg_mle.png" alt="Scatter about a fitted line with a Gaussian noise density drawn vertically at one abscissa">
+      <div class="caption">Each $y_j$ is Gaussian about $\hat y=\sum_i w_i h_i(x_j)$ with
+      the same width $\sigma$; least squares is the maximum-likelihood fit.</div>
+    </div>
+
+    <h3>Study on $\theta$</h3>
+
+    <p>As the dimension of $\theta$ grows, the <em>training</em> error falls but the
+    <em>true</em> error eventually rises.</p>
+
+    <div class="figure">
+      <img src="images/bias_variance.png" alt="Training and true error against model dimension, and the bias-variance split">
+      <div class="caption">Left: $\text{error}_{\text{train}}$ decreases monotonically,
+      $\text{error}_{\text{true}}=\text{error}_{\text{test}}$ is U-shaped. Right: the two
+      terms behind it &mdash; variance grows, bias shrinks.</div>
+    </div>
+
+    $$\text{error}_{\text{true}}=\text{bias}+\text{variance}$$
+
+    <div class="figure">
+      <img src="images/learning_curve.png" alt="True error falling and training error rising with sample size, both tending to the bias">
+      <div class="caption">Against the number of data points instead: the two curves
+      close on one another, and what is left between them is the bias.</div>
+    </div>
+
+    <h3>Regularisation</h3>
+
+    <ul>
+      <li>$L_1$ $\Rightarrow$ sparse, less variance</li>
+      <li>$L_2$ $\Rightarrow$ same variance, more bias</li>
+    </ul>
+
+    <p>Cross-validation for $\lambda$: using validation data, or using training data with
+    LOOCV, or $k$-fold.</p>
+
+    <table class="note-table">
+      <thead>
+        <tr>
+          <th rowspan="2"></th>
+          <th colspan="2">ridge</th>
+          <th colspan="2">LASSO</th>
+        </tr>
+        <tr>
+          <th>large $\lambda$</th><th>small $\lambda$</th>
+          <th>large $\lambda$</th><th>small $\lambda$</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="rowhead">$e_{\text{train}}$</td>
+            <td>&uarr;</td><td>&darr;</td><td>&uarr;</td><td>&darr;</td></tr>
+        <tr><td class="rowhead">$e_{\text{test}}$</td>
+            <td>&uarr;</td><td>&uarr;</td><td>&uarr;</td><td>&uarr;</td></tr>
+        <tr><td class="rowhead">value of $\hat w$</td>
+            <td>&darr;</td><td>&uarr;</td><td>&darr;</td><td>&uarr;</td></tr>
+        <tr><td class="rowhead"># of nonzeros in $\hat w$</td>
+            <td colspan="2">stay put</td><td>&darr;</td><td>&uarr;</td></tr>
+      </tbody>
+    </table>
+
+    <p class="marginal">The $e_{\text{test}}$ row reads as the U-shape above: push
+    $\lambda$ to either extreme and the test error rises, so only an intermediate
+    $\lambda$ &mdash; the one cross-validation is looking for &mdash; is any good. The
+    last row is the difference between the two penalties: ridge shrinks every
+    coefficient but zeroes none, so its support stays put; LASSO kills coefficients
+    outright, and the larger $\lambda$ is the fewer survive.</p>
+
+    <p><strong>Consistency:</strong> $\lim_{\#\text{data}\to\infty}(\text{bias})=0$, but
+    the variance can still be high.</p>
+  </div>
+
+  <!-- ===================================================== PART I PAGE 2 -->
+  <div class="page" id="p1-2">
+    <div class="page-number">Part I &middot; Page 2</div>
+
+    <h3>Logistic regression $\Rightarrow$ classification</h3>
+
+    <p>Here $\theta=w$, and</p>
+
+    $$P(Y=0\mid \vec x,\theta)=\frac{1}{1+\exp(\vec x\cdot \vec w+w_0)},\qquad
+      P(Y=1\mid \vec x,\theta)=\frac{\exp(\vec x\cdot \vec w+w_0)}
+                                    {1+\exp(\vec x\cdot \vec w+w_0)}$$
+
+    $$\ln P(\vec Y\mid \vec x,\theta)=\ln\prod_j P(y^j\mid x^j,\theta)
+      =\sum_j\Big\{y^j\big(w_0+ x^j\!\cdot\! w\big)
+        -\ln\big[1+\exp\big(w_0+ x^j\!\cdot\! w\big)\big]\Big\}$$
+
+    <p>Maximum likelihood $\partial\ln P(\vec Y\mid\vec x,\theta)/\partial\theta=0$ has
+    <strong>no closed form</strong> $\Rightarrow$ gradient descent. The log-likelihood
+    is <del>convex</del> <strong>concave</strong>, so the ascent reaches the global
+    optimum.</p>
+
+    <p>$L_2$ regularisation. Online $\Rightarrow$ stochastic gradient descent.</p>
+
+    <h3>AdaBoost: the weights</h3>
+
+    <p>Start from $w_0^j=1/N$, and keep $\sum_j w_t^j=1$ throughout. Writing
+    $g_t^j=\exp\!\big(-\alpha_t y^j h_t(x^j)\big)$,</p>
+
+    $$w_{t+1}^{j}=\frac{w_t^{j}\exp\!\big(-\alpha_t y^j h_t(x^j)\big)}
+      {\sum_{j=1}^{N} w_t^{j}\exp\!\big(-\alpha_t y^j h_t(x^j)\big)}
+      =\frac{w_t^{j}g_t^{j}}{\sum_{i=1}^{N} w_t^{i}g_t^{i}}
+      =\frac{w_t^{j}g_t^{j}}{Z_t}$$
+
+    $$\alpha_t=\tfrac12\ln\frac{1-\varepsilon_t}{\varepsilon_t},\qquad
+      \varepsilon_t=\sum_{j=1}^{N} w_t^{j}\,\Ind\big[h_t(x^j)\ne y^j\big]$$
+
+    <p>The recursion telescopes, so both the weights and the normaliser have a
+    <strong>closed form</strong> in terms of the $g$'s alone:</p>
+
+    $$w_j^{(t)}=\frac{\prod_{t=1}^{T-1} g_j^{(t)}}
+                     {\sum_{i=1}^{N}\prod_{t=1}^{T-1} g_i^{(t)}},\qquad
+      Z^{(t)}=\frac{\sum_{i=1}^{N}\prod_{t=1}^{T} g_i^{(t)}}
+                   {\sum_{i=1}^{N}\prod_{t=1}^{T-1} g_i^{(t)}}$$
+
+    <p class="marginal">$\hat y^{\,j}=H(x^j)$ is the ensemble's own prediction, and the
+    exponential weight $g^j_t$ is large exactly where the current committee is wrong.</p>
+  </div>
+
+  <!-- ===================================================== PART I PAGE 3 -->
+  <div class="page" id="p1-3">
+    <div class="page-number">Part I &middot; Page 3</div>
+
+    <h3>AdaBoost</h3>
+
+    <div class="box theorem">
+      <div class="box-title">Algorithm</div>
+      <ol>
+        <li>train $h_t$ over $D_t\cdot X$;</li>
+        <li>$\hat Y=h(X)$;</li>
+        <li>reweight,
+          $$D_{t+1}(j)=\frac{D_t(j)\exp\!\big(-\alpha_t y^j h_t(x^j)\big)}
+            {\sum_{j=1}^{N} D_t(j)\exp\!\big(-\alpha_t y^j h_t(x^j)\big)},
+            \qquad \sum_j D(j)=1;$$</li>
+        <li>go to 1.</li>
+      </ol>
+      $$\alpha_t=\tfrac12\ln\!\left(\frac{1-\varepsilon_t}{\varepsilon_t}\right),
+        \qquad
+        \varepsilon_t=\sum_{j=1}^{N} D_t(j)\,\Ind\big(h_t(x^j)\ne y^j\big)$$
+    </div>
+
+    <p>The committee votes:</p>
+
+    $$H(x)=\sign\left(\sum_{t=1}^{T}\alpha_t h_t(x)\right)$$
+
+    <p>$\Rightarrow$ <strong>ensemble</strong>, <strong>vote</strong> &mdash; the family
+    that includes bagging, boosting and random forests.</p>
+
+    <p><strong>Remark.</strong> $D_0(j)=1/N$ for $j=1,\dots,N$, and with
+    $g_j^{(t)}=\exp(-\alpha_t y^j h_t(x^j))$ the same telescoping as on the previous page
+    gives</p>
+
+    $$D_j^{(t)}=\frac{\prod_{t=1}^{T-1}g_j^{(t)}}
+                     {\sum_{j=1}^{N}\prod_{t=1}^{T-1}g_j^{(t)}},\qquad
+      Z^{(t)}=\frac{\sum_{j=1}^{N}\prod_{t=1}^{T}g_j^{(t)}}
+                   {\sum_{j=1}^{N}\prod_{t=1}^{T-1}g_j^{(t)}}$$
+
+    <p>&mdash; by mathematical induction.</p>
+
+    <h3>The training-error bound</h3>
+
+    <p>The exponential loss sits above the $0$&ndash;$1$ loss everywhere
+    <span class="marginal" style="display:inline;border:none;padding:0">(not MLE &mdash;
+    though it could be read as one)</span>, and the product of the normalisers is exactly
+    what the reweighting accumulates:</p>
+
+    $$\frac1N\sum_{j=1}^{N}\Ind\big[H(x^j)\ne y^j\big]
+      \;\le\;\frac1N\sum_{j=1}^{N}\exp\!\left(-y^j\sum_t \alpha_t h_t(x^j)\right)
+      \;=\;\prod_t Z^{(t)}
+      \;\le\;\prod_t 2\sqrt{\varepsilon_t(1-\varepsilon_t)}
+      \;\le\;\exp\!\left(-2\sum_t\gamma_t^{2}\right)$$
+
+    <p>where $\varepsilon_t=\tfrac12-\gamma_t$. So as long as every weak learner is
+    better than chance by some fixed $\gamma$, the training error falls exponentially in
+    the number of rounds.</p>
+  </div>
+
+  <!-- ===================================================== PART I PAGE 4 -->
+  <div class="page" id="p1-4">
+    <div class="page-number">Part I &middot; Page 4</div>
+
+    <p>There are statistical ways to explain boosting using KL divergence.</p>
+
+    <h3>Decision trees</h3>
+
+    <p>A feature is selected by the information it gains &mdash; entropy before branching
+    minus entropy after branching:</p>
+
+    $$IG(X)=H(Y)-H(Y\mid X)$$
+
+    $$H(Y)=\sum_i -P(y_i)\log P(y_i),\qquad
+      H(Y\mid X)=\sum_i \frac{|S(x_i)|}{|S|}\sum_j -P(y_j\mid x_i)\log P(y_j\mid x_i)$$
+
+    <p>Overfitting $\Downarrow$ variance (no bias) $\Downarrow$ pruning. (Not MLE.)</p>
+
+    <h3>Non-parametric models, instance-based learning</h3>
+
+    <p>Nearest neighbours $\Rightarrow$ the curse of dimensionality; all the data must be
+    stored and retrieved.</p>
+
+    <p><strong>1-NN</strong> &mdash; distance metrics:</p>
+
+    $$D(x,x^{*})=\sqrt{(x-x^{*})^{\mathsf T}\,\Sigma\,(x-x^{*})},\qquad
+      \Sigma=\begin{bmatrix}\sigma_1^{2} & & 0\\ &\ddots& \\ 0 & &\sigma_N^{2}\end{bmatrix}$$
+
+    <p><strong>$k$-NN</strong> &mdash; classification by majority vote.</p>
+
+    <p><strong>Weighted $k$-NN</strong>:</p>
+
+    $$\hat y=\frac{\sum_{i=1}^{k}\pi_i y_i}{\sum_i \pi_i},\qquad
+      \pi(x^{i},x^{*})=\exp\left\{-\frac{D(x^{i},x^{*})^{2}}{\rho^{2}}\right\}$$
+
+    <p>with the kernel width $\rho$ itself found by gradient descent.</p>
+
+    <p><strong>Locally weighted regression</strong>:</p>
+
+    $$W=\big((\Pi X)^{\mathsf T}\Pi X\big)^{-1}(\Pi X)^{\mathsf T}\Pi Y$$
+
+    <p class="marginal">That is ordinary least squares run on the reweighted design
+    $\Pi X$, $\Pi Y$, with $\Pi$ the diagonal matrix of kernel weights $\pi_i$ about the
+    query point.</p>
+  </div>
+
+  <!-- ===================================================== PART I PAGE 5 -->
+  <div class="page" id="p1-5">
+    <div class="page-number">Part I &middot; Page 5</div>
+
+    <h3>Online learning $\Rightarrow$ the perceptron</h3>
+
+    <p>(Not MLE.) Classification, one example at a time, reporting the averaged weights
+    at the end. The prediction is $\hat y=\sign(w\cdot x)$, and</p>
+
+    <div class="box">
+      <p>if $\hat y=y$: &nbsp; $w^{t+1}=w^{t}$;</p>
+      <p>otherwise: &nbsp; $w^{t+1}=w^{t}+\Delta$, &nbsp; with
+      $\;\Delta=y^{i}x^{i}=\dfrac{\partial \ell(w)}{\partial w}$ in the perceptron.</p>
+    </div>
+
+    <h3>The linearly separable case</h3>
+
+    <p>Given $\{(x^1,y^1),\dots,(x^T,y^T)\}$ with $y=+1$ or $-1$,</p>
+
+    $$\left.\begin{aligned}
+      y^{t}=+1 &\;\Rightarrow\; w^{*}\!\cdot x^{t}\ge \gamma\\
+      y^{t}=-1 &\;\Rightarrow\; w^{*}\!\cdot x^{t}\le -\gamma
+      \end{aligned}\right\}
+      \;\Longrightarrow\;\forall t:\; y^{t}\big(w^{*}\!\cdot x^{t}\big)\ge\gamma$$
+
+    <div class="figure">
+      <img src="images/margin.png" alt="A linearly separable sample and the margin gamma about the separating hyperplane">
+      <div class="caption">Every example sits at least $\gamma$ away from the separating
+      hyperplane $w^{*}\!\cdot x=0$, and no example is farther than $R$ from the origin.</div>
+    </div>
+
+    <h3>Hinge loss</h3>
+
+    $$\ell=\begin{cases}0 & \text{if } y(w\cdot x)\gt 0\\[2pt]
+                        -y(w\cdot x) & \text{if } y(w\cdot x)\le 0\end{cases}
+      \qquad
+      \frac{\partial \ell}{\partial w}=\Ind\big(y(w\cdot x)\le 0\big)\,(-y\,x)$$
+
+    <p>Batch hinge minimisation:</p>
+
+    $$\Delta=\eta\,\frac1N\sum_{i=1}^{N}
+      \Big\{\Ind\big[y^{(i)}\big(w^{(t)}\!\cdot x^{(i)}\big)\le 0\big]\;y^{(i)}x^{(i)}\Big\}$$
+
+    <p>so that <strong>the perceptron is hinge-loss minimisation by SGD with
+    $\eta=1$.</strong></p>
+
+    <div class="figure">
+      <img src="images/losses.png" alt="Perceptron loss and hinge loss plotted against the signed margin">
+      <div class="caption">The perceptron loss bends at $y\,w\!\cdot\!x=0$; the hinge
+      loss of the support vector machine (page 7) bends at $1$, so it keeps pushing even
+      on correctly classified points that sit inside the margin.</div>
+    </div>
+  </div>
+
+  <!-- ===================================================== PART I PAGE 6 -->
+  <div class="page" id="p1-6">
+    <div class="page-number">Part I &middot; Page 6</div>
+
+    <h3>The mistake bound</h3>
+
+    <p>A mistake is made exactly when $y\,w\cdot x\le 0$. Take $\|w^{*}\|\triangleq 1$,
+    $\|x^{t}\|\le R$, and let $m$ be the number of mistakes made up to time $t$
+    ($m\le t+1$). On a mistake,</p>
+
+    $$w^{(t+1)}=w^{(t)}+y^{(t)}x^{(t)}$$
+
+    <p><strong>Taking the dot product with $w^{*}$.</strong></p>
+
+    $$w^{*}\!\cdot w^{(t+1)}=w^{*}\!\cdot w^{(t)}+y^{(t)}\big(w^{*}\!\cdot x^{(t)}\big)
+      \;\ge\; w^{*}\!\cdot w^{(t)}+\gamma$$
+
+    $$\therefore\; w^{*}\!\cdot w^{t+1}-w^{*}\!\cdot w^{0}\ge m\gamma
+      \quad\text{(after $m$ mistakes)}
+      \qquad\therefore\; w^{*}\!\cdot w^{t+1}\ge m\gamma$$
+
+    <p><strong>Taking the square.</strong></p>
+
+    $$\big\|w^{(t+1)}\big\|^{2}=\big\|w^{(t)}\big\|^{2}
+      +2y^{(t)}\big(w^{(t)}\!\cdot x^{(t)}\big)+\big\|x^{(t)}\big\|^{2}$$
+
+    <p>Since the step was a mistake, $2y^{(t)}\big(w^{(t)}\!\cdot x^{(t)}\big)\le 0$, and
+    $\big\|x^{(t)}\big\|^{2}\le R^{2}$, so</p>
+
+    $$\big\|w^{t+1}\big\|^{2}-\big\|w^{t}\big\|^{2}\le R^{2}
+      \qquad\therefore\;
+      \big\|w^{t+1}\big\|^{2}-\underbrace{\big\|w^{0}\big\|^{2}}_{=\,0}\le mR^{2}$$
+
+    <p class="marginal">The manuscript writes $\|w^{(t)}\|^{2}$ for the third term of the
+    expansion where $\|x^{(t)}\|^{2}$ belongs, and
+    $2y^{(t)}(x^{(t)}\!\cdot x^{(t)})\le 0$ where
+    $2y^{(t)}(w^{(t)}\!\cdot x^{(t)})\le 0$ belongs; the bound $\|\cdot\|^2\le R^2$ is
+    likewise a bound on $x^{(t)}$, not on $w^{(t)}$. The rest of the page needs the
+    corrected forms, which are the ones given above.</p>
+
+    <p><strong>Putting things together.</strong></p>
+
+    $$m\gamma\;\le\;w^{*}\!\cdot w^{t+1}\;\le\;\|w^{*}\|\,\big\|w^{t+1}\big\|
+      \;\le\;\sqrt{m}\,R
+      \qquad\therefore\quad \boxed{\,m\le\left(\frac{R}{\gamma}\right)^{2}\,}$$
+
+    <p>The bound depends on the geometry of the data alone &mdash; on the radius and the
+    margin &mdash; and not at all on how many examples arrive or on the dimension they
+    live in.</p>
+  </div>
+
+  <!-- ===================================================== PART I PAGE 7 -->
+  <div class="page" id="p1-7">
+    <div class="page-number">Part I &middot; Page 7</div>
+
+    <h3>(2) Not linearly separable &mdash; kernels</h3>
+
+    <p>Let $M^{(t)}$ be the time steps up to $t$ at which mistakes were made. The weight
+    vector is then nothing but a sum of the examples that caused them,</p>
+
+    $$w^{(t)}=\sum_{j\in M^{(t)}} y^{j}x^{j}
+      \;=\;\sum \frac{\partial\,\text{loss}}{\partial w},$$
+
+    <p>so the prediction only ever touches the data through inner products:</p>
+
+    $$\hat y=\sign\big(w^{t}\!\cdot x\big)
+      =\sign\Big(x\cdot\!\!\sum_{j\in M^{t}}\!\! y^{j}x^{j}\Big)
+      =\sign\Big(\sum_{j\in M^{t}} y^{j}\,x\cdot x^{j}\Big)$$
+
+    $$\therefore\quad
+      \hat y=\sign\Big(\sum_{j\in M^{t}} y^{j}\,\varphi(x)\cdot\varphi(x^{j})\Big)
+      \quad\text{when using high-dimensional features.}$$
+
+    <table class="note-table">
+      <thead><tr><th>kernel</th><th>$\varphi(u)\cdot\varphi(v)$</th></tr></thead>
+      <tbody>
+        <tr><td class="rowhead">polynomials of degree exactly $d$</td>
+            <td>$(\vec u\cdot\vec v)^{d}$</td></tr>
+        <tr><td class="rowhead">polynomials of degree up to $d$</td>
+            <td>$(\vec u\cdot\vec v+1)^{d}$</td></tr>
+        <tr><td class="rowhead">Gaussian kernel</td>
+            <td>$\exp\!\left(-\dfrac{\|\vec u-\vec v\|^{2}}{2\sigma^{2}}\right)$</td></tr>
+        <tr><td class="rowhead">sigmoid</td>
+            <td>$\tanh(\eta\,\vec u\cdot\vec v+\theta)$</td></tr>
+      </tbody>
+    </table>
+
+    <h3>(3) Plus regularisation $\Rightarrow$ SVM</h3>
+
+    <p>By convention the two supporting hyperplanes are fixed at $\pm1$:</p>
+
+    $$\left.\begin{aligned} w\cdot x^{+}&=1\\ w\cdot x^{-}&=-1\\
+      x^{+}&=x^{-}+2\gamma\,\frac{w}{\|w\|}\end{aligned}\right\}
+      \;\Longrightarrow\;\gamma=\frac{1}{\|w\|}
+      \;\Longrightarrow\;\text{maximising the margin }\gamma
+      \;\Longleftrightarrow\;\text{minimising }\|w\|$$
+
+    <div class="figure">
+      <img src="images/svm_margin.png" alt="The two supporting hyperplanes of a support vector machine and the margin one over the norm of w">
+      <div class="caption">Fixing $w\cdot x=\pm1$ turns the width of the margin into
+      $1/\|w\|$, so the geometric problem becomes the algebraic one of shrinking $w$.</div>
+    </div>
+
+    <p>The margin violation is measured by the hinge,</p>
+
+    $$\text{loss}=\begin{cases}0 & \text{if } y\,w\cdot x\ge 1\\[2pt]
+                               1-y\,w\cdot x & \text{if } y\,w\cdot x\lt 1\end{cases}$$
+
+    <p>and traded off against $\|w\|$:</p>
+
+    $$\text{loss}=\|w\|^{2}+C\sum_{j=1}^{N}\big(1-y^{j}\,w\cdot x^{j}\big)_{+}$$
+
+    <p>SGD for the SVM:</p>
+
+    $$\frac{\partial\,\text{loss}}{\partial w}
+      =2w^{t}+C\,\Ind\big(y\,w^{t}x\le 1\big)(-y\,x)$$
+
+    <h3>(4) Neural network</h3>
+
+    <p>SGD again: <strong>forward propagation</strong> for predicting,
+    <strong>backward propagation</strong> for learning.</p>
+  </div>
+
+  <!-- ===================================================== PART I PAGE 8 -->
+  <div class="page" id="p1-8">
+    <div class="page-number">Part I &middot; Page 8</div>
+
+    <h3>Clustering</h3>
+
+    <ol>
+      <li><strong>Hard: $k$-means</strong> $\Rightarrow$ coordinate descent
+        $\Rightarrow$ MLE. Two half-steps: <em>classify</em>, then <em>recenter</em>.</li>
+      <li><strong>Soft: EM</strong> (density estimation) $\Rightarrow$ MLE, coordinate
+        descent, local optima.</li>
+    </ol>
+
+    <p>Write $\theta=\argmax_\theta\big[\text{log-likelihood}\big]$ and expand by
+    introducing the hidden $z$ and the current estimate $\hat\theta$:</p>
+
+    $$\begin{aligned}
+    \ell(\theta)&=\log\prod_{j=1}^{m}P(x_j\mid\theta)
+      =\sum_{j=1}^{m}\log\sum_{z}P(x_j,z\mid\theta)\\[4pt]
+    &=\sum_{j=1}^{m}\log\sum_{z}
+       P(z\mid x_j,\hat\theta)\,\frac{P(x_j,z\mid\theta)}{P(z\mid x_j,\hat\theta)}\\[4pt]
+    &\ge\sum_{j=1}^{m}\sum_{z=1}^{k}
+       P(z\mid x_j,\hat\theta)\,\log\frac{P(x_j,z\mid\theta)}{P(z\mid x_j,\hat\theta)}
+       \qquad\Longrightarrow\;\text{KL divergence}
+    \end{aligned}$$
+
+    <p>The inequality is Jensen's, applied to the concave $\log$ (Part II, page 3), and
+    what it leaves behind is a KL divergence between the posterior over $z$ and the model.
+    The two half-steps read off the two arguments:</p>
+
+    <div class="box theorem">
+      <div class="box-title">EM</div>
+      <p><strong>M step:</strong> fix $P(z\mid x_j,\hat\theta)$, maximise over
+      $\theta$.</p>
+      <p><strong>E step:</strong> compute $P(z\mid x_j,\theta)$ using $\theta$, by
+      Bayes' rule.</p>
+    </div>
+
+    <h3>(3) PCA, using SVD to scale up</h3>
+
+    <p>Keep the first $k$ of $d$ orthonormal directions and the reconstruction error is
+    whatever the discarded coordinates carried:</p>
+
+    $$\begin{aligned}
+    \text{error}&=\sum_{i=1}^{N}\big(x^{i}-\hat x^{i}\big)^{2}
+      =\sum_{i=1}^{N}\left[\Big(\bar x+\sum_{j=1}^{d}z_j^{i}u_j\Big)
+                          -\Big(\bar x+\sum_{j=1}^{k}z_j^{i}u_j\Big)\right]^{2}\\[4pt]
+    &=\sum_{i=1}^{N}\left[\sum_{j=k+1}^{d}z_j^{i}u_j\right]^{2}
+      =\sum_{i=1}^{N}\sum_{j=k+1}^{d}\big(z_j^{i}\big)^{2}
+      \qquad\big(\|u_i\|=1,\; u_i\cdot u_j=0\ \text{if}\ i\ne j\big)\\[4pt]
+    &=\sum_{i=1}^{N}\sum_{j=k+1}^{d}\big[u_j\cdot(x^{i}-\bar x)\big]^{2}
+      =\sum_{j=k+1}^{d}u_j^{\mathsf T}
+        \left[\sum_{i=1}^{N}(x^{i}-\bar x)(x^{i}-\bar x)^{\mathsf T}\right]u_j\\[4pt]
+    &=N\sum_{j=k+1}^{d}u_j^{\mathsf T}
+      \begin{bmatrix}\sigma_1^{2}&\sigma_{12}&\cdots\\
+                     \sigma_{21}&\sigma_2^{2}&\\
+                     \vdots& &\ddots\end{bmatrix}u_j
+      \;=\;N\sum_{j=k+1}^{d}u_j^{\mathsf T}\Sigma\,u_j
+    \end{aligned}$$
+
+    $$\text{where}\quad
+      \sigma_{rs}=\frac1N\sum_{i=1}^{N}\big(x_r^{i}-\bar x_r\big)\big(x_s^{i}-\bar x_s\big)$$
+  </div>
+
+  <!-- ===================================================== PART I PAGE 9 -->
+  <div class="page" id="p1-9">
+    <div class="page-number">Part I &middot; Page 9</div>
+
+    <p>Minimising the reconstruction error therefore equals picking the orthonormal basis
+    with the <em>smallest</em> eigenvalues to throw away.</p>
+
+    <div class="box theorem">
+      <div class="box-title">PCA</div>
+      <ol>
+        <li>recenter: $x_c\leftarrow x-\bar x$;</li>
+        <li>covariance: $\Sigma\leftarrow\frac1N x_c^{\mathsf T}x_c$;</li>
+        <li>eigenvectors and eigenvalues of $\Sigma$;</li>
+        <li>principal components: the $k$ eigenvectors with the highest eigenvalues.</li>
+      </ol>
+    </div>
+
+    $$\text{SVD:}\qquad X=W\,S\,V^{\mathsf T}$$
+
+    <p>with $W$ the weights (the coordinates), $S$ carrying the $\lambda$'s, and $V$ the
+    eigenvectors.</p>
+
+    <h3>(4) Bayesian networks &nbsp;<span style="font-size:0.8em">(MLE!)</span></h3>
+
+    <p>A conditional probability table (CPT) for a node is a row for every joint setting
+    of its parents. For example:</p>
+
+    <table class="note-table">
+      <thead><tr><th>$X_1$</th><th>$X_2$</th><th>$\cdots$</th><th>$Y$</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>0</td><td>$\cdots$</td><td>1</td></tr>
+        <tr><td>0</td><td>1</td><td>$\cdots$</td><td>2</td></tr>
+        <tr><td>1</td><td>0</td><td>$\cdots$</td><td>0</td></tr>
+        <tr><td>1</td><td>1</td><td>$\cdots$</td><td>4</td></tr>
+      </tbody>
+    </table>
+
+    <p>With $m$ classes and $k$ binary features, the size of a full CPT is $2^{k}$ rows,
+    and the network needs</p>
+
+    $$\sum m\big(2^{k}-1\big)\ \text{parameters}\qquad\text{(every node counts).}$$
+
+    <p>Naive Bayes cuts every edge between features, so each feature has a single
+    parent:</p>
+
+    $$\sum_{k} m\big(2^{1}-1\big)=km\ \text{parameters},\qquad
+      y=\argmax_y P(y)\prod_{i=1}^{k}P(x_i\mid y)$$
+
+    <p class="marginal">Maximising the joint likelihood here <em>is</em> maximising the
+    data likelihood &mdash; the counts are the MLE, table by table.</p>
+
+    <div class="figure">
+      <img src="images/bayesnets.png" alt="Edgeless, naive Bayes and fully connected graphs over one label and four features">
+      <div class="caption">The whole spectrum: an edgeless graph has the fewest
+      parameters $\Rightarrow$ high bias; a fully connected graph has the most
+      $\Rightarrow$ high variance; naive Bayes sits between them at $km$.</div>
+    </div>
+  </div>
+
+  <!-- ===================================================== PART I PAGE 10 -->
+  <div class="page" id="p1-10">
+    <div class="page-number">Part I &middot; Page 10</div>
+
+    <h3>Learning the structure of a Bayesian network $\Rightarrow$ MLE</h3>
+
+    <p>What is to be learnt is the structure <em>and</em> the parameters
+    $P(X\mid \text{Parents}(X))$. The weight on a candidate edge is the empirical mutual
+    information,</p>
+
+    $$I(X_i,X_j)=\sum_{x_i,x_j}\hat P(x_i,x_j)\,
+      \log\frac{\hat P(x_i,x_j)}{\hat P(x_i)\,\hat P(x_j)},
+      \qquad \hat P(x_i,x_j)=\frac{\text{Count}(x_i,x_j)}{m}$$
+
+    <div class="box theorem">
+      <div class="box-title">Chow&ndash;Liu</div>
+      <ol>
+        <li>compute the weight $I(X_i,X_j)$ of each possible edge $(X_i,X_j)$;</li>
+        <li>find a maximum weight spanning tree (MST) &mdash; greatest total weight,
+          $\max\sum_{(x_i,x_j)\in E} I(X_i,X_j)$, by the greedy algorithms of Kruskal or
+          Prim;</li>
+        <li>give directions to the edges in the MST: pick any node as root and do a
+          breadth-first search.</li>
+      </ol>
+    </div>
+
+    <p>It is NP-hard to learn structures with more than one parent per node. In practice:
+    start from the Chow&ndash;Liu tree, then local search &mdash; add, delete or invert an
+    edge &mdash; scoring as you go.</p>
+  </div>
+
+  <!-- ===================================================== PART I PAGE 11 -->
+  <div class="page" id="p1-11">
+    <div class="page-number">Part I &middot; Page 11</div>
+
+    <h3>(1) The PAC bound</h3>
+
+    $$P\big(\text{error}_{\text{true}}(h)\gt\varepsilon\big)\le |H|\,e^{-N\varepsilon}\le\delta$$
+
+    <ul>
+      <li>$H$: hypothesis space;</li>
+      <li>$N$: i.i.d. samples;</li>
+      <li>$h$: any learned hypothesis <u>that is consistent on the training data</u>;</li>
+      <li>$\varepsilon$: $0\lt\varepsilon\lt 1$.</li>
+    </ul>
+
+    <p>By the union bound over the $k$ hypotheses that survive the training data,</p>
+
+    $$P\big(\exists h:\ \text{error}_{\text{train}}(h)=0\ \text{ and }\
+      \text{error}_{\text{true}}(h)\ge\varepsilon\big)
+      \le k(1-\varepsilon)^{N}\le |H|(1-\varepsilon)^{N}\le |H|\,e^{-N\varepsilon}$$
+
+    <p>with $|H|$ the total number of hypotheses. Solving for the sample size and for the
+    accuracy,</p>
+
+    $$N\ \ge\ \frac{\ln|H|+\ln\frac1\delta}{\varepsilon},
+      \qquad
+      \varepsilon\ \ge\ \frac{\ln|H|+\ln\frac1\delta}{N}=O\!\left(\frac1N\right)$$
+
+    <p class="marginal">$|H|$ large $\Rightarrow$ bias low, variance large. &nbsp;
+    $|H|$ small $\Rightarrow$ bias high, variance low.</p>
+
+    <p>And $\ln|H|$ plays the part of the VC dimension. To count it, list
+    $x_1\cdots x_m\sim y$ as a table and count the possible $y$:</p>
+
+    <table class="note-table">
+      <thead><tr><th>hypothesis class</th><th>$\ln|H|$</th></tr></thead>
+      <tbody>
+        <tr><td class="rowhead">boolean formula over $m$ binary features</td>
+            <td>$\ln|H|=2^{m}\ln 2$</td></tr>
+        <tr><td class="rowhead">decision tree of depth $k$</td>
+            <td>$\ln|H|\le 2^{k}\log m$</td></tr>
+        <tr><td class="rowhead">decision tree with up to $k$ leaves</td>
+            <td>$\ln|H|\le k\ln m+2k\ln k$</td></tr>
+      </tbody>
+    </table>
+
+    <h3>(2) The Chernoff bound</h3>
+
+    $$P\!\left(\theta-\frac1N\sum_{j=1}^{N}x^{j}\gt\varepsilon\right)\le e^{-2N\varepsilon^{2}}$$
+
+    $$\theta=\text{error}_{\text{true}}(h)=\int p(x)\,\Ind\big(h(x)\ne t(x)\big)\,dx,
+      \qquad
+      \hat\theta=\text{error}_{\text{train}}(h)
+        =\frac1N\sum_{j=1}^{N}\Ind\big(h(x^{j})\ne y^{j}\big)$$
+
+    <h3>(3) The general (agnostic) case</h3>
+
+    <p>Dropping the assumption that $h$ fits the training data perfectly, for one fixed
+    $h_i$ and then for all of $H$ at once,</p>
+
+    $$P\big(\text{error}_{\text{true}}(h_i)-\text{error}_{\text{train}}(h_i)
+      \gt\varepsilon\big)\le e^{-2N\varepsilon^{2}}$$
+
+    $$\forall h:\quad P\big(\text{error}_{\text{true}}(h)-\text{error}_{\text{train}}(h)
+      \gt\varepsilon\big)\le |H|\,e^{-2N\varepsilon^{2}}$$
+
+    $$\Longrightarrow\quad N\ \ge\ \frac{\ln|H|+\ln\frac1\delta}{2\varepsilon^{2}},
+      \qquad
+      \varepsilon\ \ge\ \sqrt{\frac{\ln|H|+\ln\frac1\delta}{2N}}
+      =O\!\left(\frac{1}{\sqrt N}\right)$$
+
+    <p>So the consistent case buys $O(1/N)$; in general the rate decreases only as
+    $O(1/\sqrt N)$.</p>
+  </div>
+
+  <!-- ===================================================== PART I PAGE 12 -->
+  <div class="page" id="p1-12">
+    <div class="page-number">Part I &middot; Page 12</div>
+
+    <h3><del>Neural networks</del> MDPs</h3>
+
+    <p class="lead-in">$x$: state &nbsp;&middot;&nbsp; $V$: value &nbsp;&middot;&nbsp;
+    $R$: reward &nbsp;&middot;&nbsp; $\pi$: policy $=a$: action</p>
+
+    <p>Reinforcement learning: training by feedback.</p>
+
+    $$V_\pi(x_0)=\mathbb{E}_\pi\!\left[\sum_{t=0}^{\infty}\gamma^{t}R(x_t)\right]
+      =\mathbb{E}_\pi\!\left[R(x_0)+\gamma\sum_{t=1}^{\infty}\gamma^{t-1}R(x_t)\right]$$
+
+    $$=R(x_0)+\gamma\sum_{x_1}P\big(x_1\mid x_0,\,a=\pi(x_0)\big)\,V_\pi(x_1)$$
+
+    <p>Stop when $\|V_{t+1}-V_t\|_\infty\lt\varepsilon$ &mdash; that is the computation of
+    the value <em>of a policy</em>.</p>
+
+    <h3>Computing the optimal value $V$: the Bellman equation</h3>
+
+    $$V^{*}(x)=\max_{a}\left\{R(x,a)+\gamma\sum_{x'}P(x'\mid x,a)\,V^{*}(x')\right\}$$
+
+    <p>Value iteration on the Bellman equation solves for $V^{*}(x)$ (dynamic
+    programming), and then the policy falls out of it:</p>
+
+    $$\pi^{*}(x)=\argmax_{a}\left\{R(x,a)+\gamma\sum_{x'}P(x'\mid x,a)\,V^{*}(x')\right\}$$
+
+    <div class="box theorem">
+      <div class="box-title">Value iteration</div>
+      <ul>
+        <li>start with some guess $V^{0}$ (for all states);</li>
+        <li>iteratively,
+          $$V^{t+1}(x)\leftarrow\max_{a}\left\{R(x,a)
+            +\gamma\sum_{x'}P(x'\mid x,a)\,V^{t}(x')\right\};$$</li>
+        <li>stop when $\|V^{t+1}-V^{t}\|\lt\varepsilon$.</li>
+      </ul>
+      <p class="marginal">$R(x,a)$ and $P(x'\mid x,a)$ here are <em>given or
+      guessed</em>.</p>
+    </div>
+
+    <h3>Reinforcement learning</h3>
+
+    <p>Now the rewards $R(x,a)$ and the transition probabilities $P(x'\mid x,a)$ are
+    <strong>unknown</strong>. The goal: learn a policy that (approximately) maximises
+    $\mathbb{E}\big[\sum_{t=0}^{\infty}\gamma^{t}R(x_t)\big]$ by interacting with the
+    world at each time step $t$.</p>
+
+    <ul>
+      <li><strong>exploitation:</strong> stick with the known world;</li>
+      <li><strong>exploration:</strong> at the risk of getting no big reward.</li>
+    </ul>
+
+    <p><strong>$R_{\max}$ algorithm:</strong> initialise optimistically,</p>
+
+    $$R(x_0,a)=R_{\max},\qquad P(x_0\mid x_0,a)=1,$$
+
+    <p>and at each $T$ either exploit or explore.</p>
+  </div>
+
+  <div class="part-header" id="part-2">
+    <div class="part-kicker">Part II</div>
+    <h2>Clustering</h2>
+  </div>
+
+  <!-- ==================================================== PART II PAGE 1 -->
+  <div class="page" id="p2-1">
+    <div class="page-number">Part II &middot; Page 1</div>
+
+    <h3>Three families</h3>
+
+    <ul>
+      <li><strong>Connectivity models:</strong> hierarchical clustering builds models
+        based on distance connectivity.</li>
+      <li><strong>Centroid models:</strong> $k$-means represents each cluster by a single
+        mean vector.</li>
+      <li><strong>Distribution models:</strong> clusters are modelled using statistical
+        distributions such as <del>Gaussians</del> &mdash; E&ndash;M.</li>
+    </ul>
+
+    <p>There is no &ldquo;correct&rdquo; clustering.</p>
+
+    <h3>$k$-means: the centroid</h3>
+
+    <p>Find the $k$ cluster centres and assign the objects to the nearest cluster centre,
+    such that the squared distances from the cluster are minimised. Given points $x_i$,
+    their mean $\bar x$ and a number of clusters $K$,</p>
+
+    $$\min\ \sum_{i=1}^{K}\sum_{j=1}^{N_i}\big\|\vec x_j-\vec C_i\big\|^{2}
+      \qquad\text{(NP-hard)}$$
+
+    <p>so one settles for approximate heuristics $\Rightarrow$ a local optimum.</p>
+
+    <p><strong>Problem.</strong> Partition $n$ observations into $k$ clusters:</p>
+
+    $$\argmin_{S}\ \sum_{i=1}^{k}\ \sum_{\vec x_i\in S_i}\big\|\vec x_i-\vec C_i\big\|^{2},
+      \qquad
+      \vec C_i=\frac{1}{|S_i|}\sum_{\vec x_i\in S_i}\vec x_i$$
+
+    <p>Each $x_i$ is assigned to exactly one $S_i$.</p>
+
+    <div class="box theorem">
+      <div class="box-title">Lloyd's iteration</div>
+      <p><strong>Expectation &mdash; assignment step:</strong></p>
+      $$S_i^{(t)}=\Big\{\vec x_i:\ \big\|\vec x_i-\vec C_i^{(t)}\big\|^{2}
+        \le\big\|\vec x_i-\vec C_\ell^{(t)}\big\|^{2}\ \ \forall \ell:\ 1\le\ell\le k\Big\}$$
+      <p class="marginal" style="margin-top:0.3rem">by Euclidean distance</p>
+      <p><strong>Maximisation &mdash; update step:</strong></p>
+      $$\vec C_i^{(t+1)}=\frac{1}{\big|S_i^{(t)}\big|}\sum_{\vec x_i\in S_i^{(t)}}\vec x_i$$
+      <p><strong>Guarantee:</strong> convergence &mdash; the assignments no longer
+      change.</p>
+    </div>
+
+    <div class="figure">
+      <img src="images/kmeans_steps.png" alt="One iteration of k-means: assignment to the nearest centroid, then recomputation of the centroids">
+      <div class="caption">The two half-steps of one iteration. The dashed line is the
+      perpendicular bisector of the two centroids &mdash; the boundary that the
+      assignment step uses.</div>
+    </div>
+  </div>
+
+  <!-- ==================================================== PART II PAGE 2 -->
+  <div class="page" id="p2-2">
+    <div class="page-number">Part II &middot; Page 2</div>
+
+    <h3>The hard part</h3>
+
+    <ul>
+      <li>initialisation;</li>
+      <li>the choice of $k$.</li>
+    </ul>
+
+    <h3>Working scenarios (limitations)</h3>
+
+    <ul>
+      <li>clusters are expected to be of <u>similar size</u>;</li>
+      <li><u>spherical clusters separable</u> in a way such that the MEAN converges to
+        the cluster centre;</li>
+      <li>cannot find non-convex clusters.</li>
+    </ul>
+
+    <div class="figure">
+      <img src="images/kmeans_fail.png" alt="Clusters of unequal size, nested and overlapping, on which k-means fails">
+      <div class="caption">A failed example: $k$-means wants clusters with similar
+      numbers of points, so it splits $C_1$ and merges the small ones rather than
+      recovering what is drawn.</div>
+    </div>
+
+    <h3>Application</h3>
+
+    <ul>
+      <li><strong>Vector quantisation</strong> $\Rightarrow$ colour quantisation
+        $\Rightarrow$ a colour palette.</li>
+      <li><strong>Feature learning</strong> $\Rightarrow$ $\mathrm{dist}(\vec X,\vec C)$
+        as a feature $\Rightarrow$ named entity recognition.</li>
+    </ul>
+
+    <h3>Distribution models</h3>
+
+    <p>Clusters defined as objects belonging most likely to the same distribution. The
+    risk is overfitting $\Downarrow$ choosing the appropriate model is difficult. The gain
+    is that correlation and dependence between attributes can be captured.</p>
+
+    <h3>Naive Bayes classifier</h3>
+
+    <p>Target $f:X\to Y$, with $X=X(a_1\cdots a_n)$:</p>
+
+    $$\begin{aligned}
+      y_{\text{MAP}}&=\argmax_{y_j\in Y} P(y_j\mid a_1\cdots a_n)
+      =\argmax_{y_j\in Y}\frac{P(a_1\cdots a_n\mid y_j)P(y_j)}{P(a_1\cdots a_n)}\\[4pt]
+      &=\argmax_{y_j\in Y} P(a_1\cdots a_n\mid y_j)P(y_j)
+      =\argmax_{y_j\in Y} P(y_j)\prod_i P(a_i\mid y_j)
+    \end{aligned}$$
+
+    <p class="marginal">Naive Bayes assumption: the $a_i$ are conditionally independent
+    of one another given the class.</p>
+
+    <h3>Mixture of Gaussians (Bayes nets)</h3>
+
+    <div class="figure">
+      <img src="images/mog_bayesnet.png" alt="A two component mixture of Gaussians drawn as a Bayes net over three observations">
+      <div class="caption">Every observation $X_i$ has every mixture parameter as a
+      parent: the weights $P_1,P_2$ and the component parameters
+      $\mu_1,\sigma_1,\mu_2,\sigma_2$.</div>
+    </div>
+  </div>
+
+  <!-- ==================================================== PART II PAGE 3 -->
+  <div class="page" id="p2-3">
+    <div class="page-number">Part II &middot; Page 3</div>
+
+    <h3>Jensen's inequality</h3>
+
+    <p>$f$ convex: $f''(x)\ge 0$ for all $x\in\mathbb{R}$; for $f(\vec x)$, the Hessian
+    $H\ge 0$ is semi-definite. Then</p>
+
+    $$\boxed{\ \mathbb{E}\big[f(x)\big]\ \ge\ f\big(\mathbb{E}(x)\big)\ }$$
+
+    <p>If $f$ is strictly convex then $\mathbb{E}[f(x)]=f\big(\mathbb{E}(x)\big)$ if and only if
+    $P\big(x=\mathbb{E}(x)\big)=1$, that is, $x$ is constant.</p>
+
+    <div class="figure">
+      <img src="images/jensen.png" alt="Jensen's inequality: the chord of a convex function lies above the curve">
+      <div class="caption">For the two-point variable $X=a$ or $b$ the statement is just
+      that the chord of a convex curve lies above the curve.</div>
+    </div>
+
+    <h3>Setting up EM</h3>
+
+    <ul>
+      <li>training data: $\vec X\in\mathbb{R}^{(m)}$, $i=1,\dots,m$;</li>
+      <li>hidden / latent variables: $\vec z$ &mdash; the cluster assignment, one for each
+        $i$;</li>
+      <li>known variables: $\vec\theta$ &mdash; the distribution parameters.</li>
+    </ul>
+
+    $$\ell(\vec\theta)=\sum_{i=1}^{m}\log P\big(x^{(i)};\vec\theta\big)
+      =\sum_{i=1}^{m}\log\sum_{z}P\big(x^{(i)},\vec z;\vec\theta\big)$$
+
+    <p>Goal: finding the MLE of $\vec\theta$ (and the cluster assignment).</p>
+
+    <h3>The lower bound &nbsp;<span style="font-size:0.8em">($\vec\theta$: discrete)</span></h3>
+
+    <p class="marginal">The sums over $z^{(i)}$ below presuppose a discrete latent
+    variable; in the continuous case each $\sum_{z^{(i)}}$ becomes an integral and nothing
+    else changes.</p>
+
+    $$\hat{\vec\theta}=\argmax_{\theta}\ \ell(\vec\theta)$$
+
+    $$\begin{aligned}
+    \ell(\vec\theta)&=\sum_{i=1}^{m}\log P\big(x^{(i)};\vec\theta\big)
+      =\sum_{i=1}^{m}\log\sum_{z^{(i)}}P\big(x^{(i)},\vec z^{(i)};\vec\theta\big)\\[4pt]
+    &=\sum_{i=1}^{m}\log\sum_{z^{(i)}}Q_i\big(\vec z^{(i)}\big)\,
+      \frac{P\big(x^{(i)},\vec z^{(i)};\vec\theta\big)}{Q_i\big(\vec z^{(i)}\big)}
+    \end{aligned}$$
+
+    <p>where $Q_i(\vec z^{(i)})$ is some distribution over the $z^{(i)}$'s, so that
+    $\sum_{z^{(i)}}Q_i(\vec z^{(i)})=1$. The inner sum is then an expectation, and since
+    $f(x)=\log x$ is strictly concave &mdash; $f''(x)=-1/x^{2}\lt 0$ &mdash; Jensen turns
+    the other way:</p>
+
+    $$\begin{aligned}
+    \ell(\vec\theta)&=\sum_{i=1}^{m}f\Big[\mathbb{E}\big(\vec z^{(i)}\big)\Big]
+      \ \ge\ \sum_{i=1}^{m}\mathbb{E}\Big[f\big(\vec z^{(i)}\big)\Big]\\[4pt]
+    &=\sum_{i=1}^{m}\sum_{z^{(i)}}Q_i\big(\vec z^{(i)}\big)\,
+      \log\frac{P\big(x^{(i)},\vec z^{(i)};\vec\theta\big)}{Q_i\big(\vec z^{(i)}\big)}
+      \qquad\text{(a lower bound on }\ell(\vec\theta)\text{)}
+    \end{aligned}$$
+
+    <h3>When the bound is tight</h3>
+
+    <p>For equality to hold we need the argument of the logarithm to be constant,</p>
+
+    $$\frac{P\big(x^{(i)},\vec z^{(i)};\vec\theta\big)}{Q_i\big(\vec z^{(i)}\big)}
+      =\text{constant}
+      \qquad\therefore\quad
+      Q_i\big(\vec z^{(i)}\big)\propto P\big(x^{(i)},\vec z^{(i)};\vec\theta\big)$$
+
+    <p>and since $\sum_{z^{(i)}}Q_i(\vec z^{(i)})=1$, the constant is fixed:</p>
+
+    $$Q_i\big(\vec z^{(i)}\big)
+      =\frac{P\big(x^{(i)},\vec z^{(i)};\vec\theta\big)}
+            {\sum_{z^{(i)}}P\big(x^{(i)},\vec z^{(i)};\vec\theta\big)}
+      =\frac{P\big(x^{(i)},\vec z^{(i)};\vec\theta\big)}{P\big(x^{(i)};\vec\theta\big)}
+      =P\big(\vec z^{(i)}\mid x^{(i)};\vec\theta\big)$$
+
+    <p>The tightening distribution is the posterior &mdash; which is precisely what the
+    E step computes.</p>
+  </div>
+
+  <!-- ==================================================== PART II PAGE 4 -->
+  <div class="page" id="p2-4">
+    <div class="page-number">Part II &middot; Page 4</div>
+
+    <h3>Rewriting</h3>
+
+    $$\ell(\vec\theta)\ \ge\ \sum_{i=1}^{m}\sum_{z^{(i)}}Q_i\big(\vec z^{(i)}\big)\,
+      \log\frac{P\big(x^{(i)},\vec z^{(i)};\vec\theta\big)}{Q_i\big(\vec z^{(i)}\big)}$$
+
+    <p>Lower bound: $Q_i\big(\vec z^{(i)}\big)
+      =P\big(\vec z^{(i)}\mid x^{(i)};\vec\theta\big)$, so $\ell(\vec\theta)$ is lower
+    bounded by</p>
+
+    $$\sum_{i=1}^{m}\sum_{z^{(i)}}
+      P\big(\vec z^{(i)}\mid x^{(i)};\vec\theta\big)\,\log P\big(x^{(i)};\vec\theta\big)$$
+
+    <p><strong>Maximisation:</strong></p>
+
+    $$\theta=\argmax_{\theta}\ \sum_{i}\sum_{z^{(i)}}Q_i\big(\vec z^{(i)}\big)\,
+      \log\frac{P\big(x^{(i)},\vec z^{(i)};\vec\theta\big)}{Q_i\big(\vec z^{(i)}\big)}$$
+
+    <h3>Proof of convergence</h3>
+
+    $$\begin{aligned}
+    \ell\big(\theta^{(t+1)}\big)
+      &\ge\sum_i\sum_{z^{(i)}}Q_i^{(t)}\big(\vec z^{(i)}\big)\,
+        \log\frac{P\big(x^{(i)},\vec z^{(i)};\vec\theta^{(t+1)}\big)}
+                 {Q_i^{(t)}\big(\vec z^{(i)}\big)}
+        &&\forall Q_i,\theta\ \text{(Jensen's inequality)}\\[6pt]
+      &\ge\sum_i\sum_{z^{(i)}}Q_i^{(t)}\big(\vec z^{(i)}\big)\,
+        \log\frac{P\big(x^{(i)},\vec z^{(i)};\vec\theta^{(t)}\big)}
+                 {Q_i^{(t)}\big(\vec z^{(i)}\big)}
+        &&\text{(the maximisation step)}\\[6pt]
+      &=\ell\big(\theta^{(t)}\big)
+    \end{aligned}$$
+
+    <p>$\therefore$ $\ell(\theta)$ converges monotonically under EM.</p>
+
+    <p class="marginal">$z=0,1$ in the mixture-of-Gaussians example.</p>
+
+    <h3>In a mixture of Gaussians</h3>
+
+    <p>With $k$ clusters and $\vec\theta=(\phi,\vec\mu,\Sigma)$ &mdash; in the
+    <strong>E step</strong> we calculate</p>
+
+    $$\begin{aligned}
+    Q_i\big(z^{(i)}=j\big)&=P\big(z^{(i)}=j\mid \vec x^{(i)};\vec\theta\big)
+      =\frac{P\big(z^{(i)}=j;\ \vec x^{(i)},\vec\theta\big)}{P\big(\vec x^{(i)},\vec\theta\big)}\\[6pt]
+    &=\frac{P\big(\vec x^{(i)},\vec\theta\mid z^{(i)}=j\big)\,P\big(z^{(i)}=j\big)}
+           {\sum_{j=1}^{k}P\big(\vec x^{(i)},\vec\theta\mid z^{(i)}=j\big)\,P\big(z^{(i)}=j\big)}
+      \ \triangleq\ w_j^{(i)}
+    \end{aligned}$$
+
+    <p>and in the <strong>M step</strong> we solve for
+    $\vec\theta=(\vec\phi,\vec\mu,\Sigma)$ by rewriting the lower bound:</p>
+
+    $$\begin{aligned}
+    \ell(\vec\theta)&=\sum_{i=1}^{m}\sum_{z^{(i)}}Q_i\big(z^{(i)}\big)\,
+      \log\frac{P\big(\vec x^{(i)},z^{(i)};\vec\theta\big)}{Q_i\big(z^{(i)}\big)}\\[6pt]
+    &=\sum_{i=1}^{m}\sum_{j=1}^{k}Q_i\big(z^{(i)}=j\big)\,
+      \log\frac{P\big(\vec x^{(i)}\mid z^{(i)};\vec\theta\big)\,P\big(z^{(i)};\vec\theta\big)}
+               {Q_i\big(z^{(i)}=j\big)}\\[6pt]
+    &=\sum_{i=1}^{m}\sum_{j=1}^{k} w_j^{(i)}\,\log\left[\frac{1}{w_j^{(i)}}\cdot
+      \frac{1}{(2\pi)^{n/2}\,\big|\Sigma_j\big|^{1/2}}
+      \exp\left\{-\tfrac12\big(\vec x^{(i)}-\vec\mu_j\big)^{\mathsf T}\Sigma_j^{-1}
+      \big(\vec x^{(i)}-\vec\mu_j\big)\right\}\phi_j\right]
+    \end{aligned}$$
+
+    <p>Setting the derivatives to zero gives the three closed-form updates
+    $\mu_j=\,\cdot$, $\phi_j=\,\cdot$, $\Sigma_j=\,\cdot$ &mdash; the weighted mean, the
+    weighted mass and the weighted scatter of each component:</p>
+
+    $$\mu_j=\frac{\sum_i w_j^{(i)}\vec x^{(i)}}{\sum_i w_j^{(i)}},\qquad
+      \phi_j=\frac1m\sum_i w_j^{(i)},\qquad
+      \Sigma_j=\frac{\sum_i w_j^{(i)}\big(\vec x^{(i)}-\vec\mu_j\big)
+        \big(\vec x^{(i)}-\vec\mu_j\big)^{\mathsf T}}{\sum_i w_j^{(i)}}$$
+
+    <p class="marginal">The manuscript leaves these three right-hand sides blank; they are
+    what the maximisation above yields, and they are the soft-assignment counterparts of
+    the $k$-means recentring step.</p>
+  </div>
+
+  <!-- ==================================================== PART II PAGE 5 -->
+  <div class="page" id="p2-5">
+    <div class="page-number">Part II &middot; Page 5</div>
+
+    <h3>Building the tree</h3>
+
+    <table class="note-table">
+      <thead>
+        <tr><th></th><th>agglomerative &mdash; bottom-up</th><th>divisive &mdash; top-down</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="rowhead">cost</td><td>$O(n^{3})$ &ndash; $O(n^{2})$</td>
+            <td>$O(2^{n})$</td></tr>
+        <tr><td class="rowhead">how</td><td>merge by distance of two clusters</td>
+            <td>min-cut, $k$-means, etc.</td></tr>
+      </tbody>
+    </table>
+
+    <p>Distances available for the merge:</p>
+
+    $$\|a-b\|_2=\sqrt{\sum_i (a_i-b_i)^{2}},\qquad
+      \|a-b\|_1=\sum_i |a_i-b_i|,\qquad
+      \|a-b\|_\infty=\max_i |a_i-b_i|$$
+
+    <ul>
+      <li>non-numeric: Hamming distance;</li>
+      <li>K&ndash;L divergence &mdash; entropy, e.g. in a decision tree.</li>
+    </ul>
+
+    <div class="figure">
+      <img src="images/dendrogram.png" alt="Six points and the agglomerative clustering tree that merges them">
+      <div class="caption">Six points and the tree they produce: the two closest pairs
+      $\{b,c\}$ and $\{d,e\}$ merge first, $f$ joins $de$, then $bc$ joins $def$, and the
+      outlier $a$ comes in last.</div>
+    </div>
+
+    <h3>Evaluating clustering results</h3>
+
+    <p>&mdash; which, the notebook having run out of page, is where it stops.</p>
+  </div>
+
+  <hr style="margin: 40px 0;" />
+
+  <p class="marginal">Source: the handwritten notebook
+  <a href="/notes/machine learning.pdf" target="_blank">machine learning</a>,
+  seventeen pages. &nbsp;<a href="/notes/">&larr; all notes</a></p>
+
+</main>
+</body>
+</html>
