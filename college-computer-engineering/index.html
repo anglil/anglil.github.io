@@ -6014,56 +6014,72 @@
     
   <div class="page" id="net-page-13">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 13</div>
-  <p><strong>Chapter 3: Physical Layer Technology</strong></p>
-  <p>1. <strong>Data Communication Theory Foundation</strong></p>
-  <p>- <strong>Baud Rate (baud):</strong> The number of signal changes per second.
-   - <strong>Bit Rate (bit):</strong> The number of binary digits transmitted per second.</p>
-  <p>2. <strong>Data Communication Technology</strong></p>
-  <p>- <strong>Encoding Techniques</strong></p>
-  <p>- <strong>NRZ:</strong> No distinction between 1 and 0, no synchronization, direct current level change.
-     - <strong>Manchester:</strong> 0 right 1 left.
-     - <strong>Differential:</strong> 1 before 0/1, 0 before 1/0.
-     - <strong>Manchester Encoding:</strong> 1 NRZ:
-     - <strong>Manchester Encoding:</strong> 0 NRZ:</p>
-  <p>- <strong>Multiplexing Techniques</strong></p>
-  <p>- <strong>TDM:</strong> Time Division Multiplexing
-     - <strong>FDM:</strong> Frequency Division Multiplexing
-     - <strong>WDM:</strong> Wavelength Division Multiplexing</p>
-  <p>- <strong>Switching Techniques</strong></p>
-  <p>- <strong>1) Circuit Switching:</strong> Packet switching
-     - <strong>2) Packet Switching:</strong> Packet switching
-     - <strong>3) Virtual Circuit Switching:</strong> Virtual circuit switching
-     - <strong>4) Circuit Switching:</strong> Circuit switching
-     - <strong>5) Virtual Circuit Switching:</strong> Virtual circuit switching</p>
+      <h2>Chapter 3. The techniques of the physical layer</h2>
+      <p><strong>1. The groundwork of data communication.</strong></p>
+      <table>
+        <tr><td>the baud rate (baud)</td><td>the number of times the signal changes in a second</td></tr>
+        <tr><td>the bit rate (bit)</td><td>the number of binary places carried in a second</td></tr>
+      </table>
+      <p style="font-size:0.9rem; color:var(--text-light);">A struck-out line above these lists the four characteristics of an interface: mechanical, electrical, functional and procedural.</p>
+
+      <p><strong>2. The techniques of data communication.</strong></p>
+      <p>&#9312; <strong>Coding.</strong></p>
+      <table>
+        <tr><td>NRZ</td><td>it is hard to tell where one bit ends and the next begins, so the stations have to be kept in step; and a run of the same bit piles up a d.c. component</td></tr>
+        <tr><td>Manchester</td><td>0 one way round, 1 the other</td><td rowspan="2">the clock is carried inside the signal</td></tr>
+        <tr><td>differential coding</td><td>a change at the front of the bit period means 0 (or 1), and no change means 1 (or 0)</td></tr>
+        <tr><td>NRZ-1 (invert on ones)</td><td></td><td></td></tr>
+        <tr><td>NRZ-0 (invert on zeros)</td><td></td><td></td></tr>
+      </table>
+
+      <p>&#9313; <strong>Multiplexing:</strong> TDM, FDM, WDM.</p>
+
+      <p>&#9314; <strong>Switching.</strong></p>
+      <table>
+        <tr><td>1) message switching</td><td>whole messages are stored and forwarded, one message at a time</td></tr>
+        <tr><td>2) circuit switching</td><td>the circuit is set up, the data carried, and the circuit taken down</td></tr>
+        <tr><td>3) packet switching</td><td>the source cuts the message into packets; the layers in the middle store and forward them; each packet is routed on its own; the destination puts them together again</td></tr>
+      </table>
   </div>
   <hr />
 
     
   <div class="page" id="net-page-14">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 14</div>
-  <p>Noise: 2HlogV (electric voltage level) 6bps.
-Random noise: Hlog(1+s/N) (signal-to-noise ratio)</p>
-  <p>Digital data transmission: baseband transmission
-Non-return-to-zero (NRZ), Manchester code, differential Manchester code</p>
-  <p>Digital data analog transmission: narrowband transmission
-ASK, FSK, PSK</p>
-  <p>Analog data digital transmission
-PCM pulse code modulation, differential pulse code modulation, delta modulation</p>
-  <p>TDM
-FDM
-WDM</p>
-  <p>Circuit switching: establish circuit, transmit data, release circuit; time-division switching
-Packet switching: switch packets in a single direction. Data packets: from one source to another, using different paths.
-Frame switching: switch frames in a single direction. Circuit switching: establish a pre-established path; establish and release.</p>
-  <p>Data Link Layer: definition and functions
-Function: provide data transmission services for the network layer; framing; error control; flow control.</p>
-  <p>1. Provide services for the network layer
-Unacknowledged connectionless: most local area networks
-Acknowledged connectionless: wireless networks
-Acknowledged connection: telephone networks</p>
-  <p>2. Framing
-Bit stuffing method of the first and last character boundary method
-Bit stuffing method of the first and last character boundary method</p>
+      <table>
+        <tr><td>with no noise</td><td>$2H \log_2 V$ bps &mdash; the signal taking $V$ levels</td></tr>
+        <tr><td>with random noise</td><td>$H \log_2 (1 + S/N)$ bps &mdash; $S/N$ being the signal-to-noise ratio</td></tr>
+      </table>
+      <table>
+        <tr><td>digital data carried digitally</td><td>baseband working: non-return-to-zero (NRZ), Manchester, differential Manchester</td></tr>
+        <tr><td>digital data carried as an analogue signal</td><td>passband working: ASK, FSK, PSK</td></tr>
+        <tr><td>analogue data carried digitally</td><td>PCM &mdash; pulse-code modulation &mdash; differential PCM, and delta modulation</td></tr>
+      </table>
+      <p><strong>Multiplexing:</strong> TDM, FDM, WDM.</p>
+      <table>
+        <tr><td>circuit switching</td><td>set the circuit up, carry the data, take the circuit down &mdash; time-division multiplexed</td><td></td></tr>
+        <tr><td>message switching</td><td>stored and forwarded a whole message at a time</td><td></td></tr>
+        <tr><td rowspan="2">packet switching</td><td rowspan="2">stored and forwarded a packet at a time</td><td><em>datagram:</em> the packets carry source and destination, and may go by different routes</td></tr>
+        <tr><td><em>virtual circuit:</em> the packets follow a path settled beforehand &mdash; set up, carry, take down</td></tr>
+      </table>
+
+      <h3>IV. What the data-link layer is, and what it does</h3>
+      <p>What it does: it gives the network layer a service that carries data; it makes the frames; it controls errors; and it controls the flow.</p>
+
+      <p><strong>1. The service it gives the network layer.</strong></p>
+      <table>
+        <tr><td>no acknowledgement, no connection</td><td>most local-area networks</td></tr>
+        <tr><td>acknowledgement, no connection</td><td>wireless networks</td></tr>
+        <tr><td>acknowledgement and connection</td><td>the telephone network</td></tr>
+      </table>
+
+      <p><strong>2. Making the frames.</strong></p>
+      <ul>
+        <li>counting the characters;</li>
+        <li>marking the bounds by a head and tail character, with character stuffing;</li>
+        <li>marking the bounds by a head and tail flag, with bit stuffing;</li>
+        <li>breaking the physical layer's coding rule on purpose.</li>
+      </ul>
   </div>
   <hr />
 
