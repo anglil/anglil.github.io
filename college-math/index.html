@@ -2260,7 +2260,7 @@ the differentiated series again converging uniformly on every closed bounded sub
   <div class="page-card" id="p2-pg11">
     <div class="page-number">Page 11</div>
     <div class="page-content">
-      <p>Delta Laurent Series / Double Laurent Series</p>
+      <p><strong>Power series, Laurent series (two-sided series)</strong></p>
 <p>Each complex power series ∑Cn(z-a)^n has a convergence circle |z-a|=R.</p>
 <p>In the interior of the convergence circle, the series converges absolutely.</p>
 <p>In the exterior, the series diverges.</p>
@@ -2271,7 +2271,8 @@ the differentiated series again converging uniformly on every closed bounded sub
 <p>$$f^{(p)}(z) = p!\,C_p + (p+1)p\cdots 2\,C_{p+1}(z-a) + \cdots + n(n-1)\cdots(n-p+1)\,C_n (z-a)^{n-p} + \cdots$$</p>
 <p>and setting $z = a$ leaves only the first term, so the coefficients are $C_p = \dfrac{f^{(p)}(a)}{p!}$ &mdash; the expansion is the Taylor series of $f$ at $a$, and is therefore unique.</p>
 <p>For the part of a Laurent series with negative powers, $\sum_{n=1}^{\infty} C_{-n}(z-a)^{-n}$, put $s = \dfrac{1}{z-a}$; it becomes the ordinary power series $\sum_{n=1}^{\infty} C_{-n}s^{n}$, with some radius of convergence $\rho$ in $s$. It therefore converges for $|s| &lt; \rho$, that is for $|z - a| &gt; r$ with $r = 1/\rho$. Combining the two halves, a Laurent series converges in the annulus $r &lt; |z - a| &lt; R$ and diverges outside its closure.</p>
-<p>Laurent's Theorem: In the annulus H: r &lt; |z-a| &lt; R (0 ≤ r &lt; R &lt; ∞) of a function f(z) that can be expanded into a double Laurent series f(z) = ∑Cn(z-a)^n, where Cn = ∫(f(z) / (z-a)^(n+1)) dz, n=0, ±1, ...</p>
+<p><strong>Laurent's theorem.</strong> If $f$ is analytic in the annulus $H : r &lt; |z - a| &lt; R$ (with $0 \le r &lt; R \le \infty$), then it has there a unique two-sided expansion</p>
+<p>$$f(z) = \sum_{n=-\infty}^{+\infty} C_n (z-a)^n, \qquad C_n = \frac{1}{2\pi i}\oint_{L_\rho}\frac{f(\xi)}{(\xi - a)^{n+1}}\,d\xi, \quad n = 0, \pm 1, \pm 2, \ldots$$</p>
 <p>Here $L_\rho$ is the circle $|z - a| = \rho$ with $r &lt; \rho &lt; R$, traversed anticlockwise.</p>
 <p>Proof. Given $z \in H$, choose $\rho_1, \rho_2$ with $r &lt; \rho_1 &lt; |z - a| &lt; \rho_2 &lt; R$. Then $f$ is analytic on the closed annulus $\rho_1 \leq |z-a| \leq \rho_2$, and Cauchy's formula for a multiply connected region gives</p>
 <p>$$f(z) = \frac{1}{2\pi i}\oint_{|{\zeta-a}|=\rho_2} \frac{f(\zeta)}{\zeta - z}\,d\zeta \;-\; \frac{1}{2\pi i}\oint_{|{\zeta-a}|=\rho_1} \frac{f(\zeta)}{\zeta - z}\,d\zeta$$</p>
@@ -2283,25 +2284,24 @@ the differentiated series again converging uniformly on every closed bounded sub
   <div class="page-card" id="p2-pg12">
     <div class="page-number">Page 12</div>
     <div class="page-content">
-      <p>By Cauchy's integral formula,</p>
-<p>$$f(z) = \frac{1}{2\pi i} \oint_{\Gamma_2} \frac{f(\xi)}{\xi - z} d\xi - \frac{1}{2\pi i} \oint_{\Gamma_1} \frac{f(\xi)}{\xi - z} d\xi$$</p>
-<p>1) For the first integral:</p>
-<p>$$\frac{f(\xi)}{\xi - z} - \frac{f(\xi)}{(\xi - a) - (z - a)} = \frac{f(\xi)}{\xi - a} \cdot \frac{1}{1 - \frac{z - a}{\xi - a}}$$</p>
-<p>When $\xi \in \Gamma_2$, $|\xi - a| = r_2 > |z - a|$, so $|\frac{z - a}{\xi - a}| &lt; 1$</p>
-<p>$$\therefore \frac{f(\xi)}{\xi - z} = \frac{f(\xi)}{\xi - a} \left(1 - \frac{z - a}{\xi - a}\right)^{-1} = \frac{f(\xi)}{\xi - a} \sum_{n=0}^{\infty} \left(\frac{z - a}{\xi - a}\right)^n$$</p>
-<p>The Laurent series in $|\xi - a| = r_2$ converges uniformly, so we can integrate term by term,</p>
-<p>$$\therefore \frac{1}{2\pi i} \oint_{\Gamma_2} \frac{f(\xi)}{\xi - z} d\xi = \frac{1}{2\pi i} \oint_{\Gamma_2} \sum_{n=0}^{\infty} \left(\xi - a\right)^n \frac{f(\xi)}{(\xi - a)^{n+1}} d\xi$$</p>
-<p>$$= \sum_{n=0}^{\infty} \left(\xi - a\right)^n \cdot \frac{1}{2\pi i} \oint_{\Gamma_2} \frac{f(\xi)}{(\xi - a)^{n+1}} d\xi \quad (C_n = \frac{1}{2\pi i} \oint_{\Gamma_2} \frac{f(\xi)}{(\xi - a)^{n+1}} d\xi)$$</p>
-<p>$$= \sum_{n=0}^{\infty} C_n (z - a)^n$$</p>
-<ul>
-<li>For the second integral:</li>
-</ul>
-<p>$$\frac{f(\xi)}{\xi - z} = -\frac{f(\xi)}{(\xi - a) - (z - a)} = -\frac{f(\xi)}{z - a} \cdot \frac{1}{1 - \frac{\xi - a}{z - a}}$$</p>
-<p>When $\xi \in \Gamma_1$, $|\xi - a| = r_1 &lt; |z - a|$, so $|\frac{\xi - a}{z - a}| &lt; 1$</p>
-<p>$$\therefore \frac{f(\xi)}{\xi - z} = -\frac{f(\xi)}{z - a} \left(1 - \frac{\xi - a}{z - a}\right)^{-1} = -\frac{f(\xi)}{z - a} \sum_{n=1}^{\infty} \left(\frac{\xi - a}{z - a}\right)^n$$</p>
-<p>The Laurent series in $|\xi - a| = r_1$ converges uniformly, so we can integrate term by term,</p>
-<p>$$\therefore \frac{1}{2\pi i} \oint_{\Gamma_1} \frac{f(\xi)}{\xi - z} d\xi = -\frac{1}{2\pi i} \oint_{\Gamma_1} \sum_{n=1}^{\infty} \frac{1}{(z - a)^n} f(\xi) (\xi - a)^n d\xi = -\sum_{n=1}^{\infty} \frac{C_n}{(z - a)^n}$$</p>
-<p>($C_n = \frac{1}{2\pi i} \oint_{\Gamma_1} \frac{f(\xi)}{(\xi - a)^{n+1}} d\xi$)</p>
+<p>By Cauchy's formula for the annulus, with $\Gamma_1 : |\xi - a| = r_1$ and $\Gamma_2 : |\xi - a| = r_2$ and $r_1 &lt; |z-a| &lt; r_2$,</p>
+$$ f(z) = \frac{1}{2\pi i}\oint_{\Gamma_2}\frac{f(\xi)}{\xi - z}\,d\xi \;-\; \frac{1}{2\pi i}\oint_{\Gamma_1}\frac{f(\xi)}{\xi - z}\,d\xi $$
+<p><strong>1) The outer integral.</strong> Write $\xi - z = (\xi - a) - (z - a)$ and factor out $\xi - a$:</p>
+$$ \frac{f(\xi)}{\xi - z} = \frac{f(\xi)}{(\xi - a) - (z - a)} = \frac{f(\xi)}{\xi - a}\cdot\frac{1}{1 - \dfrac{z-a}{\xi-a}} $$
+<p>For $\xi \in \Gamma_2$ we have $|\xi - a| = r_2 > |z - a|$, so $\left|\dfrac{z-a}{\xi-a}\right| &lt; 1$ and the geometric series converges:</p>
+$$ \frac{f(\xi)}{\xi - z} = \frac{f(\xi)}{\xi - a}\sum_{n=0}^{\infty}\left(\frac{z-a}{\xi-a}\right)^{n} = \sum_{n=0}^{\infty}(z-a)^{n}\,\frac{f(\xi)}{(\xi-a)^{n+1}} $$
+<p>The convergence is uniform in $\xi$ on $\Gamma_2$ (the ratio is bounded by a constant $&lt; 1$ there), so the series may be integrated term by term:</p>
+$$ \frac{1}{2\pi i}\oint_{\Gamma_2}\frac{f(\xi)}{\xi - z}\,d\xi = \sum_{n=0}^{\infty}(z-a)^{n}\cdot\frac{1}{2\pi i}\oint_{\Gamma_2}\frac{f(\xi)}{(\xi-a)^{n+1}}\,d\xi = \sum_{n=0}^{\infty} C_n\,(z-a)^{n} $$
+$$ \text{with} \qquad C_n = \frac{1}{2\pi i}\oint_{\Gamma_2}\frac{f(\xi)}{(\xi-a)^{n+1}}\,d\xi, \qquad n = 0, 1, 2, \ldots $$
+<p><strong>2) The inner integral.</strong> This time factor out $z - a$ instead:</p>
+$$ \frac{f(\xi)}{\xi - z} = \frac{f(\xi)}{(\xi - a) - (z - a)} = -\frac{f(\xi)}{z - a}\cdot\frac{1}{1 - \dfrac{\xi-a}{z-a}} $$
+<p>For $\xi \in \Gamma_1$ we have $|\xi - a| = r_1 &lt; |z - a|$, so $\left|\dfrac{\xi-a}{z-a}\right| &lt; 1$ and</p>
+$$ \frac{f(\xi)}{\xi - z} = -\frac{f(\xi)}{z - a}\sum_{m=0}^{\infty}\left(\frac{\xi-a}{z-a}\right)^{m} = -\sum_{n=1}^{\infty}\frac{f(\xi)\,(\xi-a)^{n-1}}{(z-a)^{n}} $$
+<p>writing $n = m+1$. Integrating term by term, again legitimate by uniform convergence,</p>
+$$ -\frac{1}{2\pi i}\oint_{\Gamma_1}\frac{f(\xi)}{\xi - z}\,d\xi = \sum_{n=1}^{\infty}\frac{1}{(z-a)^{n}}\cdot\frac{1}{2\pi i}\oint_{\Gamma_1} f(\xi)\,(\xi-a)^{n-1}\,d\xi = \sum_{n=1}^{\infty}\frac{C_{-n}}{(z-a)^{n}} $$
+$$ \text{with} \qquad C_{-n} = \frac{1}{2\pi i}\oint_{\Gamma_1}\frac{f(\xi)}{(\xi-a)^{-n+1}}\,d\xi, \qquad n = 1, 2, \ldots $$
+<p>which is the same formula $C_k = \dfrac{1}{2\pi i}\displaystyle\oint\frac{f(\xi)}{(\xi-a)^{k+1}}d\xi$ with $k = -n$. By the deformation principle both contours may be replaced by any circle $L_\rho$ with $r &lt; \rho &lt; R$, so a single formula covers every index.</p>
+    
     </div>
   </div>
 
@@ -2309,23 +2309,21 @@ the differentiated series again converging uniformly on every closed bounded sub
   <div class="page-card" id="p2-pg13">
     <div class="page-number">Page 13</div>
     <div class="page-content">
-      <p>The Laurent series of a function f(z) is given by:</p>
-<p>$$f(z) = \sum_{n=0}^{\infty} C_n (z-a)^n + \sum_{n=1}^{\infty} \frac{C_n}{(z-a)^n} = \sum_{n=-\infty}^{\infty} C_n (z-a)^n$$</p>
-<p>For a function f(z) to be analytic in the annulus |z-a|&lt;R, we have:</p>
-<p>$$f(z) = \sum_{n=0}^{\infty} C_n (z-a)^n$$</p>
-<p>where</p>
-<p>$$C_n = \frac{1}{2\pi i} \oint_{\gamma} \frac{f(s)}{(s-a)^{n+1}} ds = \frac{f^{(n)}(a)}{n!}, n=0,1,2,...$$</p>
-<p>This is the Taylor series of f(z) in the annulus 0&lt;|z-a|&lt;R.</p>
-<p>Examples:</p>
-<p>$$e^z = \sum_{n=0}^{\infty} \frac{z^n}{n!}, |z|&lt;+\infty$$</p>
-<p>$$\sin z = \sum_{n=0}^{\infty} \frac{(-1)^n z^{2n+1}}{(2n+1)!}, |z|&lt;+\infty$$</p>
-<p>$$\cos z = \sum_{n=0}^{\infty} \frac{(-1)^n z^{2n}}{(2n)!}, |z|&lt;+\infty$$</p>
-<p>$$(1+z)^{-1} = \sum_{n=0}^{\infty} (-1)^n z^n, |z|&lt;1$$</p>
-<p>The Laurent series of a function f(z) has a convergence radius r &lt; |z-a| &lt; R. In the annulus |z-a|=r, |z-a|=R, there is at least one singularity of f(z). Specifically, if f(z) can be Taylor expanded, the convergence radius is |z-a|&lt;R. In the annulus |z-a|=R, there is at least one singularity of f(z), which is the closest singularity to a.</p>
-<p>Based on the above theorem, we can determine the Laurent (Taylor) series convergence radius by analyzing the singularities of f(z).</p>
-<p>m-order zero point: If f(z) is analytic in the annulus |z-a|&lt;R and not zero, then f(z) can be Taylor expanded as:</p>
-<p>$$f(z) = C_m (z-a)^m + C_{m+1} (z-a)^{m+1} + ... = (z-a)^m [C_m + C_{m+1} (z-a) + ...]$$</p>
-<p>$$= (z-a)^m \varphi(z), \varphi(z) is analytic at z=a, C_m \neq 0, a is a zero point of f(z) of order m. Then a is a zero point of f(z) of order m.</p>
+<p>Adding the two halves gives the <strong>Laurent expansion</strong> of $f$ in the annulus:</p>
+$$ f(z) = \sum_{n=0}^{\infty} C_n (z-a)^n + \sum_{n=1}^{\infty}\frac{C_{-n}}{(z-a)^n} = \sum_{n=-\infty}^{+\infty} C_n (z-a)^n, \qquad C_n = \frac{1}{2\pi i}\oint_{L_\rho}\frac{f(\xi)}{(\xi-a)^{n+1}}\,d\xi $$
+<p>If $f$ happens to be analytic on the whole disc $|z - a| &lt; R$, then each integrand $\dfrac{f(\xi)}{(\xi-a)^{-n+1}}$ with $n \ge 1$ is analytic inside $L_\rho$, so every $C_{-n} = 0$ by Cauchy's theorem and only the regular part survives:</p>
+$$ f(z) = \sum_{n=0}^{\infty} C_n (z-a)^n, \qquad C_n = \frac{1}{2\pi i}\oint_{L_\rho}\frac{f(\xi)}{(\xi-a)^{n+1}}\,d\xi = \frac{f^{(n)}(a)}{n!} $$
+<p>&mdash; the <strong>Taylor series</strong>. So a Laurent series with no principal part is a Taylor series, and the two theorems are one.</p>
+<p><strong>Standard expansions.</strong></p>
+$$ e^{z} = \sum_{n=0}^{\infty}\frac{z^n}{n!}, \quad |z| &lt; \infty \qquad \sin z = \sum_{n=0}^{\infty}\frac{(-1)^n z^{2n+1}}{(2n+1)!}, \quad |z| &lt; \infty $$
+$$ \cos z = \sum_{n=0}^{\infty}\frac{(-1)^n z^{2n}}{(2n)!}, \quad |z| &lt; \infty \qquad \frac{1}{1+z} = \sum_{n=0}^{\infty}(-1)^n z^n, \quad |z| &lt; 1 $$
+<p><strong>Where the annulus ends.</strong> The expansion of $f$ about $a$ converges in the largest annulus $r &lt; |z-a| &lt; R$ free of singularities, and there is at least one singularity of $f$ on each of the two bounding circles (unless $r = 0$ or $R = \infty$). In particular, for a Taylor expansion $R$ is the distance from $a$ to the <em>nearest</em> singularity. This is why $\dfrac{1}{1+z^2}$, perfectly smooth on the real line, has a Taylor series at $0$ of radius only $1$: the singularities sit at $z = \pm i$.</p>
+<p><strong>Zeros of order $m$.</strong> Let $f$ be analytic on $|z - a| &lt; R$, not identically zero, with $f(a) = 0$. Its Taylor coefficients cannot all vanish, so there is a first non-zero one, say $C_m$:</p>
+$$ f(z) = C_m(z-a)^m + C_{m+1}(z-a)^{m+1} + \cdots = (z-a)^m\big[C_m + C_{m+1}(z-a) + \cdots\big] = (z-a)^m\varphi(z) $$
+<p>with $\varphi$ analytic at $a$ and $\varphi(a) = C_m \neq 0$. Then $a$ is a <strong>zero of order $m$</strong>, characterised equally by</p>
+$$ f(a) = f'(a) = \cdots = f^{(m-1)}(a) = 0, \qquad f^{(m)}(a) \neq 0 $$
+<p>Since $\varphi(a) \neq 0$ and $\varphi$ is continuous, $f$ has no other zero in some neighbourhood of $a$: the zeros of a non-zero analytic function are isolated.</p>
+    
     </div>
   </div>
 
@@ -2333,37 +2331,32 @@ the differentiated series again converging uniformly on every closed bounded sub
   <div class="page-card" id="p2-pg14">
     <div class="page-number">Page 14</div>
     <div class="page-content">
-      <p>Laurent Series:</p>
+<p><strong>Isolated singularities, read off the Laurent series.</strong> Let $f$ be analytic in $0 &lt; |z-a| &lt; R$ with Laurent expansion $f(z) = \sum_{n=-\infty}^{+\infty} C_n(z-a)^n$. The <strong>principal part</strong> is the sum of the terms with $n &lt; 0$, and it decides the type of the singularity:</p>
 <ul>
-<li>Removable singularity: In 0 &lt; |z - a| &lt; R, f(z) = ∑∞ n=1 Cn(z - a)n. When n = 1, 2, 3, ..., Cn = 0.</li>
-<li>Example: sin(z)/z</li>
-<li>Pole of order m: When n = m+1, m+2, ..., Cn = 0, Cm ≠ 0.</li>
-<li>Example: cos(z) - pole of order 1</li>
-<li>Principal part: f(z) = Cm(z - a)^{-m} + ... + C0 + C1(z - a) + ... + Cn(z - a)^n + ..., a is the principal part of the pole.</li>
-<li>Essential singularity: There are infinitely many Cm not equal to zero.</li>
-<li>Example: e^(1/z)</li>
+<li><strong>Removable singularity</strong> &mdash; the principal part is empty: $C_{-n} = 0$ for every $n \ge 1$. Then $f$ extends analytically to $a$ by setting $f(a) = C_0$. Example: $\dfrac{\sin z}{z}$ at $z = 0$, with value $1$.</li>
+<li><strong>Pole of order $m$</strong> &mdash; the principal part is finite: $C_{-m} \neq 0$ and $C_{-n} = 0$ for every $n > m$. Example: $\dfrac{1}{z}$ has a pole of order $1$ at the origin, $\dfrac{\cos z}{z^{2}}$ a pole of order $2$.</li>
+<li><strong>Essential singularity</strong> &mdash; infinitely many $C_{-n}$ are non-zero. Example: $e^{1/z} = \sum_{n\ge0}\dfrac{1}{n!\,z^{n}}$ at the origin, near which, by the Casorati&ndash;Weierstrass theorem, $f$ comes arbitrarily close to every complex value.</li>
 </ul>
-<p>Residue:</p>
+<p>Equivalently, $\lim_{z\to a} f(z)$ is finite at a removable singularity, is $\infty$ at a pole, and fails to exist in either sense at an essential singularity.</p>
+
+<p><strong>Residues.</strong> For $f$ analytic in $0 &lt; |z-a| &lt; R$, the coefficient $C_{-1}$ of the Laurent expansion is the <strong>residue</strong>:</p>
+$$ \operatorname{Res}\big[f(z),\, a\big] = C_{-1} = \frac{1}{2\pi i}\oint_{L^{+}} f(z)\,dz, \qquad L^{+}: |z - a| = \rho,\ \ 0 &lt; \rho &lt; R $$
+<p>which is just the Laurent coefficient formula with $n = -1$. At a removable singularity the residue is $0$.</p>
+<p><strong>Residue theorem.</strong> Let $L^{+}$ be a positively oriented simple closed path, let $f$ be analytic inside and on $L^{+}$ except at finitely many points $a_1, \ldots, a_n$ inside it. Surrounding each $a_k$ by a small circle and applying Cauchy's theorem to the resulting multiply connected region,</p>
+$$ \oint_{L^{+}} f(z)\,dz = \sum_{k=1}^{n}\oint_{|z-a_k| = \rho_k} f(z)\,dz = 2\pi i \sum_{k=1}^{n}\operatorname{Res}\big[f(z),\, a_k\big] $$
+<p><strong>Computing a residue at a pole of order $m$.</strong> Then $f(z) = \dfrac{\varphi(z)}{(z-a)^m}$ with $\varphi$ analytic at $a$ and $\varphi(a) \neq 0$, and by the formula for the higher derivatives,</p>
+$$ \operatorname{Res}\big[f(z),\, a\big] = \frac{1}{2\pi i}\oint_{L^{+}}\frac{\varphi(z)}{(z-a)^m}\,dz = \frac{\varphi^{(m-1)}(a)}{(m-1)!} = \frac{1}{(m-1)!}\lim_{z\to a}\frac{d^{\,m-1}}{dz^{\,m-1}}\Big[(z-a)^m f(z)\Big] $$
+<p>For a simple pole this is just $\operatorname{Res} = \lim_{z\to a}(z-a)f(z)$, and for $f = P/Q$ with a simple zero of $Q$ at $a$ it is $P(a)/Q'(a)$.</p>
+
+<p><strong>The logarithmic residue.</strong> The residue of $\dfrac{f'(z)}{f(z)}$, which is $\big(\ln f(z)\big)'$, counts zeros and poles:</p>
 <ul>
-<li>Suppose a is f(z) removable singularity. Then there exists R > 0, in 0 &lt; |z - a| &lt; R, f(z) is analytic.</li>
-<li>f(z) = ∑∞ n=0 a(z - a)^n</li>
-<li>Where C1 = ∫_L+ f(z) dz. L+: |z - a| = ρ, (0 &lt; ρ &lt; R).</li>
-<li>C1 is the residue of f(z) at z = a. By Cauchy's integral theorem, Res(f(z), z = a) is related to the integral.</li>
+<li>if $a$ is a zero of $f$ of order $n$, then $f = (z-a)^n\varphi$ with $\varphi(a) \neq 0$, so $\dfrac{f'}{f} = \dfrac{n}{z-a} + \dfrac{\varphi'}{\varphi}$ and $\operatorname{Res}\left[\dfrac{f'}{f},\, a\right] = n$;</li>
+<li>if $b$ is a pole of $f$ of order $m$, the same computation with $-m$ in place of $n$ gives $\operatorname{Res}\left[\dfrac{f'}{f},\, b\right] = -m$.</li>
 </ul>
-<p>Residue Theorem:</p>
-<ul>
-<li>L+ is a closed path, f(z) is analytic in the region D except for finite singularities a1, ..., an.</li>
-<li>If f(z) is continuous in the region {a1, ..., an}, then ∫_L+ f(z) dz = ∑_k=1^n ∫_L+ f(z) dz = 2πi ∑_k=1^n ∫_L+ f(z) dz = 2πi ∑_k=1^n Res(f(z), z = ak).</li>
-</ul>
-<p>If a is f(z) pole of order m, then f(z) = φ(z) / (z - a)^m. Where φ(z) is analytic at z = a and φ(a) ≠ 0. Then Res(f(z), z = a) = C1 = ∫_L+ f(z) dz = 1/(2πi) ∫_L+ φ(z) / (z - a)^m dz = φ^(m-1)(a) / (m-1)!.</p>
-<p>Logarithmic Residue:</p>
-<ul>
-<li>∫_L+ f(z) dz / f(z) dz is the logarithmic residue of f(z).</li>
-</ul>
-<ul>
-<li>If a is f(z) n-th zero point, then Res(f(z), z = a) = n.</li>
-<li>If b is f(z) m-th pole point, then Res(f(z), z = b) = -m.</li>
-</ul>
+<p>Hence the <strong>argument principle</strong>: for $f$ meromorphic inside a positively oriented closed path $L$ and non-zero on it,</p>
+$$ \frac{1}{2\pi i}\oint_{L^{+}}\frac{f'(z)}{f(z)}\,dz = N - P $$
+<p>the number of zeros minus the number of poles inside $L$, each counted with multiplicity &mdash; and the left-hand side is the number of times $f(L)$ winds round the origin.</p>
+    
     </div>
   </div>
 
@@ -2371,27 +2364,26 @@ the differentiated series again converging uniformly on every closed bounded sub
   <div class="page-card" id="p2-pg15">
     <div class="page-number">Page 15</div>
     <div class="page-content">
-      <p>Rouche's Theorem: Let L be a closed path, and f(z) and φ(z) be analytic functions inside and on L. If |f(z)| > |φ(z)| on L, then inside L, f(z) and f(z) + φ(z) have the same number of zeros.</p>
-<p>Proof:</p>
-<p>$$f(z) + \varphi(z) = f(z)\left[1 + \frac{\varphi(z)}{f(z)}\right]$$</p>
-<p>$$\Delta_{L} \text{Arg}[f(z) + \varphi(z)] = \Delta_{L} \text{Arg}[f(z)] + \Delta_{L} \text{Arg}\left[1 + \frac{\varphi(z)}{f(z)}\right]$$</p>
-<p>$$\Delta_{L} \text{Arg}\left[1 + \frac{\varphi(z)}{f(z)}\right] = 0$$</p>
-<p>Thus,</p>
-<p>$$\Delta_{L} \text{Arg}[f(z) + \varphi(z)] = \Delta_{L} \text{Arg}[f(z)] = N(f, L) = \frac{1}{2\pi i} \oint_{L} \frac{f'(z)}{f(z)} dz$$</p>
-<p>If f(z) has no poles inside L, then</p>
-<p>$$\frac{1}{2\pi i} \oint_{L} \frac{f'(z)}{f(z)} dz = N(f, L) = n$$</p>
-<p>$$= \text{Res}\left[\frac{f'(z)}{f(z)}\right] = \frac{1}{2\pi i} \oint_{L} \frac{d}{dz}[\ln f(z)] dz$$</p>
-<p>The argument of the logarithm reflects the change in the argument of f(z) when z traverses L. At point z, the real and imaginary parts of ln f(z) are respectively (ln |f(z)|, φ). After one full traversal, the real part remains ln |f(z)| and the imaginary part is φ. Thus,</p>
-<p>$$\frac{1}{2\pi i} \oint_{L} \frac{f'(z)}{f(z)} dz = \frac{1}{2\pi i} \left\{\left[\ln |f(z)| + i\varphi\right] - \left[\ln |f(z_0)| + i\varphi_0\right]\right\}$$</p>
-<p>$$= \frac{\varphi - \varphi_0}{2\pi}$$</p>
-<p>$$= \frac{\Delta_{L} \text{Arg}[f(z)]}{2\pi}$$</p>
-<p>$$= N(f, L) - P(f, L)$$</p>
-<p>If f(z) has no poles inside L, then</p>
-<p>$$\frac{\Delta_{L} \text{Arg}[f(z)]}{2\pi} = N(f, L)$$</p>
-<p>Rouche's Theorem: Let L be a closed path, and f(z) and φ(z) be analytic functions inside and on L. If:</p>
-<p>1. They are both analytic inside and on L.</p>
-<p>2. On L, |f(z)| > |φ(z)|.</p>
-<p>Then inside L, f(z) and f(z) + φ(z) have the same number of zeros.</p>
+<p><strong>The argument principle, restated.</strong> Writing $\ln f(z) = \ln|f(z)| + i\arg f(z)$,</p>
+$$ \frac{1}{2\pi i}\oint_{L^{+}}\frac{f'(z)}{f(z)}\,dz = \frac{1}{2\pi i}\oint_{L^{+}} d\big[\ln f(z)\big] = \frac{1}{2\pi i}\Big\{\Delta_L \ln|f(z)| + i\,\Delta_L \arg f(z)\Big\} $$
+<p>After one circuit of the closed path $L$ the point returns to where it started, so $|f|$ returns to its original value and $\Delta_L\ln|f| = 0$; only the argument can have changed, and only by a multiple of $2\pi$. Hence</p>
+$$ \frac{1}{2\pi i}\oint_{L^{+}}\frac{f'(z)}{f(z)}\,dz = \frac{\Delta_L \arg f(z)}{2\pi} = N(f, L) - P(f, L) $$
+<p>with $N$ and $P$ the numbers of zeros and poles of $f$ inside $L$, counted with multiplicity. If $f$ has no poles inside $L$ this is simply</p>
+$$ \frac{\Delta_L \arg f(z)}{2\pi} = N(f, L) $$
+<p>&mdash; the number of times the image curve $f(L)$ winds round the origin counts the zeros.</p>
+
+<p><strong>Rouch&eacute;'s theorem.</strong> Let $L$ be a simple closed path, and let $f(z)$ and $\varphi(z)$ be analytic inside and on $L$. If</p>
+$$ |f(z)| > |\varphi(z)| \qquad \text{on } L $$
+<p>then $f(z)$ and $f(z) + \varphi(z)$ have the same number of zeros inside $L$.</p>
+<p><strong>Proof.</strong> The hypothesis makes $f$ non-zero on $L$, so neither is $f + \varphi$, and both counts are defined. Factor</p>
+$$ f(z) + \varphi(z) = f(z)\left[1 + \frac{\varphi(z)}{f(z)}\right] $$
+<p>Taking arguments along $L$,</p>
+$$ \Delta_L \arg\big[f + \varphi\big] = \Delta_L \arg f + \Delta_L \arg\left[1 + \frac{\varphi}{f}\right] $$
+<p>On $L$ we have $\left|\dfrac{\varphi}{f}\right| &lt; 1$, so the point $1 + \dfrac{\varphi}{f}$ stays inside the disc $|w - 1| &lt; 1$, which lies entirely in the right half-plane and does not enclose the origin. Its argument therefore returns to its initial value:</p>
+$$ \Delta_L \arg\left[1 + \frac{\varphi}{f}\right] = 0 \qquad\Longrightarrow\qquad \Delta_L \arg\big[f + \varphi\big] = \Delta_L \arg f $$
+<p>Dividing by $2\pi$ and using the argument principle, $N(f + \varphi, L) = N(f, L)$. $\blacksquare$</p>
+<p><strong>Example.</strong> On $|z| = 2$, $|z^5| = 32 > |{-3z} + 1| \le 7$, so $z^5 - 3z + 1$ has as many zeros in $|z| &lt; 2$ as $z^5$ does, namely five &mdash; which is also the fundamental theorem of algebra in miniature, obtained by comparing $P(z)$ with its leading term on a large circle.</p>
+    
     </div>
   </div>
 
@@ -2402,9 +2394,13 @@ the differentiated series again converging uniformly on every closed bounded sub
       <p><strong>Chapter 6. Ordinary Differential Equations</strong></p>
 <h3>1. Second-Order Linear Ordinary Differential Equations</h3>
 <h4>1.1 Structure of Second-Order Linear Homogeneous Equations</h4>
-<p>Given the second-order linear homogeneous equation \( y'' + p(x) y' + q(x) y = 0 \), if \( y_1 \) and \( y_2 \) are two solutions, then \( \{y_1, y_2\} \) forms a basis of the solution space of the linear space (rank = 2). Thus, \( y(x) = c_1 y_1(x) + c_2 y_2(x) \), where \( y_1(x) \) and \( y_2(x) \) are linearly independent. Otherwise, \( W(y_1, y_2) = W(x) = \begin{vmatrix} y_1(x) & y_2(x) \\ y_1'(x) & y_2'(x) \end{vmatrix} = 0 \).</p>
+<p>Given the second-order linear homogeneous equation \( y'' + p(x) y' + q(x) y = 0 \), if \( y_1 \) and \( y_2 \) are two solutions, then every solution is a combination of them provided they are linearly independent, and the solution space is a linear space of dimension 2 with \( \{y_1, y_2\} \) as a basis:</p>
+<p>\[ y(x) = c_1 y_1(x) + c_2 y_2(x) \]</p>
+<p>Independence is tested by the Wronskian</p>
+<p>\[ W(y_1, y_2)(x) = \begin{vmatrix} y_1(x) & y_2(x) \\ y_1'(x) & y_2'(x) \end{vmatrix} \]</p>
+<p>which for two solutions of the same equation is either identically zero (dependent) or nowhere zero (independent) &mdash; by Abel's formula \( W(x) = W(x_0)\,e^{-\int_{x_0}^{x} p(t)\,dt} \).</p>
 <h4>1.2 Structure of Second-Order Linear Non-Homogeneous Equations</h4>
-<p>Given the second-order linear non-homogeneous equation \( y'' + p(x) y' + q(x) y = f(x) \), if \( z_1(x) \) and \( z_2(x) \) are two solutions, then \( z_1(x) + p(x) z_1(x) + q(x) z_1(x) = f(x) \) and \( z_2(x) + p(x) z_2(x) + q(x) z_2(x) = f(x) \). Thus, \( [z_1(x) - z_2(x)]'' + p(x) [z_1(x) - z_2(x)]' + q(x) [z_1(x) - z_2(x)] = 0 \). Hence, \( z_1(x) - z_2(x) \) is a solution to the homogeneous equation \( y'' + p(x) y' + q(x) y = 0 \). Thus, \( z(x) = c_1 y_1(x) + c_2 y_2(x) + z_0(x) \), where \( z_0(x) \) is a particular solution of the non-homogeneous equation.</p>
+<p>Given the second-order linear non-homogeneous equation \( y'' + p(x) y' + q(x) y = f(x) \), if \( z_1(x) \) and \( z_2(x) \) are two solutions, then \( z_1'' + p(x) z_1' + q(x) z_1 = f(x) \) and \( z_2'' + p(x) z_2' + q(x) z_2 = f(x) \). Subtracting, \( [z_1(x) - z_2(x)]'' + p(x) [z_1(x) - z_2(x)]' + q(x) [z_1(x) - z_2(x)] = 0 \). Hence, \( z_1(x) - z_2(x) \) is a solution to the homogeneous equation \( y'' + p(x) y' + q(x) y = 0 \). Thus, \( z(x) = c_1 y_1(x) + c_2 y_2(x) + z_0(x) \), where \( z_0(x) \) is a particular solution of the non-homogeneous equation.</p>
 <h4>1.3 Constructing Linearly Independent Solutions</h4>
 <p>Given that $y_1$ is a solution of $y'' + p(x)y' + q(x)y = 0$ that vanishes nowhere, a second solution $y_2$ independent of it is sought. Independence means $y_2/y_1$ is not constant, so write</p>
 <p>$$y_2 = C(x)\, y_1(x), \qquad C(x) \text{ not constant}$$</p>
@@ -2449,27 +2445,26 @@ the differentiated series again converging uniformly on every closed bounded sub
   <div class="page-card" id="p2-pg18">
     <div class="page-number">Page 18</div>
     <div class="page-content">
-      <p>$$\therefore y = a e^{-\frac{b}{2}x} + c_2 xe^{-\frac{b}{2}x}$$</p>
-<p>Solve higher-order equations in the same way.</p>
-<p>(4) Solve non-homogeneous equations.</p>
-<p>- Generally, $z_0 = \int_{x_0}^{x} \frac{y_1(t) y_1(x) + y_1(t) y_2(x)}{W(t)} \cdot f(t) \cdot dt$.</p>
-<p>- $z = a y_1 + c_2 y_2 + z_0$.</p>
-<p>Specifically, if the non-homogeneous term $f(x) = P_n(x) e^{ax}$ (a is a complex number, $P_n$ is a polynomial).</p>
-<p>1) If $\mu$ is not a characteristic root of the homogeneous equation, then the non-homogeneous differential equation has the form:</p>
-<p>$$z_0 = Q_n(x) e^{ax}$$</p>
-<ul>
-<li>If $\mu$ is a single characteristic root of the homogeneous equation, then:</li>
-</ul>
-<p>$$z_0 = x Q_n(x) e^{ax}$$</p>
-<p>3) If $\mu$ is a double characteristic root of the homogeneous equation, then:</p>
-<p>$$z_0 = x^2 Q_n(x) e^{ax}$$</p>
-<p>Substitute the special solution $z_0(x)$ into the non-homogeneous equation. Through comparison of coefficients, determine $Q_n(x)$.</p>
-<p>For $y'' + py' + qy = f(x)$, $f(x) = Re[f_1(x) + f_2(x)]$ (where $f_1(x) e^{ax}$ also satisfies $P_n(x) e^{ax}$).</p>
-<p>We need to solve the two equations:</p>
-<p>$$f_1(x) = y'' + py' + qy$$</p>
-<p>$$f_2(x) = y'' + py' + qy$$</p>
-<p>The solution $z_1(x) + z_2(x)$ is the special solution of the non-homogeneous equation.</p>
-<p>For the Euler equation $\sum_{i=0}^{n} a_i x^i y^{(i)} = 0$, by substituting $t = \ln x$, we can obtain a homogeneous equation with constant coefficients.</p>
+<p>so that, in the repeated-root case $\Delta = 0$,</p>
+$$ y = C_1 e^{-\frac{p}{2}x} + C_2\,x\,e^{-\frac{p}{2}x} $$
+<p>Higher-order constant-coefficient equations are solved the same way: a root $\lambda$ of multiplicity $k$ contributes $e^{\lambda x}, xe^{\lambda x}, \ldots, x^{k-1}e^{\lambda x}$.</p>
+
+<p><strong>(4) The non-homogeneous equation.</strong> In general, from the variation-of-constants formula of the previous page,</p>
+$$ z_0(x) = \int_{x_0}^{x}\frac{y_1(t)\,y_2(x) - y_1(x)\,y_2(t)}{W(t)}\;f(t)\,dt, \qquad z = C_1y_1 + C_2y_2 + z_0 $$
+<p><strong>The method of undetermined coefficients.</strong> When $f(x) = P_n(x)\,e^{\mu x}$ with $P_n$ a polynomial of degree $n$ and $\mu \in \mathbb{C}$, a particular solution can be found by matching coefficients:</p>
+<ol>
+<li>$\mu$ not a root of the characteristic equation: $\quad z_0 = Q_n(x)\,e^{\mu x}$</li>
+<li>$\mu$ a simple root: $\quad z_0 = x\,Q_n(x)\,e^{\mu x}$</li>
+<li>$\mu$ a double root: $\quad z_0 = x^2 Q_n(x)\,e^{\mu x}$</li>
+</ol>
+<p>with $Q_n$ a polynomial of the same degree $n$ and undetermined coefficients. Substituting $z_0$ into the equation and comparing coefficients of like powers determines $Q_n$. (In general the power of $x$ in front is the multiplicity of $\mu$ as a characteristic root.)</p>
+<p><strong>Trigonometric right-hand sides.</strong> A term $P_n(x)e^{\alpha x}\cos\beta x$ or $P_n(x)e^{\alpha x}\sin\beta x$ is handled by writing it as the real or imaginary part of $P_n(x)e^{(\alpha + i\beta)x}$, solving the complex equation by the rule above, and taking that part of the answer. More generally, by linearity, if</p>
+$$ f(x) = f_1(x) + f_2(x) $$
+<p>and $z_1$, $z_2$ solve $y'' + py' + qy = f_1$ and $y'' + py' + qy = f_2$ respectively, then $z_1 + z_2$ solves the equation with right-hand side $f$ &mdash; the superposition principle for the particular solution.</p>
+<p><strong>The Euler equation.</strong></p>
+$$ \sum_{i=0}^{n} a_i\,x^{i}\,y^{(i)} = 0 $$
+<p>has variable coefficients, but the substitution $t = \ln x$ (for $x > 0$) turns it into a constant-coefficient equation: each $x^i y^{(i)}$ becomes a constant-coefficient combination of derivatives in $t$, since $x\dfrac{d}{dx} = \dfrac{d}{dt}$. Equivalently, try $y = x^{\lambda}$ directly and solve the resulting indicial equation for $\lambda$.</p>
+    
     </div>
   </div>
 
@@ -2477,30 +2472,26 @@ the differentiated series again converging uniformly on every closed bounded sub
   <div class="page-card" id="p2-pg19">
     <div class="page-number">Page 19</div>
     <div class="page-content">
-      <ul>
-<li>First-order linear constant coefficient differential equations.</li>
-</ul>
-<p>$$\dot{y} = Ay + f(x)$$</p>
-<p>$$\dot{y} = (y_1, y_2, ..., y_n)^T, A(x) = (a_{ij}(x))_{n \times n}, f(x) = (f_1(x), f_2(x), ..., f_n(x))^T$$</p>
-<p>Second-order linear constant coefficient differential equations are a special case of first-order linear differential equations.</p>
+<p><strong>First-order linear systems with constant coefficients</strong></p>
+$$ \vec{y}\,' = A\vec{y} + \vec{f}(x), \qquad \vec{y} = (y_1, y_2, \ldots, y_n)^{\mathsf{T}}, \quad A = (a_{ij})_{n\times n}, \quad \vec{f} = (f_1, \ldots, f_n)^{\mathsf{T}} $$
+<p>A single $n$-th order equation is the special case obtained by setting $y_1 = y$, $y_2 = y'$, &hellip;, $y_n = y^{(n-1)}$, so the system is the general form, not a different subject.</p>
+<p><strong>Structure of the solutions.</strong> The solutions of the homogeneous system $\vec{y}\,' = A\vec{y}$ form a linear space of dimension $n$; the general solution of the non-homogeneous system is the general solution of the homogeneous one plus any particular solution.</p>
+<p><strong>Solving the homogeneous system.</strong> Try $\vec{y} = \vec{p}\,e^{\lambda x}$ with $\vec{p}$ a constant vector. Then $\vec{y}\,' = \lambda\vec{p}\,e^{\lambda x}$ and $A\vec{y} = A\vec{p}\,e^{\lambda x}$, so</p>
+$$ \big(A - \lambda E\big)\vec{p} = \vec{0} $$
+<p>that is, $\lambda$ must be an eigenvalue of $A$ and $\vec{p}$ a corresponding eigenvector.</p>
 <ul>
-<li>Structure of the solution of first-order linear differential equations.</li>
+<li><strong>Distinct real eigenvalues</strong> $\lambda_1 \neq \lambda_2$. The eigenvectors $\vec{p}_1$, $\vec{p}_2$ are independent, so
+  $$ \vec{y} = C_1\vec{p}_1 e^{\lambda_1 x} + C_2\vec{p}_2 e^{\lambda_2 x} $$
+</li>
+<li><strong>Complex conjugate eigenvalues</strong> $\lambda_{1,2} = \alpha \pm i\beta$. The eigenvectors are still independent &mdash; over $\mathbb{C}$ &mdash; and are conjugates of each other, $\vec{p}_2 = \overline{\vec{p}_1}$. To get real solutions, take the real and imaginary parts of $\vec{p}_1 e^{\lambda_1 x}$:
+  $$ \vec{y} = C_1\,\operatorname{Re}\big[\vec{p}_1 e^{(\alpha+i\beta)x}\big] + C_2\,\operatorname{Im}\big[\vec{p}_1 e^{(\alpha+i\beta)x}\big] = e^{\alpha x}\Big(C_1\big[\vec{u}\cos\beta x - \vec{v}\sin\beta x\big] + C_2\big[\vec{u}\sin\beta x + \vec{v}\cos\beta x\big]\Big) $$
+  writing $\vec{p}_1 = \vec{u} + i\vec{v}$.</li>
+<li><strong>A repeated eigenvalue</strong> $\lambda_1 = \lambda_2 = \lambda$. If it still has two independent eigenvectors, the first case applies unchanged. If it has only one, $\vec{p}$, a second solution is sought as
+  $$ \vec{y}_2 = \big(\vec{p}\,x + \vec{q}\big)e^{\lambda x} $$
+  Substituting gives $\big(A - \lambda E\big)\vec{q} = \vec{p}$, which determines a <em>generalised</em> eigenvector $\vec{q}$. (A bare $\vec{p}_2\,xe^{\lambda x}$ will not do: the $x$ term forces the extra constant vector $\vec{q}$.)</li>
 </ul>
-<p>The solution set of a first-order linear constant coefficient differential equation is a linear space of dimension n. The general solution of a non-homogeneous equation can be expressed as the general solution of the corresponding homogeneous equation plus a particular solution of the non-homogeneous equation.</p>
-<ul>
-<li>Solution of constant coefficient linear systems.</li>
-</ul>
-<p>Given $$\dot{y} = Ay + f(x)$$, the corresponding homogeneous equation $$\dot{y} = Ay$$ has the solution $$y = Pe^{Ax}$$. Substituting into $$(A - \lambda E)P = 0$$, we get $$\lambda$$ is an eigenvalue of A, and P is an eigenvector of A.</p>
-<ul>
-<li>If the eigenvalues $$\lambda_1$$ and $$\lambda_2$$ are not equal, the corresponding eigenvectors $$\vec{p}_1$$ and $$\vec{p}_2$$ are linearly independent. The general solution of $$\dot{y} = Ay$$ is $$\vec{p}_1 e^{\lambda_1 x}$$ and $$\vec{p}_2 e^{\lambda_2 x}$$.</li>
-</ul>
-<p>The general solution of $$\dot{y} = Ay + f(x)$$ is $$y = C_1 \vec{p}_1 e^{\lambda_1 x} + C_2 \vec{p}_2 e^{\lambda_2 x}$$.</p>
-<p>If the eigenvalues are complex conjugates, the corresponding eigenvectors are linearly dependent. The general solution of $$\dot{y} = Ay$$ is $$\vec{p}_1 e^{\lambda_1 x}$$ and $$\vec{p}_2 e^{\lambda_2 x}$$.</p>
-<ul>
-<li>If the eigenvalues $$\lambda_1 = \lambda_2$$, the general solution of $$\dot{y} = Ay$$ is $$\vec{p}_1 e^{\lambda_1 x} + \vec{p}_2 xe^{\lambda_1 x}$$.</li>
-</ul>
-<p>The general solution of $$\dot{y} = Ay + f(x)$$ is $$y = C_1 \vec{p}_1 e^{\lambda_1 x} + C_2 \vec{p}_2 xe^{\lambda_1 x}$$.</p>
-<p>For systems of more than two equations, the rules are similar.</p>
+<p>In every case the general solution of $\vec{y}\,' = A\vec{y} + \vec{f}$ is this general homogeneous solution plus a particular solution, found by variation of constants on the next page. For larger systems the same rules apply eigenvalue by eigenvalue, with Jordan blocks supplying the powers of $x$.</p>
+    
     </div>
   </div>
 
@@ -2524,27 +2515,29 @@ the differentiated series again converging uniformly on every closed bounded sub
   <div class="page-card" id="p2-pg21">
     <div class="page-number">Page 21</div>
     <div class="page-content">
-      <p>Fourier Analysis and Laplace Transform.</p>
-<ul>
-<li>Orthogonal Basis of Functions {1, sin(nπx/L), cos(nπx/L), sin(2nπx/L), cos(2nπx/L), ...}</li>
-</ul>
-<p>Basis norm: $\displaystyle \left\|\cos\frac{n\pi x}{L}\right\|^2 = \int_{-L}^{L}\cos^2\frac{n\pi x}{L}\,dx = \frac{1}{2}\int_{-L}^{L}\left(1 + \cos\frac{2n\pi x}{L}\right)dx = L$, and likewise for $\sin\dfrac{n\pi x}{L}$, while $\|1\|^2 = 2L$.</p>
-<p>Projecting $f$ on this orthogonal basis and dividing by the squared norms gives</p>
-<p>= (a_0/2) + ∑[n=1,∞] (a_n cos(nπx/L) + b_n sin(nπx/L)) (at the continuity points).</p>
-<p>Where a_n = (1/L) ∫[-L, L] f(x) cos(nπx/L) dx, n=0,1,2,...</p>
-<p>b_n = (1/L) ∫[-L, L] f(x) sin(nπx/L) dx, n=1,2,...</p>
-<ul>
-<li>Fourier Integral Formula:</li>
-</ul>
-<p>f(x) = (a_0/2) + ∑[n=1,∞] (a_n cos(nπx/L) + b_n sin(nπx/L))</p>
-<p>$$= \frac{1}{2L}\int_{-L}^{L} f(t)\,dt + \sum_{n=1}^{\infty}\frac{1}{L}\int_{-L}^{L} f(t)\left[\cos\frac{n\pi t}{L}\cos\frac{n\pi x}{L} + \sin\frac{n\pi t}{L}\sin\frac{n\pi x}{L}\right]dt$$</p>
-<p>$$= \frac{1}{2L}\int_{-L}^{L} f(t)\,dt + \sum_{n=1}^{\infty}\frac{1}{L}\int_{-L}^{L} f(t)\cos\frac{n\pi (x - t)}{L}\,dt$$</p>
-<p>Let $u_n = \dfrac{n\pi}{L}$, so that $\Delta u_n = u_n - u_{n-1} = \dfrac{\pi}{L}$.</p>
-<p>$$\therefore\ \sum_{n=1}^{\infty}\frac{1}{L}\int_{-L}^{L} f(t)\cos\frac{n\pi(x-t)}{L}\,dt = \frac{1}{\pi}\sum_{n=1}^{\infty}\left[\int_{-L}^{L} f(t)\cos u_n(x-t)\,dt\right]\Delta u_n$$</p>
-<p>which is a Riemann sum in the variable $u$.</p>
-<p>When L → +∞, ∆u_n → 0, so the above formula becomes ∑[n=1,∞] (1/π) ∫[-L, L] f(t) cos(u_n (x-t)) dt ∆u_n = ∫[0, +∞] φ(u) du</p>
-<p>∴ f(x) = (1/π) ∫[0, +∞] du ∫[-∞, +∞] f(t) cos(u (x-t)) dt -∞ &lt; x &lt; +∞.</p>
-<p>= ∫[0, +∞] [a(u) cos(ux) + b(u) sin(ux)] du.</p>
+<p><strong>Fourier analysis and the Laplace transform</strong></p>
+<p><strong>An orthogonal system of functions</strong> on $[-L, L]$:</p>
+$$ \left\{1,\ \cos\frac{\pi x}{L},\ \sin\frac{\pi x}{L},\ \cos\frac{2\pi x}{L},\ \sin\frac{2\pi x}{L},\ \ldots,\ \cos\frac{n\pi x}{L},\ \sin\frac{n\pi x}{L},\ \ldots\right\} $$
+<p>any two distinct members having zero inner product $\int_{-L}^{L} \varphi_m\varphi_n\,dx$.</p>
+<p>Their squared norms are</p>
+$$ \left\|\cos\frac{n\pi x}{L}\right\|^2 = \int_{-L}^{L}\cos^2\frac{n\pi x}{L}\,dx = \frac{1}{2}\int_{-L}^{L}\left(1 + \cos\frac{2n\pi x}{L}\right)dx = L $$
+<p>and likewise $\left\|\sin\frac{n\pi x}{L}\right\|^2 = L$, while $\|1\|^2 = 2L$.</p>
+<p>Projecting $f$ on the system and dividing by these squared norms gives the <strong>Fourier series</strong>, valid at every point of continuity:</p>
+$$ f(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty}\left(a_n\cos\frac{n\pi x}{L} + b_n\sin\frac{n\pi x}{L}\right) $$
+$$ a_n = \frac{1}{L}\int_{-L}^{L} f(x)\cos\frac{n\pi x}{L}\,dx \ \ (n = 0, 1, 2, \ldots), \qquad b_n = \frac{1}{L}\int_{-L}^{L} f(x)\sin\frac{n\pi x}{L}\,dx \ \ (n = 1, 2, \ldots) $$
+<p>the factor $\tfrac12$ on $a_0$ arising because $\|1\|^2 = 2L$ rather than $L$. At a jump the series converges to $\tfrac12[f(x^-) + f(x^+)]$.</p>
+
+<p><strong>The Fourier integral.</strong> Substituting the coefficients back into the series,</p>
+$$ f(x) = \frac{1}{2L}\int_{-L}^{L} f(t)\,dt + \sum_{n=1}^{\infty}\frac{1}{L}\int_{-L}^{L} f(t)\left[\cos\frac{n\pi t}{L}\cos\frac{n\pi x}{L} + \sin\frac{n\pi t}{L}\sin\frac{n\pi x}{L}\right]dt $$
+$$ = \frac{1}{2L}\int_{-L}^{L} f(t)\,dt + \sum_{n=1}^{\infty}\frac{1}{L}\int_{-L}^{L} f(t)\cos\frac{n\pi(x-t)}{L}\,dt $$
+<p>Put $u_n = \dfrac{n\pi}{L}$, so that $\Delta u_n = u_n - u_{n-1} = \dfrac{\pi}{L}$. The sum becomes</p>
+$$ \sum_{n=1}^{\infty}\frac{1}{L}\int_{-L}^{L} f(t)\cos u_n(x-t)\,dt = \frac{1}{\pi}\sum_{n=1}^{\infty}\left[\int_{-L}^{L} f(t)\cos u_n(x-t)\,dt\right]\Delta u_n $$
+<p>a Riemann sum in $u$. If $f$ is absolutely integrable on $\mathbb{R}$, the first term tends to $0$ as $L \to \infty$ and the sum tends to an integral, giving the <strong>Fourier integral formula</strong></p>
+$$ f(x) = \frac{1}{\pi}\int_{0}^{+\infty} du \int_{-\infty}^{+\infty} f(t)\cos u(x-t)\,dt, \qquad -\infty &lt; x &lt; +\infty $$
+<p>Expanding $\cos u(x-t) = \cos ut\cos ux + \sin ut \sin ux$ puts this in the form</p>
+$$ f(x) = \int_{0}^{+\infty}\big[a(u)\cos ux + b(u)\sin ux\big]\,du, \qquad a(u) = \frac{1}{\pi}\int_{-\infty}^{+\infty} f(t)\cos ut\,dt, \quad b(u) = \frac{1}{\pi}\int_{-\infty}^{+\infty} f(t)\sin ut\,dt $$
+<p>the continuous analogue of the Fourier series, with $a(u)$, $b(u)$ in place of $a_n$, $b_n$.</p>
+    
     </div>
   </div>
 
@@ -2552,27 +2545,28 @@ the differentiated series again converging uniformly on every closed bounded sub
   <div class="page-card" id="p2-pg22">
     <div class="page-number">Page 22</div>
     <div class="page-content">
-      <ul>
-<li>Fourier Transform</li>
-</ul>
-<p>$$f(x) = \frac{1}{2\pi} \int_{-\infty}^{+\infty} du \int_{-\infty}^{+\infty} f(t) \cos{u(x-t)} dt$$</p>
-<p>$$= \frac{1}{2\pi} \int_{-\infty}^{+\infty} du \int_{-\infty}^{+\infty} f(t) \cos{u(x-t)} dt \quad (\cos{u(x-t)} is u's even function)$$</p>
-<p>$$= \frac{1}{2\pi} \int_{-\infty}^{+\infty} du \int_{-\infty}^{+\infty} f(t) [\cos{u(x-t)} + i\sin{u(x-t)}] dt \quad (\sin{u(x-t)} is u's odd function)$$</p>
-<p>$$= \frac{1}{2\pi} \int_{-\infty}^{+\infty} du \int_{-\infty}^{+\infty} f(t) e^{iux} dt$$</p>
-<p>$$= \frac{1}{2\pi} \int_{-\infty}^{+\infty} e^{iux} du \int_{-\infty}^{+\infty} f(t) e^{-itu} dt$$</p>
-<p>$$= \frac{1}{2\pi} \int_{-\infty}^{+\infty} F(u) e^{iux} du$$</p>
-<p>$$F(u) is the Fourier transform of f(x), F(u) = \int_{-\infty}^{+\infty} f(t) e^{-itu} dt, written as F(u) = F[f(x)]$$</p>
-<p>$$f(x) = \frac{1}{2\pi} \int_{-\infty}^{+\infty} F(u) e^{iux} du is the Fourier inverse transform, written as f(x) = F^{-1}[F(u)]$$</p>
-<p>Differentiation property: If f(x) is absolutely integrable and continuous on (-∞, +∞), and its first derivative also satisfies the Dirichlet condition, then</p>
-<p>$$F[f'(x)] = iuF[f(x)]$$</p>
-<p>$$F[f'(x)] = \int_{-\infty}^{+\infty} f'(x) e^{-itu} dx = f(x) e^{-itu} \Big|_{-\infty}^{+\infty} + iu \int_{-\infty}^{+\infty} f(x) e^{-itu} dx$$</p>
-<p>$$= iuF[f(x)]$$</p>
-<p>$$\therefore F[f^{(n)}(x)] = (iu)^n F[f(x)]$$</p>
-<p>$$F[\int_{-\infty}^{+\infty} f(x) dx] = \frac{1}{iu} F[f(x)]$$</p>
-<p>$$\because \frac{d^n F(u)}{du^n} = F[-ix^n f(x)]$$</p>
-<p>Convolution property: If f1(x) and f2(x) are absolutely integrable and satisfy the Dirichlet condition on (-∞, +∞), then</p>
-<p>$$F[f_1(x) * f_2(x)] = F_1(u) F_2(u)$$</p>
-<p>f1 and f2's convolution: f1(x) * f2(x) = ∫_{-∞}^{+∞} f1(y) f2(x-y) dy.</p>
+<p><strong>The Fourier transform.</strong> Start from the Fourier integral and extend the outer integral to the whole line, which is legitimate because $\cos u(x-t)$ is even in $u$:</p>
+$$ f(x) = \frac{1}{\pi}\int_{0}^{+\infty} du\int_{-\infty}^{+\infty} f(t)\cos u(x-t)\,dt = \frac{1}{2\pi}\int_{-\infty}^{+\infty} du\int_{-\infty}^{+\infty} f(t)\cos u(x-t)\,dt $$
+<p>The companion integral with $\sin u(x-t)$ vanishes, being odd in $u$, so it may be added with a factor $i$ at no cost:</p>
+$$ f(x) = \frac{1}{2\pi}\int_{-\infty}^{+\infty} du\int_{-\infty}^{+\infty} f(t)\big[\cos u(x-t) + i\sin u(x-t)\big]\,dt = \frac{1}{2\pi}\int_{-\infty}^{+\infty} du\int_{-\infty}^{+\infty} f(t)\,e^{\,iu(x-t)}\,dt $$
+<p>Splitting the exponential and separating the variables,</p>
+$$ f(x) = \frac{1}{2\pi}\int_{-\infty}^{+\infty} e^{\,iux}\left[\int_{-\infty}^{+\infty} f(t)\,e^{-iut}\,dt\right]du = \frac{1}{2\pi}\int_{-\infty}^{+\infty} F(u)\,e^{\,iux}\,du $$
+<p>so that</p>
+$$ F(u) = \mathcal{F}\big[f(x)\big] = \int_{-\infty}^{+\infty} f(t)\,e^{-iut}\,dt, \qquad f(x) = \mathcal{F}^{-1}\big[F(u)\big] = \frac{1}{2\pi}\int_{-\infty}^{+\infty} F(u)\,e^{\,iux}\,du $$
+
+<p><strong>Differentiation.</strong> If $f$ is continuous and absolutely integrable on $\mathbb{R}$, $f(x) \to 0$ as $x \to \pm\infty$, and $f'$ satisfies the Dirichlet conditions, then integrating by parts</p>
+$$ \mathcal{F}\big[f'(x)\big] = \int_{-\infty}^{+\infty} f'(x)\,e^{-iux}\,dx = \Big[f(x)\,e^{-iux}\Big]_{-\infty}^{+\infty} + iu\int_{-\infty}^{+\infty} f(x)\,e^{-iux}\,dx = iu\,\mathcal{F}\big[f(x)\big] $$
+<p>the boundary term vanishing. Iterating,</p>
+$$ \mathcal{F}\big[f^{(n)}(x)\big] = (iu)^{n}\,\mathcal{F}\big[f(x)\big], \qquad \mathcal{F}\left[\int_{-\infty}^{x} f(\tau)\,d\tau\right] = \frac{1}{iu}\,\mathcal{F}\big[f(x)\big] $$
+<p>so differentiation becomes multiplication by $iu$ and integration division by it &mdash; which is what turns a differential equation into an algebraic one. Differentiating under the integral sign in the other direction,</p>
+$$ \frac{d^{\,n}F(u)}{du^{\,n}} = \mathcal{F}\big[(-ix)^{n} f(x)\big] $$
+
+<p><strong>Convolution.</strong> For $f_1$, $f_2$ absolutely integrable and satisfying the Dirichlet conditions on $\mathbb{R}$, define</p>
+$$ (f_1 * f_2)(x) = \int_{-\infty}^{+\infty} f_1(y)\,f_2(x - y)\,dy $$
+<p>Then</p>
+$$ \mathcal{F}\big[f_1 * f_2\big] = F_1(u)\,F_2(u), \qquad \mathcal{F}\big[f_1 \cdot f_2\big] = \frac{1}{2\pi}\,F_1(u) * F_2(u) $$
+<p>&mdash; convolution in one domain is multiplication in the other, which is the property that makes the transform useful for linear systems, whose output is the convolution of the input with the impulse response.</p>
+    
     </div>
   </div>
 
