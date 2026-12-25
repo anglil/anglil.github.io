@@ -1619,7 +1619,7 @@ $$ d^n z = \left(\frac{\partial}{\partial x}dx + \frac{\partial}{\partial y}dy\r
 <p>The total differential of f(X) at X0 is:</p>
 <p>$$df(X_0) = A\Delta X + o(\|\Delta X\|)$$</p>
 <p>where A is the Jacobian matrix.</p>
-<p>For an n-variable function, Δf = (a1, a2, ..., an) ΔX. Its Jacobian matrix is a row vector:</p>
+<p>For a scalar function of $n$ variables ($m = 1$), $\Delta f = (a_1, a_2, \ldots, a_n)\,\Delta X$, so the Jacobian matrix is a single row &mdash; the gradient:</p>
 <p>$$\therefore \Delta f_j = (\frac{\partial f_1}{\partial x_1}, \frac{\partial f_1}{\partial x_2}, ..., \frac{\partial f_1}{\partial x_n}) \Delta X$$</p>
 <p>$$\therefore J(f(X_0)) = \begin{bmatrix} \frac{\partial f_1}{\partial x_1} & \frac{\partial f_1}{\partial x_2} & ... & \frac{\partial f_1}{\partial x_n} \\ \frac{\partial f_2}{\partial x_1} & \frac{\partial f_2}{\partial x_2} & ... & \frac{\partial f_2}{\partial x_n} \\ \vdots & \vdots & \ddots & \vdots \\ \frac{\partial f_m}{\partial x_1} & \frac{\partial f_m}{\partial x_2} & ... & \frac{\partial f_m}{\partial x_n} \end{bmatrix} \bigg|_{X_0}$$</p>
 <p>For a composite vector-valued function f(g), we have:</p>
@@ -1637,14 +1637,25 @@ $$ d^n z = \left(\frac{\partial}{\partial x}dx + \frac{\partial}{\partial y}dy\r
   <div class="page-card" id="p1-pg58">
     <div class="page-number">Page 58</div>
     <div class="page-content">
-      <ul>
-<li>Implicit (Vector-valued) Function Existence and Differentiability</li>
-</ul>
-<p>Given an n+1 variable function F(x1, x2, ..., xn, y) in a neighborhood B(P0, r) of point P0(x0, y0), if F(x0, y0) = 0 and ∂F/∂y(x0, y0) ≠ 0, then there exists a δ such that B(x0, δ) × (y0 - η, y0 + η) ⊂ B(P0, r) and for all X ∈ B(x0, δ), there exists a unique y ∈ (y0 - η, y0 + η) satisfying F(X, y) = 0. This establishes an n-variable function y = f(X), such that F(X, f(X)) = 0. And</p>
-<p>$$\frac{\partial y}{\partial x_i} = -\frac{\frac{\partial F}{\partial x_i}(X, y)}{\frac{\partial F}{\partial y}(X, y)}, \quad i = 1, 2, ..., n.$$</p>
-<p>Given m n+m variable functions F1(x1, ..., xn, y1, ..., ym) (i = 1, 2, ..., m) in a neighborhood B(P0, r) of point P0, if Fi(P0) = 0 and ∂(F1, ..., Fm)/∂(y1, ..., ym) is invertible at P0, then there exists a δ and η such that B(x0, δ) × B(y0, η) ⊂ B(P0, r) and for all X ∈ B(x0, δ), there exists a unique Y ∈ B(y0, η) satisfying Fi(X, Y) = 0, i = 1, 2, ..., m. This establishes a vector-valued implicit function Y = f(X). And</p>
-<p>$$J(f(X)) = \frac{\partial(y_1, ..., y_m)}{\partial(x_1, ..., x_n)} = -\left(\frac{\partial(F_1, ..., F_m)}{\partial(y_1, ..., y_m)}\right)^{-1} \frac{\partial(F_1, ..., F_m)}{\partial(x_1, ..., x_n)}.$$</p>
-<p>If Y = f(X), X = g(Y), Rn → Rn, and J(f(X)) is invertible, then J(g(Y)) = [J(f(X))]^{-1}. Thus, J(f^(-1)(Y)) = [J(f(X))]^{-1}. (For the equation F(X, Y) = 0 = f(X) - Y, the implicit vector-valued function X = g(Y) is determined.)</p>
+<p><strong>The implicit function theorem</strong></p>
+<p><strong>Scalar case.</strong> Let $F(x_1, \ldots, x_n, y)$ be continuously differentiable on a neighbourhood $B(P_0, r)$ of $P_0 = (X_0, y_0)$, with</p>
+$$ F(X_0, y_0) = 0, \qquad \frac{\partial F}{\partial y}(X_0, y_0) \neq 0 $$
+<p>Then there are $\delta, \eta > 0$ with $B(X_0, \delta) \times (y_0 - \eta,\ y_0 + \eta) \subset B(P_0, r)$ such that for every $X \in B(X_0, \delta)$ there is exactly one $y \in (y_0-\eta,\ y_0+\eta)$ with $F(X, y) = 0$. This defines a function $y = f(X)$ with $F\big(X, f(X)\big) \equiv 0$, continuously differentiable, and differentiating that identity by the chain rule,</p>
+$$ \frac{\partial F}{\partial x_i} + \frac{\partial F}{\partial y}\,\frac{\partial y}{\partial x_i} = 0 \qquad\Longrightarrow\qquad \frac{\partial y}{\partial x_i} = -\,\frac{\dfrac{\partial F}{\partial x_i}(X, y)}{\dfrac{\partial F}{\partial y}(X, y)}, \qquad i = 1, 2, \ldots, n $$
+
+<p><strong>Vector case.</strong> Let $F_1, \ldots, F_m$ be continuously differentiable functions of the $n + m$ variables $(x_1, \ldots, x_n,\ y_1, \ldots, y_m)$ near $P_0 = (X_0, Y_0)$, with</p>
+$$ F_i(P_0) = 0 \quad (i = 1, \ldots, m), \qquad \frac{\partial(F_1, \ldots, F_m)}{\partial(y_1, \ldots, y_m)}\bigg|_{P_0} \ \text{invertible} $$
+<p>Then there are $\delta, \eta > 0$ with $B(X_0, \delta) \times B(Y_0, \eta) \subset B(P_0, r)$ such that for every $X \in B(X_0, \delta)$ there is exactly one $Y \in B(Y_0, \eta)$ with $F_i(X, Y) = 0$ for all $i$. This defines the vector-valued implicit function $Y = f(X)$, and differentiating the identity $F\big(X, f(X)\big) \equiv \vec{0}$,</p>
+$$ \frac{\partial(F_1, \ldots, F_m)}{\partial(x_1, \ldots, x_n)} + \frac{\partial(F_1, \ldots, F_m)}{\partial(y_1, \ldots, y_m)}\,J\big(f(X)\big) = O $$
+$$ \therefore\ J\big(f(X)\big) = \frac{\partial(y_1, \ldots, y_m)}{\partial(x_1, \ldots, x_n)} = -\left(\frac{\partial(F_1, \ldots, F_m)}{\partial(y_1, \ldots, y_m)}\right)^{-1}\frac{\partial(F_1, \ldots, F_m)}{\partial(x_1, \ldots, x_n)} $$
+<p>the scalar case being $m = 1$, where the inverse is a reciprocal.</p>
+
+<p><strong>The inverse function theorem as a corollary.</strong> For $Y = f(X)$ with $f : \mathbb{R}^n \to \mathbb{R}^n$ continuously differentiable and $J(f(X))$ invertible, apply the vector case to</p>
+$$ F(X, Y) = f(X) - Y = \vec{0} $$
+<p>which determines $X = g(Y)$ locally. Here $\dfrac{\partial F}{\partial X} = J(f(X))$ and $\dfrac{\partial F}{\partial Y} = -E$, so the formula above gives</p>
+$$ J\big(g(Y)\big) = -\big[J(f(X))\big]^{-1}(-E) = \big[J(f(X))\big]^{-1} $$
+<p>that is, $J\big(f^{-1}(Y)\big) = \big[J(f(X))\big]^{-1}$ &mdash; the matrix version of $(f^{-1})' = 1/f'$.</p>
+    
     </div>
   </div>
 
@@ -1816,7 +1827,7 @@ $$ S = \iint_{D_{xy}} \sqrt{1 + \left(\frac{\partial z}{\partial x}\right)^2 + \
 <p>$$\int_{L} f(x, y, z)\,dl = \lim_{\Delta \to 0}\sum_{i=1}^{n} f(\xi_i, \eta_i, \zeta_i)\,\Delta l_i$$</p>
 <p>(1) $$\int_{AB} f(x, y, z) dl = \int_{BA} f(x, y, z) dl$$</p>
 <p>(2) $$\int_{L} f(x, y, z) dl = \int_{L_1} f(x, y, z) dl + \int_{L_2} f(x, y, z) dl$$</p>
-<p>(3) Mean Value Theorem: If the function f(x, y, z) is continuous on L, then there exists a point (ξ, η, ζ) in L such that $$\int_{L} f(x, y, z) dl = f(\xi, \eta, \zeta) L$$</p>
+<p>(3) <strong>Mean value theorem.</strong> If $f$ is continuous on $L$, there is a point $(\xi, \eta, \zeta) \in L$ with</p><p>$$\int_{L} f(x, y, z)\,dl = f(\xi, \eta, \zeta)\cdot |L|$$</p><p>where $|L|$ is the length of the curve.</p>
 <p>$$dl = \sqrt{[x'(t)]^2 + [y'(t)]^2 + [z'(t)]^2} dt$$</p>
 <p>$$\therefore \int_{L} f(x, y, z) dl = \int_{a}^{b} f(x(t), y(t), z(t)) \sqrt{[x'(t)]^2 + [y'(t)]^2 + [z'(t)]^2} dt$$</p>
 <p>2. First-Kind Surface Integral</p>
@@ -2029,20 +2040,16 @@ $$ \Delta w = a\,\Delta z + o(\Delta z), \qquad \Delta z \to 0 $$
       <ul>
 <li>Analytic Functions - Extension of Elementary Real Functions</li>
 </ul>
-<p>ω = f(z) is defined in Ω ⊂ C. z₀ is an interior point of Ω. If there exists r > 0 such that f(z) is differentiable in B(z₀, r), then f(z) is analytic at z₀.</p>
-<p>Functions analytic in Ω:</p>
+<p>Let $w = f(z)$ be defined on $\Omega \subseteq \mathbb{C}$ and let $z_0$ be an interior point of $\Omega$. If $f$ is differentiable at every point of some disc $B(z_0, r)$, then $f$ is <strong>analytic</strong> at $z_0$. $f$ is analytic <em>in</em> $\Omega$ when it is analytic at every point of $\Omega$.</p>
 <ul>
 <li>$f$ is analytic in $\Omega$ $\iff$ it is differentiable at every point of $\Omega$ $\iff$ $u$ and $v$ are differentiable in $\Omega$ and satisfy the Cauchy&ndash;Riemann equations there. Continuity of the four partial derivatives, together with C&ndash;R, is a convenient <em>sufficient</em> condition.</li>
-<li>Points in Ω where f(z) is not analytic: singular points.</li>
+<li>A point of $\Omega$ at which $f$ fails to be analytic is a <strong>singular point</strong>.</li>
 </ul>
-<p>f(x) is a real-valued function defined on I ⊂ R. F(z) is a complex-valued function defined in Ω ⊂ C. If I ⊂ Ω, x ∈ I, f(x) = F(x), and F(z) is analytic in Ω, then F(z) is an analytic extension of f(x).</p>
-<ul>
-<li>Polynomials: P(z) = aₙzⁿ + aₙ₋₁zⁿ⁻¹ + ... + a₁z + a₀. In C, the analytic extension is:</li>
-</ul>
-<p>P(z) = aₙzⁿ + aₙ₋₁zⁿ⁻¹ + ... + a₁z + a₀</p>
-<ul>
-<li>Trigonometric and Hyperbolic Functions:</li>
-</ul>
+<p><strong>Analytic continuation.</strong> Let $f(x)$ be real-valued on an interval $I \subset \mathbb{R}$ and let $F(z)$ be defined on $\Omega \subseteq \mathbb{C}$ with $I \subset \Omega$. If $F$ is analytic in $\Omega$ and $F(x) = f(x)$ for every $x \in I$, then $F$ is an <strong>analytic continuation</strong> of $f$. By the identity theorem it is unique: two analytic functions agreeing on a set with a limit point in $\Omega$ agree throughout $\Omega$.</p>
+<p><strong>1. Polynomials.</strong> For $P(x) = a_nx^n + a_{n-1}x^{n-1} + \cdots + a_1x + a_0$ the continuation is got by simply writing $z$ for $x$,</p>
+<p>$$P(z) = a_nz^n + a_{n-1}z^{n-1} + \cdots + a_1z + a_0$$</p>
+<p>which is entire, with $P'(z) = na_nz^{n-1} + \cdots + a_1$. Rational functions continue the same way, analytic except at the zeros of the denominator.</p>
+<p><strong>2. Trigonometric and hyperbolic functions.</strong></p>
 <p>On $\mathbb{R}$ the two functions satisfy $\cos x = \dfrac{e^{ix} + e^{-ix}}{2}$ and $\sin x = \dfrac{e^{ix} - e^{-ix}}{2i}$. Since $e^{z}$ is entire, the right-hand sides make sense for every complex $z$ and agree with $\cos x$, $\sin x$ on the real axis, so they <em>are</em> the analytic continuations:</p>
 <p>$$\cos z = \frac{e^{iz} + e^{-iz}}{2}, \qquad \sin z = \frac{e^{iz} - e^{-iz}}{2i}$$</p>
 <p>and by the identity theorem they are the only ones.</p>
@@ -2095,26 +2102,28 @@ $$ \oint_\gamma u\,dx - v\,dy = \iint_D \left(-\frac{\partial v}{\partial x} - \
   <div class="page-card" id="p2-pg5">
     <div class="page-number">Page 5</div>
     <div class="page-content">
-      <p><strong>Cauchy Integral Formula:</strong></p>
-<p>Let the region $D$ have boundary $\partial D$. If $f$ is analytic in $D$ and continuous on $\overline{D} = D \cup \partial D$, then for every $z \in D$</p>
-<p>$$f(z) = \frac{1}{2\pi i}\oint_{\partial D} \frac{f(\xi)}{\xi - z}\,d\xi$$</p>
-<p>Proof: ∀z ∈ D, let F(ξ) = f(ξ) / (ξ - z). Then F(ξ) is analytic in D except at z.</p>
-<p>Consider a circle Lp centered at z with radius ρ > 0. By Cauchy's integral theorem in the complex plane, ∫(∂D) f(ξ) / (ξ - z) dξ + ∫(Lp) f(ξ) / (ξ - z) dξ = 0.</p>
-<p>∴ ∫(∂D) f(ξ) / (ξ - z) dξ = ∫(Lp) f(ξ) / (ξ - z) dξ.</p>
-<p>To prove the original formula, we need to show ∫(Lp) f(ξ) / (ξ - z) dξ = 2πi f(z).</p>
-<p>Let ξ - z = ρe^(iθ), θ: 0~2π.</p>
-<p>Then ∫(Lp) dξ / (ξ - z) = ∫(0 to 2π) iρe^(iθ) / ρe^(iθ) dθ = i ∫(0 to 2π) dθ = 2πi.</p>
-<p>∴ | ∫(Lp) f(ξ) / (ξ - z) dξ - 2πi f(z) | = | ∫(Lp) f(ξ) / (ξ - z) dξ - ∫(Lp) f(z) / (ξ - z) dξ |</p>
-<p>= | ∫(Lp) (f(ξ) - f(z)) / (ξ - z) dξ |</p>
-<p>∵ ∀ε > 0, ∃δ > 0, such that 0 &lt; ρ &lt; δ, | f(ξ) - f(z) | &lt; ε.</p>
-<p>so, by the ML estimate on the circle of radius $\rho$, $\left|\oint_{L_\rho}\frac{f(\xi)}{\xi - z}d\xi - 2\pi i f(z)\right| \le \frac{\varepsilon}{\rho}\cdot 2\pi\rho = 2\pi\varepsilon$. The left side does not depend on $\rho$, and $\varepsilon$ was arbitrary, so it is zero.</p>
-<p>Thus, the function f(ξ) in region D can be uniquely determined by its values on the boundary ∂D.</p>
-<p>Furthermore, f^(n)(z) = n! / (2πi) ∫(∂D) f(ξ) / (ξ - z)^(n+1) dξ, z ∈ D, n = 1, 2, 3.</p>
-<p>By Cauchy's integral formula, for $\Delta z \neq 0$,</p>
-<p>$$\frac{f(z + \Delta z) - f(z)}{\Delta z} = \frac{1}{2\pi i}\oint_{\partial D} \frac{f(\xi)}{(\xi - z - \Delta z)(\xi - z)}\,d\xi$$</p>
-<p>so, comparing with the candidate value $\dfrac{1}{2\pi i}\displaystyle\oint_{\partial D}\frac{f(\xi)}{(\xi - z)^2}d\xi$,</p>
-<p>$$\left| \frac{f(z+\Delta z) - f(z)}{\Delta z} - \frac{1}{2\pi i}\oint_{\partial D}\frac{f(\xi)}{(\xi - z)^2}d\xi \right| = \frac{1}{2\pi}\left| \oint_{\partial D} f(\xi)\left[\frac{1}{(\xi - z - \Delta z)(\xi - z)} - \frac{1}{(\xi - z)^2}\right] d\xi \right|$$</p>
-<p>$$= \frac{1}{2\pi}\left| \oint_{\partial D} \frac{\Delta z\, f(\xi)}{(\xi - z - \Delta z)(\xi - z)^2}\, d\xi \right|$$</p>
+<p><strong>Cauchy's integral formula.</strong> Let the region $D$ have boundary $\partial D$. If $f$ is analytic in $D$ and continuous on $\overline{D} = D \cup \partial D$, then for every $z \in D$</p>
+$$ f(z) = \frac{1}{2\pi i}\oint_{\partial D}\frac{f(\xi)}{\xi - z}\,d\xi $$
+<p><strong>Proof.</strong> Fix $z \in D$ and put $F(\xi) = \dfrac{f(\xi)}{\xi - z}$, analytic in $D$ except at $\xi = z$. Excise a small disc: let $L_\rho$ be the circle $|\xi - z| = \rho$, traversed anticlockwise, with $\rho$ small enough that it lies in $D$. On the region between $\partial D$ and $L_\rho$ the function $F$ is analytic, so by Cauchy's theorem for a multiply connected region,</p>
+$$ \oint_{\partial D}\frac{f(\xi)}{\xi - z}\,d\xi = \oint_{L_\rho}\frac{f(\xi)}{\xi - z}\,d\xi $$
+<p>for every such $\rho$. It remains to show that the right-hand side equals $2\pi i\,f(z)$.</p>
+<p>First, with $\xi - z = \rho e^{i\theta}$, $\theta$ from $0$ to $2\pi$, so that $d\xi = i\rho e^{i\theta}d\theta$,</p>
+$$ \oint_{L_\rho}\frac{d\xi}{\xi - z} = \int_0^{2\pi}\frac{i\rho e^{i\theta}}{\rho e^{i\theta}}\,d\theta = i\int_0^{2\pi} d\theta = 2\pi i $$
+<p>Hence</p>
+$$ \left|\oint_{L_\rho}\frac{f(\xi)}{\xi - z}\,d\xi - 2\pi i\,f(z)\right| = \left|\oint_{L_\rho}\frac{f(\xi)}{\xi - z}\,d\xi - \oint_{L_\rho}\frac{f(z)}{\xi - z}\,d\xi\right| = \left|\oint_{L_\rho}\frac{f(\xi) - f(z)}{\xi - z}\,d\xi\right| $$
+<p>Since $f$ is continuous at $z$, given $\varepsilon > 0$ there is a $\delta > 0$ with $|f(\xi) - f(z)| &lt; \varepsilon$ whenever $|\xi - z| &lt; \delta$. Taking $0 &lt; \rho &lt; \delta$, the integrand is bounded by $\varepsilon/\rho$ on a circle of length $2\pi\rho$, so by the $ML$ estimate</p>
+$$ \left|\oint_{L_\rho}\frac{f(\xi)}{\xi - z}\,d\xi - 2\pi i\,f(z)\right| \le \frac{\varepsilon}{\rho}\cdot 2\pi\rho = 2\pi\varepsilon $$
+<p>The left-hand side does not depend on $\rho$, and $\varepsilon$ was arbitrary, so it is zero. $\blacksquare$</p>
+<p>So the values of an analytic function inside $D$ are determined completely by its values on $\partial D$ &mdash; nothing like this holds for real differentiable functions.</p>
+
+<p><strong>Derivatives of all orders.</strong></p>
+$$ f^{(n)}(z) = \frac{n!}{2\pi i}\oint_{\partial D}\frac{f(\xi)}{(\xi - z)^{n+1}}\,d\xi, \qquad z \in D,\quad n = 1, 2, 3, \ldots $$
+<p><strong>Proof for $n = 1$.</strong> By Cauchy's formula, for $\Delta z \neq 0$ small,</p>
+$$ \frac{f(z + \Delta z) - f(z)}{\Delta z} = \frac{1}{2\pi i}\oint_{\partial D}\frac{f(\xi)}{(\xi - z - \Delta z)(\xi - z)}\,d\xi $$
+<p>Comparing with the candidate value $\dfrac{1}{2\pi i}\displaystyle\oint_{\partial D}\frac{f(\xi)}{(\xi-z)^2}\,d\xi$,</p>
+$$ \left|\frac{f(z+\Delta z) - f(z)}{\Delta z} - \frac{1}{2\pi i}\oint_{\partial D}\frac{f(\xi)}{(\xi - z)^2}d\xi\right| = \frac{1}{2\pi}\left|\oint_{\partial D} f(\xi)\left[\frac{1}{(\xi - z - \Delta z)(\xi - z)} - \frac{1}{(\xi-z)^2}\right]d\xi\right| $$
+$$ = \frac{1}{2\pi}\left|\oint_{\partial D}\frac{\Delta z\; f(\xi)}{(\xi - z - \Delta z)(\xi - z)^2}\,d\xi\right| $$
+    
     </div>
   </div>
 
@@ -2189,21 +2198,21 @@ $$ \oint_\gamma u\,dx - v\,dy = \iint_D \left(-\frac{\partial v}{\partial x} - \
   <div class="page-card" id="p2-pg8">
     <div class="page-number">Page 8</div>
     <div class="page-content">
-      <ul>
-<li>Alternating Series' Leibniz Test Method:</li>
-<li>If (-1)^(n-1)U_n (U_n > 0) and U_n ≥ U_{n+1} and U_n → 0, then ∑(-1)^(n-1)U_n converges.</li>
-<li>(Can also prove convergence of ∑U_n and ∑(-1)^(n-1)U_n by Cauchy's convergence test).</li>
-</ul>
-<p>Absolute Convergence: ∑|U_n| converges implies ∑U_n converges (U_n and ∑U_n are alternating series).</p>
-<p>Conditional Convergence: ∑U_n converges, ∑|U_n| diverges. (∑U_n and ∑|U_n| both diverge)</p>
+<p><strong>Alternating series &mdash; Leibniz's test.</strong> If $u_n > 0$ with</p>
+$$ u_n \ge u_{n+1} \quad \text{for all } n, \qquad \lim_{n\to\infty} u_n = 0 $$
+<p>then $\sum_{n=1}^{\infty}(-1)^{n-1}u_n$ converges, its sum lies between any two consecutive partial sums, and the remainder satisfies $|r_n| \le u_{n+1}$. (It also follows from the Cauchy criterion, since the bracketed partial sums telescope.)</p>
+<p><strong>Absolute and conditional convergence.</strong></p>
 <ul>
-<li>The rearrangement of absolutely convergent series is also absolutely convergent, with the same sum S. Using D'Alembert and Cauchy's direct method, the rearrangement of conditionally convergent series can be equal to any real number (Riemann).</li>
+<li>If $\sum|u_n|$ converges then $\sum u_n$ converges, and the series is <strong>absolutely convergent</strong>. (From $0 \le u_n + |u_n| \le 2|u_n|$ and comparison, or directly from the Cauchy criterion with $\left|\sum_{k=n+1}^{n+p}u_k\right| \le \sum_{k=n+1}^{n+p}|u_k|$.)</li>
+<li>If $\sum u_n$ converges but $\sum|u_n|$ diverges, the series is <strong>conditionally convergent</strong> &mdash; for instance $\sum\dfrac{(-1)^{n-1}}{n}$, which converges to $\ln 2$ while $\sum\dfrac{1}{n}$ diverges.</li>
 </ul>
+<p><strong>Rearrangement.</strong> A rearrangement of an absolutely convergent series is again absolutely convergent, with the same sum $S$. For a conditionally convergent series the opposite is true: <strong>Riemann's theorem</strong> says its terms can be rearranged to converge to <em>any</em> prescribed real number, or to diverge to $\pm\infty$. The reason is that the positive and the negative parts each diverge, so either can be drawn on as long as needed.</p>
 <ul>
 <li><strong>Cauchy product.</strong> If $\sum_{n=0}^{\infty} u_n = U$ and $\sum_{n=0}^{\infty} v_n = V$ both converge absolutely, put
-$$w_n = \sum_{k=0}^{n} u_k v_{n-k} = u_0 v_n + u_1 v_{n-1} + \cdots + u_n v_0$$
+$$ w_n = \sum_{k=0}^{n} u_k v_{n-k} = u_0v_n + u_1v_{n-1} + \cdots + u_nv_0 $$
 Then $\sum w_n$ converges absolutely and $\sum_{n=0}^{\infty} w_n = UV$. (Mertens: absolute convergence of one of the two series, with the other merely convergent, already gives $\sum w_n = UV$; without it the product series may diverge.)</li>
 </ul>
+    
     </div>
   </div>
 
@@ -2261,7 +2270,7 @@ the differentiated series again converging uniformly on every closed bounded sub
     <div class="page-number">Page 11</div>
     <div class="page-content">
       <p><strong>Power series, Laurent series (two-sided series)</strong></p>
-<p>Each complex power series ∑Cn(z-a)^n has a convergence circle |z-a|=R.</p>
+<p>Every complex power series $\sum_{n=0}^{\infty} C_n(z-a)^n$ has a circle of convergence $|z - a| = R$.</p>
 <p>In the interior of the convergence circle, the series converges absolutely.</p>
 <p>In the exterior, the series diverges.</p>
 <p>On the boundary, the series may converge or diverge.</p>
@@ -3189,10 +3198,8 @@ $$ S'(x) = \frac{d}{dx}\sum_{n=1}^{\infty} u_n(x) = \sum_{n=1}^{\infty}\frac{d}{
   <div class="page-card" id="p3-pg1">
     <div class="page-number">Page 1</div>
     <div class="page-content">
-      <p>B5 Notebook</p>
-<p>8mm</p>
-<p>"BEIFA" is awarded the titles of National Celebrated Export Commodity To Be Given Special Support, National Celebrated Product in Writing Instrument Manufacturing Industry, Provincial Celebrated Product in Zhejiang Province, Provincial</p>
-<p>多元微积分</p>
+<p class="front-matter"><em>Notebook cover.</em> A B5 notebook, 8&nbsp;mm ruled, carrying the manufacturer's printed advertising. The handwritten title is <span lang="zh">多元微积分</span> &mdash; Multivariable Calculus.</p>
+    
     </div>
   </div>
 
@@ -3200,21 +3207,33 @@ $$ S'(x) = \frac{d}{dx}\sum_{n=1}^{\infty} u_n(x) = \sum_{n=1}^{\infty}\frac{d}{
   <div class="page-card" id="p3-pg2">
     <div class="page-number">Page 2</div>
     <div class="page-content">
-      <p>Chapter 1: Multivariable Functions and Their Calculus</p>
-<p>n-dimensional Euclidean space: R^n = { (x_1, x_2, ..., x_n) | x_i ∈ R, i = 1, 2, ..., n }</p>
-<p>For addition and scalar multiplication, R^n is a linear space over the real numbers.</p>
-<p>Euclidean distance: ||X - Y||_n = √(Σ^(n)_(i=1) (x_i - y_i)^2) : positivity, symmetry, triangle inequality</p>
-<p>n-variable function: Let Ω ⊂ R^n, if for any point X ∈ Ω, there exists a unique value u ∈ R^1 corresponding to it, the corresponding rule is an n-variable function: f: Ω ⊂ R^n → R^1, X → u.</p>
-<p>Example: u = √(1 - x^2 - y^2) (x, y) ∈ D ⊂ R^2</p>
-<p>Example: Implicit representation: F(x_1, x_2, ..., x_n, u) = 0. (under certain conditions)</p>
-<p>R^n → R^m vector-valued function: Let Ω ⊂ R^n, if for any point X ∈ Ω, there exists a vector Y ∈ R^m corresponding to it, the corresponding rule is a vector-valued function from Ω to R^m. Each component y_j (j = 1, 2, ..., m) of Y = (y_1, y_2, ..., y_m) is an n-variable function: y_j = f_j(x_1, x_2, ..., x_n), (x_1, ..., x_n) ∈ Ω.</p>
-<p>Example: { x = R sin u cos v u ∈ [0, π] y = R sin u sin v v ∈ [0, 2π) z = R cos u R^2 → R^3</p>
-<p>Vector-valued function limit: lim_(X→X_0) f(X) = A (A ∈ R^m):</p>
-<p>∀ε > 0, ∃δ > 0, ∀X ∈ Ω and 0 &lt; ||X - X_0||_n &lt; δ → ||f(X) - A||_m &lt; ε.</p>
-<p>lim_(X→X_0) f_j(X) = a_j, j = 1, 2, ..., m.</p>
-<p>Proof of limit non-existence: counterexample of different limits.</p>
-<p>Proof of limit existence: use ε-δ through inequality proof.</p>
-<p>Vector-valued function continuity: f(X) is continuous at X_0 point. ∀ε > 0, ∃δ > 0, ∀X: ||X - X_0||_n &lt; δ, → ||f(X) - f(X_0)||_m &lt; ε.</p>
+<h3>Chapter 1. Functions of several variables and their calculus</h3>
+<p><strong>$n$-dimensional Euclidean space.</strong></p>
+$$ \mathbb{R}^n = \big\{(x_1, x_2, \ldots, x_n) \mid x_i \in \mathbb{R},\ i = 1, 2, \ldots, n\big\} $$
+<p>a linear space over $\mathbb{R}$ under componentwise addition and scalar multiplication, with the Euclidean distance</p>
+$$ \|X - Y\|_n = \sqrt{\sum_{i=1}^{n}(x_i - y_i)^2} $$
+<p>which is positive definite, symmetric, and satisfies the triangle inequality.</p>
+
+<p><strong>Function of $n$ variables.</strong> Let $\Omega \subseteq \mathbb{R}^n$. A rule assigning to each $X \in \Omega$ exactly one $u \in \mathbb{R}$ is a function of $n$ variables,</p>
+$$ f : \Omega \subseteq \mathbb{R}^n \to \mathbb{R}, \qquad X \mapsto u $$
+<p><em>Example.</em> $u = \sqrt{1 - x^2 - y^2}$, $(x,y) \in D \subseteq \mathbb{R}^2$ &mdash; the upper unit hemisphere, with $D$ the closed unit disc.</p>
+<p><em>Implicit form.</em> $F(x_1, x_2, \ldots, x_n, u) = 0$, which defines $u$ as a function of $X$ under the conditions of the implicit function theorem.</p>
+
+<p><strong>Vector-valued function.</strong> A rule assigning to each $X \in \Omega \subseteq \mathbb{R}^n$ a vector $Y \in \mathbb{R}^m$. Each component is a function of $n$ variables:</p>
+$$ y_j = f_j(x_1, x_2, \ldots, x_n), \qquad j = 1, 2, \ldots, m, \quad (x_1, \ldots, x_n) \in \Omega $$
+<p><em>Example.</em> The sphere of radius $R$, as a map $\mathbb{R}^2 \to \mathbb{R}^3$:</p>
+$$ \begin{cases} x = R\sin u \cos v \\ y = R\sin u \sin v \\ z = R\cos u \end{cases} \qquad u \in [0, \pi],\quad v \in [0, 2\pi) $$
+
+<p><strong>Limit.</strong> $\lim\limits_{X \to X_0} f(X) = A \in \mathbb{R}^m$ means</p>
+$$ \forall \varepsilon > 0\ \ \exists \delta > 0\ \ \forall X \in \Omega \ \text{with}\ 0 &lt; \|X - X_0\|_n &lt; \delta: \quad \|f(X) - A\|_m &lt; \varepsilon $$
+<p>equivalently $\lim\limits_{X\to X_0} f_j(X) = a_j$ for $j = 1, \ldots, m$.</p>
+<ul>
+<li>To disprove a limit: approach along two paths giving different values.</li>
+<li>To prove one: bound $\|f(X) - A\|$ by a function of $\|X - X_0\|$ alone and run the $\varepsilon$&ndash;$\delta$ argument.</li>
+</ul>
+<p><strong>Continuity.</strong> $f$ is continuous at $X_0$ when</p>
+$$ \forall \varepsilon > 0\ \ \exists \delta > 0\ \ \forall X \in \Omega \ \text{with}\ \|X - X_0\|_n &lt; \delta: \quad \|f(X) - f(X_0)\|_m &lt; \varepsilon $$
+    
     </div>
   </div>
 
@@ -3222,18 +3241,26 @@ $$ S'(x) = \frac{d}{dx}\sum_{n=1}^{\infty} u_n(x) = \sum_{n=1}^{\infty}\frac{d}{
   <div class="page-card" id="p3-pg3">
     <div class="page-number">Page 3</div>
     <div class="page-content">
-      <p>Theorem: Continuous vector-valued functions are closed under addition, subtraction, multiplication, and composition. Continuous vector-valued functions have the extreme value theorem and the intermediate value theorem.</p>
-<p>kth order infinitesimal function: $p^k = ||x - x_0||^k$. If $\frac{f(x)}{p^k} = constant$ as $x \to x_0$, then $f(x)$ is of kth order.</p>
-<p>e.g., $f(x) = \sum_{i,j=1}^n a_{ij} x_i x_j = O(p^2)$.</p>
-<p>n-ary function's total differential: $u = f(x)$ is defined in the ball $B(x_0, r)$. For $x \in B(x_0, r)$, $\Delta u = f(x) - f(x_0) = a_1(x_1 - x_1^0) + \ldots + a_n(x_n - x_n^0) + o(p)$. Then $u$ is differentiable at $x_0$, where $o(p)$ is the higher-order infinitesimal differential.</p>
-<p>As $x - x_0 \to 0$, $f(x) \to f(x_0)$, so differentiable functions are continuous at $x_0$.</p>
-<p>By the definition of total differential, if the n-ary function $u = f(x)$ is differentiable at $x_0$, then its partial derivatives $\frac{\partial u}{\partial x_1}(x_0), \ldots, \frac{\partial u}{\partial x_n}(x_0)$ all exist, and $a_i = \frac{\partial u}{\partial x_i}(x_0)$.</p>
-<p>The converse of the above proposition is not true.</p>
-<p>By the definition of total differential, if $u$ has all partial derivatives at $x_0$, and $\Delta u - \frac{\partial u}{\partial x_1} \Delta x_1 - \ldots - \frac{\partial u}{\partial x_n} \Delta x_n$ is of higher-order infinitesimal $p$, then $u$ is differentiable at $x_0$. Otherwise, it is not differentiable.</p>
-<p>To determine differentiability, a sufficient condition is: if $u$ has all partial derivatives at $x_0$ and they are continuous, then $u$ is differentiable at $x_0$.</p>
-<p>Where $x^0 = (cos\alpha_1, cos\alpha_2, \ldots, cos\alpha_n)$, if $u$ is differentiable at $x_0$, then</p>
-<p>$\frac{\partial u}{\partial t}|_{p^0} = \frac{\partial u}{\partial x_1}|_{p^0} cos\alpha_1 + \ldots + \frac{\partial u}{\partial x_n}|_{p^0} cos\alpha_n$ (differentiable implies directional derivative exists)</p>
-<p>$\frac{\partial u}{\partial t}|_{p^0} = \frac{\partial u}{\partial x_1}|_{p^0} cos\alpha_1 + \ldots + \frac{\partial u}{\partial x_n}|_{p^0} cos\alpha_n$ (differentiable implies directional derivative exists)</p>
+<p><strong>Theorem.</strong> Sums, differences, products and compositions of continuous vector-valued functions are continuous; and on a closed bounded set a continuous scalar function attains its extreme values and, if the set is connected, takes every intermediate value.</p>
+
+<p><strong>Infinitesimals of order $k$.</strong> With $\rho = \|X - X_0\|$, a function $f$ is an infinitesimal of order $k$ at $X_0$ when $\dfrac{f(X)}{\rho^{\,k}}$ stays bounded as $X \to X_0$, written $f = O(\rho^{\,k})$; it is of order <em>higher</em> than $k$ when the quotient tends to $0$, written $o(\rho^{\,k})$.</p>
+<p><em>Example.</em> A quadratic form $f(X) = \sum_{i,j=1}^{n} a_{ij}x_ix_j = O(\rho^{2})$, since $|f| \le \big(\sum_{i,j}|a_{ij}|\big)\rho^2$.</p>
+
+<p><strong>The total differential.</strong> Let $u = f(X)$ be defined on $B(X_0, r)$. If for $X \in B(X_0, r)$</p>
+$$ \Delta u = f(X) - f(X_0) = a_1\big(x_1 - x_1^{0}\big) + \cdots + a_n\big(x_n - x_n^{0}\big) + o(\rho) $$
+<p>then $f$ is differentiable at $X_0$, and the linear part $du = \sum_i a_i\,dx_i$ is the total differential.</p>
+<p>Letting $X \to X_0$ gives $f(X) \to f(X_0)$, so <strong>differentiable $\Rightarrow$ continuous</strong>.</p>
+<p>Taking $X - X_0$ along the $i$-th axis shows that all partial derivatives exist, with</p>
+$$ a_i = \frac{\partial u}{\partial x_i}(X_0), \qquad du = \frac{\partial u}{\partial x_1}dx_1 + \cdots + \frac{\partial u}{\partial x_n}dx_n $$
+<p><strong>The converse is false:</strong> the existence of all partial derivatives does not give differentiability.</p>
+<p><strong>Test from the definition.</strong> $f$ is differentiable at $X_0$ exactly when</p>
+$$ \lim_{\rho \to 0}\frac{\Delta u - \dfrac{\partial u}{\partial x_1}\Delta x_1 - \cdots - \dfrac{\partial u}{\partial x_n}\Delta x_n}{\rho} = 0 $$
+<p>and not differentiable when this limit is non-zero or fails to exist.</p>
+<p><strong>Sufficient condition.</strong> If all the partial derivatives exist near $X_0$ and are continuous at $X_0$, then $f$ is differentiable there. (Again not necessary.)</p>
+
+<p><strong>Directional derivative.</strong> For a unit direction $\vec{T} = (\cos\alpha_1, \cos\alpha_2, \ldots, \cos\alpha_n)$, if $f$ is differentiable at $P_0$ then the directional derivative exists and</p>
+$$ \left.\frac{\partial u}{\partial \vec{T}}\right|_{P_0} = \left.\frac{\partial u}{\partial x_1}\right|_{P_0}\cos\alpha_1 + \cdots + \left.\frac{\partial u}{\partial x_n}\right|_{P_0}\cos\alpha_n $$
+    
     </div>
   </div>
 
@@ -3241,19 +3268,25 @@ $$ S'(x) = \frac{d}{dx}\sum_{n=1}^{\infty} u_n(x) = \sum_{n=1}^{\infty}\frac{d}{
   <div class="page-card" id="p3-pg4">
     <div class="page-number">Page 4</div>
     <div class="page-content">
-      <p>The gradient of an n-variable function u at point X0 is the vector of partial derivatives. The direction of the maximum directional derivative is the unit vector in that direction. (If differentiable, it exists and is non-zero).</p>
-<p>grad u(X0) = (∂u/∂x1, ∂u/∂x2, ..., ∂u/∂xn) → (x1, ..., xn): R^n → R^n</p>
-<p>Theorem: u = f(x) in Ω has k-order partial derivatives (u is k-order differentiable in Ω) then u has r-order mixed partial derivatives (2 ≤ r ≤ k) and the order of differentiation is irrelevant.</p>
-<p>The higher-order differential of an n-variable function: d^k u = (∂u/∂x1 dx1 + ... + ∂u/∂xn dxn)^k = D^k u</p>
-<p>D: linear operator</p>
-<p>Vector-valued function differentiation: ∆f = f(x0 + ∆x) - f(x0) = A ∆x + o(∥∆x∥). A ∆x: f(x) has a differential d f(x0); o(∥∆x∥) is higher-order infinitesimal as ∥x - x0∥.</p>
-<p>Vector-valued function is differentiable at x0 if and only if each component (n-variable) function is differentiable at x0. Among them</p>
-<p>A = J(f(x0)) = (∂f1/∂x1, ..., ∂fm/∂xn) = (∇f1) |x0, ..., (∇fm) |x0.</p>
-<p>= (∂(f1, ..., fm)/∂(x1, ..., xn)) |x0.</p>
-<p>Chain rule for vector-valued functions: If u = g(x) is differentiable at x0, y = f(u) at u0 = g(x0) is differentiable, then f ∘ g is differentiable at x0. d(f ∘ g)(x0) = J[f(u0)] ∙ J[g(x0)]. That is</p>
-<p>J[f ∘ g(x0)] = J[f(u0)] ∙ J[g(x0)].</p>
-<p>i = 1, ..., n.</p>
-<p>Example: y = f(u1, u2, ..., um), uj = gj(x1, ..., xn), j = 1, ..., m.</p>
+<p><strong>The gradient.</strong> The vector of partial derivatives at $X_0$,</p>
+$$ \operatorname{grad} u(X_0) = \nabla u(X_0) = \left(\frac{\partial u}{\partial x_1},\ \frac{\partial u}{\partial x_2},\ \ldots,\ \frac{\partial u}{\partial x_n}\right)\bigg|_{X_0} $$
+<p>so that $\dfrac{\partial u}{\partial \vec{T}} = \nabla u \cdot \vec{T}$. Among all unit directions the quotient $\nabla u \cdot \vec{T} = \|\nabla u\|\cos\theta$ is greatest when $\vec{T}$ points along $\nabla u$; so the gradient gives the direction of fastest increase, and $\|\nabla u\|$ is that greatest rate. As a map, $\operatorname{grad} : \mathbb{R}^n \to \mathbb{R}^n$ sends a scalar field to a vector field.</p>
+
+<p><strong>Theorem (Clairaut).</strong> If $u = f(X)$ has continuous partial derivatives up to order $k$ on $\Omega$, then its mixed partials of every order $r$ with $2 \le r \le k$ are independent of the order of differentiation.</p>
+<p><strong>Higher differentials.</strong> With $x_1, \ldots, x_n$ independent,</p>
+$$ d^{\,k}u = \left(\frac{\partial}{\partial x_1}dx_1 + \cdots + \frac{\partial}{\partial x_n}dx_n\right)^{k} u = D^{k}u $$
+<p>the operator $D$ being linear, and the power expanded by the multinomial theorem &mdash; legitimate precisely because the mixed partials commute.</p>
+
+<p><strong>Differentiating a vector-valued function.</strong> $f : \Omega \subseteq \mathbb{R}^n \to \mathbb{R}^m$ is differentiable at $X_0$ when there is a matrix $A$ with</p>
+$$ \Delta f = f(X_0 + \Delta X) - f(X_0) = A\,\Delta X + o\big(\|\Delta X\|\big) $$
+<p>and then $df(X_0) = A\,\Delta X$. This holds if and only if each component $f_j$ is differentiable at $X_0$, and $A$ is the <strong>Jacobian matrix</strong>, whose rows are the gradients of the components:</p>
+$$ A = J\big(f(X_0)\big) = \begin{pmatrix} \dfrac{\partial f_1}{\partial x_1} & \cdots & \dfrac{\partial f_1}{\partial x_n} \\[6pt] \vdots & & \vdots \\[4pt] \dfrac{\partial f_m}{\partial x_1} & \cdots & \dfrac{\partial f_m}{\partial x_n}\end{pmatrix}\Bigg|_{X_0} = \begin{pmatrix} \nabla f_1 \\ \vdots \\ \nabla f_m\end{pmatrix}\Bigg|_{X_0} = \frac{\partial(f_1, \ldots, f_m)}{\partial(x_1, \ldots, x_n)}\bigg|_{X_0} $$
+
+<p><strong>Chain rule.</strong> If $u = g(X)$ is differentiable at $X_0$ and $y = f(u)$ is differentiable at $u_0 = g(X_0)$, then $f \circ g$ is differentiable at $X_0$ and</p>
+$$ J\big[(f\circ g)(X_0)\big] = J\big[f(u_0)\big]\cdot J\big[g(X_0)\big] $$
+<p>&mdash; the derivative of a composition is the product of the derivatives, now as matrices. Written out for $y = f(u_1, \ldots, u_m)$ with $u_j = g_j(x_1, \ldots, x_n)$,</p>
+$$ \frac{\partial y}{\partial x_i} = \sum_{j=1}^{m}\frac{\partial f}{\partial u_j}\,\frac{\partial u_j}{\partial x_i}, \qquad i = 1, \ldots, n $$
+    
     </div>
   </div>
 
@@ -3263,11 +3296,11 @@ $$ S'(x) = \frac{d}{dx}\sum_{n=1}^{\infty} u_n(x) = \sum_{n=1}^{\infty}\frac{d}{
     <div class="page-content">
       <p>The Existence of Implicit Functions (Multivariate or Vector-Valued Functions):</p>
 <ul>
-<li>For an n+1 variable function F(x1, x2, ..., xn, y) in a neighborhood B(x0, y0, r) of point (x0, y0), if F is k-times continuously differentiable and F(x0, y0) = 0, ∂F/∂y(x0, y0) ≠ 0, then there exists an n-variable implicit function y = f(x), such that F(x, f(x)) = 0. The function f is k-times continuously differentiable.</li>
+<li>For an n+1 variable function F(x1, x2, ..., xn, y) in a neighbourhood $B\big((X_0, y_0),\, r\big)$, if $F$ is $k$ times continuously differentiable with $F(X_0, y_0) = 0$ and $\dfrac{\partial F}{\partial y}(X_0, y_0) \neq 0$, then there is an implicit function $y = f(X)$ of $n$ variables with $F\big(X, f(X)\big) \equiv 0$, itself $k$ times continuously differentiable.</li>
 </ul>
 <p>$$\frac{\partial y}{\partial x_i} = -\frac{\partial F / \partial x_i}{\partial F / \partial y}\,(x, y), \qquad i = 1, 2, \ldots, n$$</p>
 <p>$$\frac{\partial^2 y}{\partial x_j \partial x_i} = -\frac{\partial}{\partial x_j}\left[\frac{\partial F / \partial x_i}{\partial F / \partial y}\big(x,\, y(x)\big)\right]$$</p>
-<p>Where ∂F/∂xi(x, y(x)) is the composite function of ∂F/∂xi(x, y) and y = y(x).</p>
+<p>where $\dfrac{\partial F}{\partial x_i}\big(X,\, y(X)\big)$ means the composite of $\dfrac{\partial F}{\partial x_i}(X, y)$ with $y = y(X)$, so that differentiating it again brings in $\partial y/\partial x_j$ by the chain rule.</p>
 <p>Example: F(x, y, z) = 0, the implicit function z = z(x, y) is 2-times continuously differentiable. Then,</p>
 <p>$$\frac{\partial z}{\partial x} = -\frac{F_x}{F_z}, \qquad \frac{\partial z}{\partial y} = -\frac{F_y}{F_z}$$</p>
 <p>$$\frac{\partial^2 z}{\partial y\, \partial x} = \frac{\partial}{\partial y}\left(-\frac{F_x}{F_z}\right) = -\,\frac{\dfrac{\partial F_x}{\partial y}\,F_z - F_x\,\dfrac{\partial F_z}{\partial y}}{F_z^{\,2}}$$</p>
@@ -3283,20 +3316,23 @@ $$ S'(x) = \frac{d}{dx}\sum_{n=1}^{\infty} u_n(x) = \sum_{n=1}^{\infty}\frac{d}{
   <div class="page-card" id="p3-pg6">
     <div class="page-number">Page 6</div>
     <div class="page-content">
-      <p>The function is continuously differentiable.</p>
-<p>J(f(x)) = ∂(y1, ..., ym) / ∂(x1, ..., xn) = - (∂(E1, ..., Em) / ∂(y1, ..., ym))⁻¹ ∂(F1, ..., Fm) / ∂(x1, ..., xn).</p>
-<p>Let Y = f(X) be a R^n → R^m continuously differentiable vector-valued function. If the Jacobian matrix J(f(X)) is invertible at X ∈ Ω, then f is invertible in B(X, δ). The inverse vector-valued function X = g(Y) is also continuously differentiable. J(g(Y)) = [J(f(X))]⁻¹</p>
-<p>Example: A system of linear equations formed by full-rank matrices.</p>
-<p>Surface's explicit representation: S = z = f(x, y), (x, y) ∈ Dxy ⊂ R^2.</p>
-<p>Tangent plane: z - z0 = (∂f/∂x)(x0, y0)(x - x0) + (∂f/∂y)(x0, y0)(y - y0).</p>
-<p>Normal vector: n = (∂f/∂x, ∂f/∂y, -1) |_p0.</p>
-<p>Tangent plane equation: (∂f/∂x)(x0, y0) = (∂f/∂y)(x0, y0) = -1.</p>
-<p>Surface's parametric representation: S = {x = x(u, v), y = y(u, v), z = z(u, v)}, (u, v) ∈ Duv ⊂ R^2.</p>
-<p>Tangent plane: {x - x0 = (∂x/∂u)(u0, v0)(u - u0) + (∂x/∂v)(u0, v0)(v - v0),</p>
-<p>y - y0 = (∂y/∂u)(u0, v0)(u - u0) + (∂y/∂v)(u0, v0)(v - v0),</p>
-<p>z - z0 = (∂z/∂u)(u0, v0)(u - u0) + (∂z/∂v)(u0, v0)(v - v0)}.</p>
-<p>Normal vector (all tangent lines are perpendicular): n = (∂(y, z) / ∂(u, v), ∂(z, x) / ∂(u, v), ∂(x, y) / ∂(u, v)) |_(u0, v0).</p>
-<p>Tangent plane equation: (∂(y, z) / ∂(u, v)) |_(u0, v0) = (∂(z, x) / ∂(u, v)) |_(u0, v0) = (∂(x, y) / ∂(u, v)) |_(u0, v0).</p>
+<p>and all the functions involved are continuously differentiable. For the vector-valued implicit function $Y = f(X)$ defined by $F_1 = \cdots = F_m = 0$,</p>
+$$ J\big(f(X)\big) = \frac{\partial(y_1, \ldots, y_m)}{\partial(x_1, \ldots, x_n)} = -\left(\frac{\partial(F_1, \ldots, F_m)}{\partial(y_1, \ldots, y_m)}\right)^{-1}\frac{\partial(F_1, \ldots, F_m)}{\partial(x_1, \ldots, x_n)} $$
+<p><strong>Inverse function theorem.</strong> Let $Y = f(X)$ be a continuously differentiable map $\mathbb{R}^n \to \mathbb{R}^n$. If $J(f(X))$ is invertible at a point $X \in \Omega$, then $f$ is invertible on some ball $B(X, \delta)$, the inverse $X = g(Y)$ is continuously differentiable, and</p>
+$$ J\big(g(Y)\big) = \big[J(f(X))\big]^{-1} $$
+<p>The model case is a system of linear equations with a full-rank matrix, where $f(X) = AX$ and $g(Y) = A^{-1}Y$ exactly.</p>
+
+<p><strong>Surfaces: explicit form.</strong> $S : z = f(x,y)$, $(x,y) \in D_{xy} \subseteq \mathbb{R}^2$.</p>
+$$ \text{tangent plane:}\quad z - z_0 = \frac{\partial f}{\partial x}(x_0,y_0)(x - x_0) + \frac{\partial f}{\partial y}(x_0,y_0)(y - y_0) $$
+$$ \text{normal vector:}\quad \vec{n} = \left(\frac{\partial f}{\partial x},\ \frac{\partial f}{\partial y},\ -1\right)\bigg|_{P_0} $$
+$$ \text{normal line:}\quad \frac{x - x_0}{\dfrac{\partial f}{\partial x}(x_0,y_0)} = \frac{y - y_0}{\dfrac{\partial f}{\partial y}(x_0,y_0)} = \frac{z - z_0}{-1} $$
+
+<p><strong>Surfaces: parametric form.</strong> $S : x = x(u,v)$, $y = y(u,v)$, $z = z(u,v)$, $(u,v) \in D_{uv} \subseteq \mathbb{R}^2$. The tangent plane is spanned by $\vec{r}_u$ and $\vec{r}_v$,</p>
+$$ \begin{cases} x - x_0 = x_u(u_0,v_0)(u - u_0) + x_v(u_0,v_0)(v - v_0) \\ y - y_0 = y_u(u_0,v_0)(u - u_0) + y_v(u_0,v_0)(v - v_0) \\ z - z_0 = z_u(u_0,v_0)(u - u_0) + z_v(u_0,v_0)(v - v_0) \end{cases} $$
+<p>and the normal, perpendicular to every tangent line, is $\vec{r}_u \times \vec{r}_v$, whose components are the three Jacobians</p>
+$$ \vec{n} = \left(\frac{\partial(y,z)}{\partial(u,v)},\ \frac{\partial(z,x)}{\partial(u,v)},\ \frac{\partial(x,y)}{\partial(u,v)}\right)\bigg|_{(u_0,v_0)} $$
+$$ \text{normal line:}\quad \frac{x - x_0}{\dfrac{\partial(y,z)}{\partial(u,v)}} = \frac{y - y_0}{\dfrac{\partial(z,x)}{\partial(u,v)}} = \frac{z - z_0}{\dfrac{\partial(x,y)}{\partial(u,v)}} $$
+    
     </div>
   </div>
 
@@ -3304,18 +3340,27 @@ $$ S'(x) = \frac{d}{dx}\sum_{n=1}^{\infty} u_n(x) = \sum_{n=1}^{\infty}\frac{d}{
   <div class="page-card" id="p3-pg7">
     <div class="page-number">Page 7</div>
     <div class="page-content">
-      <p>The surface's implicit function representation: S: F(x, y, z) = 0.</p>
-<p>The tangent plane: $$\left(\frac{\partial F}{\partial x}\right)_{P_0}(x - x_0) + \left(\frac{\partial F}{\partial y}\right)_{P_0}(y - y_0) + \left(\frac{\partial F}{\partial z}\right)_{P_0}(z - z_0) = 0$$</p>
-<p>The normal vector: n = ($\frac{\partial F}{\partial x}$, $\frac{\partial F}{\partial y}$, $\frac{\partial F}{\partial z}$)${}_{P_0}$</p>
-<p>The normal equation: $$\frac{x - x_0}{\frac{\partial F}{\partial x}} = \frac{y - y_0}{\frac{\partial F}{\partial y}} = \frac{z - z_0}{\frac{\partial F}{\partial z}}$$</p>
-<p>The parametric representation of a space curve: L: $$\begin{cases} x = x(t) \\ y = y(t) \\ z = z(t) \end{cases}$$</p>
-<p>The tangent line: $$\begin{cases} x - x_0 = x'(t_0)(t - t_0) \\ y - y_0 = y'(t_0)(t - t_0) \\ z - z_0 = z'(t_0)(t - t_0) \end{cases}$$</p>
-<p>The tangent plane: $$(x'(t_0), y'(t_0), z'(t_0)) \cdot ((x - x_0), (y - y_0), (z - z_0))^T = 0$$</p>
-<p>The implicit function representation of the space curve: $$\begin{cases} F_1(x, y, z) = 0 \\ F_2(x, y, z) = 0 \end{cases}$$</p>
-<p>The tangent plane at P_0: $$\left(\frac{\partial F_1}{\partial x}\right)_{P_0}(x - x_0) + \left(\frac{\partial F_1}{\partial y}\right)_{P_0}(y - y_0) + \left(\frac{\partial F_1}{\partial z}\right)_{P_0}(z - z_0) = 0$$</p>
-<p>$$\left(\frac{\partial F_2}{\partial x}\right)_{P_0}(x - x_0) + \left(\frac{\partial F_2}{\partial y}\right)_{P_0}(y - y_0) + \left(\frac{\partial F_2}{\partial z}\right)_{P_0}(z - z_0) = 0$$</p>
-<p>The intersection of the two tangent planes is the tangent line: T = ($\frac{\partial F_1}{\partial x}$, $\frac{\partial F_1}{\partial y}$, $\frac{\partial F_1}{\partial z}$)${}_{P_0} \times$ ($\frac{\partial F_2}{\partial x}$, $\frac{\partial F_2}{\partial y}$, $\frac{\partial F_2}{\partial z}$)${}_{P_0}$</p>
-<p>Using the tangent direction, the parametric equation of the tangent line can be written.</p>
+<p><strong>Surfaces: implicit form.</strong> $S : F(x, y, z) = 0$.</p>
+$$ \text{tangent plane:}\quad \left(\frac{\partial F}{\partial x}\right)_{P_0}(x - x_0) + \left(\frac{\partial F}{\partial y}\right)_{P_0}(y - y_0) + \left(\frac{\partial F}{\partial z}\right)_{P_0}(z - z_0) = 0 $$
+$$ \text{normal vector:}\quad \vec{n} = \nabla F\big|_{P_0} = \left(\frac{\partial F}{\partial x},\ \frac{\partial F}{\partial y},\ \frac{\partial F}{\partial z}\right)_{P_0} $$
+$$ \text{normal line:}\quad \frac{x - x_0}{\dfrac{\partial F}{\partial x}} = \frac{y - y_0}{\dfrac{\partial F}{\partial y}} = \frac{z - z_0}{\dfrac{\partial F}{\partial z}} $$
+<p>The gradient is normal to the level surface $F = 0$ &mdash; the three forms above are one statement.</p>
+
+<p><strong>Space curves: parametric form.</strong></p>
+$$ L : \begin{cases} x = x(t) \\ y = y(t) \\ z = z(t)\end{cases} $$
+$$ \text{tangent line:}\quad \frac{x - x_0}{x'(t_0)} = \frac{y - y_0}{y'(t_0)} = \frac{z - z_0}{z'(t_0)} $$
+$$ \text{normal plane:}\quad \big(x'(t_0),\ y'(t_0),\ z'(t_0)\big)\cdot\big(x - x_0,\ y - y_0,\ z - z_0\big)^{\mathsf{T}} = 0 $$
+<p>(the plane through $P_0$ perpendicular to the tangent &mdash; a curve has a tangent <em>line</em> and a normal <em>plane</em>, a surface a tangent <em>plane</em> and a normal <em>line</em>).</p>
+
+<p><strong>Space curves: as the intersection of two surfaces.</strong></p>
+$$ L : \begin{cases} F_1(x, y, z) = 0 \\ F_2(x, y, z) = 0\end{cases} $$
+<p>Each surface has its own tangent plane at $P_0$:</p>
+$$ \left(\frac{\partial F_1}{\partial x}\right)_{P_0}(x - x_0) + \left(\frac{\partial F_1}{\partial y}\right)_{P_0}(y - y_0) + \left(\frac{\partial F_1}{\partial z}\right)_{P_0}(z - z_0) = 0 $$
+$$ \left(\frac{\partial F_2}{\partial x}\right)_{P_0}(x - x_0) + \left(\frac{\partial F_2}{\partial y}\right)_{P_0}(y - y_0) + \left(\frac{\partial F_2}{\partial z}\right)_{P_0}(z - z_0) = 0 $$
+<p>and the tangent line of $L$ is where the two planes meet, so its direction is perpendicular to both normals:</p>
+$$ \vec{T} = \nabla F_1\big|_{P_0} \times \nabla F_2\big|_{P_0} $$
+<p>from which the parametric equations of the tangent line follow at once, $\vec{p} = P_0 + \lambda\vec{T}$.</p>
+    
     </div>
   </div>
 
@@ -3323,27 +3368,31 @@ $$ S'(x) = \frac{d}{dx}\sum_{n=1}^{\infty} u_n(x) = \sum_{n=1}^{\infty}\frac{d}{
   <div class="page-card" id="p3-pg8">
     <div class="page-number">Page 8</div>
     <div class="page-content">
-      <p>The second-order Taylor formula with Peano remainder for an n-variable function:</p>
-<p>$$f(\mathbf{x}) = f(\mathbf{x}_0) + J(f(\mathbf{x}_0))\Delta\mathbf{x} + \frac{1}{2!}(\Delta\mathbf{x})^T H(\mathbf{x}_0)\Delta\mathbf{x} + o(\|\Delta\mathbf{x}\|^2)$$</p>
-<p>n-variable function</p>
-<p>Necessary condition for a critical point: f is differentiable at x0 (in all variables), if x0 is a local maximum (minimum) of f, then $$\frac{\partial f}{\partial x_i}(x_0) = 0 \Leftrightarrow \nabla f(x_0) = \vec{0}$$</p>
-<p>If f is twice continuously differentiable in a neighborhood of x0, x0 is a critical point:</p>
-<p>{If H(x0) is positive definite, x0 is a local minimum}</p>
-<p>{If H(x0) is negative definite, x0 is a local maximum}</p>
-<p>Example: Let u = f(x, y, z) = x^3 + y^2 + z^2 + 6xy + 2z. Find the critical points.</p>
-<p>By $$u_x = u_y = u_z = 0$$ we get two critical points P1(6, -18, -1), P2(0, 0, -1)</p>
-<p>The Hessian at P1 is:</p>
-<p>$$H(P_1) = \begin{bmatrix} 36 & 6 & 0 \\ 6 & 2 & 0 \\ 0 & 0 & 2 \end{bmatrix}$$</p>
-<p>The Hessian at P2 is:</p>
-<p>$$H(P_2) = \begin{bmatrix} 0 & 6 & 0 \\ 6 & 2 & 0 \\ 0 & 0 & 2 \end{bmatrix}$$</p>
-<p>∴ P1 is a local minimum, P2 is not a local minimum.</p>
-<p>Conditional extremum problem:</p>
-<p>$$\begin{cases} \min(\max) f(x_1, x_2, \ldots, x_n) \\ g(x_1, x_2, \ldots, x_n) = 0 \end{cases}$$</p>
-<p>Objective function (n variables), constraint.</p>
-<p>Theorem: The conditional extremum problem in Ω has an extremum point at Lagrange function</p>
-<p>$$\mathcal{L}(x_1, x_2, \ldots, x_n, \lambda) = f(x_1, \ldots, x_n) + \lambda g(x_1, \ldots, x_n)$$</p>
-<p>The extremum point of the Lagrange function is the extremum point of the original function.</p>
-<p>Therefore, by solving the Lagrange function to find the extremum points and then substituting them into the objective function to compare the values, we can obtain the solution.</p>
+<p><strong>Second-order Taylor formula with Peano remainder</strong> for a function of $n$ variables:</p>
+$$ f(\mathbf{x}) = f(\mathbf{x}_0) + J\big(f(\mathbf{x}_0)\big)\Delta\mathbf{x} + \frac{1}{2!}(\Delta\mathbf{x})^{\mathsf{T}}H(\mathbf{x}_0)\,\Delta\mathbf{x} + o\big(\|\Delta\mathbf{x}\|^2\big) $$
+
+<p><strong>Necessary condition for an extremum.</strong> If $f$ is differentiable at $\mathbf{x}_0$ and $\mathbf{x}_0$ is a local maximum or minimum, then</p>
+$$ \frac{\partial f}{\partial x_i}(\mathbf{x}_0) = 0 \ \ (i = 1, \ldots, n) \iff \nabla f(\mathbf{x}_0) = \vec{0} $$
+<p><strong>Sufficient condition.</strong> If $f$ is twice continuously differentiable near a critical point $\mathbf{x}_0$:</p>
+<ul>
+<li>$H(\mathbf{x}_0)$ positive definite $\Rightarrow$ strict local minimum;</li>
+<li>$H(\mathbf{x}_0)$ negative definite $\Rightarrow$ strict local maximum;</li>
+<li>$H(\mathbf{x}_0)$ indefinite $\Rightarrow$ saddle point, no extremum;</li>
+<li>$H(\mathbf{x}_0)$ singular and semidefinite $\Rightarrow$ inconclusive.</li>
+</ul>
+
+<p><strong>Example.</strong> $u = f(x,y,z) = x^3 + y^2 + z^2 + 6xy + 2z$. From</p>
+$$ u_x = 3x^2 + 6y = 0, \qquad u_y = 2y + 6x = 0, \qquad u_z = 2z + 2 = 0 $$
+<p>the last gives $z = -1$, the second $y = -3x$, and substituting into the first, $3x^2 - 18x = 3x(x - 6) = 0$. So there are two critical points, $P_1(6, -18, -1)$ and $P_2(0, 0, -1)$. The Hessian is</p>
+$$ H = \begin{bmatrix} 6x & 6 & 0 \\ 6 & 2 & 0 \\ 0 & 0 & 2\end{bmatrix}, \qquad H(P_1) = \begin{bmatrix} 36 & 6 & 0 \\ 6 & 2 & 0 \\ 0 & 0 & 2\end{bmatrix}, \qquad H(P_2) = \begin{bmatrix} 0 & 6 & 0 \\ 6 & 2 & 0 \\ 0 & 0 & 2\end{bmatrix} $$
+<p>The leading principal minors of $H(P_1)$ are $36 > 0$, $36\cdot2 - 36 = 36 > 0$ and $\det = 72 > 0$, so $H(P_1)$ is positive definite and $P_1$ is a strict local minimum. For $H(P_2)$ the second-order minor is $0\cdot 2 - 36 = -36 &lt; 0$, so $H(P_2)$ is indefinite and $P_2$ is a saddle point.</p>
+
+<p><strong>Constrained extrema.</strong></p>
+$$ \begin{cases} \min\ (\text{or } \max)\ f(x_1, x_2, \ldots, x_n) & \text{the objective} \\ g(x_1, x_2, \ldots, x_n) = 0 & \text{the constraint} \end{cases} $$
+<p><strong>Theorem (Lagrange).</strong> If $f$ and $g$ are $C^1$ and $\nabla g \neq \vec{0}$ on the constraint set, then every constrained extremum of $f$ is a <em>critical point</em> of</p>
+$$ \mathcal{L}(x_1, \ldots, x_n, \lambda) = f(x_1, \ldots, x_n) + \lambda\,g(x_1, \ldots, x_n) $$
+<p>that is, it satisfies $\nabla_{\!x}\mathcal{L} = \vec{0}$ and $\partial\mathcal{L}/\partial\lambda = g = 0$. The converse does not hold &mdash; a critical point of $\mathcal{L}$ need not be an extremum &mdash; so one solves the system, substitutes the solutions into $f$, and compares the values, adding the behaviour at the boundary or at infinity when the constraint set is not compact.</p>
+    
     </div>
   </div>
 
@@ -3351,34 +3400,20 @@ $$ S'(x) = \frac{d}{dx}\sum_{n=1}^{\infty} u_n(x) = \sum_{n=1}^{\infty}\frac{d}{
   <div class="page-card" id="p3-pg9">
     <div class="page-number">Page 9</div>
     <div class="page-content">
-      <p><strong>Example</strong></p>
-<p><strong>Space Ellipsoid</strong></p>
-<p>\[</p>
-<p>\left\{</p>
-<p>\begin{array}{l}</p>
-<p>\frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1 \\</p>
-<p>lx + my + nz = 0</p>
-<p>\end{array}</p>
-<p>\right.</p>
-<p>\]</p>
-<p><strong>Objective Function</strong></p>
-<p>\[</p>
-<p>\min(\max) \quad x^2 + y^2 + z^2</p>
-<p>\]</p>
-<p><strong>Constraints:</strong></p>
-<p>\[</p>
-<p>\begin{aligned}</p>
-<p>&\text{Lagrange Function:} \quad L = x^2 + y^2 + z^2 + \lambda_1 \left( \frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} - 1 \right) + \lambda_2 (lx + my + nz) \\</p>
-<p>&\text{First-order conditions:} \\</p>
-<p>&\quad L_x = 2x + \lambda_1 \frac{2x}{a^2} + \lambda_2 l = 0 \\</p>
-<p>&\quad L_y = 2y + \lambda_1 \frac{2y}{b^2} + \lambda_2 m = 0 \\</p>
-<p>&\quad L_z = 2z + \lambda_1 \frac{2z}{c^2} + \lambda_2 n = 0 \\</p>
-<p>&\text{Substitute the constraints:} \\</p>
-<p>&\quad a^* = \left( \frac{B + \sqrt{B^2 - AC}}{A} \right)^{\frac{1}{2}}, \quad b^* = \left( \frac{B - \sqrt{B^2 - AC}}{A} \right)^{\frac{1}{2}} \\</p>
-<p>&\text{Where:} \\</p>
-<p>&\quad A = a^2 l^2 + b^2 m^2 + c^2 n^2, \quad B = \frac{1}{2} \left[ l^2 a^2 (b^2 + c^2) + m^2 b^2 (c^2 + a^2) + n^2 c^2 (a^2 + b^2) \right], \quad C = a^2 b^2 c^2</p>
-<p>\end{aligned}</p>
-<p>\]</p>
+<p><strong>Example &mdash; the semi-axes of a central section of an ellipsoid.</strong> The plane $lx + my + nz = 0$ passes through the centre of the ellipsoid and cuts it in an ellipse; its semi-axes are the extreme distances from the origin to that curve. So</p>
+$$ \text{extremise}\quad f = x^2 + y^2 + z^2 \qquad \text{subject to}\quad \begin{cases} \dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} + \dfrac{z^2}{c^2} = 1 \\[6pt] lx + my + nz = 0\end{cases} $$
+<p>Two constraints, so two multipliers:</p>
+$$ \mathcal{L} = x^2 + y^2 + z^2 + \lambda_1\left(\frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} - 1\right) + \lambda_2\big(lx + my + nz\big) $$
+<p>The first-order conditions are</p>
+$$ \mathcal{L}_x = 2x + \lambda_1\frac{2x}{a^2} + \lambda_2 l = 0, \qquad \mathcal{L}_y = 2y + \lambda_1\frac{2y}{b^2} + \lambda_2 m = 0, \qquad \mathcal{L}_z = 2z + \lambda_1\frac{2z}{c^2} + \lambda_2 n = 0 $$
+<p>together with the two constraints. Solving each of the first three for the coordinate, substituting into the constraints and eliminating the multipliers leaves a quadratic in $\rho^2 = x^2+y^2+z^2$, whose two roots are the squared semi-axes:</p>
+$$ a^{*} = \left(\frac{B + \sqrt{B^2 - AC}}{A}\right)^{1/2}, \qquad b^{*} = \left(\frac{B - \sqrt{B^2 - AC}}{A}\right)^{1/2} $$
+<p>where</p>
+$$ A = a^2l^2 + b^2m^2 + c^2n^2 $$
+$$ B = \tfrac{1}{2}\Big[\,l^2a^2\big(b^2 + c^2\big) + m^2b^2\big(c^2 + a^2\big) + n^2c^2\big(a^2 + b^2\big)\Big] $$
+$$ C = a^2b^2c^2\big(l^2 + m^2 + n^2\big) $$
+<p>The larger root is the major semi-axis, the smaller the minor one; $B^2 \ge AC$ throughout, with equality exactly when the section is a circle.</p>
+    
     </div>
   </div>
 
@@ -3386,20 +3421,25 @@ $$ S'(x) = \frac{d}{dx}\sum_{n=1}^{\infty} u_n(x) = \sum_{n=1}^{\infty}\frac{d}{
   <div class="page-card" id="p3-pg10">
     <div class="page-number">Page 10</div>
     <div class="page-content">
-      <p>Chapter 2: Variable Parameter Integrals</p>
-<p>Definition: I(y) = ∫[a,b] f(x,y) dx, y ∈ [c,d].</p>
-<p>Continuity: f(x,y) is continuous in D = [a,b] x [c,d], then I(y) is continuous in [c,d].</p>
-<p>Ordering: f(x,y) and ∂f/∂y(x,y) are continuous in D = [a,b] x [c,d], then ∀y₀ ∈ (c,d)</p>
-<p>[∂/∂y ∫[a,b] f(x,y) dx]y=y₀ = ∫[a,b] [∂/∂y f(x,y)]y=y₀ dx.</p>
-<p>Leibniz's Formula: f(x,y) and ∂f/∂y(x,y) are continuous in D = [a,b] x [c,d], α(y) and β(y) are in [c,d] and bounded, then</p>
-<p>∂/∂y ∫[α(y),β(y)] f(x,y) dx = ∫[α(y),β(y)] ∂f/∂y(x,y) dx + f(β(y),y) β'(y) - f(α(y),y) α'(y).</p>
-<p>Ordering*: f(x,y) is continuous in D = [a,b] x [c,d], then</p>
-<p>∫[c,d] dy ∫[a,b] f(x,y) dx = ∫[a,b] dx ∫[c,d] f(x,y) dy.</p>
-<p>For improper integrals, add a uniform convergence condition to use the above theorems.</p>
-<p>Example: Calculate ∫[0,∞] (e^(-ax) - e^(-bx)) / x dx (b ≥ a > 0).</p>
-<p>By ∫[a,b] e^(-xy) dy = (e^(-ax) - e^(-bx)) / x, then the original integral = ∫[0,∞] dx ∫[a,b] e^(-xy) dy.</p>
-<p>When a ≤ y ≤ b, |e^(-xy)| ≤ e^(-ax), thus ∫[a,b] e^(-xy) dx in y ∈ [a,b] is uniformly convergent, so</p>
-<p>the original integral = ∫[a,b] dy ∫[0,∞] e^(-xy) dx = ln(b/a).</p>
+<h3>Chapter 2. Integrals depending on a parameter</h3>
+<p><strong>Definition.</strong></p>
+$$ I(y) = \int_a^b f(x, y)\,dx, \qquad y \in [c, d] $$
+<p><strong>Continuity.</strong> If $f(x,y)$ is continuous on $D = [a,b] \times [c,d]$, then $I(y)$ is continuous on $[c,d]$ &mdash; so the limit may be taken under the integral sign,</p>
+$$ \lim_{y \to y_0}\int_a^b f(x,y)\,dx = \int_a^b \lim_{y\to y_0} f(x,y)\,dx $$
+<p><strong>Differentiation under the integral sign.</strong> If $f$ and $\dfrac{\partial f}{\partial y}$ are both continuous on $D$, then for every $y_0 \in (c,d)$</p>
+$$ \left[\frac{\partial}{\partial y}\int_a^b f(x,y)\,dx\right]_{y = y_0} = \int_a^b \left[\frac{\partial f}{\partial y}(x,y)\right]_{y=y_0}\,dx $$
+<p><strong>Leibniz's rule</strong> (variable limits). If in addition $\alpha(y)$ and $\beta(y)$ are differentiable with values in $[a,b]$, then</p>
+$$ \frac{\partial}{\partial y}\int_{\alpha(y)}^{\beta(y)} f(x,y)\,dx = \int_{\alpha(y)}^{\beta(y)}\frac{\partial f}{\partial y}(x,y)\,dx + f\big(\beta(y),\, y\big)\,\beta'(y) - f\big(\alpha(y),\, y\big)\,\alpha'(y) $$
+<p><strong>Exchange of the order of integration.</strong> If $f$ is continuous on $D$, then</p>
+$$ \int_c^d dy\int_a^b f(x,y)\,dx = \int_a^b dx\int_c^d f(x,y)\,dy $$
+<p>For <em>improper</em> integrals all three theorems still hold, but only with the extra hypothesis that the integral converges <strong>uniformly</strong> in the parameter.</p>
+
+<p><strong>Example.</strong> Evaluate $\displaystyle \int_0^{+\infty}\frac{e^{-ax} - e^{-bx}}{x}\,dx$ for $b \ge a > 0$.</p>
+<p>The integrand is itself an integral in a parameter:</p>
+$$ \int_a^b e^{-xy}\,dy = \left[\frac{-e^{-xy}}{x}\right]_{y=a}^{y=b} = \frac{e^{-ax} - e^{-bx}}{x} $$
+<p>so the integral in question equals $\displaystyle\int_0^{+\infty}dx\int_a^b e^{-xy}\,dy$. For $a \le y \le b$ we have $0 &lt; e^{-xy} \le e^{-ax}$, and $\int_0^{+\infty} e^{-ax}dx$ converges, so by the Weierstrass test the inner integral converges uniformly in $y$ on $[a,b]$ and the order may be exchanged:</p>
+$$ \int_0^{+\infty}\frac{e^{-ax} - e^{-bx}}{x}\,dx = \int_a^b dy\int_0^{+\infty} e^{-xy}\,dx = \int_a^b \frac{dy}{y} = \ln\frac{b}{a} $$
+    
     </div>
   </div>
 
@@ -3407,26 +3447,32 @@ $$ S'(x) = \frac{d}{dx}\sum_{n=1}^{\infty} u_n(x) = \sum_{n=1}^{\infty}\frac{d}{
   <div class="page-card" id="p3-pg11">
     <div class="page-number">Page 11</div>
     <div class="page-content">
-      <p>Chapter 3: Double Integrals</p>
-<p>The double integral of a bounded function f(x1, ..., xn) over the bounded region Ω in Rn is:</p>
-<p>$$\int_{\Omega} \ldots \int_{\Omega} f(x_1, ..., x_n) \, dx_1 \ldots dx_n$$</p>
-<p>Theorem: If f is a continuous function on the closed region Ω, then f has a Riemann integral on Ω.</p>
-<p>Double integral variable substitution:</p>
-<p>$$\iint_{D} f(x, y) \, dx \, dy = \iint_{Duv} f(x(u, v), y(u, v)) \left| \frac{D(x, y)}{D(u, v)} \right| \, du \, dv$$</p>
-<p>In polar coordinates:</p>
-<p>$$\begin{cases} x = \rho \cos \varphi \\ y = \rho \sin \varphi \end{cases} (\rho \geq 0, 0 \leq \varphi &lt; 2\pi) \quad d\sigma = dx \, dy = \rho \, d\rho \, d\varphi$$</p>
-<p>Triple integral by cylindrical coordinates:</p>
-<p>$$M(\Omega) = \iiint_{\Omega} \rho(x, y, z) \, dV = \int_{a}^{b} dx \int_{y_1(x)}^{y_2(x)} dy \int_{z_1(x, y)}^{z_2(x, y, z)} \rho(x, y, z) \, dz$$</p>
-<p>Triple integral variable substitution:</p>
-<p>$$\iiint_{\Omega} f(x, y, z) \, dV = \iiint_{\Omega} f(x(r, s, t), y(r, s, t), z(r, s, t)) \left| \frac{D(x, y, z)}{D(r, s, t)} \right| \, dr \, ds \, dt$$</p>
-<p>In cylindrical coordinates:</p>
-<p>$$\begin{cases} x = \rho \cos \varphi \\ y = \rho \sin \varphi \\ z = z \end{cases} \quad \frac{D(x, y, z)}{D(\rho, \varphi, z)} = \rho$$</p>
-<p>In spherical coordinates:</p>
-<p>$$\begin{cases} x = r \sin \varphi \cos \theta \\ y = r \sin \varphi \sin \theta \\ z = r \cos \varphi \end{cases} \quad \frac{D(x, y, z)}{D(r, \varphi, \theta)} = -r^2 \sin \varphi \quad \begin{cases} r \geq 0 \\ 0 \leq \varphi &lt; \pi \\ 0 \leq \theta &lt; 2\pi \end{cases}$$</p>
-<p>Example: Volume of a unit sphere in Rn:</p>
-<p>$$V_n = \int_{\Omega_n} dV = \int_{-1}^{1} dx_n \int_{-1}^{1} \ldots \int_{-1}^{1} dx_1 \ldots dx_{n-1} \quad \Omega_{n-1} = \{ (x_1, \ldots, x_{n-1}) \mid x_1^2 + \ldots + x_{n-1}^2 \leq 1 - x_n^2 \}$$</p>
-<p>$$\therefore V_n = \int_{\Omega_n} (\sqrt{1 - x_n^2})^{n-1} \, dx_n \int_{-1}^{1} \ldots \int_{-1}^{1} du_1 \ldots du_{n-1}$$</p>
-<p>$$\therefore \frac{D(x_1, \ldots, x_{n-1})}{D(u_1, \ldots, u_{n-1})} = (\sqrt{1 - x_n^2})^{n-1} \quad \therefore V_n = \int_{\Omega_n} (\sqrt{1 - x_n^2})^{n-1} \, dx_n \int_{-1}^{1} \ldots \int_{-1}^{1} du_1 \ldots du_{n-1}$$</p>
+<h3>Chapter 3. Multiple integrals</h3>
+<p>The integral of a bounded $f$ over a bounded region $\Omega \subset \mathbb{R}^n$ is</p>
+$$ \idotsint_{\Omega} f(x_1, \ldots, x_n)\,dx_1 \cdots dx_n $$
+<p>defined, as in one variable, as the limit of Riemann sums over partitions of $\Omega$ into small cells.</p>
+<p><strong>Theorem.</strong> A continuous function on a closed bounded region $\Omega$ with boundary of measure zero is Riemann integrable there.</p>
+
+<p><strong>Change of variables (double integral).</strong></p>
+$$ \iint_{D} f(x,y)\,dx\,dy = \iint_{D_{uv}} f\big(x(u,v),\, y(u,v)\big)\left|\frac{\partial(x,y)}{\partial(u,v)}\right|du\,dv $$
+<p>In polar coordinates,</p>
+$$ \begin{cases} x = \rho\cos\varphi \\ y = \rho\sin\varphi \end{cases} \quad (\rho \ge 0,\ 0 \le \varphi &lt; 2\pi), \qquad d\sigma = dx\,dy = \rho\,d\rho\,d\varphi $$
+
+<p><strong>Triple integrals by iteration.</strong></p>
+$$ M(\Omega) = \iiint_{\Omega}\rho(x,y,z)\,dV = \int_a^b dx\int_{y_1(x)}^{y_2(x)}dy\int_{z_1(x,y)}^{z_2(x,y)}\rho(x,y,z)\,dz $$
+<p><strong>Change of variables (triple integral).</strong></p>
+$$ \iiint_{\Omega} f(x,y,z)\,dV = \iiint_{\Omega'} f\big(x(r,s,t),\, y(r,s,t),\, z(r,s,t)\big)\left|\frac{\partial(x,y,z)}{\partial(r,s,t)}\right|dr\,ds\,dt $$
+$$ \text{cylindrical:}\quad \begin{cases} x = \rho\cos\varphi \\ y = \rho\sin\varphi \\ z = z \end{cases} \qquad \left|\frac{\partial(x,y,z)}{\partial(\rho,\varphi,z)}\right| = \rho $$
+$$ \text{spherical:}\quad \begin{cases} x = r\sin\varphi\cos\theta \\ y = r\sin\varphi\sin\theta \\ z = r\cos\varphi \end{cases} \qquad \left|\frac{\partial(x,y,z)}{\partial(r,\varphi,\theta)}\right| = r^2\sin\varphi, \qquad \begin{cases} r \ge 0 \\ 0 \le \varphi \le \pi \\ 0 \le \theta &lt; 2\pi\end{cases} $$
+<p>(the determinant itself is $\pm r^2\sin\varphi$ depending on the order of the columns; the change of variables uses its absolute value).</p>
+
+<p><strong>Example: the volume of the unit ball in $\mathbb{R}^n$.</strong> Slice perpendicular to the last axis. For a fixed $x_n = t \in [-1,1]$, the slice is the $(n-1)$-ball of radius $\sqrt{1-t^2}$:</p>
+$$ \Omega_{n-1}(t) = \Big\{(x_1, \ldots, x_{n-1}) \ \Big|\ x_1^2 + \cdots + x_{n-1}^2 \le 1 - t^2\Big\} $$
+<p>Substituting $x_i = \sqrt{1-t^2}\,u_i$ for $i = 1, \ldots, n-1$ scales it to the unit ball, with Jacobian</p>
+$$ \frac{\partial(x_1, \ldots, x_{n-1})}{\partial(u_1, \ldots, u_{n-1})} = \big(\sqrt{1-t^2}\big)^{\,n-1} $$
+<p>so that the slice has $(n-1)$-volume $V_{n-1}\big(1-t^2\big)^{(n-1)/2}$ and</p>
+$$ V_n = \int_{-1}^{1} V_{n-1}\big(1 - t^2\big)^{\frac{n-1}{2}}\,dt $$
+    
     </div>
   </div>
 
@@ -3434,140 +3480,19 @@ $$ S'(x) = \frac{d}{dx}\sum_{n=1}^{\infty} u_n(x) = \sum_{n=1}^{\infty}\frac{d}{
   <div class="page-card" id="p3-pg12">
     <div class="page-number">Page 12</div>
     <div class="page-content">
-      <p>$$V_n = V_{n-1} \int_{-1}^{1} (\sqrt{1-t^2})^n dt = V_{n-1} \cdot B\left(\frac{1}{2}, \frac{n+1}{2}\right)$$</p>
-<p>$$\therefore V_n = \frac{\Gamma\left(\frac{n+1}{2}\right)}{\Gamma\left(\frac{n+2}{2}\right)} \sqrt{\pi} V_{n-1}$$</p>
-<p>$$\therefore V_{2m} = \frac{\pi^m}{m!}, \quad V_{2m+1} = \frac{2^m \pi^{m-1}}{(2m-1)!}$$</p>
-<p>$$\begin{vmatrix}</p>
-<p>x & y & 1 \\</p>
-<p>x_1 & y_1 & 1 \\</p>
-<p>x_2 & y_2 & 1</p>
-<p>\end{vmatrix} = A$$</p>
-<p>$$\begin{vmatrix}</p>
-<p>x & y & 1 \\</p>
-<p>x_1 & y_1 & 1 \\</p>
-<p>x_3 & y_3 & 1</p>
-<p>\end{vmatrix} = B$$</p>
-<p>$$\begin{vmatrix}</p>
-<p>x & y & 1 \\</p>
-<p>x_1 & y_1 & 1 \\</p>
-<p>x_4 & y_4 & 1</p>
-<p>\end{vmatrix} = C$$</p>
-<p>$$\begin{vmatrix}</p>
-<p>x & y & 1 \\</p>
-<p>x_1 & y_1 & 1 \\</p>
-<p>x_5 & y_5 & 1</p>
-<p>\end{vmatrix} = D$$</p>
-<p>$$\begin{vmatrix}</p>
-<p>x & y & 1 \\</p>
-<p>x_1 & y_1 & 1 \\</p>
-<p>x_6 & y_6 & 1</p>
-<p>\end{vmatrix} = E$$</p>
-<p>$$\begin{vmatrix}</p>
-<p>x & y & 1 \\</p>
-<p>x_1 & y_1 & 1 \\</p>
-<p>x_7 & y_7 & 1</p>
-<p>\end{vmatrix} = F$$</p>
-<p>$$\begin{vmatrix}</p>
-<p>x & y & 1 \\</p>
-<p>x_1 & y_1 & 1 \\</p>
-<p>x_8 & y_8 & 1</p>
-<p>\end{vmatrix} = G$$</p>
-<p>$$\begin{vmatrix}</p>
-<p>x & y & 1 \\</p>
-<p>x_1 & y_1 & 1 \\</p>
-<p>x_9 & y_9 & 1</p>
-<p>\end{vmatrix} = H$$</p>
-<p>$$\begin{vmatrix}</p>
-<p>x & y & 1 \\</p>
-<p>x_1 & y_1 & 1 \\</p>
-<p>x_{10} & y_{10} & 1</p>
-<p>\end{vmatrix} = I$$</p>
-<p>$$\begin{vmatrix}</p>
-<p>x & y & 1 \\</p>
-<p>x_1 & y_1 & 1 \\</p>
-<p>x_{11} & y_{11} & 1</p>
-<p>\end{vmatrix} = J$$</p>
-<p>$$\begin{vmatrix}</p>
-<p>x & y & 1 \\</p>
-<p>x_1 & y_1 & 1 \\</p>
-<p>x_{12} & y_{12} & 1</p>
-<p>\end{vmatrix} = K$$</p>
-<p>$$\begin{vmatrix}</p>
-<p>x & y & 1 \\</p>
-<p>x_1 & y_1 & 1 \\</p>
-<p>x_{13} & y_{13} & 1</p>
-<p>\end{vmatrix} = L$$</p>
-<p>$$\begin{vmatrix}</p>
-<p>x & y & 1 \\</p>
-<p>x_1 & y_1 & 1 \\</p>
-<p>x_{14} & y_{14} & 1</p>
-<p>\end{vmatrix} = M$$</p>
-<p>$$\begin{vmatrix}</p>
-<p>x & y & 1 \\</p>
-<p>x_1 & y_1 & 1 \\</p>
-<p>x_{15} & y_{15} & 1</p>
-<p>\end{vmatrix} = N$$</p>
-<p>$$\begin{vmatrix}</p>
-<p>x & y & 1 \\</p>
-<p>x_1 & y_1 & 1 \\</p>
-<p>x_{16} & y_{16} & 1</p>
-<p>\end{vmatrix} = O$$</p>
-<p>$$\begin{vmatrix}</p>
-<p>x & y & 1 \\</p>
-<p>x_1 & y_1 & 1 \\</p>
-<p>x_{17} & y_{17} & 1</p>
-<p>\end{vmatrix} = P$$</p>
-<p>$$\begin{vmatrix}</p>
-<p>x & y & 1 \\</p>
-<p>x_1 & y_1 & 1 \\</p>
-<p>x_{18} & y_{18} & 1</p>
-<p>\end{vmatrix} = Q$$</p>
-<p>$$\begin{vmatrix}</p>
-<p>x & y & 1 \\</p>
-<p>x_1 & y_1 & 1 \\</p>
-<p>x_{19} & y_{19} & 1</p>
-<p>\end{vmatrix} = R$$</p>
-<p>$$\begin{vmatrix}</p>
-<p>x & y & 1 \\</p>
-<p>x_1 & y_1 & 1 \\</p>
-<p>x_{20} & y_{20} & 1</p>
-<p>\end{vmatrix} = S$$</p>
-<p>$$\begin{vmatrix}</p>
-<p>x & y & 1 \\</p>
-<p>x_1 & y_1 & 1 \\</p>
-<p>x_{21} & y_{21} & 1</p>
-<p>\end{vmatrix} = T$$</p>
-<p>$$\begin{vmatrix}</p>
-<p>x & y & 1 \\</p>
-<p>x_1 & y_1 & 1 \\</p>
-<p>x_{22} & y_{22} & 1</p>
-<p>\end{vmatrix} = U$$</p>
-<p>$$\begin{vmatrix}</p>
-<p>x & y & 1 \\</p>
-<p>x_1 & y_1 & 1 \\</p>
-<p>x_{23} & y_{23} & 1</p>
-<p>\end{vmatrix} = V$$</p>
-<p>$$\begin{vmatrix}</p>
-<p>x & y & 1 \\</p>
-<p>x_1 & y_1 & 1 \\</p>
-<p>x_{24} & y_{24} & 1</p>
-<p>\end{vmatrix} = W$$</p>
-<p>$$\begin{vmatrix}</p>
-<p>x & y & 1 \\</p>
-<p>x_1 & y_1 & 1 \\</p>
-<p>x_{25} & y_{25} & 1</p>
-<p>\end{vmatrix} = X$$</p>
-<p>$$\begin{vmatrix}</p>
-<p>x & y & 1 \\</p>
-<p>x_1 & y_1 & 1 \\</p>
-<p>x_{26} & y_{26} & 1</p>
-<p>\end{vmatrix} = Y$$</p>
-<p>$$\begin{vmatrix}</p>
-<p>x & y & 1 \\</p>
-<p>x_1 & y_1 & 1 \\</p>
-<p>x_{27} & y_{27} & 1</p>
-<p>\end{vmatrix} = Z$$</p>
-<p>$$\therefore A \cdot B \cdot C \cdot D \cdot E \cdot F \cdot G \cdot H \cdot I \cdot J \cdot K \cdot L \cdot M \cdot N \cdot O \cdot P \cdot Q \cdot R \cdot S \cdot T \cdot U \cdot V \</p>
+<p>Evaluating the slice integral with the substitution $t = \sin\theta$, or directly as a Beta function,</p>
+$$ V_n = V_{n-1}\int_{-1}^{1}\big(1-t^2\big)^{\frac{n-1}{2}}dt = V_{n-1}\,B\!\left(\frac{1}{2},\ \frac{n+1}{2}\right) $$
+$$ \therefore\ V_n = \frac{\Gamma\!\left(\frac{1}{2}\right)\Gamma\!\left(\frac{n+1}{2}\right)}{\Gamma\!\left(\frac{n+2}{2}\right)}\,V_{n-1} = \sqrt{\pi}\;\frac{\Gamma\!\left(\frac{n+1}{2}\right)}{\Gamma\!\left(\frac{n+2}{2}\right)}\,V_{n-1} $$
+<p>Starting from $V_1 = 2$ and iterating, the Gamma functions telescope to the closed form</p>
+$$ V_n = \frac{\pi^{\,n/2}}{\Gamma\!\left(\frac{n}{2} + 1\right)} $$
+<p>which splits by parity into</p>
+$$ V_{2m} = \frac{\pi^{m}}{m!}, \qquad V_{2m+1} = \frac{2^{\,2m+1}\,m!\;\pi^{m}}{(2m+1)!} $$
+<p>Checking the first few: $V_1 = 2$, $V_2 = \pi$, $V_3 = \dfrac{4\pi}{3}$, $V_4 = \dfrac{\pi^2}{2}$, $V_5 = \dfrac{8\pi^2}{15}$.</p>
+<p>The volume rises to a maximum at $n = 5$ and then falls to $0$: $\Gamma(n/2+1)$ eventually outgrows $\pi^{n/2}$, so in high dimensions the unit ball occupies a vanishing fraction of the unit cube, almost all of whose volume lies near its corners.</p>
+<p><strong>The surface area</strong> of the unit sphere $S^{n-1}$ follows by differentiating the volume of the ball of radius $R$, $V_n R^n$, with respect to $R$ at $R = 1$:</p>
+$$ \omega_n = n\,V_n = \frac{2\,\pi^{\,n/2}}{\Gamma\!\left(\frac{n}{2}\right)} $$
+<p>giving $\omega_2 = 2\pi$ and $\omega_3 = 4\pi$, the constants used in the Green's functions of Part I.</p>
+    
     </div>
   </div>
 
@@ -3575,23 +3500,24 @@ $$ S'(x) = \frac{d}{dx}\sum_{n=1}^{\infty} u_n(x) = \sum_{n=1}^{\infty}\frac{d}{
   <div class="page-card" id="p3-pg13">
     <div class="page-number">Page 13</div>
     <div class="page-content">
-      <p>Chapter 4: First Kind of Line Integrals and First Kind of Surface Integrals</p>
-<p>First Kind of Line Integrals:</p>
-<p>$$\int_{AB} f(x, y, z) dl = \int_{BA} f(x, y, z) dl$$</p>
-<p>$$\int_{L} f(x, y, z) dl = \int_{L_1} f(x, y, z) dl + \int_{L_2} f(x, y, z) dl$$</p>
-<p>$$\int_{L} f(x, y, z) dl = \int_{a}^{b} f(x(t), y(t), z(t)) \sqrt{x'(t)^2 + y'(t)^2 + z'(t)^2} dt$$</p>
-<p>First Kind of Surface Integrals: If the surface S's equation is parametric form</p>
-<p>$$\begin{cases} x = x(u, v) \\ y = y(u, v) \\ z = z(u, v) \end{cases}$$</p>
-<p>Then the surface's normal vector is</p>
-<p>$$\begin{pmatrix} A = \begin{vmatrix} y_v & z_v \\ x_v & z_v \\ x_v & y_v \end{vmatrix} \\ B = \begin{vmatrix} z_u & x_u \\ z_v & x_v \\ z_v & y_v \end{vmatrix} \\ C = \begin{vmatrix} x_u & y_u \\ x_v & y_v \end{vmatrix}$$</p>
-<p>Then $|\cos(\vec{n}, \vec{z})| = \frac{C}{\sqrt{A^2 + B^2 + C^2}}$, $ds = \frac{\partial x \partial y}{|\cos(\vec{n}, \vec{z})|} = \frac{1}{\cos(\vec{n}, \vec{z})} \cdot \frac{\partial(x, y)}{\partial(u, v)} du dv = \sqrt{A^2 + B^2 + C^2} du dv$</p>
-<p>And $A^2 + B^2 + C^2 = EG - F^2$, where $E = 1 + (\frac{\partial z}{\partial x})^2$, $G = 1 + (\frac{\partial z}{\partial y})^2$, $F = \frac{\partial z}{\partial x} \frac{\partial z}{\partial y}$.</p>
-<p>$\therefore ds = \sqrt{EG - F^2} du dv$.</p>
-<p>$\therefore \iint_{S} f(x, y, z) ds = \iint_{D_{xy}} f(x(u, v), y(u, v), z(u, v)) \sqrt{EG - F^2} du dv$.</p>
-<p>Example:</p>
-<p>$\iint_{S} f(x, y, z) ds = \iint_{D_{xy}} f(x, y, z(x, y)) \sqrt{1 + (\frac{\partial z}{\partial x})^2 + (\frac{\partial z}{\partial y})^2} dx dy$.</p>
-<p>Example:</p>
-<p>The surface area element $ds = \sqrt{EG - F^2} d\varphi dv = r^2 \sin\varphi d\varphi dv$.</p>
+<h3>Chapter 4. Line and surface integrals of the first kind</h3>
+<p><strong>Line integrals of the first kind.</strong> These integrate a scalar against arc length, so they do not depend on the direction of travel:</p>
+$$ \int_{AB} f(x,y,z)\,dl = \int_{BA} f(x,y,z)\,dl, \qquad \int_{L} f\,dl = \int_{L_1} f\,dl + \int_{L_2} f\,dl $$
+$$ \int_{L} f(x,y,z)\,dl = \int_a^b f\big(x(t), y(t), z(t)\big)\sqrt{x'(t)^2 + y'(t)^2 + z'(t)^2}\;dt $$
+
+<p><strong>Surface integrals of the first kind.</strong> Let $S$ be given parametrically by $x = x(u,v)$, $y = y(u,v)$, $z = z(u,v)$. The normal $\vec{r}_u \times \vec{r}_v$ has components</p>
+$$ A = \begin{vmatrix} y_u & z_u \\ y_v & z_v\end{vmatrix} = \frac{\partial(y,z)}{\partial(u,v)}, \qquad B = \begin{vmatrix} z_u & x_u \\ z_v & x_v\end{vmatrix} = \frac{\partial(z,x)}{\partial(u,v)}, \qquad C = \begin{vmatrix} x_u & y_u \\ x_v & y_v\end{vmatrix} = \frac{\partial(x,y)}{\partial(u,v)} $$
+<p>Writing $\gamma$ for the angle between $\vec{n}$ and the $z$-axis,</p>
+$$ \big|\cos\gamma\big| = \frac{|C|}{\sqrt{A^2+B^2+C^2}} $$
+<p>A patch of surface projects onto the $xy$-plane with area multiplied by $|\cos\gamma|$, so</p>
+$$ dS = \frac{dx\,dy}{|\cos\gamma|} = \frac{1}{|\cos\gamma|}\left|\frac{\partial(x,y)}{\partial(u,v)}\right|du\,dv = \sqrt{A^2+B^2+C^2}\;du\,dv $$
+<p>and by Lagrange's identity $A^2 + B^2 + C^2 = \|\vec{r}_u \times \vec{r}_v\|^2 = EG - F^2$, with $E = \vec{r}_u\cdot\vec{r}_u$, $F = \vec{r}_u\cdot\vec{r}_v$, $G = \vec{r}_v\cdot\vec{r}_v$. Hence</p>
+$$ dS = \sqrt{EG - F^2}\;du\,dv, \qquad \iint_{S} f(x,y,z)\,dS = \iint_{D_{uv}} f\big(x(u,v), y(u,v), z(u,v)\big)\sqrt{EG-F^2}\;du\,dv $$
+<p><strong>Example &mdash; a graph.</strong> For $z = z(x,y)$, taking $u = x$ and $v = y$ gives $E = 1 + z_x^2$, $F = z_xz_y$, $G = 1 + z_y^2$, so $EG - F^2 = 1 + z_x^2 + z_y^2$ and</p>
+$$ \iint_{S} f(x,y,z)\,dS = \iint_{D_{xy}} f\big(x, y, z(x,y)\big)\sqrt{1 + \left(\frac{\partial z}{\partial x}\right)^2 + \left(\frac{\partial z}{\partial y}\right)^2}\;dx\,dy $$
+<p><strong>Example &mdash; a sphere of radius $r$.</strong> With $\varphi$ the colatitude and $\theta$ the longitude, $E = r^2$, $F = 0$, $G = r^2\sin^2\varphi$, so</p>
+$$ dS = \sqrt{EG - F^2}\;d\varphi\,d\theta = r^2\sin\varphi\;d\varphi\,d\theta $$
+    
     </div>
   </div>
 
@@ -3599,26 +3525,24 @@ $$ S'(x) = \frac{d}{dx}\sum_{n=1}^{\infty} u_n(x) = \sum_{n=1}^{\infty}\frac{d}{
   <div class="page-card" id="p3-pg14">
     <div class="page-number">Page 14</div>
     <div class="page-content">
-      <p>Chapter 5: Second Kind Line Integrals and Second Kind Surface Integrals</p>
-<p>Second Kind Line Integral:</p>
-<p>$$\int_{L(A)}^{(B)} \vec{F} \cdot d\vec{r} = -\int_{L(B)}^{(A)} \vec{F} \cdot d\vec{r}$$</p>
-<p>Vector Form:</p>
-<p>$$\int_{L(A)}^{(B)} \vec{F} \cdot d\vec{r} = \int X dx + Y dy + Z dz = \int_{a}^{b} X \cdot x'(t) dt + \int_{a}^{b} Y \cdot y'(t) dt + \int_{a}^{b} Z \cdot z'(t) dt$$</p>
-<p>Converted to First Kind Line Integral:</p>
-<p>$$\int_{L(A)}^{(B)} \vec{F} \cdot d\vec{r} = \int_{AB} (X \cos\alpha + Y \cos\beta + Z \cos\gamma) ds$$</p>
-<p>Second Kind Surface Integral:</p>
-<p>$$\iint_{S^+} \vec{F} \cdot d\vec{S} = \iint_{S^+} (X \cos\alpha + Y \cos\beta + Z \cos\gamma) ds$$</p>
-<p>Properties:</p>
-<p>$$\iint_{S^+} \vec{F} \cdot d\vec{S} = -\iint_{S^+} \vec{F} \cdot d\vec{S}$$</p>
-<p>Parametric Form:</p>
-<p>$$\vec{r}(u, v) = (x(u, v), y(u, v), z(u, v)) \quad (u, v) \in D_{uv}$$</p>
-<p>When $\vec{r}_u \times \vec{r}_v \neq 0$, unit tangent vector $\vec{r}_s = \pm \frac{\vec{r}_u \times \vec{r}_v}{\|\vec{r}_u \times \vec{r}_v\|} = \pm \frac{(A, B, C)}{\sqrt{A^2 + B^2 + C^2}} = \pm (\cos\alpha, \cos\beta, \cos\gamma)$</p>
-<p>And $ds = \sqrt{A^2 + B^2 + C^2} \, du dv$</p>
-<p>Therefore:</p>
-<p>$$dy \wedge dz = \cos\alpha \, ds = \pm A \, du dv$$</p>
-<p>$$dz \wedge dx = \cos\beta \, ds = \pm B \, du dv$$</p>
-<p>$$dx \wedge dy = \cos\gamma \, ds = \pm C \, du dv$$</p>
-<p>$$\therefore \iint_{S^+} \vec{F} \cdot d\vec{S} = \pm \iint_{D_{uv}} (XA + YB + ZC) \, du dv$$</p>
+<h3>Chapter 5. Line and surface integrals of the second kind</h3>
+<p><strong>Line integrals of the second kind</strong> integrate a vector field along an oriented curve, so reversing the orientation reverses the sign:</p>
+$$ \int_{L(A)}^{(B)} \vec{F}\cdot d\vec{r} = -\int_{L(B)}^{(A)} \vec{F}\cdot d\vec{r} $$
+<p>In components, with $\vec{F} = (X, Y, Z)$ and $t$ running from $a$ to $b$,</p>
+$$ \int_{L(A)}^{(B)}\vec{F}\cdot d\vec{r} = \int_L X\,dx + Y\,dy + Z\,dz = \int_a^b X\,x'(t)\,dt + \int_a^b Y\,y'(t)\,dt + \int_a^b Z\,z'(t)\,dt $$
+<p>and since $d\vec{r} = \vec{T}\,dl$ with $\vec{T} = (\cos\alpha, \cos\beta, \cos\gamma)$ the unit tangent in the direction of travel, it is a first-kind integral of the tangential component:</p>
+$$ \int_{L(A)}^{(B)}\vec{F}\cdot d\vec{r} = \int_{AB}\big(X\cos\alpha + Y\cos\beta + Z\cos\gamma\big)\,dl $$
+
+<p><strong>Surface integrals of the second kind</strong> integrate a vector field through an oriented surface &mdash; the flux:</p>
+$$ \iint_{S^{+}} \vec{F}\cdot d\vec{S} = \iint_{S}\big(X\cos\alpha + Y\cos\beta + Z\cos\gamma\big)\,dS $$
+<p>where $(\cos\alpha, \cos\beta, \cos\gamma)$ is the unit normal of the chosen side. Reversing the side reverses the sign:</p>
+$$ \iint_{S^{-}} \vec{F}\cdot d\vec{S} = -\iint_{S^{+}} \vec{F}\cdot d\vec{S} $$
+<p><strong>Parametric form.</strong> With $\vec{r}(u,v) = \big(x(u,v), y(u,v), z(u,v)\big)$ on $D_{uv}$ and $\vec{r}_u \times \vec{r}_v \neq \vec{0}$, the two choices of unit <em>normal</em> are</p>
+$$ \vec{n}^{\,0} = \pm\frac{\vec{r}_u \times \vec{r}_v}{\big\|\vec{r}_u \times \vec{r}_v\big\|} = \pm\frac{(A,\ B,\ C)}{\sqrt{A^2+B^2+C^2}} = \pm\big(\cos\alpha,\ \cos\beta,\ \cos\gamma\big) $$
+<p>and choosing one of them is exactly what orienting the surface means. Combining with $dS = \sqrt{A^2+B^2+C^2}\,du\,dv$,</p>
+$$ \iint_{S^{+}}\vec{F}\cdot d\vec{S} = \pm\iint_{D_{uv}}\Big[X\,A + Y\,B + Z\,C\Big]\,du\,dv = \iint_{S} X\,dy\wedge dz + Y\,dz\wedge dx + Z\,dx\wedge dy $$
+<p>the wedge recording that the two-form changes sign when the orientation is reversed.</p>
+    
     </div>
   </div>
 
@@ -3626,15 +3550,15 @@ $$ S'(x) = \frac{d}{dx}\sum_{n=1}^{\infty} u_n(x) = \sum_{n=1}^{\infty}\frac{d}{
   <div class="page-card" id="p3-pg15">
     <div class="page-number">Page 15</div>
     <div class="page-content">
-      <p>Green's Theorem: $$\int_S \nabla \times \vec{V} \cdot d\vec{S} = \oint_{\partial S} \vec{V} \cdot d\vec{\ell}$$ where $$\nabla \times \vec{V} = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\ V_x & V_y & V_z \end{vmatrix}$$</p>
+      <p><strong>Stokes' theorem</strong> (Green's theorem in space): $$\iint_S \nabla \times \vec{V} \cdot d\vec{S} = \oint_{\partial S} \vec{V} \cdot d\vec{\ell}$$ where $$\nabla \times \vec{V} = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\ V_x & V_y & V_z \end{vmatrix}$$</p>
 <p>If $$\nabla \times \vec{V} = 0$$, then the second kind of line integral $$\int_{A_1}^{A_2} \vec{V} \cdot d\vec{\ell}$$ is path-independent. And $$\int_{A_1}^{A_2} \vec{V} \cdot d\vec{\ell} = u(X) \Big|_{A_1}^{A_2} = u(A_2) - u(A_1)$$: primitive function.</p>
-<p>Gauss's Theorem: $$\int_{\Omega} \nabla \cdot \vec{F} \cdot dV = \oint_{\partial \Omega} \vec{F} \cdot d\vec{S}$$ where $$\nabla \cdot \vec{F} = \frac{\partial F_x}{\partial x} + \frac{\partial F_y}{\partial y} + \frac{\partial F_z}{\partial z}$$</p>
+<p>Gauss's Theorem: $$\iiint_{\Omega} \nabla \cdot \vec{F}\; dV = \oiint_{\partial \Omega} \vec{F} \cdot d\vec{S}$$ where $$\nabla \cdot \vec{F} = \frac{\partial F_x}{\partial x} + \frac{\partial F_y}{\partial y} + \frac{\partial F_z}{\partial z}$$</p>
 <p>Theorem: In a simply connected region, a vector field $$\vec{V} = (X, Y, Z)$$ is a gradient field if and only if there exists a function $$u(x, y, z)$$ such that $$du = Xdx + Ydy + Zdz$$ ($$R.P. X = \frac{\partial u}{\partial x}, Y = \frac{\partial u}{\partial y}, Z = \frac{\partial u}{\partial z}, du = \nabla u \cdot d\vec{r}$$). $$u$$ is the potential function of $$\vec{V}$$.</p>
 <p>$$\nabla = \hat{e_x} \frac{\partial}{\partial x} + \hat{e_y} \frac{\partial}{\partial y} + \hat{e_z} \frac{\partial}{\partial z}$$</p>
-<p>$$\nabla u \cdot \vec{f} = \frac{\partial}{\partial x} f_x + \frac{\partial}{\partial y} f_y + \frac{\partial}{\partial z} f_z$$</p>
+<p>$$\operatorname{div}\vec{f} = \nabla \cdot \vec{f} = \frac{\partial f_x}{\partial x} + \frac{\partial f_y}{\partial y} + \frac{\partial f_z}{\partial z}$$</p>
 <p>$$\text{rot} \vec{f} = \begin{vmatrix} \hat{e_x} & \hat{e_y} & \hat{e_z} \\ \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\ f_x & f_y & f_z \end{vmatrix}$$</p>
 <p>$$\text{grad} \varphi = \frac{\partial \varphi}{\partial x} \hat{e_x} + \frac{\partial \varphi}{\partial y} \hat{e_y} + \frac{\partial \varphi}{\partial z} \hat{e_z}$$</p>
-<p>Theorem: $$\nabla \times \nabla \varphi = 0 \Rightarrow$$ a solenoidal field can be expressed as the gradient of a scalar potential. (Continuous and differentiable). $$\nabla \cdot \nabla \times \vec{f} = 0 \Rightarrow$$ a solenoidal field can be expressed as the curl of another vector field.</p>
+<p><strong>Theorem.</strong> $\nabla \times \nabla\varphi = \vec{0}$ always, and conversely on a simply connected region an <em>irrotational</em> field ($\nabla\times\vec{V} = \vec{0}$) is the gradient of a scalar potential. Likewise $\nabla\cdot(\nabla\times\vec{f}) = 0$ always, and conversely a <em>solenoidal</em> field ($\nabla\cdot\vec{V} = 0$) is the curl of a vector potential. Both converses are the statement that these two sequences of operators are exact, and both require the region to have no holes.</p>
     </div>
   </div>
 
@@ -3642,29 +3566,24 @@ $$ S'(x) = \frac{d}{dx}\sum_{n=1}^{\infty} u_n(x) = \sum_{n=1}^{\infty}\frac{d}{
   <div class="page-card" id="p3-pg16">
     <div class="page-number">Page 16</div>
     <div class="page-content">
-      <p>Chapter 6: Space Curves and Space Surfaces</p>
-<p>In R^3, a vector function is defined as:</p>
-<p>$$\vec{r}(t) = (x(t), y(t), z(t)), t \in [a, b]$$</p>
-<p>The derivative at t0:</p>
-<p>$$d\vec{r}(t_0) = \left(\frac{dx}{dt}, \frac{dy}{dt}, \frac{dz}{dt}\right)^T_{t_0} dt$$</p>
-<p>The derivative at t0:</p>
-<p>$$\vec{r}'(t_0) = (x'(t_0), y'(t_0), z'(t_0)) : R^1 \rightarrow R^3$$</p>
-<p>Properties:</p>
-<p>$$\frac{d}{dt}(\vec{r}_1 \times \vec{r}_2) = \frac{d\vec{r}_1}{dt} \times \vec{r}_2 + \vec{r}_1 \times \frac{d\vec{r}_2}{dt}$$</p>
-<p>$$\frac{d}{dt}(\vec{r}_1 \cdot \vec{r}_2 \cdot \vec{r}_3) = (\frac{d\vec{r}_1}{dt}, \vec{r}_2, \vec{r}_3) + (\vec{r}_1, \frac{d\vec{r}_2}{dt}, \vec{r}_3) + (\vec{r}_1, \vec{r}_2, \frac{d\vec{r}_3}{dt})$$</p>
-<p>where $$(\vec{r}_1, \vec{r}_2, \vec{r}_3) = \vec{r}_1 \cdot (\vec{r}_2 \times \vec{r}_3)$$</p>
-<p>If $\vec{F}(t)$ is n times continuously differentiable, then each component of $\vec{F}(t)$ is n times continuously differentiable.</p>
-<p>Vector function integration:</p>
-<p>$$\int \vec{F}(t) dt = \vec{F}(t) + \vec{C}$$</p>
-<p>Properties:</p>
-<p>$$\int \vec{a} \cdot \vec{F}(t) dt = \vec{a} \cdot \int \vec{r}(t) dt$$</p>
-<p>$$\int \vec{a} \times \vec{F}(t) dt = \vec{a} \times \int \vec{F}(t) dt$$</p>
-<p>Arc length:</p>
-<p>$$s = \int_a^b ||\vec{r}(t)|| dt = \int_a^b \sqrt{x^2(t) + y^2(t) + z^2(t)} dt$$</p>
-<p>Since $ds > 0$, the inverse function $t = t(s)$ exists, allowing us to parameterize the curve by arc length:</p>
-<p>$$\vec{F} = \vec{F}(s) = (x(s), y(s), z(s))$$</p>
-<p>Convention:</p>
-<p>$$\vec{F} = \frac{d\vec{F}}{dt}, \vec{F}' = \frac{d\vec{F}}{ds}$$</p>
+<h3>Chapter 6. Space curves and surfaces</h3>
+<p>A vector function in $\mathbb{R}^3$,</p>
+$$ \vec{r}(t) = \big(x(t),\, y(t),\, z(t)\big), \qquad t \in [a, b] $$
+<p>with differential and derivative at $t_0$</p>
+$$ d\vec{r}(t_0) = \left(\frac{dx}{dt},\ \frac{dy}{dt},\ \frac{dz}{dt}\right)^{\mathsf{T}}_{t_0}dt, \qquad \vec{r}\,'(t_0) = \big(x'(t_0),\, y'(t_0),\, z'(t_0)\big) : \mathbb{R} \to \mathbb{R}^3 $$
+<p><strong>Product rules.</strong></p>
+$$ \frac{d}{dt}\big(\vec{r}_1 \cdot \vec{r}_2\big) = \vec{r}_1\,' \cdot \vec{r}_2 + \vec{r}_1 \cdot \vec{r}_2\,', \qquad \frac{d}{dt}\big(\vec{r}_1 \times \vec{r}_2\big) = \vec{r}_1\,' \times \vec{r}_2 + \vec{r}_1 \times \vec{r}_2\,' $$
+$$ \frac{d}{dt}\big(\vec{r}_1,\, \vec{r}_2,\, \vec{r}_3\big) = \big(\vec{r}_1\,', \vec{r}_2, \vec{r}_3\big) + \big(\vec{r}_1, \vec{r}_2\,', \vec{r}_3\big) + \big(\vec{r}_1, \vec{r}_2, \vec{r}_3\,'\big), \qquad \big(\vec{r}_1, \vec{r}_2, \vec{r}_3\big) = \vec{r}_1\cdot\big(\vec{r}_2 \times \vec{r}_3\big) $$
+<p>the order being preserved in the cross and triple products, where it matters. If $\vec{r}(t)$ is $n$ times continuously differentiable, so is each component, and conversely.</p>
+<p><strong>Integration</strong> is componentwise, and constant vectors come out of the integral on either side of a product:</p>
+$$ \int \vec{r}\,'(t)\,dt = \vec{r}(t) + \vec{C}, \qquad \int \vec{a}\cdot\vec{r}(t)\,dt = \vec{a}\cdot\int\vec{r}(t)\,dt, \qquad \int \vec{a}\times\vec{r}(t)\,dt = \vec{a}\times\int\vec{r}(t)\,dt $$
+<p><strong>Arc length.</strong></p>
+$$ s = \int_a^b \big\|\vec{r}\,'(t)\big\|\,dt = \int_a^b\sqrt{x'(t)^2 + y'(t)^2 + z'(t)^2}\;dt $$
+<p>For a regular curve $\dfrac{ds}{dt} = \|\vec{r}\,'(t)\| > 0$, so $s(t)$ is strictly increasing and the inverse $t = t(s)$ exists; the curve can then be parametrised by arc length,</p>
+$$ \vec{r} = \vec{r}(s) = \big(x(s),\, y(s),\, z(s)\big), \qquad \|\vec{r}\,'(s)\| = 1 $$
+<p><strong>Notation.</strong> A dot denotes $d/dt$ and a prime $d/ds$:</p>
+$$ \dot{\vec{r}} = \frac{d\vec{r}}{dt}, \qquad \vec{r}\,' = \frac{d\vec{r}}{ds} $$
+    
     </div>
   </div>
 
@@ -3672,24 +3591,29 @@ $$ S'(x) = \frac{d}{dx}\sum_{n=1}^{\infty} u_n(x) = \sum_{n=1}^{\infty}\frac{d}{
   <div class="page-card" id="p3-pg17">
     <div class="page-number">Page 17</div>
     <div class="page-content">
-      <p>The tangent vector of the curve: $\vec{T} = \vec{r}'(s_0)$, $\|\vec{T}\| = 1$</p>
-<p>The tangent line equation: $\vec{p} = \vec{r}(s_0) + \lambda\vec{T} = \vec{r}(s_0) + \lambda\vec{r}'(s_0)$. General parameter: $\vec{T} = \frac{\vec{r}(t)}{\|\vec{r}(t)\|}$</p>
-<p>The tangent plane equation: $(\vec{p} - \vec{r}(s_0)) \cdot \vec{T} = (\vec{p} - \vec{r}(s_0)) \cdot \vec{r}'(s_0) = 0$.</p>
-<p>The unit normal vector: $\vec{B} = \frac{\vec{r}'(s_0) \times \vec{r}''(s_0)}{\|\vec{r}'(s_0) \times \vec{r}''(s_0)\|}$</p>
-<p>The normal line equation: $\vec{p} = \vec{r}(s_0) + \lambda\vec{B}$ General parameter: $\vec{B} = \frac{\vec{r}'(t) \times \vec{r}''(t)}{\|\vec{r}'(t) \times \vec{r}''(t)\|}$</p>
-<p>The tangent plane equation: $(\vec{p} - \vec{r}(s_0)) \cdot \vec{B} = 0$.</p>
-<p>The unit binormal vector: $\vec{N} = \frac{\vec{r}'''(s_0)}{\|\vec{r}'''(s_0)\|}$</p>
-<p>The binormal line equation: $\vec{p} = \vec{r}(s_0) + \lambda\vec{N}$ General parameter: $\vec{N} = \frac{(\vec{r} \times \vec{r}') \times \vec{r}'}{\|\vec{r} \times \vec{r}'\| \|\vec{r}'\|}$</p>
-<p>The tangent plane equation: $(\vec{p} - \vec{r}(s_0)) \cdot \vec{N} = 0$.</p>
-<p>Frenet's Frame (natural frame): $\{\vec{F}(s), \vec{T}(s), \vec{N}(s), \vec{B}(s)\}$</p>
-<p>Curvature: $k(s) = \|\vec{r}'(s)\|$ General parameter: $k(t) = \frac{\|\vec{r}'(t) \times \vec{r}''(t)\|}{\|\vec{r}'(t)\|^3}$</p>
-<p>Curvature radius: $R(s) = \frac{1}{k(s)}$. $\vec{T}'(s) = k(s)\vec{N}(s)$</p>
-<p>Curvature center: $\vec{r}(s) + R(s)\vec{N}(s)$ $k(s) = \frac{d\varphi}{ds}$.</p>
-<p>Torsion: $\tau(s) = -\vec{B}(s) \cdot \vec{N}(s)$. $|\tau(s)| = \left|\frac{d\varphi}{ds}\right|$</p>
-<p>General parameter: $\tau = \frac{\left(\vec{F}, \vec{F}', \vec{F}''\right)}{\left(\vec{F} \times \vec{F}'\right)^2}$</p>
-<p>$\vec{B}' = -\tau\vec{N}$</p>
-<p>Frenet's Formula: $\begin{pmatrix} \vec{T}' \\ \vec{N}' \\ \vec{B}' \end{pmatrix} = \begin{pmatrix} 0 & k & 0 \\ -k & 0 & \tau \\ 0 & -\tau & 0 \end{pmatrix} \begin{pmatrix} \vec{T} \\ \vec{N} \\ \vec{B} \end{pmatrix}$</p>
-<p>The arc length parameter s, curvature k(s), and torsion τ(s) are the basic quantities describing a curve.</p>
+<p><strong>The Frenet frame.</strong> With arc length as parameter:</p>
+<ul>
+<li><strong>Unit tangent</strong> $\vec{T} = \vec{r}\,'(s_0)$, of length $1$ because $\|d\vec{r}\| = ds$. In a general parameter $\vec{T} = \dfrac{\dot{\vec{r}}}{\|\dot{\vec{r}}\|}$.
+  $$ \text{tangent line: } \vec{p} = \vec{r}(s_0) + \lambda\vec{T}, \qquad \text{normal plane: } \big(\vec{p} - \vec{r}(s_0)\big)\cdot\vec{T} = 0 $$
+</li>
+<li><strong>Unit principal normal</strong> $\vec{N} = \dfrac{\vec{r}\,''(s_0)}{\|\vec{r}\,''(s_0)\|}$, which is perpendicular to $\vec{T}$ because $\vec{T}\cdot\vec{T} = 1$. In a general parameter $\vec{N} = \dfrac{(\dot{\vec{r}} \times \ddot{\vec{r}}) \times \dot{\vec{r}}}{\|\dot{\vec{r}} \times \ddot{\vec{r}}\|\,\|\dot{\vec{r}}\|}$.
+  $$ \text{principal normal line: } \vec{p} = \vec{r}(s_0) + \lambda\vec{N}, \qquad \text{rectifying plane: } \big(\vec{p} - \vec{r}(s_0)\big)\cdot\vec{N} = 0 $$
+</li>
+<li><strong>Unit binormal</strong> $\vec{B} = \vec{T} \times \vec{N} = \dfrac{\vec{r}\,'(s_0) \times \vec{r}\,''(s_0)}{\|\vec{r}\,'(s_0) \times \vec{r}\,''(s_0)\|}$, and the same formula with dots in a general parameter.
+  $$ \text{binormal line: } \vec{p} = \vec{r}(s_0) + \lambda\vec{B}, \qquad \text{osculating plane: } \big(\vec{p} - \vec{r}(s_0)\big)\cdot\vec{B} = 0 $$
+</li>
+</ul>
+<p>$\{\vec{r}(s);\ \vec{T}(s),\ \vec{N}(s),\ \vec{B}(s)\}$ is the <strong>Frenet frame</strong> &mdash; a right-handed orthonormal frame carried along the curve.</p>
+<p><strong>Curvature.</strong></p>
+$$ k(s) = \big\|\vec{r}\,''(s)\big\| = \big\|\vec{T}\,'(s)\big\|, \qquad k(t) = \frac{\|\dot{\vec{r}} \times \ddot{\vec{r}}\|}{\|\dot{\vec{r}}\|^{3}}, \qquad R(s) = \frac{1}{k(s)} $$
+<p>with $\vec{T}\,'(s) = k(s)\,\vec{N}(s)$, centre of curvature $\vec{r}(s) + R(s)\vec{N}(s)$, and $k = \left|\dfrac{d\varphi}{ds}\right|$ where $\varphi$ is the angle turned by the tangent.</p>
+<p><strong>Torsion.</strong></p>
+$$ \vec{B}\,'(s) = -\tau(s)\,\vec{N}(s), \qquad \tau(s) = -\vec{B}\,'(s)\cdot\vec{N}(s), \qquad \tau(t) = \frac{\big(\dot{\vec{r}},\ \ddot{\vec{r}},\ \dddot{\vec{r}}\big)}{\|\dot{\vec{r}} \times \ddot{\vec{r}}\|^{2}} $$
+<p>and $|\tau| = \left|\dfrac{d\psi}{ds}\right|$ with $\psi$ the angle turned by the osculating plane.</p>
+<p><strong>Frenet&ndash;Serret formulas.</strong></p>
+$$ \begin{pmatrix} \vec{T}\,' \\ \vec{N}\,' \\ \vec{B}\,'\end{pmatrix} = \begin{pmatrix} 0 & k & 0 \\ -k & 0 & \tau \\ 0 & -\tau & 0\end{pmatrix}\begin{pmatrix} \vec{T} \\ \vec{N} \\ \vec{B}\end{pmatrix} $$
+<p>The arc length $s$, the curvature $k(s)$ and the torsion $\tau(s)$ are the complete invariants of a space curve: they determine it up to a rigid motion.</p>
+    
     </div>
   </div>
 
@@ -3697,24 +3621,29 @@ $$ S'(x) = \frac{d}{dx}\sum_{n=1}^{\infty} u_n(x) = \sum_{n=1}^{\infty}\frac{d}{
   <div class="page-card" id="p3-pg18">
     <div class="page-number">Page 18</div>
     <div class="page-content">
-      <p>The parametric form of a surface is: $\vec{r} = \vec{r}(u, v) = (x(u, v), y(u, v), z(u, v))$</p>
-<p>$u$ curve: Fix $v$ and vary $u$.</p>
-<p>$v$ curve: Fix $u$ and vary $v$.</p>
-<p>Parameter transformation: $\vec{r}_{u} \times \vec{r}_{v} = \frac{D(u, v)}{|\vec{r}_{u} \times \vec{r}_{v}|} (\vec{r}_{u} \times \vec{r}_{v})$. By the chain rule of composite functions.</p>
-<p>$\vec{r}_{u}, \vec{r}_{v}$: Basis of the tangent space.</p>
-<p>Normal vector: $\vec{n} = \frac{\vec{r}_{u} \times \vec{r}_{v}}{|\vec{r}_{u} \times \vec{r}_{v}|}$</p>
-<p>Tangent plane: $\vec{n} \cdot (\vec{p} - \vec{r}) = 0$. Parametric equation: $\vec{p} = \vec{r} + \lambda \vec{r}_{u} + \mu \vec{r}_{v}$.</p>
-<p>Normal equation: $\vec{p} = \vec{r} + \lambda \vec{n}$</p>
-<p>The first fundamental form of the surface: $ds^2 = d\vec{r} \cdot d\vec{r} = (\vec{r}_{u} du + \vec{r}_{v} dv)^2 = \vec{r}_{u}^2 du^2 + 2 \vec{r}_{u} \cdot \vec{r}_{v} du dv + \vec{r}_{v}^2 dv^2$</p>
-<p>$= (du, dv) \begin{bmatrix} E & F \\ F & G \end{bmatrix} \begin{bmatrix} du \\ dv \end{bmatrix}$.</p>
-<p>The first fundamental form is independent of the parameter transformation.</p>
-<p>The curvature of a curve on the surface: $k \vec{N} = k_n \vec{n} + k_g (\vec{n} \times \vec{r})$. $k_n$ is the normal curvature, $k_g$ is the geodesic curvature.</p>
-<p>$k$: curvature</p>
-<p>$$\therefore\ k_n = k\vec{N}\cdot\vec{n} = \vec{r}\,''\cdot\vec{n} = -\frac{d\vec{r}\cdot d\vec{n}}{ds^2}$$</p>
+<p><strong>Surfaces.</strong> $\vec{r} = \vec{r}(u,v) = \big(x(u,v),\, y(u,v),\, z(u,v)\big)$, with the coordinate curves</p>
+<ul>
+<li>the <em>$u$-curve</em>: fix $v$, let $u$ vary;</li>
+<li>the <em>$v$-curve</em>: fix $u$, let $v$ vary.</li>
+</ul>
+<p><strong>Change of parameters.</strong> Under $u = u(\bar{u},\bar{v})$, $v = v(\bar{u},\bar{v})$ the chain rule gives</p>
+$$ \vec{r}_{\bar{u}} \times \vec{r}_{\bar{v}} = \frac{\partial(u,v)}{\partial(\bar{u},\bar{v})}\;\big(\vec{r}_u \times \vec{r}_v\big) $$
+<p>so the normal direction is unchanged, its sense reversing when the Jacobian is negative.</p>
+<p>$\vec{r}_u$ and $\vec{r}_v$ are a basis of the tangent plane, and</p>
+$$ \vec{n} = \frac{\vec{r}_u \times \vec{r}_v}{\|\vec{r}_u \times \vec{r}_v\|}, \qquad \text{tangent plane: } \vec{n}\cdot\big(\vec{p} - \vec{r}\big) = 0 \ \text{ or } \ \vec{p} = \vec{r} + \lambda\vec{r}_u + \mu\vec{r}_v, \qquad \text{normal line: } \vec{p} = \vec{r} + \lambda\vec{n} $$
+<p><strong>First fundamental form.</strong></p>
+$$ ds^2 = d\vec{r}\cdot d\vec{r} = \big(\vec{r}_u\,du + \vec{r}_v\,dv\big)^2 = E\,du^2 + 2F\,du\,dv + G\,dv^2 = (du,\ dv)\begin{bmatrix} E & F \\ F & G\end{bmatrix}\begin{bmatrix} du \\ dv\end{bmatrix} $$
+<p>with $E = \vec{r}_u^{\,2}$, $F = \vec{r}_u\cdot\vec{r}_v$, $G = \vec{r}_v^{\,2}$. It is positive definite, and independent of the parametrisation &mdash; its matrix transforms by congruence under the Jacobian while $(du, dv)$ transforms inversely, and the two cancel.</p>
+<p><strong>Curvature of a curve lying on the surface.</strong> Decomposing the curvature vector along the surface normal and within the tangent plane,</p>
+$$ k\vec{N} = k_n\,\vec{n} + k_g\,\big(\vec{n} \times \vec{T}\big), \qquad k^2 = k_n^2 + k_g^2 $$
+<p>with $k_n$ the <strong>normal curvature</strong> &mdash; the bending the surface forces on the curve &mdash; and $k_g$ the <strong>geodesic curvature</strong>, the bending within the surface. Then</p>
+$$ k_n = k\vec{N}\cdot\vec{n} = \vec{r}\,''\cdot\vec{n} = -\frac{d\vec{r}\cdot d\vec{n}}{ds^2} $$
 <p>with the coefficients of the second fundamental form</p>
-<p>$$L = -\vec{r}_u \cdot \vec{n}_u = \vec{r}_{uu}\cdot\vec{n}, \qquad M = -\vec{r}_u\cdot\vec{n}_v = -\vec{r}_v\cdot\vec{n}_u = \vec{r}_{uv}\cdot\vec{n}, \qquad N = -\vec{r}_v\cdot\vec{n}_v = \vec{r}_{vv}\cdot\vec{n}$$</p>
+$$ L = -\vec{r}_u\cdot\vec{n}_u = \vec{r}_{uu}\cdot\vec{n}, \qquad M = -\vec{r}_u\cdot\vec{n}_v = -\vec{r}_v\cdot\vec{n}_u = \vec{r}_{uv}\cdot\vec{n}, \qquad N = -\vec{r}_v\cdot\vec{n}_v = \vec{r}_{vv}\cdot\vec{n} $$
 <p>so that</p>
-<p>$$k_n = \frac{\mathrm{II}(du,dv)}{\mathrm{I}(du,dv)} = \frac{L\,du^2 + 2M\,du\,dv + N\,dv^2}{E\,du^2 + 2F\,du\,dv + G\,dv^2} = \frac{(du,\ dv)\begin{bmatrix} L & M \\ M & N \end{bmatrix}\begin{pmatrix} du \\ dv \end{pmatrix}}{(du,\ dv)\begin{bmatrix} E & F \\ F & G \end{bmatrix}\begin{pmatrix} du \\ dv \end{pmatrix}}$$</p>
+$$ k_n = \frac{\mathrm{II}(du,dv)}{\mathrm{I}(du,dv)} = \frac{L\,du^2 + 2M\,du\,dv + N\,dv^2}{E\,du^2 + 2F\,du\,dv + G\,dv^2} = \frac{(du,\ dv)\begin{bmatrix} L & M \\ M & N\end{bmatrix}\begin{pmatrix} du \\ dv\end{pmatrix}}{(du,\ dv)\begin{bmatrix} E & F \\ F & G\end{bmatrix}\begin{pmatrix} du \\ dv\end{pmatrix}} $$
+<p>depending only on the point and the direction $du : dv$ &mdash; Meusnier's theorem. The extreme values of $k_n$ over directions are the principal curvatures $k_1$, $k_2$, and $K = k_1k_2 = \dfrac{LN - M^2}{EG - F^2}$, $H = \tfrac12(k_1+k_2)$, as in Part I, Chapter 7.</p>
+    
     </div>
   </div>
 
