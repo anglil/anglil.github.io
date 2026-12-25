@@ -187,9 +187,8 @@
   <div class="page-card" id="p1-pg1">
     <div class="page-number">Page 1</div>
     <div class="page-content">
-      <p>B5 Notebook</p>
-<p>高等代数与几何</p>
-<p>高等微积分</p>
+<p class="front-matter"><em>Notebook cover.</em> A B5 notebook, titled <span lang="zh">高等代数与几何</span> (Higher Algebra and Geometry) and <span lang="zh">高等微积分</span> (Advanced Calculus).</p>
+    
     </div>
   </div>
 
@@ -197,10 +196,10 @@
   <div class="page-card" id="p1-pg2">
     <div class="page-number">Page 2</div>
     <div class="page-content">
-      <p>No.</p>
-<p>Data</p>
-<p>山穷水复疑无路</p>
-<p>柳暗花明又一村</p>
+<p class="front-matter"><em>Notebook flyleaf.</em> The printed <em>No.</em> and <em>Date</em> rulings, and a couplet from Lu You's <span lang="zh">游山西村</span>:</p>
+<blockquote><p lang="zh">山穷水复疑无路，柳暗花明又一村。</p>
+<p>Where the hills close and the streams run out and there seems to be no road, past shading willows and bright flowers lies another village.</p></blockquote>
+    
     </div>
   </div>
 
@@ -208,46 +207,26 @@
   <div class="page-card" id="p1-pg3">
     <div class="page-number">Page 3</div>
     <div class="page-content">
-      <p><strong>Linear Space</strong></p>
+<p><strong>Linear space</strong></p>
+<p><strong>Axiomatic definition.</strong> Let $V$ be a non-empty set and $F$ a field. Addition $\langle V, + \rangle$ is a binary operation on $V$, and scalar multiplication $\langle F \times V, \cdot \rangle$ is a map $(\lambda, v) \mapsto \lambda v \in V$. Then $V$ is a <strong>linear space over $F$</strong>, written $V(F)$, when:</p>
 <ul>
-<li><strong>Axiomatic Definition of Linear Space</strong></li>
+<li>$\langle V, + \rangle$ is an abelian group: closure, associativity, commutativity, an identity $\vec{0}$, and an inverse $-v$ for each $v$;</li>
+<li>for all $v, w \in V$ and all $\lambda, \mu \in F$, with $1$ the unit of $F$:
+  $$ 1\,v = v, \qquad \lambda(\mu v) = (\lambda\mu)v, \qquad (\lambda + \mu)v = \lambda v + \mu v, \qquad \lambda(v + w) = \lambda v + \lambda w $$
+</li>
 </ul>
+
+<p><strong>Basis and dimension</strong></p>
+<p><strong>Linear independence.</strong> Let $V(F)$ be a linear space and $v_1, \ldots, v_m \in V$. They are <strong>linearly dependent</strong> if there are $\lambda_1, \ldots, \lambda_m \in F$, <em>not all zero</em>, with</p>
+$$ \lambda_1 v_1 + \lambda_2 v_2 + \cdots + \lambda_m v_m = (\lambda_1, \ldots, \lambda_m)\begin{pmatrix} v_1 \\ \vdots \\ v_m \end{pmatrix} = \vec{0} $$
+<p>and <strong>linearly independent</strong> if the only such combination is the one with every $\lambda_i = 0$.</p>
 <ul>
-<li><strong>V</strong>: Nonempty set</li>
-<li><strong>F</strong>: Field</li>
-<li><strong>&lt;V, +></strong>: Addition is a binary operation on V</li>
-<li><strong>&lt;F x V, *></strong>: Scalar multiplication is a unary operation on F</li>
+<li>If $v_1, \ldots, v_m$ are linearly dependent, at least one of them is a linear combination of the others over $F$. (Take $\lambda_k \neq 0$ and divide by it.)</li>
+<li>If $v_1, \ldots, v_m$ are linearly independent, none of them is a linear combination of the others.</li>
 </ul>
-<ul>
-<li><strong>&lt;V, +></strong> forms an abelian group: closure, associativity, commutativity, identity element, inverse element</li>
-<li><strong>&lt;F x V, *></strong>: (λ, v) → λv ∈ V</li>
-</ul>
-<ul>
-<li>∀v, w ∈ V, ∀λ, μ ∈ F. For F with respect to the unit element, there is:</li>
-<li>1v = v</li>
-<li>λ(μv) = (λμ)v</li>
-<li>(λ + μ)v = λv + μv</li>
-<li>λ(v + w) = λv + λw</li>
-<li>λ(v + w) = λv + λw</li>
-</ul>
-<ul>
-<li>V forms a linear space under addition and scalar multiplication in the field F.</li>
-<li>V is a linear space over F. V(F).</li>
-</ul>
-<ul>
-<li><strong>Basis and Dimension of Linear Space</strong></li>
-</ul>
-<ul>
-<li><strong>Linear Independence</strong>: V(F) is a linear space. v1, v2, ..., vm ∈ V. If all λ1, λ2, ..., λm ∈ F such that (λ1, ..., λm) (v1 v2 vm) = 0</li>
-<li>Then v1, ..., vm are linearly dependent.</li>
-<li>If v1, ..., vm are linearly dependent, then one of them can be expressed as a linear combination of the others in the field F.</li>
-<li>If v1, ..., vm are linearly independent, then none of them can be expressed as a linear combination of the others in the field F.</li>
-</ul>
-<p><strong>Theorem</strong>: If a set of vectors {v1, ..., vm} is linearly independent, then any subset of it is also linearly independent.</p>
-<ul>
-<li>If a set of vectors {v1, ..., vm} is linearly dependent, then any subset of it is also linearly dependent.</li>
-<li>If a set of vectors {v1, ..., vm} is linearly dependent, then there exists a non-zero λ1, ..., λm such that λ1v1 + ... + λmv = 0. Otherwise, there would be a non-zero λ1, ..., λm such that λ1v1 + ... + λmv = 0.</li>
-</ul>
+<p><strong>Theorem.</strong> If $\{v_1, \ldots, v_m\}$ is linearly independent, so is every subset of it. Equivalently: if some subset of $\{v_1, \ldots, v_m\}$ is linearly dependent, so is the whole set &mdash; dependence passes <em>up</em> to supersets, independence passes <em>down</em> to subsets.</p>
+<p><strong>Proof.</strong> Let $S \subseteq \{v_1, \ldots, v_m\}$ be dependent, so $\sum_{v_i \in S}\lambda_i v_i = \vec{0}$ with the $\lambda_i$ not all zero. Setting $\lambda_j = 0$ for the $v_j \notin S$ extends it to a non-trivial vanishing combination of the whole set, which is therefore dependent. Contraposition gives the first statement.</p>
+    
     </div>
   </div>
 
@@ -255,19 +234,18 @@
   <div class="page-card" id="p1-pg4">
     <div class="page-number">Page 4</div>
     <div class="page-content">
-      <p>Theorem: If the vector set {B1, ..., Bs} of a vector space V(F) can be linearly expressed by another vector set {α1, ..., αr}, and if s > r, then {B1, ..., Bs} is linearly dependent. If {B1, ..., Bs} is linearly independent, then s ≤ r.</p>
-<p>Proof: 1) Suppose B0 = ∑j=1s λij αj (where λij ∈ F, j = 1, 2, ..., s), and suppose x1B1 + x2B2 + ... + xsBs = 0. Then ∑j=1s xjBj = ∑j=1s (∑i=1r λij xj)αj = ∑i=1r (∑j=1s λij xj)αi = 0. Since all xi (i = 1, ..., r) have coefficients of 0, ∑j=1s λij xj = 0 (r equations). Therefore, s > r. Since the system has a non-trivial solution, {B1, ..., Bs} is linearly dependent.</p>
-<ul>
-<li>The converse of 1).</li>
-</ul>
-<ul>
-<li>Dimension and basis of a linear space.</li>
-</ul>
-<p>If the linear space V(F) has a finite subset B = {α1, ..., αn} that is linearly independent, and L(B) = V, then B is a basis of V, n is the dimension of V, i.e., dimV = n. Proof: If V(F) has linearly independent subsets B1 = {α1, ..., αn} and B2 = {β1, ..., βm} that can span V, then βj ∈ V(F) = L(α1, ..., αn) (j = 1, ..., m), so m ≤ n. Therefore, n ≤ m. Thus, m = n. Therefore, dimV = n.</p>
-<ul>
-<li>Rank of a vector set.</li>
-</ul>
-<p>If S is a subset of V(F), and S has a linearly independent subset B = {α1, ..., αr}, and each element of S can be linearly expressed by B, then the number of elements in B is the rank of S, rankS = r. The method for finding the maximum linearly independent set: row reduction of the matrix to echelon form.</p>
+<p><strong>Theorem (Steinitz exchange).</strong> Let $\{\beta_1, \ldots, \beta_s\}$ in $V(F)$ be linearly expressible by $\{\alpha_1, \ldots, \alpha_r\}$. If $s > r$ then $\{\beta_1, \ldots, \beta_s\}$ is linearly dependent; equivalently, if $\{\beta_1, \ldots, \beta_s\}$ is linearly independent then $s \le r$.</p>
+<p><strong>Proof.</strong> Write $\beta_j = \sum_{i=1}^{r}\lambda_{ij}\,\alpha_i$ with $\lambda_{ij} \in F$, $j = 1, \ldots, s$, and look for a vanishing combination $x_1\beta_1 + \cdots + x_s\beta_s = \vec{0}$:</p>
+$$ \sum_{j=1}^{s} x_j \beta_j = \sum_{j=1}^{s} x_j \sum_{i=1}^{r} \lambda_{ij}\alpha_i = \sum_{i=1}^{r}\left(\sum_{j=1}^{s} \lambda_{ij} x_j\right)\alpha_i = \vec{0} $$
+<p>It is enough that every coefficient vanish, which is the homogeneous system</p>
+$$ \sum_{j=1}^{s}\lambda_{ij}\,x_j = 0, \qquad i = 1, 2, \ldots, r $$
+<p>of $r$ equations in $s$ unknowns. Since $s > r$ it has a non-trivial solution, so $\{\beta_1, \ldots, \beta_s\}$ is linearly dependent. The second statement is the contrapositive.</p>
+
+<p><strong>Dimension and basis.</strong> If $V(F)$ has a finite linearly independent subset $B = \{\alpha_1, \ldots, \alpha_n\}$ with $L(B) = V$, then $B$ is a <strong>basis</strong> of $V$ and $n$ is the <strong>dimension</strong>, $\dim V = n$.</p>
+<p><strong>The dimension is well defined.</strong> Let $B_1 = \{\alpha_1, \ldots, \alpha_n\}$ and $B_2 = \{\beta_1, \ldots, \beta_m\}$ both be linearly independent and both span $V$. Each $\beta_j \in V = L(\alpha_1, \ldots, \alpha_n)$, so by the exchange theorem $m \le n$; exchanging the roles of the two bases gives $n \le m$. Hence $m = n$.</p>
+
+<p><strong>Rank of a set of vectors.</strong> Let $S \subseteq V(F)$ have a linearly independent subset $B = \{\alpha_1, \ldots, \alpha_r\}$ by which every element of $S$ can be expressed. Then $B$ is a maximal independent subset of $S$ and $\operatorname{rank} S = r$. To find one in practice, put the vectors in the rows of a matrix and row-reduce to echelon form; the non-zero rows give the maximal independent set.</p>
+    
     </div>
   </div>
 
@@ -275,28 +253,22 @@
   <div class="page-card" id="p1-pg5">
     <div class="page-number">Page 5</div>
     <div class="page-content">
-      <p>The coordinates of (a1, ..., an) ∈ Fn in basis B are:</p>
-<p>B1 = {q1, ..., qn}, B2 = {p1, ..., pn} is a basis of V.</p>
-<p>Let:</p>
-<p>$$\begin{cases} \vec{p}_1 = a_{n1}\vec{q}_1 + ... + a_{n1}\vec{q}_n \\ \vec{p}_2 = a_{n2}\vec{q}_1 + ... + a_{n2}\vec{q}_n \\ \vdots \\ \vec{p}_n = a_{nn}\vec{q}_1 + ... + a_{nn}\vec{q}_n \end{cases}$$</p>
-<p>Then:</p>
-<p>B2 = AB1</p>
-<p>B1 = B2A</p>
-<p>If:</p>
-<p>$$\vec{x} = B_1\begin{pmatrix} x_1 \\ \vdots \\ x_n \end{pmatrix} = B_1\vec{X}, \quad \vec{y} = B_2\begin{pmatrix} y_1 \\ \vdots \\ y_n \end{pmatrix} = B_2\vec{Y}$$</p>
-<p>Then:</p>
-<p>B1X = B2Y = B1AY</p>
-<p>∴ X = AY, Y = A-1X</p>
-<ul>
-<li>Linear Subspace:</li>
-</ul>
-<p>If W is a subspace of V, and W is closed under the operations of V, then W is a subspace of V.</p>
-<p>Subspace: rank W = rank V</p>
-<p>Non-subspace: rank W &lt; rank V</p>
-<p>Theorem: If W is a subspace of V, then W can be extended to a basis of V (i.e., W can be added to V to form a basis of V).</p>
-<p>Proof: Let W's basis B = {x1, ..., xm}, and V's basis be {x1, ..., xn}. If there exists x_{m+1} ∈ V such that {x1, ..., xm, x_{m+1}} is linearly independent, then dim V &lt; n, which contradicts the assumption. If m+1 = n, then {x1, ..., xm, x_{m+1}, ..., xn} is linearly independent and forms a basis of V.</p>
-<p>Theorem: A non-empty subset W of V is a subspace of V if and only if W is closed under the operations of V.</p>
-<p>Proof: Necessity: If not closed, then W is not a subspace of V.</p>
+<p><strong>Coordinates and change of basis.</strong> Let $B_1 = \{\vec{q}_1, \ldots, \vec{q}_n\}$ and $B_2 = \{\vec{p}_1, \ldots, \vec{p}_n\}$ both be bases of $V$. Expand the second in the first:</p>
+$$ \begin{cases} \vec{p}_1 = a_{11}\vec{q}_1 + a_{21}\vec{q}_2 + \cdots + a_{n1}\vec{q}_n \\ \vec{p}_2 = a_{12}\vec{q}_1 + a_{22}\vec{q}_2 + \cdots + a_{n2}\vec{q}_n \\ \qquad \vdots \\ \vec{p}_n = a_{1n}\vec{q}_1 + a_{2n}\vec{q}_2 + \cdots + a_{nn}\vec{q}_n \end{cases} $$
+<p>Writing a basis as a row of vectors, this is</p>
+$$ B_2 = B_1 A, \qquad A = (a_{ij}) \ \text{the transition matrix}, \qquad B_1 = B_2 A^{-1} $$
+<p>$A$ is invertible because $B_2$ is a basis. Now let a vector $\vec{x}$ have coordinates $\vec{X}$ in $B_1$ and $\vec{Y}$ in $B_2$:</p>
+$$ \vec{x} = B_1 \begin{pmatrix} x_1 \\ \vdots \\ x_n \end{pmatrix} = B_1 \vec{X} = B_2 \begin{pmatrix} y_1 \\ \vdots \\ y_n \end{pmatrix} = B_2 \vec{Y} = B_1 A \vec{Y} $$
+<p>Since coordinates in a basis are unique,</p>
+$$ \vec{X} = A\vec{Y}, \qquad \vec{Y} = A^{-1}\vec{X} $$
+<p>The basis vectors transform by $A$ and the coordinates by $A^{-1}$ &mdash; coordinates are contravariant.</p>
+
+<p><strong>Linear subspace.</strong> A non-empty $W \subseteq V$ is a <strong>subspace</strong> when it is closed under the two operations of $V$. Then $\dim W \le \dim V$, with equality only when $W = V$; a proper subspace has $\dim W &lt; \dim V$.</p>
+<p><strong>Theorem (basis extension).</strong> Any basis of a subspace $W$ of $V$ can be extended to a basis of $V$.</p>
+<p><strong>Proof.</strong> Let $\{x_1, \ldots, x_m\}$ be a basis of $W$, so $m \le n = \dim V$. If $m = n$ it is already a basis of $V$ (an independent set of $n$ vectors in an $n$-dimensional space spans it). If $m &lt; n$ then $L(x_1, \ldots, x_m) \neq V$, so some $x_{m+1} \in V$ lies outside it, and $\{x_1, \ldots, x_m, x_{m+1}\}$ is independent. Repeating raises the count by one each time and must stop at $n$, since no independent set in $V$ has more than $n$ elements. The result is a basis $\{x_1, \ldots, x_n\}$ of $V$ containing the given one.</p>
+<p><strong>Theorem (subspace criterion).</strong> A non-empty $W \subseteq V$ is a subspace of $V$ if and only if it is closed under addition and scalar multiplication &mdash; equivalently, if and only if $\lambda x + \mu y \in W$ for all $x, y \in W$ and all $\lambda, \mu \in F$.</p>
+<p><strong>Proof. Necessity.</strong> A subspace is by definition a linear space under the operations of $V$, so it is closed under them.</p>
+    
     </div>
   </div>
 
@@ -304,23 +276,24 @@
   <div class="page-card" id="p1-pg6">
     <div class="page-number">Page 6</div>
     <div class="page-content">
-      <p>Sufficiency: Since W is a subset of V, the rules of scalar multiplication and addition in V hold for W. We need to show that the zero vector 0 ∈ W and the additive inverse -x ∈ W for each x ∈ W. Therefore, W is closed under scalar multiplication. When λ = 0 or λ = 1, 0.x = 0 ∈ W and (-1)x = -x ∈ W. Thus, W is a subspace of V.</p>
+<p><strong>Sufficiency.</strong> $W \subseteq V$ inherits associativity, commutativity and the distributive laws from $V$, so only the existence of $\vec{0}$ and of inverses needs checking. Closure under scalar multiplication gives both: taking $\lambda = 0$ yields $0 \cdot x = \vec{0} \in W$, and taking $\lambda = -1$ yields $(-1)x = -x \in W$. Hence $W$ is a subspace of $V$. $\blacksquare$</p>
+
+<p><strong>Intersection and sum of subspaces</strong></p>
+$$ W_1 \cap W_2 = \{x \mid x \in W_1 \ \text{and} \ x \in W_2\}, \qquad W_1 + W_2 = \{x \mid x = x_1 + x_2,\ x_1 \in W_1,\ x_2 \in W_2\} $$
+<p>Both are again subspaces of $V$.</p>
+<p><strong>Proof.</strong></p>
 <ul>
-<li>Subspace intersection and sum</li>
+<li>Let $x, y \in W_1 \cap W_2$ and $\lambda, \mu \in F$. Since $x, y \in W_1$ and $W_1$ is a subspace, $\lambda x + \mu y \in W_1$; likewise $\lambda x + \mu y \in W_2$. Hence $\lambda x + \mu y \in W_1 \cap W_2$.</li>
+<li>Let $x, y \in W_1 + W_2$, say $x = x_1 + x_2$ and $y = y_1 + y_2$ with $x_1, y_1 \in W_1$ and $x_2, y_2 \in W_2$. Then $x + y = (x_1 + y_1) + (x_2 + y_2) \in W_1 + W_2$ and $\lambda x = \lambda x_1 + \lambda x_2 \in W_1 + W_2$.</li>
 </ul>
-<p>Intersection and direct sum:</p>
-<p>Intersection: W1 ∩ W2 = {x | x ∈ W1 and x ∈ W2}</p>
-<p>Sum: W1 + W2 = {x | x = x1 + x2, x1 ∈ W1, x2 ∈ W2}</p>
-<p>W1 ∩ W2 and W1 + W2 are still subspaces of V.</p>
-<p>Proof:</p>
-<ul>
-<li>Let x, y ∈ W1 and z ∈ W2. Since W1 is a subspace, λx + μy ∈ W1. Similarly, λx + μy ∈ W2. Therefore, λx + μy ∈ W1 ∩ W2.</li>
-<li>Let x, y ∈ W1 + W2. Then there exist x1, y1 ∈ W1 and x2, y2 ∈ W2 such that x = x1 + x2 and y = y1 + y2. Thus, x + y = (x1 + x2) + (y1 + y2) = (x1 + y1) + (x2 + y2) ∈ W1 + W2. λx = λ(x1 + x2) = λx1 + λx2 ∈ W1 + W2. Therefore, W1 + W2 is a subspace of V.</li>
-</ul>
-<p>Direct sum: W1 and W2 are subspaces of V. If W1 ∩ W2 = {0}, then W1 + W2 is called the direct sum of W1 and W2, denoted as W1 ⊕ W2.</p>
-<p>Dimension formula: dim(W1 + W2) = dim(W1) + dim(W2) - dim(W1 ∩ W2)</p>
-<p>If W1 + W2 is a direct sum, then dim(W1) + dim(W2) = dim(W1 + W2).</p>
-<p>Proof: Assume dim(W1) = s, dim(W2) = t, and dim(W1 ∩ W2) = r.</p>
+<p>The union $W_1 \cup W_2$, by contrast, is a subspace only when one of the two contains the other.</p>
+
+<p><strong>Direct sum.</strong> If $W_1 \cap W_2 = \{\vec{0}\}$, the sum is called the <strong>direct sum</strong> and written $W_1 \oplus W_2$. Equivalently, every $x \in W_1 + W_2$ then has exactly one decomposition $x = x_1 + x_2$ with $x_i \in W_i$.</p>
+<p><strong>Dimension formula.</strong></p>
+$$ \dim(W_1 + W_2) = \dim W_1 + \dim W_2 - \dim(W_1 \cap W_2) $$
+<p>so that for a direct sum $\dim(W_1 \oplus W_2) = \dim W_1 + \dim W_2$.</p>
+<p><strong>Proof.</strong> Put $\dim W_1 = s$, $\dim W_2 = t$, $\dim(W_1 \cap W_2) = r$; the argument is on the next page.</p>
+    
     </div>
   </div>
 
@@ -328,22 +301,27 @@
   <div class="page-card" id="p1-pg7">
     <div class="page-number">Page 7</div>
     <div class="page-content">
-      <p>Let \( W_1 \cap W_2 = L(\vec{\alpha}_1, \vec{\alpha}_2, \ldots, \vec{\alpha}_r) \)</p>
-<p>\( W_1 = L(\vec{\alpha}_1, \vec{\alpha}_2, \ldots, \vec{\alpha}_r, \vec{\beta}_1, \ldots, \vec{\beta}_{s-r}) \)</p>
-<p>\( W_2 = L(\vec{\alpha}_1, \ldots, \vec{\alpha}_r, \vec{\beta}_1, \ldots, \vec{\beta}_{t-r}) \)</p>
-<p>\(\therefore W_1 + W_2 = L(\vec{\alpha}_1, \ldots, \vec{\alpha}_r, \vec{\beta}_1, \ldots, \vec{\beta}_{s-r}, \vec{\beta}_1, \ldots, \vec{\beta}_{t-r})\). Just need to ensure \(\dim(W_1 + W_2) = s + t - r\).</p>
-<p>Let \( a_1 \vec{\alpha}_1 + \ldots + a_r \vec{\alpha}_r + b_1 \vec{\beta}_1 + \ldots + b_{s-r} \vec{\beta}_{s-r} + c_1 \vec{\beta}_1 + \ldots + c_t \vec{\beta}_{t-r} = \vec{0} \)</p>
-<p>That is \( a_1 \vec{\alpha}_1 + \ldots + a_r \vec{\alpha}_r + b_1 \vec{\beta}_1 + \ldots + b_{s-r} \vec{\beta}_{s-r} = -c_1 \vec{\beta}_1 - \ldots - c_t \vec{\beta}_{t-r} \)</p>
-<p>The two sides of the equation belong to \( W_1 \) and \( W_2 \). Since there is an equal sign, they both belong to \( W_1 \cap W_2 \).</p>
-<p>\(\therefore -c_1 \vec{\beta}_1 - \ldots - c_t \vec{\beta}_{t-r} = a_1 \vec{\alpha}_1 + \ldots + a_r \vec{\alpha}_r \).</p>
-<p>That is \( c_1 \vec{\beta}_1 + \ldots + c_t \vec{\beta}_{t-r} + a_1 \vec{\alpha}_1 + \ldots + a_r \vec{\alpha}_r = \vec{0} \).</p>
-<p>The above equation is a linear combination of the basis of \( W_2 \). Since \( a_1 = \ldots = a_r = c_1 = \ldots = c_t = 0 \).</p>
-<p>\(\therefore a_1 \vec{\alpha}_1 + \ldots + a_r \vec{\alpha}_r + b_1 \vec{\beta}_1 + \ldots + b_{s-r} \vec{\beta}_{s-r} = \vec{0} \)</p>
-<p>The above equation is a linear combination of the basis of \( W_1 \). Since \( a_1 = \ldots = a_r = b_1 = \ldots = b_{s-r} = 0 \).</p>
-<p>\(\therefore \vec{\alpha}_1, \ldots, \vec{\alpha}_r, \vec{\beta}_1, \ldots, \vec{\beta}_{s-r}, \vec{\beta}_1, \ldots, \vec{\beta}_{t-r}\) are linearly independent.</p>
-<p>Find \( S_1 + S_2 \): Find the bases of \( S_1 \) and \( S_2 \), then solve the maximal linearly independent set of \( S_1 \) and \( S_2 \).</p>
-<p>Find \( S_1 \cap S_2 \): Find the basis of \( S_1 \cap S_2 \).</p>
-<p>Find the complement of \( S_1 \): First determine the dimension of the complement space, then use the determinant to determine the basis of the complement space.</p>
+<p>Let $W_1 \cap W_2 = L(\vec{\alpha}_1, \ldots, \vec{\alpha}_r)$ and extend this basis inside each subspace:</p>
+$$ W_1 = L\big(\vec{\alpha}_1, \ldots, \vec{\alpha}_r,\ \vec{\beta}_1, \ldots, \vec{\beta}_{s-r}\big), \qquad W_2 = L\big(\vec{\alpha}_1, \ldots, \vec{\alpha}_r,\ \vec{\gamma}_1, \ldots, \vec{\gamma}_{t-r}\big) $$
+<p>so that</p>
+$$ W_1 + W_2 = L\big(\vec{\alpha}_1, \ldots, \vec{\alpha}_r,\ \vec{\beta}_1, \ldots, \vec{\beta}_{s-r},\ \vec{\gamma}_1, \ldots, \vec{\gamma}_{t-r}\big) $$
+<p>It remains to show that these $r + (s-r) + (t-r) = s + t - r$ vectors are independent. Suppose</p>
+$$ a_1\vec{\alpha}_1 + \cdots + a_r\vec{\alpha}_r + b_1\vec{\beta}_1 + \cdots + b_{s-r}\vec{\beta}_{s-r} + c_1\vec{\gamma}_1 + \cdots + c_{t-r}\vec{\gamma}_{t-r} = \vec{0} $$
+<p>and move the $\vec{\gamma}$ terms to the right:</p>
+$$ \underbrace{a_1\vec{\alpha}_1 + \cdots + a_r\vec{\alpha}_r + b_1\vec{\beta}_1 + \cdots + b_{s-r}\vec{\beta}_{s-r}}_{\in\, W_1} = \underbrace{-c_1\vec{\gamma}_1 - \cdots - c_{t-r}\vec{\gamma}_{t-r}}_{\in\, W_2} $$
+<p>The two sides are equal, so this vector lies in $W_1 \cap W_2$ and is therefore a combination of the $\vec{\alpha}_i$ alone:</p>
+$$ -c_1\vec{\gamma}_1 - \cdots - c_{t-r}\vec{\gamma}_{t-r} = d_1\vec{\alpha}_1 + \cdots + d_r\vec{\alpha}_r $$
+<p>that is, $d_1\vec{\alpha}_1 + \cdots + d_r\vec{\alpha}_r + c_1\vec{\gamma}_1 + \cdots + c_{t-r}\vec{\gamma}_{t-r} = \vec{0}$. These are basis vectors of $W_2$, hence independent, so every $d_i = 0$ and every $c_k = 0$. The original relation now reads</p>
+$$ a_1\vec{\alpha}_1 + \cdots + a_r\vec{\alpha}_r + b_1\vec{\beta}_1 + \cdots + b_{s-r}\vec{\beta}_{s-r} = \vec{0} $$
+<p>a relation among basis vectors of $W_1$, so every $a_i = 0$ and every $b_j = 0$. All the coefficients vanish, the spanning set is independent, and</p>
+$$ \dim(W_1 + W_2) = s + t - r = \dim W_1 + \dim W_2 - \dim(W_1 \cap W_2) \qquad \blacksquare $$
+<p><strong>In practice.</strong></p>
+<ul>
+<li><strong>$S_1 + S_2$:</strong> stack the spanning vectors of $S_1$ and of $S_2$ in one matrix and extract a maximal independent set by row reduction.</li>
+<li><strong>$S_1 \cap S_2$:</strong> solve for the vectors expressible in both spanning sets &mdash; a homogeneous system whose solution space gives the basis.</li>
+<li><strong>A complement of $S_1$:</strong> its dimension is $\dim V - \dim S_1$; extend a basis of $S_1$ to a basis of $V$ and take the added vectors, choosing them so that the resulting determinant is non-zero.</li>
+</ul>
+    
     </div>
   </div>
 
@@ -351,26 +329,28 @@
   <div class="page-card" id="p1-pg8">
     <div class="page-number">Page 8</div>
     <div class="page-content">
-      <p><strong>Section 1: Definition</strong></p>
-<p>A linear transformation \( T \) from a vector space \( V \) over a field \( F \) to another vector space \( W \) over the same field \( F \) is a function \( T: V \to W \) such that for all \( u, v \in V \) and all \( \lambda \in F \), the following properties hold:</p>
+<p><strong>Section 1: Definition</strong></p>
+<p>A <strong>linear transformation</strong> (linear map) from a linear space $V$ over $F$ to a linear space $W$ over the same $F$ is a map $T : V \to W$ with, for all $u, v \in V$ and all $\lambda \in F$,</p>
 <ul>
-<li>\( T(u + v) = T(u) + T(v) \)</li>
-<li>\( T(\lambda u) = \lambda T(u) \)</li>
+<li>$T(u + v) = T(u) + T(v)$</li>
+<li>$T(\lambda u) = \lambda\, T(u)$</li>
 </ul>
-<p>A linear transformation \( T \) from a vector space \( V \) to itself is called a linear operator on \( V \).</p>
-<p>A linear transformation \( f \) from a vector space \( V \) to a field \( F \) is called a linear functional on \( V \).</p>
-<p>A mapping \( f \) from \( V \times V \) to \( F \) is linear if it satisfies:</p>
+<p>the two together being equivalent to $T(\lambda u + \mu v) = \lambda T(u) + \mu T(v)$.</p>
 <ul>
-<li>\( f(\alpha u + \beta v, w) = \alpha f(u, w) + \beta f(v, w) \)</li>
-<li>\( f(u, \alpha v + \beta w) = \alpha f(u, v) + \beta f(u, w) \)</li>
+<li>A linear map from $V$ to itself is a <strong>linear operator</strong> on $V$.</li>
+<li>A linear map $f : V \to F$, with $F$ regarded as a one-dimensional space over itself, is a <strong>linear functional</strong>.</li>
+<li>A map $f : V \times V \to F$ linear in each argument separately,
+  $$ f(\alpha u + \beta v,\ w) = \alpha f(u, w) + \beta f(v, w), \qquad f(u,\ \alpha v + \beta w) = \alpha f(u, v) + \beta f(u, w) $$
+  is a <strong>bilinear form</strong>; a map $V^{n} \to F$ linear in each of its $n$ arguments is a <strong>multilinear function</strong>, of which the determinant is the standard example.</li>
 </ul>
-<p>A linear transformation \( T \) from \( V^n \) to \( F \) is called a multilinear function on \( V \).</p>
-<p><strong>Section 2: Image and Kernel of a Linear Transformation</strong></p>
-<p>Given a linear transformation \( T \) from \( V_1(F) \) to \( V_2(F) \), the image of \( T \) (the range) is defined as:</p>
-<p>\[ \text{Im}(T) = \{ T(v) \mid v \in V_1 \} \]</p>
-<p>The kernel of \( T \) (the set of all vectors in \( V_1 \) that map to the zero vector in \( V_2 \)) is defined as:</p>
-<p>\[ \text{Ker}(T) = \{ v \in V_1 \mid T(v) = 0 \} \]</p>
-<p>The kernel of \( T \) is also written as \( T^{-1}(0) \).</p>
+
+<p><strong>Section 2: Image and kernel</strong></p>
+<p>For a linear map $T : V_1(F) \to V_2(F)$, the <strong>image</strong> (range) is</p>
+$$ \operatorname{Im}(T) = \{T(v) \mid v \in V_1\} \subseteq V_2 $$
+<p>and the <strong>kernel</strong> is the set of vectors sent to $\vec{0}$,</p>
+$$ \operatorname{Ker}(T) = \{v \in V_1 \mid T(v) = \vec{0}\} = T^{-1}(\vec{0}) \subseteq V_1 $$
+<p>Both are subspaces: if $T(u) = T(v) = \vec{0}$ then $T(\lambda u + \mu v) = \vec{0}$, and $\lambda T(u) + \mu T(v) = T(\lambda u + \mu v)$ is again an image. $T$ is injective exactly when $\operatorname{Ker}(T) = \{\vec{0}\}$, and surjective exactly when $\operatorname{Im}(T) = V_2$.</p>
+    
     </div>
   </div>
 
@@ -378,37 +358,21 @@
   <div class="page-card" id="p1-pg9">
     <div class="page-number">Page 9</div>
     <div class="page-content">
-      <ul>
-<li>Linear Mapping Operations: Multiplication, Addition, Scalar Multiplication.</li>
-</ul>
-<ul>
-<li>The product of linear mappings and the inverse of a linear mapping is a linear mapping.</li>
-<li>V1 → V2, V2 → V3. Then V1 → V3. Let x, y ∈ V1.</li>
-</ul>
-<p>Proof: α₂α₁(λx + μy) = α₂(λα₁(x) + μα₁(y))</p>
-<p>= λ(α₂(α₁(x))) + μ(α₂(α₁(y)))</p>
-<p>= λ(α₂α₁(x) + μα₂α₁(y)).</p>
-<ul>
-<li>V1 → V2, V2 → V1, σ⁻¹σ = I_V1, σσ⁻¹ = I_V2. Let x, y ∈ V2.</li>
-</ul>
-<p>Proof: σ⁻¹(λ₁x + λ₂y) = σ⁻¹[λ₁(σ⁻¹(x)) + λ₂(σ⁻¹(y))]</p>
-<p>= σ⁻¹[λ₁σ⁻¹(x) + λ₂σ⁻¹(y)]</p>
-<p>= λ₁σ⁻¹(x) + λ₂σ⁻¹(y).</p>
-<ul>
-<li>The set of all linear mappings from V1 to V2 forms a linear space L(V1, V2).</li>
-</ul>
-<p>Addition: (σ + τ)(x) = σ(x) + τ(x)</p>
-<p>Scalar multiplication: λσ(x) = λσ(x)</p>
-<p>Proof: (σ + τ)(λx₁ + λ₂x₂) = σ(λx₁ + λ₂x₂) + τ(λx₁ + λ₂x₂)</p>
-<p>= λ(σ + τ)(x₁) + λ(σ + τ)(x₂).</p>
-<p>(λσ)(λ₁x₁ + λ₂x₂) = λ(λ₁σ(x₁) + λ₂σ(x₂))</p>
-<p>= λ(λ₁σ(x₁) + λ₂σ(x₂)).</p>
-<p>∴ L(V1, V2) forms a linear space under addition and scalar multiplication.</p>
-<p>Furthermore, the linear space of linear mappings is isomorphic to the linear space of linear mappings from V1 to V2. The number of linear mappings from V1 to V2 is the product of the dimension of the linear space of linear mappings from V1 to V2 and the dimension of the linear space of linear mappings from V1 to V2.</p>
-<p>That is, kerσ has rank V1 possibilities, Imσ has rank V2 possibilities.</p>
-<ul>
-<li>L(V1, V2) is an abelian group. L(V1, V2) is a vector space. Linear transformation L(V1, V2) is an abelian group.</li>
-</ul>
+<p><strong>Operations on linear maps: composition, addition, scalar multiplication.</strong></p>
+<p><strong>1) A composition of linear maps is linear.</strong> Let $\sigma_1 : V_1 \to V_2$ and $\sigma_2 : V_2 \to V_3$, and let $x, y \in V_1$, $\lambda, \mu \in F$. Then</p>
+$$ \sigma_2\sigma_1(\lambda x + \mu y) = \sigma_2\big(\lambda\sigma_1(x) + \mu\sigma_1(y)\big) = \lambda\,\sigma_2\big(\sigma_1(x)\big) + \mu\,\sigma_2\big(\sigma_1(y)\big) = \lambda\,\sigma_2\sigma_1(x) + \mu\,\sigma_2\sigma_1(y) $$
+<p><strong>2) The inverse of a bijective linear map is linear.</strong> Let $\sigma : V_1 \to V_2$ be bijective, so $\sigma^{-1}\sigma = I_{V_1}$ and $\sigma\sigma^{-1} = I_{V_2}$. For $x, y \in V_2$ put $u = \sigma^{-1}(x)$, $v = \sigma^{-1}(y)$. Then $\sigma(\lambda_1 u + \lambda_2 v) = \lambda_1 x + \lambda_2 y$, so</p>
+$$ \sigma^{-1}(\lambda_1 x + \lambda_2 y) = \lambda_1 u + \lambda_2 v = \lambda_1\sigma^{-1}(x) + \lambda_2\sigma^{-1}(y) $$
+<p><strong>3) The set of all linear maps $V_1 \to V_2$ is itself a linear space $L(V_1, V_2)$,</strong> under</p>
+$$ (\sigma + \tau)(x) = \sigma(x) + \tau(x), \qquad (\lambda\sigma)(x) = \lambda\,\sigma(x) $$
+<p><strong>Proof that these are again linear.</strong></p>
+$$ (\sigma + \tau)(\lambda_1 x_1 + \lambda_2 x_2) = \sigma(\lambda_1x_1 + \lambda_2x_2) + \tau(\lambda_1x_1 + \lambda_2x_2) = \lambda_1(\sigma+\tau)(x_1) + \lambda_2(\sigma+\tau)(x_2) $$
+$$ (\lambda\sigma)(\lambda_1 x_1 + \lambda_2 x_2) = \lambda\big(\lambda_1\sigma(x_1) + \lambda_2\sigma(x_2)\big) = \lambda_1(\lambda\sigma)(x_1) + \lambda_2(\lambda\sigma)(x_2) $$
+<p>The axioms of a linear space are then inherited pointwise from $V_2$, with the zero map as identity and $-\sigma$ as inverse. Hence $L(V_1, V_2)$ is a linear space, and in particular an abelian group under addition.</p>
+<p>Fixing a basis of $V_1$ and one of $V_2$ identifies each $\sigma$ with its matrix, so</p>
+$$ L(V_1, V_2) \cong F^{m \times n}, \qquad \dim L(V_1, V_2) = \dim V_1 \cdot \dim V_2 = n\,m $$
+<p>an isomorphism of linear spaces, not merely a bijection. Each $\sigma$ carries with it the pair of subspaces $\operatorname{Ker}\sigma \subseteq V_1$ and $\operatorname{Im}\sigma \subseteq V_2$, whose dimensions are tied together by the rank&ndash;nullity theorem of the next page.</p>
+    
     </div>
   </div>
 
@@ -416,35 +380,24 @@
   <div class="page-card" id="p1-pg10">
     <div class="page-number">Page 10</div>
     <div class="page-content">
-      <ul>
-<li>Rank of Linear Mappings</li>
-</ul>
-<p>def: r(σ) = dim(σ(V1))</p>
-<p>$$\begin{array}{c|c|c}</p>
-<p>\hline</p>
-<p>\text{Kero} & \sigma & \text{Imo} \\</p>
-<p>\hline</p>
-<p>n & m & \text{Rank} \\</p>
-<p>\hline</p>
-<p>\end{array}$$</p>
-<p>$$\therefore \text{rank}(\sigma) + \text{dim}(\text{Kero}) = n$$</p>
-<p>Theorem: Let V1, V2, V3 be m, n, s-dimensional linear spaces, σ ∈ L(V1, V2), τ ∈ L(V2, V3). Then rank(σ) + rank(τ) - n ≤ rank(τσ) ≤ min(rank(σ), rank(τ)).</p>
-<p>Proof: Right side: Since σ(V1) ⊂ V2, (τσ)(V1) ⊂ τ(V2)</p>
-<p>$$\therefore \text{dim}(\tau\sigma)(V_3) \leq \text{dim} \tau(V_2) \therefore \text{rank}(\tau\sigma) \leq \text{rank}(\tau)$$</p>
-<p>Also: τσ(V1) = τ(σ(V1)) ∴ dim(τσ)(V1) ≤ dim(σ(V1))</p>
-<p>∴ rank(τσ) ≤ rank(σ).</p>
-<p>∴ rank(τσ) ≤ min(rank(σ), rank(τ)).</p>
-<p>Left side: ∴ rank(σ) + dim ker(σ) = m,</p>
-<p>rank(τ) + dim ker(τ) = n,</p>
-<p>rank(τσ) + dim ker(τσ) = m.</p>
-<p>∴ rank(τσ) + dim ker(τσ) = rank(σ) + dim ker(σ).</p>
-<p>∴ rank(τσ) = rank(σ) + dim ker(σ) - dim ker(τσ).</p>
-<p>∵ ker(σ) ∩ σ(V1) = {0},</p>
-<p>∴ rank(τ(ker(σ))) ≤ dim ker(σ).</p>
-<p>Also: rank(τ(ker(σ))) = rank(τ) - rank(τσ)</p>
-<p>∴ rank(τσ) = rank(σ) + dim ker(σ) - dim ker(τσ) ≥ rank(σ) + rank(τ) - rank(τσ)</p>
-<p>- dim ker(τσ)</p>
-<p>= rank(σ) + rank(τ) - n.</p>
+<p><strong>Rank of a linear map.</strong> $\operatorname{rank}\sigma = \dim \sigma(V_1) = \dim\operatorname{Im}\sigma$.</p>
+<p><strong>Rank&ndash;nullity theorem.</strong> For $\sigma : V_1 \to V_2$ with $\dim V_1 = n$,</p>
+$$ \operatorname{rank}\sigma + \dim\operatorname{Ker}\sigma = n $$
+<p>$\operatorname{Ker}\sigma$ is the part of $V_1$ that collapses to $\vec{0}$; a complement of it in $V_1$ is mapped isomorphically onto $\operatorname{Im}\sigma$, which accounts for the remaining $\operatorname{rank}\sigma$ dimensions.</p>
+
+<p><strong>Theorem (rank of a composition).</strong> Let $\dim V_1 = m$, $\dim V_2 = n$, $\dim V_3 = s$, and let $\sigma \in L(V_1, V_2)$, $\tau \in L(V_2, V_3)$. Then</p>
+$$ \operatorname{rank}\sigma + \operatorname{rank}\tau - n \;\le\; \operatorname{rank}(\tau\sigma) \;\le\; \min\big(\operatorname{rank}\sigma,\ \operatorname{rank}\tau\big) $$
+<p><strong>Proof. Right-hand inequality.</strong> Since $\sigma(V_1) \subseteq V_2$, applying $\tau$ gives $(\tau\sigma)(V_1) \subseteq \tau(V_2)$, hence</p>
+$$ \dim(\tau\sigma)(V_1) \le \dim\tau(V_2) \quad\Longrightarrow\quad \operatorname{rank}(\tau\sigma) \le \operatorname{rank}\tau $$
+<p>Also $(\tau\sigma)(V_1) = \tau\big(\sigma(V_1)\big)$ is the image of the $\operatorname{rank}\sigma$-dimensional space $\sigma(V_1)$, and a linear image cannot raise dimension, so $\operatorname{rank}(\tau\sigma) \le \operatorname{rank}\sigma$. Together these give the minimum.</p>
+<p><strong>Left-hand inequality.</strong> Restrict $\tau$ to the subspace $\sigma(V_1)$ and apply rank&ndash;nullity to $\tau|_{\sigma(V_1)}$:</p>
+$$ \operatorname{rank}\big(\tau|_{\sigma(V_1)}\big) + \dim\operatorname{Ker}\big(\tau|_{\sigma(V_1)}\big) = \dim\sigma(V_1) = \operatorname{rank}\sigma $$
+<p>The image on the left is exactly $(\tau\sigma)(V_1)$, and the kernel on the left is $\operatorname{Ker}\tau \cap \sigma(V_1) \subseteq \operatorname{Ker}\tau$, so</p>
+$$ \operatorname{rank}(\tau\sigma) = \operatorname{rank}\sigma - \dim\big(\operatorname{Ker}\tau \cap \sigma(V_1)\big) \;\ge\; \operatorname{rank}\sigma - \dim\operatorname{Ker}\tau $$
+<p>and since $\dim\operatorname{Ker}\tau = n - \operatorname{rank}\tau$ by rank&ndash;nullity applied to $\tau$,</p>
+$$ \operatorname{rank}(\tau\sigma) \ge \operatorname{rank}\sigma - (n - \operatorname{rank}\tau) = \operatorname{rank}\sigma + \operatorname{rank}\tau - n \qquad \blacksquare $$
+<p>This is Sylvester's rank inequality; in matrix form, $\operatorname{rank}A + \operatorname{rank}B - n \le \operatorname{rank}(AB) \le \min(\operatorname{rank}A, \operatorname{rank}B)$ for $B$ an $n$-column matrix.</p>
+    
     </div>
   </div>
 
@@ -452,23 +405,24 @@
   <div class="page-card" id="p1-pg11">
     <div class="page-number">Page 11</div>
     <div class="page-content">
-      <p>Theorem: If σ, τ ∈ L(V1, V2), then rank(σ + τ) ≤ rank(σ) + rank(τ).</p>
-<p>Proof: Since β ∈ (σ + τ)(V1), there exists x ∈ V1 such that β = (σ + τ)(x) = σ(x) + τ(x) ∈ σ(V1) + τ(V1). Therefore, (σ + τ)(V1) ⊆ σ(V1) + τ(V1). Hence, dim(σ + τ)(V1) ≤ dim[σ(V1) + τ(V1)] ≤ dim σ(V1) + dim τ(V1).</p>
-<p>Linear mapping and its basis image relationship:</p>
-<ul>
-<li>Uniqueness: Two different linear mappings acting on the basis have different images.</li>
-</ul>
-<p>Proof: If σ(αi) = τ(αi) for i = 1, ..., n, and B = {α1, ..., αn} is a basis of V1, then ∀ξ = x1α1 + ... + xnαn ∈ V1, we have σ(ξ) = x1σ(α1) + ... + xnσ(αn) = x1τ(α1) + ... + xnτ(αn) = τ(x1α1 + ... + xnαn) = τ(ξ). Thus, σ = τ.</p>
-<ul>
-<li>Linearity: If B = {α1, ..., αn} is a basis of V1 and S = {β1, ..., βm} is a basis of V2, then σ(αi) = βi is linear.</li>
-</ul>
-<p>Proof: For ξ = x1α1 + ... + xnαn ∈ V1, define σ(ξ) = x1β1 + ... + xnβn. Since ∀ξ1 = b1α1 + ... + bnαn, ξ2 = c1α1 + ... + cnαn and ∀λ1, λ2 ∈ F, we have σ(λ1ξ1 + λ2ξ2) = σ((λ1b1 + λ2c1)α1 + (λ1b2 + λ2c2)α2 + ... + (λ1bn + λ2cn)αn) = (λ1b1 + λ2c1)β1 + ... + (λ1bn + λ2cn)βn = λ1(b1β1 + ... + bnβn) + λ2(c1β1 + ... + cnβn) = λ1σ(ξ1) + λ2σ(ξ2).</p>
-<ul>
-<li>Linear mapping model - solving linear equation systems.</li>
-<li>Homogeneous equation AX = 0.</li>
-</ul>
-<p>X ∈ ker(σ) (∼ ker(A)).</p>
-<p>dim ker(σ) = n - r.</p>
+<p><strong>Theorem.</strong> If $\sigma, \tau \in L(V_1, V_2)$ then $\operatorname{rank}(\sigma + \tau) \le \operatorname{rank}\sigma + \operatorname{rank}\tau$.</p>
+<p><strong>Proof.</strong> If $\beta \in (\sigma+\tau)(V_1)$ then $\beta = \sigma(x) + \tau(x)$ for some $x \in V_1$, so $\beta \in \sigma(V_1) + \tau(V_1)$. Hence $(\sigma+\tau)(V_1) \subseteq \sigma(V_1) + \tau(V_1)$ and</p>
+$$ \dim(\sigma+\tau)(V_1) \le \dim\big[\sigma(V_1) + \tau(V_1)\big] \le \dim\sigma(V_1) + \dim\tau(V_1) $$
+<p>the last step by the dimension formula, the correction term $-\dim(\sigma(V_1) \cap \tau(V_1))$ being non-negative. $\blacksquare$</p>
+
+<p><strong>A linear map is determined by what it does to a basis.</strong></p>
+<p><strong>Uniqueness.</strong> If $\sigma(\alpha_i) = \tau(\alpha_i)$ for every member of a basis $B = \{\alpha_1, \ldots, \alpha_n\}$ of $V_1$, then $\sigma = \tau$. Indeed for any $\xi = x_1\alpha_1 + \cdots + x_n\alpha_n$,</p>
+$$ \sigma(\xi) = \sum_i x_i\,\sigma(\alpha_i) = \sum_i x_i\,\tau(\alpha_i) = \tau(\xi) $$
+<p><strong>Existence.</strong> Conversely, given a basis $B = \{\alpha_1, \ldots, \alpha_n\}$ of $V_1$ and <em>arbitrary</em> vectors $\eta_1, \ldots, \eta_n \in V_2$, the rule</p>
+$$ \sigma(\xi) = x_1\eta_1 + \cdots + x_n\eta_n \quad \text{for} \quad \xi = x_1\alpha_1 + \cdots + x_n\alpha_n $$
+<p>is well defined (coordinates in a basis are unique) and linear: for $\xi_1 = \sum_i b_i\alpha_i$, $\xi_2 = \sum_i c_i\alpha_i$ and $\lambda_1, \lambda_2 \in F$,</p>
+$$ \sigma(\lambda_1\xi_1 + \lambda_2\xi_2) = \sum_i (\lambda_1 b_i + \lambda_2 c_i)\,\eta_i = \lambda_1\sum_i b_i\eta_i + \lambda_2\sum_i c_i\eta_i = \lambda_1\sigma(\xi_1) + \lambda_2\sigma(\xi_2) $$
+<p>So a linear map may be prescribed freely on a basis and nowhere else &mdash; which is why the matrix of $\sigma$, whose columns are the coordinates of the $\sigma(\alpha_i)$, carries all the information.</p>
+
+<p><strong>The model case: systems of linear equations.</strong> For a homogeneous system $A\vec{X} = \vec{0}$ with $A$ an $m \times n$ matrix of rank $r$, the solution set is</p>
+$$ \vec{X} \in \operatorname{Ker}\sigma = N(A), \qquad \dim N(A) = n - r $$
+<p>by rank&ndash;nullity, which is exactly the count of free variables in the echelon form.</p>
+    
     </div>
   </div>
 
@@ -476,24 +430,17 @@
   <div class="page-card" id="p1-pg12">
     <div class="page-number">Page 12</div>
     <div class="page-content">
-      <p>The equation (*) can be expressed as:</p>
-<p>$$</p>
-<p>x_1\begin{bmatrix}a_{11}\\ \vdots \\ a_{m1}\end{bmatrix} + x_2\begin{bmatrix}a_{12}\\ \vdots \\ a_{m2}\end{bmatrix} + \cdots + x_n\begin{bmatrix}a_{1n}\\ \vdots \\ a_{mn}\end{bmatrix} = \begin{bmatrix}0\\ \vdots \\ 0\end{bmatrix}.</p>
-<p>$$</p>
-<p>The null space of A is a subspace of R(A), N(A) ⊆ R(A), dim N(A) ≤ dim R(A). In fact, dim N(A) = n - r, dim R(A) = r.</p>
-<p>(*) can also be expressed as:</p>
-<p>$$(a_{i1}, \ldots, a_{in})\begin{pmatrix}x_1\\ \vdots \\ x_n\end{pmatrix} = 0 \quad j=1,2,\ldots,m, \quad \therefore (a_i, x) = 0 \cdot R(A^T) \subseteq N(A)$$</p>
-<p>This is a orthogonal subspace. N(A) = (R(A^T))^T.</p>
-<p>Hugo diagram:</p>
-<p>$$</p>
-<p>\begin{array}{c|c|c}</p>
-<p>N(A) & \vdots & R(A) \\</p>
-<p>\hline</p>
-<p>R(A^T) & \vdots & \vdots \\</p>
-<p>\hline</p>
-<p>n & \vdots & m \\</p>
-<p>\end{array}</p>
-<p>$$</p>
+<p>The system $(*)$: $A\vec{X} = \vec{0}$ can be read column by column,</p>
+$$ x_1\begin{bmatrix} a_{11} \\ \vdots \\ a_{m1}\end{bmatrix} + x_2\begin{bmatrix} a_{12} \\ \vdots \\ a_{m2}\end{bmatrix} + \cdots + x_n\begin{bmatrix} a_{1n} \\ \vdots \\ a_{mn}\end{bmatrix} = \begin{bmatrix} 0 \\ \vdots \\ 0 \end{bmatrix} $$
+<p>so a non-trivial solution is a non-trivial dependence among the columns of $A$. The column space $R(A) \subseteq \mathbb{R}^m$ and the null space $N(A) \subseteq \mathbb{R}^n$ live in different spaces, with</p>
+$$ \dim R(A) = r, \qquad \dim N(A) = n - r $$
+<p>Read row by row instead,</p>
+$$ (a_{i1},\ \ldots,\ a_{in})\begin{pmatrix} x_1 \\ \vdots \\ x_n\end{pmatrix} = 0, \quad i = 1, 2, \ldots, m \qquad\text{that is}\qquad (\vec{a}_i,\ \vec{x}) = 0 $$
+<p>so every solution is orthogonal to every row of $A$, i.e. to the whole row space $R(A^{\mathsf{T}})$. Counting dimensions, $\dim R(A^{\mathsf{T}}) + \dim N(A) = r + (n-r) = n$, so the containment is an equality of orthogonal complements:</p>
+$$ N(A) = \big(R(A^{\mathsf{T}})\big)^{\perp}, \qquad R(A^{\mathsf{T}}) = \big(N(A)\big)^{\perp} $$
+<p><strong>The four fundamental subspaces.</strong> $A$ splits $\mathbb{R}^n$ into $R(A^{\mathsf{T}}) \oplus N(A)$ and $\mathbb{R}^m$ into $R(A) \oplus N(A^{\mathsf{T}})$, and maps the row space one-to-one onto the column space:</p>
+<div class="figure"><img src="images/four_subspaces.png" class="page-img diagram-img" alt="The four fundamental subspaces: the row space and null space of A split R^n, the column space and left null space split R^m, and A maps the row space one-to-one onto the column space" /></div>
+    
     </div>
   </div>
 
@@ -501,36 +448,16 @@
   <div class="page-card" id="p1-pg13">
     <div class="page-number">Page 13</div>
     <div class="page-content">
-      <ul>
-<li>Non-homogeneous system AX = B</li>
-</ul>
-<ul>
-<li>Multiple solutions:</li>
-</ul>
-<p>$$</p>
-<p>\begin{cases}</p>
-<p>\overline{x}_0 \\</p>
-<p>\vdots \\</p>
-<p>\overline{x}_r</p>
-<p>\end{cases}</p>
-<p>$$</p>
-<p>B: V2(mnR) vector, X: A's solution space N(A), homogeneous system's general solution.</p>
-<p>X0: Non-homogeneous system's particular solution, r rank (as shown in figure, each rank R(A^T) has a corresponding X0 with B).</p>
-<ul>
-<li>Unique solution:</li>
-</ul>
-<p>$$</p>
-<p>\overline{x}_0</p>
-<p>$$</p>
-<p>n = m. A is an invertible matrix, there is a unique solution X0 corresponding to B, X0 = A^(-1)B.</p>
-<ul>
-<li>No solution:</li>
-</ul>
-<p>$$</p>
-<p>\overline{x}_0</p>
-<p>$$</p>
-<p>No X0 in V1 corresponds to B in V2.</p>
-<p>Note: For mxn matrix A, reduce it to row echelon form (row operations: multiplication, addition, swapping). The r x r part is the rank part of the transformation, the m-r rows of 0 vectors correspond to the kernel part of V1. The n-r columns correspond to the rank part of the transformation in V2 (the part that is not mapped to zero).</p>
+<p><strong>Non-homogeneous systems $A\vec{X} = \vec{B}$.</strong> Here $\vec{B} \in \mathbb{R}^m$ and the question is whether $\vec{B}$ lies in the column space $R(A)$.</p>
+<p><strong>1) Infinitely many solutions</strong> &mdash; $\vec{B} \in R(A)$ and $N(A) \neq \{\vec{0}\}$, i.e. $r = \operatorname{rank}A = \operatorname{rank}(A \mid \vec{B}) &lt; n$. The general solution is one particular solution plus the whole null space:</p>
+$$ \vec{X} = \vec{X}_0 + \vec{X}_h, \qquad A\vec{X}_0 = \vec{B}, \quad \vec{X}_h \in N(A), \quad \dim N(A) = n - r $$
+<p>a coset of $N(A)$, i.e. an $(n-r)$-dimensional affine subspace of $\mathbb{R}^n$ &mdash; not a subspace, since it misses the origin.</p>
+<p><strong>2) A unique solution</strong> &mdash; $\vec{B} \in R(A)$ and $N(A) = \{\vec{0}\}$, i.e. $r = n$. If in addition $m = n$, $A$ is invertible and</p>
+$$ \vec{X}_0 = A^{-1}\vec{B} $$
+<p><strong>3) No solution</strong> &mdash; $\vec{B} \notin R(A)$, i.e. $\operatorname{rank}(A \mid \vec{B}) = r + 1 > r = \operatorname{rank}A$. No $\vec{X} \in \mathbb{R}^n$ is carried to $\vec{B}$; the least-squares solution of $A^{\mathsf{T}}A\vec{X} = A^{\mathsf{T}}\vec{B}$, which projects $\vec{B}$ onto $R(A)$, is then the useful substitute.</p>
+<div class="figure"><img src="images/solution_structure.png" class="page-img diagram-img" alt="Solution structure of Ax = b: a unique solution, a coset of the null space, or no solution when b lies outside the column space" /></div>
+<p><strong>Note on the computation.</strong> Row-reduce the $m \times n$ matrix $A$ to echelon form using the three row operations &mdash; scaling, adding a multiple of one row to another, and swapping. The $r$ pivots mark the $r$ independent rows, whose span is $R(A^{\mathsf{T}})$; the $m - r$ zero rows record the dependencies among the rows, and correspond to $N(A^{\mathsf{T}})$. The $r$ pivot columns of the original $A$ span $R(A)$, and the $n - r$ free columns give the $n - r$ basis vectors of $N(A)$.</p>
+    
     </div>
   </div>
 
@@ -538,36 +465,29 @@
   <div class="page-card" id="p1-pg14">
     <div class="page-number">Page 14</div>
     <div class="page-content">
-      <p>III. Linear Mapping 2 - Linear Transformation and Similarity Standard Form.</p>
+<p><strong>III. Linear maps 2 &mdash; linear transformations and the similarity normal form</strong></p>
+<p><strong>Similarity as an equivalence relation.</strong> A linear transformation $\sigma \in L(V, V)$ has a matrix only once a basis is chosen, and different bases generally give different matrices. All the matrices representing one $\sigma$ form an equivalence class, and the question is which class member is simplest.</p>
+<p>Let $B_1 = \{\vec{x}_1, \ldots, \vec{x}_n\}$ and $B_2 = \{\vec{p}_1, \ldots, \vec{p}_n\}$ be bases of $V$, related by the invertible transition matrix $C$:</p>
+$$ (\vec{p}_1, \ldots, \vec{p}_n) = (\vec{x}_1, \ldots, \vec{x}_n)\,C, \qquad (\vec{x}_1, \ldots, \vec{x}_n) = (\vec{p}_1, \ldots, \vec{p}_n)\,C^{-1} $$
+<p>Let $\sigma$ have matrix $A \in M_n(F)$ in $B_1$, which written on a row of basis vectors means</p>
+$$ \sigma(\vec{x}_1, \ldots, \vec{x}_n) = (\vec{x}_1, \ldots, \vec{x}_n)\,A $$
+<p>Substituting $(\vec{x}_1, \ldots, \vec{x}_n) = (\vec{p}_1, \ldots, \vec{p}_n)C^{-1}$ on both sides and using the linearity of $\sigma$,</p>
+$$ \sigma\big((\vec{p}_1, \ldots, \vec{p}_n)C^{-1}\big) = \big((\vec{p}_1, \ldots, \vec{p}_n)C^{-1}\big)A $$
+$$ \big(\sigma(\vec{p}_1, \ldots, \vec{p}_n)\big)C^{-1} = (\vec{p}_1, \ldots, \vec{p}_n)\,\big(C^{-1}A\big) $$
+$$ \sigma(\vec{p}_1, \ldots, \vec{p}_n) = (\vec{p}_1, \ldots, \vec{p}_n)\,\big(C^{-1}AC\big) $$
+<p>So the matrix of $\sigma$ in $B_2$ is $C^{-1}AC$: two matrices represent the same transformation exactly when they are <strong>similar</strong>, $A \sim B \iff B = C^{-1}AC$ for some invertible $C$.</p>
+<p>Similarity is an equivalence relation on $M_n(F)$:</p>
 <ul>
-<li>Similarity Matrix Equivalence Class.</li>
+<li><strong>Reflexive:</strong> $A = E^{-1}AE$, so $A \sim A$.</li>
+<li><strong>Symmetric:</strong> if $A = C^{-1}BC$ then $B = CAC^{-1} = (C^{-1})^{-1}A\,C^{-1}$, so $B \sim A$.</li>
+<li><strong>Transitive:</strong> if $A_1 = C_1^{-1}A_2C_1$ and $A_2 = C_2^{-1}A_3C_2$ then
+  $$ A_1 = C_1^{-1}C_2^{-1}A_3C_2C_1 = (C_2C_1)^{-1}A_3\,(C_2C_1) $$
+  so $A_1 \sim A_3$.</li>
 </ul>
-<p>For a linear transformation $\sigma \in L(V, V)$, given a basis of the vector space $V$, $\sigma$ corresponds to a specific matrix $A$. For different bases of $V$, $\sigma$ generally corresponds to different matrices. These matrices corresponding to the same linear transformation $\sigma$ form an equivalence class.</p>
-<p>Given $\sigma \in L(V, V)$, $B_1 = \{\vec{x}_1, ..., \vec{x}_n\}$, $B_2 = \{\vec{p}_1, ..., \vec{p}_n\}$ are two bases of $V$.</p>
-<ul>
-<li>If the basis transformation matrix is $C: (\vec{B}_1, ..., \vec{B}_n) = (\vec{x}_1, ..., \vec{x}_n)C$, $C$ is invertible. Then $(\vec{a}_1, ..., \vec{a}_n) = (\vec{B}_1, ..., \vec{B}_n)C^{-1}$.</li>
-</ul>
-<p>Let $\sigma$ in $B_1$ correspond to the matrix $A \in M_n(F)$.</p>
-<p>Since linear transformation (mapping) can be expressed in the form $\sigma(\vec{x}_1, ..., \vec{x}_n) = (\vec{x}_1, ..., \vec{x}_n)A$,</p>
-<p>$\therefore \sigma((\vec{B}_1, ..., \vec{B}_n)C^{-1}) = ((\vec{B}_1, ..., \vec{B}_n)C^{-1})A$,</p>
-<p>$\therefore (\sigma(\vec{B}_1, ..., \vec{B}_n))C^{-1} = (\vec{B}_1, ..., \vec{B}_n)(C^{-1}A)$,</p>
-<p>$\therefore \sigma(\vec{B}_1, ..., \vec{B}_n) = (\vec{B}_1, ..., \vec{B}_n)(C^{-1}AC)$.</p>
-<p>Thus, $\sigma$ in $B_2$ corresponds to the matrix $C^{-1}AC$.</p>
-<ul>
-<li>Conversely, if $\sigma$ in the basis $B_1 = \{\vec{x}_1, ..., \vec{x}_n\}$ corresponds to the matrix $A$, then $C^{-1}AC$ is $\sigma$'s matrix in another basis $\{\vec{p}_1, ..., \vec{p}_n\}$, where the basis $\{\vec{p}_1, ..., \vec{p}_n\}$ is obtained by multiplying the basis $\{\vec{x}_1, ..., \vec{x}_n\}$ by the invertible matrix $C$ from the right.</li>
-</ul>
-<ul>
-<li>Reciprocity: $\forall A, A \in M_n(F), A \sim A: A = E^{-1}AE$.</li>
-</ul>
-<p>Symmetry: $\forall A, B \in M_n(F)$, if $A \sim B$, then $B \sim A$; if $A = C^{-1}BC$, then $B = (C^{-1})^{-1}AC^{-1}$.</p>
-<p>Transitivity: $\forall A_1, A_2, A_3 \in M_n(F)$. If $A_1 \sim A_2, A_2 \sim A_3$, then $A_1 \sim A_3$:</p>
-<p>If $A_1 = C_1^{-1}A_1C_1$ and $A_2 = C_2^{-1}A_2C_2$, then $A_1 = C_1C_2^{-1}A_2C_2C_1 = (C_2C_1)^{-1}A_2(C_2C_1)$.</p>
-<ul>
-<li>Does the similarity matrix equivalence class have a simplest representative (diagonal matrix)? - Conditions and methods.</li>
-</ul>
-<ul>
-<li>First, we determine the goal: if $\sigma$ in the basis $B = \{\vec{x}_1, ..., \vec{x}_n\}$ corresponds to the matrix $A$ (non-diagonal matrix), we hope to find the corresponding $C$ such that $A = C^{-1}AC$, $\Lambda$ is a diagonal matrix $\begin{bmatrix} \lambda_1 & & \\ & \ddots & \\ & & \lambda_n \end{bmatrix}$ ($\Lambda = C^{-1}AC$).</li>
-</ul>
+<p><strong>Does the class contain a diagonal matrix?</strong> The goal is to find an invertible $C$ with</p>
+$$ \Lambda = C^{-1}AC = \begin{bmatrix} \lambda_1 & & \\ & \ddots & \\ & & \lambda_n \end{bmatrix} $$
+<p>The next pages work out when this is possible, and what to do when it is not.</p>
+    
     </div>
   </div>
 
@@ -575,27 +495,27 @@
   <div class="page-card" id="p1-pg15">
     <div class="page-number">Page 15</div>
     <div class="page-content">
-      <ul>
-<li>C is a transition matrix of a basis. Given B = {α1, ..., αn}, the corresponding basis for which C can be expressed as a diagonal matrix is (α1, ..., αn)C*. In this basis, we have:</li>
-</ul>
-<p>$$\sigma((\alpha_1, ..., \alpha_n)C^*) = ((\alpha_1, ..., \alpha_n)C^*) \cdot \begin{bmatrix} \lambda_1 \\ \vdots \\ \lambda_n \end{bmatrix}$$</p>
-<p>Let (α1, ..., αn)C* = (e1, ..., en), then (e1, ..., en)C = (α1, ..., αn).</p>
-<p>$$\sigma(e_1, ..., e_n) = (e_1, ..., e_n) \begin{bmatrix} \lambda_1 \\ \vdots \\ \lambda_n \end{bmatrix} = (\lambda_1 e_1, ..., \lambda_n e_n)$$</p>
-<p>Therefore, (σ(e1), ..., σ(en)) = (λ1e1, ..., λnen)</p>
-<p>Thus, σ(ei) = λiei ⇒ (σ - λiI)ei = 0</p>
-<p>Written in matrix form: (A - λiE)X = 0. For each λi, Xi is a solution, so we can write (A - λiE)X = 0</p>
-<p>For this to have a solution (the basis for which C can be expressed as a diagonal matrix), ker(A - λiE) ≠ {0}, so |A - λiE| = 0. This is a characteristic equation, known as the characteristic equation, and the solutions are called eigenvalues.</p>
-<p>By the fundamental theorem of algebra, λ has n solutions λ1, ..., λn.</p>
+<p>$C$ is a transition matrix, so the basis in which $\sigma$ would be diagonal is $(\vec{e}_1, \ldots, \vec{e}_n) = (\vec{\alpha}_1, \ldots, \vec{\alpha}_n)C$ for a suitable $C$. In that basis,</p>
+$$ \sigma(\vec{e}_1, \ldots, \vec{e}_n) = (\vec{e}_1, \ldots, \vec{e}_n)\begin{bmatrix} \lambda_1 & & \\ & \ddots & \\ & & \lambda_n \end{bmatrix} = (\lambda_1\vec{e}_1, \ldots, \lambda_n\vec{e}_n) $$
+<p>Comparing column by column, $\big(\sigma(\vec{e}_1), \ldots, \sigma(\vec{e}_n)\big) = (\lambda_1\vec{e}_1, \ldots, \lambda_n\vec{e}_n)$, that is</p>
+$$ \sigma(\vec{e}_i) = \lambda_i \vec{e}_i \quad\Longleftrightarrow\quad (\sigma - \lambda_i I)\vec{e}_i = \vec{0} $$
+<p>In coordinates, with $A$ the matrix of $\sigma$ in the original basis,</p>
+$$ (A - \lambda_i E)\vec{X} = \vec{0} $$
+<p>A diagonalising basis therefore exists only if each of these systems has a non-zero solution, i.e. $\operatorname{Ker}(A - \lambda_i E) \neq \{\vec{0}\}$, which happens exactly when</p>
+$$ |A - \lambda E| = 0 \qquad \text{the \textbf{characteristic equation}} $$
+<p>Its roots are the <strong>eigenvalues</strong>, and the non-zero solutions of $(A - \lambda_i E)\vec{X} = \vec{0}$ are the <strong>eigenvectors</strong>. By the fundamental theorem of algebra the characteristic polynomial, of degree $n$, has exactly $n$ roots in $\mathbb{C}$ counted with multiplicity.</p>
+<p>Two difficulties stand in the way of a basis of eigenvectors:</p>
 <ul>
-<li>Since λi has real or complex roots, substituting λ into (A - λiE)X = 0 will produce a system of linear equations with real or complex coefficients. Since our goal is to find real eigenvectors (e1, ..., en) (basis of Vn), we need to determine some conditions to achieve this goal.</li>
+<li>a root may fail to be real, so over $\mathbb{R}$ there may be no eigenvector at all;</li>
+<li>a repeated root may not supply as many independent eigenvectors as its multiplicity.</li>
 </ul>
-<p>First, assume the solutions λ1, ..., λn are all real. Substituting λ into (A - λiE)X = 0, since λ1, ..., λn may have repeated roots, we assume there are m distinct λs (m ≤ n): λn, ..., λm. Therefore, we can get m equations (A - λnE)X = 0, ..., (A - λmE)X = 0. These are all linear equations.</p>
-<p>Since A ∈ Mn(F), the solutions of each (m) linear equations are all subspaces of Vn. Therefore, the decomposition of W = V1 + ... + Vm is a direct sum.</p>
-<ul>
-<li>Below is the proof that these subspaces {V1, ..., Vm} are a direct sum. We need to show that the zero vector in W is the only vector in the intersection of all Vj. That is,</li>
-</ul>
-<p>$$\sum_{j=1}^{m} \overline{V_j} = 0$$</p>
-<p>where $$\overline{V_j} \in V_j$$</p>
+<p>Suppose first that all the roots lie in $F$. Let $\lambda_1, \ldots, \lambda_m$ ($m \le n$) be the <em>distinct</em> ones, giving the $m$ systems $(A - \lambda_1 E)\vec{X} = \vec{0}, \ldots, (A - \lambda_m E)\vec{X} = \vec{0}$, whose solution spaces</p>
+$$ V_{\lambda_i} = \operatorname{Ker}(A - \lambda_i E) $$
+<p>are the <strong>eigenspaces</strong>, each a subspace of $V_n$.</p>
+<p><strong>Claim.</strong> The sum $W = V_{\lambda_1} + \cdots + V_{\lambda_m}$ is direct: if</p>
+$$ \vec{\xi}_1 + \vec{\xi}_2 + \cdots + \vec{\xi}_m = \vec{0}, \qquad \vec{\xi}_j \in V_{\lambda_j} $$
+<p>then every $\vec{\xi}_j = \vec{0}$. The proof is by induction on $m$, on the next page.</p>
+    
     </div>
   </div>
 
@@ -603,22 +523,24 @@
   <div class="page-card" id="p1-pg16">
     <div class="page-number">Page 16</div>
     <div class="page-content">
-      <p><strong>Induction:</strong></p>
+<p><strong>Induction on $m$.</strong></p>
 <ul>
-<li>When m=2, assume $\vec{\xi}_1 + \vec{\xi}_2 = \vec{0}$. Then $0(\vec{\xi}_1 + \vec{\xi}_2) = \lambda_1\vec{\xi}_1 + \lambda_2\vec{\xi}_2 = (\lambda_1 - \lambda_2)\vec{\xi}_1 = \vec{0}$. Since $\vec{\xi}_1$ and $\vec{\xi}_2$ are obtained from different eigenvalues of $(A-\lambda E)x = \vec{0}$, $\lambda_1 \neq \lambda_2$. Thus, $\vec{\xi}_1 = \vec{0} \Rightarrow \vec{\xi}_2 = \vec{0}$.</li>
+<li><strong>$m = 2$.</strong> Suppose $\vec{\xi}_1 + \vec{\xi}_2 = \vec{0}$ with $\vec{\xi}_j \in V_{\lambda_j}$. Applying $\sigma$ gives $\lambda_1\vec{\xi}_1 + \lambda_2\vec{\xi}_2 = \vec{0}$; subtracting $\lambda_2$ times the first relation,
+  $$ (\lambda_1 - \lambda_2)\vec{\xi}_1 = \vec{0} $$
+  Since the eigenvalues are distinct, $\lambda_1 \neq \lambda_2$, so $\vec{\xi}_1 = \vec{0}$ and then $\vec{\xi}_2 = \vec{0}$.</li>
+<li><strong>$m-1 \Rightarrow m$.</strong> Suppose $\vec{\xi}_1 + \cdots + \vec{\xi}_m = \vec{0}$. Applying $\sigma$ gives $\lambda_1\vec{\xi}_1 + \cdots + \lambda_m\vec{\xi}_m = \vec{0}$, and subtracting $\lambda_m$ times the first relation eliminates the last term:
+  $$ (\lambda_1 - \lambda_m)\vec{\xi}_1 + \cdots + (\lambda_{m-1} - \lambda_m)\vec{\xi}_{m-1} = \vec{0} $$
+  Each term still lies in its own eigenspace, so the induction hypothesis gives $(\lambda_j - \lambda_m)\vec{\xi}_j = \vec{0}$ for $j = 1, \ldots, m-1$; the eigenvalues being distinct, $\vec{\xi}_1 = \cdots = \vec{\xi}_{m-1} = \vec{0}$, and the original relation then forces $\vec{\xi}_m = \vec{0}$. $\blacksquare$</li>
 </ul>
-<ul>
-<li>Assume the statement is true for m-1. Consider the case of m eigenvectors. Assume $\vec{\xi}_1 + \dots + \vec{\xi}_m = \vec{0}$. Then $\vec{\xi}_m = -(\vec{\xi}_1 + \dots + \vec{\xi}_{m-1})$. Thus, $0(\vec{\xi}_1 + \dots + \vec{\xi}_m) = \lambda_1\vec{\xi}_1 + \dots + \lambda_m\vec{\xi}_m = \vec{0}$. Since $(\lambda_1 - \lambda_m)\vec{\xi}_1 + \dots + (\lambda_{m-1} - \lambda_m)\vec{\xi}_{m-1} = \vec{0}$, by the induction hypothesis, $\vec{\xi}_1 = \dots = \vec{\xi}_{m-1} = \vec{0}$. Thus, $\vec{\xi}_m = \vec{0}$.</li>
-</ul>
-<p>From the above, the zero vector of W can only be decomposed into the zero vector of $V_{\lambda_i}$ (i=1,...,m). Thus, W is trivial.</p>
-<ul>
-<li>Our goal is to express the solution of $(A-\lambda E)x = \vec{0}$ as a linear combination of $\vec{e}_1, \dots, \vec{e}_n$. Since all vectors are eigenvectors, the sum of their dimensions is n, which means the sum of the dimensions of all $V_{\lambda_i}$ is n. Thus, we need to find the condition such that $\dim(V_{\lambda_1} + \dots + V_{\lambda_m}) = \dim V_{\lambda_1} + \dots + \dim V_{\lambda_m} = n$.</li>
-</ul>
-<p>The condition is: when the roots of $|A-\lambda E| = 0$ are not complex, each $\lambda_i$ has a geometric multiplicity equal to the corresponding dimension of the eigenspace $\dim V_{\lambda_i}$.</p>
-<ul>
-<li>Considering the above condition, since the roots of $|A-\lambda E| = 0$ are not complex, according to the fundamental theorem of algebra, the sum of the multiplicities of the m different eigenvalues $\lambda_i$ (i=1,...,m) is n. Let the geometric multiplicity of $\lambda_i$ be $k_i$, i.e., $\sum_{i=1}^m k_i = n$.</li>
-</ul>
-<p>If for each $\lambda_i$, its geometric multiplicity $k_i$ is not less than the corresponding dimension of the eigenspace $V_{\lambda_i}$, i.e., $k_i \geq r_i$ for i=1,...,m, then when the condition is met, we have $\sum_{i=1}^m k_i = \sum_{i=1}^m \dim V_{\lambda_i} = n$. Thus, the solutions of $(A-\lambda E)x = \vec{0}$ can form a basis for $V_n$.</p>
+<p>So the zero vector of $W$ decomposes only as $\vec{0} + \cdots + \vec{0}$, the sum is direct,</p>
+$$ W = V_{\lambda_1} \oplus V_{\lambda_2} \oplus \cdots \oplus V_{\lambda_m}, \qquad \dim W = \sum_{i=1}^{m}\dim V_{\lambda_i} $$
+<p>and in particular eigenvectors belonging to distinct eigenvalues are linearly independent.</p>
+<p><strong>The diagonalisation condition.</strong> A basis of eigenvectors exists exactly when $W$ fills the space, that is when</p>
+$$ \dim\big(V_{\lambda_1} + \cdots + V_{\lambda_m}\big) = \sum_{i=1}^{m}\dim V_{\lambda_i} = n $$
+<p>Write $k_i$ for the <strong>algebraic</strong> multiplicity of $\lambda_i$ (its multiplicity as a root of $|A - \lambda E| = 0$) and $r_i = \dim V_{\lambda_i}$ for its <strong>geometric</strong> multiplicity. If all the roots lie in $F$ then $\sum_{i=1}^{m} k_i = n$ by the fundamental theorem of algebra, and the next page shows that always</p>
+$$ 1 \le r_i \le k_i $$
+<p>Hence $\sum_i r_i \le \sum_i k_i = n$, with equality if and only if $r_i = k_i$ for every $i$. <strong>$A$ is diagonalisable over $F$ precisely when the characteristic roots all lie in $F$ and every eigenvalue's geometric multiplicity equals its algebraic multiplicity.</strong> In particular $n$ distinct eigenvalues always suffice, since then every $k_i = 1$ and so every $r_i = 1$.</p>
+    
     </div>
   </div>
 
@@ -646,23 +568,16 @@
   <div class="page-card" id="p1-pg18">
     <div class="page-number">Page 18</div>
     <div class="page-content">
-      <ul>
-<li>Summary and Extension</li>
-</ul>
-<p>In each eigenspace, the algebraic multiplicity of the corresponding eigenvalue is the number of solutions of the characteristic equation. For a specific matrix A, through C^(-1)AC transformation, it can be converted into a diagonal matrix D. C is the transformation matrix formed by the basis of V1 + V2 + ... + Vm as column vectors. Since each eigenspace V has a non-unique basis, C is not unique. Therefore, the diagonalization of A is not unique in any basis.</p>
+<p><strong>Summary and extension</strong></p>
+<p>For a diagonalisable $A$, the columns of the transition matrix $C$ are a basis of $V_{\lambda_1} \oplus \cdots \oplus V_{\lambda_m}$ made up of eigenvectors, and $C^{-1}AC = \Lambda$ is diagonal with each $\lambda_i$ repeated $k_i = r_i$ times. Each eigenspace has many bases, so $C$ is not unique; the diagonal entries of $\Lambda$ are unique up to their order.</p>
 <ul>
-<li>If A can be diagonalized over the complex field, then each eigenvalue of A must have an algebraic multiplicity equal to its geometric multiplicity. According to the fundamental theorem of algebra, the sum of the algebraic multiplicities of all eigenvalues is n.</li>
+<li>$A$ is diagonalisable over $\mathbb{C}$ if and only if $r_i = k_i$ for every eigenvalue. Over $\mathbb{C}$ the roots always exist, and $\sum_i k_i = n$, so this is the only obstruction.</li>
+<li>The geometric multiplicity is read off the rank: $r_i = \dim\operatorname{Ker}(A - \lambda_i E) = n - \operatorname{rank}(A - \lambda_i E)$.</li>
+<li>When $r_i &lt; k_i$ for some eigenvalue there are too few eigenvectors and $A$ cannot be diagonalised. The simplest representative of the similarity class is then the <strong>Jordan form</strong>.</li>
 </ul>
-<ul>
-<li>The geometric multiplicity of each eigenspace dim ker(A - λiE) is equal to the rank of A - λiE.</li>
-</ul>
-<ul>
-<li>When dim V is not equal to the algebraic multiplicity of the corresponding eigenvalue, A cannot be diagonalized. The simplest form of a similar matrix is the Jordan form matrix J.</li>
-</ul>
-<p>$$</p>
-<p>J = \begin{bmatrix} J_1 & & & \\ & J_2 & & \\ & & \ddots & \\ & & & J_m \end{bmatrix} \quad \text{where} \quad J_i = \begin{bmatrix} \lambda_i & 1 & & \\ & \lambda_i & 1 & \\ & & \ddots & 1 \\ & & & \lambda_i \end{bmatrix}</p>
-<p>$$</p>
-<p>Here, $J_i$ is a Jordan block. The rank of $J_i - \lambda_i E$ is $r - 1$, and the geometric multiplicity of each Jordan block is 1. The Jordan form of A is a block diagonal matrix consisting of m Jordan blocks.</p>
+$$ J = \begin{bmatrix} J_1 & & & \\ & J_2 & & \\ & & \ddots & \\ & & & J_p \end{bmatrix}, \qquad J_i = \begin{bmatrix} \lambda_i & 1 & & \\ & \lambda_i & \ddots & \\ & & \ddots & 1 \\ & & & \lambda_i \end{bmatrix} $$
+<p>For a Jordan block $J_i$ of size $s$, $\operatorname{rank}(J_i - \lambda_i E_s) = s - 1$, so each block contributes exactly one eigenvector: the geometric multiplicity of $\lambda_i$ is the <em>number of blocks</em> carrying $\lambda_i$, and the algebraic multiplicity is the <em>sum of their sizes</em>. The diagonal case is the one in which every block has size $1$.</p>
+    
     </div>
   </div>
 
@@ -670,159 +585,26 @@
   <div class="page-card" id="p1-pg19">
     <div class="page-number">Page 19</div>
     <div class="page-content">
-      <h3>IV. Linear Transformation + Translation → Affine Transformation</h3>
-<ul>
-<li><strong>Definition</strong>: A point transformation in the plane, if it can be expressed in an affine coordinate system (affine coordinate frame) as:</li>
-</ul>
-<p>$$</p>
-<p>\begin{pmatrix}</p>
-<p>x' \\</p>
-<p>y'</p>
-<p>\end{pmatrix}</p>
-<p>= A</p>
-<p>\begin{pmatrix}</p>
-<p>x \\</p>
-<p>y</p>
-<p>\end{pmatrix}</p>
-<p>+</p>
-<p>\begin{pmatrix}</p>
-<p>x_0 \\</p>
-<p>y_0</p>
-<p>\end{pmatrix}</p>
-<p>$$</p>
-<p>where $A = (a_{ij})_{2x2}$ is invertible, then this point transformation is called an affine transformation.</p>
-<ul>
-<li><strong>Property ①</strong>: If $\varphi$ and $\psi$ are affine transformations, then $\varphi \circ \psi$ is an affine transformation, and $\varphi^{-1}$ is also an affine transformation.</li>
-</ul>
-<p>Proof:</p>
-<p>$$</p>
-<p>\begin{cases}</p>
-<p>\varphi\left(\begin{pmatrix}</p>
-<p>x \\</p>
-<p>y</p>
-<p>\end{pmatrix}\right) = A\left(\begin{pmatrix}</p>
-<p>x \\</p>
-<p>y</p>
-<p>\end{pmatrix}\right) + \begin{pmatrix}</p>
-<p>x_0 \\</p>
-<p>y_0</p>
-<p>\end{pmatrix} \\</p>
-<p>\psi\left(\begin{pmatrix}</p>
-<p>x \\</p>
-<p>y</p>
-<p>\end{pmatrix}\right) = B\left(\begin{pmatrix}</p>
-<p>x \\</p>
-<p>y</p>
-<p>\end{pmatrix}\right) + \begin{pmatrix}</p>
-<p>x_1 \\</p>
-<p>y_1</p>
-<p>\end{pmatrix}</p>
-<p>\end{cases}</p>
-<p>$$</p>
-<p>$$</p>
-<p>\Rightarrow \varphi\circ\psi\left(\begin{pmatrix}</p>
-<p>x \\</p>
-<p>y</p>
-<p>\end{pmatrix}\right) = \varphi\left[B\left(\begin{pmatrix}</p>
-<p>x \\</p>
-<p>y</p>
-<p>\end{pmatrix}\right) + \begin{pmatrix}</p>
-<p>x_1 \\</p>
-<p>y_1</p>
-<p>\end{pmatrix}\right]</p>
-<p>$$</p>
-<p>$$</p>
-<p>= A\left[B\left(\begin{pmatrix}</p>
-<p>x \\</p>
-<p>y</p>
-<p>\end{pmatrix}\right) + \begin{pmatrix}</p>
-<p>x_1 \\</p>
-<p>y_1</p>
-<p>\end{pmatrix}\right] + \begin{pmatrix}</p>
-<p>x_0 \\</p>
-<p>y_0</p>
-<p>\end{pmatrix}</p>
-<p>$$</p>
-<p>$$</p>
-<p>= AB\left(\begin{pmatrix}</p>
-<p>x \\</p>
-<p>y</p>
-<p>\end{pmatrix}\right) + \left[A\left(\begin{pmatrix}</p>
-<p>x_1 \\</p>
-<p>y_1</p>
-<p>\end{pmatrix}\right) + \begin{pmatrix}</p>
-<p>x_0 \\</p>
-<p>y_0</p>
-<p>\end{pmatrix}\right]</p>
-<p>$$</p>
-<p>Since $A$ and $B$ are invertible, $AB$ is also invertible.</p>
-<p>Therefore, $\varphi\circ\psi$ is an affine transformation.</p>
-<p>And</p>
-<p>$$</p>
-<p>\left(\begin{pmatrix}</p>
-<p>x \\</p>
-<p>y</p>
-<p>\end{pmatrix}\right) = A^{-1}\left[\left(\begin{pmatrix}</p>
-<p>x' \\</p>
-<p>y'</p>
-<p>\end{pmatrix} - \begin{pmatrix}</p>
-<p>x_0 \\</p>
-<p>y_0</p>
-<p>\end{pmatrix}\right)\right] = A^{-1}\left(\begin{pmatrix}</p>
-<p>x' \\</p>
-<p>y'</p>
-<p>\end{pmatrix}\right) - A^{-1}\left(\begin{pmatrix}</p>
-<p>x_0 \\</p>
-<p>y_0</p>
-<p>\end{pmatrix}\right)</p>
-<p>$$</p>
-<p>Since $A^{-1}$ is invertible, $\varphi^{-1}$ is also an affine transformation.</p>
-<ul>
-<li><strong>Property ②</strong>: An affine transformation maps a straight line to a straight line, two parallel straight lines to two parallel straight lines, and three non-collinear points to three non-collinear points.</li>
-</ul>
-<p>Proof:</p>
-<p>Let $\tau$ be an affine transformation:</p>
-<p>$$</p>
-<p>\tau\left(\begin{pmatrix}</p>
-<p>x \\</p>
-<p>y</p>
-<p>\end{pmatrix}\right) = \left(\begin{pmatrix}</p>
-<p>x' \\</p>
-<p>y'</p>
-<p>\end{pmatrix}\right) = A\left(\begin{pmatrix}</p>
-<p>x \\</p>
-<p>y</p>
-<p>\end{pmatrix}\right) + \begin{pmatrix}</p>
-<p>x_0 \\</p>
-<p>y_0</p>
-<p>\end{pmatrix}</p>
-<p>$$</p>
-<p>$$</p>
-<p>\therefore \left(\begin{pmatrix}</p>
-<p>x \\</p>
-<p>y</p>
-<p>\end{pmatrix}\right) = A^{-1}\left(\begin{pmatrix}</p>
-<p>x' - x_0 \\</p>
-<p>y' - y_0</p>
-<p>\end{pmatrix}\right)</p>
-<p>$$</p>
-<p>For a line $l: ax + by + c = 0$:</p>
-<p>$$</p>
-<p>(a, b)A^{-1}\left(\begin{pmatrix}</p>
-<p>x - x_0 \\</p>
-<p>y - y_0</p>
-<p>\end{pmatrix}\right) = 0 \quad \text{, i.e.} \quad (a, b)A^{-1}\left(\begin{pmatrix}</p>
-<p>x' \\</p>
-<p>y'</p>
-<p>\end{pmatrix}\right) - (a, b)A^{-1}\left(\begin{pmatrix}</p>
-<p>x_0 \\</p>
-<p>y_0</p>
-<p>\end{pmatrix}\right) = 0</p>
-<p>$$</p>
-<p>Therefore, the line $l$ is still a line in the same affine coordinate frame.</p>
-<p>If $l_1$ and $l_2$ are parallel lines, then $\tau$ maps $l_1$ and $l_2$ to $l_1'$ and $l_2'$, respectively. Since $l_1$ and $l_2$ are parallel, $l_1'$ and $l_2'$ are also parallel.</p>
-<p>If $l_1$ and $l_2$ intersect at point $M$, then $\tau(M) \in l_1 \cap l_2$.</p>
-<p>Since $l_1$ and $l_2$ are parallel, $l_1'$ and $l_2'$ are also parallel.</p>
+<h3>IV. Linear transformation + translation &rarr; affine transformation</h3>
+<p><strong>Definition.</strong> A point transformation of the plane which, in some affine frame, can be written</p>
+$$ \begin{pmatrix} x' \\ y' \end{pmatrix} = A\begin{pmatrix} x \\ y \end{pmatrix} + \begin{pmatrix} x_0 \\ y_0 \end{pmatrix}, \qquad A = (a_{ij})_{2\times 2} \ \text{invertible} $$
+<p>is an <strong>affine transformation</strong>: a linear transformation followed by a translation.</p>
+
+<p><strong>Property &#9312;.</strong> If $\varphi$ and $\psi$ are affine, so are $\varphi \circ \psi$ and $\varphi^{-1}$.</p>
+<p><strong>Proof.</strong> Let</p>
+$$ \varphi\begin{pmatrix} x \\ y \end{pmatrix} = A\begin{pmatrix} x \\ y \end{pmatrix} + \begin{pmatrix} x_0 \\ y_0 \end{pmatrix}, \qquad \psi\begin{pmatrix} x \\ y \end{pmatrix} = B\begin{pmatrix} x \\ y \end{pmatrix} + \begin{pmatrix} x_1 \\ y_1 \end{pmatrix} $$
+<p>Then</p>
+$$ (\varphi \circ \psi)\begin{pmatrix} x \\ y \end{pmatrix} = A\left[B\begin{pmatrix} x \\ y \end{pmatrix} + \begin{pmatrix} x_1 \\ y_1 \end{pmatrix}\right] + \begin{pmatrix} x_0 \\ y_0 \end{pmatrix} = AB\begin{pmatrix} x \\ y \end{pmatrix} + \left[A\begin{pmatrix} x_1 \\ y_1 \end{pmatrix} + \begin{pmatrix} x_0 \\ y_0 \end{pmatrix}\right] $$
+<p>and $AB$ is invertible because $A$ and $B$ are, so $\varphi \circ \psi$ is affine. Solving $\varphi$ for the original point,</p>
+$$ \begin{pmatrix} x \\ y \end{pmatrix} = A^{-1}\left[\begin{pmatrix} x' \\ y' \end{pmatrix} - \begin{pmatrix} x_0 \\ y_0 \end{pmatrix}\right] = A^{-1}\begin{pmatrix} x' \\ y' \end{pmatrix} - A^{-1}\begin{pmatrix} x_0 \\ y_0 \end{pmatrix} $$
+<p>which is again of the affine form with invertible matrix $A^{-1}$. $\blacksquare$ So the affine transformations of the plane form a group.</p>
+
+<p><strong>Property &#9313;.</strong> An affine transformation maps lines to lines, parallel lines to parallel lines, and non-collinear triples to non-collinear triples.</p>
+<p><strong>Proof.</strong> With $\tau\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} x' \\ y' \end{pmatrix} = A\begin{pmatrix} x \\ y \end{pmatrix} + \begin{pmatrix} x_0 \\ y_0 \end{pmatrix}$ we have $\begin{pmatrix} x \\ y \end{pmatrix} = A^{-1}\begin{pmatrix} x' - x_0 \\ y' - y_0 \end{pmatrix}$. Substituting into the line $l : ax + by + c = 0$, i.e. $(a, b)\begin{pmatrix} x \\ y \end{pmatrix} + c = 0$, gives</p>
+$$ (a, b)\,A^{-1}\begin{pmatrix} x' \\ y' \end{pmatrix} - (a, b)\,A^{-1}\begin{pmatrix} x_0 \\ y_0 \end{pmatrix} + c = 0 $$
+<p>which is $a'x' + b'y' + c' = 0$ with $(a', b') = (a, b)A^{-1} \neq (0,0)$, since $A^{-1}$ is invertible. So the image is again a line.</p>
+<p>Two lines are parallel exactly when the corresponding homogeneous system has no solution. As $\tau$ is a bijection, $l_1 \cap l_2 = \varnothing$ forces $l_1' \cap l_2' = \varnothing$, so parallels go to parallels; and if $l_1$ and $l_2$ meet at $M$, then $l_1'$ and $l_2'$ meet at $\tau(M)$ and at no other point. Finally, three points are collinear exactly when the vectors joining them are dependent, and $A$ invertible preserves independence, so non-collinear triples stay non-collinear. $\blacksquare$</p>
+    
     </div>
   </div>
 
@@ -830,22 +612,25 @@
   <div class="page-card" id="p1-pg20">
     <div class="page-number">Page 20</div>
     <div class="page-content">
-      <p>Property (3): Let A, B, C be collinear points in the affine coordinate system. Let $\overrightarrow{AB} = \lambda \overrightarrow{BC}$, where $\lambda$ is called the simple ratio of collinear points A, B, C. Then, the affine transformation preserves the simple ratio of collinear points.</p>
-<p>Proof: Let $A = \left(\begin{array}{c} x_1 \\ y_1 \end{array}\right)$, $B = \left(\begin{array}{c} x_2 \\ y_2 \end{array}\right)$, $C = \left(\begin{array}{c} x_3 \\ y_3 \end{array}\right)$.</p>
-<p>$$\varphi\left(\begin{array}{c} x_0 \\ y_0 \end{array}\right) = P\left(\begin{array}{c} x_0 \\ y_0 \end{array}\right) + \left(\begin{array}{c} x_0 \\ y_0 \end{array}\right)$$</p>
-<p>$$\therefore \overrightarrow{AB} = \varphi(\overrightarrow{B}) - \varphi(\overrightarrow{A}) = P\left(\begin{array}{c} \frac{x_2 - x_1}{y_2 - y_1} \\ 1 \end{array}\right), \quad \overrightarrow{BC} = P\left(\begin{array}{c} \frac{x_3 - x_2}{y_3 - y_2} \\ 1 \end{array}\right)$$</p>
-<p>If $\overrightarrow{AB} = \lambda \overrightarrow{BC}$, then $\left(\begin{array}{c} \frac{x_2 - x_1}{y_2 - y_1} \\ 1 \end{array}\right) = \lambda \left(\begin{array}{c} \frac{x_3 - x_2}{y_3 - y_2} \\ 1 \end{array}\right) \Rightarrow$</p>
-<p>$$\overrightarrow{AB} = P\left(\begin{array}{c} \frac{x_2 - x_1}{y_2 - y_1} \\ 1 \end{array}\right) = \lambda P\left(\begin{array}{c} \frac{x_3 - x_2}{y_3 - y_2} \\ 1 \end{array}\right) = \lambda \overrightarrow{BC}$$</p>
-<p>Property (4): Any three non-collinear points in the plane $\{A, B, C\}$ can be transformed into any other three non-collinear points $\{A', B', C'\}$ by a unique affine transformation $\varphi$.</p>
-<p>Proof: Take the coordinate system $\{A, \overrightarrow{AB}, \overrightarrow{AC}\}$, then $A' = \left(\begin{array}{c} x_0 \\ y_0 \end{array}\right)$, and $\overrightarrow{AA'} = x_0 \overrightarrow{AB} + y_0 \overrightarrow{AC}$</p>
-<p>$$\overrightarrow{AB'} = a_{11} \overrightarrow{AB} + a_{12} \overrightarrow{AC}$$</p>
-<p>$$\overrightarrow{AC'} = a_{21} \overrightarrow{AB} + a_{22} \overrightarrow{AC}$$</p>
-<p>Since $\overrightarrow{AB}$ and $\overrightarrow{AC}$ are not collinear, $P(a_{ij})$ is a non-singular matrix.</p>
-<p>Let $\varphi: \left(\begin{array}{c} x \\ y \end{array}\right) \rightarrow \left(\begin{array}{c} x' \\ y' \end{array}\right) = P\left(\begin{array}{c} x \\ y \end{array}\right) + \left(\begin{array}{c} x_0 \\ y_0 \end{array}\right)$, then $\varphi(\overrightarrow{AB}) = \overrightarrow{AB'}$</p>
-<p>Uniqueness: If there are two $\varphi, \varphi'$, $\varphi^{-1} \circ \varphi_1: \{A, B, C\} \rightarrow \{A', B', C'\}$, $\varphi_2^{-1} \circ \varphi_1 = I$, then $\varphi = \varphi'$.</p>
-<p>2. Geometric definition: The transformation that transforms collinear points into non-collinear points is a one-to-one correspondence in the plane. It can be defined as an affine transformation of vectors: $\forall A, B \in R^2$, $\varphi(\overrightarrow{AB}) = (\varphi(\overrightarrow{A}), \varphi(\overrightarrow{B}))$.</p>
-<p>$$\left\{\begin{array}{l} \varphi(\overrightarrow{v} + \overrightarrow{u}) = \varphi(\overrightarrow{v}) + \varphi(\overrightarrow{u}) \\ \varphi(\lambda \overrightarrow{v}) = \lambda \varphi(\overrightarrow{v}) \end{array}\right.$$</p>
-<p>$$\left\{\begin{array}{l} A: x_1, y_1 \\ B: x_2, y_2 \\ \varphi\left(\begin{array}{c} x_1 \\ y_1 \end{array}\right) = P_1\left(\begin{array}{c} x_1 \\ y_1 \end{array}\right) + \left(\begin{array}{c} x_0 \\ y_0 \end{array}\right) \\ \varphi\left(\begin{array}{c} x_2 \\ y_2 \end{array}\right) = P_2\left(\begin{array}{c} x_2 \\ y_2 \end{array}\right) + \left(\begin{array}{c} x_0 \\ y_0 \end{array}\right) \end{array}\right.$$</p>
+<p><strong>Property &#9314;.</strong> Let $A$, $B$, $C$ be collinear and $\overrightarrow{AB} = \lambda\,\overrightarrow{BC}$, where $\lambda$ is the <strong>simple ratio</strong> of the three points. An affine transformation preserves it.</p>
+<p><strong>Proof.</strong> Let $A = \begin{pmatrix} x_1 \\ y_1\end{pmatrix}$, $B = \begin{pmatrix} x_2 \\ y_2\end{pmatrix}$, $C = \begin{pmatrix} x_3 \\ y_3\end{pmatrix}$ and $\varphi\begin{pmatrix} x \\ y \end{pmatrix} = P\begin{pmatrix} x \\ y \end{pmatrix} + \begin{pmatrix} x_0 \\ y_0\end{pmatrix}$. The translation cancels in a difference of points, so</p>
+$$ \overrightarrow{A'B'} = \varphi(B) - \varphi(A) = P\begin{pmatrix} x_2 - x_1 \\ y_2 - y_1 \end{pmatrix}, \qquad \overrightarrow{B'C'} = \varphi(C) - \varphi(B) = P\begin{pmatrix} x_3 - x_2 \\ y_3 - y_2 \end{pmatrix} $$
+<p>If $\overrightarrow{AB} = \lambda\,\overrightarrow{BC}$, i.e. $\begin{pmatrix} x_2 - x_1 \\ y_2 - y_1\end{pmatrix} = \lambda\begin{pmatrix} x_3 - x_2 \\ y_3 - y_2\end{pmatrix}$, then by linearity of $P$</p>
+$$ \overrightarrow{A'B'} = P\begin{pmatrix} x_2 - x_1 \\ y_2 - y_1 \end{pmatrix} = \lambda\,P\begin{pmatrix} x_3 - x_2 \\ y_3 - y_2 \end{pmatrix} = \lambda\,\overrightarrow{B'C'} $$
+<p>so the simple ratio is unchanged. (Length and angle are <em>not</em> preserved; the simple ratio is the affine invariant that replaces them.) $\blacksquare$</p>
+
+<p><strong>Property &#9315;.</strong> Any three non-collinear points $\{A, B, C\}$ are carried to any three non-collinear points $\{A', B', C'\}$ by one and only one affine transformation.</p>
+<p><strong>Proof. Existence.</strong> Use the affine frame $\{A;\ \overrightarrow{AB},\ \overrightarrow{AC}\}$, in which $A$, $B$, $C$ have coordinates $(0,0)$, $(1,0)$, $(0,1)$. Expand the images in the same frame:</p>
+$$ \overrightarrow{AA'} = x_0\,\overrightarrow{AB} + y_0\,\overrightarrow{AC}, \qquad \overrightarrow{A'B'} = a_{11}\overrightarrow{AB} + a_{21}\overrightarrow{AC}, \qquad \overrightarrow{A'C'} = a_{12}\overrightarrow{AB} + a_{22}\overrightarrow{AC} $$
+<p>Since $A'$, $B'$, $C'$ are not collinear, $\overrightarrow{A'B'}$ and $\overrightarrow{A'C'}$ are independent and $P = (a_{ij})$ is non-singular. The map</p>
+$$ \varphi : \begin{pmatrix} x \\ y \end{pmatrix} \mapsto \begin{pmatrix} x' \\ y' \end{pmatrix} = P\begin{pmatrix} x \\ y \end{pmatrix} + \begin{pmatrix} x_0 \\ y_0 \end{pmatrix} $$
+<p>is affine and sends $(0,0) \mapsto A'$, $(1,0) \mapsto B'$, $(0,1) \mapsto C'$ as required.</p>
+<p><strong>Uniqueness.</strong> If $\varphi_1$ and $\varphi_2$ both do it, then $\varphi_2^{-1}\varphi_1$ is affine and fixes $A$, $B$ and $C$. Fixing the origin and both basis vectors of the frame forces its matrix to be $E$ and its translation to be $\vec{0}$, so $\varphi_2^{-1}\varphi_1 = I$ and $\varphi_1 = \varphi_2$. $\blacksquare$</p>
+
+<p><strong>2. The geometric definition.</strong> An affine transformation may equally be defined as a bijection of the plane carrying collinear points to collinear points. It induces a map on vectors, $\varphi(\overrightarrow{AB}) = \overrightarrow{\varphi(A)\varphi(B)}$, which is well defined and linear:</p>
+$$ \begin{cases} \varphi(\vec{u} + \vec{v}) = \varphi(\vec{u}) + \varphi(\vec{v}) \\ \varphi(\lambda\vec{v}) = \lambda\,\varphi(\vec{v}) \end{cases} $$
+<p>Fixing an origin $O$ and writing $P$ for the matrix of this induced linear map, every point satisfies $\varphi(X) = P\,X + \varphi(O)$, which is the algebraic definition with $\begin{pmatrix} x_0 \\ y_0\end{pmatrix} = \varphi(O)$. The matrix $P$ is the <em>same</em> for every point; it is the translation part that depends on the choice of origin.</p>
+    
     </div>
   </div>
 
@@ -853,29 +638,23 @@
   <div class="page-card" id="p1-pg21">
     <div class="page-number">Page 21</div>
     <div class="page-content">
-      <p>Theorem: Given a transformation T in the affine basis I = {O, e1, e2}, its representation is:</p>
-<p>$$\begin{bmatrix} x' \\ y' \end{bmatrix} = \begin{bmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} + \begin{bmatrix} x_0 \\ y_0 \end{bmatrix} \quad \quad \begin{pmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{pmatrix} = A$$</p>
-<p>For any non-parallel vectors α and β:</p>
-<p>$$\frac{|T(\vec{\alpha}) \times T(\vec{\beta})|}{|\vec{\alpha} \times \vec{\beta}|} = |\det(A)|$$</p>
-<p>Proof: Let α = (x1, y1), β = (x2, y2), T(α) = (x1', y1') = Aα, T(β) = (x2', y2') = Aβ. Then:</p>
-<p>$$\frac{|T(\vec{\alpha}) \times T(\vec{\beta})|}{|\vec{\alpha} \times \vec{\beta}|} = \frac{|A\vec{\alpha} \times A\vec{\beta}|}{|\vec{\alpha} \times \vec{\beta}|} = |\det A|$$</p>
-<p>Corollary: If any area region D in the plane is transformed by a transformation T into region D', then:</p>
-<p>$$\frac{S_D'}{S_D} = |\det A|$$</p>
-<ul>
-<li>Geometric definition and algebraic definition of equivalence.</li>
-</ul>
-<ul>
-<li>Geometric definition implies algebraic definition</li>
-</ul>
-<p>Given a transformation T(x, y) = A(x, y) + (x0, y0) = (x', y'), it can be shown that T can cause a plane transformation of a non-zero vector transformation T(y) = A(y).</p>
-<p>If A, B, C are collinear, i.e., there exists λ such that AB = λBC. Then AB' = T(AB) = A(AB), BC' = A(BC). Still satisfies AB' = A(AB) = A(λBC) = λA(BC) = xBC' (linear transformation).</p>
-<ul>
-<li>Affine transformation maps collinear points to collinear points.</li>
-</ul>
-<p>Below we prove T is a transformation:</p>
-<p>Since A is invertible, (x, y) = A^(-1)(x' - x0) = A^(-1)(x') - A^(-1)(x0) is also a transformation (algebraic definition).</p>
-<p>∴ T is a transformation</p>
-<p>∴ Algebraic definition implies geometric definition.</p>
+<p><strong>Theorem (the determinant as an area ratio).</strong> Let $T$ be given in the affine frame $I = \{O; \vec{e}_1, \vec{e}_2\}$ by</p>
+$$ \begin{bmatrix} x' \\ y' \end{bmatrix} = \begin{bmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{bmatrix}\begin{bmatrix} x \\ y \end{bmatrix} + \begin{bmatrix} x_0 \\ y_0 \end{bmatrix}, \qquad A = \begin{pmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{pmatrix} $$
+<p>Then for any two non-parallel vectors $\vec{\alpha}$, $\vec{\beta}$,</p>
+$$ \frac{\big|T(\vec{\alpha}) \times T(\vec{\beta})\big|}{\big|\vec{\alpha} \times \vec{\beta}\big|} = |\det A| $$
+<p><strong>Proof.</strong> The translation drops out of the induced map on vectors, so $T(\vec{\alpha}) = A\vec{\alpha}$ and $T(\vec{\beta}) = A\vec{\beta}$. Writing $\vec{\alpha} = (x_1, y_1)$ and $\vec{\beta} = (x_2, y_2)$, the cross product in the plane is the determinant of the pair, and $\det(A M) = \det A \cdot \det M$ for $M = \begin{pmatrix} x_1 & x_2 \\ y_1 & y_2\end{pmatrix}$:</p>
+$$ \frac{\big|A\vec{\alpha} \times A\vec{\beta}\big|}{\big|\vec{\alpha} \times \vec{\beta}\big|} = \frac{\big|\det(AM)\big|}{\big|\det M\big|} = |\det A| $$
+<p><strong>Corollary.</strong> If a region $D$ of area $S_D$ is carried by $T$ to $D'$, then</p>
+$$ \frac{S_{D'}}{S_D} = |\det A| $$
+<p>by approximating $D$ with parallelograms. This is the two-dimensional case of the Jacobian factor in the change-of-variables formula for integrals.</p>
+<div class="figure"><img src="images/affine_area.png" class="page-img diagram-img" alt="An affine map carries the unit square to a parallelogram whose area is the absolute value of the determinant, and preserves the simple ratio of three collinear points" /></div>
+
+<p><strong>The geometric and algebraic definitions agree.</strong></p>
+<p><strong>Algebraic &rArr; geometric.</strong> Given $T(X) = AX + X_0$ with $A$ invertible, $T$ is a bijection, since $X = A^{-1}(X' - X_0)$ recovers the preimage uniquely. And if $A$, $B$, $C$ are collinear with $\overrightarrow{AB} = \lambda\overrightarrow{BC}$, then the induced vector map is $\vec{v} \mapsto A\vec{v}$, so</p>
+$$ \overrightarrow{A'B'} = A\,\overrightarrow{AB} = A(\lambda\,\overrightarrow{BC}) = \lambda\,A\,\overrightarrow{BC} = \lambda\,\overrightarrow{B'C'} $$
+<p>Hence the images are collinear, with the same simple ratio.</p>
+<p><strong>Geometric &rArr; algebraic.</strong> This is the previous page: a collinearity-preserving bijection induces a linear map on vectors, and fixing an origin turns it into $X \mapsto PX + \varphi(O)$ with $P$ invertible (invertible because $\varphi$ is a bijection). The two definitions therefore describe the same transformations. $\blacksquare$</p>
+    
     </div>
   </div>
 
