@@ -6086,51 +6086,67 @@
     
   <div class="page" id="net-page-15">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 15</div>
-  <p>3. Physical Layer Protocol
-1. Definition and Function
-Definition: Initiate, maintain, and terminate data link entities between physical connections.
-Function: Provide transparent bit stream transmission between network devices.</p>
-  <p>2. Physical Layer Characteristics
-Electrical, Functional, Protocol, Mechanical</p>
-  <p>3. Typical Physical Layer Standard Interfaces: RS-232C → RS-422</p>
-  <p>4. Transmission Mediums
-Twisted Pair, Coaxial Cable, Fiber Optics</p>
-  <p>Chapter 4 Data Link Layer Technology
-1. Data Link Layer Definition and Function
-Definition: Error-free transmission on differential lines.
-Function: Provide data transmission services for the network layer, frame formation, error control (flow control).</p>
-  <p>2. Error Detection and Correction
-1. Error Detection: Hamming Code
-Insert a parity bit in the 2^k position, equal to the sum of all bits in the position. One-bit error.
-2. Error Correction: CRC Checksum
-The position of the CRC code is added after the transmitted number. The remainder of the division of the transmitted number by the divisor is calculated (mod 2 division).</p>
+      <p><strong>3. The physical layer's interfaces and protocols.</strong></p>
+      <p>&#9312; <strong>What the physical layer is, and what it does.</strong></p>
+      <table>
+        <tr><td>what it is</td><td>the physical connection that is started up, kept going and closed down so that bits may be carried between data-link entities</td></tr>
+        <tr><td>what it does</td><td>it gives a transparent carriage of a stream of bits between two network devices</td></tr>
+      </table>
+      <p>&#9313; <strong>What marks the physical layer:</strong> the electrical, the functional, the procedural and the mechanical.</p>
+      <p>&#9314; <strong>Typical standard interfaces of the physical layer:</strong> RS-232C, and then RS-449 serial ports.</p>
+      <p>&#9315; <strong>The media that carry it:</strong> magnetic media, twisted pair, coaxial cable, optical fibre.</p>
+
+      <h2>Chapter 4. The techniques of the data-link layer</h2>
+      <p><strong>1. What the data-link layer is, and what it does.</strong></p>
+      <table>
+        <tr><td>what it is</td><td>carrying without error over a line that has errors in it</td></tr>
+        <tr><td>what it does</td><td>it gives the network layer a service that carries data; it makes the frames; it controls errors; and it controls the flow</td></tr>
+      </table>
+
+      <p><strong>2. Finding errors and putting them right.</strong></p>
+      <p>&#9312; <strong>Putting them right: the Hamming code.</strong> Check bits are slipped in at the places that are powers of 2; each check bit is the exclusive-or of all the places that have that bit in their number. One wrong bit can be put right.</p>
+      <p>&#9313; <strong>Finding them: the CRC check code.</strong></p>
+      <p>An error-correcting code is inefficient; it serves where sending again is out of the question. Most of the time errors are found and the frame sent again.</p>
+      <p>As many 0s are added after the data as the CRC code has places; the division is modulo 2 and the subtraction modulo 2, which is the exclusive-or; the remainder is then put at the end of the data.</p>
   </div>
   <hr />
 
     
   <div class="page" id="net-page-16">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 16</div>
-  <p>3. Error Control
-- Timer + Sequence
-- Error characteristics: random, continuous burst.
-- Error correction: Hamming code (detects d errors; Hamming distance d+1; corrects d errors; Hamming distance 2d+1)
-- Error correction + retransmission: CRC, modulo 2 division</p>
-  <p>4. Flow Control - often implemented in the transport layer.
-1. Unconstrained half-duplex
-2. Half-duplex with ACK: ACK
-3. Half-duplex with ACK and sequence numbers: ACK and sequence numbers
-4. One-bit sliding window: ACK window = 1, no retransmission, ACK and sequence numbers
-5. n-frame sliding window: ACK window = 1, ACK window > 1, no retransmission, ACK and sequence numbers
-6. Selective retransmission: ACK window > 1, retransmit lost frames, no retransmission, ACK and sequence numbers</p>
-  <p>5. Local Area Network Technology - Medium Access Control Protocol MAC
-1. Static channel allocation: TDM, FDM, WDM
-2. Dynamic channel allocation:
-1) Pure ALOHA: after collision, retransmit after random time. Collision danger zone: 2L
-2) Slotted ALOHA: fixed slots, other times. Collision danger zone: L
-3) CSMA: carrier sense multiple access: after collision, retransmit after random time. 1 - persistent
-3) CSMA/CD: after collision, stop transmitting and send jam signal. Efficiency: α/(α + 1), retransmission efficiency: α/(α + 1).
-(1) Basic structure: Nhost, Nslot, collision probability: 2Pmax.
-(2) Binary exponential backoff: number of collisions, efficiency: α/(α + log2 N).</p>
+      <p><strong>3. Error control</strong> &mdash; a timer and a sequence number.</p>
+      <p><em>How errors come:</em> at random, or in bursts one after another.</p>
+      <table>
+        <tr><td>an error-correcting code</td><td>the Hamming code &mdash; to find $d$ errors the Hamming distance must be $d+1$; to put $d$ errors right it must be $2d+1$</td></tr>
+        <tr><td>an error-finding code with re-sending</td><td>CRC, the remainder of a division modulo 2</td></tr>
+      </table>
+
+      <p><strong>4. Flow control</strong> &mdash; mostly done in the transport layer.</p>
+      <table>
+        <tr><td>&#9312; the unconstrained simplex protocol</td><td></td></tr>
+        <tr><td>&#9313; the simplex stop-and-wait protocol</td><td>it has ARQ</td></tr>
+        <tr><td>&#9314; the simplex protocol for a noisy channel</td><td>frame sequence numbers and ARQ</td></tr>
+        <tr><td>&#9315; the one-bit sliding-window protocol</td><td>both windows are 1; the acknowledgement is carried piggyback; sequence numbers both ways and ARQ</td></tr>
+        <tr><td>&#9316; the go-back-$n$ protocol</td><td>the receive window is 1, the send window greater than 1; piggyback; sequence numbers both ways and ARQ</td></tr>
+        <tr><td>&#9317; the selective-repeat protocol</td><td>both windows greater than 1; only the bad frames are sent again; piggyback; sequence numbers both ways and ARQ</td></tr>
+      </table>
+
+      <h3>V. The local-area network &mdash; the medium-access control protocol, MAC</h3>
+      <p>&#9312; <strong>Handing out the channel once and for all:</strong> TDM, FDM, WDM.</p>
+      <p>&#9313; <strong>Handing out the channel as the work comes.</strong></p>
+      <table>
+        <tr><td>1) pure ALOHA</td><td>send, then look for a collision; on one, wait a random time and send again. The window of danger is $2\tau$</td></tr>
+        <tr><td>2) slotted ALOHA</td><td>there are time slots; everything else as above. The window of danger is $\tau$</td></tr>
+        <tr><td rowspan="3">3) CSMA &mdash; carrier sense</td><td>idle, send; busy, wait; on a collision, wait a random time and send again &mdash; 1-persistent</td></tr>
+        <tr><td>idle, send; busy, wait a random time; everything else as above &mdash; non-persistent</td></tr>
+        <tr><td>idle, send with probability $p$; busy, wait; everything else as above, with slots &mdash; $p$-persistent</td></tr>
+        <tr><td>4) CSMA/CD</td><td>on a collision, stop sending and send a jamming signal; everything else as in CSMA. To keep a collision from being wrongly seen or missed, $2D_{\max}$</td></tr>
+      </table>
+      <table>
+        <tr><td>1) plain reservation</td><td>$N$ hosts, $N$ slots: the efficiency at light load is $\dfrac{\alpha}{N+\alpha}$, and at heavy load $\dfrac{\alpha}{\alpha+1}$</td></tr>
+        <tr><td>2) binary countdown</td><td>the larger number takes the channel; the efficiency is $\dfrac{\alpha}{\alpha + \log_2 N}$</td></tr>
+        <tr><td>1) adaptive tree search</td><td>the stations are made into a binary tree</td></tr>
+      </table>
   </div>
   <hr />
 
