@@ -5135,81 +5135,136 @@
     
   <div class="page" id="arch-page-11">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 11</div>
-  <h3>I/O Port Address Decoding Technology</h3>
-  <p>High Address Lines and Control Lines: Address Decoder
-Low Address Lines: Address Register</p>
-  <p>Fixed Decoding: e.g. 74LS138
-Programmable Decoding: e.g. DIP + IC Decoder + 74LS138
-Dynamic Decoding: Using DIP to automatically assign interrupt and I/O addresses.</p>
-  <h3>I/O Port Read/Write Control</h3>
-  <p>Input Buffer: Three-state Buffer; Output Buffer: Register</p>
-  <h3>I/O Data Transfer Mode: External Memory</h3>
-  <p>1. Program Control Mode (PIO)
-1.1 Unconditional Transfer: No Status Register
-1.2 Program Query Mode Transfer: CPU Continuously Checks Status Register
-2. Interrupt Transfer Mode -> Response Time is Long and Unstable
-CPU Executes Instruction to Check for Interrupt Requests; Device Requests Interrupt to CPU
-3. Direct Memory Access (DMA) -> Fast External Data Transfer
-CPU Responds to DMA Request After Instruction Execution; Device Requests DMA Transfer</p>
-  <h3>Bus Technology</h3>
-  <p>1. Overview
-Bus: Devices (Components) Communicate Through a Set of Common Bus Lines</p>
-  <h3>Bus Performance Metrics:
-1. Bus Width: Data Bus Bit Count
-2. Address Bus Width: 2
-3. Bus Bandwidth (Throughput): Q = Address Bus Period * Bus Clock Period
-4. Bus Busyness: Number of Devices
-5. Normal Transfer: Address -> Data -> Address -> ...
-6. Burst Transfer: Address -> Continuous Data
-7. Bus Arbitration: Bus Controller Determines Master
-8. Priority/Fairness Strategy</h3>
-  <h3>Synchronous Bus: read, addr -> data -> end
- Asynchronous Bus: read, addr -> Master -> data, Slave -> Slave Master -> Slave
- Half-Synchronous Bus: read, addr -> data -> end
- Wait</h3>
-  <h3>Interrupt Technology</h3>
-  <p>1. Basic Concepts of Interrupts
-2. Interrupt: External Interrupt, Hardware Interrupt, Exception, Non-Preemptive, Non-Exclusive
-3. Exception: Software Interrupt, Exception, Non-Preemptive, Non-Exclusive</p>
+      <p><strong>3. Decoding the address of an I/O port.</strong></p>
+      <ul>
+        <li>the high address lines, together with the control signals, pick out the interface controller;</li>
+        <li>the low address lines pick out the register inside that chip.</li>
+      </ul>
+      <table>
+        <tr><td>fixed decoding</td><td>a 74LS138, for instance</td></tr>
+        <tr><td>decoding that can be set</td><td>a set of DIP switches plus a comparator plus a 74LS138, for instance</td></tr>
+      </table>
+      <p><em>Plug and play:</em> the interrupt and the I/O addresses a device needs are handed out by the machine itself.</p>
+
+      <p><strong>4. Controlling reads and writes at an I/O port.</strong></p>
+      <p>Input is buffered by three-state gates; output is latched by registers.</p>
+
+      <p><strong>5. How I/O data is carried</strong> &mdash; between the device and memory.</p>
+      <p>&#9312; <strong>Programmed I/O, PIO.</strong></p>
+      <ul>
+        <li>1) unconditional transfer: there is no status register at all;</li>
+        <li>2) transfer by polling: the CPU looks at the status register over and over.</li>
+      </ul>
+      <p>&#9313; <strong>Interrupt-driven transfer</strong> &mdash; for a device whose response time is long and not settled. When the CPU has finished each instruction it looks to see whether an interrupt has been asked for; the device asks the CPU for an interrupt.</p>
+      <p>&#9314; <strong>Direct memory access, DMA</strong> &mdash; for a fast device moving a block of data. The CPU answers the DMA controller's request at the end of a bus cycle; the device asks the DMAC to carry the data.</p>
+
+      <h3>XII. The bus</h3>
+      <p><strong>1. In outline.</strong></p>
+      <p>A bus is a set of signal lines held in common, along which data passes between one device (or part) and another; being held in common is the whole of it.</p>
+      <table>
+        <tr><td>the power lines and the ground lines</td><td></td></tr>
+        <tr><td>the control bus, CB</td><td>from the bus master &mdash; the master device &mdash; to the slave; two-way or one-way; three-state or not</td></tr>
+        <tr><td>the address bus, AB</td><td>decoded to pick out the device; one-way; three-state</td></tr>
+        <tr><td>the data bus, DB</td><td>data, control words, command words, status words; two-way; three-state</td></tr>
+      </table>
+      <p><strong>How a bus is measured.</strong></p>
+      <table>
+        <tr><td>bus width</td><td>the number of lines of the data bus, in bits</td></tr>
+        <tr><td>how far it can address</td><td>$2^{\text{width of the address bus}}$</td></tr>
+        <tr><td>bus bandwidth, the transfer rate</td><td>$Q = \dfrac{\text{bus width}}{\text{number of cycles} \times \text{bus clock period}}$</td></tr>
+        <tr><td>its load</td><td>how many devices may be hung on it</td></tr>
+      </table>
+      <table>
+        <tr><td>ordinary transfer</td><td>address &rarr; data &rarr; address &rarr; &hellip;</td></tr>
+        <tr><td>burst transfer</td><td>one address in front &rarr; then data one after another</td></tr>
+      </table>
+      <p><em>Bus arbitration:</em> the bus controller settles which device is master, by priority or by a fair policy.</p>
+      <table>
+        <tr><td>a synchronous bus</td><td><code>read, addr</code> &nbsp;&rarr;(clk)&rarr;&nbsp; <code>data</code> &nbsp;&rarr;(clk)&rarr;&nbsp; <code>end</code></td></tr>
+        <tr><td>an asynchronous bus</td><td><code>read, addr</code> &rarr; the master's handshake &rarr; <code>data</code>, the slave's handshake &rarr; the master drops its handshake &rarr; the slave drops its handshake</td></tr>
+        <tr><td>a half-synchronous bus</td><td><code>read, addr</code> &rarr;(clk)&rarr; then either <code>data</code> &rarr;(clk)&rarr; <code>end</code>, or <code>wait</code></td></tr>
+      </table>
+
+      <h3>XIII. Interrupts</h3>
+      <p><strong>1. The basic ideas.</strong></p>
+      <table>
+        <tr><td><em>an interrupt</em></td><td>an outside interrupt, raised by the hardware; it comes at no set moment, is not in step with the program, and may be masked</td></tr>
+        <tr><td><em>an exception</em></td><td>a software interrupt; it is in step with the program, can be made to happen again, and may not be masked. For instance a bad memory reference, division by zero, a system-service call, a page fault, and so on</td></tr>
+      </table>
   </div>
   <hr />
 
     
   <div class="page" id="arch-page-12">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 12</div>
-  <p>**Mathematical Interrupts: Random, unrelated to program flow, can be preempted. Fifteen. Serial Interface and Timing Techniques.**</p>
-  <p><strong>Programs: Scheduling, task control, single program call. 1. Software timing: timing program, CPU time.</strong></p>
-  <p>**Interrupts: Each instruction execution response, CPU interruption, hardware I/O start. Hardware timing: timing counter, not CPU time.**</p>
-  <p><strong>DMA: After each bus cycle, not CPU time, hardware I/O mode. Programmable timer 8253: status register.</strong></p>
-  <p><strong>Interrupt → Obtain Interrupt Service Program (ISP) entry.</strong></p>
-  <p><strong>Interrupt Vector Table: Each interrupt has an interrupt service program.</strong></p>
-  <p><strong>Interrupt Cause Register (ICR): General interrupt service program.</strong></p>
-  <p><strong>→ Protect CS, IP, FLAGS... → Interrupt Handler Stack.</strong></p>
-  <p><strong>Fourteen. DMA Technology.</strong></p>
-  <p><strong>1. DMA Technology Overview.</strong></p>
-  <p><strong>1) Third-Party DMA (Standard DMA).</strong></p>
-  <p><strong>Address Register: CPU increments, initial value++.</strong></p>
-  <p><strong>Data Count Register: CPU decrements, initial value--.</strong></p>
-  <p><strong>Data Buffer Register:</strong></p>
-  <p><strong>Control/Status Register:</strong></p>
-  <p><strong>Interrupt Mechanism: Complete then CPU interrupt.</strong></p>
-  <p><strong>1) Data Transfer (CPU): Software.</strong></p>
-  <p><strong>2) Data Transfer (DMA): Hardware.</strong></p>
-  <p><strong>a. Peripheral → DMA Controller (DMAC) → CPU → Memory.</strong></p>
-  <p><strong>b. Peripheral → DMAC → CPU → Memory.</strong></p>
-  <p><strong>c. Peripheral → DMAC → CPU → Memory.</strong></p>
-  <p><strong>d. Peripheral → DMAC → CPU.</strong></p>
-  <p><strong>2) Serial Communication Basics.</strong></p>
-  <p><strong>Peripheral → Controller: Serial</strong></p>
-  <p><strong>CPU → Controller: Parallel.</strong></p>
-  <p><strong>Baud Rate: Number of bits transferred per second.</strong></p>
-  <p><strong>Baud Rate Factor: Clock frequency of receiver/transmitter / baud rate.</strong></p>
-  <p><strong>Full Duplex → Half Duplex → Half Duplex.</strong></p>
-  <p><strong>Data Terminal Equipment (DTE): Data transmission equipment.</strong></p>
-  <p><strong>Data Terminal Equipment (DTE): Data transmission equipment.</strong></p>
-  <p><strong>Serial Communication: Bit-by-bit transmission.</strong></p>
-  <p><strong>Frame - Stop - Data - Stop - Frame - Stop - Data - Stop.</strong></p>
-  <p><strong>Serial communication is faster than parallel.</strong></p>
+      <table>
+        <tr><td><em>an interrupt</em></td><td>comes at no set moment, has nothing to do with the program running, and several interrupt sources may ask at once</td></tr>
+        <tr><td><em>a subroutine</em></td><td>is arranged beforehand, is governed by the main program, and is called by that one program</td></tr>
+      </table>
+      <table>
+        <tr><td><em>an interrupt</em></td><td>is answered after each instruction has run; the CPU's scene has to be saved; it suits a soft, programmed sort of I/O</td></tr>
+        <tr><td><em>DMA</em></td><td>is answered at the end of each bus cycle; the CPU's scene need not be saved; it is a hard sort of I/O</td></tr>
+      </table>
+      <p>An interrupt has to get at the entry of the interrupt service routine, the ISR:</p>
+      <table>
+        <tr><td>the interrupt vector table</td><td>every interrupt has a service routine of its own</td></tr>
+        <tr><td>an interrupt-cause, or status, register</td><td>one service routine serves them all</td></tr>
+      </table>
+      <p>Then <code>CS</code>, <code>IP</code>, <code>FLAGS</code> and the rest are saved; interrupts nest by priority.</p>
+
+      <h3>XIV. DMA</h3>
+      <p><strong>1. DMA in outline.</strong></p>
+      <p>&#9312; <strong>Third-party DMA</strong> &mdash; the standard kind.</p>
+      <table>
+        <tr><td>the address register</td><td>it faces the CPU's address bus; it holds a starting value and counts up</td></tr>
+        <tr><td>the data counter</td><td>it faces the CPU's data bus; it holds a starting value and counts down</td></tr>
+        <tr><td>the data buffer register</td><td></td></tr>
+        <tr><td>the control and status registers</td><td></td></tr>
+        <tr><td>the interrupt machinery</td><td>when the carrying is done it asks the CPU for an interrupt</td></tr>
+      </table>
+      <p>1) Before the transfer, the CPU gets things ready &mdash; in software.</p>
+      <p>2) The transfer itself is done by the DMAC &mdash; in hardware:</p>
+      <table>
+        <tr><td>a.</td><td>device &nbsp;&mdash;<code>DREQ</code>&rarr;&nbsp; DMAC &nbsp;&mdash;<code>HRQ</code>&rarr;&nbsp; CPU &nbsp;&harr;(bus)&harr;&nbsp; memory</td></tr>
+        <tr><td>b.</td><td>device &nbsp;&larr;<code>DACK</code>&mdash;&nbsp; DMAC &nbsp;&larr;<code>HLDA</code>&mdash;&nbsp; CPU, and the DMAC takes the bus to memory &mdash; the DMAC has become the master device</td></tr>
+        <tr><td>c.</td><td>device &nbsp;&larr;<code>IOR</code>/<code>IOW</code> and the memory address&mdash;&nbsp; DMAC &nbsp;&mdash;<code>MEMR</code>/<code>MEMW</code>&rarr;&nbsp; memory, round and round until the count runs out</td></tr>
+        <tr><td>d.</td><td>device &nbsp;&larr;<code>EOP</code>&mdash;&nbsp; DMAC &nbsp;&mdash;interrupt&rarr;&nbsp; CPU</td></tr>
+      </table>
+      <p>3) After the transfer the CPU does what is left &mdash; in software.</p>
+      <p>&#9313; <strong>First-party DMA</strong> &mdash; bus mastering: the DMA circuit sits on the device itself.</p>
+
+      <h3>XV. The serial interface, and timing and counting</h3>
+      <p><strong>1.</strong></p>
+      <table>
+        <tr><td>timing in software</td><td>a delay subroutine; it takes the CPU's time</td></tr>
+        <tr><td>timing in hardware</td><td>a timer/counter; it takes none of the CPU's time</td></tr>
+      </table>
+      <p><strong>The programmable timer/counter 8253</strong> &mdash; it has no status register.</p>
+      <table>
+        <tr><td><code>CLK</code>&#7522;</td><td>in</td><td>the clock, or an outside event</td><td rowspan="3">$i = 0 \sim 2$</td></tr>
+        <tr><td><code>GATE</code>&#7522;</td><td>in</td><td>whether the counter is working</td></tr>
+        <tr><td><code>OUT</code>&#7522;</td><td>out</td><td>when the count falls to 0 it puts out the appointed signal</td></tr>
+        <tr><td><code>A&#8321;&ndash;A&#8320;</code></td><td>in</td><td colspan="2">40H to 43H; <code>A&#8321;A&#8320;</code> picks one of the four registers &mdash; it faces the address bus</td></tr>
+        <tr><td><code>CR</code></td><td colspan="3">the starting-value register: the control word is written, then the starting value $N = f_{clk}/f_{out}$ &mdash; low byte first</td></tr>
+        <tr><td><code>OL</code></td><td colspan="3">the output latch: the control word is written to latch it, and then the count is read &mdash; low byte first</td></tr>
+        <tr><td><code>D&#8327;&ndash;D&#8320;</code></td><td colspan="3">they face the data bus</td></tr>
+        <tr><td>mode 2</td><td colspan="3">the rate generator: it counts down to 1, and reloads the starting value from <code>CR</code> by itself</td></tr>
+        <tr><td>mode 3</td><td colspan="3">the square-wave generator: it counts down to $\lfloor N/2 \rfloor$, and reloads the starting value by itself</td></tr>
+      </table>
+
+      <p><strong>2. The groundwork of serial communication.</strong></p>
+      <table>
+        <tr><td>device &harr; interface circuit</td><td>serial, or parallel</td></tr>
+        <tr><td>CPU &harr; interface circuit</td><td>parallel</td></tr>
+        <tr><td>the baud rate</td><td>the number of binary places carried in a second, in bps</td></tr>
+        <tr><td>the baud-rate factor</td><td>the receiving or sending clock frequency over the baud rate; it is greater than 1</td></tr>
+        <tr><td>simplex, full duplex, half duplex</td><td>one way; both ways at once; both ways but one at a time</td></tr>
+        <tr><td>data communication equipment, DCE</td><td>it carries the signal &mdash; a modem, for instance</td></tr>
+        <tr><td>data terminal equipment, DTE</td><td>it sends and receives &mdash; an 8250, for instance</td></tr>
+        <tr><td>asynchronous communication</td><td>carried one place at a time: a frame, then idle bits, &hellip;</td></tr>
+        <tr><td>synchronous communication</td><td>carried a block at a time: a synchronising character, then the block of data, &hellip;</td></tr>
+      </table>
+      <p>Synchronous communication is faster than asynchronous.</p>
   </div>
   <hr />
 
