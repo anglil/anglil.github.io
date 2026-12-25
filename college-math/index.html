@@ -2574,27 +2574,26 @@ $$ \mathcal{F}\big[f_1 * f_2\big] = F_1(u)\,F_2(u), \qquad \mathcal{F}\big[f_1 \
   <div class="page-card" id="p2-pg23">
     <div class="page-number">Page 23</div>
     <div class="page-content">
-      <p>No.</p>
-<p>Date</p>
-<p>$$F[f_1(x) * f_2(x)] = \int_{-\infty}^{+\infty} [f_1(x) * f_2(x)] e^{-iux} dx$$</p>
-<p>$$= \int_{-\infty}^{+\infty} \left[ \int_{-\infty}^{+\infty} f_1(y) f_2(x-y) dy \right] e^{-iux} dx$$</p>
-<p>$$= \int_{-\infty}^{+\infty} \int_{-\infty}^{+\infty} f_1(y) e^{-iuy} f_2(x-y) e^{-iux} dy dx$$</p>
-<p>$$= \int_{-\infty}^{+\infty} f_1(y) e^{-iuy} dy \int_{-\infty}^{+\infty} f_2(x-y) e^{-iux} dx$$</p>
-<p>$$= F_1(u) F_2(u)$$</p>
-<p>$$\therefore f_1(x) * f_2(x) = F^{-1}[F_1(u) F_2(u)]$$</p>
-<ul>
-<li>Laplace Transform</li>
-</ul>
-<p>Let f(t) be defined in [0, +∞) and have a Laplace transform in the region of convergence. Then the integral of f(t) e^(-pt) dt in the region of convergence determines a function F(p) of p.</p>
-<p>$$F(p) = L[f(t)]$$</p>
-<p>$$f(t) = L^{-1}[F(p)]$$</p>
-<p>Differentiation Property: If f(t) and f'(t) both have Laplace transforms, and L[f(t)] = F(p), then</p>
-<p>$$L[f'(t)] = pF(p) - f(0)$$</p>
-<p>$$L[f'(t)] = \int_0^{+\infty} f'(t) e^{-pt} dt = f(t) e^{-pt} \Big|_0^{+\infty} + p \int_0^{+\infty} f(t) e^{-pt} dt$$</p>
-<p>$$= -f(0) + pF(p), \quad \text{Re}(p) > c$$</p>
-<p>Generally, L[f^(n)(t)] = p^n F(p) - p^(n-1) f(0) - p^(n-2) f'(0) - ... - f^(n-1)(0)</p>
-<p>If f(0) = f'(0) = ... = f^(n-1)(0) = 0, then</p>
-<p>$$L[\int_0^t f(x) dx] = \frac{1}{p} F(p)$$</p>
+<p><strong>Proof of the convolution property.</strong></p>
+$$ \mathcal{F}\big[f_1 * f_2\big] = \int_{-\infty}^{+\infty}\big[f_1 * f_2\big](x)\,e^{-iux}\,dx = \int_{-\infty}^{+\infty}\left[\int_{-\infty}^{+\infty} f_1(y)\,f_2(x-y)\,dy\right]e^{-iux}\,dx $$
+<p>Write $e^{-iux} = e^{-iuy}\,e^{-iu(x-y)}$ and exchange the order of integration (legitimate by absolute convergence, Fubini):</p>
+$$ = \int_{-\infty}^{+\infty} f_1(y)\,e^{-iuy}\left[\int_{-\infty}^{+\infty} f_2(x-y)\,e^{-iu(x-y)}\,dx\right]dy $$
+<p>In the inner integral substitute $s = x - y$, which leaves the limits unchanged:</p>
+$$ = \int_{-\infty}^{+\infty} f_1(y)\,e^{-iuy}\,dy \cdot \int_{-\infty}^{+\infty} f_2(s)\,e^{-ius}\,ds = F_1(u)\,F_2(u) $$
+$$ \therefore\ f_1 * f_2 = \mathcal{F}^{-1}\big[F_1(u)\,F_2(u)\big] $$
+
+<p><strong>The Laplace transform</strong></p>
+<p>For $f(t)$ defined on $[0, +\infty)$ and of exponential order, so that $|f(t)| \le Me^{ct}$,</p>
+$$ F(p) = \mathcal{L}\big[f(t)\big] = \int_{0}^{+\infty} f(t)\,e^{-pt}\,dt, \qquad \operatorname{Re} p > c $$
+<p>converges and defines an analytic function of $p$ in that half-plane; $f(t) = \mathcal{L}^{-1}[F(p)]$ is the inverse transform. It is the Fourier transform of $f(t)e^{-\sigma t}\,u(t)$, with the convergence factor $e^{-\sigma t}$ supplying what absolute integrability would otherwise be needed for.</p>
+<p><strong>Differentiation.</strong> If $f$ and $f'$ both have Laplace transforms and $\mathcal{L}[f] = F(p)$, then integrating by parts</p>
+$$ \mathcal{L}\big[f'(t)\big] = \int_0^{+\infty} f'(t)\,e^{-pt}\,dt = \Big[f(t)\,e^{-pt}\Big]_0^{+\infty} + p\int_0^{+\infty} f(t)\,e^{-pt}\,dt = -f(0) + p\,F(p), \qquad \operatorname{Re} p > c $$
+<p>the boundary term at $+\infty$ vanishing because $\operatorname{Re} p > c$. Iterating,</p>
+$$ \mathcal{L}\big[f^{(n)}(t)\big] = p^{n}F(p) - p^{n-1}f(0) - p^{n-2}f'(0) - \cdots - f^{(n-1)}(0) $$
+<p>so when $f(0) = f'(0) = \cdots = f^{(n-1)}(0) = 0$ this is simply $p^nF(p)$: an initial value problem becomes an algebraic equation in $p$, with the initial data built in.</p>
+<p><strong>Integration.</strong></p>
+$$ \mathcal{L}\left[\int_0^{t} f(\tau)\,d\tau\right] = \frac{1}{p}\,F(p) $$
+    
     </div>
   </div>
 
@@ -2602,22 +2601,24 @@ $$ \mathcal{F}\big[f_1 * f_2\big] = F_1(u)\,F_2(u), \qquad \mathcal{F}\big[f_1 \
   <div class="page-card" id="p2-pg24">
     <div class="page-number">Page 24</div>
     <div class="page-content">
-      <p>Let λ(t) = ∫₀^t f(τ) dτ, then λ(0) = 0, λ'(t) = f(t)</p>
-<p>By the properties of integration, ∫[f(t)] = ∫[λ'(t)] = p ∫[∫₀^t f(τ) dτ]</p>
-<p>∴ ∫[∫₀^t f(τ) dτ] = 1/p ∫[f(t)] = 1/p F(p).</p>
-<ul>
-<li>Inverse Laplace Transform</li>
-</ul>
-<p>If the Laplace transform of f(t) is F(p), i.e., ∫[f(t)] = F(p), then</p>
-<p>f(t) = 1/2πi ∫[β+i∞]^(β-i∞) F(p) e^(pt) dp, t > 0.</p>
-<p>If p₁, ..., pₙ are all the poles of F(p), and when p → ∞, F(p) → 0, then</p>
-<p>f(t) = 1/2πi ∫[β+i∞]^(β-i∞) F(p) e^(pt) dp = ∑(n=1 to n) Res[F(p) e^(pt)] at p = pₙ</p>
-<p>∫[f₁(t) * f₂(t)] = ∫₀^∞ [f₁(t) * f₂(t)] e^(-pt) dt</p>
-<p>= ∫₀^∞ [∫₀^t f₁(τ) f₂(t-τ) dτ] e^(-pt) dt</p>
-<p>= ∫₀^∞ f₁(τ) [∫₀^∞ f₂(t-τ) e^(-pt) dt] dτ</p>
-<p>= ∫₀^∞ f₁(τ) ∫₀^∞ f₂(s) e^(-p(τ+s)) ds dτ</p>
-<p>= ∫₀^∞ f₁(τ) e^(-pt) dτ - ∫₀^∞ f₂(s) e^(-ps) ds</p>
-<p>= F₁(p) F₂(p).</p>
+<p><strong>Proof of the integration property.</strong> Put $\lambda(t) = \displaystyle\int_0^{t} f(\tau)\,d\tau$, so that $\lambda(0) = 0$ and $\lambda'(t) = f(t)$. By the differentiation property applied to $\lambda$,</p>
+$$ F(p) = \mathcal{L}\big[f(t)\big] = \mathcal{L}\big[\lambda'(t)\big] = p\,\mathcal{L}\big[\lambda(t)\big] - \lambda(0) = p\,\mathcal{L}\left[\int_0^{t} f(\tau)\,d\tau\right] $$
+$$ \therefore\ \mathcal{L}\left[\int_0^{t} f(\tau)\,d\tau\right] = \frac{1}{p}\,F(p) $$
+
+<p><strong>The inversion formula.</strong> If $\mathcal{L}[f(t)] = F(p)$, then for $t > 0$</p>
+$$ f(t) = \frac{1}{2\pi i}\int_{\beta - i\infty}^{\beta + i\infty} F(p)\,e^{pt}\,dp $$
+<p>the <strong>Bromwich integral</strong>, taken along a vertical line $\operatorname{Re} p = \beta$ to the right of every singularity of $F$. If $F(p)$ has only finitely many poles $p_1, \ldots, p_n$ and $F(p) \to 0$ as $p \to \infty$, closing the contour to the left and applying the residue theorem gives</p>
+$$ f(t) = \sum_{k=1}^{n}\operatorname{Res}\Big[F(p)\,e^{pt},\ p_k\Big] $$
+<p>which is how a rational $F(p)$ is inverted in practice &mdash; equivalently, by partial fractions.</p>
+
+<p><strong>Convolution.</strong> For functions supported on $t \ge 0$ the convolution is</p>
+$$ \big(f_1 * f_2\big)(t) = \int_0^{t} f_1(\tau)\,f_2(t-\tau)\,d\tau $$
+<p>the limits being $0$ and $t$ because both factors vanish for negative argument. Then</p>
+$$ \mathcal{L}\big[f_1 * f_2\big] = \int_0^{\infty}\left[\int_0^{t} f_1(\tau)f_2(t-\tau)\,d\tau\right]e^{-pt}\,dt = \int_0^{\infty} f_1(\tau)\left[\int_{\tau}^{\infty} f_2(t-\tau)\,e^{-pt}\,dt\right]d\tau $$
+<p>exchanging the order over the region $0 \le \tau \le t &lt; \infty$. Substituting $s = t - \tau$ in the inner integral,</p>
+$$ = \int_0^{\infty} f_1(\tau)\left[\int_0^{\infty} f_2(s)\,e^{-p(\tau + s)}\,ds\right]d\tau = \int_0^{\infty} f_1(\tau)\,e^{-p\tau}\,d\tau \cdot \int_0^{\infty} f_2(s)\,e^{-ps}\,ds = F_1(p)\,F_2(p) $$
+<p>So here too convolution becomes multiplication, and the solution of $y'' + py' + qy = f$ with zero initial data is the convolution of $f$ with the impulse response $\mathcal{L}^{-1}\big[1/(p^2 + pp + q)\big]$.</p>
+    
     </div>
   </div>
 
@@ -2625,44 +2626,30 @@ $$ \mathcal{F}\big[f_1 * f_2\big] = F_1(u)\,F_2(u), \qquad \mathcal{F}\big[f_1 \
   <div class="page-card" id="p2-pg25">
     <div class="page-number">Page 25</div>
     <div class="page-content">
-      <p><strong>Chapter 8. About the Completeness of the Real Number System</strong></p>
-<ul>
-<li><strong>Bolzano's Theorem (Bolzano)</strong></li>
-</ul>
-<p>A bounded sequence has a convergent subsequence.</p>
-<ul>
-<li><strong>Monotone Bounded Theorem</strong></li>
-</ul>
-<p>A bounded monotone sequence converges.</p>
-<ul>
-<li><strong>Interval Nesting Theorem</strong></li>
-</ul>
-<p>If the closed intervals $\{[a_n, b_n]\}$ satisfy the conditions:</p>
-<p>(i) $[a_{n+1}, b_{n+1}] \subset [a_n, b_n]$, $n=1, 2, \ldots$</p>
-<p>(ii) $\lim_{n\to\infty}(b_n - a_n) = 0$, then there is a unique point $x$ that belongs to all the closed intervals $[a_n, b_n]$ $(n=1, 2, \ldots)$.</p>
-<ul>
-<li><strong>Finite Covering Theorem</strong></li>
-</ul>
-<p>From any open covering of $[a, b]$, we can extract a finite open covering of $[a, b]$.</p>
-<ul>
-<li><strong>Accumulation Point Theorem</strong></li>
-</ul>
-<p>A bounded infinite set has at least one accumulation point.</p>
-<ul>
-<li><strong>Least Upper Bound Principle (Least Lower Bound Principle)</strong></li>
-</ul>
-<p>Any bounded (non-bounded) set has an upper bound (lower bound).</p>
-<ul>
-<li><strong>Completeness Theorem (Cauchy)</strong></li>
-</ul>
-<p>A sequence $\{a_n\}$ converges if and only if: $\forall \epsilon > 0$, $\exists N \in \mathbb{N}^+$, $\forall n, m > N$, $|a_n - a_m| &lt; \epsilon$.</p>
-<p>6 $\Rightarrow$ 2: <strong>Least Upper Bound $\Rightarrow$ Monotone Bounded</strong></p>
-<p>Proof: Consider the decreasing case.</p>
-<p>Given the sequence $\{a_n\}$ is decreasing and bounded, so $\{a_n\}$ has a lower bound, denoted $A = \inf\{a_n\}$.</p>
-<p>$\therefore \forall n, a_n \geq A$; $\forall \epsilon > 0$, $\exists N \in \mathbb{N}^+$, $a_N &lt; A + \epsilon$.</p>
-<p>Since $\{a_n\}$ is decreasing, $\therefore \forall n > N$, $a_n \leq a_N &lt; A + \epsilon$.</p>
-<p>$\therefore |a_n - A| &lt; \epsilon$.</p>
-<p>$\therefore \lim_{n\to\infty} a_n = A$.</p>
+<h3>Chapter 8. The completeness of the real numbers</h3>
+<p>Seven statements, each expressing the absence of gaps in $\mathbb{R}$. They are all <em>equivalent</em>, and none of them holds in $\mathbb{Q}$.</p>
+<ol>
+<li><strong>Bolzano&ndash;Weierstrass.</strong> Every bounded sequence has a convergent subsequence.</li>
+<li><strong>Monotone convergence.</strong> Every bounded monotone sequence converges.</li>
+<li><strong>Nested intervals.</strong> If the closed intervals $[a_n, b_n]$ satisfy
+  <p>(i) $[a_{n+1}, b_{n+1}] \subseteq [a_n, b_n]$ for every $n$, &nbsp; (ii) $\lim\limits_{n\to\infty}(b_n - a_n) = 0$,</p>
+  <p>then there is exactly one point belonging to all of them.</p>
+</li>
+<li><strong>Heine&ndash;Borel (finite covering).</strong> Every open covering of a closed bounded interval $[a,b]$ has a finite subcovering.</li>
+<li><strong>Accumulation point (Weierstrass).</strong> Every bounded infinite set has at least one accumulation point.</li>
+<li><strong>Supremum principle.</strong> Every non-empty set bounded above has a <em>least</em> upper bound, and every non-empty set bounded below has a greatest lower bound.</li>
+<li><strong>Cauchy completeness.</strong> $\{a_n\}$ converges $\iff$ $\forall \varepsilon > 0\ \exists N \in \mathbb{N}^{+}\ \forall n, m > N: |a_n - a_m| &lt; \varepsilon$.</li>
+</ol>
+<p>(Statement 6 is not that a bounded set <em>has</em> an upper bound &mdash; that is the definition of bounded &mdash; but that among its upper bounds there is a smallest one.)</p>
+<p>The rest of the chapter proves them equivalent by a chain of implications.</p>
+
+<p><strong>6 $\Rightarrow$ 2: supremum $\Rightarrow$ monotone convergence.</strong></p>
+<p><strong>Proof.</strong> Take the decreasing case; the increasing one is symmetric. Let $\{a_n\}$ be decreasing and bounded below. By 6 it has a greatest lower bound $A = \inf\{a_n\}$. Then</p>
+$$ \forall n:\ a_n \ge A, \qquad\text{and}\qquad \forall \varepsilon > 0\ \exists N:\ a_N &lt; A + \varepsilon $$
+<p>the second because $A + \varepsilon$, being larger than the greatest lower bound, is not a lower bound. Since $\{a_n\}$ is decreasing,</p>
+$$ \forall n > N: \quad A \le a_n \le a_N &lt; A + \varepsilon \quad\Longrightarrow\quad |a_n - A| &lt; \varepsilon $$
+$$ \therefore\ \lim_{n\to\infty} a_n = A \qquad \blacksquare $$
+    
     </div>
   </div>
 
@@ -2670,12 +2657,21 @@ $$ \mathcal{F}\big[f_1 * f_2\big] = F_1(u)\,F_2(u), \qquad \mathcal{F}\big[f_1 \
   <div class="page-card" id="p2-pg26">
     <div class="page-number">Page 26</div>
     <div class="page-content">
-      <p>2→3: Monotone bounded → Interval套</p>
-<p>Proof: Given {an} monotone increasing and {bn} monotone decreasing, and b1 is an upper bound of {an}, a1 is a lower bound of {bn}. By the monotone bounded theorem, {an} and {bn} both converge. Let lim an = A, lim bn = B. Therefore, lim (bn - an) = 0, so A = B. Thus, ∀n, an ≤ A; ∀ε > 0, ∃N, an > A - ε. Therefore, A = sup an, similarly B = inf bn. And ∀m, n, am ≤ bn. Thus, ∀n, bn is an upper bound of {an}, and an is a lower bound of {bn}. Therefore, ∀n, A ≤ bn, an ≤ B. Thus, ∀n, an ∈ [A, B]. Therefore, A ∈ [a1, b1].</p>
-<p>Assume μ ∈ [a1, b1], then ∀n, an ≤ μ ≤ bn. By the property of limits, A ≤ μ ≤ A, so μ = A.</p>
-<p>3→1: Interval套 → Bolzano (Bolzano)</p>
-<p>Proof: Given {xn} bounded. ∴ ∃a1, b1, such that ∀n, xn ∈ [a1, b1]. Take any x1 ∈ [a1, b1], divide the interval [a1, b1] into [a1, (a1 + b1)/2] and [(a1 + b1)/2, b1]. Then among these, there must be a subsequence of {xn} that is unbounded. Take one of these intervals, [a2, b2], b2 - a2 = (b1 - a1)/2. Take any x2 ∈ [a2, b2], n2 > n1, ...</p>
-<p>Thus, we generate the interval套 [a1, b1] (where [a1, b1] is half of [a1, b1]) and a subsequence {xn} that satisfies xn ∈ [a2, b2]. By the Bolzano定理, ∃! c ∈ [a1, b1], such that {xn} converges to c.</p>
+<p><strong>2 $\Rightarrow$ 3: monotone convergence $\Rightarrow$ nested intervals.</strong></p>
+<p><strong>Proof.</strong> By (i) the left endpoints $\{a_n\}$ increase and the right endpoints $\{b_n\}$ decrease, with $a_n \le b_n \le b_1$ and $b_n \ge a_n \ge a_1$. So $\{a_n\}$ is increasing and bounded above by $b_1$, and $\{b_n\}$ is decreasing and bounded below by $a_1$; by 2 both converge, say $a_n \to A$ and $b_n \to B$. By (ii)</p>
+$$ B - A = \lim_{n\to\infty}(b_n - a_n) = 0 \quad\Longrightarrow\quad A = B $$
+<p>Since $\{a_n\}$ increases to $A$ and $\{b_n\}$ decreases to $A$, every $a_n \le A \le b_n$, so $A$ lies in all the intervals.</p>
+<p><strong>Uniqueness.</strong> If $\mu$ also lies in every $[a_n, b_n]$ then $a_n \le \mu \le b_n$ for all $n$; letting $n \to \infty$ gives $A \le \mu \le A$, so $\mu = A$. $\blacksquare$</p>
+
+<p><strong>3 $\Rightarrow$ 1: nested intervals $\Rightarrow$ Bolzano&ndash;Weierstrass.</strong></p>
+<p><strong>Proof.</strong> Let $\{x_n\}$ be bounded, so $x_n \in [a_1, b_1]$ for every $n$. Bisect $[a_1, b_1]$. At least one half contains $x_n$ for infinitely many indices $n$ &mdash; otherwise the whole interval would contain only finitely many. Call that half $[a_2, b_2]$, so that $b_2 - a_2 = \dfrac{b_1 - a_1}{2}$.</p>
+<p>Repeating, we obtain nested intervals $[a_k, b_k]$ with</p>
+$$ b_k - a_k = \frac{b_1 - a_1}{2^{\,k-1}} \longrightarrow 0 $$
+<p>each containing $x_n$ for infinitely many $n$. Choose indices $n_1 &lt; n_2 &lt; n_3 &lt; \cdots$ with $x_{n_k} \in [a_k, b_k]$, which is possible precisely because infinitely many indices are available at each stage.</p>
+<p>By 3 there is a unique $c$ lying in every $[a_k, b_k]$. Since $x_{n_k}$ and $c$ both lie in $[a_k, b_k]$,</p>
+$$ |x_{n_k} - c| \le b_k - a_k = \frac{b_1 - a_1}{2^{\,k-1}} \longrightarrow 0 $$
+<p>so the subsequence $\{x_{n_k}\}$ converges to $c$. $\blacksquare$</p>
+    
     </div>
   </div>
 
@@ -2683,27 +2679,23 @@ $$ \mathcal{F}\big[f_1 * f_2\big] = F_1(u)\,F_2(u), \qquad \mathcal{F}\big[f_1 \
   <div class="page-card" id="p2-pg27">
     <div class="page-number">Page 27</div>
     <div class="page-content">
-      <p>1→7: Compactness (Bolzano) → Completeness (Cauchy)</p>
-<p>Proof: Necessity.</p>
-<p>Assume {x_n} converges. Then ∀ε > 0 ∃N ∈ N ∀n > N such that |x_n - A| &lt; ε/2.</p>
-<p>When m, n > N, then |x_m - A| &lt; ε/2, |x_n - A| &lt; ε/2, thus |x_m - x_n| ≤ |x_m - A| + |x_n - A| &lt; ε/2 + ε/2 = ε.</p>
-<p>Sufficiency.</p>
-<p>Assume {x_n} is a Cauchy sequence. Then for any ε > 0, ∃N_1 > 0, ∀m, n > N_1, such that |x_m - x_n| &lt; 1.</p>
-<p>∴ ∀n > N_1, there is |x_n - x_{n+1}| &lt; 1, |x_n| &lt; |x_{n+1}| + 1.</p>
-<p>So the sequence {x_n} is bounded, and there exists a subsequence {x_{n_k}}, such that lim x_{n_k} = A.</p>
-<p>∀ε > 0, ∃N_2 > 0 ∀k > N_2, such that |x_{n_k} - A| &lt; ε/2. ∃N_3 > 0, ∀m, n > N_3, such that |x_m - x_n| &lt; ε/2.</p>
-<p>Take N = max(N_2 + 1, N_3 + 1).</p>
-<p>When n > N, there is n > N > N_3.</p>
-<p>∴ |x_n - A| ≤ |x_n - x_{n_N}| + |x_{n_N} - A| &lt; ε/2 + ε/2 = ε.</p>
-<p>∴ lim x_n = A.</p>
-<p>3→4: Interval Covering → Finite Covering.</p>
-<p>Proof: If not, then [a, b] cannot be covered by a finite number of open intervals.</p>
-<p>Divide the interval [a, b] into two halves, at least one half cannot be covered by a finite number of open intervals.</p>
-<p>Repeat this process on [a_1, b_1] (if both halves are covered, take either one).</p>
-<p>Repeat this process on [a_1, b_1] into two halves, at least one half cannot be covered by a finite number of open intervals.</p>
-<p>This process will yield a sequence of intervals [a_k, b_k], such that ∃c ∈ [a_k, b_k] for any c ∈ [a_k, b_k].</p>
-<p>∴ lim (b_k - a_k) = 0, c ∈ [a_k, b_k] for any c ∈ [a_k, b_k]. ∴ ∃k such that [a_k, b_k] ⊂ c, which contradicts the assumption of finite covering.</p>
-<p>∴ lim (b_k - a_k) = 0, c ∈ [a_k, b_k] for any c ∈ [a_k, b_k]. ∴ ∃k such that [a_k, b_k] ⊂ c, which contradicts the assumption of finite covering.</p>
+<p><strong>1 $\Rightarrow$ 7: Bolzano&ndash;Weierstrass $\Rightarrow$ Cauchy completeness.</strong></p>
+<p><strong>Necessity.</strong> Let $x_n \to A$. Given $\varepsilon > 0$ there is an $N$ with $|x_n - A| &lt; \varepsilon/2$ for every $n > N$, so for $m, n > N$</p>
+$$ |x_m - x_n| \le |x_m - A| + |A - x_n| &lt; \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon $$
+<p><strong>Sufficiency.</strong> Let $\{x_n\}$ be a Cauchy sequence.</p>
+<p><em>It is bounded:</em> taking $\varepsilon = 1$ there is an $N_1$ with $|x_n - x_{N_1+1}| &lt; 1$ for all $n > N_1$, so $|x_n| &lt; |x_{N_1+1}| + 1$; together with the finitely many earlier terms this bounds the whole sequence.</p>
+<p>By 1 it has a convergent subsequence, $x_{n_k} \to A$. Given $\varepsilon > 0$ choose $N_2$ with $|x_{n_k} - A| &lt; \varepsilon/2$ for $k > N_2$, and $N_3$ with $|x_m - x_n| &lt; \varepsilon/2$ for $m, n > N_3$. Put $N = \max(N_2, N_3)$. For $n > N$ pick any $k > N$; then $n_k \ge k > N_3$, so</p>
+$$ |x_n - A| \le |x_n - x_{n_k}| + |x_{n_k} - A| &lt; \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon $$
+$$ \therefore\ \lim_{n\to\infty} x_n = A \qquad \blacksquare $$
+<p>A Cauchy sequence with a convergent subsequence converges &mdash; that is the whole content of the argument.</p>
+
+<p><strong>3 $\Rightarrow$ 4: nested intervals $\Rightarrow$ finite covering.</strong></p>
+<p><strong>Proof.</strong> Let $H$ be an open covering of $[a, b]$ and suppose, for contradiction, that no finite subfamily of $H$ covers $[a, b]$.</p>
+<p>Bisect $[a, b]$. If both halves admitted finite subcoverings, their union would be a finite subcovering of $[a,b]$; so at least one half does not. Call it $[a_1, b_1]$ and repeat. This produces nested intervals $[a_k, b_k]$ with</p>
+$$ b_k - a_k = \frac{b - a}{2^{\,k}} \longrightarrow 0 $$
+<p>none of which can be covered by finitely many members of $H$.</p>
+<p>By 3 there is a point $c$ lying in every $[a_k, b_k]$. Since $c \in [a, b]$, some $U \in H$ contains $c$, and being open it contains an interval $(c - \delta, c + \delta)$. Choosing $k$ with $\dfrac{b-a}{2^{\,k}} &lt; \delta$ gives $[a_k, b_k] \subset (c-\delta, c+\delta) \subset U$ &mdash; so $[a_k, b_k]$ is covered by the <em>single</em> set $U$, contradicting its choice. $\blacksquare$</p>
+    
     </div>
   </div>
 
@@ -2711,28 +2703,21 @@ $$ \mathcal{F}\big[f_1 * f_2\big] = F_1(u)\,F_2(u), \qquad \mathcal{F}\big[f_1 \
   <div class="page-card" id="p2-pg28">
     <div class="page-number">Page 28</div>
     <div class="page-content">
-      <p>6→6: Monotone bounded → Convergent</p>
-<p>Proof: Let A be a nonempty real set, bounded above.</p>
-<p>Suppose A has an element that is not its own upper bound. Let this element be a1.</p>
-<p>A has an upper bound b1. Let c1 = (a1 + b1) / 2.</p>
-<p>If c1 is an upper bound, let a2 = a1, b2 = c1; otherwise, let a2 = a1, b2 = b1.</p>
-<p>Let c2 = (a2 + b2) / 2, ...</p>
-<p>Thus, we get a sequence {bn} where each term is an upper bound of A. It is monotone decreasing, bounded below by a1. By the Monotone Convergence Theorem, {bn} converges. Let lim b_n = s.</p>
-<p>∴ lim a_n = s.</p>
-<p>∀x ∈ A ∀n x ≤ b_n. By monotonicity ∀x ∈ A x ≤ s.</p>
-<p>∀ε > 0, ∴ lim a_n = s. ∃N ∈ N+, ∀n > N |a_n - s| &lt; ε, a_n > s - ε.</p>
-<p>Because a_{n+1} is not an upper bound, ∴ ∃x ∈ A x > a_{n+1} > s - ε.</p>
-<p>∴ s is an upper bound.</p>
-<p>4→1: Compactness (Bolzano-Weierstrass)</p>
-<p>Proof: Suppose sequence {x_n} is bounded, a as the lower bound, b as the upper bound, but has no convergent subsequence.</p>
-<p>∴ ∀A ∈ [a, b] ∃ε_A > 0, (A - ε_A, A + ε_A) contains only finite terms of {x_n}.</p>
-<p>[a, b] ⊆ ∪ (A - ε_A, A + ε_A).</p>
-<p>By the Compactness Theorem, there exist finite A1, ..., Am such that [a, b] ⊆ ∪ (A_i - ε_{A_i}, A_i + ε_{A_i}).</p>
-<p>∴ Each open interval (A_i - ε_{A_i}, A_i + ε_{A_i}) contains only finite terms of {x_n}.</p>
-<p>∴ ∪ (A_i - ε_{A_i}, A_i + ε_{A_i}) contains only finite terms of {x_n}.</p>
-<p>∴ [a, b] contains only finite terms of {x_n}.</p>
-<p>1→4: Compactness (Bolzano-Weierstrass) → Finite Covering</p>
-<p>Proof: With 3→4's proof method, by forming a sequence of intervals a_n, b_n, we can derive lim a_n = lim b_n = c.</p>
+<p><strong>2 $\Rightarrow$ 6: monotone convergence $\Rightarrow$ supremum principle.</strong></p>
+<p><strong>Proof.</strong> Let $A \neq \varnothing$ be bounded above. Pick $a_1$ that is <em>not</em> an upper bound of $A$ (possible: take any $x \in A$ and use $x - 1$), and $b_1$ that <em>is</em> an upper bound. Bisect: with $c_1 = \dfrac{a_1 + b_1}{2}$,</p>
+$$ \begin{cases} c_1 \text{ an upper bound of } A: & a_2 = a_1,\ b_2 = c_1 \\ c_1 \text{ not an upper bound:} & a_2 = c_1,\ b_2 = b_1\end{cases} $$
+<p>and repeat with $c_2 = \dfrac{a_2+b_2}{2}$, and so on. At every stage $b_n$ is an upper bound of $A$ and $a_n$ is not, and $b_n - a_n = \dfrac{b_1 - a_1}{2^{\,n-1}} \to 0$.</p>
+<p>$\{b_n\}$ is decreasing and bounded below by $a_1$, so by 2 it converges, say $b_n \to s$; and since $b_n - a_n \to 0$, also $a_n \to s$.</p>
+<p><em>$s$ is an upper bound:</em> for every $x \in A$ and every $n$, $x \le b_n$; letting $n \to \infty$, $x \le s$.</p>
+<p><em>$s$ is the least one:</em> given $\varepsilon > 0$, since $a_n \to s$ there is an $n$ with $a_n > s - \varepsilon$. As $a_n$ is not an upper bound, some $x \in A$ has $x > a_n > s - \varepsilon$. So nothing smaller than $s$ is an upper bound. Hence $s = \sup A$. $\blacksquare$</p>
+
+<p><strong>4 $\Rightarrow$ 1: finite covering $\Rightarrow$ Bolzano&ndash;Weierstrass.</strong></p>
+<p><strong>Proof.</strong> Let $\{x_n\} \subset [a, b]$ be bounded and suppose it had <em>no</em> convergent subsequence. Then no point of $[a,b]$ is a limit of a subsequence, so</p>
+$$ \forall\, A \in [a, b]\ \ \exists\, \varepsilon_A > 0: \quad (A - \varepsilon_A,\ A + \varepsilon_A) \text{ contains } x_n \text{ for only finitely many } n $$
+<p>(if some neighbourhood of $A$ contained terms for infinitely many indices at <em>every</em> scale, a subsequence converging to $A$ could be extracted). These neighbourhoods cover $[a,b]$, so by 4 finitely many of them do:</p>
+$$ [a, b] \subseteq \bigcup_{i=1}^{m}\big(A_i - \varepsilon_{A_i},\ A_i + \varepsilon_{A_i}\big) $$
+<p>Each contains only finitely many terms, so their union does too &mdash; yet it contains the whole sequence, which has infinitely many terms. Contradiction. $\blacksquare$</p>
+    
     </div>
   </div>
 
@@ -2740,18 +2725,23 @@ $$ \mathcal{F}\big[f_1 * f_2\big] = F_1(u)\,F_2(u), \qquad \mathcal{F}\big[f_1 \
   <div class="page-card" id="p2-pg29">
     <div class="page-number">Page 29</div>
     <div class="page-content">
-      <p>7→2: Completeness (Cauchy) → Monotonic and Bounded</p>
-<p>Proof: Assume the sequence {a_n} is monotonic increasing and bounded but divergent. By the Cauchy convergence criterion, ∃ε>0, ∀N, ∃m,n>N, |a_m - a_n| > ε. For N=1, ∃m_1 > n_1, |a_{m_1} - a_{n_1}| > ε. For N=m_1, ∃m_2 > n_2 > m_1, |a_{m_2} - a_{n_2}| > ε. For N=m_2, ∃m_3 > n_3 > m_2, |a_{m_3} - a_{n_3}| > ε. ... ∴ {a_n} is monotonic increasing. ∴ ∀k∈N*, a_{m_k} > a_{n_k} + ε ≥ a_{m_{k-1}} + ε > (a_{n_{k-1}} + ε) + ε = a_{n_{k-1}} + 2ε ≥ a_{m_{k-2}} + 2ε > ... > a_{m_1} + (k-1)ε. ∵ ε is given, k can be greater than ∞. ∴ {a_{m_k}} is unbounded, which contradicts the assumption.</p>
-<p>1→5: Convergence (Bolzano) → Convergent</p>
-<p>Proof: Let A be a bounded infinite set, ∀x∈A. A\{x_1} is a bounded infinite set, ∀x_1∈A\{x_1}. A\{x_1, x_2\} is a bounded infinite set, ∀x_2∈A\{x_1, x_2\}.</p>
-<p>5→1: Convergent → Convergent (Bolzano)</p>
-<p>Proof: Assume {x_n} is a bounded sequence, thus has a convergent subsequence, let lim_{k→∞} x_{n_k} = a. ∀ε>0, ∃K, ∀k>K, |x_{n_k} - a| &lt; ε. Thus, a's ε neighborhood contains infinitely many points x_{n_{k+1}}, x_{n_{k+2}}, ...</p>
+<p><strong>7 $\Rightarrow$ 2: Cauchy completeness $\Rightarrow$ monotone convergence.</strong></p>
+<p><strong>Proof.</strong> Let $\{a_n\}$ be increasing and bounded above, and suppose it diverges. By 7 it is then not a Cauchy sequence:</p>
+$$ \exists\, \varepsilon > 0\ \ \forall N\ \ \exists\, m > n > N: \quad |a_m - a_n| > \varepsilon $$
+<p>and since the sequence increases, $a_m - a_n > \varepsilon$. Apply this repeatedly: with $N = 1$ get $m_1 > n_1$; with $N = m_1$ get $m_2 > n_2 > m_1$; and so on. Monotonicity then chains the gaps together:</p>
+$$ a_{m_k} > a_{n_k} + \varepsilon \ge a_{m_{k-1}} + \varepsilon > a_{n_{k-1}} + 2\varepsilon \ge a_{m_{k-2}} + 2\varepsilon > \cdots > a_{m_1} + (k-1)\varepsilon $$
+<p>With $\varepsilon$ fixed and $k$ arbitrary, $\{a_{m_k}\}$ is unbounded &mdash; contradicting the boundedness of $\{a_n\}$. $\blacksquare$</p>
+
+<p><strong>1 $\Rightarrow$ 5: Bolzano&ndash;Weierstrass $\Rightarrow$ accumulation point.</strong></p>
+<p><strong>Proof.</strong> Let $A$ be bounded and infinite. Being infinite, it contains a sequence of <em>distinct</em> points: choose $x_1 \in A$, then $x_2 \in A \setminus \{x_1\}$ (non-empty, since $A$ is infinite), then $x_3 \in A \setminus \{x_1, x_2\}$, and so on. The sequence $\{x_n\}$ is bounded, so by 1 it has a convergent subsequence $x_{n_k} \to a$. Since the $x_n$ are distinct, every neighbourhood of $a$ contains points of $A$ other than $a$ itself, so $a$ is an accumulation point of $A$. $\blacksquare$</p>
+
+<p><strong>5 $\Rightarrow$ 1: accumulation point $\Rightarrow$ Bolzano&ndash;Weierstrass.</strong></p>
+<p><strong>Proof.</strong> Let $\{x_n\}$ be bounded and let $A = \{x_n \mid n \in \mathbb{N}\}$ be the set of its values. Two cases:</p>
 <ul>
-<li>A is a finite set, at this time {x_n} has infinitely many equal terms, these terms form a convergent constant sequence.</li>
+<li><strong>$A$ is finite.</strong> Then some value is taken for infinitely many indices; those terms form a constant, hence convergent, subsequence.</li>
+<li><strong>$A$ is infinite.</strong> It is bounded, so by 5 it has an accumulation point $a$, and a subsequence converging to $a$ is extracted on the next page.</li>
 </ul>
-<ul>
-<li>A is an infinite set, at this time A has a convergent point.</li>
-</ul>
+    
     </div>
   </div>
 
@@ -2759,29 +2749,26 @@ $$ \mathcal{F}\big[f_1 * f_2\big] = F_1(u)\,F_2(u), \qquad \mathcal{F}\big[f_1 \
   <div class="page-card" id="p2-pg30">
     <div class="page-number">Page 30</div>
     <div class="page-content">
-<p>Let \(a\) be a point in set \(A\). Take any term of the sequence, denoted as \(x_n\).</p>
-<p>Let \(\delta_2 = \min\left(\frac{1}{2}, |a - x_1|\right)\), in the \(\delta_2\)-neighborhood of \(a\), take the term of the sequence with index greater than \(n\), denoted as \(x_{n_2}\). Let \(\delta_3 = \min\left(\frac{1}{3}, |a - x_{n_2}|\right)\), in the \(\delta_3\)-neighborhood of \(a\), take the term of the sequence with index greater than \(n_2\), denoted as \(x_{n_3}\)...</p>
-<p>This way, we obtain the subsequence \(\{x_{n_k}\}\) converging to \(a\). Because</p>
-<p>\(\forall \epsilon > 0\), \(\exists N\), \(\frac{1}{N} &lt; \epsilon\)</p>
-<p>\(\therefore \forall k > N\), \(|x_{n_k} - a| &lt; \frac{1}{k} &lt; \epsilon\)</p>
-<p>4 → 5: Finite cover → point.</p>
-<p>Proof: Suppose there is an unbounded infinite set \(S \subset [-m, m]\). Since \(S\) has a limit point, it must be contained in \([-m, m]\).</p>
-<p>Now, assume that \([-m, m]\) does not contain any points of \(S\).</p>
-<p>Then, \(\forall x \in [-m, m]\), \(\exists \delta_x > 0\), such that \(U(x, \delta_x) \cap S\) is a finite set. Let</p>
-<p>\(H = \{U(x, \delta_x) \mid x \in [-m, m]\}\),</p>
-<p>Then \(H\) is a cover of \([-m, m]\). By the finite cover theorem, \(\exists n\)</p>
-<p>\(S \subset [-m, m] \subset \bigcup_{i=1}^n U(x_i, \delta_i)\)</p>
-<p>\(\therefore U(x_i, \delta_i) \cap S\) is a finite set (\(i = 1, 2, \ldots, n\))</p>
-<p>\(\therefore\) The above statement contradicts the assumption that \(S\) is an infinite set.</p>
-<p>The formulas are:</p>
-<p>\(\delta_2 = \min\left(\frac{1}{2}, |a - x_1|\right)\)</p>
-<p>\(\delta_3 = \min\left(\frac{1}{3}, |a - x_{n_2}|\right)\)</p>
-<p>\(\forall k > N\), \(|x_{n_k} - a| &lt; \frac{1}{k} &lt; \epsilon\)</p>
-<p>\(\forall x \in [-m, m]\), \(\exists \delta_x > 0\), such that \(U(x, \delta_x) \cap S\) is a finite set</p>
-<p>\(H = \{U(x, \delta_x) \mid x \in [-m, m]\}\)</p>
-<p>\(S \subset [-m, m] \subset \bigcup_{i=1}^n U(x_i, \delta_i)\)</p>
-<p>\(\therefore U(x_i, \delta_i) \cap S\) is a finite set (\(i = 1, 2, \ldots, n\))</p>
-<p>\(\therefore\) The above statement contradicts the assumption that \(S\) is an infinite set.</p>
+<p><strong>Extracting the subsequence.</strong> Let $a$ be an accumulation point of $A$. Every punctured neighbourhood of $a$ contains points of $A$, hence terms of the sequence. Choose $x_{n_1}$ with $0 &lt; |x_{n_1} - a| &lt; 1$. Then put</p>
+$$ \delta_2 = \min\left(\frac{1}{2},\ |a - x_{n_1}|\right) $$
+<p>and choose $x_{n_2}$ in the punctured $\delta_2$-neighbourhood of $a$ with index $n_2 > n_1$ &mdash; possible because $|x_{n_1} - a| \ge \delta_2$ excludes the term already used, and infinitely many indices give points that close to $a$. Then</p>
+$$ \delta_3 = \min\left(\frac{1}{3},\ |a - x_{n_2}|\right) $$
+<p>and so on. This gives a subsequence $\{x_{n_k}\}$ with $|x_{n_k} - a| &lt; \dfrac{1}{k}$, and</p>
+$$ \forall \varepsilon > 0\ \exists N:\ \frac{1}{N} &lt; \varepsilon \quad\Longrightarrow\quad \forall k > N:\ |x_{n_k} - a| &lt; \frac{1}{k} &lt; \varepsilon $$
+<p>so $x_{n_k} \to a$. $\blacksquare$</p>
+
+<p><strong>4 $\Rightarrow$ 5: finite covering $\Rightarrow$ accumulation point.</strong></p>
+<p><strong>Proof.</strong> Let $S$ be a bounded infinite set, say $S \subset [-m, m]$, and suppose it had <em>no</em> accumulation point in $[-m, m]$. Then</p>
+$$ \forall x \in [-m, m]\ \ \exists\, \delta_x > 0: \quad U(x, \delta_x) \cap S \ \text{is a finite set} $$
+<p>Put $H = \{U(x, \delta_x) \mid x \in [-m, m]\}$, an open covering of $[-m, m]$. By 4 finitely many of its members already cover:</p>
+$$ S \subseteq [-m, m] \subseteq \bigcup_{i=1}^{n} U(x_i, \delta_{x_i}) $$
+<p>Each $U(x_i, \delta_{x_i}) \cap S$ is finite, so $S$, contained in the union of $n$ finite sets, would be finite &mdash; contradicting the hypothesis. $\blacksquare$</p>
+
+<p><strong>The chain closes.</strong> The implications proved are</p>
+$$ 6 \Rightarrow 2 \Rightarrow 3 \Rightarrow 1 \Rightarrow 7 \Rightarrow 2, \qquad 2 \Rightarrow 6, \qquad 3 \Rightarrow 4 \Rightarrow 1, \qquad 1 \Rightarrow 5 \Rightarrow 1, \qquad 4 \Rightarrow 5 $$
+<p>which connects all seven into a single cycle, so each one implies every other. They are seven faces of one property: $\mathbb{R}$ has no gaps. Each fails in $\mathbb{Q}$ &mdash; the increasing bounded rationals $1, 1.4, 1.41, 1.414, \ldots$ form a Cauchy sequence with no rational limit, and the set $\{q \in \mathbb{Q} : q^2 &lt; 2\}$ is bounded above with no rational least upper bound.</p>
+<div class="figure"><img src="images/completeness.png" class="page-img diagram-img" alt="The seven completeness principles of the real numbers and the implications proved between them" /></div>
+    
     </div>
   </div>
 
