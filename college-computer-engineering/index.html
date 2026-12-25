@@ -5579,93 +5579,110 @@
     
   <div class="page" id="net-page-7">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 7</div>
-  <p>2. Connection-oriented vs. connectionless advantages and disadvantages comparison.</p>
-  <p>Connection-oriented:
-- Management granularity: Based on the order of the connection, grouped into groups with the same destination address.
-- Forwarding state: Based on the connection's forwarding table.
-- State change frequency: Establishment and termination of the connection.
-- State association: Association before and after the connection.
-- Resource reservation</p>
-  <p>Connectionless:
-- Support for heterogeneity: IP over everything, everything over IP.</p>
-  <p>3. Complete IP address resolution process, IP address & MAC address relationship.</p>
-  <p>1. Network internal address (IP & mask = network IP & mask)
-1.1 ARP (Address Resolution Protocol) dynamically builds IP → MAC mapping table.
-1.2 If the target IP is not in the ARP table, broadcast ARP packet (own IP, own MAC, target IP).
-1.3 Same network's target IP responds, caching this information in its ARP table, other hosts update their ARP tables as well.
-2. Network external address.
-2.1 Missing gateway (neighbor router) MAC not in ARP table, broadcast ARP packet to obtain its MAC (network internal address).
-2.2 Forward the packet to the missing gateway, router forwards based on the destination address (continuously modifying source MAC as MAC).
-2.3 Reach the gateway of the target network, forward the packet to the target based on the network internal address.
-Router: Spanning broadcast domain.
-3. DHCP: Dynamic Host Configuration Protocol
-Broadcast DHCP Discover message to DHCP server to obtain an IP address.
-MAC → IP</p>
-  <p>11. IPv6 technology special topics.
-1. IPv6 basic principles
-40B header + extension header 1 + extension header 2 + ... upper layer PDU
-TLA + NLA: ISP + SLA
-MAC → IP</p>
+      <p><strong>2. What is good and bad about each, side by side.</strong></p>
+      <table>
+        <tr><th></th><th>connection-oriented</th><th>connectionless</th></tr>
+        <tr><td>how much is managed</td><td>the packets of a connection, in order</td><td>the packets that happen to bear the same address</td></tr>
+        <tr><td>the state kept</td><td>a forwarding table made of connections</td><td>a forwarding table made of IP addresses</td></tr>
+        <tr><td>how often the state changes</td><td>as connections are set up and taken down</td><td>as the shape of the network changes</td></tr>
+        <tr><td>how the states hang together</td><td>what comes before and after a connection is bound up with it</td><td>not at all</td></tr>
+        <tr><td>and so</td><td>resources can be set aside beforehand</td><td>unlike networks are supported: IP over everything, everything over IP</td></tr>
+      </table>
+
+      <p><strong>3. IP addressing from end to end, and how the IP address stands to the MAC address.</strong></p>
+      <p>&#9312; <strong>Addressing inside one network</strong> &mdash; when source IP <code>&amp;&amp;</code> mask equals destination IP <code>&amp;&amp;</code> mask.</p>
+      <ol>
+        <li>ARP, the Address Resolution Protocol, builds the IP &rarr; MAC table as it goes.</li>
+        <li>If the destination IP is not in the ARP table, an ARP packet is broadcast, carrying one's own IP, one's own MAC, and the destination IP.</li>
+        <li>The destination IP, being in the same sub-network, answers; the answer is kept in the ARP table, and the other hosts bring their ARP tables up to date from it too.</li>
+      </ol>
+      <p>&#9313; <strong>Addressing between networks.</strong></p>
+      <ol>
+        <li>If the MAC of the default gateway &mdash; the neighbouring router &mdash; is not in the ARP table, an ARP packet is broadcast to get it; that is addressing inside the network.</li>
+        <li>The packet is sent to the default gateway, and the routers forward it by its destination address, changing the source MAC and the destination MAC at every step.</li>
+        <li>It reaches the router next to the network the destination is in, which carries the data to the destination by addressing inside that network.</li>
+      </ol>
+      <p>A router parts one broadcast domain from another.</p>
+      <p>&#9314; <strong>DHCP, the Dynamic Host Configuration Protocol.</strong> A DHCP Discover message is broadcast to get in touch with the DHCP server, and one's own IP is got by one's MAC.</p>
+
+      <h3>Lecture 11. Topics in flat IP</h3>
+      <p><strong>1. How IPv6 works.</strong></p>
+      <figure>
+        <svg viewBox="0 0 660 96" style="width:100%;max-width:660px;height:auto" role="img" aria-label="The IPv6 packet: a 40-byte header, then extension header 1, extension header 2 and so on, each pointed to by the next-header field of the one before, and last the upper-layer PDU." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="v6h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="20" y="44" width="620" height="34"/>
+            <path d="M140 44 V78 M290 44 V78 M440 44 V78 M500 44 V78"/>
+            <path d="M100 32 H160" marker-end="url(#v6h)"/>
+            <path d="M250 32 H310" marker-end="url(#v6h)"/>
+            <path d="M400 32 H460" marker-end="url(#v6h)"/>
+          </g>
+          <g font-family="inherit" font-size="13" fill="#171719" text-anchor="middle">
+            <text x="80" y="66">40 B header</text>
+            <text x="215" y="66">extension header 1</text>
+            <text x="365" y="66">extension header 2</text>
+            <text x="470" y="66">&#183;&#183;&#183;</text>
+            <text x="570" y="66">upper-layer PDU</text>
+          </g>
+          <g font-family="inherit" font-size="11.5" fill="#171719" text-anchor="end">
+            <text x="98" y="36">next header</text>
+            <text x="248" y="36">next header</text>
+            <text x="398" y="36">next header</text>
+          </g>
+        </svg>
+      </figure>
+      <ul>
+        <li>The header checksum is dropped &mdash; the data-link layer and the transport layer both check for errors already.</li>
+        <li>Routers do not fragment: when the packet is longer than the MTU, a "packet too big" warning is sent back and the data is thrown away.</li>
+        <li>Extension headers carry quality of service, mobility and security.</li>
+        <li>The address is 128 bits: 64 bits of network address &mdash; TLA + NLA, that is ISP + SLA &mdash; and 64 bits of interface address, so that addresses can be handed out by the machine itself with no state kept, the MAC going over into the IP.</li>
+      </ul>
   </div>
   <hr />
 
     
   <div class="page" id="net-page-8">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 8</div>
-  <h3>Mobile IP Basic Principles</h3>
-  
-  <p><strong>Mobile IPv4:</strong></p>
-  <ol>
-    <li><strong>Agent Discovery:</strong> A mobile node determines whether it is connected to its home network or a foreign network by listening for agent advertisements.</li>
-    <li><strong>Registration:</strong> If on a foreign network, the mobile node obtains a care-of address (COA) from a foreign agent or via DHCP, and registers this COA with its home agent.</li>
-    <li><strong>Tunneling:</strong> Packets sent to the mobile node's home address are intercepted by the home agent, encapsulated (tunneled), and forwarded to the COA, where they are decapsulated and delivered to the mobile node.</li>
-  </ol>
+      <p><strong>2. How mobile IP works.</strong></p>
+      <p>&#9312; <strong>IPv4.</strong></p>
+      <ol>
+        <li>The mobile node looks to see whether it is joined to its home link or to a foreign one. On a foreign link it gets a care-of address from the foreign agent, and registers that care-of address with the home agent through the foreign agent.</li>
+        <li>Data sent to the home address is carried by the home agent to the care-of address by tunnelling &mdash; a new packet header wrapped round the old data &mdash; the care-of address being either the foreign agent or the mobile node itself.</li>
+        <li>Data the mobile node sends is forwarded straight, with no tunnel: the source address is the home address and the destination address the peer's IP.</li>
+      </ol>
+      <p><em>Mind:</em> when the mobile node sends a packet to a destination in the same network as its home address, the packet may be filtered out and thrown away by the gateway of the foreign agent's network, since the source IP and the destination IP are in one and the same network segment and no router is wanted to forward it.</p>
+      <p>&#9313; <strong>IPv6.</strong></p>
+      <ol>
+        <li>On a foreign link the care-of address is made up by the node itself, with no agent to hand it out.</li>
+        <li>A binding-update request is carried to the mobile node; in the message it sends back, the mobile node includes its present care-of address, using an extension header, and the peer then binds the home address to the care-of address from that answer.</li>
+        <li>They talk straight to one another, with no agent: the source address is the care-of address, for the mobile node, and the routing extension header carries the home address.</li>
+      </ol>
 
-  <p><strong>Mobile IPv6:</strong></p>
-  <ul>
-    <li>Allows the mobile node to configure its own care-of address (COA) directly via stateless address autoconfiguration.</li>
-    <li>Supports <strong>route optimization</strong>: The mobile node can register its COA directly with the correspondent node (CN), enabling packets to be sent directly to the COA without going through the home agent.</li>
-  </ul>
-
-  <h3>MPLS: Multi-Protocol Label Switching</h3>
-  <ul>
-    <li><strong>MPLS Header:</strong> Inserted between the Layer 2 (Data Link) and Layer 3 (Network) headers. It is often referred to as a "Layer 2.5" protocol.</li>
-    <li><strong>Label Distribution:</strong> Routers use Label Distribution Protocol (LDP) to distribute labels corresponding to IP routing prefixes.</li>
-    <li><strong>Forwarding:</strong> Packets are forwarded based on simple label lookups/swaps rather than complex IP routing table lookups, which speeds up packet forwarding.</li>
-  </ul>
-
-  <h3>MPLS vs. ATM</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Feature</th>
-        <th>MPLS</th>
-        <th>ATM</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>Forwarding Mechanism</strong></td>
-        <td>Label switching (short, fixed-length labels)</td>
-        <td>VPI/VCI lookup</td>
-      </tr>
-      <tr>
-        <td><strong>Routing</strong></td>
-        <td>IP-based routing protocols (OSPF, BGP)</td>
-        <td>PNNI or static configuration</td>
-      </tr>
-      <tr>
-        <td><strong>Path Establishment</strong></td>
-        <td>LDP or RSVP-TE based on IP routing table</td>
-        <td>Signaling protocols (SVC/PVC virtual circuits)</td>
-      </tr>
-      <tr>
-        <td><strong>Integration</strong></td>
-        <td>Seamless integration with existing IP networks</td>
-        <td>Requires complex IP-over-ATM encapsulation</td>
-      </tr>
-    </tbody>
-  </table>
+      <p><strong>3. MPLS: multi-protocol label switching.</strong></p>
+      <ul>
+        <li>The MPLS header sits between the IP header and the header of the layer below.</li>
+        <li>Every entry of the routing table is given a label, and the labels are made known to the neighbouring routers by a label-distribution protocol &mdash; which raises the forwarding rate.</li>
+        <li>Forwarding goes by looking up a table and indexing into it; the routing method itself is unchanged, the labels and the way they are handed out resting on the routing table, and having nothing to do with setting up a connection.</li>
+        <li>A labelled packet is forwarded by its label within the network; at the edge the router still matches by the longest prefix.</li>
+      </ul>
+      <table>
+        <tr><th></th><th>MPLS</th><th>ATM</th></tr>
+        <tr><td>forwarding</td><td>by label</td><td>by label</td></tr>
+        <tr><td>routing</td><td>the ordinary routing algorithms</td><td>a virtual circuit is set up</td></tr>
+        <tr><td>how labels come to be</td><td>a label-distribution protocol, resting on the routing table</td><td>handed out when the virtual circuit is set up</td></tr>
+        <tr><td>at the edge</td><td>by prefix</td><td>by label</td></tr>
+      </table>
+      <p><em>What is good about it:</em></p>
+      <ul>
+        <li>once the longest-prefix match has been worked out, the routers in the middle need not do it again &mdash; they go by the label;</li>
+        <li>the complication is pushed out to the edge of the network;</li>
+        <li>equipment that does not do the work of IP routing can still carry IP;</li>
+        <li>the ways of gathering traffic together are more supple.</li>
+      </ul>
   </div>
   <hr />
 
