@@ -4445,69 +4445,121 @@
     
   <div class="page" id="arch-page-1">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 1</div>
-  <p><strong>Computer System Overview</strong></p>
-  <p>1. <strong>Computer Components</strong></p>
-  <p>- <strong>Memory</strong>
-     - <strong>Address</strong>: Unit of memory is byte. Unit of memory address is binary.
-     - <strong>Byte</strong>: 8 bits. Size of byte varies between different computers.
-     - <strong>Word</strong>: Number of bits that CPU can process at once. Determined by the number of bits in the general-purpose register and the data bus width.
-     - <strong>Word Size</strong>: Size of data stored in memory. For example, in a 32-bit system, a word is 4 bytes.
-     - <strong>Little Endian</strong>: Low-order byte stored in low memory address. (Data stored in reverse order).
-     - <strong>X86</strong>: Little Endian. ARM: Big Endian. MIPS: Both.</p>
-  <p>- <strong>Arithmetic Logic Unit (ALU)</strong></p>
-  <p>- <strong>Data Bus</strong>: Data bus connects ALU and memory. The data bus is the path through which data is transferred between the CPU and memory.</p>
-  <p>- <strong>Controller</strong></p>
-  <p>- <strong>Basic Components</strong>: Operation controller OC, instruction decoder ID, instruction register IR, program counter PC, memory address register MAR, memory data register MD.</p>
-  <p>2. <strong>Computer System</strong></p>
-  <p>- <strong>Hardware</strong>: Physical components and devices required by the computer. Function: Execute instructions.
-   - <strong>Software</strong>: Programs and data that control the computer. Machine language: All binary machine instructions. Assembly language: A set of instructions in a specific format. Compiler: Assembly language → Machine language. Interpreter: Sequentially check each instruction in the high-level language and execute it. High-level language execution on a machine that runs binary machine instructions: Compilation and interpretation.</p>
-  <p>3. <strong>Computer Performance Evaluation</strong></p>
-  <p>- <strong>Response Time</strong>: Time from submission to completion. Individual.
-   - <strong>Throughput</strong>: Workload per unit time. Enterprise-level.
-   - <strong>CPU Execution Time</strong>: Time required to execute a specific program. CPU clock cycle.</p>
+      <p style="text-align:center;"><strong>How a computer works</strong></p>
+
+      <h3>I. An overview of the computer system</h3>
+      <p><strong>1. What a computer is made of.</strong></p>
+
+      <p><strong>&#9312; The store.</strong></p>
+      <table>
+        <tr><td><em>address</em></td><td>the unit is the byte, or the word; it is the binary code of the serial number of a storage cell</td></tr>
+        <tr><td><em>byte</em></td><td>8 binary places; a computer addresses by the byte</td></tr>
+        <tr><td><em>word</em></td><td>different machines have different word lengths</td></tr>
+        <tr><td><em>word length</em></td><td>the number of binary places the CPU can deal with at one stroke; it turns on the number of places in the general-purpose registers and on the width of the data bus</td></tr>
+        <tr><td><em>an aligned word</em></td><td>a word kept at an even-numbered address cell</td></tr>
+        <tr><td><em>an aligned double word</em></td><td>a double word kept at an address cell divisible by 4</td></tr>
+      </table>
+      <p>&mdash; and each of these takes a single bus cycle.</p>
+      <p><em>Storage order:</em> the low-order byte at the low address, or at the high address; a character string is always kept in order.</p>
+      <p>x86 is little-endian; the IBM machines are big-endian; MIPS can be either.</p>
+
+      <p><strong>&#9313; The arithmetic unit, the ALU.</strong></p>
+
+      <p><strong>&#9314; The data path.</strong></p>
+      <p>The CPU's data path is the ALU, the registers, and the internal bus that joins them.</p>
+
+      <p><strong>&#9315; The control unit.</strong></p>
+      <p>What it is made of: the operation controller OC, the instruction decoder ID, the instruction register IR, the program counter PC, the memory address register MAR and the memory data register MDR.</p>
+      <p>The heart of how a computer works is the fetch &ndash; decode &ndash; execute cycle.</p>
+
+      <p><strong>&#9316; The buses.</strong></p>
+      <p>A bus is a set of signal lines held in common that joins several functional parts together.</p>
+      <table>
+        <tr><td>the address bus, AB</td><td>how far it can address</td></tr>
+        <tr><td>the data bus, DB</td><td>how wide a piece of data can be carried at one stroke</td></tr>
+        <tr><td>the control bus, CB</td><td></td></tr>
+      </table>
+
+      <p><strong>2. The computer system.</strong></p>
+      <table>
+        <tr><td><em>hardware</em></td><td>the physical parts and equipment the machine needs; its work is to carry out instructions</td></tr>
+        <tr><td><em>software</em></td><td>the programs and data that control the machine's work</td></tr>
+      </table>
+      <ul>
+        <li><em>machine language</em> &mdash; machine instructions, all in binary;</li>
+        <li><em>assembly language</em> &mdash; the same instructions in the form of mnemonics;</li>
+        <li><em>the assembler</em> &mdash; assembly language &rarr; machine language;</li>
+        <li><em>the compiler</em> &mdash; a high-level language &rarr; machine language;</li>
+        <li><em>the interpreter</em> &mdash; it looks at each sentence of the high-level language in turn and carries out the equivalent run of machine instructions straight away.</li>
+      </ul>
+      <p>So a high-level language runs on a machine that runs binary machine instructions in either of two ways: by compiling, or by interpreting.</p>
+
+      <p><strong>3. Judging a machine's performance.</strong></p>
+      <table>
+        <tr><td><em>response time</em></td><td>the whole time from handing the job in to its being finished &mdash; what matters to a person</td></tr>
+        <tr><td><em>throughput</em></td><td>the amount of work done in unit time &mdash; what matters to a business</td></tr>
+        <tr><td><em>performance</em></td><td>the reciprocal of the time taken to run a standard program &mdash; waiting for I/O operations and the like counted in</td></tr>
+      </table>
+      <p>$$\text{CPU execution time} = (\text{number of instructions of the particular program}) \times \text{CPI} \times \text{clock period}$$</p>
   </div>
   <hr />
 
     
   <div class="page" id="arch-page-2">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 2</div>
-  <p><strong>Mathematical formulas and notes:</strong></p>
-  <p>CPU clock cycles per instruction (CPI) = (program instructions / clock cycles) = (number of instructions / clock cycles)</p>
-  <p>CPI = Σ CPIi * Pi</p>
-  <p><strong>Instruction Set Architecture (ISA) concepts:</strong></p>
-  <p>1. <strong>Overview:</strong>
-   - Instruction: A command that specifies the operation to be performed by the computer.
-   - Instruction set / instruction system (IS): All instructions.
-   - Instruction set architecture (ISA): 
-     - Register structure, memory structure and addressing modes,
-     - I/O system structure, data types and representation, instructions, interrupt mechanism, machine state definition and switching, protection mechanism.
-   - Backward compatibility: backward; Forward compatibility: forward.</p>
-  <p>2. <strong>ISA types:</strong>
-   - Stack model: Polish.
-     - Stack in memory: Push/pop: 2 ALU: 3
-     - Stack in register: Push/pop: 1 ALU: 0.
-   - Accumulator model: Load/store: 1 ALU: 1
-   - Register-to-register model: MOV/ALU: 1 ALU: 0.
-   - Register-to-memory model: Load/store: 1 ALU: 0.
-     - (Register-to-memory): RISC.</p>
-  <p>3. <strong>Basic instruction set:</strong>
-   - Data transfer class:
-     - Register-to-register: MOV/ALU: 1 ALU: 0.
-   - ALU
-   - Control class: 
-     - Procedure call and return, interrupt, loop, branch, jump.
-   - I/O</p>
-  <p>4. <strong>Computer memory representation:</strong>
-   - Machine code: Used within the machine, including signed and unsigned values.
-   - Original code: -(2^(n-1) - 1) ~ 2^(n-1) - 1
-   - Two's complement: -(2^(n-1) - 1) ~ 2^(n-1) - 1
-   - Sign-magnitude: -2^(n-1) ~ 2^(n-1) - 1
-   - Modulus: base n digits.
-   - Overflow: Addition and subtraction: no overflow rule x.
-   - Underflow: Same addition and subtraction: overflow rule x.
-   - Floating-point representation: normalized exponent, biased exponent (+ 2^(k-1) - 1).
-   - Range of numbers: ± [1 + (1 - 2^(-m))] * 2^(k-1) - (2^(k-1) - 1) - 1
-   - Precision of numbers: 2^(k-1) - 1</p>
+      <p>$$\text{number of CPU clock cycles} = (\text{number of instructions of the program}) \times \text{CPI}$$</p>
+      <p>$$\mathrm{CPI} = \sum_i \mathrm{CPI}_i \cdot P_i$$</p>
+      <table>
+        <tr><td>better compiling</td><td>the number of instructions &darr;</td></tr>
+        <tr><td>faster circuits</td><td>the clock period &darr;</td></tr>
+        <tr><td>pipelining, superscalar issue</td><td>CPI &darr;</td></tr>
+        <tr><td>CISC</td><td>instruction count &darr;, CPI &uarr;, clock period &uarr;</td></tr>
+        <tr><td>RISC</td><td>instruction count &uarr;, CPI &darr;, clock period &darr;</td></tr>
+      </table>
+      <p>$$\text{SPEC performance index} = \frac{\text{time the reference machine takes}}{\text{time the machine under test takes}}, \qquad \mathrm{MIPS} = \frac{\text{number of instructions}}{\text{running time} \times 10^6}$$</p>
+      <p>MIPS cannot be used to compare machines with different instruction sets, because the number of instructions for one and the same program is not the same on both.</p>
+
+      <p><strong>4. How information is written inside the computer.</strong></p>
+      <p><em>The machine number</em> is what is used inside the machine; the sign bit too is turned into a numeral.</p>
+      <table>
+        <tr><td>sign-magnitude</td><td>$-(2^{n-1}-1) \sim 2^{n-1}-1$</td></tr>
+        <tr><td>ones' complement</td><td>$-(2^{n-1}-1) \sim 2^{n-1}-1$</td></tr>
+        <tr><td>two's complement</td><td>$-2^{n-1} \sim 2^{n-1}-1$</td></tr>
+      </table>
+      <p><em>The modulus</em> is the base raised to the number of places.</p>
+      <table>
+        <tr><td><em>carry</em></td><td>a carry on adding, a borrow on subtracting</td><td>in unsigned arithmetic it marks a result out of range</td></tr>
+        <tr><td><em>overflow</em></td><td>adding two of like sign gives the opposite sign</td><td>in signed arithmetic it marks a result out of range</td></tr>
+      </table>
+      <p><em>Floating-point numbers.</em> They are normalised, and the exponent is biased by $+2^{k-1}-1$.</p>
+      <p>$$\text{range} = \pm\bigl[1 + (1 - 2^{-m})\bigr] \times 2^{(2^{k}-1)-(2^{k-1}-1)}, \qquad \text{precision} = 2^{\,1-(2^{k-1}-1)}$$</p>
+      <p>where $k$ is the number of places of the exponent and $m$ the number of places of the mantissa.</p>
+      <p>Packed BCD puts a decimal digit in 4 binary places; unpacked BCD puts 4 dummy zero bits in front of each 4-bit digit. ASCII takes 7 places, Unicode 16.</p>
+
+      <h3>II. The instruction set</h3>
+      <p><strong>1. In outline.</strong></p>
+      <p><em>An instruction</em> is a command laying down a particular operation for the computer to carry out. <em>The instruction set</em>, or instruction system IS, is all of them together.</p>
+      <p><em>The instruction set architecture, ISA</em>, covers: how the registers are organised; how the store is organised and how it is addressed; the structure of the I/O system; the data types and how they are written; the instruction set itself; the interrupt mechanism; how the machine's working states are defined and switched; and the protection mechanism &mdash; all of it visible to whoever designs the compiler or the interpreter.</p>
+      <p>Downward compatible means with the lower machines; forward compatible means with the earlier ones.</p>
+
+      <p><strong>2. Kinds of ISA.</strong></p>
+      <table>
+        <tr><th>kind</th><th></th><th>memory references</th></tr>
+        <tr><td rowspan="2">&#9312; stack machine &mdash; reverse Polish</td><td>the stack in memory</td><td><code>push</code>/<code>pop</code>: 2, &nbsp; ALU: 3</td></tr>
+        <tr><td>the stack in registers</td><td><code>push</code>/<code>pop</code>: 1, &nbsp; ALU: 0</td></tr>
+        <tr><td>&#9313; accumulator machine</td><td></td><td><code>load</code>/<code>store</code>: 1, &nbsp; ALU: 1</td></tr>
+        <tr><td>&#9314; register&ndash;memory machine</td><td></td><td><code>MOV</code>/ALU: 1 or 0</td></tr>
+        <tr><td>&#9315; register&ndash;register machine &mdash; the load&ndash;store machine: RISC</td><td></td><td><code>load</code>/<code>store</code>: 1, &nbsp; ALU: 0</td></tr>
+      </table>
+
+      <p><strong>3. The basic instruction set.</strong></p>
+      <ul>
+        <li>&#9312; data movement;</li>
+        <li>&#9313; ALU operations;</li>
+        <li>&#9314; program control: calling a routine and returning from it, interrupts, loops, jumps and branches;</li>
+        <li>&#9315; I/O;</li>
+        <li>&#9316; privileged instructions.</li>
+      </ul>
   </div>
   <hr />
 
