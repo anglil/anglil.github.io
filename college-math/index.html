@@ -1472,48 +1472,37 @@ $$ K = k_1k_2 = \frac{LN - M^2}{EG - F^2} = \frac{\det B}{\det A}, \qquad H = \f
   <div class="page-card" id="p1-pg52">
     <div class="page-number">Page 52</div>
     <div class="page-content">
-      <h3>Multivariable Calculus and Its Differential Calculus</h3>
+<h3>Multivariable Calculus and its Differential Calculus</h3>
+<p><strong>$n$-dimensional Euclidean space</strong></p>
+$$ \mathbb{R}^n = \big\{(x_1, x_2, \ldots, x_n) \mid x_i \in \mathbb{R},\ i = 1, 2, \ldots, n\big\} $$
+<p>which is a linear space over $\mathbb{R}$ under componentwise addition and scalar multiplication.</p>
+<p><strong>Euclidean distance.</strong> For $X = (x_1, \ldots, x_n)$ and $Y = (y_1, \ldots, y_n)$ in $\mathbb{R}^n$,</p>
+$$ \|X - Y\|_n = \sqrt{\sum_{i=1}^{n}(x_i - y_i)^2} $$
 <ul>
-<li><strong>n-Dimensional Euclidean Space</strong></li>
+<li><strong>Non-negativity:</strong> $\|X - Y\| \ge 0$, with equality only when $X = Y$;</li>
+<li><strong>Symmetry:</strong> $\|X - Y\| = \|Y - X\|$;</li>
+<li><strong>Triangle inequality:</strong> $\|X - Y\| \le \|X - Z\| + \|Z - Y\|$ for every $Z \in \mathbb{R}^n$.</li>
 </ul>
-<p>$$\mathbb{R}^n = \{ (x_1, x_2, \ldots, x_n) \mid x_i \in \mathbb{R}, i = 1, 2, \ldots, n \}$$</p>
-<p>The set $\mathbb{R}^n$ forms a linear space over the real numbers under addition and scalar multiplication.</p>
-<p><strong>Euclidean Distance:</strong></p>
-<p>$$\|X - Y\|_n = \sqrt{\sum_{i=1}^n (x_i - y_i)^2}$$</p>
-<p>Where:</p>
-<p>$$X = (x_1, x_2, \ldots, x_n) \in \mathbb{R}^n$$</p>
-<p>$$Y = (y_1, y_2, \ldots, y_n) \in \mathbb{R}^n$$</p>
-<p><strong>Properties of Euclidean Distance:</strong></p>
+<p><strong>Neighbourhoods.</strong></p>
+$$ B(X_0, \delta) = \big\{X \in \mathbb{R}^n \mid \|X - X_0\| &lt; \delta\big\}, \qquad \mathring{B}(X_0, \delta) = \big\{X \in \mathbb{R}^n \mid 0 &lt; \|X - X_0\| &lt; \delta\big\} $$
+<p>the second being the punctured neighbourhood, which is what limits are taken over.</p>
+<p><strong>Interior point.</strong> $X_0$ is an interior point of $S \subseteq \mathbb{R}^n$ when some neighbourhood of it lies wholly inside $S$:</p>
+$$ \exists \delta > 0 \ \text{ such that }\ B(X_0, \delta) \subseteq S $$
+<p><strong>Boundary point.</strong> $X_0$ is a boundary point of $S$ when every neighbourhood of it meets both $S$ and its complement:</p>
+$$ \forall \delta > 0: \quad B(X_0, \delta) \cap S \neq \varnothing \quad\text{and}\quad B(X_0, \delta) \cap (\mathbb{R}^n \setminus S) \neq \varnothing $$
+<p>A boundary point need not belong to $S$.</p>
 <ul>
-<li><strong>Non-negativity:</strong> $\|X - Y\| \geq 0$, and it is zero only when $X = Y$.</li>
-<li><strong>Symmetry:</strong> $\|X - Y\| = \|Y - X\|$.</li>
-<li><strong>Triangle Inequality:</strong> For all $Z \in \mathbb{R}^n$, $\|X - Y\| \leq \|X - Z\| + \|Z - Y\|$.</li>
+<li><strong>Interior</strong> $S^{\circ}$: the set of all interior points of $S$. $S$ is <strong>open</strong> when $S = S^{\circ}$.</li>
+<li><strong>Boundary</strong> $\partial S$: the set of all boundary points of $S$.</li>
+<li><strong>Closure</strong> $\overline{S} = S \cup \partial S$. $S$ is <strong>closed</strong> when $S = \overline{S}$, equivalently when $\mathbb{R}^n \setminus S$ is open.</li>
 </ul>
-<p><strong>δ-Neighborhood of a Point:</strong></p>
-<p>$$B(X_0, \delta) = \{ X \in \mathbb{R}^n \mid \|X - X_0\| &lt; \delta \}$$</p>
-<p><strong>δ-Neighborhood of a Point Without the Point Itself:</strong></p>
-<p>$$B(X_0, \delta) = \{ X \in \mathbb{R}^n \mid 0 &lt; \|X - X_0\| &lt; \delta \}$$</p>
-<p><strong>Interior Point:</strong></p>
-<p>$S \subset \mathbb{R}^n$, $X_0 \in \mathbb{R}^n$, $\exists X_0 \in B(X_0, \delta) \subset S$, $X_0$ is an interior point of $S$.</p>
-<p><strong>Boundary Point:</strong></p>
-<p>$S \subset \mathbb{R}^n$, $X_0 \in \mathbb{R}^n$, $\forall \delta > 0$, $B(X_0, \delta) \cap S \neq \emptyset$, $B(X_0, \delta) \nsubseteq S$, $X_0$ is a boundary point of $S$.</p>
-<p><strong>Closure of a Set:</strong></p>
-<p>$\overline{S} = \mathbb{R}^n \setminus \text{Interior}(S)$ (the interior of $S$ consists of all points that are not boundary points).</p>
-<p><strong>Interior of a Set:</strong></p>
-<p>The interior of $S$ is the set of all interior points of $S$.</p>
-<p><strong>Boundary of a Set:</strong></p>
-<p>The boundary of $S$ is the set of all boundary points of $S$.</p>
-<p><strong>Closure of a Set:</strong></p>
-<p>$\overline{S} = S \cup \partial S$ (the closure of $S$ is the union of $S$ and its boundary).</p>
-<ul>
-<li><strong>Sequence of Points in $\mathbb{R}^n$</strong></li>
-</ul>
-<p>$D \subset \mathbb{R}^2$ ($\mathbb{R}^3$) is connected: $\forall \xi, \eta \in D$, $\exists$ line connecting $\xi$ and $\eta$, $line \subset D$.</p>
-<p><strong>Open Set:</strong></p>
-<p>$D \subset \mathbb{R}^2$ ($\mathbb{R}^3$) is non-empty and connected.</p>
-<p><strong>Sequence of Points in $\mathbb{R}^n$:</strong></p>
-<p>Let $X_k = (x_1^{(k)}, x_2^{(k)}, \ldots, x_n^{(k)}) \in \mathbb{R}^n$, $k = 1, 2, \ldots$ be a sequence of points in $\mathbb{R}^n$.</p>
-<p>Then $\{X_k\}$: $x_1, x_2, \ldots, x_k, \ldots$ is a sequence of points in $\mathbb{R}^n$.</p>
+<p><strong>Connectedness and regions.</strong> $D \subseteq \mathbb{R}^n$ is <strong>connected</strong> when any two of its points can be joined by a polygonal path lying in $D$:</p>
+$$ \forall \xi, \eta \in D \ \ \exists \text{ a broken line from } \xi \text{ to } \eta \text{ contained in } D $$
+<p>A non-empty open connected set is a <strong>region</strong> (open domain); adjoining its boundary gives a <strong>closed region</strong>.</p>
+<p><strong>Sequences in $\mathbb{R}^n$.</strong> A sequence of points is</p>
+$$ X_k = \big(x_1^{(k)},\, x_2^{(k)},\, \ldots,\, x_n^{(k)}\big) \in \mathbb{R}^n, \qquad k = 1, 2, \ldots $$
+<p>written $\{X_k\}$, and its convergence is treated on the next page.</p>
+    
     </div>
   </div>
 
@@ -1521,29 +1510,30 @@ $$ K = k_1k_2 = \frac{LN - M^2}{EG - F^2} = \frac{\det B}{\det A}, \qquad H = \f
   <div class="page-card" id="p1-pg53">
     <div class="page-number">Page 53</div>
     <div class="page-content">
-      <p>A = (a1, a2, ..., an) ∈ R^n, lim Xk = A :</p>
-<p>∀ε > 0, ∃N0 ∈ N*, ∀k > N0, ||Xk - A|| &lt; ε</p>
-<p>⇔ lim Xk = ai, i = 1, 2, ..., n.</p>
-<p>R^n 中的 Cauchy 序列:</p>
-<p>∀ε > 0 ∃N0 ∈ N*, ∀m, k > N0, ||Xm - Xk|| &lt; ε. ⇔ R^n 是完备的.</p>
+<p>For $A = (a_1, a_2, \ldots, a_n) \in \mathbb{R}^n$, the statement $\lim\limits_{k\to\infty} X_k = A$ means</p>
+$$ \forall \varepsilon > 0 \ \ \exists N_0 \in \mathbb{N}^{*} \ \ \forall k > N_0: \quad \|X_k - A\| &lt; \varepsilon $$
+<p>and this holds if and only if it holds componentwise,</p>
+$$ \lim_{k\to\infty} X_k = A \iff \lim_{k\to\infty} x_i^{(k)} = a_i, \qquad i = 1, 2, \ldots, n $$
+<p>since $|x_i^{(k)} - a_i| \le \|X_k - A\| \le \sum_{j}|x_j^{(k)} - a_j|$.</p>
+<p><strong>Cauchy sequences in $\mathbb{R}^n$.</strong> $\{X_k\}$ is a Cauchy sequence when</p>
+$$ \forall \varepsilon > 0 \ \ \exists N_0 \in \mathbb{N}^{*} \ \ \forall m, k > N_0: \quad \|X_m - X_k\| &lt; \varepsilon $$
+<p>and $\{X_k\}$ converges if and only if it is a Cauchy sequence &mdash; that is, <strong>$\mathbb{R}^n$ is complete</strong>, which follows componentwise from the completeness of $\mathbb{R}$.</p>
+
+<p><strong>Functions</strong></p>
+<p><strong>Function of $n$ variables.</strong> $f : \Omega \subseteq \mathbb{R}^n \to \mathbb{R}$, $X \mapsto u$.</p>
 <ul>
-<li>函数</li>
+<li><em>Explicit form:</em> $u = f(X)$, $X = (x_1, x_2, \ldots, x_n)$.</li>
+<li><em>Implicit form:</em> $F(x_1, x_2, \ldots, x_n, u) = 0$.</li>
 </ul>
-<p>n元函数: f: Ω ⊂ R^n → R^l</p>
-<p>X → u</p>
-<p>显式表示: u = f(X), X = (x1, x2, ..., xn).</p>
-<p>隐式表示: F(x1, x2, ..., xn, u) = 0.</p>
-<p>向量值函数: f: Ω ⊂ R^n → R^m</p>
-<p>X → Y</p>
-<p>f(Ω) = {Y ∈ R^m | ∃X ∈ Ω, Y = f(X)}</p>
-<p>其中每个分量 yj (j = 1, 2, ..., m) 都是 X = (x1, x2, ..., xn) 的 n元函数</p>
-<p>yj = fj(x1, x2, ..., xn), (x1, x2, ..., xn) ∈ Ω</p>
-<p>复变函数: f: Ω ⊂ C → C</p>
-<p>(x, y) ∈ Ω → (u, v).</p>
-<p>{</p>
-<p>实部函数 u = u(x, y)</p>
-<p>虚部函数 v = v(x, y).</p>
-<p>}</p>
+<p><strong>Vector-valued function.</strong> $f : \Omega \subseteq \mathbb{R}^n \to \mathbb{R}^m$, $X \mapsto Y$, with image</p>
+$$ f(\Omega) = \big\{Y \in \mathbb{R}^m \mid \exists X \in \Omega,\ Y = f(X)\big\} $$
+<p>Each component $y_j$ ($j = 1, 2, \ldots, m$) is itself a function of the $n$ variables $X = (x_1, \ldots, x_n)$:</p>
+$$ y_j = f_j(x_1, x_2, \ldots, x_n), \qquad (x_1, \ldots, x_n) \in \Omega $$
+<p>so a vector-valued function is nothing but an ordered list of $m$ scalar functions, and almost every question about it reduces to the components.</p>
+<p><strong>Function of a complex variable.</strong> $f : \Omega \subseteq \mathbb{C} \to \mathbb{C}$, $(x, y) \in \Omega \mapsto (u, v)$, that is</p>
+$$ \begin{cases} u = u(x, y) & \text{the real part} \\ v = v(x, y) & \text{the imaginary part} \end{cases} $$
+<p>a special case of $f : \mathbb{R}^2 \to \mathbb{R}^2$, but one with extra structure &mdash; the subject of Chapter 5.</p>
+    
     </div>
   </div>
 
@@ -1551,30 +1541,22 @@ $$ K = k_1k_2 = \frac{LN - M^2}{EG - F^2} = \frac{\det B}{\det A}, \qquad H = \f
   <div class="page-card" id="p1-pg54">
     <div class="page-number">Page 54</div>
     <div class="page-content">
-      <ul>
-<li>Limits and Continuity</li>
-</ul>
-<p><strong>Definition of Limit:</strong></p>
-<p>f: Ω ⊂ R^n → R^m, x_0 ∈ R^n. For x in the neighborhood B(x_0, δ) of x_0, there exists A ∈ R^m. For all ε > 0, there exists δ > 0, such that for all x ∈ Ω, 0 &lt; ||x - x_0||_n &lt; δ:</p>
-<p>||f(x) - A||_m &lt; ε</p>
-<p>lim (x→x_0) f(x) = A.</p>
-<p>When m = 1, it reduces to the limit of a single function:</p>
-<p>∀ε > 0, ∃δ > 0, ∀x ∈ Ω ⊂ R^n, 0 &lt; ||x - x_0||_n &lt; δ: |f(x) - A| &lt; ε.</p>
-<p>lim (x→x_0) f(x) = A ⇔ lim (x→x_0) f_j(x) = a_j, j = 1, 2, ..., m. A = (a_1, a_2, ..., a_m).</p>
-<p>For vector-valued functions (including n-ary functions), Cauchy convergence criterion and the equivalence between function limits and sequence limits.</p>
-<p><strong>Definition of Continuity:</strong></p>
-<p>∀ε > 0, ∃δ > 0, ∀x: ||x - x_0||_n &lt; δ, such that ||f(x) - f(x_0)||_m &lt; ε.</p>
-<p>When m = 1, it reduces to the continuity of a single function.</p>
-<p>⇌ m component functions are continuous.</p>
-<p>If x_0 is a boundary point of the domain Ω of the vector-valued function f(x), continuity is defined as:</p>
-<p>∀ε > 0, ∃δ > 0, ∀x ∈ B(x_0, δ) ∩ Ω, such that ||f(x) - f(x_0)|| &lt; ε.</p>
-<p><strong>Extreme Value Theorem:</strong></p>
-<p>Ω ⊂ R^n is a bounded closed set, n-ary function f ∈ C(Ω), then</p>
-<p>∃ξ, η ∈ Ω, ∀x ∈ Ω, m = f(ξ) ≤ f(x) ≤ f(η) = M.</p>
-<p>f(x_1) = λ, f(x_2) = μ, ∃x ∈ Ω, f(x) = σ ∈ (λ, μ).</p>
-<p><strong>kth Order Infinitesimal:</strong></p>
-<p>∃β > 0, δ > 0, such that ∀x ∈ B_0(x_0, δ): |f(x)| ≤ βρ^k.</p>
-<p>Where ρ^k = ||x - x_0||^k = (∑(x_i - x_0^i)^2)^(k/2).</p>
+<p><strong>Limits and continuity</strong></p>
+<p><strong>Limit.</strong> Let $f : \Omega \subseteq \mathbb{R}^n \to \mathbb{R}^m$ and let $X_0$ be a limit point of $\Omega$. Then $A \in \mathbb{R}^m$ is the limit of $f$ at $X_0$ when</p>
+$$ \forall \varepsilon > 0 \ \ \exists \delta > 0 \ \ \forall X \in \Omega \ \text{ with } \ 0 &lt; \|X - X_0\|_n &lt; \delta: \quad \|f(X) - A\|_m &lt; \varepsilon $$
+<p>written $\lim\limits_{X \to X_0} f(X) = A$. For $m = 1$ this is the ordinary limit of a scalar function, $|f(X) - A| &lt; \varepsilon$. As with sequences, the limit may be taken componentwise:</p>
+$$ \lim_{X \to X_0} f(X) = A \iff \lim_{X \to X_0} f_j(X) = a_j, \quad j = 1, \ldots, m, \qquad A = (a_1, \ldots, a_m) $$
+<p>and the Cauchy criterion and the equivalence with sequential limits carry over unchanged. The one genuinely new feature is that $X$ may approach $X_0$ along infinitely many paths: to show that a limit does <em>not</em> exist it is enough to exhibit two paths giving different values, as for $f(x,y) = \dfrac{xy}{x^2+y^2}$ at the origin.</p>
+<p><strong>Continuity.</strong> $f$ is continuous at $X_0 \in \Omega$ when</p>
+$$ \forall \varepsilon > 0 \ \ \exists \delta > 0 \ \ \forall X \in \Omega \ \text{ with } \ \|X - X_0\|_n &lt; \delta: \quad \|f(X) - f(X_0)\|_m &lt; \varepsilon $$
+<p>equivalently when all $m$ component functions are continuous at $X_0$. If $X_0$ is a boundary point of $\Omega$ the same definition is used, with $X$ restricted to $B(X_0, \delta) \cap \Omega$.</p>
+<p><strong>Extreme value theorem.</strong> If $\Omega \subseteq \mathbb{R}^n$ is closed and bounded and $f \in C(\Omega)$ is scalar, then $f$ attains a greatest and a least value:</p>
+$$ \exists\, \xi, \eta \in \Omega \ \ \forall X \in \Omega: \quad m = f(\xi) \le f(X) \le f(\eta) = M $$
+<p>and $f$ is uniformly continuous on $\Omega$.</p>
+<p><strong>Intermediate value theorem.</strong> If in addition $\Omega$ is connected, then $f$ takes every value between any two of its values: if $f(X_1) = \lambda$ and $f(X_2) = \mu$ then for every $\sigma$ between $\lambda$ and $\mu$ there is an $X \in \Omega$ with $f(X) = \sigma$. (Connectedness is essential &mdash; on two disjoint discs the conclusion fails.)</p>
+<p><strong>Infinitesimal of order $k$.</strong> $f$ is an infinitesimal of order $k$ at $X_0$ when</p>
+$$ \exists\, \beta > 0,\ \delta > 0 \ \ \forall X \in \mathring{B}(X_0, \delta): \quad |f(X)| \le \beta\,\rho^{\,k}, \qquad \rho = \|X - X_0\| = \left(\sum_{i=1}^{n}\big(x_i - x_i^{(0)}\big)^2\right)^{1/2} $$
+    
     </div>
   </div>
 
@@ -1582,26 +1564,26 @@ $$ K = k_1k_2 = \frac{LN - M^2}{EG - F^2} = \frac{\det B}{\det A}, \qquad H = \f
   <div class="page-card" id="p1-pg55">
     <div class="page-number">Page 55</div>
     <div class="page-content">
-      <ul>
-<li>Multivariable Functions Differentiability and Partial Derivatives</li>
-</ul>
-<p>A function u=f(X) is defined in B(X₀, r), where</p>
-<p>X = (x₁, x₂, ..., xₙ)</p>
-<p>X₀ = (x₁^(0), x₂^(0), ..., xₙ^(0))</p>
-<p>For all X ∈ B(X₀, r), Δu = f(X) - f(X₀) = a₁(x₁ - x₁^(0)) + ... + aₙ(xₙ - xₙ^(0)) + o(ρ)</p>
-<p>Then u=f(X) is differentiable at X₀.</p>
-<p>du = a₁(x₁ - x₁^(0)) + a₂(x₂ - x₂^(0)) + ... + aₙ(xₙ - xₙ^(0))</p>
-<p>= a₁dx₁ + a₂dx₂ + ... + aₙdxₙ, called u's total differential at X₀.</p>
-<p>Clearly, when ΔX = X - X₀ → 0, f(X) → f(X₀), so differentiable functions must be continuous.</p>
-<p>Partial derivatives:</p>
-<p>∂u/∂x₁(X₀, x₂^(0), ..., xₙ^(0)) = lim Δx₁→0 Δx₁u/Δx₁, where u is differentiable at X₀.</p>
-<p>∂u/∂x₂(X₀), ..., ∂u/∂xₙ(X₀) all exist, and a₁ = ∂u/∂x₁(X₀).</p>
-<p>du = ∂u/∂x₁dx₁ + ∂u/∂x₂dx₂ + ... + ∂u/∂xₙdxₙ. Conversely, not true.</p>
-<p>Δ according to definition to judge differentiability:</p>
-<p>(Δu = f(X) - f(X₀)) = u - ∑ (∂f/∂xᵢ(X₀)dxᵢ) + p higher-order infinitesimal. Thus lim Δu - ∑ (∂f/∂xᵢdxᵢ) / p ≠ 0.</p>
-<p>Δ according to partial derivatives' continuity to judge differentiability:</p>
-<p>If all partial derivatives ∂u/∂xᵢ(X) at X₀ are continuous, then f(X) is differentiable at X₀.</p>
-<p>Conversely, not true.</p>
+<p><strong>Differentiability and partial derivatives</strong></p>
+<p>Let $u = f(X)$ be defined on $B(X_0, r)$, with $X = (x_1, \ldots, x_n)$ and $X_0 = \big(x_1^{(0)}, \ldots, x_n^{(0)}\big)$. $f$ is <strong>differentiable</strong> at $X_0$ when there are constants $a_1, \ldots, a_n$ with</p>
+$$ \Delta u = f(X) - f(X_0) = a_1\big(x_1 - x_1^{(0)}\big) + \cdots + a_n\big(x_n - x_n^{(0)}\big) + o(\rho), \qquad \rho = \|X - X_0\| \to 0 $$
+<p>The linear part is the <strong>total differential</strong></p>
+$$ du = a_1\,dx_1 + a_2\,dx_2 + \cdots + a_n\,dx_n $$
+<p>Letting $\Delta X \to \vec{0}$ gives $f(X) \to f(X_0)$, so <strong>differentiable $\Rightarrow$ continuous</strong>.</p>
+<p><strong>Partial derivatives.</strong></p>
+$$ \frac{\partial u}{\partial x_i}(X_0) = \lim_{\Delta x_i \to 0}\frac{f\big(x_1^{(0)}, \ldots, x_i^{(0)} + \Delta x_i, \ldots, x_n^{(0)}\big) - f(X_0)}{\Delta x_i} $$
+<p>If $f$ is differentiable at $X_0$, taking $X - X_0$ along the $i$-th axis in the definition shows that every partial derivative exists and that $a_i = \dfrac{\partial u}{\partial x_i}(X_0)$, so</p>
+$$ du = \frac{\partial u}{\partial x_1}dx_1 + \frac{\partial u}{\partial x_2}dx_2 + \cdots + \frac{\partial u}{\partial x_n}dx_n $$
+<p><strong>The converse fails.</strong> The existence of all partial derivatives does <em>not</em> imply differentiability &mdash; the partials only probe $n$ directions. For</p>
+$$ f(x, y) = \begin{cases} \dfrac{xy}{\sqrt{x^2 + y^2}} & (x,y) \neq (0,0) \\[6pt] 0 & (x,y) = (0,0)\end{cases} $$
+<p>both partials vanish at the origin, yet $\Delta u/\rho$ does not tend to $0$ along $y = x$, so $f$ is not differentiable there.</p>
+<p><strong>Test 1 &mdash; from the definition.</strong> Compute</p>
+$$ \lim_{\rho \to 0}\frac{\Delta u - \displaystyle\sum_{i=1}^{n}\frac{\partial f}{\partial x_i}(X_0)\,\Delta x_i}{\rho} $$
+<p>$f$ is differentiable at $X_0$ exactly when this limit is $0$; if it is non-zero or fails to exist, $f$ is not differentiable.</p>
+<p><strong>Test 2 &mdash; sufficient condition.</strong> If all the partial derivatives $\dfrac{\partial u}{\partial x_i}(X)$ exist near $X_0$ and are continuous at $X_0$, then $f$ is differentiable at $X_0$. This converse also fails: $f$ can be differentiable with discontinuous partials, as for $f(x,y) = (x^2+y^2)\sin\dfrac{1}{x^2+y^2}$ at the origin. The implications are therefore</p>
+$$ C^1 \ \Longrightarrow\ \text{differentiable} \ \Longrightarrow\ \begin{cases} \text{continuous} \\ \text{all partials exist}\end{cases} $$
+<p>and none of the arrows reverses.</p>
+    
     </div>
   </div>
 
@@ -1609,21 +1591,21 @@ $$ K = k_1k_2 = \frac{LN - M^2}{EG - F^2} = \frac{\det B}{\det A}, \qquad H = \f
   <div class="page-card" id="p1-pg56">
     <div class="page-number">Page 56</div>
     <div class="page-content">
-      <p>The partial derivative reflects the change rate of a multivariable function along the coordinate axes. The directional derivative reflects the change rate of the function along any direction in space. Let T = (cosα, cosβ, cosγ).</p>
-<p>Given P(x, y, z) ∈ B(P₀, δ), the directional derivative at P₀ in the direction of T is defined as:</p>
-<p>$$\frac{\partial u}{\partial T}\bigg|_{P_0} = \lim_{P \to P_0} \frac{f(P) - f(P_0)}{\|P - P_0\|}$$</p>
-<p>Therefore, Δu = f(P) - f(P₀) = (∂u/∂x)Δx + (∂u/∂y)Δy + (∂u/∂z)Δz + o(δ)</p>
-<p>If Δx = ρcosα, Δy = ρcosβ, Δz = ρcosγ.</p>
-<p>Then, (∂u/∂T)P₀ = limₚ→ₚ₀ (∂u/∂x)P₀cosα + (∂u/∂y)P₀cosβ + (∂u/∂z)P₀cosγ.</p>
-<p>Generally, (∂u/∂T)P₀ = ∑ (∂u/∂xᵢ)P₀cosαᵢ.</p>
-<p>= (∂u/∂x₁, ∂u/∂x₂, ..., ∂u/∂xₙ) . (cosα₁, cosα₂, ..., cosαₙ)</p>
-<p>= grad u(P₀) . T̂₀ = ∇u(P₀) . T̂₀.</p>
-<p>Higher-order partial derivatives: Differentiation of partial derivatives.</p>
-<p>Let Ω ⊂ R^n be an open set. If the n-variable function u = f(x) has k-order partial derivatives that are continuous in Ω, then u is said to be k-times continuously differentiable in Ω: u ∈ C^k(Ω). At this time, u's mixed partial derivatives (2 ≤ r ≤ k) are independent of the order of differentiation.</p>
-<p>Higher-order differentials: Prove d^n z = (∂/∂x + ∂/∂y)^n z</p>
-<p>= (∑ from k=0 to n C_n^k (∂^k z / ∂x^(n-k) ∂y^k) dx^(n-k) dy^k)</p>
-<p>= ∑ from k=0 to n C_n^k (∂^k z / ∂x^(n-k) ∂y^k) dx^(n-k) dy^k.</p>
-<p>For general n-variable functions, the same can be derived using a similar but more cumbersome method.</p>
+<p>A partial derivative gives the rate of change along a coordinate axis; the <strong>directional derivative</strong> gives it along an arbitrary direction. Let $\vec{T} = (\cos\alpha, \cos\beta, \cos\gamma)$ be a unit vector and let $P$ run towards $P_0$ along it:</p>
+$$ \left.\frac{\partial u}{\partial \vec{T}}\right|_{P_0} = \lim_{\rho \to 0^{+}}\frac{f(P_0 + \rho\vec{T}) - f(P_0)}{\rho} $$
+<p>If $f$ is differentiable at $P_0$,</p>
+$$ \Delta u = \frac{\partial u}{\partial x}\Delta x + \frac{\partial u}{\partial y}\Delta y + \frac{\partial u}{\partial z}\Delta z + o(\rho) $$
+<p>and along $\vec{T}$ we have $\Delta x = \rho\cos\alpha$, $\Delta y = \rho\cos\beta$, $\Delta z = \rho\cos\gamma$, so dividing by $\rho$ and letting $\rho \to 0$,</p>
+$$ \left.\frac{\partial u}{\partial \vec{T}}\right|_{P_0} = \frac{\partial u}{\partial x}\bigg|_{P_0}\cos\alpha + \frac{\partial u}{\partial y}\bigg|_{P_0}\cos\beta + \frac{\partial u}{\partial z}\bigg|_{P_0}\cos\gamma $$
+<p>and in general, for $n$ variables,</p>
+$$ \frac{\partial u}{\partial \vec{T}}\bigg|_{P_0} = \sum_{i=1}^{n}\frac{\partial u}{\partial x_i}\bigg|_{P_0}\cos\alpha_i = \left(\frac{\partial u}{\partial x_1}, \ldots, \frac{\partial u}{\partial x_n}\right)\cdot(\cos\alpha_1, \ldots, \cos\alpha_n) = \operatorname{grad} u(P_0)\cdot\vec{T} = \nabla u(P_0)\cdot\vec{T} $$
+<p>Since $\|\vec{T}\| = 1$, the directional derivative equals $\|\nabla u\|\cos\theta$ with $\theta$ the angle between $\vec{T}$ and the gradient. Hence <strong>the gradient points in the direction of steepest increase</strong>, its length is that greatest rate, and the directional derivative vanishes along the level set, to which $\nabla u$ is therefore normal.</p>
+<div class="figure"><img src="images/gradient.png" class="page-img diagram-img" alt="Level curves of a function with the gradient normal to a level curve and the directional derivative as the projection of the gradient on a unit direction" /></div>
+<p><strong>Higher-order partial derivatives</strong> are the partial derivatives of partial derivatives. If $\Omega \subseteq \mathbb{R}^n$ is open and all partial derivatives of $u = f(X)$ up to order $k$ exist and are continuous on $\Omega$, then $u$ is $k$ times continuously differentiable there, $u \in C^k(\Omega)$. In that case the <strong>mixed partials of order $r$ ($2 \le r \le k$) do not depend on the order of differentiation</strong> (Clairaut); for instance $u_{xy} = u_{yx}$.</p>
+<p><strong>Higher-order differentials.</strong> For $z = f(x,y)$ with $x$, $y$ independent,</p>
+$$ d^n z = \left(\frac{\partial}{\partial x}dx + \frac{\partial}{\partial y}dy\right)^{n} z = \sum_{k=0}^{n}\binom{n}{k}\frac{\partial^{\,n} z}{\partial x^{\,n-k}\,\partial y^{\,k}}\,dx^{\,n-k}\,dy^{\,k} $$
+<p>the operator being expanded by the binomial theorem, which is legitimate precisely because the mixed partials commute. The same formula holds for $n$ variables with the multinomial theorem in place of the binomial one.</p>
+    
     </div>
   </div>
 
