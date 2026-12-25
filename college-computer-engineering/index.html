@@ -4878,80 +4878,138 @@
     
   <div class="page" id="arch-page-7">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 7</div>
-  <h3>3. Page-based Memory Management</h3>
-  
-  <p><strong>Page Table:</strong></p>
-  <ul>
-    <li>The physical memory is divided into fixed-size blocks called <strong>Page Frames</strong>.</li>
-    <li>The logical memory (virtual address space) of a process is divided into blocks of the same size called <strong>Pages</strong>.</li>
-    <li>Each process has its own <strong>Page Table</strong> mapping virtual pages to physical page frames.</li>
-    <li><strong>Logical Address Structure:</strong> <code>[Page Number (P) | Offset (d)]</code></li>
-    <li><strong>Physical Address Calculation:</strong> Look up the Page Number (P) in the page table to get the Frame Number (F). The physical address is <code>[Frame Number (F) | Offset (d)]</code>.</li>
-    <li><strong>Page Table Entry (PTE):</strong> Typically contains the Frame Number, a Valid/Invalid bit (presence in memory), a Dirty bit (modified or not), and protection bits.</li>
-  </ul>
+      <p><strong>3. Paged storage management.</strong></p>
+      <table>
+        <tr><td>a page</td><td>memory is divided into blocks of equal size; each process holds some number of them</td></tr>
+        <tr><td>the page table</td><td>the page-table base register gives its first address in memory; each entry is a page-frame number &mdash; a physical page number &mdash; mapping that page onto memory</td></tr>
+      </table>
+      <table>
+        <tr><td>the logical address</td><td>the logical page number, and the displacement within the page</td></tr>
+        <tr><td>the physical address</td><td>[page-table base + logical page number] + displacement within the page</td></tr>
+      </table>
+      <p><em>Internal fragmentation:</em> the unused part left inside a page.</p>
+      <table>
+        <tr><td>what is good about it</td><td>memory is well used; the address translation is quick; the table entries are simple</td></tr>
+        <tr><td>what is not</td><td>the program is not well divided into modules; and the page table is larger than a segment table, a page being smaller than a segment</td></tr>
+      </table>
+      <p><strong>Two-level page tables:</strong> a page directory, and then the page tables. The page directory points only at the page tables that belong to this process; its other pointers are <code>NULL</code>.</p>
 
-  <p><strong>Page Fault Handling:</strong></p>
-  <ol>
-    <li>The CPU references a virtual address. If the Valid/Invalid bit in the corresponding PTE is 0 (page not in physical memory), a <strong>Page Fault Exception</strong> is triggered.</li>
-    <li>The operating system intercepts the exception and locates the required page on the disk.</li>
-    <li>The OS finds a free physical frame. If there are no free frames, a <strong>Page Replacement Algorithm</strong> is run to evict a page.</li>
-    <li>The required page is read from disk into the physical frame.</li>
-    <li>The PTE is updated (Valid bit set to 1, Frame Number filled), and the instruction is restarted.</li>
-  </ol>
+      <p><strong>The translation look-aside buffer, TLB</strong> &mdash; a cache of the page translations most recently used.</p>
+      <table>
+        <tr><td>an entry</td><td>the logical, or virtual, page number and the physical page number &mdash; the page-frame number</td></tr>
+        <tr><td>what it does</td><td>when the CPU reaches memory, the logical page number of the logical address is compared associatively against the logical page numbers in the TLB</td></tr>
+        <tr><td>a hit</td><td>it is turned into the physical address and memory is reached</td></tr>
+        <tr><td>a miss</td><td>the right entry is sought in the page table, or in the two-level page table</td></tr>
+      </table>
 
-  <p><strong>Page Replacement Algorithms:</strong></p>
-  <ul>
-    <li><strong>FIFO (First-In, First-Out):</strong> Evicts the oldest page in memory. Simple but can suffer from Belady's Anomaly.</li>
-    <li><strong>LRU (Least Recently Used):</strong> Evicts the page that has not been accessed for the longest time. Highly effective but complex to implement in hardware.</li>
-    <li><strong>OPT (Optimal):</strong> Evicts the page that will not be used for the longest time in the future. Theoretical benchmark only.</li>
-  </ul>
+      <p><strong>4. Virtual memory</strong> &mdash; under paged management.</p>
+      <p>When what memory has handed out overflows, the operating system moves the page out to backing store and clears the valid bit of that entry in the page table to 0.</p>
+      <p>A page-table entry holds: the valid bit, the modified bit, and the page-frame number or the backing-store address.</p>
+      <table>
+        <tr><td>valid bit 1</td><td>a page-frame number</td></tr>
+        <tr><td>valid bit 0</td><td>a backing-store address &mdash; the original page is being used by some other process</td></tr>
+        <tr><td>modified bit 1</td><td>the page's contents are dirty, and must be written back to backing store when it is replaced</td></tr>
+        <tr><td>modified bit 0</td><td>the page's contents have not been touched</td></tr>
+      </table>
+
+      <p>&#9312; <strong>Fetch policy</strong> &mdash; when a page is brought in from backing store to memory.</p>
+      <p>1) <em>Demand paging:</em> a page is brought in when memory lacks it &mdash; the valid bit being 0. There are many I/O operations.</p>
+      <p>2) <em>Prepaging:</em> the neighbouring $n$ pages are brought in as well. The guess may be wrong; it is used when a program is first loaded from backing store into memory.</p>
+
+      <p>&#9313; <strong>Replacement policy.</strong> When a page is brought from backing store into memory, an idle page frame is chosen if there is one; otherwise a page frame must be replaced &mdash; FIFO, LRU, and so on.</p>
+
+      <p>&#9314; <strong>Cleaning policy</strong> &mdash; writing the pages changed in memory back out to backing store.</p>
+      <p>1) <em>Demand cleaning:</em> the page is written out when it is about to be replaced, and its dirty mark cleared.</p>
+      <p>2) <em>Precleaning:</em> the page is written out before it is replaced.</p>
+
+      <p><strong>In sum: how a program reaches memory.</strong></p>
+      <p>The logical, or virtual, address is handed to the MMU, and the MMU goes first to the TLB.</p>
+      <table>
+        <tr><td><em>hit</em></td><td>the TLB turns the logical (virtual) address into the physical address.</td></tr>
+        <tr><td><em>miss</em></td><td>the matching entry of the page table in memory &mdash; this process's page table &mdash; is looked up:
+          <ul>
+            <li>valid bit 1: the MMU turns it into the physical address;</li>
+            <li>valid bit 0: a page fault. The CPU runs the page-fault handler the operating system provides. The MMU puts that address into the page-fault address register; the interrupt handler takes the virtual address out of that register, gets from it the address of the page-table entry, and from that the backing-store address, and brings the page in from backing store into memory.</li>
+          </ul>
+        </td></tr>
+      </table>
   </div>
   <hr />
 
     
   <div class="page" id="arch-page-8">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 8</div>
-  <h3>Section 1: Virtual Address Cache vs. Physical Address Cache</h3>
-  <ul>
-    <li><strong>Virtual Address Cache (Logical Cache):</strong> Cache is placed before the MMU. The CPU accesses the Cache using virtual addresses directly.
+      <p>When MMU, TLB and cache are all there at once, there are two arrangements.</p>
+      <p><strong>A virtually addressed cache:</strong> the cache stands in front of the MMU and uses virtual addresses.</p>
+      <p style="text-align:center;">CPU &rarr; cache &nbsp;<span style="font-size:0.85rem;">(on a miss, by the virtual address)</span>&nbsp; &rarr; MMU &mdash; and on as before.</p>
       <ul>
-        <li><strong>Cache Hit:</strong> No address translation is needed, which is very fast.</li>
-        <li><strong>Cache Miss/Inconsistency:</strong> Since multiple virtual addresses can map to the same physical address (aliasing/homonyms), maintaining Cache coherence is complex.</li>
+        <li><em>good:</em> when the cache hits, the MMU need not be woken at all;</li>
+        <li><em>not good:</em> different virtual addresses may answer to the same page frame, so the cache can fall out of step with itself.</li>
       </ul>
-    </li>
-    <li><strong>Physical Address Cache (Physical Cache):</strong> Cache is placed after the MMU. The CPU must first translate the virtual address to a physical address through the MMU before accessing the Cache.
+      <p><strong>A physically addressed cache:</strong> the cache stands behind the MMU and uses physical addresses.</p>
+      <p style="text-align:center;">CPU &rarr; MMU &nbsp;<span style="font-size:0.85rem;">(on a hit, by the physical address)</span>&nbsp; &rarr; cache.</p>
       <ul>
-        <li><strong>Cache Hit:</strong> Avoids virtual address aliasing/inconsistency problems.</li>
-        <li><strong>Cache Miss:</strong> Requires address translation first, which adds latency.</li>
+        <li><em>good:</em> the cache cannot fall out of step;</li>
+        <li><em>not good:</em> the MMU's address translation has to be waited for before the cache can be reached.</li>
       </ul>
-    </li>
-  </ul>
 
-  <h3>Section 2: x86 Assembly Language Programming (Real Mode)</h3>
-  <ul>
-    <li><strong>Real Mode Software Architecture:</strong>
-      <ul>
-        <li><strong>Memory Size:</strong> 20-bit address bus allows addressing up to 1 MB of memory.</li>
-        <li><strong>Segments:</strong> Since registers are 16-bit, memory is divided into segments of up to 64 KB.</li>
-        <li><strong>Address Translation:</strong> Physical Address = <code>Segment Register * 16 + Offset</code>.</li>
-      </ul>
-    </li>
-    <li><strong>Registers in Real Mode:</strong>
-      <ul>
-        <li><strong>Control Registers:</strong> (e.g., CR0) used to control general system behavior and switch modes.</li>
-        <li><strong>Instruction Pointer (IP):</strong> Holds the offset of the next instruction to execute. Cannot be modified directly.</li>
-        <li><strong>Segment Registers (16-bit):</strong>
-          <ul>
-            <li><strong>CS (Code Segment):</strong> Points to the base of the current code segment.</li>
-            <li><strong>DS (Data Segment):</strong> Points to the base of the current data segment.</li>
-            <li><strong>SS (Stack Segment):</strong> Points to the base of the current stack segment.</li>
-            <li><strong>ES (Extra Segment):</strong> Points to an extra data segment.</li>
-            <li><strong>FS, GS:</strong> Additional general-purpose segment registers.</li>
-          </ul>
-        </li>
-      </ul>
-    </li>
-  </ul>
+      <h3>X. Writing programs in x86 assembly language</h3>
+      <p><strong>1. The architecture seen by software in real mode.</strong></p>
+      <p>Little-endian; the byte is the smallest unit; no alignment of any kind is demanded. 8 bits is a byte, 16 bits a word, 32 bits a double word. 20 address lines give 1 MB, and in real mode the 16-bit addresses give 64 KB.</p>
+
+      <p>&#9312; <strong>The registers.</strong></p>
+      <p><strong>1) The control register.</strong></p>
+      <figure>
+        <svg viewBox="0 0 520 76" style="width:100%;max-width:520px;height:auto" role="img" aria-label="The 32-bit control register CR0, with the PE bit at bit 0 at its right-hand end." xmlns="http://www.w3.org/2000/svg">
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="20" y="26" width="340" height="30"/>
+            <path d="M318 26 V56"/>
+          </g>
+          <g font-family="inherit" font-size="12" fill="#171719">
+            <text x="20" y="20">31</text>
+            <text x="352" y="20">0</text>
+            <text x="326" y="46">PE</text>
+            <text x="376" y="46">CR0 &#8212; switching between modes</text>
+          </g>
+        </svg>
+      </figure>
+      <p><strong>2) The segment registers</strong> hold the segment's base address, a multiple of $2^{20-16}$. The address in one of them has to be multiplied by 16 and added to the matching displacement &mdash; 16 bits &mdash; to give the physical address.</p>
+      <table>
+        <tr><td><code>CS</code></td><td>the code segment</td><td><code>CS</code> goes with <code>IP</code></td></tr>
+        <tr><td><code>DS</code></td><td>the data segment</td><td><code>DS</code> goes with <code>BX</code>, <code>SI</code>, <code>DI</code>, <code>[ ]</code></td></tr>
+        <tr><td><code>SS</code></td><td>the stack segment</td><td><code>SS</code> goes with <code>SP</code>, <code>BP</code></td></tr>
+        <tr><td><code>ES</code></td><td>the extra segment</td><td><code>ES</code> goes with <code>DI</code></td></tr>
+        <tr><td><code>FS</code>, <code>GS</code></td><td>further data segments</td><td></td></tr>
+      </table>
+      <p><strong>3) The instruction pointer register <code>IP</code></strong>, which cannot be altered directly.</p>
+      <p><strong>4) The general-purpose data registers</strong> &mdash; 32 bits.</p>
+      <table>
+        <tr><td>a. the accumulator <code>AX</code></td><td>arithmetic and logical operations; it holds the data of <code>IN</code> and <code>OUT</code></td></tr>
+        <tr><td>b. the base register <code>BX</code></td><td>it serves as a base pointer</td></tr>
+        <tr><td>c. the count register <code>CX</code></td><td>in front of <code>LOOP</code>, and in the string instructions, the count is lowered by itself</td></tr>
+        <tr><td>d. the data register <code>DX</code></td><td>in multiplication and division, <code>AX</code> holds the low 16 bits or the quotient and <code>DX</code> the high 16 bits or the remainder; <code>DX</code> also holds the port address in <code>[DX]</code> when the port number is above 255</td></tr>
+        <tr><td>e. the pointer registers</td><td><code>SP</code>: the displacement of the top of the stack; <code>BP</code>: the displacement of the base of the data area in the stack</td></tr>
+        <tr><td>f. the index registers</td><td><code>SI</code>: the displacement of the source operand; <code>DI</code>: the displacement of the destination operand</td></tr>
+      </table>
+      <p><strong>5) The flags register</strong> &mdash; 16 bits; six status flags and three control flags.</p>
+      <table>
+        <tr><td><code>CF</code></td><td>a carry out of the top, or a borrow; also set when a multiplication or division runs past 8 or 16 bits</td></tr>
+        <tr><td><code>PF</code></td><td>parity &mdash; the low 8 bits hold an even number of ones</td></tr>
+        <tr><td><code>AF</code></td><td>a carry out of the low 4 bits</td></tr>
+        <tr><td><code>ZF</code></td><td>the result is zero</td></tr>
+        <tr><td><code>SF</code></td><td>the most significant bit</td></tr>
+        <tr><td><code>OF</code></td><td>adding two of like sign gave the opposite sign; also set when a multiplication or division runs past 8 or 16 bits</td></tr>
+      </table>
+
+      <p>&#9313; <strong>Physical and logical addresses.</strong></p>
+      <table>
+        <tr><td>the logical address &mdash; the effective address EA</td><td>segment base : displacement</td></tr>
+        <tr><td>the physical address</td><td>segment base $\times$ 16 + displacement</td></tr>
+        <tr><td>the I/O address</td><td>apart from memory; 16 bits, 64 KB, reached by <code>IN</code> and <code>OUT</code></td></tr>
+      </table>
+      <p>The segment base is settled by the operating system when it brings the program in from backing store into memory.</p>
+      <p>The interrupt vector table runs from <code>00000</code> to <code>003FF</code>: 32-bit pointers to the interrupt service routines.</p>
+      <p>&#9314; <strong>The stack</strong> is 64 KB. Its bottom is at the high address, given by <code>SS</code>, and <code>SP</code> moves by $\pm 2$ (or 4) on a <code>push</code> or a <code>pop</code>.</p>
   </div>
   <hr />
 
