@@ -1301,35 +1301,30 @@ $$ \tau = \frac{\big(\vec{r}\,',\ \vec{r}\,'',\ \vec{r}\,'''\big)}{\big\|\vec{r}
   <div class="page-card" id="p1-pg45">
     <div class="page-number">Page 45</div>
     <div class="page-content">
-      <ul>
-<li>Surface Parametric Equations and Their Normal Vectors</li>
-</ul>
-<p>In R^3, the surface S can be represented explicitly as z = f(x, y) or implicitly as F(x, y, z) = 0. Parametric representation is given by r = r(u, v) = (x(u, v), y(u, v), z(u, v)). A point (u, v) is a regular point if r_u × r_v ≠ 0. Otherwise, it is a singular point. If A(u, v) ∈ D and rank $$\begin{vmatrix} x_u & y_u & z_u \\ x_v & y_v & z_v \end{vmatrix}$$ = 2, then r(u, v) is a regular surface.</p>
-<p>The u and v curves form a coordinate net:</p>
-<p>u coordinate curve: r = r(u, v_0)</p>
-<p>v coordinate curve: r = r(u_0, v)</p>
-<ul>
-<li>u curve and v curve tangent vectors:</li>
-</ul>
-<p>r_u(u_0, v_0) = (∂x/∂u, ∂y/∂u, ∂z/∂u)(u_0, v_0)</p>
-<p>r_v(u_0, v_0) = (∂x/∂v, ∂y/∂v, ∂z/∂v)(u_0, v_0)</p>
-<ul>
-<li>Parameter transformation [r = r(u(û, û), v(û, û))]</li>
-</ul>
-<p>$$u = u(\bar{u}, \bar{v}), \qquad v = v(\bar{u}, \bar{v}), \qquad J = \frac{\partial(u,v)}{\partial(\bar{u},\bar{v})} \neq 0$$</p>
-<p>Surface equation in the new parameters: $\vec{r} = \vec{r}\big(u(\bar{u},\bar{v}),\, v(\bar{u},\bar{v})\big)$.</p>
-<p>Tangent vectors of the coordinate curves in the new parameters:</p>
-<p>$$\vec{r}_{\bar{u}} = \vec{r}_u \frac{\partial u}{\partial \bar{u}} + \vec{r}_v \frac{\partial v}{\partial \bar{u}}, \qquad \vec{r}_{\bar{v}} = \vec{r}_u \frac{\partial u}{\partial \bar{v}} + \vec{r}_v \frac{\partial v}{\partial \bar{v}}$$</p>
-<p>$$\vec{r}_{\bar{u}} \times \vec{r}_{\bar{v}} = J\,(\vec{r}_u \times \vec{r}_v)$$</p>
+<p><strong>Parametrised surfaces and their normals</strong></p>
+<p>In $\mathbb{R}^3$ a surface $S$ may be given explicitly as $z = f(x, y)$, implicitly as $F(x, y, z) = 0$, or parametrically as</p>
+$$ \vec{r} = \vec{r}(u, v) = \big(x(u,v),\, y(u,v),\, z(u,v)\big), \qquad (u,v) \in D \subset \mathbb{R}^2 $$
+<p>A point is <strong>regular</strong> when $\vec{r}_u \times \vec{r}_v \neq \vec{0}$, equivalently when</p>
+$$ \operatorname{rank}\begin{pmatrix} x_u & y_u & z_u \\ x_v & y_v & z_v \end{pmatrix} = 2 $$
+<p>and singular otherwise. If every point of $D$ is regular, $\vec{r}(u,v)$ is a <strong>regular surface</strong>.</p>
+<p>The parameter lines form a coordinate net on $S$:</p>
+$$ u\text{-curve: } \vec{r} = \vec{r}(u, v_0), \qquad v\text{-curve: } \vec{r} = \vec{r}(u_0, v) $$
+<p>with tangent vectors</p>
+$$ \vec{r}_u(u_0, v_0) = \left(\frac{\partial x}{\partial u},\ \frac{\partial y}{\partial u},\ \frac{\partial z}{\partial u}\right)_{(u_0,v_0)}, \qquad \vec{r}_v(u_0, v_0) = \left(\frac{\partial x}{\partial v},\ \frac{\partial y}{\partial v},\ \frac{\partial z}{\partial v}\right)_{(u_0,v_0)} $$
+
+<p><strong>Change of parameters.</strong> Let</p>
+$$ u = u(\bar{u}, \bar{v}), \qquad v = v(\bar{u}, \bar{v}), \qquad J = \frac{\partial(u,v)}{\partial(\bar{u},\bar{v})} \neq 0 $$
+<p>so that the surface becomes $\vec{r} = \vec{r}\big(u(\bar{u},\bar{v}),\, v(\bar{u},\bar{v})\big)$. By the chain rule</p>
+$$ \vec{r}_{\bar{u}} = \vec{r}_u \frac{\partial u}{\partial \bar{u}} + \vec{r}_v \frac{\partial v}{\partial \bar{u}}, \qquad \vec{r}_{\bar{v}} = \vec{r}_u \frac{\partial u}{\partial \bar{v}} + \vec{r}_v \frac{\partial v}{\partial \bar{v}} $$
+$$ \vec{r}_{\bar{u}} \times \vec{r}_{\bar{v}} = J\,(\vec{r}_u \times \vec{r}_v) $$
 <p>so a regular surface stays regular, and the normal direction is unchanged (its sense reverses when $J &lt; 0$).</p>
-<ul>
-<li>Tangent plane and normal line equations.</li>
-</ul>
-<p>Consider a curve $C$ on the surface $S$ given by $\vec{r} = \vec{r}(u(t), v(t))$. Its tangent vector is</p>
-<p>$$\frac{d\vec{r}}{dt} = \vec{r}_u \frac{du}{dt} + \vec{r}_v \frac{dv}{dt}$$</p>
-<p>Every curve of $S$ through $P$ therefore has its tangent in the plane spanned by $\vec{r}_u$ and $\vec{r}_v$ &mdash; the <em>tangent plane</em> of $S$ at $P$ &mdash; whose normal is $\vec{r}_u \times \vec{r}_v$. Writing $\vec{n}^{\,0} = \dfrac{\vec{r}_u \times \vec{r}_v}{\left\|\vec{r}_u \times \vec{r}_v\right\|}$, the equations are</p>
-<p>$$\text{tangent plane:} \quad \left(\vec{p} - \vec{r}(u_0,v_0)\right) \cdot \left(\vec{r}_u \times \vec{r}_v\right) = 0, \qquad \vec{p} = \vec{r} + \lambda \vec{r}_u + \mu \vec{r}_v$$</p>
-<p>$$\text{normal line:} \quad \vec{p} = \vec{r}(u_0,v_0) + \lambda\, \vec{n}^{\,0}$$</p>
+
+<p><strong>Tangent plane and normal line.</strong> Take a curve $C$ on $S$, $\vec{r} = \vec{r}(u(t), v(t))$. Its tangent is</p>
+$$ \frac{d\vec{r}}{dt} = \vec{r}_u \frac{du}{dt} + \vec{r}_v \frac{dv}{dt} $$
+<p>Every curve of $S$ through $P$ therefore has its tangent in the plane spanned by $\vec{r}_u$ and $\vec{r}_v$ &mdash; the <strong>tangent plane</strong> of $S$ at $P$ &mdash; whose normal is $\vec{r}_u \times \vec{r}_v$. Writing $\vec{n}^{\,0} = \dfrac{\vec{r}_u \times \vec{r}_v}{\|\vec{r}_u \times \vec{r}_v\|}$,</p>
+$$ \text{tangent plane:} \quad \big(\vec{p} - \vec{r}(u_0,v_0)\big)\cdot\big(\vec{r}_u \times \vec{r}_v\big) = 0, \qquad \vec{p} = \vec{r} + \lambda\vec{r}_u + \mu\vec{r}_v $$
+$$ \text{normal line:} \quad \vec{p} = \vec{r}(u_0,v_0) + \lambda\,\vec{n}^{\,0} $$
+    
     </div>
   </div>
 
@@ -1408,24 +1403,24 @@ so the coordinate net is orthogonal exactly when $F = 0$;</li>
   <div class="page-card" id="p1-pg49">
     <div class="page-number">Page 49</div>
     <div class="page-content">
-      <p>$$\therefore N = \frac{\vec{r}^{\prime\prime}}{|\vec{r}^{\prime\prime}|} = \frac{\vec{r}^{\prime\prime}}{k}$$</p>
-<p>$$\therefore\ k_n = \vec{r}^{\prime\prime} \cdot \vec{n}^{\,0} = \frac{\mathrm{II}(du, dv)}{\mathrm{I}(du, dv)} = \frac{L\,du^2 + 2M\,du\,dv + N\,dv^2}{E\,du^2 + 2F\,du\,dv + G\,dv^2}$$</p>
-<p>$$= \frac{L\left(\frac{du}{dv}\right)^2 + 2M\left(\frac{du}{dv}\right) + N}{E\left(\frac{du}{dv}\right)^2 + 2F\left(\frac{du}{dv}\right) + G}$$</p>
-<p>$$\therefore\ k_n \text{ depends only on the direction } \frac{du}{dv}.$$</p>
-<p>(2) Principal curvature.</p>
-<p>The direction of the principal curvature $k_n$ at a point on the surface is called the principal direction (on the tangent plane). The extremum (maximum and minimum) of this extremum is the principal curvature of the surface at that point.</p>
-<p>$\because I(du, dv), II(du, dv)$ are independent of the choice of parameters,</p>
-<p>$\therefore$ By choosing appropriate new parameters, $I(du, dv), II(du, dv)$ can be simultaneously diagonalized.</p>
-<p>$\because A = \begin{pmatrix} E & F \\ F & G \end{pmatrix}$ is a positive definite matrix (rank 2),</p>
-<p>$\therefore$ There exists a real symmetric matrix $B = \begin{pmatrix} L & M \\ M & N \end{pmatrix}$.</p>
-<p>$\therefore$ There exists a nonsingular matrix $W$ such that $W^TAW = E_{2 \times 2}$, $W^TBW = \text{diag}(\lambda_1, \lambda_2)$.</p>
-<p>Proof: There exists a nonsingular matrix $R$ such that $R^TAR = E$. And $R^TBR$ is still a real symmetric matrix.</p>
-<p>$\therefore$ There exists an orthogonal matrix $Q$ such that $Q^T(R^TBR)Q = \text{diag}(\lambda_1, \lambda_2)$, and $Q^T(R^TAR)Q = Q^TEQ = E$.</p>
-<p>$\therefore W = RQ$.</p>
-<p>$\therefore$ Under the parameter transformation $\left(\frac{d\mu}{dv}\right) = W\left(\frac{d\bar{\mu}}{dv}\right)$,</p>
-<p>$$\therefore\ k_n = \frac{\mathrm{II}(du, dv)}{\mathrm{I}(du, dv)} = \frac{\mathrm{II}(d\bar{u}, d\bar{v})}{\mathrm{I}(d\bar{u}, d\bar{v})} = \frac{\lambda_1\, d\bar{u}^2 + \lambda_2\, d\bar{v}^2}{d\bar{u}^2 + d\bar{v}^2}$$</p>
-<p>When $\lambda_1 \neq \lambda_2$, assume $\lambda_1 &lt; \lambda_2$, $\therefore \frac{\lambda_1(d\bar{\mu}^2 + d\bar{v}^2)}{d\bar{\mu}^2 + d\bar{v}^2} \leq \frac{\lambda_1 d\bar{\mu}^2 + \lambda_2 d\bar{v}^2}{d\bar{\mu}^2 + d\bar{v}^2} \leq \frac{\lambda_2(d\bar{\mu}^2 + d\bar{v}^2)}{d\bar{\mu}^2 + d\bar{v}^2}$</p>
-<p>$\therefore \lambda_1, \lambda_2$ are the principal curvatures of the surface $S$ at point $P(u, v)$.</p>
+<p>With $\vec{N} = \dfrac{\vec{r}\,''}{\|\vec{r}\,''\|} = \dfrac{\vec{r}\,''}{k}$ under the natural parameter,</p>
+$$ k_n = \vec{r}\,''\cdot\vec{n}^{\,0} = \frac{\mathrm{II}(du, dv)}{\mathrm{I}(du, dv)} = \frac{L\,du^2 + 2M\,du\,dv + N\,dv^2}{E\,du^2 + 2F\,du\,dv + G\,dv^2} = \frac{L\lambda^2 + 2M\lambda + N}{E\lambda^2 + 2F\lambda + G}, \qquad \lambda = \frac{du}{dv} $$
+<p>so the normal curvature depends on the point and on the direction $du : dv$ alone.</p>
+
+<p><strong>(2) Principal curvatures and principal directions.</strong> As the direction turns through the tangent plane, $k_n$ runs over a closed interval. Its maximum and minimum are the <strong>principal curvatures</strong> $k_1$, $k_2$ at $P$, and the directions in which they are attained are the <strong>principal directions</strong>.</p>
+<p>Both $\mathrm{I}$ and $\mathrm{II}$ are quadratic forms on the tangent plane, with matrices</p>
+$$ A = \begin{pmatrix} E & F \\ F & G\end{pmatrix}, \qquad B = \begin{pmatrix} L & M \\ M & N\end{pmatrix} $$
+<p>both real symmetric, and $A$ positive definite since $\mathrm{I}$ is a squared length with $EG - F^2 > 0$. Two such forms can be diagonalised <em>simultaneously</em>.</p>
+<p><strong>Lemma.</strong> There is a non-singular $W$ with $W^{\mathsf{T}}AW = E_{2\times 2}$ and $W^{\mathsf{T}}BW = \operatorname{diag}(\lambda_1, \lambda_2)$.</p>
+<p><strong>Proof.</strong> Because $A$ is positive definite there is a non-singular $R$ with $R^{\mathsf{T}}AR = E$. Then $R^{\mathsf{T}}BR$ is still real symmetric, so there is an <em>orthogonal</em> $Q$ with</p>
+$$ Q^{\mathsf{T}}\big(R^{\mathsf{T}}BR\big)Q = \operatorname{diag}(\lambda_1, \lambda_2), \qquad Q^{\mathsf{T}}\big(R^{\mathsf{T}}AR\big)Q = Q^{\mathsf{T}}EQ = E $$
+<p>the second because $Q$ is orthogonal. Put $W = RQ$. $\blacksquare$</p>
+<p>In the parameters given by $\begin{pmatrix} du \\ dv\end{pmatrix} = W\begin{pmatrix} d\bar{u} \\ d\bar{v}\end{pmatrix}$ the two forms become $\mathrm{I} = d\bar{u}^2 + d\bar{v}^2$ and $\mathrm{II} = \lambda_1 d\bar{u}^2 + \lambda_2 d\bar{v}^2$, so</p>
+$$ k_n = \frac{\mathrm{II}(d\bar{u}, d\bar{v})}{\mathrm{I}(d\bar{u}, d\bar{v})} = \frac{\lambda_1\,d\bar{u}^2 + \lambda_2\,d\bar{v}^2}{d\bar{u}^2 + d\bar{v}^2} $$
+<p>Assuming $\lambda_1 \le \lambda_2$, the quotient is a weighted average of $\lambda_1$ and $\lambda_2$:</p>
+$$ \lambda_1 = \frac{\lambda_1\big(d\bar{u}^2 + d\bar{v}^2\big)}{d\bar{u}^2 + d\bar{v}^2} \le \frac{\lambda_1 d\bar{u}^2 + \lambda_2 d\bar{v}^2}{d\bar{u}^2 + d\bar{v}^2} \le \frac{\lambda_2\big(d\bar{u}^2 + d\bar{v}^2\big)}{d\bar{u}^2 + d\bar{v}^2} = \lambda_2 $$
+<p>with $\lambda_1$ attained at $d\bar{v} = 0$ and $\lambda_2$ at $d\bar{u} = 0$. Hence $\lambda_1 = k_1$ and $\lambda_2 = k_2$ are exactly the principal curvatures of $S$ at $P$. (When $\lambda_1 = \lambda_2$ every direction is principal and $P$ is an <em>umbilic</em>.)</p>
+    
     </div>
   </div>
 
@@ -1433,13 +1428,20 @@ so the coordinate net is orthogonal exactly when $F = 0$;</li>
   <div class="page-card" id="p1-pg50">
     <div class="page-number">Page 50</div>
     <div class="page-content">
-      <p>Theorem: If the surface S: F=F(u,v) at point P has unequal principal curvatures λ1 and λ2, then λ is a principal curvature if and only if |λA-B|=|λ(EF)-(LM)|=0.</p>
-<p>Proof: Since W^T B W = diag(λ1, λ2), i.e., λ1 and λ2 are the eigenvalues of R^T B R. Therefore, λ being a principal curvature is equivalent to λ satisfying R^T B R's characteristic equation: |λE-R^T B R|=0. Since R is invertible, |R|≠0, thus |λA-B|=0.</p>
-<p>Theorem: The two principal curvatures correspond to orthogonal principal directions.</p>
-<p>Proof: Given km = (λ1d̃u^2 + λ2d̃v^2) / (d̃u^2 + d̃v^2), when d̃v=0, km=λ1; when d̃u=0, km=λ2. Therefore, (d̃u, 0) and (0, d̃v) are the principal directions corresponding to the principal curvatures λ1 and λ2. Thus, the principal directions in the parametric coordinates u and v are given by:</p>
-<p>(d̃u/d̃v)_1 = w(d̃u/d̃v) = (a1, a2)(d̃u/d̃v) = d̃u·a1 = d̃r1</p>
-<p>(d̃u/d̃v)_2 = w(d̃u/d̃v) = (a1, a2)(d̃u/d̃v) = d̃u·a2 = d̃r2</p>
-<p>Here, the principal directions (d̃r1, d̃r2) in the tangent space's basis are the coordinate vectors of the two principal direction vectors e1 and e2 in the basis {e1, e2}. Let ẽj = (r̃u, r̃v) (w1j w2j) = (r̃u, r̃v) aj j=1,2. Therefore, (ẽ1, ẽ2) = (w11r̃u + w12r̃v, w21r̃u + w22r̃v) = (w11, w21) (r̃u r̃v r̃u^2 r̃v^2) (w12) = E. Thus, (ẽ1, ẽ2) = ã1^T A ã2 = ã2^T A ã1 = 0. The two principal directions are orthogonal.</p>
+<p><strong>Theorem.</strong> $\lambda$ is a principal curvature of $S$ at $P$ if and only if</p>
+$$ \det\big(B - \lambda A\big) = \begin{vmatrix} L - \lambda E & M - \lambda F \\ M - \lambda F & N - \lambda G \end{vmatrix} = 0 $$
+<p><strong>Proof.</strong> With $R$ as on the previous page, $R^{\mathsf{T}}AR = E$ and the principal curvatures are the eigenvalues of $R^{\mathsf{T}}BR$, i.e. the roots of $\det(R^{\mathsf{T}}BR - \lambda E) = 0$. Substituting $E = R^{\mathsf{T}}AR$,</p>
+$$ 0 = \det\big(R^{\mathsf{T}}BR - \lambda R^{\mathsf{T}}AR\big) = \det\big(R^{\mathsf{T}}\big)\det\big(B - \lambda A\big)\det(R) = (\det R)^2 \det\big(B - \lambda A\big) $$
+<p>and $\det R \neq 0$, so $\det(B - \lambda A) = 0$. $\blacksquare$ Expanded, this is the quadratic of the next page.</p>
+
+<p><strong>Theorem.</strong> If $k_1 \neq k_2$, the two principal directions are orthogonal.</p>
+<p><strong>Proof.</strong> In the parameters of the lemma, $k_n = \dfrac{\lambda_1 d\bar{u}^2 + \lambda_2 d\bar{v}^2}{d\bar{u}^2 + d\bar{v}^2}$ gives $k_n = \lambda_1$ when $d\bar{v} = 0$ and $k_n = \lambda_2$ when $d\bar{u} = 0$, so the principal directions are $(1, 0)$ and $(0, 1)$ in the barred parameters. In the original ones they are the columns $\vec{a}_1$, $\vec{a}_2$ of $W$:</p>
+$$ \begin{pmatrix} du \\ dv \end{pmatrix}_1 = W\begin{pmatrix} 1 \\ 0\end{pmatrix} = \vec{a}_1, \qquad \begin{pmatrix} du \\ dv \end{pmatrix}_2 = W\begin{pmatrix} 0 \\ 1\end{pmatrix} = \vec{a}_2 $$
+<p>The corresponding tangent vectors are $\vec{e}_j = (\vec{r}_u,\ \vec{r}_v)\,\vec{a}_j$, and their inner product is read off the first fundamental form:</p>
+$$ \vec{e}_1 \cdot \vec{e}_2 = \vec{a}_1^{\mathsf{T}}\begin{pmatrix} \vec{r}_u\cdot\vec{r}_u & \vec{r}_u\cdot\vec{r}_v \\ \vec{r}_v\cdot\vec{r}_u & \vec{r}_v\cdot\vec{r}_v\end{pmatrix}\vec{a}_2 = \vec{a}_1^{\mathsf{T}}A\,\vec{a}_2 = \big(W^{\mathsf{T}}AW\big)_{12} = (E_{2\times2})_{12} = 0 $$
+<p>so the two principal directions are orthogonal. $\blacksquare$ The same computation gives $\vec{e}_j \cdot \vec{e}_j = 1$: the principal directions form an orthonormal basis of the tangent plane, in which $\mathrm{II}$ is diagonal with entries $k_1$, $k_2$. Consequently, for a direction making angle $\theta$ with the first principal direction,</p>
+$$ k_n(\theta) = k_1\cos^2\theta + k_2\sin^2\theta \qquad \text{(Euler's formula)} $$
+    
     </div>
   </div>
 
@@ -1447,16 +1449,22 @@ so the coordinate net is orthogonal exactly when $F = 0$;</li>
   <div class="page-card" id="p1-pg51">
     <div class="page-number">Page 51</div>
     <div class="page-content">
-      <ul>
-<li>Gaussian curvature (total curvature) and mean curvature.</li>
+<p><strong>Gaussian curvature and mean curvature</strong></p>
+$$ K = k_1 k_2 \quad \text{(Gaussian, or total, curvature)}, \qquad H = \tfrac{1}{2}(k_1 + k_2) \quad \text{(mean curvature)} $$
+<p>where $k_1$, $k_2$ are the principal curvatures at $P$. Expanding $\det(B - \lambda A) = 0$,</p>
+$$ \big(EG - F^2\big)\lambda^2 - \big(LG - 2MF + NE\big)\lambda + \big(LN - M^2\big) = 0 $$
+<p>and reading off the product and the sum of the roots,</p>
+$$ K = k_1k_2 = \frac{LN - M^2}{EG - F^2} = \frac{\det B}{\det A}, \qquad H = \frac{1}{2}\big(k_1 + k_2\big) = \frac{LG - 2MF + NE}{2\big(EG - F^2\big)} $$
+<p>Since $EG - F^2 > 0$, the sign of $K$ is the sign of $LN - M^2$, and it classifies the point:</p>
+<ul>
+<li>$K > 0$ &mdash; an <strong>elliptic</strong> point: $k_1$ and $k_2$ have the same sign, the surface lies on one side of its tangent plane, as on a sphere or an ellipsoid;</li>
+<li>$K &lt; 0$ &mdash; a <strong>hyperbolic</strong> point: opposite signs, the surface crosses its tangent plane along two directions, as on a saddle;</li>
+<li>$K = 0$ &mdash; a <strong>parabolic</strong> point ($k_1k_2 = 0$ with not both zero), as on a cylinder, or a <strong>planar</strong> point when $k_1 = k_2 = 0$.</li>
 </ul>
-<p>Gaussian curvature K = k1 * k2</p>
-<p>Mean curvature H = 1/2(k1 + k2)</p>
-<p>Where k1, k2 are the principal curvatures at point P.</p>
-<p>According to |λ(EF) - (LM) | = 0, i.e. (EG - F^2)λ^2 - (LG - 2MF + NE)λ + (LN - M^2) = 0</p>
-<p>We get k = |LM| / |EF| * |MN| / |FG|</p>
-<p>H = 1/2(|LM| / |EF| + |MN| / |FG|)</p>
-<p>Theorem: Let S1, S2 be two regular surfaces defined in D ⊂ R^2. If at each point (u, v) ∈ D, S1 and S2 have the same first and second fundamental forms, then S1 and S2 can be translated and rotated to coincide.</p>
+<div class="figure"><img src="images/surface_points.png" class="page-img diagram-img" alt="Elliptic, hyperbolic and parabolic points of a surface, with the sign of the Gaussian curvature and the position of the tangent plane" /></div>
+<p><strong>Gauss's Theorema Egregium.</strong> Although $K$ is defined through the second fundamental form &mdash; which records how the surface sits in space &mdash; it can be computed from $E$, $F$, $G$ and their derivatives alone. $K$ is therefore <em>intrinsic</em>: it survives any bending that does not stretch the surface. This is why a sheet of paper ($K = 0$) can be rolled into a cylinder but never wrapped onto a sphere ($K > 0$) without distortion. The mean curvature $H$, by contrast, is not intrinsic; surfaces with $H \equiv 0$ are the minimal surfaces.</p>
+<p><strong>Theorem (the fundamental theorem of surface theory).</strong> Let $S_1$ and $S_2$ be regular surfaces defined on the same $D \subset \mathbb{R}^2$. If at every $(u,v) \in D$ they have the same first and the same second fundamental forms, then $S_2$ is carried onto $S_1$ by a translation and a rotation. So $\mathrm{I}$ and $\mathrm{II}$ together determine a surface up to a rigid motion, just as $k$ and $\tau$ determine a curve.</p>
+    
     </div>
   </div>
 
