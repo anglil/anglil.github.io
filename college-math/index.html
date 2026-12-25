@@ -868,47 +868,30 @@ $$ (l_1 l_2;\, l_3 l_4) = \frac{\mu\lambda'}{\lambda\mu'} = (P_1 P_2;\, P_3 P_4)
   <div class="page-card" id="p1-pg30">
     <div class="page-number">Page 30</div>
     <div class="page-content">
-      <p><strong>Six. Space Analytic Geometry</strong></p>
+<p><strong>VI. Analytic geometry of space</strong></p>
+<p><strong>Introduction: inner product spaces and orthogonal transformations</strong></p>
+<p>The linear operations alone say nothing about the size of a vector. Adding an inner product supplies length and angle and turns a linear space into an inner product space. On a real space $V(\mathbb{R})$, let a binary operation assign to each pair $\alpha, \beta \in V$ a real number $(\alpha, \beta)$ such that, for all $\alpha, \beta, \gamma \in V$ and $\lambda \in \mathbb{R}$,</p>
+$$ \begin{cases} (\alpha, \beta) = (\beta, \alpha) & \text{symmetry} \\ (\alpha + \beta,\ \gamma) = (\alpha, \gamma) + (\beta, \gamma) & \text{additivity} \\ (\lambda\alpha, \beta) = \lambda(\alpha, \beta) & \text{homogeneity} \\ (\alpha, \alpha) \ge 0, \ \text{with equality only for } \alpha = \vec{0} & \text{positive definiteness} \end{cases} $$
+<p>Then $(\alpha, \beta)$ is an <strong>inner product</strong> and $V(\mathbb{R})$ an inner product space; if $\dim V = n &lt; \infty$ it is a <strong>Euclidean space</strong>.</p>
+<p><strong>Length</strong> and <strong>angle</strong> are then defined by</p>
+$$ |\alpha| = \sqrt{(\alpha, \alpha)}, \qquad \langle \alpha, \beta \rangle = \arccos\frac{(\alpha, \beta)}{|\alpha|\,|\beta|} $$
+<p>the second making sense because of the Cauchy&ndash;Schwarz inequality $|(\alpha,\beta)| \le |\alpha||\beta|$.</p>
+
+<p><strong>Orthonormal bases and Gram&ndash;Schmidt.</strong> A basis $B = \{\vec{e}_1, \ldots, \vec{e}_n\}$ is <strong>orthonormal</strong> when</p>
+$$ (\vec{e}_i, \vec{e}_j) = \delta_{ij} = \begin{cases} 1 & i = j \\ 0 & i \neq j \end{cases} $$
+<p>Any basis $\{\vec{a}_1, \ldots, \vec{a}_n\}$ can be turned into one by the Gram&ndash;Schmidt process.</p>
 <ul>
-<li><strong>Introduction: Inner Product Space and Orthogonal Transformation</strong></li>
+<li>Put $\vec{\beta}_1 = \vec{a}_1$ and look for $\vec{\beta}_2 = \vec{a}_2 + \lambda_{21}\vec{\beta}_1$ orthogonal to $\vec{\beta}_1$:
+  $$ (\vec{\beta}_2, \vec{\beta}_1) = (\vec{a}_2, \vec{\beta}_1) + \lambda_{21}(\vec{\beta}_1, \vec{\beta}_1) = 0 \quad\Longrightarrow\quad \lambda_{21} = -\frac{(\vec{a}_2, \vec{\beta}_1)}{(\vec{\beta}_1, \vec{\beta}_1)} $$
+</li>
+<li>Having found non-zero mutually orthogonal $\vec{\beta}_1, \ldots, \vec{\beta}_{m-1}$, put
+  $$ \vec{\beta}_m = \vec{a}_m + \lambda_{m1}\vec{\beta}_1 + \lambda_{m2}\vec{\beta}_2 + \cdots + \lambda_{m,m-1}\vec{\beta}_{m-1} $$
+  and impose $(\vec{\beta}_m, \vec{\beta}_k) = 0$ for $k = 1, \ldots, m-1$. All the cross terms drop out by the orthogonality already achieved, leaving
+  $$ (\vec{a}_m, \vec{\beta}_k) + \lambda_{mk}(\vec{\beta}_k, \vec{\beta}_k) = 0 \quad\Longrightarrow\quad \lambda_{mk} = -\frac{(\vec{a}_m, \vec{\beta}_k)}{(\vec{\beta}_k, \vec{\beta}_k)} $$
+</li>
+<li>By induction the whole basis is orthogonalised; $\vec{\beta}_m \neq \vec{0}$ at every step because $\vec{a}_m$ is independent of $\vec{a}_1, \ldots, \vec{a}_{m-1}$, which span the same subspace as $\vec{\beta}_1, \ldots, \vec{\beta}_{m-1}$. Normalising each $\vec{\beta}_m$ gives an orthonormal basis.</li>
 </ul>
-<p>In linear space, the linear operation cannot describe the vector's magnitude properties. After introducing the inner product, we can measure the length and angle of vectors, thereby transforming the linear space into an inner product space. On the real space V(R), define a binary operation such that V elements α, β correspond to a real number, denoted as (α, β). If α, β ∈ V, λ ∈ R satisfy:</p>
-<p>$$</p>
-<p>\begin{cases}</p>
-<p>(\alpha, \beta) = (\beta, \alpha) \\</p>
-<p>(\alpha + \beta, \beta) = (\alpha, \beta) + (\beta, \beta) \\</p>
-<p>(\lambda \alpha, \beta) = \lambda (\alpha, \beta) \\</p>
-<p>(\alpha, \alpha) \geq 0 \text{ and equal only when } \alpha = 0.</p>
-<p>\end{cases}</p>
-<p>$$</p>
-<p>Then (α, β) is the inner product defined in V(R), which is a real inner product space. n &lt; ∞ → Euclidean space.</p>
-<p><strong>Length:</strong></p>
-<p>$$</p>
-<p>|\alpha| = \sqrt{(\alpha, \alpha)}</p>
-<p>$$</p>
-<p><strong>Angle:</strong></p>
-<p>$$</p>
-<p>&lt;\alpha, \beta> = \arccos \frac{(\alpha, \beta)}{|\alpha||\beta|}</p>
-<p>$$</p>
-<ul>
-<li><strong>Unitary Orthogonal Basis in Euclidean Space</strong></li>
-</ul>
-<p>B = {e1, ..., en} is a basis of V(R). If (ei, ej) = {1 if i = j, 0 if i ≠ j}, then B is a unitary orthogonal basis. We can use the Gram-Schmidt orthogonalization method to orthogonalize a basis in V(R).</p>
-<p>Let B = {e1, ..., en} be a basis of V(R).</p>
-<ul>
-<li>Let β1 = e1, β2 = e2 + λ21β1, (β2, β1) = (e2 + λ21β1, e1)</li>
-</ul>
-<p>= (e2, e1) + λ21(β1, e1) = 0</p>
-<p>∴ λ21 = - (e2, β1) / (β1, β1)</p>
-<ul>
-<li>If we have found two orthogonal non-zero vectors β1, β2, ..., βm-1, let</li>
-</ul>
-<p>βm = αm + λm1β1 + λm2β2 + ... + λmmβm + λmmβ1 + ... + λmmβm</p>
-<p>such that βm and βk (k = 1, 2, ..., m-1) are orthogonal: (βm, βk) = (αm, βk) + λkm(βk, βk) = 0</p>
-<p>∴ λkm = - (αm, βk) / (βk, βk)</p>
-<ul>
-<li>By mathematical induction, we can construct a unitary orthogonal basis from the basis B.</li>
-</ul>
+    
     </div>
   </div>
 
@@ -916,29 +899,28 @@ $$ (l_1 l_2;\, l_3 l_4) = \frac{\mu\lambda'}{\lambda\mu'} = (P_1 P_2;\, P_3 P_4)
   <div class="page-card" id="p1-pg31">
     <div class="page-number">Page 31</div>
     <div class="page-content">
-      <p>$$\vec{\beta}_1 = \vec{a}_1$$</p>
-<p>$$\vec{\beta}_2 = \vec{a}_2 - \frac{(\vec{a}_2, \vec{\beta}_1)}{(\vec{\beta}_1, \vec{\beta}_1)} \cdot \vec{\beta}_1$$</p>
-<p>$$\vdots$$</p>
-<p>$$\vec{\beta}_n = \vec{a}_n - \frac{(\vec{a}_n, \vec{\beta}_1)}{(\vec{\beta}_1, \vec{\beta}_1)} \cdot \vec{\beta}_1 - \cdots - \frac{(\vec{a}_n, \vec{\beta}_n)}{(\vec{\beta}_n, \vec{\beta}_n)} \cdot \vec{\beta}_n - \frac{(\vec{a}_n, \vec{\beta}_1)}{(\vec{\beta}_1, \vec{\beta}_1)} \cdot \vec{\beta}_1$$</p>
-<p>Simplify, $\vec{\Sigma}_m = \frac{\vec{\beta}_m}{|\vec{\beta}_m|}$, $m=1,\ldots,n$.</p>
-<p>$\therefore$ obtain the orthonormal basis $B^* = \{\vec{\Sigma}_1, \vec{\Sigma}_2, \ldots, \vec{\Sigma}_n\}$</p>
-<p>(2) Orthogonal space</p>
-<p>$\forall \vec{x} \in W$, $\forall \vec{y} \in W$, $(\vec{x}, \vec{y}) = 0 \Rightarrow \vec{x} \perp W$</p>
-<p>$\forall \vec{x} \in W_1$, $\forall \vec{y} \in W_2$, $(\vec{x}, \vec{y}) = 0 \Rightarrow W_1 \perp W_2$. If $W_1 + W_2 = V$, $W_2 = W_1^{\perp}$, $\dim W_1 + \dim W_2 = \dim W_1 + \dim W_1^{\perp} = \dim V$.</p>
-<p>(3) Orthogonal transformation, orthogonal matrix</p>
-<p>If $\sigma \in L(V, V)$ such that $\forall \vec{x}, \vec{y} \in V$, $(\sigma(\vec{x}), \sigma(\vec{y})) = (\vec{x}, \vec{y})$. $\Leftrightarrow |\sigma(\vec{x})| = |\vec{x}|$.</p>
-<p>$\Rightarrow (\sigma(\vec{x}), \sigma(\vec{y})) = (\vec{x}, \vec{y})$. $\sigma$ is an orthogonal transformation. Its orthogonal matrix relative to the orthonormal basis of $V$ is an orthogonal matrix: $\sigma(\vec{e}_1, \ldots, \vec{e}_n) = (\vec{e}_1, \ldots, \vec{e}_n)A$.</p>
-<ul>
-<li>Orthogonal matrix $\Rightarrow$ its column vectors form an orthonormal basis.</li>
-</ul>
-<p>Proof: Let $\{\vec{e}_1, \ldots, \vec{e}_n\}$ be an orthonormal basis of $V$. $A$ (orthogonal transformation) is the transformation of $\{\vec{e}_1, \ldots, \vec{e}_n\}$.</p>
-<p>$\therefore (\vec{e}_i, \vec{e}_j) = (\sigma(\vec{e}_i), \sigma(\vec{e}_j)) = (\sum_{k=1}^{n} a_{ki} \vec{e}_k, \sum_{l=1}^{n} a_{lj} \vec{e}_l)$</p>
-<p>$= \sum_{k=1}^{n} a_{ki} a_{lj} = \vec{e}_i^T A \vec{e}_j$ $(A = (a_{ij})_{n \times n} = (\vec{e}_1, \ldots, \vec{e}_n))$.</p>
-<p>$= (\vec{e}_i, \vec{e}_j) = \begin{cases} 1 & j = i \\ 0 & j \neq i \end{cases}$, $i, j = 1, 2, \ldots, n$.</p>
-<ul>
-<li>A column vector forms an orthonormal basis $\Rightarrow$ $A$ is an orthogonal matrix.</li>
-</ul>
-<p>Proof: From $\sigma(\vec{e}_1, \ldots, \vec{e}_n) = (\vec{e}_1, \ldots, \vec{e}_n)A$ and $(\vec{e}_i, \vec{e}_j) = \begin{cases} 1 & j = i \\ 0 & j \neq i \end{cases}$, we see that $\{\sigma(\vec{e}_1), \ldots, \sigma(\vec{e}_n)\}$ is also an orthonormal basis of $V$.</p>
+<p>Written out, the process is</p>
+$$ \vec{\beta}_1 = \vec{a}_1 $$
+$$ \vec{\beta}_2 = \vec{a}_2 - \frac{(\vec{a}_2, \vec{\beta}_1)}{(\vec{\beta}_1, \vec{\beta}_1)}\,\vec{\beta}_1 $$
+$$ \vdots $$
+$$ \vec{\beta}_n = \vec{a}_n - \frac{(\vec{a}_n, \vec{\beta}_1)}{(\vec{\beta}_1, \vec{\beta}_1)}\,\vec{\beta}_1 - \frac{(\vec{a}_n, \vec{\beta}_2)}{(\vec{\beta}_2, \vec{\beta}_2)}\,\vec{\beta}_2 - \cdots - \frac{(\vec{a}_n, \vec{\beta}_{n-1})}{(\vec{\beta}_{n-1}, \vec{\beta}_{n-1})}\,\vec{\beta}_{n-1} $$
+<p>each step subtracting the projection onto everything already built. Normalising, $\vec{\varepsilon}_m = \dfrac{\vec{\beta}_m}{|\vec{\beta}_m|}$ for $m = 1, \ldots, n$, gives the orthonormal basis $B^{*} = \{\vec{\varepsilon}_1, \ldots, \vec{\varepsilon}_n\}$.</p>
+
+<p><strong>(2) Orthogonal complements.</strong> A vector is orthogonal to a subspace when it is orthogonal to every vector of it, and two subspaces are orthogonal when every vector of one is orthogonal to every vector of the other:</p>
+$$ \vec{x} \perp W \iff (\vec{x}, \vec{y}) = 0 \ \ \forall \vec{y} \in W, \qquad W_1 \perp W_2 \iff (\vec{x}, \vec{y}) = 0 \ \ \forall \vec{x} \in W_1,\ \forall \vec{y} \in W_2 $$
+<p>If $W_1 \perp W_2$ and $W_1 + W_2 = V$, then $W_2 = W_1^{\perp}$ and the sum is automatically direct, since a vector in both would be orthogonal to itself. Hence</p>
+$$ V = W_1 \oplus W_1^{\perp}, \qquad \dim W_1 + \dim W_1^{\perp} = \dim V $$
+
+<p><strong>(3) Orthogonal transformations and orthogonal matrices.</strong> $\sigma \in L(V, V)$ is <strong>orthogonal</strong> when it preserves the inner product,</p>
+$$ (\sigma(\vec{x}), \sigma(\vec{y})) = (\vec{x}, \vec{y}) \qquad \forall \vec{x}, \vec{y} \in V $$
+<p>which is equivalent to preserving length, $|\sigma(\vec{x})| = |\vec{x}|$, by the polarisation identity $(\vec{x},\vec{y}) = \tfrac12\big(|\vec{x}+\vec{y}|^2 - |\vec{x}|^2 - |\vec{y}|^2\big)$.</p>
+<p>Let $\{\vec{e}_1, \ldots, \vec{e}_n\}$ be orthonormal and let $A = (a_{ij})$ be the matrix of $\sigma$ in it, $\sigma(\vec{e}_1, \ldots, \vec{e}_n) = (\vec{e}_1, \ldots, \vec{e}_n)A$, i.e. $\sigma(\vec{e}_j) = \sum_{k} a_{kj}\vec{e}_k$.</p>
+<p><strong>$\sigma$ orthogonal $\Rightarrow$ the columns of $A$ are orthonormal.</strong></p>
+<p><strong>Proof.</strong></p>
+$$ \delta_{ij} = (\vec{e}_i, \vec{e}_j) = \big(\sigma(\vec{e}_i),\ \sigma(\vec{e}_j)\big) = \left(\sum_{k=1}^{n} a_{ki}\vec{e}_k,\ \sum_{l=1}^{n} a_{lj}\vec{e}_l\right) = \sum_{k=1}^{n}\sum_{l=1}^{n} a_{ki}a_{lj}\,(\vec{e}_k, \vec{e}_l) = \sum_{k=1}^{n} a_{ki}a_{kj} $$
+<p>the last step because $(\vec{e}_k, \vec{e}_l) = \delta_{kl}$. That sum is the $(i,j)$ entry of $A^{\mathsf{T}}A$, so $A^{\mathsf{T}}A = E$: the columns of $A$ are an orthonormal set. $\blacksquare$</p>
+<p><strong>Conversely, if the columns of $A$ are orthonormal then $\sigma$ is orthogonal.</strong> The same computation read backwards shows $\big(\sigma(\vec{e}_i), \sigma(\vec{e}_j)\big) = \delta_{ij}$, so $\{\sigma(\vec{e}_1), \ldots, \sigma(\vec{e}_n)\}$ is again an orthonormal basis; the extension to arbitrary vectors is on the next page.</p>
+    
     </div>
   </div>
 
@@ -946,58 +928,21 @@ $$ (l_1 l_2;\, l_3 l_4) = \frac{\mu\lambda'}{\lambda\mu'} = (P_1 P_2;\, P_3 P_4)
   <div class="page-card" id="p1-pg32">
     <div class="page-number">Page 32</div>
     <div class="page-content">
-      <p>No.</p>
-<p>Date</p>
-<p>\[</p>
-<p>\begin{aligned}</p>
-<p>\sigma(\vec{a}), \sigma(\vec{b}) &= \left(\sum_{i=1}^{n} a_i \sigma(\vec{e}_i), \sum_{j=1}^{n} b_j \sigma(\vec{e}_j)\right) = \sum_{i=1}^{n} a_i b_i \\</p>
-<p>&= \left(\sum_{i=1}^{n} a_i \vec{e}_i, \sum_{j=1}^{n} b_j \vec{e}_j\right) = (\vec{a}, \vec{b}).</p>
-<p>\end{aligned}</p>
-<p>\]</p>
-<p>\(\therefore \sigma\) is an orthogonal transformation, \(A\) is an orthogonal matrix.</p>
-<p>3) \(A\) has the orthonormal basis \(\{\vec{e}_1, \vec{e}_2, \ldots, \vec{e}_n\}\) of \(\mathbb{R}^n\) \(\Longleftrightarrow A^T A = E\).</p>
-<p>Proof: \(A^T A = \begin{pmatrix} \vec{e}_1^T \\ \vdots \\ \vec{e}_n^T \end{pmatrix} (\vec{e}_1, \vec{e}_2, \ldots, \vec{e}_n) = \begin{pmatrix} \vec{e}_1^T \vec{e}_1 & \vec{e}_1^T \vec{e}_2 & \cdots & \vec{e}_1^T \vec{e}_n \\ \vdots & \vdots & \vdots & \vdots \\ \vec{e}_n^T \vec{e}_1 & \vec{e}_n^T \vec{e}_2 & \cdots & \vec{e}_n^T \vec{e}_n \end{pmatrix}\)</p>
-<p>\[</p>
-<p>= \begin{pmatrix}</p>
-<p>(\vec{e}_1, \vec{e}_1) & (\vec{e}_1, \vec{e}_2) & \cdots & (\vec{e}_1, \vec{e}_n) \\</p>
-<p>(\vec{e}_2, \vec{e}_1) & (\vec{e}_2, \vec{e}_2) & \cdots & (\vec{e}_2, \vec{e}_n) \\</p>
-<p>\vdots & \vdots & \vdots & \vdots \\</p>
-<p>(\vec{e}_n, \vec{e}_1) & (\vec{e}_n, \vec{e}_2) & \cdots & (\vec{e}_n, \vec{e}_n)</p>
-<p>\end{pmatrix} = E_{n \times n}.</p>
-<p>\]</p>
-<p>Therefore, \(A\) is an orthogonal matrix \(\Longleftrightarrow A\) has an orthonormal basis \(\Longleftrightarrow A^T A = E \Longleftrightarrow A^{-1} = A^T\)</p>
-<p>\(\Rightarrow |A| = 1\) or -1</p>
-<p>\(\Rightarrow \langle A \vec{x}, A \vec{y} \rangle = \langle \vec{x}, \vec{y} \rangle\).</p>
-<p>\(\Rightarrow\) An orthogonal transformation is a linear transformation.</p>
-<ul>
-<li>Linear Transformations and Space Geometry.</li>
-</ul>
-<ul>
-<li>The positional relationship between two planes:</li>
-</ul>
-<p>The positional relationship between two planes can be described by the following system of linear equations:</p>
-<p>\[</p>
-<p>\begin{cases}</p>
-<p>a_{11} x_1 + a_{12} x_2 + a_{13} x_3 = b_1 \\</p>
-<p>a_{21} x_1 + a_{22} x_2 + a_{23} x_3 = b_2</p>
-<p>\end{cases}</p>
-<p>\]</p>
-<p>\[</p>
-<p>\begin{pmatrix}</p>
-<p>a_{11} & a_{12} & a_{13} \\</p>
-<p>a_{21} & a_{22} & a_{23}</p>
-<p>\end{pmatrix}</p>
-<p>\begin{pmatrix}</p>
-<p>x_1 \\</p>
-<p>x_2 \\</p>
-<p>x_3</p>
-<p>\end{pmatrix}</p>
-<p>=</p>
-<p>\begin{pmatrix}</p>
-<p>b_1 \\</p>
-<p>b_2</p>
-<p>\end{pmatrix}</p>
-<p>\]</p>
+<p>For arbitrary $\vec{a} = \sum_i a_i\vec{e}_i$ and $\vec{b} = \sum_j b_j\vec{e}_j$,</p>
+$$ \begin{aligned} \big(\sigma(\vec{a}),\ \sigma(\vec{b})\big) &= \left(\sum_{i=1}^{n} a_i\,\sigma(\vec{e}_i),\ \sum_{j=1}^{n} b_j\,\sigma(\vec{e}_j)\right) = \sum_{i=1}^{n}\sum_{j=1}^{n} a_i b_j\,\big(\sigma(\vec{e}_i), \sigma(\vec{e}_j)\big) = \sum_{i=1}^{n} a_i b_i \\ &= \left(\sum_{i=1}^{n} a_i\vec{e}_i,\ \sum_{j=1}^{n} b_j\vec{e}_j\right) = (\vec{a}, \vec{b}) \end{aligned} $$
+<p>so $\sigma$ is orthogonal and $A$ is an orthogonal matrix.</p>
+<p><strong>3) The columns of $A$ form an orthonormal basis of $\mathbb{R}^n$ $\iff$ $A^{\mathsf{T}}A = E$.</strong></p>
+<p><strong>Proof.</strong> Writing $A = (\vec{u}_1, \vec{u}_2, \ldots, \vec{u}_n)$ by columns,</p>
+$$ A^{\mathsf{T}}A = \begin{pmatrix} \vec{u}_1^{\mathsf{T}} \\ \vdots \\ \vec{u}_n^{\mathsf{T}} \end{pmatrix}(\vec{u}_1, \ldots, \vec{u}_n) = \begin{pmatrix} \vec{u}_1^{\mathsf{T}}\vec{u}_1 & \cdots & \vec{u}_1^{\mathsf{T}}\vec{u}_n \\ \vdots & & \vdots \\ \vec{u}_n^{\mathsf{T}}\vec{u}_1 & \cdots & \vec{u}_n^{\mathsf{T}}\vec{u}_n \end{pmatrix} = \begin{pmatrix} (\vec{u}_1, \vec{u}_1) & \cdots & (\vec{u}_1, \vec{u}_n) \\ \vdots & & \vdots \\ (\vec{u}_n, \vec{u}_1) & \cdots & (\vec{u}_n, \vec{u}_n) \end{pmatrix} $$
+<p>which equals $E_{n\times n}$ exactly when the columns are orthonormal. Hence</p>
+$$ A \ \text{orthogonal} \iff \text{columns orthonormal} \iff A^{\mathsf{T}}A = E \iff A^{-1} = A^{\mathsf{T}} $$
+<p>and consequently $|A|^2 = |A^{\mathsf{T}}||A| = |E| = 1$, so $|A| = \pm 1$: the value $+1$ for a rotation, $-1$ for a reflection. Note that linearity is part of the definition of $\sigma$, not a consequence of preserving lengths.</p>
+
+<p><strong>Linear systems and the geometry of space</strong></p>
+<p>Every linear equation $a_1x_1 + a_2x_2 + a_3x_3 = b$ with $(a_1,a_2,a_3) \neq \vec{0}$ is a plane in $\mathbb{R}^3$ with normal vector $\vec{n} = (a_1, a_2, a_3)$, so the configuration of a family of planes is read off the two ranks $r(A)$ and $r(A \mid \vec{b})$.</p>
+<p><strong>1) Two planes.</strong></p>
+$$ \begin{cases} a_{11}x_1 + a_{12}x_2 + a_{13}x_3 = b_1 \\ a_{21}x_1 + a_{22}x_2 + a_{23}x_3 = b_2 \end{cases} \qquad\Longleftrightarrow\qquad \begin{pmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \end{pmatrix}\begin{pmatrix} x_1 \\ x_2 \\ x_3\end{pmatrix} = \begin{pmatrix} b_1 \\ b_2 \end{pmatrix} $$
+    
     </div>
   </div>
 
@@ -1005,32 +950,31 @@ $$ (l_1 l_2;\, l_3 l_4) = \frac{\mu\lambda'}{\lambda\mu'} = (P_1 P_2;\, P_3 P_4)
   <div class="page-card" id="p1-pg33">
     <div class="page-number">Page 33</div>
     <div class="page-content">
-      <ul>
-<li>Two planes parallel → no solution → B in Im0 outside.</li>
-</ul>
-<p>$$ r(A) = 1, r(A, B) = 2. $$</p>
-<p>2) Two planes coincide → has solution (two-dimensional space) → B in Im0 inside.</p>
-<p>$$ \vec{x} = \vec{x}_0 + \vec{x} = \vec{x}_0 + k_1 \vec{x}_1 + k_2 \vec{x}_2. $$</p>
-<p>$$ r(A) = 1, r(A, B) = 1. $$</p>
-<p>3) Two planes intersect → has one solution (line) → B in Im0 inside.</p>
-<p>$$ \vec{x} = \vec{x}_0 + \vec{x}. $$</p>
-<p>$$ r(A) = 2, r(A, B) = 2. $$</p>
-<p>2) Plane and line positional relationship</p>
-<p>Line:</p>
-<p>$$ \begin{cases} a_{11} x_1 + a_{12} x_2 + a_{13} x_3 = b_1 \\ a_{21} x_1 + a_{22} x_2 + a_{23} x_3 = b_2 \end{cases} $$</p>
-<p>$$ r(A_0) = r(A_0, B) = 2. $$</p>
-<p>Plane:</p>
-<p>$$ a_{31} x_1 + a_{32} x_2 + a_{33} x_3 = b_3 $$</p>
-<p>Joint: A$\vec{x}$ = B, A ∈ M3(F).</p>
+<ol>
+<li><strong>Parallel and distinct</strong> &mdash; no solution, $\vec{b} \notin R(A)$: the normals are proportional but the constants are not.
+  $$ r(A) = 1, \qquad r(A \mid \vec{b}) = 2 $$
+</li>
+<li><strong>Coincident</strong> &mdash; the solution set is the plane itself, of dimension $3 - 1 = 2$:
+  $$ \vec{x} = \vec{x}_0 + k_1\vec{\xi}_1 + k_2\vec{\xi}_2, \qquad r(A) = r(A \mid \vec{b}) = 1 $$
+</li>
+<li><strong>Intersecting</strong> &mdash; the solution set is a line, of dimension $3 - 2 = 1$:
+  $$ \vec{x} = \vec{x}_0 + k\,\vec{\xi}, \qquad r(A) = r(A \mid \vec{b}) = 2 $$
+</li>
+</ol>
+
+<p><strong>2) A line and a plane.</strong> Present the line as the intersection of two planes and adjoin the third:</p>
+$$ l : \begin{cases} a_{11}x_1 + a_{12}x_2 + a_{13}x_3 = b_1 \\ a_{21}x_1 + a_{22}x_2 + a_{23}x_3 = b_2 \end{cases} \quad \text{with } r(A_0) = r(A_0 \mid \vec{b}) = 2, \qquad \pi : a_{31}x_1 + a_{32}x_2 + a_{33}x_3 = b_3 $$
+<p>so that together $A\vec{x} = \vec{b}$ with $A \in M_{3\times 3}(F)$.</p>
 <ul>
-<li>Plane and line parallel → no solution.</li>
+<li><strong>Parallel, the line outside the plane</strong> &mdash; no solution. The direction vector $\vec{\xi}$ of the line is perpendicular to the normal $\vec{n} = (a_{31}, a_{32}, a_{33})$, but a point of the line does not satisfy the plane's equation:
+  $$ r(A) = 2, \qquad r(A \mid \vec{b}) = 3 $$
+  The distance from the line $\vec{x} = \vec{x}_0 + k\vec{\xi}$ to the plane is then the distance from any one of its points,
+  $$ d = \frac{\big|(\vec{n}, \vec{x}_0) - b_3\big|}{|\vec{n}|} = \frac{\big|a_{31}x_{01} + a_{32}x_{02} + a_{33}x_{03} - b_3\big|}{\sqrt{a_{31}^2 + a_{32}^2 + a_{33}^2}} $$
+</li>
 </ul>
-<p>$$ \begin{array}{|c|c|c|c|} \hline -1 & -2 & -1 & 2 \\ \hline 2 & 2 & 2 & 2 \\ \hline \end{array} $$</p>
-<p>Line:</p>
-<p>$$ \vec{x} = \vec{x}_0 + \vec{x}, \vec{x} \text{ and plane normal vector } (a_{31}, a_{32}, a_{33}) \text{ are perpendicular. } $$</p>
-<p>Distance of line to O:</p>
-<p>$$ \left| \vec{x}_0 - \frac{(\vec{x}_0, \vec{x})}{(\vec{x}, \vec{x})} \vec{x} \right| = \frac{b_3}{\sqrt{a_{31}^2 + a_{32}^2 + a_{33}^2}}. $$</p>
-<p>$$ r(A) = 2, r(A, B) = 3. $$</p>
+<p>The two ranks decide every case: $r(A \mid \vec{b}) > r(A)$ means no solution, and when they agree the solution set has dimension $3 - r(A)$.</p>
+<div class="figure"><img src="images/rank_geometry.png" class="page-img diagram-img" alt="Two planes: parallel, coincident or meeting in a line, with the rank of the coefficient matrix and of the augmented matrix in each case" /></div>
+    
     </div>
   </div>
 
@@ -1038,30 +982,38 @@ $$ (l_1 l_2;\, l_3 l_4) = \frac{\mu\lambda'}{\lambda\mu'} = (P_1 P_2;\, P_3 P_4)
   <div class="page-card" id="p1-pg34">
     <div class="page-number">Page 34</div>
     <div class="page-content">
-      <ul>
-<li>Line in plane -> solution is the original line (-1 dimension) -> B in 2mA range.</li>
-</ul>
-<p>$$d = |\vec{x}_0 - (\frac{\vec{x}_2 \cdot \vec{x}}{|\vec{x}|}) \vec{x}| = \frac{b_2}{\sqrt{a_{31}^2 + a_{32}^2 + a_{33}^2}}$$</p>
-<p>$$r(A) = r(A, \vec{b}) = 2$$</p>
 <ul>
-<li>Line intersects plane at one point -> solution is a line (a vector) -> A is a line, B is a plane.</li>
+<li><strong>The line lies in the plane</strong> &mdash; the solution set is the line itself, of dimension $3 - 2 = 1$, and the third equation adds nothing:
+  $$ r(A) = r(A \mid \vec{b}) = 2, \qquad d = 0 $$
+</li>
+<li><strong>The line meets the plane in one point</strong> &mdash; the solution set is a single point, of dimension $3 - 3 = 0$:
+  $$ r(A) = r(A \mid \vec{b}) = 3 $$
+</li>
 </ul>
-<p>$$n(A) = r(A, \vec{b}) = 3$$</p>
-<p>3) Line-line spatial relationship.</p>
-<p>$$l_1 \left\{ \begin{array}{l} a_{11}x_1 + a_{12}x_2 + a_{13}x_3 = b_1 \\ a_{21}x_1 + a_{22}x_2 + a_{23}x_3 = b_2 \end{array} \right. r(A_1) = r(A_1, \vec{b_1}) = 2$$</p>
-<p>$$l_2 \left\{ \begin{array}{l} a_{31}x_1 + a_{32}x_2 + a_{33}x_3 = b_3 \\ a_{41}x_1 + a_{42}x_2 + a_{43}x_3 = b_4 \end{array} \right. r(A_2) = r(A_2, \vec{b_2}) = 2$$</p>
-<p>Associated: $$A_{4 \times 3} \vec{x} = \vec{b}$$</p>
-<p>1) Intersect -> solution is a point (0 dimension) -> A is a plane, B is a line.</p>
-<p>$$n(A) = r(A, \vec{b}) = 3$$</p>
-<ul>
-<li>Coincide -> infinite solutions A is the same, parallel -> no solution.</li>
-</ul>
-<p>$$\vec{x} = \frac{1}{2} \vec{x} + \frac{2}{3} \vec{x}$$</p>
-<p>$$n(A) = r(A, \vec{b}) = 2$$</p>
-<ul>
-<li>Skew (non-coplanar) -> no solution -> non-coplanar lines in the same plane is skew.</li>
-</ul>
-<p>$$n(A) = 3, r(A, \vec{b}) = 4, \vec{b} \notin R(A)$$</p>
+
+<p><strong>3) Two lines in space.</strong> Present each as a pair of planes:</p>
+$$ l_1 : \begin{cases} a_{11}x_1 + a_{12}x_2 + a_{13}x_3 = b_1 \\ a_{21}x_1 + a_{22}x_2 + a_{23}x_3 = b_2 \end{cases} \quad r(A_1) = r(A_1 \mid \vec{b}_1) = 2 $$
+$$ l_2 : \begin{cases} a_{31}x_1 + a_{32}x_2 + a_{33}x_3 = b_3 \\ a_{41}x_1 + a_{42}x_2 + a_{43}x_3 = b_4 \end{cases} \quad r(A_2) = r(A_2 \mid \vec{b}_2) = 2 $$
+<p>and stack them into one system $A_{4\times 3}\,\vec{x} = \vec{b}$. The four cases are then:</p>
+<ol>
+<li><strong>Intersecting</strong> &mdash; one common point, dimension $3 - 3 = 0$:
+  $$ r(A) = r(A \mid \vec{b}) = 3 $$
+</li>
+<li><strong>Coincident</strong> &mdash; the whole line solves the system, dimension $3 - 2 = 1$:
+  $$ r(A) = r(A \mid \vec{b}) = 2 $$
+</li>
+<li><strong>Parallel and distinct</strong> &mdash; the directions agree, so $r(A) = 2$, but no point is common:
+  $$ r(A) = 2, \qquad r(A \mid \vec{b}) = 3 $$
+</li>
+<li><strong>Skew</strong> &mdash; the directions differ, so $r(A) = 3$, and still no point is common:
+  $$ r(A) = 3, \qquad r(A \mid \vec{b}) = 4, \qquad \vec{b} \notin R(A) $$
+</li>
+</ol>
+<p>So $r(A)$ distinguishes parallel from non-parallel, and the jump to $r(A \mid \vec{b}) = r(A) + 1$ distinguishes "no common point" from "common point". Equivalently, with $\vec{\xi}_1, \vec{\xi}_2$ the directions and $\vec{x}_1, \vec{x}_2$ a point on each line, the two lines are coplanar exactly when the scalar triple product vanishes:</p>
+$$ \big(\vec{\xi}_1 \times \vec{\xi}_2,\ \vec{x}_2 - \vec{x}_1\big) = 0 $$
+<p>and when it does not, the distance between the skew lines is</p>
+$$ d = \frac{\big|(\vec{\xi}_1 \times \vec{\xi}_2,\ \vec{x}_2 - \vec{x}_1)\big|}{|\vec{\xi}_1 \times \vec{\xi}_2|} $$
+    
     </div>
   </div>
 
@@ -1069,36 +1021,27 @@ $$ (l_1 l_2;\, l_3 l_4) = \frac{\mu\lambda'}{\lambda\mu'} = (P_1 P_2;\, P_3 P_4)
   <div class="page-card" id="p1-pg35">
     <div class="page-number">Page 35</div>
     <div class="page-content">
-      <ul>
-<li>Quadratic Forms and Space Analytic Geometry</li>
-</ul>
-<p>For a bilinear form f(α, β) on V(F), let B = {e1, ..., en} be a basis, and let α and β be represented in the basis as:</p>
-<p>α = ∑xiei, β = ∑yiej.</p>
-<p>Then:</p>
-<p>f(α, β) = f(∑xiei, ∑yiej) = ∑xjyjf(ei, ej).</p>
-<p>Given aij = f(ei, ej) (i, j = 1, ..., n). Then:</p>
-<p>f(α, β) = ∑j=1n ∑i=1n aijxjyj = ∑j=1n (a1jx1 + a2jx2 + ... + anjxn)</p>
-<p>= (x1, ..., xn) * (a11 a12 ... a1n</p>
-<p>a21 a22 ... a2n</p>
-<p>...</p>
-<p>an1 an2 ... ann) * (y1</p>
-<p>y2</p>
-<p>...</p>
-<p>yn) = α^T A β.</p>
-<p>A = (aij)_{n×n} = (f(ei, ej))_{n×n} is the matrix of the bilinear form f(α, β) in the basis B.</p>
-<p>Theorem: For a bilinear form f(α, β) in V(F), let B = {e1, ..., en} and B' = {e1', ..., e'n} be two bases. If (e1', ..., e'n) = (e1, ..., en)C, then B' = C^TAC.</p>
-<p>Proof: Let A = (aij)_{n×n}, aij = f(ei, ej); B = (bij)_{n×n}, bij = f(ei', ej'). Let C = (cij)_{n×n}, C^T = (cij^T)_{n×n}.</p>
-<p>Then:</p>
-<p>bij = f(ei', ej') = f(∑k=1n cki ek, ∑m=1n cmj em) = ∑k=1n ∑m=1n cki cmj f(ek, em).</p>
-<p>= ∑k=1n ∑m=1n cki cmj akm = ∑m=1n (∑k=1n cki akm) cmj.</p>
-<p>= ∑m=1n (C^T A)im cmj = (C^T A C)ij, i, j = 1, ..., n.</p>
-<p>∴ B = C^T A C. Thus A is similar to B, A ~ B.</p>
+<p><strong>Quadratic forms and the analytic geometry of space</strong></p>
+<p>Let $f(\alpha, \beta)$ be a bilinear form on $V(F)$ and $B = \{\vec{e}_1, \ldots, \vec{e}_n\}$ a basis. Writing $\alpha = \sum_i x_i\vec{e}_i$ and $\beta = \sum_j y_j\vec{e}_j$ and using bilinearity,</p>
+$$ f(\alpha, \beta) = f\left(\sum_{i} x_i\vec{e}_i,\ \sum_{j} y_j\vec{e}_j\right) = \sum_{i=1}^{n}\sum_{j=1}^{n} x_i y_j\, f(\vec{e}_i, \vec{e}_j) $$
+<p>Setting $a_{ij} = f(\vec{e}_i, \vec{e}_j)$,</p>
+$$ f(\alpha, \beta) = \sum_{i=1}^{n}\sum_{j=1}^{n} a_{ij}x_iy_j = (x_1, \ldots, x_n)\begin{pmatrix} a_{11} & a_{12} & \cdots & a_{1n} \\ a_{21} & a_{22} & \cdots & a_{2n} \\ \vdots & \vdots & & \vdots \\ a_{n1} & a_{n2} & \cdots & a_{nn}\end{pmatrix}\begin{pmatrix} y_1 \\ y_2 \\ \vdots \\ y_n\end{pmatrix} = X^{\mathsf{T}}AY $$
+<p>and $A = (a_{ij})_{n\times n} = \big(f(\vec{e}_i, \vec{e}_j)\big)_{n\times n}$ is the <strong>matrix of the bilinear form</strong> in the basis $B$.</p>
+<p><strong>Theorem (change of basis).</strong> If $B' = \{\vec{e}_1', \ldots, \vec{e}_n'\}$ is another basis with $(\vec{e}_1', \ldots, \vec{e}_n') = (\vec{e}_1, \ldots, \vec{e}_n)C$, and $A$, $A'$ are the matrices of $f$ in $B$, $B'$, then</p>
+$$ A' = C^{\mathsf{T}}A\,C $$
+<p><strong>Proof.</strong> With $\vec{e}_i' = \sum_{k} c_{ki}\vec{e}_k$,</p>
+$$ a_{ij}' = f(\vec{e}_i', \vec{e}_j') = f\left(\sum_{k=1}^{n} c_{ki}\vec{e}_k,\ \sum_{m=1}^{n} c_{mj}\vec{e}_m\right) = \sum_{k=1}^{n}\sum_{m=1}^{n} c_{ki}\,c_{mj}\,f(\vec{e}_k, \vec{e}_m) = \sum_{m=1}^{n}\left(\sum_{k=1}^{n} c_{ki}\,a_{km}\right)c_{mj} $$
+$$ = \sum_{m=1}^{n}\big(C^{\mathsf{T}}A\big)_{im}\,c_{mj} = \big(C^{\mathsf{T}}AC\big)_{ij}, \qquad i, j = 1, \ldots, n \qquad \blacksquare $$
+<p><strong>Congruence.</strong> Two matrices related this way are called <strong>congruent</strong>, written $A \simeq A'$. This is <em>not</em> similarity: similarity uses $C^{-1}AC$ and describes one linear transformation in different bases, congruence uses $C^{\mathsf{T}}AC$ and describes one bilinear form in different bases. The two coincide only when $C$ is orthogonal, $C^{\mathsf{T}} = C^{-1}$ &mdash; which is why the spectral theorem, where $C$ may be taken orthogonal, is so useful for quadratic forms.</p>
+<p>Congruence is an equivalence relation:</p>
 <ul>
-<li>Similarity of Matrices</li>
+<li><strong>Reflexive:</strong> $A = E^{\mathsf{T}}AE$.</li>
+<li><strong>Symmetric:</strong> if $A' = C^{\mathsf{T}}AC$ with $C$ invertible, then $A = (C^{-1})^{\mathsf{T}}A'C^{-1}$.</li>
+<li><strong>Transitive:</strong> if $A_1 = P_1^{\mathsf{T}}A_2P_1$ and $A_2 = P_2^{\mathsf{T}}A_3P_2$, then
+  $$ A_1 = P_1^{\mathsf{T}}P_2^{\mathsf{T}}A_3P_2P_1 = (P_2P_1)^{\mathsf{T}}A_3\,(P_2P_1) $$
+</li>
 </ul>
-<p>Reflexivity: ∀A ∈ Mn(F), A ~ A: A = E^T A E</p>
-<p>Symmetry: ∀A, B ∈ Mn(F), if A ~ B then B ~ A: A = C^T B C, B = (C^T)^T A C C^T.</p>
-<p>Transitivity: ∀A, B ∈ Mn(F), A = P1^T B P1, B = P2^T C P2. ∴ A = P1^T P2^T C P2 P1 = (P2 P1)^T C (P2 P1).</p>
+    
     </div>
   </div>
 
