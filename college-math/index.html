@@ -1049,26 +1049,26 @@ $$ = \sum_{m=1}^{n}\big(C^{\mathsf{T}}A\big)_{im}\,c_{mj} = \big(C^{\mathsf{T}}A
   <div class="page-card" id="p1-pg36">
     <div class="page-number">Page 36</div>
     <div class="page-content">
-      <ul>
-<li>Real symmetric matrices can be transformed into a simpler form (symmetric form) through the method of orthogonal diagonalization.</li>
-</ul>
-<p>(1) Quadratic form - symmetric bilinear function.</p>
-<p>$$f(\vec{x},\vec{y}) = f(\vec{y},\vec{x}) \Rightarrow symmetric bilinear function eg. Euclidean space inner product (\vec{x},\vec{y}).$$</p>
-<p>$$f(\vec{x},\vec{y}) = -f(\vec{y},\vec{x}) \Rightarrow antisymmetric bilinear function eg. n-th order determinant D(x1...xn) antisymmetric function. f(x1...xn) = ∑aijxixj + ∑2aijxixj = ∑aijxixj = xTAx is symmetric bilinear function. A is a real symmetric matrix. Called n-order quadratic form.</p>
-<p>(2) For symmetric bilinear functions (quadratic forms), the matrix can be transformed under different bases:</p>
-<p>$$f(\vec{x},\vec{x}) = \vec{x}^T A \vec{x} = (\vec{y}^T)^T A (\vec{y}^T). C is the base transformation matrix.</p>
-<p>= \vec{y}^T (C^T A C) \vec{y}.</p>
-<p>For a quadratic form, we hope to find a basis such that f(\vec{x},\vec{x}) is simplest in this basis:</p>
-<p>If C^T A C = diag(d1, d2...dn) → A's symmetric form.</p>
-<p>(3) In fact, any real symmetric matrix (quadratic form) can be transformed into a diagonal matrix with orthogonal matrix Q such that:</p>
-<p>Q^T A Q = Q^T A Q = diag(λ1, λ2...λn).</p>
-<p>Proof: 1. Real symmetric matrices can be diagonalized first: all eigenvalues are real.</p>
-<p>Assume λ = λ, according to λx = λx, (A)^T = A.</p>
-<p>x(Ax)^T = (x^T)^T(λx) = (x^T)^T A x = (x^T)^T (A^T x)</p>
-<p>= (Ax)^T x = (λx)^T x = x(λx)^T x</p>
-<p>∴ x = λ.</p>
-<p>2. If A is an n-order real symmetric matrix, then there exists an n-order orthogonal matrix Q such that Q^T A Q = diag(λ1, λ2...λn).</p>
-<p>For an n-order real symmetric matrix, if λ is an eigenvalue of A, then A^T x = λx.</p>
+<p>A real symmetric matrix can be brought to diagonal form by an <em>orthogonal</em> change of basis, which is both a similarity and a congruence at once.</p>
+<p><strong>(1) Quadratic forms and symmetric bilinear functions.</strong> A bilinear $f$ is</p>
+$$ \text{symmetric if } f(\vec{x}, \vec{y}) = f(\vec{y}, \vec{x}), \qquad \text{antisymmetric if } f(\vec{x}, \vec{y}) = -f(\vec{y}, \vec{x}) $$
+<p>The Euclidean inner product is the standard symmetric example; the $n$-th order determinant $D(\vec{x}_1, \ldots, \vec{x}_n)$, as a function of its columns, is the standard antisymmetric multilinear one. Collecting the mixed terms of a general quadratic expression,</p>
+$$ f(x_1, \ldots, x_n) = \sum_{i=1}^{n} a_{ii}x_i^2 + \sum_{i &lt; j} 2a_{ij}x_ix_j = \sum_{i=1}^{n}\sum_{j=1}^{n} a_{ij}x_ix_j = \vec{x}^{\mathsf{T}}A\vec{x}, \qquad a_{ij} = a_{ji} $$
+<p>so every <strong>quadratic form</strong> of order $n$ corresponds to exactly one real symmetric matrix $A$, and conversely.</p>
+<p><strong>(2) Change of basis.</strong> Under $\vec{x} = C\vec{y}$ with $C$ invertible,</p>
+$$ f(\vec{x}, \vec{x}) = \vec{x}^{\mathsf{T}}A\vec{x} = (C\vec{y})^{\mathsf{T}}A(C\vec{y}) = \vec{y}^{\mathsf{T}}\big(C^{\mathsf{T}}AC\big)\vec{y} $$
+<p>and the aim is to choose $C$ so that the form is as simple as possible. If</p>
+$$ C^{\mathsf{T}}AC = \operatorname{diag}(d_1, d_2, \ldots, d_n) $$
+<p>then $f = d_1y_1^2 + \cdots + d_ny_n^2$: a sum of squares, with no cross terms. This is the <strong>canonical form</strong> of the quadratic form.</p>
+<p><strong>(3) Theorem.</strong> For every real symmetric $A$ there is an <em>orthogonal</em> $Q$ with</p>
+$$ Q^{\mathsf{T}}AQ = Q^{-1}AQ = \operatorname{diag}(\lambda_1, \lambda_2, \ldots, \lambda_n) $$
+<p>the $\lambda_i$ being the eigenvalues of $A$.</p>
+<p><strong>Proof, part 1: every eigenvalue of a real symmetric matrix is real.</strong> Let $A\vec{x} = \lambda\vec{x}$ with $\vec{x} \neq \vec{0}$, allowing complex $\lambda$ and $\vec{x}$ for the moment, and take conjugate transposes. Since $A$ is real and symmetric, $\bar{A} = A$ and $A^{\mathsf{T}} = A$, so</p>
+$$ \overline{\vec{x}}^{\,\mathsf{T}}A\vec{x} = \overline{\vec{x}}^{\,\mathsf{T}}(\lambda\vec{x}) = \lambda\,\overline{\vec{x}}^{\,\mathsf{T}}\vec{x} $$
+$$ \overline{\vec{x}}^{\,\mathsf{T}}A\vec{x} = \big(A\overline{\vec{x}}\big)^{\mathsf{T}}\vec{x} = \big(\overline{A\vec{x}}\big)^{\mathsf{T}}\vec{x} = \overline{\lambda}\,\overline{\vec{x}}^{\,\mathsf{T}}\vec{x} $$
+<p>Subtracting, $(\lambda - \overline{\lambda})\,\overline{\vec{x}}^{\,\mathsf{T}}\vec{x} = 0$; and $\overline{\vec{x}}^{\,\mathsf{T}}\vec{x} = \sum_i |x_i|^2 > 0$, so $\lambda = \overline{\lambda}$ and $\lambda \in \mathbb{R}$. The eigenvector may then be taken real as well, since $(A - \lambda E)\vec{x} = \vec{0}$ is a real system. $\blacksquare$</p>
+<p><strong>Part 2</strong> &mdash; the construction of $Q$ &mdash; is on the next page, by induction on $n$.</p>
+    
     </div>
   </div>
 
@@ -1096,28 +1096,30 @@ $$ = \sum_{m=1}^{n}\big(C^{\mathsf{T}}A\big)_{im}\,c_{mj} = \big(C^{\mathsf{T}}A
   <div class="page-card" id="p1-pg38">
     <div class="page-number">Page 38</div>
     <div class="page-content">
-      <ul>
-<li>Completing the Square Method.</li>
-</ul>
-<p>If the quadratic form has mixed terms, then complete the square term by term, and move all mixed terms into the complete square terms. This will yield an upper triangular matrix with 1s on the diagonal.</p>
-<p>If the quadratic form only has mixed terms, first perform a simple transformation that produces a mixed term, then follow the above method to complete the square and eliminate all mixed terms to form a complete square form.</p>
-<ul>
-<li>Elementary Transformation Method.</li>
-</ul>
-<p>Using mathematical induction, it can be proven that for any real symmetric matrix A, there exists an elementary matrix (addition, multiplication, permutation) P1P2...Pn such that Pn^T...P1^TAP1P2...Pn = diag(d1, d2, ..., dn).</p>
-<p>The transformation matrix C = P1P2...Pn = E. P1P2...Pn.</p>
-<p>Therefore, (A) can be transformed into a diagonal matrix through the same type of elementary row and column transformations. Correspondingly, E can be transformed into C.</p>
-<p>From the elementary transformation method, it can be seen that the combined standard form is not unique, but can be transformed into the form diag(1, ..., 1, -1, ..., -1, 0, ..., 0). The rank of the matrix is equal to the sum of the positive and negative eigenvalues.</p>
-<p>The necessary and sufficient condition for two n-order real symmetric matrices A and B to be equivalent is that their positive and negative eigenvalues are equal.</p>
-<ul>
-<li>Standard Equation and Classification of Quadratic Curves. & Classification of Quadratic Surfaces.</li>
-</ul>
-<p>By transforming the quadratic form F(x1, x2, x3) = 0 into the standard form (the normal form) through orthogonal transformation, we can determine the type of the quadratic curve.</p>
-<p>The standard form of the ellipsoid: $$\frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1$$.</p>
-<p>The standard form of the single-leaf hyperboloid: $$\frac{x^2}{a^2} + \frac{y^2}{b^2} - \frac{z^2}{c^2} = 1$$.</p>
-<p>The standard form of the double-leaf hyperboloid: $$-\frac{x^2}{a^2} + \frac{y^2}{b^2} - \frac{z^2}{c^2} = 1$$.</p>
-<p>The standard form of the elliptic paraboloid: $$z = \frac{x^2}{a^2} + \frac{y^2}{b^2}$$.</p>
-<p>The standard form of the hyperbolic paraboloid (hyperboloid of one sheet): $$\frac{x^2}{a^2} - \frac{y^2}{b^2} = 2pz$$.</p>
+<p><strong>Reduction by completing the square.</strong> If the form contains a square term, say $a_{11} \neq 0$, collect every term containing $x_1$ and complete the square:</p>
+$$ f = a_{11}\left(x_1 + \frac{a_{12}}{a_{11}}x_2 + \cdots + \frac{a_{1n}}{a_{11}}x_n\right)^{2} + g(x_2, \ldots, x_n) $$
+<p>then repeat on $g$. Each step is a substitution with an upper triangular matrix having $1$ on the diagonal, so the overall $C$ is invertible.</p>
+<p>If the form has <em>no</em> square term, say $a_{12} \neq 0$, first substitute $x_1 = y_1 + y_2$, $x_2 = y_1 - y_2$, $x_k = y_k$ $(k \ge 3)$, which produces $2a_{12}(y_1^2 - y_2^2)$, and then proceed as above.</p>
+
+<p><strong>Reduction by elementary operations.</strong> By induction, for any real symmetric $A$ there are elementary matrices $P_1, \ldots, P_m$ with</p>
+$$ P_m^{\mathsf{T}}\cdots P_1^{\mathsf{T}}\,A\,P_1\cdots P_m = \operatorname{diag}(d_1, \ldots, d_n), \qquad C = P_1P_2\cdots P_m $$
+<p>In practice: perform a column operation on $A$ and immediately the <em>same</em> operation on the rows, which keeps the matrix symmetric; carrying $E$ alongside under the column operations alone turns it into $C$.</p>
+
+<p><strong>Sylvester's law of inertia.</strong> The canonical form is not unique, but scaling each variable by $1/\sqrt{|d_i|}$ always brings it to</p>
+$$ \operatorname{diag}(\underbrace{1, \ldots, 1}_{p},\ \underbrace{-1, \ldots, -1}_{q},\ \underbrace{0, \ldots, 0}_{n-p-q}) $$
+<p>and the numbers $p$ (the positive index of inertia) and $q$ are the same for every reduction. The rank is $r = p + q$ and the <strong>signature</strong> is $p - q$. Hence:</p>
+<p><strong>Two real symmetric matrices of order $n$ are congruent if and only if they have the same rank and the same positive index of inertia</strong> &mdash; equivalently the same number of positive and of negative eigenvalues. (Congruent, not similar: similarity would require the eigenvalues themselves to agree.)</p>
+
+<p><strong>Classification of quadrics.</strong> An orthogonal change of coordinates removes the cross terms from $F(x_1, x_2, x_3) = 0$ and a translation removes the linear ones, leaving a canonical equation whose signs identify the surface:</p>
+$$ \text{ellipsoid:} \quad \frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1 $$
+$$ \text{hyperboloid of one sheet:} \quad \frac{x^2}{a^2} + \frac{y^2}{b^2} - \frac{z^2}{c^2} = 1 $$
+$$ \text{hyperboloid of two sheets:} \quad \frac{x^2}{a^2} - \frac{y^2}{b^2} - \frac{z^2}{c^2} = 1 $$
+$$ \text{cone:} \quad \frac{x^2}{a^2} + \frac{y^2}{b^2} - \frac{z^2}{c^2} = 0 $$
+$$ \text{elliptic paraboloid:} \quad z = \frac{x^2}{a^2} + \frac{y^2}{b^2} $$
+$$ \text{hyperbolic paraboloid (saddle):} \quad 2pz = \frac{x^2}{a^2} - \frac{y^2}{b^2} $$
+<p>So the quadratic part alone, through the signs of its three eigenvalues, decides the type: three of one sign gives an ellipsoid, two of one and one of the other a hyperboloid or cone, and a zero eigenvalue a paraboloid or cylinder.</p>
+<div class="figure"><img src="images/quadrics.png" class="page-img diagram-img" alt="The quadric surfaces: ellipsoid, hyperboloid of one sheet, hyperboloid of two sheets, cone, elliptic paraboloid and hyperbolic paraboloid, with the signs of the three eigenvalues" /></div>
+    
     </div>
   </div>
 
@@ -1125,39 +1127,41 @@ $$ = \sum_{m=1}^{n}\big(C^{\mathsf{T}}A\big)_{im}\,c_{mj} = \big(C^{\mathsf{T}}A
   <div class="page-card" id="p1-pg39">
     <div class="page-number">Page 39</div>
     <div class="page-content">
-      <ul>
-<li>Positive definite quadratic forms and positive definite matrices, other definite quadratic forms.</li>
-</ul>
-<p>For any vector x ≠ 0 (x ∈ R^n), if x^T A x > 0, then f(x, x) = f(x_1, x_2, ..., x_n) = x^T A x is a positive definite form. A is a positive definite matrix.</p>
+<p><strong>Positive definite forms and positive definite matrices</strong></p>
+<p>$f(\vec{x}) = \vec{x}^{\mathsf{T}}A\vec{x}$ is <strong>positive definite</strong> when $\vec{x}^{\mathsf{T}}A\vec{x} > 0$ for every $\vec{x} \neq \vec{0}$ in $\mathbb{R}^n$; $A$ is then a positive definite matrix.</p>
 <ul>
-<li>n-variable quadratic form (standard form) f = a_1 x_1^2 + ... + a_n x_n^2 is positive definite ⇔ a_i > 0 (i = 1, ..., n).</li>
+<li><strong>A form already in canonical shape</strong>, $f = a_1x_1^2 + \cdots + a_nx_n^2$, is positive definite $\iff$ every $a_i > 0$.
+  <p><em>Sufficiency</em> is immediate: a sum of positive multiples of squares, not all zero, is positive. <em>Necessity</em>: if some $a_i \le 0$, take $x_i = 1$ and the rest $0$; then $f = a_i \le 0$, contradicting definiteness.</p>
+</li>
+<li><strong>Congruence preserves definiteness.</strong> If $\vec{x} = C\vec{y}$ with $C$ invertible, then $\vec{y} \neq \vec{0} \Rightarrow \vec{x} \neq \vec{0}$, so $\vec{y}^{\mathsf{T}}(C^{\mathsf{T}}AC)\vec{y} = \vec{x}^{\mathsf{T}}A\vec{x} > 0$. Positive definiteness is thus a property of the congruence class.</li>
 </ul>
-<p>[Proof of necessity: obviously.]</p>
-<p>[Proof of sufficiency: Assume a_i ≤ 0. Take x_i = 1, x_j = 0 (j ≠ i). Then f(0, ..., 0, 1, 0, ..., 0) = a_i ≤ 0. Contradiction.]</p>
+<p>Combining these with Sylvester's law, the following are equivalent for a real symmetric $A$ of order $n$:</p>
+<ol>
+<li>$A$ is positive definite;</li>
+<li>the positive index of inertia is $p = n$, i.e. $C^{\mathsf{T}}AC = E$ for some invertible $C$;</li>
+<li>$A = P^{\mathsf{T}}P$ for some invertible $P$;</li>
+<li>all $n$ eigenvalues of $A$ are positive;</li>
+<li>all $n$ <em>leading</em> principal minors are positive (Sylvester's criterion),
+  $$ \det A_k = \begin{vmatrix} a_{11} & a_{12} & \cdots & a_{1k} \\ a_{21} & a_{22} & \cdots & a_{2k} \\ \vdots & \vdots & & \vdots \\ a_{k1} & a_{k2} & \cdots & a_{kk}\end{vmatrix} > 0, \qquad k = 1, 2, \ldots, n $$
+</li>
+</ol>
+<p><strong>(2) $\Rightarrow$ (3).</strong> From $C^{\mathsf{T}}AC = E$ we get $A = (C^{\mathsf{T}})^{-1}C^{-1} = (C^{-1})^{\mathsf{T}}C^{-1}$, so $P = C^{-1}$ works.</p>
+<p><strong>(3) $\Rightarrow$ (4).</strong> Let $A\vec{x} = \lambda\vec{x}$ with $\vec{x} \neq \vec{0}$. Then</p>
+$$ \lambda\,(\vec{x}, \vec{x}) = \vec{x}^{\mathsf{T}}A\vec{x} = \vec{x}^{\mathsf{T}}P^{\mathsf{T}}P\vec{x} = (P\vec{x},\ P\vec{x}) > 0 $$
+<p>since $P$ invertible gives $P\vec{x} \neq \vec{0}$; and $(\vec{x},\vec{x}) > 0$, so $\lambda > 0$.</p>
+<p>Also $A$ is positive definite $\iff A^{\mathsf{T}}$ is, since $A$ is symmetric and the two are equal.</p>
+
+<p><strong>Theorem.</strong> If $\vec{x}^{\mathsf{T}}A\vec{x}$ is positive definite, then every diagonal entry $a_{ii} > 0$ and $\det A > 0$.</p>
+<p><strong>Proof.</strong> 1) Take $\vec{x} = (0, \ldots, 0, 1, 0, \ldots, 0)^{\mathsf{T}}$ with the $1$ in place $i$. Then $\vec{x}^{\mathsf{T}}A\vec{x} = a_{ii} > 0$. 2) Writing $A = P^{\mathsf{T}}P$, $\det A = \det P^{\mathsf{T}}\det P = (\det P)^2 > 0$, the square being non-zero because $P$ is invertible. $\blacksquare$</p>
+
+<p><strong>The other classes.</strong> With $p$ and $q$ the positive and negative indices and $r = p + q$ the rank:</p>
 <ul>
-<li>If f = x^T A x is positive definite, then f = P^T (C^T A C) P is positive definite, where P = C^T. C is invertible.</li>
+<li><strong>Negative definite</strong> &mdash; $\vec{x}^{\mathsf{T}}A\vec{x} &lt; 0$ for all $\vec{x} \neq \vec{0}$; $p = 0$, $q = n$; $-A$ is positive definite; the leading principal minors alternate in sign, $\det A_k &lt; 0$ for odd $k$ and $> 0$ for even $k$.</li>
+<li><strong>Positive semidefinite</strong> &mdash; $\vec{x}^{\mathsf{T}}A\vec{x} \ge 0$ for all $\vec{x}$; $p = r \le n$; <em>all</em> principal minors (not only the leading ones) are $\ge 0$.</li>
+<li><strong>Negative semidefinite</strong> &mdash; $\vec{x}^{\mathsf{T}}A\vec{x} \le 0$ for all $\vec{x}$; $q = r \le n$.</li>
+<li><strong>Indefinite</strong> &mdash; $p > 0$ and $q > 0$; the form takes both signs.</li>
 </ul>
-<ul>
-<li>A is positive definite ⇔ A has n positive eigenvalues, i.e., P^T A P = E.</li>
-</ul>
-<ul>
-<li>A is positive definite ⇔ ∃ invertible P, A = P^T P.</li>
-</ul>
-<p>∵ A ≈ E. ∵ C invertible, C^T A C = E. ∴ A = (C^T)^{-1} C^T. Let P = C^T, we get.</p>
-<ul>
-<li>A is positive definite ⇔ A has n eigenvalues λ_1, ..., λ_n all greater than zero.</li>
-</ul>
-<p>Let λ be an eigenvalue of A. ∴ For any non-zero vector x ≠ 0, A x = λ x. ∴ A = P^T P.</p>
-<p>∴ (P^T P) x = λ x. ∴ (P^T x) (P x) = λ (x^T x). ∴ (P x, P x) = λ (x^T x). ∴ (P x, P x) > 0. ∴ λ > 0.</p>
-<ul>
-<li>A is positive definite ⇔ A^T is positive definite.</li>
-</ul>
-<ul>
-<li>A is positive definite ⇔ A has n positive principal minors. i.e., det A_k = det $$\begin{vmatrix} a_{11} & a_{12} & ... & a_{1k} \\ a_{21} & a_{22} & ... & a_{2k} \\ ... & ... & ... & ... \\ a_{k1} & a_{k2} & ... & a_{kk} \end{vmatrix}$$ > 0. k = 1, 2, ..., n.</li>
-</ul>
-<p>Theorem: If x^T A x is positive definite, then A has all positive diagonal elements a_{ii} > 0; A has a positive determinant.</p>
-<p>Proof: 1) ∵ x^T A x = ∑_{i=1}^n a_{ii} x_i^2 is positive definite. ∴ Take x = (0, ..., 1, 0, ..., 0) and let the 1st element be 1. Then x^T A x = a_{ii} x_i^2 = a_{ii} > 0. 2) ∵ A is positive definite. ∴ ∃ invertible P such that A = P^T P. ∴ |A| = |P| |P| = |P|^2 > 0.</p>
-<p>If x^T A x &lt; 0: Negative definite. Characteristic index = n; -A is definite. Odd-order minors &lt; 0, even-order minors > 0. If x^T A x ≥ 0: Semi-definite. Characteristic index = r(A); A has all principal minors ≥ 0. If x^T A x ≤ 0: Negative definite. Characteristic index = r(A).</p>
+    
     </div>
   </div>
 
@@ -1165,52 +1169,31 @@ $$ = \sum_{m=1}^{n}\big(C^{\mathsf{T}}A\big)_{im}\,c_{mj} = \big(C^{\mathsf{T}}A
   <div class="page-card" id="p1-pg40">
     <div class="page-number">Page 40</div>
     <div class="page-content">
-      <p><strong>Chapter 7. Differential Geometry</strong></p>
-<p><strong>R³ Curves and Surfaces in the Neighborhood of a Point</strong></p>
-<ul>
-<li>Vector Functions</li>
-</ul>
-<p>$$\vec{F}(t) = (x(t), y(t), z(t))$$</p>
-<p><strong>1.1 Derivative</strong></p>
-<p>$$\vec{F}(t_0) = \lim_{\Delta t \to 0} \frac{\vec{F}(t_0 + \Delta t) - \vec{F}(t_0)}{\Delta t} = (\dot{x}(t_0), \dot{y}(t_0), \dot{z}(t_0))$$</p>
-<p>If $\|\vec{F}(t_0)\| \neq 0$, then $t_0$ is a regular point, otherwise it is a singular point.</p>
-<p>When all points on C are regular points, C is a regular curve. If $\vec{F}(t)$ is continuous and non-zero on $[a, b]$, C is a smooth curve.</p>
-<ul>
-<li>$$\frac{d}{dt} (\vec{F}_1 \cdot \vec{F}_2) = \frac{d\vec{F}_1}{dt} \cdot \vec{F}_2 + \vec{F}_1 \cdot \frac{d\vec{F}_2}{dt}$$</li>
-</ul>
-<ul>
-<li>$$\frac{d}{dt} (\vec{F}_1 \times \vec{F}_2) = \frac{d\vec{F}_1}{dt} \times \vec{F}_2 + \vec{F}_1 \times \frac{d\vec{F}_2}{dt}$$</li>
-</ul>
-<ul>
-<li>$$\frac{d}{dt} (\vec{F}_1, \vec{F}_2, \vec{F}_3) = (\frac{d\vec{F}_1}{dt}, \vec{F}_2, \vec{F}_3) + (\vec{F}_1, \frac{d\vec{F}_2}{dt}, \vec{F}_3) + (\vec{F}_1, \vec{F}_2, \frac{d\vec{F}_3}{dt}) = \frac{d}{dt} (\vec{F}_1, \vec{F}_2, \vec{F}_3)$$</li>
-</ul>
-<ul>
-<li>$$\vec{F}^{(n)}(t) = (x^{(n)}(t), y^{(n)}(t), z^{(n)}(t))$$</li>
-</ul>
-<ul>
-<li>$$\vec{F}(t + \Delta t) = \vec{F}(t) + \vec{F}(t) \Delta t + \cdots + \frac{1}{n!} \vec{F}^{(n)}(t) (\Delta t)^n + \sum (\Delta t)^n$$</li>
-</ul>
-<p><strong>1.2 Integral</strong></p>
-<p>$$\int \vec{F}(t) dt = \vec{F}(t) + \vec{C}$$</p>
-<p>$$\int_a^b \vec{F}(t) dt = \vec{F}(b) - \vec{F}(a)$$</p>
-<ul>
-<li>General Parametric and Arc Length Parametric Descriptions of Frenet Frame (Natural Coordinate System)</li>
-</ul>
-<p><strong>Definition</strong></p>
-<p>$$\vec{T} = \frac{d\vec{F}}{dt}, \quad \vec{T} = \frac{d\vec{F}}{ds}$$</p>
-<p><strong>Arc Length Differentiation</strong></p>
-<p>$$ds = \|\vec{F}(t)\| dt = \sqrt{x^2 + y^2 + z^2} dt$$</p>
-<p>If $\vec{F} \neq 0$ (regular), then $\frac{ds}{dt} = \|\vec{F}\| = \|\frac{d\vec{F}}{dt}\| > 0$. Thus, $s(t) = \int_0^t \sqrt{x^2 + y^2 + z^2} dt$</p>
-<p>$$= \int_0^x \sqrt{1 + [y'(s)]^2} ds = \int_0^x \sqrt{[F^2(s)] + [F'(s)]^2} ds$$</p>
-<p>The inverse function $t = t(s)$ exists.</p>
-<p>Therefore, there must be a curve C with arc length s as the parameter.</p>
-<p>$$\vec{F} = \vec{F}(s) = (x(s), y(s), z(s))$$</p>
-<p><strong>Frenet Frame</strong></p>
-<ul>
-<li><strong>Tangent vector</strong>: $\vec{T}$</li>
-<li><strong>Normal vector</strong>: $\vec{N}$</li>
-<li><strong>Binormal vector</strong>: $\vec{B}$</li>
-</ul>
+<h3>Chapter 7. Differential Geometry</h3>
+<p><strong>Curves and surfaces in $\mathbb{R}^3$, near a point</strong></p>
+<p><strong>1. Vector functions.</strong> $\vec{r}(t) = \big(x(t),\, y(t),\, z(t)\big)$.</p>
+<p><strong>1.1 Derivative.</strong></p>
+$$ \vec{r}\,'(t_0) = \lim_{\Delta t \to 0}\frac{\vec{r}(t_0 + \Delta t) - \vec{r}(t_0)}{\Delta t} = \big(\dot{x}(t_0),\, \dot{y}(t_0),\, \dot{z}(t_0)\big) $$
+<p>If $\|\vec{r}\,'(t_0)\| \neq 0$ then $t_0$ is a <strong>regular</strong> point, otherwise a singular one. A curve all of whose points are regular is a regular curve; if in addition $\vec{r}\,'(t)$ is continuous and non-zero on $[a, b]$, the curve is <strong>smooth</strong>.</p>
+<p>The product rules carry over, with the order kept in the cross product:</p>
+$$ \frac{d}{dt}\big(\vec{r}_1 \cdot \vec{r}_2\big) = \vec{r}_1\,' \cdot \vec{r}_2 + \vec{r}_1 \cdot \vec{r}_2\,' $$
+$$ \frac{d}{dt}\big(\vec{r}_1 \times \vec{r}_2\big) = \vec{r}_1\,' \times \vec{r}_2 + \vec{r}_1 \times \vec{r}_2\,' $$
+$$ \frac{d}{dt}\big(\vec{r}_1, \vec{r}_2, \vec{r}_3\big) = \big(\vec{r}_1\,', \vec{r}_2, \vec{r}_3\big) + \big(\vec{r}_1, \vec{r}_2\,', \vec{r}_3\big) + \big(\vec{r}_1, \vec{r}_2, \vec{r}_3\,'\big) $$
+<p>the last for the scalar triple product. Higher derivatives are taken componentwise, and Taylor's formula holds componentwise too:</p>
+$$ \vec{r}^{\,(n)}(t) = \big(x^{(n)}(t),\, y^{(n)}(t),\, z^{(n)}(t)\big) $$
+$$ \vec{r}(t + \Delta t) = \vec{r}(t) + \vec{r}\,'(t)\,\Delta t + \frac{1}{2!}\vec{r}\,''(t)(\Delta t)^2 + \cdots + \frac{1}{n!}\vec{r}^{\,(n)}(t)(\Delta t)^n + \vec{\varepsilon}\,(\Delta t)^n, \qquad \vec{\varepsilon} \to \vec{0} $$
+<p><strong>1.2 Integral.</strong></p>
+$$ \int \vec{r}\,'(t)\,dt = \vec{r}(t) + \vec{C}, \qquad \int_a^b \vec{r}\,'(t)\,dt = \vec{r}(b) - \vec{r}(a) $$
+
+<p><strong>2. Arc length and the natural parameter.</strong> The element of arc is</p>
+$$ ds = \|\vec{r}\,'(t)\|\,dt = \sqrt{\dot{x}^2 + \dot{y}^2 + \dot{z}^2}\;dt $$
+<p>For a regular curve $\dfrac{ds}{dt} = \|\vec{r}\,'(t)\| > 0$, so</p>
+$$ s(t) = \int_{t_0}^{t} \sqrt{\dot{x}^2 + \dot{y}^2 + \dot{z}^2}\;d\tau $$
+<p>is strictly increasing and has an inverse $t = t(s)$. Every regular curve can therefore be reparametrised by arc length,</p>
+$$ \vec{r} = \vec{r}(s) = \big(x(s),\, y(s),\, z(s)\big), \qquad \|\vec{r}\,'(s)\| = 1 $$
+<p>(For a plane curve $y = y(x)$ this is the familiar $s = \int \sqrt{1 + y'(x)^2}\,dx$.) The parametrisation by $s$ is called the <strong>natural</strong> one, and it is what makes the moving frame below orthonormal automatically.</p>
+<p><strong>The Frenet frame</strong> at a point consists of the unit <strong>tangent</strong> $\vec{T}$, the principal <strong>normal</strong> $\vec{N}$, and the <strong>binormal</strong> $\vec{B}$, constructed on the next pages.</p>
+    
     </div>
   </div>
 
@@ -1218,30 +1201,25 @@ $$ = \sum_{m=1}^{n}\big(C^{\mathsf{T}}A\big)_{im}\,c_{mj} = \big(C^{\mathsf{T}}A
   <div class="page-card" id="p1-pg41">
     <div class="page-number">Page 41</div>
     <div class="page-content">
-      <ul>
-<li>Tangent and Normal Plane</li>
-</ul>
-<p>Given $\vec{F} = \vec{F}(s) = (x(s), y(s), z(s))$ for $a \leq s \leq b$.</p>
-<p>For $s_0 \in [a, b]$, the tangent vector $\vec{T} = \frac{d\vec{F}}{ds}$ (with $\|\vec{T}\| = \frac{1}{ds} = 1$).</p>
-<p>The tangent line equation is $\vec{P} = \vec{F}(s_0) + \lambda \vec{T} = \vec{F}(s_0) + \lambda \vec{T}(s_0)$.</p>
-<p>The normal plane equation is $(\vec{P} - \vec{F}(s_0)) \cdot \vec{T}(s_0) = 0$.</p>
-<p>Where, $\vec{P} = (x, y, z)$ is a point.</p>
-<p>With $t$ as a parameter:</p>
-<p>The tangent vector $\vec{T} = \frac{d\vec{F}}{ds} = \frac{d\vec{F}}{dt} \frac{dt}{ds} = \frac{\vec{F}(t)}{\|\frac{d\vec{F}}{dt}\|} = \frac{\vec{F}(t)}{\|\vec{F}(t)\|}$.</p>
-<p>At point $\vec{F}(t_0)$,</p>
-<p>The tangent line equation is $\vec{P} = \vec{F}(t_0) + \lambda \vec{T}(t_0)$.</p>
-<p>The normal plane equation is $\vec{T}(t_0) \cdot (\vec{P} - \vec{F}(t_0)) = 0$.</p>
-<ul>
-<li>Subtangent and Subnormal Plane</li>
-</ul>
-<p>The subtangent plane is the plane passing through the point $\vec{F}(s_0)$ and the tangent line and its neighboring point $\vec{F}(s_0 + \Delta s)$ when $\Delta s \to 0$.</p>
-<p>The normal vector of the plane is parallel to $\vec{F}(s_0) \times (\vec{F}(s_0 + \Delta s) - \vec{F}(s_0))$.</p>
-<p>And $\vec{F}'(s_0) \times (\vec{F}(s_0 + \Delta s) - \vec{F}(s_0)) = \vec{F}'(s_0) \times (\vec{F}'(s_0) \Delta s + \frac{1}{2!} (\vec{F}''(s_0) + \vec{E})(\Delta s)^2)$</p>
-<p>$= \frac{1}{2} \vec{F}'(s_0) \times (\vec{F}''(s_0) + \vec{E})(\Delta s)^2$</p>
-<p>When $\vec{E} = 0$, $\vec{B} \parallel \vec{F}'(s_0) \times \vec{F}''(s_0)$.</p>
-<p>Thus, $\vec{F} \cdot \vec{F}'' = (\frac{\partial x}{\partial s}, \frac{\partial y}{\partial s}, \frac{\partial z}{\partial s}) \cdot (\frac{\partial^2 x}{\partial s^2}, \frac{\partial^2 y}{\partial s^2}, \frac{\partial^2 z}{\partial s^2}) = \frac{\partial x}{\partial s} \frac{\partial}{\partial s} (\frac{\partial x}{\partial s}) + \cdots + \frac{\partial z}{\partial s} \frac{\partial}{\partial s} (\frac{\partial z}{\partial s})$</p>
-<p>$= \frac{1}{2} \frac{\partial}{\partial s} \left[ (\frac{\partial x}{\partial s})^2 + \cdots + (\frac{\partial z}{\partial s})^2 \right] = 0$.</p>
-<p>$\therefore \vec{F} \perp \vec{F}''$</p>
+<p><strong>Tangent line and normal plane.</strong> Let $\vec{r} = \vec{r}(s)$, $a \le s \le b$, be parametrised by arc length. At $s_0$ the unit tangent is</p>
+$$ \vec{T}(s_0) = \vec{r}\,'(s_0), \qquad \|\vec{T}\| = \left\|\frac{d\vec{r}}{ds}\right\| = 1 $$
+<p>because $\|d\vec{r}\| = ds$. The tangent line and the normal plane through that point are</p>
+$$ \vec{P} = \vec{r}(s_0) + \lambda\,\vec{T}(s_0), \qquad \big(\vec{P} - \vec{r}(s_0)\big)\cdot\vec{T}(s_0) = 0 $$
+<p>with $\vec{P} = (x, y, z)$ the running point. For a general parameter $t$,</p>
+$$ \vec{T} = \frac{d\vec{r}}{ds} = \frac{d\vec{r}}{dt}\cdot\frac{dt}{ds} = \frac{\vec{r}\,'(t)}{\|\vec{r}\,'(t)\|} $$
+<p>and the two equations read the same with $t_0$ in place of $s_0$.</p>
+
+<p><strong>The osculating plane.</strong> It is the limiting position, as $\Delta s \to 0$, of the plane through the tangent line at $\vec{r}(s_0)$ and the neighbouring point $\vec{r}(s_0 + \Delta s)$ &mdash; the plane the curve hugs most closely. Its normal is parallel to</p>
+$$ \vec{r}\,'(s_0) \times \big(\vec{r}(s_0 + \Delta s) - \vec{r}(s_0)\big) $$
+<p>and expanding the second factor by Taylor's formula,</p>
+$$ \vec{r}\,'(s_0) \times \left(\vec{r}\,'(s_0)\Delta s + \tfrac{1}{2!}\big(\vec{r}\,''(s_0) + \vec{\varepsilon}\big)(\Delta s)^2\right) = \tfrac{1}{2}\,\vec{r}\,'(s_0) \times \big(\vec{r}\,''(s_0) + \vec{\varepsilon}\big)(\Delta s)^2 $$
+<p>the first term vanishing because $\vec{r}\,' \times \vec{r}\,' = \vec{0}$. Letting $\vec{\varepsilon} \to \vec{0}$, the normal of the osculating plane is parallel to $\vec{r}\,'(s_0) \times \vec{r}\,''(s_0)$, which is the binormal direction $\vec{B}$.</p>
+
+<p><strong>$\vec{r}\,' \perp \vec{r}\,''$ in the natural parameter.</strong> Since $\vec{r}\,' \cdot \vec{r}\,' = \|\vec{T}\|^2 = 1$ is constant,</p>
+$$ \vec{r}\,' \cdot \vec{r}\,'' = \frac{\partial x}{\partial s}\frac{\partial^2 x}{\partial s^2} + \frac{\partial y}{\partial s}\frac{\partial^2 y}{\partial s^2} + \frac{\partial z}{\partial s}\frac{\partial^2 z}{\partial s^2} = \frac{1}{2}\frac{\partial}{\partial s}\left[\left(\frac{\partial x}{\partial s}\right)^2 + \left(\frac{\partial y}{\partial s}\right)^2 + \left(\frac{\partial z}{\partial s}\right)^2\right] = \frac{1}{2}\frac{d}{ds}(1) = 0 $$
+$$ \therefore\ \vec{r}\,' \perp \vec{r}\,'' $$
+<p>so $\vec{r}\,''$, when it is non-zero, already points along the principal normal. This is the fact that makes the Frenet frame orthonormal.</p>
+    
     </div>
   </div>
 
@@ -1271,32 +1249,27 @@ $$ = \sum_{m=1}^{n}\big(C^{\mathsf{T}}A\big)_{im}\,c_{mj} = \big(C^{\mathsf{T}}A
   <div class="page-card" id="p1-pg43">
     <div class="page-number">Page 43</div>
     <div class="page-content">
-      <ul>
-<li>Curvature, Torsion, and Frenet's Formula</li>
-</ul>
-<ul>
-<li>Curvature</li>
-</ul>
-<p>$$\text{Curvature} = \lim_{\Delta s \to 0} \left\| \frac{\vec{T}(s_0 + \Delta s) - \vec{T}(s_0)}{\Delta s} \right\|$$</p>
-<p>$$k(s) = \lim_{\Delta s \to 0}\left\| \frac{\Delta \vec{T}}{\Delta s} \right\| = \left\| \vec{T}'(s) \right\| = \left\| \vec{r}\,''(s) \right\|$$</p>
-<p>$$\text{Radius of curvature } R(s) = \frac{1}{k(s)} = \frac{1}{\left\| \vec{r}\,'' \right\|}$$</p>
-<p>$$\text{Centre of curvature } O: \ \vec{r}(s) + R(s)\,\vec{N}(s)$$</p>
-<p>$$\vec{T}' = k \vec{N}$$</p>
-<p>$$\vec{T} = \vec{T} \cdot t'(s) = \frac{\vec{T}}{\left\| \vec{T} \right\|}$$</p>
-<p>$$\vec{T}'' = \vec{T} \left[ t(s) \right]^2 + \vec{T} \cdot t''(s)$$</p>
-<p>$$\vec{T} \cdot \vec{T}'' = 0$$</p>
-<p>$$k = \left\| \vec{T}'' \right\| = \left\| \vec{T} \times \vec{T}'' \right\| = \left\| \vec{T}^2 \cdot t'(s) \times \left[ \vec{T} \left[ t(s) \right]^2 + \vec{T} \cdot t''(s) \right] \right\|$$</p>
-<p>$$= \left\| \left[ t'(s) \right]^3 (\vec{T} \times \vec{T}) \right\|$$</p>
-<p>$$= \frac{\left\| \vec{T} \times \vec{T}'' \right\|}{\left\| \vec{T} \right\|^3}$$</p>
-<p>2. Torsion</p>
-<p>$$\text{Torsion} = \frac{d\vec{B}}{ds} = \vec{B}'(s)$$</p>
-<p>$$\vec{B} \cdot \vec{T} = 0$$</p>
-<p>$$\vec{B}' \cdot \vec{T} = 0$$</p>
-<p>$$\vec{B} \cdot \vec{B} = 1$$</p>
-<p>$$\vec{B}' \cdot \vec{B} = 0$$</p>
-<p>$$\vec{B}'(s) = -\vec{T}(s) \vec{N}(s)$$</p>
-<p>$$\left\| \vec{B} \right\| = 1, \vec{N} \parallel \vec{B}$$</p>
-<p>$$\therefore \vec{T} = -\vec{B}' \cdot \vec{N}; \left| \vec{T} \right| = \left\| \vec{B}' \right\| = \frac{d\left\| \vec{B} \right\|}{ds}$$</p>
+<p><strong>Curvature, torsion and the Frenet&ndash;Serret formulas</strong></p>
+<p><strong>1. Curvature</strong> measures how fast the unit tangent turns per unit of arc:</p>
+$$ k(s) = \lim_{\Delta s \to 0}\left\|\frac{\vec{T}(s_0 + \Delta s) - \vec{T}(s_0)}{\Delta s}\right\| = \big\|\vec{T}\,'(s)\big\| = \big\|\vec{r}\,''(s)\big\| $$
+$$ \text{radius of curvature } R(s) = \frac{1}{k(s)}, \qquad \text{centre of curvature } \vec{r}(s) + R(s)\,\vec{N}(s) $$
+<p>Since $\vec{T}\,' \perp \vec{T}$ and $\vec{N} = \vec{r}\,''/\|\vec{r}\,''\|$, the first Frenet formula is</p>
+$$ \vec{T}\,' = k\,\vec{N} $$
+<p><strong>Curvature in a general parameter.</strong> With $t$ arbitrary and $' = d/dt$, the chain rule gives $\vec{r}\,' = \dot{s}\,\vec{T}$ and $\vec{r}\,'' = \ddot{s}\,\vec{T} + \dot{s}^2 k\,\vec{N}$, so the $\vec{T}$ components cancel in the cross product:</p>
+$$ \vec{r}\,' \times \vec{r}\,'' = \dot{s}^3 k\,(\vec{T} \times \vec{N}) = \dot{s}^3 k\,\vec{B} \quad\Longrightarrow\quad k = \frac{\big\|\vec{r}\,' \times \vec{r}\,''\big\|}{\big\|\vec{r}\,'\big\|^{3}} $$
+<p>since $\dot{s} = \|\vec{r}\,'\|$ and $\|\vec{B}\| = 1$.</p>
+
+<p><strong>2. Torsion</strong> measures how fast the osculating plane turns, i.e. how fast $\vec{B}$ moves. Two facts pin down the direction of $\vec{B}\,'$:</p>
+$$ \vec{B} \cdot \vec{B} = 1 \ \Rightarrow\ \vec{B}\,' \cdot \vec{B} = 0, \qquad \vec{B} \cdot \vec{T} = 0 \ \Rightarrow\ \vec{B}\,' \cdot \vec{T} = -\vec{B}\cdot\vec{T}\,' = -k\,(\vec{B}\cdot\vec{N}) = 0 $$
+<p>so $\vec{B}\,'$ is perpendicular to both $\vec{B}$ and $\vec{T}$, hence parallel to $\vec{N}$. Writing the proportionality constant as $-\tau$ defines the <strong>torsion</strong>:</p>
+$$ \vec{B}\,'(s) = -\tau(s)\,\vec{N}(s), \qquad \tau = -\vec{B}\,' \cdot \vec{N}, \qquad |\tau| = \big\|\vec{B}\,'\big\| $$
+<p>Differentiating $\vec{N} = \vec{B} \times \vec{T}$ gives the remaining formula, and the three together are the <strong>Frenet&ndash;Serret formulas</strong>:</p>
+$$ \begin{cases} \vec{T}\,' = \phantom{-}k\,\vec{N} \\ \vec{N}\,' = -k\,\vec{T} + \tau\,\vec{B} \\ \vec{B}\,' = \phantom{-k\vec{T}} -\tau\,\vec{N} \end{cases} \qquad\text{or}\qquad \frac{d}{ds}\begin{pmatrix} \vec{T} \\ \vec{N} \\ \vec{B}\end{pmatrix} = \begin{pmatrix} 0 & k & 0 \\ -k & 0 & \tau \\ 0 & -\tau & 0\end{pmatrix}\begin{pmatrix} \vec{T} \\ \vec{N} \\ \vec{B}\end{pmatrix} $$
+<p>the matrix being antisymmetric, as it must be for a frame that stays orthonormal. In a general parameter,</p>
+$$ \tau = \frac{\big(\vec{r}\,',\ \vec{r}\,'',\ \vec{r}\,'''\big)}{\big\|\vec{r}\,' \times \vec{r}\,''\big\|^{2}} $$
+<p>A curve with $k \equiv 0$ is a straight line; a curve with $\tau \equiv 0$ and $k \neq 0$ lies in a fixed plane, its osculating plane. Conversely, $k(s) > 0$ and $\tau(s)$ determine the curve up to a rigid motion &mdash; the fundamental theorem of space curves.</p>
+<div class="figure"><img src="images/frenet.png" class="page-img diagram-img" alt="The Frenet frame on a helix: unit tangent, principal normal and binormal, with the osculating, normal and rectifying planes" /></div>
+    
     </div>
   </div>
 
