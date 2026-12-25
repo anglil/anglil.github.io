@@ -5795,41 +5795,105 @@
     
   <div class="page" id="net-page-11">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 11</div>
-  <p>Chapter 1: Computer Network Architecture</p>
-  <p>1. Computer Network Architecture
-   (1) Protocol and Service Concepts
-      - Protocol: Layered, peer-to-peer entity information exchange rules.
-      - Service: Layered, layer-to-layer information exchange rules. Upper layer: user; lower layer: provider.
-   (2) SAP, LDU, SDU, PCI, PDU
-      - n+1 layer: LDU: [IC] [SDU]
-      - n layer: [IC]
-      - n-PDU: [Header] [SDU]
-      - PDU: [Header] [SDU]
-      - PCI: [Header] [SDU]
-      - SDU: service data unit. P->P
-      - SAP: service access point. I->I
-      - PDU: protocol data unit. P->P
-      - PCI: protocol control information. I->I
-      - LDU: logical data unit. I->I
-      - SDU: service data unit. P->P
-      - SAP: service access point. I->I
-      - PDU: protocol data unit. P->P
-      - PCI: protocol control information. I->I</p>
-  <p>2. ISO/OSI Reference Model
-   (1) Layered structure advantages and disadvantages.
-      - Advantages: modularity, independence, portability, standardization.
-      - Disadvantages: low efficiency</p>
-  <p>3. TCP/IP Reference Model
-   (1) TCP/IP Layered Structure
-      - Application Layer: Supports network applications and provides network interfaces.
-      - Transport Layer: Achieves end-to-end data transmission between hosts and networks.
-      - Network Layer: Addressing and routing
-      - Data Link Layer:implement end-to-end data transmission between hosts</p>
+      <h2>Chapter 2. The architecture of a computer network</h2>
+      <p><strong>1. The architecture of a computer network.</strong></p>
+      <p>&#9312; <strong>Protocol and service.</strong></p>
+      <table>
+        <tr><td><em>a protocol</em></td><td>within one layer</td><td>the rules by which peer entities swap information</td></tr>
+        <tr><td><em>a service</em></td><td>between layers</td><td>the rules by which one layer and another swap information &mdash; the upper layer being the user and the lower the provider</td></tr>
+      </table>
 
-  <div class="figure"><img src="images/net_page_11_diag_1.png" class="diagram" alt="Page 11 Fallback Diagram" /></div>
+      <p>&#9313; <strong>SAP, IDU, SDU, PCI, PDU.</strong></p>
+      <figure>
+        <svg viewBox="0 0 560 262" style="width:100%;max-width:560px;height:auto" role="img" aria-label="At layer n+1 the IDU is the ICI together with the SDU; it is handed through the service access point in the interface, where the ICI is taken off and layer n adds its own PCI header to the SDU to make the n-PDU." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="sap11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="150" y="24" width="180" height="30"/>
+            <path d="M210 24 V54"/>
+            <path d="M240 58 L248 128" marker-end="url(#sap11)"/>
+            <path d="M244 150 L170 184" marker-end="url(#sap11)"/>
+            <path d="M258 150 L330 184" marker-end="url(#sap11)"/>
+            <rect x="120" y="190" width="80" height="30"/>
+            <rect x="340" y="190" width="190" height="30"/>
+            <path d="M410 190 V220"/>
+            <path d="M330 118 C300 110, 272 124, 254 134" marker-end="url(#sap11)"/>
+            <path d="M374 120 C396 124, 410 130, 418 134" marker-end="url(#sap11)"/>
+          </g>
+          <g fill="none" stroke="#171719" stroke-width="1.4" stroke-dasharray="7 6">
+            <path d="M70 140 H520"/>
+          </g>
+          <g fill="#171719">
+            <circle cx="251" cy="140" r="5.5"/>
+            <circle cx="424" cy="140" r="5.5"/>
+          </g>
+          <g font-family="inherit" font-size="14" fill="#171719" text-anchor="middle">
+            <text x="180" y="45">ICI</text>
+            <text x="270" y="45">SDU</text>
+            <text x="160" y="210">ICI</text>
+            <text x="470" y="210">SDU</text>
+            <text x="352" y="118">SAP</text>
+          </g>
+          <g font-family="inherit" font-size="11.5" fill="#171719" text-anchor="middle">
+            <text x="375" y="207">PCI</text>
+            <text x="375" y="219">header</text>
+          </g>
+          <g font-family="inherit" font-size="13.5" fill="#171719" text-anchor="end">
+            <text x="144" y="45">IDU:</text>
+            <text x="334" y="210">n-PDU:</text>
+            <text x="64" y="45">layer n+1</text>
+            <text x="64" y="212">layer n</text>
+            <text x="64" y="136">interface</text>
+          </g>
+        </svg>
+      </figure>
+      <table>
+        <tr><td><code>IDU</code></td><td>interface data unit</td><td>$=$ ICI $+$ SDU</td></tr>
+        <tr><td><code>ICI</code></td><td>interface control information</td><td>upper layer &rarr; lower layer</td></tr>
+        <tr><td><code>SDU</code></td><td>service data unit</td><td>peer &rarr; peer</td></tr>
+        <tr><td><code>SAP</code></td><td>service access point</td><td>interface &rarr; interface</td></tr>
+        <tr><td><code>PDU</code></td><td>protocol data unit</td><td>$=$ PCI $+$ SDU</td></tr>
+        <tr><td><code>PCI</code></td><td>protocol control information</td><td>upper layer &rarr; lower layer</td></tr>
+      </table>
+      <figure>
+        <svg viewBox="0 0 640 146" style="width:100%;max-width:640px;height:auto" role="img" aria-label="One PDU nested inside the next: a PPDU header, then an NPDU header, then a TPDU header and the TPDU payload; the NPDU payload is the whole TPDU, and the PPDU payload the whole NPDU." xmlns="http://www.w3.org/2000/svg">
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="40" y="26" width="560" height="34"/>
+            <path d="M130 26 V60 M220 26 V60 M310 26 V60"/>
+            <path d="M220 72 V86 M600 72 V86 M220 79 H600"/>
+            <path d="M130 104 V118 M600 104 V118 M130 111 H600"/>
+          </g>
+          <g font-family="inherit" font-size="11" fill="#171719" text-anchor="middle">
+            <text x="85" y="47">PPDU header</text>
+            <text x="175" y="47">NPDU header</text>
+            <text x="265" y="47">TPDU header</text>
+          </g>
+          <g font-family="inherit" font-size="13" fill="#171719" text-anchor="middle">
+            <text x="455" y="48">TPDU payload</text>
+            <text x="410" y="99">NPDU payload</text>
+            <text x="365" y="131">PPDU payload</text>
+          </g>
+        </svg>
+      </figure>
 
+      <p><strong>2. The ISO/OSI reference model.</strong></p>
+      <p>&#9312; <strong>What is good and bad about building in layers.</strong></p>
+      <table>
+        <tr><td><em>good</em></td><td>it is modular, each part stands on its own, parts can be used again, and the whole can be standardised</td></tr>
+        <tr><td><em>bad</em></td><td>it is inefficient</td></tr>
+      </table>
 
-  <div class="figure"><img src="images/net_page_11_diag_2.png" class="diagram" alt="Page 11 Fallback Diagram" /></div>
+      <p><strong>3. The TCP/IP reference model.</strong></p>
+      <p>&#9312; <strong>The architecture of TCP/IP.</strong></p>
+      <table>
+        <tr><td>the host-to-network layer</td><td>not laid down in any exact way: it uses the medium to carry data, and gets the bits across</td></tr>
+        <tr><td>the network layer</td><td>giving addresses and finding by them</td></tr>
+        <tr><td>the transport layer</td><td>carrying data from end to end between hosts</td></tr>
+        <tr><td>the application layer</td><td>it carries the network applications, and gives them their network interface</td></tr>
+      </table>
 
   </div>
   <hr />
