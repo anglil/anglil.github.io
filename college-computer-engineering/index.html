@@ -3926,82 +3926,66 @@
     
   <div class="page" id="c-page-89">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 89</div>
-  <pre><code class="language-c">while (m != NULL &amp;&amp; n != NULL)
-{
-    if (m-&gt;exp == n-&gt;exp)
-    {
-        d = m-&gt;coef + n-&gt;coef;
-        e = m-&gt;exp;
-        m = m-&gt;next; n = n-&gt;next;
-    }
-    else if (m-&gt;exp &gt; n-&gt;exp)
-    {
-        d = m-&gt;coef; e = m-&gt;exp;
-        m = m-&gt;next;
-    }
-    else
-    {
-        d = n-&gt;coef; e = n-&gt;exp;
-        n = n-&gt;next;
-    }
-    if (d != 0)
-    {
-        p = (struct node *)malloc(sizeof(struct node));
-        p-&gt;exp = e; p-&gt;coef = d;
-        p-&gt;next = NULL;
-        if (ch == NULL) ch = p;
-        else k-&gt;next = p;
-        k = p;
-    }
-}
-</code></pre>
-  <p>The code snippet appears to be part of a larger algorithm, possibly for polynomial addition or manipulation. It iterates through two linked lists of nodes, each containing an exponent and a coefficient. The algorithm compares the exponents of the nodes from both lists. If the exponents are equal, it adds the coefficients and keeps the exponent. If the exponent of the current node in the first list is greater, it simply takes the coefficient and exponent of that node. If the exponent of the current node in the second list is greater, it does the same. If the coefficient of the current node is not zero, it creates a new node with that coefficient and exponent and appends it to the result list.</p>
+  <pre><code>  while (m != NULL &amp;&amp; n != NULL)
+    { if (m-&gt;exp == n-&gt;exp)
+        { d = m-&gt;coef + n-&gt;coef;
+          e = m-&gt;exp;
+          m = m-&gt;next;  n = n-&gt;next;
+        }
+      else if (m-&gt;exp &gt; n-&gt;exp)
+        { d = m-&gt;coef;  e = m-&gt;exp;
+          m = m-&gt;next;
+        }
+      else
+        { d = n-&gt;coef;  e = n-&gt;exp;
+          n = n-&gt;next;
+        }
+      if (d != 0)
+        { p = (struct node *) malloc(sizeof(struct node));
+          p-&gt;exp = e;  p-&gt;coef = d;
+          p-&gt;next = NULL;
+          if (ch == NULL) ch = p;
+          else            k-&gt;next = p;
+          k = p;
+        }
+    }</code></pre>
   </div>
   <hr />
 
     
   <div class="page" id="c-page-90">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 90</div>
-  <pre><code class="language-c">while (m != NULL)
-{
-    p = (struct node*) malloc (sizeof (struct node));
-    p-&gt;exp = m-&gt;exp; p-&gt;coef = m-&gt;coef; p-&gt;next = NULL;
-    m = m-&gt;next;
-    if (ch == NULL) ch = p;
-    else k-&gt;next = p;
-    k = p;
-}
-while (n != NULL)
-{
-    p = (struct node*) malloc (sizeof (struct node));
-    p-&gt;exp = n-&gt;exp; p-&gt;coef = n-&gt;coef; p-&gt;next = NULL;
-    n = n-&gt;next;
-    if (ch == NULL) ch = p;
-    else k-&gt;next = p;
-    k = p;
-}
-return ch;
-}
-
-void main()
-{
-    struct node *ah, *bh, *ch
-    ah = creat();
-    bh = creat();
-    printf ("ah="); output(ah);
-    printf ("bh="); output(bh);
+  <pre><code>  while (m != NULL)
+    { p = (struct node *) malloc(sizeof(struct node));
+      p-&gt;exp = m-&gt;exp;  p-&gt;coef = m-&gt;coef;  p-&gt;next = NULL;
+      m = m-&gt;next;
+      if (ch == NULL) ch = p;
+      else            k-&gt;next = p;
+      k = p;
+    }
+    while (n != NULL)
+    { p = (struct node *) malloc(sizeof(struct node));
+      p-&gt;exp = n-&gt;exp;  p-&gt;coef = n-&gt;coef;  p-&gt;next = NULL;
+      n = n-&gt;next;
+      if (ch == NULL) ch = p;
+      else            k-&gt;next = p;
+      k = p;
+    }
+    return ch;
+  }</code></pre>
+      <p><em>The main function.</em></p>
+  <pre><code>void main()
+  { struct node *ah, *bh, *ch;
+    ah = creat();        bh = creat();
+    printf("ah = ");     output(ah);
+    printf("bh = ");     output(bh);
     ch = addpoly(ah, bh);
-    printf ("ch="); output(ch);
-}
-</code></pre>
+    printf("ch = ");     output(ch);
+    throw(ch);  throw(bh);  throw(ah);
+  }</code></pre>
   </div>
   <hr />
 
-    <!-- INSERT C PAGES HERE -->
-  </div>
-
-  <!-- CHAPTER 2: C++ -->
-  <div id="chapter-cpp" class="chapter-container" style="display: none;">
     <div class="chapter-header" style="margin-bottom: 2rem;">
       <h1>2. C++ Programming</h1>
       <p style="color: var(--text-light); font-style: italic;">English translation of C++ Programming notes</p>
