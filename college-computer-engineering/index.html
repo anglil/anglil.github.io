@@ -6893,90 +6893,101 @@
     
   <div class="page" id="net2-page-7">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 7</div>
-  <p>(2) Difficult to ensure QoS (primarily for data services)</p>
-  <p>(3) High flexibility and reliability</p>
-  <p>(4) High line utilization (statistical multiplexing, contention multi-access)</p>
-  <p>3. Implementation: Data packet/frame/cell switch: Forward data from one link to another link</p>
-  <p>(1) Datagram switching</p>
-  <p>Concept:</p>
-  <p>1) Router maintains routing table</p>
-  <p>2) Different destination addresses forwarded to different ports</p>
-  <p>Features: Connectionless (no resource reservation)</p>
-  <p>Good: Router does not need to know the entire topology, does not need to wait for connection establishment</p>
-  <p>Bad: Routing table grows larger</p>
-  <p>(2) Circuit switching</p>
-  <p>Concept:</p>
-  <p>1) Router maintains routing table</p>
-  <p>(Permanent Virtual Circuit (PVC): Connection is always in the routing table; Switched Virtual Circuit (SVC): Connection is established when communication is requested)</p>
-  <p>2) Different VC numbers forwarded to different ports, VC number changes during forwarding</p>
-  <p>Features: Connection-oriented (resources reserved when connection is established)</p>
-  <p>Good: Small routing table, fast routing</p>
-  <p>Bad: Each connection establishment or disconnection requires changing the routing table</p>
-  <p>(3) X.25</p>
-  <p>Concept: Physical layer, data link layer, packet layer</p>
-  <p>Features: Connection-oriented (resources reserved when connection is established); Each layer has error detection and correction mechanisms</p>
-  <p>Good: Reliable</p>
-  <p>Bad: Slow</p>
-  <p>(4) Frame relay (frame relay)</p>
-  <p>Concept: Frame (longer packet) relay (intermediate error detection, end error detection)</p>
-  <p>Features: Connection-oriented (resources reserved when connection is established); Only end error detection; Longer packet</p>
-  <p>Good: Fast</p>
-  <p>Bad: Requires more reliable transmission</p>
-  <p>(5) ATM switching</p>
-  <p>Concept: ATM cell relay (fixed-length short packet), virtual path (VP) contains multiple virtual channels (VC)</p>
-  <p>Features: Connection-oriented (resources reserved when connection is established); Only end error detection; Fixed-length cells</p>
-  <p>Good:</p>
-  <p>1) Predictable short delay, low jitter</p>
-  <p>2) Easy to segment</p>
-  <p>3) Fixed bandwidth</p>
-  <p>4) Simplifies buffer design, allows large-scale parallel transmission</p>
-  <p>Bad:</p>
-  <p>1) Cell header overhead is large</p>
-  <p>2) Fragmentation and reassembly costs high</p>
-  <p>3) Fixed length leads to bandwidth waste</p>
-  <p>4) Complex implementation</p>
-  <p>4. Issues</p>
-  <p>(1) Blocking (cannot input from switch to output: call blocking): Internal blocking (no allocation of lines); Output blocking (no allocation of time slots)</p>
+      <ol start="2">
+        <li>The quality of service is hard to promise, or can be promised &mdash; it is chiefly for data traffic.</li>
+        <li>It is supple, and much to be depended on.</li>
+        <li>The line is well used: statistical multiplexing, multiple access by contention.</li>
+      </ol>
+      <p><strong>3. How it is built:</strong> the packet, frame or cell switch carries the data from one link over to another.</p>
+
+      <p><strong>(1) Datagram switching.</strong></p>
+      <p><em>What it is:</em> 1) each router keeps a routing table; 2) different destination addresses are forwarded to different ports.</p>
+      <p><em>What marks it:</em> connectionless &mdash; no resources are set aside.</p>
+      <table>
+        <tr><td>good</td><td>a router need not know the whole topology, and there is no waiting for a connection to be set up</td></tr>
+        <tr><td>bad</td><td>the routing table grows and grows</td></tr>
+      </table>
+
+      <p><strong>(2) Virtual-circuit switching.</strong></p>
+      <p><em>What it is:</em> 1) each router keeps a routing table &mdash; in a permanent virtual circuit (PVC) the connection stands in the routing table for ever; in a switched virtual circuit (SVC) it is set up when the communication is asked for; 2) different VC numbers are forwarded to different ports, and the VC number is changed to match as it goes.</p>
+      <p><em>What marks it:</em> connection-oriented &mdash; the resources are set aside when the connection is set up.</p>
+      <table>
+        <tr><td>good</td><td>a small routing table, and quick routing</td></tr>
+        <tr><td>bad</td><td>every time a connection is set up or taken down, the routing table has to be changed</td></tr>
+      </table>
+
+      <p><strong>(3) X.25.</strong></p>
+      <p><em>What it is:</em> a physical layer, a data-link layer and a packet layer.</p>
+      <p><em>What marks it:</em> connection-oriented, the resources being set aside when the connection is set up; and every layer finds and puts right errors.</p>
+      <table>
+        <tr><td>good</td><td>it can be depended on</td></tr>
+        <tr><td>bad</td><td>it is slow</td></tr>
+      </table>
+
+      <p><strong>(4) Frame relay.</strong></p>
+      <p><em>What it is:</em> frames &mdash; longer packets &mdash; are relayed; no errors are looked for in the middle, only at the receiving end.</p>
+      <p><em>What marks it:</em> connection-oriented, the resources being set aside at the setting-up; errors are found and put right only at the terminals; the packets are longer.</p>
+      <table>
+        <tr><td>good</td><td>it is fast</td></tr>
+        <tr><td>bad</td><td>it calls for a carriage that can be better depended on</td></tr>
+      </table>
+
+      <p><strong>(5) ATM switching.</strong></p>
+      <p><em>What it is:</em> ATM cells &mdash; short packets of fixed length &mdash; are relayed; a virtual path (VP) holds a number of virtual channels (VC).</p>
+      <p><em>What marks it:</em> connection-oriented, the resources being set aside at the setting-up; errors are found and put right only at the terminals; the cells are short and of fixed length.</p>
+      <table>
+        <tr><td>good</td><td>1) a short delay that can be foretold, and little jitter; 2) it is easy to cut into packets; 3) the bandwidth is fixed; 4) the buffers are simpler to design, and a great many things can be carried side by side</td></tr>
+        <tr><td>bad</td><td>1) the cell's header costs a great deal; 2) cutting up and putting together again is dear; 3) a fixed length easily wastes bandwidth; 4) it is complicated to build</td></tr>
+      </table>
+
+      <p><strong>4. Its troubles.</strong></p>
+      <p>(1) <em>Blocking</em> &mdash; the input of the switch cannot be forwarded to the output: call blocking; blocking inside, where no line has been handed out; blocking at the output, where no time slot has been handed out.</p>
   </div>
   <hr />
 
     
   <div class="page" id="net2-page-8">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 8</div>
-  <h3>Concept: Self-routing Banyan Switches Have Internal Conflicts (Blocking) Problem</h3>
-  <p><strong>Characteristics:</strong> Due to the non-fixed routing of each link, it is impossible to predict blocking. When blocked, only buffering or dropping packets can be done.</p>
-  <p>(2) Speed</p>
-  <p><strong>Concept:</strong> Store-and-forward mechanism is slow</p>
-  <p><strong>Characteristics:</strong> Error detection and correction mechanism is complex</p>
-  <p>5. Resolution</p>
-  <p>(1) Blocking</p>
-  <p>1) Input/intermediate/output buffering -> expensive; hard to achieve zero packet loss rate</p>
-  <p>2) Arbitration of each data packet's forwarding direction -> slow; complex</p>
-  <p>3) Parallel switching lines -> expensive; if the Banyan switch has k levels, the output buffer speed must be k times that of the input. Use Batcher sorting + Banyan switch!</p>
-  <p>Good: Symmetric structure can use the same modules</p>
-  <p>Bad: Multicast (broadcast) still blocked; multi-level structure causes long transmission delays; uniform port rates; high power consumption; memory speed cannot keep up with processor speed</p>
-  <p>(2) Speed: Frame relay; ATM switching</p>
-  <h3>Five, Multi-Protocol Label Switching (MPLS)</h3>
-  <p>1. Concept: The meaning of labels:</p>
-  <p>(1) X.25: LCN |-> statistical multiplexing</p>
-  <p>(2) Frame relay: DLCI |-> statistical multiplexing</p>
-  <p>(3) ATM labels: VP label VPI; VC label VCI |-> statistical multiplexing</p>
-  <p>(4) Time-division multiplexing: time slots |-> fixed multiplexing</p>
-  <p>(5) Wavelength division multiplexing: wavelength, frequency |-> fixed multiplexing</p>
-  <p>2. Characteristics: Edge of the network uses IP routing, core of the network uses label switching (MPLS labels attached to packet headers)</p>
-  <p>Good:</p>
-  <p>1) Based on a single forwarding mechanism, it can support multiple types of forwarding within the same network
-2) Based on label routing, fast
-3) Through the integration of link layer (ATM, frame relay) with network layer routing technology, solving the problem of Internet expansion and ensuring QoS transmission in IP networks</p>
-  <p>Bad: Complex to implement</p>
-  <h3>Six, Optical Switching Technology</h3>
-  <p>1. Optical Circuit Switching (OXC)</p>
-  <p>Static configuration or end-to-end signaling</p>
-  <p>2. Optical Burst Switching (OBS)</p>
-  <p>Reserve bandwidth switching, no need for buffering</p>
-  <p>3. Optical Packet Switching (OPS)</p>
-  <p>Store-and-forward switching, needs buffering</p>
-  <p>4. Automatic Switching Optical Network (ASON)</p>
+      <p><em>What it is:</em> a self-routing Banyan switch has a trouble of collision &mdash; blocking &mdash; inside it.</p>
+      <p><em>What marks it:</em> because the route of each link is not fixed, blocking cannot be foretold, and when it comes the only thing to do is to buffer the packet or throw it away.</p>
+      <p>(2) <em>Speed.</em> <em>What it is:</em> storing and forwarding is slow. <em>What marks it:</em> the machinery for finding and putting right errors is complicated.</p>
+
+      <p><strong>5. The cures.</strong></p>
+      <p>(1) <em>Blocking:</em></p>
+      <ol>
+        <li>buffering at the input, inside, or at the output &rarr; dear, and a loss rate of zero is hard to reach;</li>
+        <li>arbitrating which way every data packet is to be forwarded &rarr; slow, and complicated;</li>
+        <li>switching lines side by side &rarr; dear; and if the Banyan switch has $k$ stages, the output buffer must run $k$ times as fast as the input. Here a Batcher sorter together with a Banyan switch is used.
+          <table>
+            <tr><td>good</td><td>being symmetrical, it can be built of one and the same module over and over</td></tr>
+            <tr><td>bad</td><td>it still blocks on multicast; the many stages make the carriage slow; the ports must all run at one speed; it takes a great deal of power; and the memory cannot keep up with the processor</td></tr>
+          </table>
+        </li>
+      </ol>
+      <p>(2) <em>Speed:</em> frame relay; ATM switching.</p>
+
+      <h3>V. Multi-protocol label switching (MPLS)</h3>
+      <p><strong>1. What a label means.</strong></p>
+      <table>
+        <tr><td>(1) X.25</td><td>LCN</td><td>statistical multiplexing</td></tr>
+        <tr><td>(2) frame relay</td><td>DLCI</td><td>statistical multiplexing</td></tr>
+        <tr><td>(3) the labels of ATM</td><td>VPI for the virtual path, VCI for the virtual channel</td><td>statistical multiplexing</td></tr>
+        <tr><td>(4) time-division multiplexing</td><td>the time slot</td><td>fixed multiplexing</td></tr>
+        <tr><td>(5) wavelength-division multiplexing</td><td>the wavelength, the frequency</td><td>fixed multiplexing</td></tr>
+      </table>
+      <p><strong>2. What marks it:</strong> at the edge of the network IP routing is used, and in its core label switching, the MPLS label being put at the head of the packet.</p>
+      <table>
+        <tr><td>good</td><td>1) resting on one single way of forwarding, it carries several kinds of traffic at once within one network; 2) routing by label is quick; 3) by bringing the link layer (ATM, frame relay) together with the routing of the network layer, it settles the growth of the Internet and the promising of quality of service over an IP network</td></tr>
+        <tr><td>bad</td><td>it is complicated to build</td></tr>
+      </table>
+
+      <h3>VI. Optical switching</h3>
+      <ol>
+        <li><strong>Optical circuit switching (OXC)</strong> &mdash; set up once and for all, or by end-to-end signalling.</li>
+        <li><strong>Optical burst switching (OBS)</strong> &mdash; switching with the bandwidth set aside beforehand, so no buffer is needed.</li>
+        <li><strong>Optical packet switching (OPS)</strong> &mdash; store-and-forward switching, which does need a buffer.</li>
+        <li><strong>The automatically switched optical network (ASON).</strong></li>
+      </ol>
   </div>
   <hr />
 
