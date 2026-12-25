@@ -2988,35 +2988,27 @@ $$ 0 \le \sum_{k=1}^{n}\omega_k\,\Delta x_k = \sum_{k=1}^{n}\big[f(x_k) - f(x_{k
   <div class="page-card" id="p2-pg38">
     <div class="page-number">Page 38</div>
     <div class="page-content">
-      <ul>
-<li>Weighted Function Properties</li>
-</ul>
-<ul>
-<li>Linearity: $$\int_{a}^{b} (\alpha f(x) + \beta g(x)) dx = \alpha \int_{a}^{b} f(x) dx + \beta \int_{a}^{b} g(x) dx$$</li>
-</ul>
-<p>Proof: For any $\alpha \in \mathbb{R}$, any partition $T$ of $[a, b]$, let $\omega_k^{\alpha}$, $\omega_k^{\beta}$ represent $\alpha f(x)$, $f(x)$ in the subinterval $[x_{k-1}, x_k]$. Then $\omega_k^{\alpha} = |\alpha| \omega_k^{\beta}$.</p>
-<p>$\therefore \sum \omega_k^{\alpha} \Delta x_k = 0$</p>
-<p>$\therefore \sum \omega_k^{\alpha} \Delta x_k = 0 \therefore \alpha f(x)$ is integrable.</p>
-<p>Using $\omega_k$, $\omega_k^{\beta}$, $\omega_k^{\alpha}$ to represent $f(x) + g(x)$, $f(x)$, $g(x)$ in the subinterval $[x_{k-1}, x_k]$. Then $\omega_k \leq \omega_k^{\beta} + \omega_k^{\alpha}$</p>
-<p>$\therefore \sum \omega_k^{\alpha} \Delta x_k = \sum \omega_k^{\beta} \Delta x_k = 0$</p>
-<p>$\therefore \sum \omega_k^{\alpha} \Delta x_k = 0 \therefore f(x) + g(x)$ is integrable.</p>
-<ul>
-<li>Interval Additivity: $$\int_{a}^{b} f(x) dx = \int_{a}^{c} f(x) dx + \int_{c}^{b} f(x) dx$$</li>
-</ul>
-<p>Proof: 1) $\Rightarrow$:</p>
-<p>Let $T_1$ be any partition of $[a, c]$, $T_2$ be any partition of $[c, b]$. $T = T_1 \cup T_2$ is a partition of $[a, b]$.</p>
-<p>$\sum_{k=1}^{n} \omega_k \Delta x_k + \sum_{k=n+1}^{m} \omega_k \Delta x_k = \sum_{k=1}^{m} \omega_k \Delta x_k$</p>
-<p>$\sum_{k=1}^{n} f(x_k) \Delta x_k + \sum_{k=n+1}^{m} f(x_k) \Delta x_k = \sum_{k=1}^{m} f(x_k) \Delta x_k$</p>
-<p>$\therefore \lambda(T) = \max \{\lambda(T_1), \lambda(T_2)\}$, and $f(x)$ is integrable on $[a, b]$.</p>
-<p>$\therefore$ when $\lambda(T_1)$ and $\lambda(T_2)$ both tend to 0, $\lim_{\lambda(T) \to 0} \sum_{k=1}^{m} \omega_k \Delta x_k = 0$</p>
-<p>$\therefore 0 \leq \sum_{k=1}^{n} \omega_k \Delta x_k \leq \sum_{k=1}^{m} \omega_k \Delta x_k, 0 \leq \sum_{k=n+1}^{m} \omega_k \Delta x_k \leq \sum_{k=1}^{m} \omega_k \Delta x_k$</p>
-<p>$\therefore \lim_{\lambda(T) \to 0} \sum_{k=1}^{n} \omega_k \Delta x_k = \lim_{\lambda(T) \to 0} \sum_{k=1}^{m} \omega_k \Delta x_k = 0$</p>
-<p>$\therefore \int_{a}^{c} f(x) dx + \int_{c}^{b} f(x) dx = \int_{a}^{b} f(x) dx$</p>
-<ul>
-<li>$\Leftarrow$:</li>
-</ul>
-<p>Let $T = \{x_0, x_1, \ldots, x_n\}$ be any partition of $[a, b]$. Suppose $c \in [x_{i-1}, x_i]$.</p>
-<p>Then $x_0 &lt; x_1 &lt; \ldots &lt; x_{i-1} &lt; c$ is a partition of $[a, c]$, and $c &lt; x_i &lt; \ldots &lt; x_n$ is a partition of $[c, b]$.</p>
+<p><strong>Properties of the definite integral</strong></p>
+<p>Throughout, $\omega_k(h)$ denotes the oscillation $\sup_{[x_{k-1},x_k]} h - \inf_{[x_{k-1},x_k]} h$ of a function $h$ on the $k$-th subinterval, and integrability means $\lim_{\lambda\to0}\sum_k \omega_k(h)\,\Delta x_k = 0$.</p>
+
+<p><strong>(1) Linearity.</strong></p>
+$$ \int_a^b \big[\alpha f(x) + \beta g(x)\big]dx = \alpha\int_a^b f(x)\,dx + \beta\int_a^b g(x)\,dx $$
+<p><strong>Proof.</strong> For a scalar multiple, $\omega_k(\alpha f) = |\alpha|\,\omega_k(f)$, so</p>
+$$ \sum_k \omega_k(\alpha f)\,\Delta x_k = |\alpha|\sum_k \omega_k(f)\,\Delta x_k \longrightarrow 0 $$
+<p>and $\alpha f$ is integrable. For a sum, the oscillation is subadditive, $\omega_k(f+g) \le \omega_k(f) + \omega_k(g)$, so</p>
+$$ 0 \le \sum_k \omega_k(f+g)\,\Delta x_k \le \sum_k \omega_k(f)\,\Delta x_k + \sum_k \omega_k(g)\,\Delta x_k \longrightarrow 0 $$
+<p>and $f + g$ is integrable. The values then follow from the corresponding identities for Riemann sums, which are exact at every stage:</p>
+$$ \sum_k \big[\alpha f(\xi_k) + \beta g(\xi_k)\big]\Delta x_k = \alpha\sum_k f(\xi_k)\Delta x_k + \beta\sum_k g(\xi_k)\Delta x_k \qquad \blacksquare $$
+
+<p><strong>(2) Additivity over intervals.</strong> For $a &lt; c &lt; b$, $f$ is integrable on $[a,b]$ if and only if it is integrable on both $[a,c]$ and $[c,b]$, and then</p>
+$$ \int_a^b f(x)\,dx = \int_a^c f(x)\,dx + \int_c^b f(x)\,dx $$
+<p><strong>Proof. ($\Leftarrow$)</strong> Let $T_1$ partition $[a,c]$ and $T_2$ partition $[c,b]$; then $T = T_1 \cup T_2$ partitions $[a,b]$ with $\lambda(T) = \max\{\lambda(T_1), \lambda(T_2)\}$, and the sums split exactly:</p>
+$$ \sum_{T}\omega_k\,\Delta x_k = \sum_{T_1}\omega_k\,\Delta x_k + \sum_{T_2}\omega_k\,\Delta x_k, \qquad \sum_{T} f(\xi_k)\Delta x_k = \sum_{T_1} f(\xi_k)\Delta x_k + \sum_{T_2} f(\xi_k)\Delta x_k $$
+<p>If both pieces are integrable, both oscillation sums tend to $0$, hence so does their sum, and letting $\lambda \to 0$ in the second identity gives the stated formula.</p>
+<p><strong>($\Rightarrow$)</strong> Conversely, each partial sum is non-negative and bounded by the whole,</p>
+$$ 0 \le \sum_{T_1}\omega_k\,\Delta x_k \le \sum_{T}\omega_k\,\Delta x_k, \qquad 0 \le \sum_{T_2}\omega_k\,\Delta x_k \le \sum_{T}\omega_k\,\Delta x_k $$
+<p>so integrability on $[a,b]$ forces it on each piece &mdash; provided the partitions of $[a,b]$ considered contain $c$. A general partition $T = \{x_0, \ldots, x_n\}$ need not, but if $c \in [x_{i-1}, x_i]$ then adding $c$ gives partitions $x_0 &lt; \cdots &lt; x_{i-1} &lt; c$ of $[a,c]$ and $c &lt; x_i &lt; \cdots &lt; x_n$ of $[c,b]$, and the single extra point changes the sum by at most $2M\lambda$, as on the next page.</p>
+    
     </div>
   </div>
 
@@ -3024,28 +3016,25 @@ $$ 0 \le \sum_{k=1}^{n}\omega_k\,\Delta x_k = \sum_{k=1}^{n}\big[f(x_k) - f(x_{k
   <div class="page-card" id="p2-pg39">
     <div class="page-number">Page 39</div>
     <div class="page-content">
-      <p>No.</p>
-<p>Date</p>
-<p>$\exists M, \forall x \in [a, b], |f(x)| \leq M$, assume $M$ is the diameter.</p>
-<p>$\therefore 0 \leq \sum_{k=1}^{n} w_k \Delta x_k = \sum_{k=1}^{n} w_k \Delta x_k + w_i \Delta x_i + \sum_{k=i+1}^{n} w_k \Delta x_k$</p>
-<p>$\leq \left[ \sum_{k=1}^{i} (w_k \Delta x_k + w'(c - x_{i-1})) \right] + \left[ \sum_{k=i+1}^{n} (w_k \Delta x_k + w''(x_i - c)) \right] + 2M \Delta$</p>
-<p>$\because f(x)$ is in $[a, c]$ and $[c, b]$ on the interval</p>
-<p>$\therefore \int_{a}^{b} f(x) dx = \int_{a}^{c} f(x) dx + \int_{c}^{b} f(x) dx$</p>
-<p>(3) Absolute value function integrability: $|\int_{a}^{b} f(x) dx| \leq \int_{a}^{b} |f(x)| dx$</p>
-<p>Proof: Let $T = \{x_0, x_1, \ldots, x_n\}$ be any partition of $[a, b]$, then</p>
-<p>$w_k = \sup_{x \in [x_{k-1}, x_k]} \{ |f(x)| - |f(x)| \}$,</p>
-<p>$\bar{w}_k = \sup_{x \in [x_{k-1}, x_k]} \{ |f(x)| - |f(x)| \}$</p>
-<p>Then $\bar{w}_k \leq w_k (k = 1, 2, \ldots, n)$</p>
-<p>$\therefore 0 \leq \sum_{k=1}^{n} \bar{w}_k \Delta x_k \leq \sum_{k=1}^{n} w_k \Delta x_k$</p>
-<p>$\therefore \lim_{\Delta \to 0} \sum_{k=1}^{n} \bar{w}_k \Delta x_k = 0$</p>
-<p>$\therefore |f(x)|$ is integrable on $[a, b]$.</p>
-<p>According to $-|f(x)| \leq f(x) \leq |f(x)|$ and the integral comparison principle, we have</p>
-<p>$-\int_{a}^{b} |f(x)| dx \leq \int_{a}^{b} f(x) dx \leq \int_{a}^{b} |f(x)| dx$</p>
-<p>(4) Product function integrability: $f(x), g(x)$ are integrable on $[a, b]$, then $f(x)g(x)$ is also integrable on $[a, b]$.</p>
-<p>Proof: Let $T$ be any partition of $[a, b]$, then $w_k = \sup_{x \in [x_{k-1}, x_k]} \{ |f(x)g(x) - f(x)g(x)| \}$,</p>
-<p>$M_k, m_k, w_k$ are the upper bound, lower bound, and range of $f(x)$ on $[x_{k-1}, x_k]$,</p>
-<p>$M_k, m_k, w_k$ are the upper bound, lower bound, and range of $g(x)$ on $[x_{k-1}, x_k]$.</p>
-<p>$\therefore f(x), g(x) \geq 0$</p>
+<p>With $|f(x)| \le M$ on $[a,b]$ and $c$ inserted into $[x_{i-1}, x_i]$, write $\omega'$ and $\omega''$ for the oscillations on $[x_{i-1}, c]$ and $[c, x_i]$. Then</p>
+$$ 0 \le \sum_{k=1}^{n}\omega_k\,\Delta x_k = \sum_{k &lt; i}\omega_k\Delta x_k + \omega_i\Delta x_i + \sum_{k > i}\omega_k\Delta x_k $$
+$$ \le \left[\sum_{k &lt; i}\omega_k\Delta x_k + \omega'(c - x_{i-1})\right] + \left[\sum_{k > i}\omega_k\Delta x_k + \omega''(x_i - c)\right] + 2M\lambda $$
+<p>the two brackets being the oscillation sums of the refined partitions of $[a,c]$ and $[c,b]$, and the last term bounding the change caused by the inserted point. Letting $\lambda \to 0$ shows that integrability on $[a,b]$ gives it on each half, and</p>
+$$ \int_a^b f(x)\,dx = \int_a^c f(x)\,dx + \int_c^b f(x)\,dx \qquad \blacksquare $$
+
+<p><strong>(3) The absolute value.</strong> If $f \in R[a,b]$ then $|f| \in R[a,b]$ and</p>
+$$ \left|\int_a^b f(x)\,dx\right| \le \int_a^b |f(x)|\,dx $$
+<p><strong>Proof.</strong> On each subinterval,</p>
+$$ \omega_k(f) = \sup_{x', x'' \in [x_{k-1},x_k]}\big|f(x') - f(x'')\big|, \qquad \omega_k(|f|) = \sup_{x', x''}\Big|\,|f(x')| - |f(x'')|\,\Big| $$
+<p>and the reverse triangle inequality $\big||f(x')| - |f(x'')|\big| \le |f(x') - f(x'')|$ gives $\omega_k(|f|) \le \omega_k(f)$. Hence</p>
+$$ 0 \le \sum_k \omega_k(|f|)\,\Delta x_k \le \sum_k \omega_k(f)\,\Delta x_k \longrightarrow 0 $$
+<p>so $|f|$ is integrable. From $-|f(x)| \le f(x) \le |f(x)|$ and monotonicity of the integral,</p>
+$$ -\int_a^b |f(x)|\,dx \le \int_a^b f(x)\,dx \le \int_a^b |f(x)|\,dx $$
+<p>which is the stated inequality. (The converse fails: $f = 1$ on the rationals and $-1$ on the irrationals has $|f| \equiv 1$ integrable while $f$ is not.) $\blacksquare$</p>
+
+<p><strong>(4) Products.</strong> If $f, g \in R[a,b]$ then $fg \in R[a,b]$.</p>
+<p><strong>Proof.</strong> Suppose first that $f, g \ge 0$. Let $M_k, m_k$ be the supremum and infimum of $f$ on $[x_{k-1}, x_k]$, and $\overline{M}_k, \overline{m}_k$ those of $g$, with oscillations $\omega_k^{f} = M_k - m_k$ and $\omega_k^{g} = \overline{M}_k - \overline{m}_k$. Since $f, g \ge 0$, the supremum of $fg$ is at most $M_k\overline{M}_k$ and its infimum at least $m_k\overline{m}_k$, so the computation continues on the next page.</p>
+    
     </div>
   </div>
 
@@ -3053,23 +3042,29 @@ $$ 0 \le \sum_{k=1}^{n}\omega_k\,\Delta x_k = \sum_{k=1}^{n}\big[f(x_k) - f(x_{k
   <div class="page-card" id="p2-pg40">
     <div class="page-number">Page 40</div>
     <div class="page-content">
-      <p>$$\therefore w_k \leq M_k \overline{M}_k - m_k \overline{m}_k$$</p>
-<p>$$= M_k (\overline{M}_k - \overline{m}_k) + \overline{m}_k (M_k - m_k)$$</p>
-<p>$$\leq M_k w_k^f + \overline{M}_k w_k^f \quad \forall x \in [a, b], \text{ if } |w_k| \leq M, |g(x)| \leq \overline{M}.$$</p>
-<p>$$\therefore 0 \leq \sum_{k=1}^n w_k \Delta x_k \leq M \sum_{k=1}^n w_k^f \Delta x_k + \overline{M} \sum_{k=1}^n w_k^f \Delta x_k$$</p>
-<p>$$\therefore \lim_{n \to \infty} \sum_{k=1}^n w_k^f \Delta x_k = \lim_{n \to \infty} \sum_{k=1}^n w_k^f \Delta x_k = 0$$</p>
-<p>$$\therefore \lim_{n \to \infty} \sum_{k=1}^n w_k \Delta x_k = 0.$$</p>
-<p>When $f(x)$ and $g(x)$ are of opposite signs, let $f^+(x) = \frac{1 + f(x)}{2}$, $f^-(x) = \frac{1 - f(x)}{2}$, $g^+(x) = \frac{1 + g(x)}{2}$, $g^-(x) = \frac{1 - g(x)}{2}$. Then $f^+(x), f^-(x), g^+(x), g^-(x) \geq 0$.</p>
-<p>$\because f(x), g(x)$ are integrable, $\therefore f^+(x), f^-(x), g^+(x), g^-(x)$ are all integrable.</p>
-<p>$\therefore f(x)g(x) = [f^+(x) - f^-(x)][g^+(x) - g^-(x)]$</p>
-<p>$= f^+(x)g^+(x) - f^+(x)g^-(x) + f^-(x)g^+(x) + f^-(x)g^-(x)$</p>
-<p>$\therefore$ each term is integrable, $\therefore f(x)g(x)$ is integrable.</p>
-<p>(5) First Mean Value Theorem: If $f(x)$ is continuous on $[a, b]$, $g(x)$ is integrable and non-zero on $[a, b]$, then there exists $\xi \in (a, b)$ such that $\int_a^b f(x)g(x)dx = f(\xi) \int_a^b g(x)dx$.</p>
-<p>Proof: Since $f(x)$ is continuous on $[a, b]$, there exists $x_1, x_2 \in [a, b]$, $\forall x \in [a, b]$ such that $m = f(x_1) \leq f(x) \leq f(x_2) = M$.</p>
-<p>$\because g(x)$ is non-zero, $\therefore$ it is not zero. Then $mg(x) \leq f(x)g(x) \leq Mg(x)$.</p>
-<p>$\therefore m \int_a^b g(x)dx \leq \int_a^b f(x)g(x)dx \leq M \int_a^b g(x)dx$.</p>
-<p>When $\int_a^b g(x)dx = 0$, by the above formula, $\int_a^b f(x)g(x)dx = f(\xi) \int_a^b g(x)dx = 0$.</p>
-<p>$\therefore$ when $\int_a^b g(x)dx > 0$, let $\mu = \frac{\int_a^b f(x)g(x)dx}{\int_a^b g(x)dx}$, then $m \leq \mu \leq M$.</p>
+$$ \omega_k(fg) \le M_k\overline{M}_k - m_k\overline{m}_k = M_k\big(\overline{M}_k - \overline{m}_k\big) + \overline{m}_k\big(M_k - m_k\big) \le M\,\omega_k^{g} + \overline{M}\,\omega_k^{f} $$
+<p>where $|f(x)| \le M$ and $|g(x)| \le \overline{M}$ on $[a,b]$. Therefore</p>
+$$ 0 \le \sum_{k=1}^{n}\omega_k(fg)\,\Delta x_k \le M\sum_{k=1}^{n}\omega_k^{g}\,\Delta x_k + \overline{M}\sum_{k=1}^{n}\omega_k^{f}\,\Delta x_k $$
+<p>and both sums on the right tend to $0$ as $\lambda \to 0$, since $f$ and $g$ are integrable. Hence $\lim_{\lambda\to0}\sum_k \omega_k(fg)\Delta x_k = 0$.</p>
+<p>For $f$ and $g$ of arbitrary sign, split into positive and negative parts:</p>
+$$ f^{+} = \frac{|f| + f}{2}, \quad f^{-} = \frac{|f| - f}{2}, \qquad g^{+} = \frac{|g| + g}{2}, \quad g^{-} = \frac{|g| - g}{2} $$
+<p>all four non-negative, and all four integrable by (1) and (3). Then</p>
+$$ fg = \big(f^{+} - f^{-}\big)\big(g^{+} - g^{-}\big) = f^{+}g^{+} - f^{+}g^{-} - f^{-}g^{+} + f^{-}g^{-} $$
+<p>each term a product of two non-negative integrable functions, hence integrable by the first case; and a sum of integrable functions is integrable by (1). $\blacksquare$ (Note that $\int fg \neq \int f \int g$ in general &mdash; only integrability transfers, not the value.)</p>
+
+<p><strong>(5) First mean value theorem.</strong> If $f \in C[a,b]$ and $g \in R[a,b]$ <em>does not change sign</em> on $[a,b]$, then there is a $\xi \in [a,b]$ with</p>
+$$ \int_a^b f(x)\,g(x)\,dx = f(\xi)\int_a^b g(x)\,dx $$
+<p><strong>Proof.</strong> By the extreme value theorem there are $x_1, x_2 \in [a,b]$ with</p>
+$$ m = f(x_1) \le f(x) \le f(x_2) = M \qquad \forall x \in [a,b] $$
+<p>Suppose $g \ge 0$ (otherwise replace $g$ by $-g$). Multiplying the inequality by $g(x) \ge 0$ preserves it, so $m\,g(x) \le f(x)g(x) \le M\,g(x)$ and, integrating,</p>
+$$ m\int_a^b g(x)\,dx \le \int_a^b f(x)g(x)\,dx \le M\int_a^b g(x)\,dx $$
+<ul>
+<li>If $\int_a^b g\,dx = 0$, the two outer terms are $0$, so $\int_a^b fg\,dx = 0$ and any $\xi$ will serve.</li>
+<li>If $\int_a^b g\,dx > 0$, put
+  $$ \mu = \frac{\int_a^b f(x)g(x)\,dx}{\int_a^b g(x)\,dx}, \qquad m \le \mu \le M $$
+  and the intermediate value theorem supplies the $\xi$, as on the next page.</li>
+</ul>
+    
     </div>
   </div>
 
@@ -3077,19 +3072,19 @@ $$ 0 \le \sum_{k=1}^{n}\omega_k\,\Delta x_k = \sum_{k=1}^{n}\big[f(x_k) - f(x_{k
   <div class="page-card" id="p2-pg41">
     <div class="page-number">Page 41</div>
     <div class="page-content">
-<p>If \( m &lt; \mu &lt; M \), according to the Intermediate Value Theorem, there exists \( \xi \in (x_1, x_2) \subset (a, b) \) such that \( f(\xi) = \mu \). That is, \( \int_a^b f(x) g(x) dx = f(\xi) \int_a^b g(x) dx \).</p>
-<p>If \( \mu = m \) or \( \mu = M \), it contradicts \( \mu = m \). Since \( \int_a^b g(x) dx > 0 \), there exists \( h > 0 \) such that \( \int_{a+h}^{b-h} g(x) dx > 0 \). If \( f(x) - \mu = f(x) - m \) in \( (a, b) \) is always greater than 0, then there exists \( m_0 > 0 \). For \( x \in [a+h, b-h] \), we have \( f(x) - \mu \geq m_0 > 0 \).</p>
-<p>\[</p>
-<p>\therefore \int_a^b f(x) g(x) dx - \mu \int_a^b g(x) dx = \int_a^b (f(x) - \mu) g(x) dx = \int_a^b (f(x) - m) g(x) dx</p>
-<p>\]</p>
-<p>\[</p>
-<p>\geq \int_{a+h}^{b-h} (f(x) - \mu) g(x) dx \geq m_0 \int_{a+h}^{b-h} g(x) dx > 0</p>
-<p>\]</p>
-<p>This contradicts \( \int_a^b f(x) g(x) dx = \mu \int_a^b g(x) dx \). Therefore, \( \exists \xi \in (a, b), f(\xi) = \mu \).</p>
-<p>The Second Integral Mean Value Theorem: If \( f(x) \) is monotonic in \( [a, b] \), then there exists \( \xi \in [a, b] \) such that</p>
-<p>\[</p>
-<p>\int_a^b f(x) g(x)\, dx = f(a) \int_a^{\xi} g(x)\, dx + f(b) \int_{\xi}^b g(x)\, dx.</p>
-<p>\]</p>
+<p>If $m &lt; \mu &lt; M$, then by the intermediate value theorem applied to $f$ on the interval with endpoints $x_1$ and $x_2$, there is a $\xi$ between them &mdash; hence in $[a,b]$ &mdash; with $f(\xi) = \mu$, that is</p>
+$$ \int_a^b f(x)g(x)\,dx = f(\xi)\int_a^b g(x)\,dx $$
+<p>If $\mu = m$ or $\mu = M$, then $\xi = x_1$ or $\xi = x_2$ already works, since $f(x_1) = m$ and $f(x_2) = M$ are attained. So the theorem holds with $\xi \in [a,b]$ in every case.</p>
+<p><strong>$\xi$ may be taken in the open interval</strong> when $f$ is non-constant. Suppose $\mu = m$ but $f(x) > m$ on $(a,b)$. Since $\int_a^b g > 0$ there is an $h > 0$ with $\int_{a+h}^{b-h} g\,dx > 0$, and on the closed interval $[a+h, b-h]$ the continuous function $f - m$ attains a positive minimum $m_0 > 0$. Then</p>
+$$ \int_a^b f(x)g(x)\,dx - \mu\int_a^b g(x)\,dx = \int_a^b \big(f(x) - m\big)g(x)\,dx \ge \int_{a+h}^{b-h}\big(f(x) - m\big)g(x)\,dx \ge m_0\int_{a+h}^{b-h} g(x)\,dx > 0 $$
+<p>contradicting the definition of $\mu$, which makes the left side zero. So $f$ must equal $m$ somewhere in $(a,b)$. $\blacksquare$</p>
+<p>The special case $g \equiv 1$ is the familiar form</p>
+$$ \int_a^b f(x)\,dx = f(\xi)\,(b - a), \qquad \xi \in (a,b) $$
+
+<p><strong>Second mean value theorem.</strong> If $f$ is monotone on $[a,b]$ and $g \in R[a,b]$, then there is a $\xi \in [a,b]$ with</p>
+$$ \int_a^b f(x)\,g(x)\,dx = f(a)\int_a^{\xi} g(x)\,dx + f(b)\int_{\xi}^{b} g(x)\,dx $$
+<p>In the two one-sided forms: if $f \ge 0$ is decreasing, $\int_a^b fg = f(a)\int_a^{\xi} g$; if $f \ge 0$ is increasing, $\int_a^b fg = f(b)\int_{\xi}^{b} g$. The proof is Abel summation by parts applied to the Riemann sums, the discrete analogue of integrating $f$ against $g$. It is the standard tool for estimating oscillatory integrals such as $\int_A^B \frac{\sin x}{x}\,dx$.</p>
+    
     </div>
   </div>
 
@@ -3097,15 +3092,30 @@ $$ 0 \le \sum_{k=1}^{n}\omega_k\,\Delta x_k = \sum_{k=1}^{n}\big[f(x_k) - f(x_{k
   <div class="page-card" id="p2-pg42">
     <div class="page-number">Page 42</div>
     <div class="page-content">
-      <h3>Chapter 11. Uniform Convergence of Function Series</h3>
-<h4>1. Definition of Uniform Convergence:</h4>
-<p>A sequence of functions {f_n(x)} defined on I converges uniformly to f(x) if for all ε > 0, there exists an N such that for all n > N and all x in I, |f_n(x) - f(x)| &lt; ε.</p>
-<h4>2. Necessary and Sufficient Conditions:</h4>
-<p>Necessary condition: For all ε > 0, there exists an N such that for all n > N and all x in I, |f_n(x) - f(x)| &lt; ε. Cauchy condition.</p>
-<p>Sufficient condition: lim sup |S(x) - S_n(x)| = 0. Proof:</p>
-<p>Necessary condition: If {f_n(x)} converges uniformly to f(x), then for all ε > 0, there exists an N such that for all n > N and all x in I, |f_n(x) - f(x)| &lt; ε. Let p > 0, then n + p > N. Thus, |S_{n+p}(x) - S_n(x)| &lt; ε/2. Since |S_{n+p}(x) - S_n(x)| ≤ |S_{n+p}(x) - S(x)| + |S(x) - S_n(x)| &lt; ε/2 + ε/2 = ε. Sufficient condition: If {S_n(x)} converges to S(x), then for all ε > 0, there exists an N such that for all n > N and all x in I, |S(x) - S_n(x)| &lt; ε. Let p → ∞, then |S(x) - S_n(x)| &lt; ε. Thus, {f_n(x)} converges uniformly to f(x). Proof by Cauchy convergence criterion.</p>
-<h4>3. Weierstrass Test:</h4>
-<p>The Weierstrass test states that if {f_n(x)} is a sequence of functions defined on I such that for all x in I, there exists a constant M_n such that |f_n(x)| ≤ M_n and the series ∑M_n converges, then the series ∑f_n(x) converges uniformly on I.</p>
+<h3>Chapter 11. Uniform convergence of series of functions</h3>
+<h4>1. Definition</h4>
+<p>A sequence $\{f_n(x)\}$ on $I$ converges <strong>uniformly</strong> to $f(x)$ when</p>
+$$ \forall \varepsilon > 0\ \ \exists N = N(\varepsilon)\ \ \forall n > N\ \ \forall x \in I: \quad \big|f_n(x) - f(x)\big| &lt; \varepsilon $$
+<p>The point is that $N$ depends on $\varepsilon$ alone, not on $x$; in pointwise convergence it may depend on both. For a series, $f_n$ is the partial sum $S_n(x) = \sum_{k=1}^{n} u_k(x)$.</p>
+
+<h4>2. Two criteria</h4>
+<p><strong>The supremum criterion.</strong> $S_n \to S$ uniformly on $I$ if and only if</p>
+$$ \lim_{n\to\infty}\ \sup_{x \in I}\big|S(x) - S_n(x)\big| = 0 $$
+<p>This is a restatement of the definition, and it is what one computes in practice: find the largest remainder and see whether it tends to $0$. For instance $S_n(x) = x^n$ on $[0,1)$ has $\sup|x^n| = 1$ for every $n$, so the convergence is not uniform there, though it is on $[0, q]$ for any $q &lt; 1$.</p>
+<p><strong>The Cauchy criterion.</strong> $\sum u_n(x)$ converges uniformly on $I$ if and only if</p>
+$$ \forall \varepsilon > 0\ \ \exists N\ \ \forall n > N\ \ \forall p \ge 1\ \ \forall x \in I: \quad \big|S_{n+p}(x) - S_n(x)\big| = \left|\sum_{k=n+1}^{n+p} u_k(x)\right| &lt; \varepsilon $$
+<p><strong>Proof. Necessity.</strong> If $S_n \to S$ uniformly, choose $N$ with $|S_m(x) - S(x)| &lt; \varepsilon/2$ for all $m > N$ and all $x \in I$. Then for $n > N$ and any $p \ge 1$, since $n + p > N$ as well,</p>
+$$ \big|S_{n+p}(x) - S_n(x)\big| \le \big|S_{n+p}(x) - S(x)\big| + \big|S(x) - S_n(x)\big| &lt; \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon $$
+<p><strong>Sufficiency.</strong> For each fixed $x$ the numerical sequence $\{S_n(x)\}$ is Cauchy, so it converges, to $S(x)$ say. Fixing $n > N$ and letting $p \to \infty$ in $|S_{n+p}(x) - S_n(x)| &lt; \varepsilon$ gives</p>
+$$ \big|S(x) - S_n(x)\big| \le \varepsilon \qquad \forall n > N,\ \forall x \in I $$
+<p>with $N$ independent of $x$ &mdash; which is uniform convergence. $\blacksquare$</p>
+
+<h4>3. The Weierstrass M-test</h4>
+<p>If there are constants $M_n$ with $|u_n(x)| \le M_n$ for every $x \in I$, and $\sum M_n$ converges, then $\sum u_n(x)$ converges uniformly (and absolutely) on $I$.</p>
+<p><strong>Proof.</strong> By the Cauchy criterion for the numerical series $\sum M_n$, given $\varepsilon > 0$ there is an $N$ with $\sum_{k=n+1}^{n+p} M_k &lt; \varepsilon$ for all $n > N$ and all $p$. Then for every $x \in I$</p>
+$$ \left|\sum_{k=n+1}^{n+p} u_k(x)\right| \le \sum_{k=n+1}^{n+p}\big|u_k(x)\big| \le \sum_{k=n+1}^{n+p} M_k &lt; \varepsilon $$
+<p>and the Cauchy criterion for uniform convergence is met. $\blacksquare$</p>
+    
     </div>
   </div>
 
@@ -3151,14 +3161,19 @@ $$ 0 \le \sum_{k=1}^{n}\omega_k\,\Delta x_k = \sum_{k=1}^{n}\big[f(x_k) - f(x_{k
   <div class="page-card" id="p2-pg45">
     <div class="page-number">Page 45</div>
     <div class="page-content">
-      <p>The function f(x) is differentiable on [a, b]. And $$\frac{d}{dx}[\lim_{n\to\infty}f_n(x)]=\lim_{n\to\infty}\frac{d}{dx}f_n(x)$$.</p>
-<p>Let u_n(x) ∈ C^1[a, b]. If u_n(x) converges uniformly on [a, b], and if the sequence u_n(x) converges uniformly on [a, b], then u_n(x) is differentiable on [a, b]. And $$\frac{d}{dx}[\lim_{n\to\infty}u_n(x)]=\lim_{n\to\infty}\frac{d}{dx}u_n(x)$$.</p>
-<p>Proof: Suppose {f_n(x)} converges uniformly to g(x), and g(x) is continuous. Then g(x) is continuous on [a, x] for x ∈ (a, b). Therefore, f_n(x) = f_n(a) + ∫_a^x f_n'(t) dt, x ∈ [a, b].</p>
-<p>Both sides of the equation are continuous. By the theorem of continuous functions, f(x) = f(a) + ∫_a^x g(t) dt. Since g(x) is continuous, f'(x) = g(x).</p>
-<p>Thus, $$\frac{d}{dx}[\lim_{n\to\infty}f_n(x)]=\lim_{n\to\infty}\frac{d}{dx}f_n(x)$$.</p>
-<p>Since the partial sum of the series {S_n(x)} converges uniformly on [a, b], and {S_n(x)} converges uniformly on [a, b], then S(x) is differentiable. Therefore, S'(x) = ∑_{n=1}^∞ S_n'(x).</p>
-<p>Thus, $$\frac{d}{dx}[\lim_{n\to\infty}S_n(x)]=\lim_{n\to\infty}[\frac{d}{dx}S_n(x)]=\lim_{n\to\infty}[\sum_{k=1}^n u_k(x)]=\sum_{k=1}^{\infty}\frac{d}{dx}u_k(x)$$.</p>
-<p>(To be continued)</p>
+<h4>8. Term-by-term differentiation</h4>
+<p><strong>Theorem (sequences).</strong> Let $f_n \in C^1[a,b]$. If $\{f_n(x)\}$ converges at some point of $[a,b]$ and $\{f_n'(x)\}$ converges uniformly on $[a,b]$, then $\{f_n\}$ converges uniformly to a differentiable limit $f$, and</p>
+$$ \frac{d}{dx}\Big[\lim_{n\to\infty} f_n(x)\Big] = \lim_{n\to\infty}\frac{d}{dx}f_n(x) $$
+<p><strong>Proof.</strong> Let $f_n' \to g$ uniformly; $g$ is continuous, being a uniform limit of continuous functions. By the fundamental theorem of calculus,</p>
+$$ f_n(x) = f_n(a) + \int_a^{x} f_n'(t)\,dt, \qquad x \in [a,b] $$
+<p>The left-hand limit $f_n(a) \to f(a)$ exists by hypothesis, and term-by-term integration of a uniformly convergent sequence gives $\int_a^x f_n'(t)\,dt \to \int_a^x g(t)\,dt$ uniformly in $x$. Hence $f_n \to f$ uniformly with</p>
+$$ f(x) = f(a) + \int_a^{x} g(t)\,dt $$
+<p>and since $g$ is continuous, differentiating gives $f'(x) = g(x)$, which is the assertion. $\blacksquare$</p>
+<p><strong>Theorem (series).</strong> Let $u_n \in C^1[a,b]$. If $\sum u_n(x)$ converges at some point of $[a,b]$ and $\sum u_n'(x)$ converges uniformly on $[a,b]$, then $\sum u_n(x)$ converges uniformly to a differentiable sum $S$, and</p>
+$$ S'(x) = \frac{d}{dx}\sum_{n=1}^{\infty} u_n(x) = \sum_{n=1}^{\infty}\frac{d}{dx}u_n(x) $$
+<p>which is the previous theorem applied to the partial sums $S_n = \sum_{k \le n} u_k$, since $S_n' = \sum_{k\le n} u_k'$.</p>
+<p><strong>Note which hypothesis does the work.</strong> It is the uniform convergence of the <em>derivatives</em>, not of the functions. Uniform convergence of $f_n$ alone proves nothing about $f'$: the sequence $f_n(x) = \dfrac{\sin nx}{\sqrt{n}}$ converges uniformly to $0$ on $\mathbb{R}$, yet $f_n'(x) = \sqrt{n}\cos nx$ diverges at every point. This is the one place where uniform convergence of the sequence itself is <em>not</em> the right hypothesis &mdash; it suffices for continuity (&sect;5) and for integration (&sect;6), but not for differentiation.</p>
+    
     </div>
   </div>
 
