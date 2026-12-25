@@ -324,11 +324,13 @@
     though it could be read as one)</span>, and the product of the normalisers is exactly
     what the reweighting accumulates:</p>
 
-    $$\frac1N\sum_{j=1}^{N}\Ind\big[H(x^j)\ne y^j\big]
-      \;\le\;\frac1N\sum_{j=1}^{N}\exp\!\left(-y^j\sum_t \alpha_t h_t(x^j)\right)
-      \;=\;\prod_t Z^{(t)}
-      \;\le\;\prod_t 2\sqrt{\varepsilon_t(1-\varepsilon_t)}
-      \;\le\;\exp\!\left(-2\sum_t\gamma_t^{2}\right)$$
+    $$\begin{aligned}
+      \frac1N\sum_{j=1}^{N}\Ind\big[H(x^j)\ne y^j\big]
+        &\;\le\;\frac1N\sum_{j=1}^{N}\exp\!\left(-y^j\sum_t \alpha_t h_t(x^j)\right)
+         \;=\;\prod_t Z^{(t)}\\[6pt]
+        &\;\le\;\prod_t 2\sqrt{\varepsilon_t(1-\varepsilon_t)}
+         \;\le\;\exp\!\left(-2\sum_t\gamma_t^{2}\right)
+      \end{aligned}$$
 
     <p>where $\varepsilon_t=\tfrac12-\gamma_t$. So as long as every weak learner is
     better than chance by some fixed $\gamma$, the training error falls exponentially in
