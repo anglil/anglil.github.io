@@ -6806,75 +6806,87 @@
     
   <div class="page" id="net2-page-5">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 5</div>
-  <h3>Features:
-- Simple protocol; no synchronization; low throughput: slotted ALOHA throughput is twice that of pure ALOHA</h3>
-  <p>3) Non-coordinated: Carrier Sense Multiple Access with Collision Avoidance (CSMA)</p>
-  <p>Example: 0-persistent: Listen to collision, wait for random time before listening again, idle then transmit
-p-persistent: Listen to collision, continue listening, idle then transmit with probability p
-1-persistent: Listen to collision, continue listening, idle then transmit with probability 1</p>
-  <p>Classification:
-- Collision Detection (CD): Example: LAN
-  - Concept: Detect collision immediately, cannot avoid
-- Collision Avoidance (CA): Example: WLAN
-  - Concept: Cannot detect during transmission, avoid collisions as much as possible</p>
-  <p>Problems:
-- Hidden Node Problem: Sender does not detect collision (A: Transmitting --- B: Receiving --- C: Hidden Node)
-- Exposed Node Problem: Receiver incorrectly assumes collision (A: Receiving --- B: Transmitting --- C: Exposed Node)
-  - Solution: RTS (request to send) / CTS (clear to send) coordination mechanism</p>
-  <p>Features:
-- Terminal will experience collision if it does not receive an acknowledgment within the specified time
-- The more nodes, the lower the channel utilization; the longer the data packet, the higher the channel utilization</p>
-  <p>4) Partially coordinated: Round-robin access, reservation access, etc.</p>
-  <p>Example: Token ring, bit map method</p>
-  <h3>Reuse Techniques:
-Example: ATM edge router</h3>
-  <p>Concept: Split an information flow into multiple parallel streams, each transmitted through a separate channel (such as T-1 or E-1 lines) simultaneously
-Features: Load balancing; reduced congestion; improved reliability</p>
+      <p><em>What marks ALOHA:</em> the protocol is simple; nothing need be kept in step; the throughput is low &mdash; slotted ALOHA's throughput being twice that of pure ALOHA.</p>
+
+      <p><strong>3) With no arrangement: contention access with carrier sense, CSMA.</strong></p>
+      <table>
+        <tr><td>0-persistent</td><td>on hearing a collision, wait a random time and listen again; send when the channel is idle</td></tr>
+        <tr><td>$p$-persistent</td><td>on hearing a collision, keep listening; when the channel goes idle, send with probability $p$</td></tr>
+        <tr><td>1-persistent</td><td>on hearing a collision, keep listening; when the channel goes idle, send with probability 1</td></tr>
+      </table>
+      <p><em>The kinds.</em></p>
+      <table>
+        <tr><td>collision detection (CD)</td><td>LAN</td><td>a collision is told at once; it cannot be avoided</td></tr>
+        <tr><td>collision avoidance (CA)</td><td>WLAN</td><td>a station cannot listen while it is sending, so collisions are avoided as far as may be</td></tr>
+      </table>
+      <p><em>The troubles of collision avoidance.</em></p>
+      <table>
+        <tr><td>the hidden terminal</td><td>the sender cannot hear the collision &mdash; A is sending, B is receiving, C is the hidden terminal</td></tr>
+        <tr><td>the exposed terminal</td><td>the receiver wrongly takes there to be a collision &mdash; A is receiving, B is sending, C is the exposed terminal</td></tr>
+      </table>
+      <p><em>The cure:</em> the RTS (request to send) / CTS (clear to send) arrangement.</p>
+      <p><em>What marks it:</em> a terminal that gets no answer within the appointed time takes it that a collision has happened; the more nodes there are the worse the channel is used, and the longer the data packets the better it is used.</p>
+
+      <p><strong>4) With a part of an arrangement:</strong> polling access, reservation access and the like &mdash; the token ring, and the bit-map method.</p>
+
+      <h3>III. Inverse multiplexing</h3>
+      <p><em>Example:</em> the edge router in ATM.</p>
+      <p><em>What it is:</em> one stream of information is cut into several streams that go out side by side, each carried at the same time down a channel of its own &mdash; a T-1 or an E-1 line, say.</p>
+      <p><em>What marks it:</em> the load is spread evenly; there is less blocking; and it is more to be depended on.</p>
   </div>
   <hr />
 
     
   <div class="page" id="net2-page-6">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 6</div>
-  <h3>Network Layer Functions</h3>
-  <p>1. Addressing: Find network nodes
-2. Switching: Forward data packets from input to output
-3. Routing: Calculate a path from source to destination
-4. Heterogeneous network interconnection
-5. Provide services for the transport layer: Circuit-switched (virtual circuit) or connectionless (datagram) services
-6. Flow control: Traffic description, QoS negotiation, congestion control, rate control</p>
-  <h3>Circuit Switching</h3>
-  <p>1. Concept: Establish a connection from source to destination, with reserved resources (bandwidth, switch capacity) for transmission
-2. Characteristics:
-   - (1) Circuit switching (connection-oriented, fixed link from source to destination, end-to-end sequential transmission)
-   - (2) Real-time (primarily used for voice and video)
-   - (3) Simple implementation
-   - (4) Low line utilization (fixed reuse, coordinated multi-access)</p>
-  <p>3. Implementation: Circuit switching device: Establish a circuit connection upon request
-   - (1) Space division switching (parallel)
-   - (2) Time division switching (serial)
-   - (3) Time-space-time switching (TST): Example: ATM switching
-   - (4) Soft switching
-     - Concept: Separate call control functions and media gateway, software controls call functions
-     - Characteristics:
-       - (1) High flexibility, easy to adapt to new QoS
-       - (2) Limited emergency handling capability
-   - (5) Signaling: Examples: Dial tone, call display, digital trunk control exchange (No. 7 signaling: SS7)
-     - Concept: Signals used to control transmission during communication, conveying network and terminal status information
-     - Characteristics: Overhead beyond data
-     - Classification: In-band signaling (same frequency band as information), out-of-band signaling, Common Channel Signaling (CCS) transmitted signaling</p>
-  <h3>Issues</h3>
-  <p>1. Blocking (Unable to forward from input to output: call blocking): Internal blocking (no allocated lines); External blocking (no allocated time slots)
-   - Concept: Crossbar in space division switching causing internal blocking
-   - Characteristics: Due to fixed routing for each connection, can predict whether the internal structure of the switch will cause blocking
-2. Speed
-   - Concept: Time-division switching requires higher frame rates for time slot interconnection (TSI)
-   - Characteristics: Limited read/write memory access time, need new technology to replace pure time-division switching</p>
-  <h3>Solutions</h3>
-  <p>1. Blocking: Design multi-level structure switches without internal blocking
-2. Speed: Space-time mixed switching</p>
-  <h3>Packet Switching</h3>
-  <p>1. Concept: Source divides information into packets with destination addresses in the header, for connectionless/semi-connectionless transmission</p>
+      <h2>Switching</h2>
+
+      <h3>I. What the network layer does</h3>
+      <ol>
+        <li><strong>Addressing:</strong> finding the network node.</li>
+        <li><strong>Switching:</strong> carrying the data packet from the port it came in at to the port it is to go out at.</li>
+        <li><strong>Routing:</strong> working out a path from the source address to the destination address.</li>
+        <li><strong>Joining unlike networks together.</strong></li>
+        <li><strong>Giving the transport layer its service:</strong> connection-oriented (the virtual circuit) or connectionless (the datagram).</li>
+        <li><strong>Flow control:</strong> describing the traffic, settling the quality of service, congestion control, rate control.</li>
+      </ol>
+
+      <h3>II. Circuit switching</h3>
+      <p><strong>1. What it is:</strong> a connection is set up from the source to the destination, and the carriage goes on with resources &mdash; bandwidth, the switch's capacity &mdash; set aside for it beforehand.</p>
+      <p><strong>2. What marks it.</strong></p>
+      <ol>
+        <li>It holds the line to itself: connection-oriented, a fixed link from source to destination, carried end to end and in order.</li>
+        <li>It is real-time: chiefly for speech and video.</li>
+        <li>It is simple to build.</li>
+        <li>The line is poorly used: fixed multiplexing and multiple access by arrangement.</li>
+      </ol>
+      <p><strong>3. How it is built:</strong> the circuit switch sets up a circuit connection when one is asked for.</p>
+      <ol>
+        <li>space-division switching (in parallel);</li>
+        <li>time-division switching (in series);</li>
+        <li>time&ndash;space&ndash;time switching (TST) &mdash; ATM switching, for instance;</li>
+        <li><strong>soft switching.</strong> <em>What it is:</em> the call-control function is parted from the media gateway, the call being controlled in software. <em>What marks it:</em> it is supple and takes easily to a new quality of service; but in an emergency what it can deal with is bounded.</li>
+        <li><strong>Signalling</strong> &mdash; the dial tone, caller display, the digital stored-program switch (signalling system no. 7, SS7). <em>What it is:</em> the signals used in communication to control the carriage, carrying back and forth the state of the network and of the terminals. <em>What it costs:</em> an overhead besides the data itself. <em>The kinds:</em> in-band signalling, which lies in the same band as the information; out-of-band signalling; and signalling carried over a signalling network of its own (CCS).</li>
+      </ol>
+      <p><strong>4. Its troubles.</strong></p>
+      <table>
+        <tr><td rowspan="2">(1) blocking &mdash; the input of the switch cannot be forwarded to the output: call blocking; blocking inside, where no line has been handed out; blocking at the output, where no time slot has been handed out</td><td><em>what it is:</em> the crossbar wiring of space-division switching brings on blocking inside</td></tr>
+        <tr><td><em>what marks it:</em> because the route of each link is fixed, it can be foretold whether the switch's own structure will bring on blocking</td></tr>
+        <tr><td rowspan="2">(2) speed</td><td><em>what it is:</em> time-slot interchange (TSI) in time-division switching calls for a higher frame rate</td></tr>
+        <tr><td><em>what marks it:</em> the time to read and write memory is bounded, so something new has to take the place of plain time-division switching</td></tr>
+      </table>
+      <p><strong>5. The cures.</strong></p>
+      <ol>
+        <li><em>blocking:</em> design a many-staged switch with no blocking inside;</li>
+        <li><em>speed:</em> mixed space&ndash;time switching.</li>
+      </ol>
+
+      <h3>III. Packet switching</h3>
+      <p><strong>1. What it is:</strong> the source cuts the information into data packets, each carrying the destination address in its head, and they are carried with or without resources set aside beforehand.</p>
+      <p><strong>2. What marks it.</strong></p>
+      <ol>
+        <li>No fixed route, or a fixed one &mdash; connectionless or connection-oriented. Each packet's head carries a destination address, or a VC number; and the packets are stored and forwarded each on its own by the routing table, or in order.</li>
+      </ol>
   </div>
   <hr />
 
