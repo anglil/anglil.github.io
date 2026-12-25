@@ -1884,29 +1884,30 @@ $$ \int_{L(A)}^{(B)} \vec{F}\cdot d\vec{r} = \int_{L} P\,dx + Q\,dy + R\,dz = \i
   <div class="page-card" id="p1-pg67">
     <div class="page-number">Page 67</div>
     <div class="page-content">
-      <ul>
-<li>Vector Fields in Plane and Space</li>
-</ul>
-<ul>
-<li>Plane Green's Theorem:</li>
-</ul>
-<p>$$\oint_{\partial D} \vec{F} \cdot d\vec{r} = \iint_D P \, dx + Q \, dy = \iint_D \text{rot} \, \vec{F} \cdot d\vec{S} = \iint_D \left( \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \right) \, dx \, dy$$</p>
-<p>For a general multiply connected domain, add auxiliary lines and use Green's theorem.</p>
-<p>$$\oint_{\partial D} \vec{F} \cdot d\vec{r} = \iint_D P \, dx + Q \, dy$$</p>
-<p>In domain D, the integral is path-independent.</p>
-<p>$$\Leftrightarrow \oint_{\partial D} \vec{F} \cdot d\vec{r} = 0 \Leftrightarrow \frac{\partial Q}{\partial x} = \frac{\partial P}{\partial y}$$</p>
-<p>The integral of $P(x, y) \, dx + Q(x, y) \, dy$ in a simply connected domain D has an antiderivative.</p>
-<p>$$\Leftrightarrow \int_{A_1(x_1, y_1)}^{A_2(x_2, y_2)} P \, dx + Q \, dy = u(x_2, y_2) - u(x_1, y_1)$$</p>
-<ul>
-<li>Gauss's Theorem:</li>
-</ul>
-<p>$$\iint_{\partial D} \vec{F} \cdot d\vec{r} = \iiint_D \left( \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z} \right) \, dx \, dy \, dz = \iiint_D \text{div} \, \vec{F} \cdot dV$$</p>
-<p>3. Green's Theorem in Space → Stokes' Theorem:</p>
-<p>$$\oint_{\partial S} \vec{F} \cdot d\vec{r} = \iint_S \text{rot} \, \vec{F} \cdot d\vec{S}$$</p>
-<p>Where $\text{rot} \, \vec{F} = \begin{vmatrix} \vec{i} & \vec{j} & \vec{k} \\ \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\ P & Q & R \end{vmatrix} = (Q_y - Q_z) \vec{i} + (P_z - P_x) \vec{j} + (Q_x - P_y) \vec{k}$</p>
-<p>Therefore,</p>
-<p>$$\oint_{\partial S} \vec{F} \cdot d\vec{r} = \iint_S \left( Q_y - Q_z \right) \, dy \, dz + \left( P_z - P_x \right) \, dz \, dx + \left( Q_x - P_y \right) \, dx \, dy$$</p>
-<p>If the region S contains points that do not satisfy the conditions, add auxiliary lines to ensure the path does not include these points.</p>
+<p><strong>Vector fields in the plane and in space</strong></p>
+<p><strong>1. Green's theorem.</strong> Let $D \subset \mathbb{R}^2$ be bounded by the piecewise smooth closed curve $\partial D$, traversed so that $D$ lies on the left, and let $\vec{F} = (P, Q)$ be $C^1$ on $\overline{D}$. Then</p>
+$$ \oint_{\partial D} \vec{F}\cdot d\vec{r} = \oint_{\partial D} P\,dx + Q\,dy = \iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dx\,dy = \iint_D \operatorname{rot}\vec{F}\cdot d\vec{S} $$
+<p>the last form writing the plane case as a special case of Stokes' theorem, with $\operatorname{rot}\vec{F} = \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)\vec{k}$ and $d\vec{S} = \vec{k}\,dx\,dy$.</p>
+<p>For a multiply connected $D$, cut it with auxiliary arcs into simply connected pieces; the cuts are traversed twice in opposite senses and cancel, leaving the outer boundary positively and the inner boundaries negatively oriented.</p>
+<p><strong>Path independence.</strong> For $\vec{F}$ of class $C^1$ on a <em>simply connected</em> region $D$, the following are equivalent:</p>
+$$ \int_{L} P\,dx + Q\,dy \ \text{ depends only on the endpoints} \iff \oint_{L} P\,dx + Q\,dy = 0 \ \text{ for every closed } L \subset D \iff \frac{\partial Q}{\partial x} = \frac{\partial P}{\partial y} \ \text{ in } D $$
+<p>and then $P\,dx + Q\,dy$ is exact: there is a potential $u$ with $du = P\,dx + Q\,dy$, so that</p>
+$$ \int_{A_1(x_1,y_1)}^{A_2(x_2,y_2)} P\,dx + Q\,dy = u(x_2, y_2) - u(x_1, y_1) $$
+<p>Simple connectedness matters: on $\mathbb{R}^2 \setminus \{0\}$ the field $\left(\frac{-y}{x^2+y^2},\ \frac{x}{x^2+y^2}\right)$ satisfies $Q_x = P_y$ yet integrates to $2\pi$ round the origin.</p>
+
+<p><strong>2. Gauss's divergence theorem.</strong> For $\Omega \subset \mathbb{R}^3$ bounded by the closed surface $\partial\Omega$ with outward unit normal,</p>
+$$ \oiint_{\partial\Omega} \vec{F}\cdot d\vec{S} = \iiint_{\Omega}\left(\frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z}\right)dx\,dy\,dz = \iiint_{\Omega} \operatorname{div}\vec{F}\;dV $$
+<p>the flux out through the boundary equals the integral of the source density inside.</p>
+
+<p><strong>3. Stokes' theorem</strong> &mdash; Green's theorem in space. For an oriented surface $S$ with boundary curve $\partial S$ oriented by the right-hand rule,</p>
+$$ \oint_{\partial S} \vec{F}\cdot d\vec{r} = \iint_{S} \operatorname{rot}\vec{F}\cdot d\vec{S} $$
+<p>where</p>
+$$ \operatorname{rot}\vec{F} = \nabla \times \vec{F} = \begin{vmatrix} \vec{i} & \vec{j} & \vec{k} \\[2pt] \dfrac{\partial}{\partial x} & \dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial z} \\[6pt] P & Q & R \end{vmatrix} = \left(\frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z}\right)\vec{i} + \left(\frac{\partial P}{\partial z} - \frac{\partial R}{\partial x}\right)\vec{j} + \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)\vec{k} $$
+<p>so that, written out in components,</p>
+$$ \oint_{\partial S} P\,dx + Q\,dy + R\,dz = \iint_{S} \left(\frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z}\right)dy\,dz + \left(\frac{\partial P}{\partial z} - \frac{\partial R}{\partial x}\right)dz\,dx + \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dx\,dy $$
+<p>If $S$ contains a point where $\vec{F}$ fails to be $C^1$, excise a small disc round it and add the boundary of the excision, as with the auxiliary cuts above.</p>
+<div class="figure"><img src="images/integral_theorems.png" class="page-img diagram-img" alt="Green, Stokes and Gauss as one family: the integral of a derivative over a region equals the integral of the function over its boundary" /></div>
+    
     </div>
   </div>
 
@@ -1914,34 +1915,35 @@ $$ \int_{L(A)}^{(B)} \vec{F}\cdot d\vec{r} = \int_{L} P\,dx + Q\,dy + R\,dz = \i
   <div class="page-card" id="p1-pg68">
     <div class="page-number">Page 68</div>
     <div class="page-content">
-      <p>No.</p>
-<p>Date</p>
-<p>$$\text{rot} \vec{V} = 0 \Leftrightarrow \text{A closed curve } L, \oint \vec{V} \cdot d\vec{r} = 0.$$</p>
-<p>$$\Leftrightarrow \text{A, B are points in } \Omega. \int_{(A)}^{(B)} \vec{V} \cdot d\vec{r} \text{ is path independent } (L \subset \Omega).$$</p>
-<p>$$\Leftrightarrow \exists u(x, y, z), du = Pdx + Qdy + Rdz.$$</p>
-<p>$$\Leftrightarrow \int_{(A)}^{(B)} \vec{V} \cdot d\vec{r} = u(B) - u(A).$$</p>
-<p>Summary:</p>
+<p><strong>Conservative fields.</strong> On a simply connected $\Omega \subset \mathbb{R}^3$ the following are equivalent for a $C^1$ field $\vec{V} = (P, Q, R)$:</p>
+$$ \operatorname{rot}\vec{V} = \vec{0} \iff \oint_{L} \vec{V}\cdot d\vec{r} = 0 \ \text{ for every closed } L \subset \Omega $$
+$$ \iff \int_{(A)}^{(B)} \vec{V}\cdot d\vec{r} \ \text{ is independent of the path } L \subset \Omega \ \text{ joining } A \text{ to } B $$
+$$ \iff \exists\, u(x,y,z) \ \text{ with } \ du = P\,dx + Q\,dy + R\,dz \iff \int_{(A)}^{(B)} \vec{V}\cdot d\vec{r} = u(B) - u(A) $$
+<p>$u$ is the <strong>potential</strong> of the field, determined up to an additive constant, and $\vec{V} = \nabla u$.</p>
+
+<p><strong>Summary of the three operators.</strong></p>
 <ul>
-<li>Gradient of a scalar function: $f \rightarrow \text{grad} f = \nabla f = \frac{\partial f}{\partial x} \hat{i} + \frac{\partial f}{\partial y} \hat{j} + \frac{\partial f}{\partial z} \hat{k}$</li>
-<li>Divergence of a vector field: $\vec{V} \rightarrow \text{div} \vec{V} = \nabla \cdot \vec{V} = \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z}$</li>
-<li>Curl of a vector field: $\vec{V} \rightarrow \text{rot} \vec{V} = \nabla \times \vec{V} = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\ P & Q & R \end{vmatrix}$</li>
+<li><strong>Gradient</strong> of a scalar: $f \mapsto \operatorname{grad} f = \nabla f = \dfrac{\partial f}{\partial x}\vec{i} + \dfrac{\partial f}{\partial y}\vec{j} + \dfrac{\partial f}{\partial z}\vec{k}$</li>
+<li><strong>Divergence</strong> of a vector field: $\vec{V} \mapsto \operatorname{div}\vec{V} = \nabla\cdot\vec{V} = \dfrac{\partial P}{\partial x} + \dfrac{\partial Q}{\partial y} + \dfrac{\partial R}{\partial z}$</li>
+<li><strong>Curl</strong> of a vector field: $\vec{V} \mapsto \operatorname{rot}\vec{V} = \nabla\times\vec{V} = \begin{vmatrix} \vec{i} & \vec{j} & \vec{k} \\[2pt] \dfrac{\partial}{\partial x} & \dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial z} \\[6pt] P & Q & R \end{vmatrix}$</li>
 </ul>
-<p>Summary of vector field operations:</p>
+<p>with the two identities $\operatorname{rot}(\operatorname{grad} f) = \vec{0}$ and $\operatorname{div}(\operatorname{rot}\vec{V}) = 0$, both expressing the equality of mixed partials.</p>
+<p>What each one measures:</p>
 <ul>
-<li>Gradient: direction of steepest ascent and rate of change.</li>
-<li>Conservative field (potential field) / Non-conservative field.</li>
-<li>Potential function $u: du = Pdx + Qdy + Rdz$.</li>
-<li>Divergence: whether the field has a source.</li>
-<li>Source field / Sink field.</li>
-<li>Curl: rotational state of the field.</li>
-<li>Rotational field / Non-rotational field.</li>
+<li><strong>Gradient</strong> &mdash; the direction of steepest increase and the rate of increase in it.</li>
+<li><strong>Divergence</strong> &mdash; the source density: $\operatorname{div}\vec{V} > 0$ at a source, $&lt; 0$ at a sink, $\equiv 0$ for a solenoidal (divergence-free) field.</li>
+<li><strong>Curl</strong> &mdash; the local rotation: $\operatorname{rot}\vec{V} = \vec{0}$ for an irrotational field, which on a simply connected region is the same as conservative.</li>
 </ul>
-<p>Example: Maxwell's equations.</p>
-<p>$$\oint \vec{E} \cdot d\vec{s} = 0, \oint \vec{B} \cdot d\vec{s} = 0.$$</p>
-<p>$$\nabla \cdot \vec{E} = \rho$$</p>
-<p>$$\nabla \times \vec{E} + \frac{\partial \vec{B}}{\partial t} = 0$$</p>
-<p>$$\nabla \cdot \vec{B} = 0$$</p>
-<p>$$\nabla \times \vec{B} - \frac{\partial \vec{E}}{\partial t} = 0$$</p>
+
+<p><strong>Example: Maxwell's equations</strong> (in natural units, with $\rho$ the charge density and $\vec{J}$ the current density).</p>
+$$ \nabla\cdot\vec{E} = \rho, \qquad \nabla\times\vec{E} + \frac{\partial\vec{B}}{\partial t} = \vec{0} $$
+$$ \nabla\cdot\vec{B} = 0, \qquad \nabla\times\vec{B} - \frac{\partial\vec{E}}{\partial t} = \vec{J} $$
+<p>Integrating the two divergence equations over a region and applying Gauss's theorem gives the flux forms</p>
+$$ \oiint_{\partial\Omega} \vec{E}\cdot d\vec{S} = \iiint_{\Omega}\rho\,dV = Q_{\text{enc}}, \qquad \oiint_{\partial\Omega} \vec{B}\cdot d\vec{S} = 0 $$
+<p>&mdash; Gauss's law, and the statement that there are no magnetic charges. Integrating the two curl equations over a surface and applying Stokes' theorem gives Faraday's law and the Ampère&ndash;Maxwell law,</p>
+$$ \oint_{\partial S}\vec{E}\cdot d\vec{r} = -\frac{d}{dt}\iint_{S}\vec{B}\cdot d\vec{S}, \qquad \oint_{\partial S}\vec{B}\cdot d\vec{r} = \iint_{S}\vec{J}\cdot d\vec{S} + \frac{d}{dt}\iint_{S}\vec{E}\cdot d\vec{S} $$
+<p>Taking the divergence of the last equation and using $\operatorname{div}\operatorname{rot} = 0$ recovers the continuity equation $\dfrac{\partial\rho}{\partial t} + \nabla\cdot\vec{J} = 0$.</p>
+    
     </div>
   </div>
 
@@ -1957,28 +1959,35 @@ $$ \int_{L(A)}^{(B)} \vec{F}\cdot d\vec{r} = \int_{L} P\,dx + Q\,dy + R\,dz = \i
   <div class="page-card" id="p2-pg1">
     <div class="page-number">Page 1</div>
     <div class="page-content">
-      <h3>Chapter 5. Complex Variable Functions and Calculus</h3>
-<h4>1. Complex Plane</h4>
-<p>The set of complex numbers \( \mathbb{C} \) forms a field under the operations of addition, subtraction, multiplication, and division. The zero element is \( z = 0 \), and the unit element is \( z = 1 \). The complex plane \( \mathbb{C} \) can be considered as a two-dimensional vector space over the real numbers \( \mathbb{R} \), with a basis of \( \{1, i\} \). Alternatively, it can be viewed as a one-dimensional vector space over the complex numbers \( \mathbb{C} \), with a basis of \( \{1\} \).</p>
-<p>If we let \( (0,1) = i \) and \( (1,0) = 1 \), then any complex number \( z = x + iy \in \mathbb{C} \) can be expressed as \( z = x(1,0) + y(0,1) = x + iy \). The real part \( x = \text{Re}(z) \) and the imaginary part \( y = \text{Im}(z) \). Also, \( i^2 = -1 \).</p>
-<h4>2. Complex Functions</h4>
-<p>A complex function \( f: \Omega \subset \mathbb{C} \to \mathbb{C} \) maps points in the complex plane to other points in the complex plane. If \( z = x + iy \), then \( w = u + iv \), where \( u = u(x,y) \) and \( v = v(x,y) \). The function can also be written as \( w = f(z) \).</p>
-<p>The function \( f \) can be decomposed into two component functions:</p>
+<h3>Chapter 5. Functions of a Complex Variable and their Calculus</h3>
+<h4>1. The complex plane</h4>
+<p>$\mathbb{C}$ is a field under addition, subtraction, multiplication and division, with zero element $z = 0$ and unit element $z = 1$. As a vector space it may be regarded either as two-dimensional over $\mathbb{R}$, with basis $\{1, i\}$, or as one-dimensional over $\mathbb{C}$, with basis $\{1\}$.</p>
+<p>Writing $(1, 0) = 1$ and $(0, 1) = i$, every $z \in \mathbb{C}$ is</p>
+$$ z = x(1,0) + y(0,1) = x + iy, \qquad x = \operatorname{Re} z,\quad y = \operatorname{Im} z, \qquad i^2 = -1 $$
+<p>so the field structure is the plane's vector structure together with one extra rule, $i^2 = -1$, which fixes multiplication.</p>
+
+<h4>2. Complex functions</h4>
+<p>A complex function $f : \Omega \subseteq \mathbb{C} \to \mathbb{C}$ sends $z = x + iy$ to $w = u + iv$, so it is a pair of real functions of two real variables:</p>
 <ul>
-<li>\( u = u(x,y) \) : the real part function</li>
-<li>\( v = v(x,y) \) : the imaginary part function</li>
+<li>$u = u(x,y)$ &mdash; the real part;</li>
+<li>$v = v(x,y)$ &mdash; the imaginary part.</li>
 </ul>
-<p>A complex function can have multiple values: e.g., \( w = \sqrt[n]{z} = (x^2 + y^2)^{\frac{1}{2n}} \left[ \cos \frac{\theta + 2k\pi}{n} + i \sin \frac{\theta + 2k\pi}{n} \right] \), where \( k = 0, 1, \ldots, n-1 \).</p>
-<h4>3. Limits and Continuity</h4>
-<p>For a function \( w = f(z) \), if the real part and imaginary part of \( f \) have limits at a point, then the function is continuous at that point. The limit of \( w = f(z) \) at \( z_0 \) is defined as:</p>
-<p>\[ \Delta w = f(z_0 + \Delta z) - f(z_0) \]</p>
-<p>where \( \Delta z = \Delta x + i \Delta y \), and \( a = \alpha + i \beta \). The function \( f \) is said to be differentiable at \( z_0 \) if:</p>
-<p>\[ \Delta w = a \Delta z + o(\Delta z) \]</p>
-<p>where \( o(\Delta z) \) represents a term that is higher order than \( \Delta z \).</p>
-<h4>4. Differentiation of Complex Functions</h4>
-<p>The derivative of a complex function \( f \) at \( z_0 \) is defined as:</p>
-<p>\[ f'(z_0) = \lim_{\Delta z \to 0} \frac{\Delta w}{\Delta z} \]</p>
-<p>where \( \Delta w = a \Delta z + o(\Delta z) \). The function \( f \) is said to be differentiable at \( z_0 \) if this limit exists.</p>
+<p>A complex function may be multivalued, for instance</p>
+$$ w = \sqrt[n]{z} = |z|^{1/n}\left[\cos\frac{\theta + 2k\pi}{n} + i\sin\frac{\theta + 2k\pi}{n}\right], \qquad k = 0, 1, \ldots, n-1,\quad \theta = \arg z $$
+<p>which takes $n$ values at each $z \neq 0$.</p>
+
+<h4>3. Limits and continuity</h4>
+<p>$\lim\limits_{z \to z_0} f(z) = A$ means: for every $\varepsilon > 0$ there is a $\delta > 0$ with $|f(z) - A| &lt; \varepsilon$ whenever $0 &lt; |z - z_0| &lt; \delta$. Splitting into real and imaginary parts,</p>
+$$ \lim_{z\to z_0} f(z) = A = \alpha + i\beta \iff \lim_{(x,y)\to(x_0,y_0)} u(x,y) = \alpha \ \text{ and } \ \lim_{(x,y)\to(x_0,y_0)} v(x,y) = \beta $$
+<p>and $f$ is <em>continuous</em> at $z_0$ when in addition the limit equals $f(z_0)$ &mdash; equivalently when both $u$ and $v$ are continuous at $(x_0, y_0)$. As in $\mathbb{R}^2$, $z$ may approach $z_0$ from any direction, and this is what makes complex differentiability so much stronger than real differentiability.</p>
+
+<h4>4. Differentiation</h4>
+<p>With $\Delta z = \Delta x + i\Delta y$ and $\Delta w = f(z_0 + \Delta z) - f(z_0)$, the derivative is</p>
+$$ f'(z_0) = \lim_{\Delta z \to 0}\frac{\Delta w}{\Delta z} $$
+<p>when the limit exists &mdash; <em>for every manner of approach</em>. Equivalently, writing $a = \alpha + i\beta$ for the limit, $f$ is differentiable at $z_0$ when</p>
+$$ \Delta w = a\,\Delta z + o(\Delta z), \qquad \Delta z \to 0 $$
+<p>This single complex condition is far more restrictive than differentiability of the pair $(u, v)$, and the next page extracts from it the Cauchy&ndash;Riemann equations.</p>
+    
     </div>
   </div>
 
@@ -2023,7 +2032,7 @@ $$ \int_{L(A)}^{(B)} \vec{F}\cdot d\vec{r} = \int_{L} P\,dx + Q\,dy + R\,dz = \i
 <p>ω = f(z) is defined in Ω ⊂ C. z₀ is an interior point of Ω. If there exists r > 0 such that f(z) is differentiable in B(z₀, r), then f(z) is analytic at z₀.</p>
 <p>Functions analytic in Ω:</p>
 <ul>
-<li>Analytic function ⇔ partial derivatives (∂u/∂x, ∂u/∂y, ∂v/∂x, ∂v/∂y) are continuous in Ω.</li>
+<li>$f$ is analytic in $\Omega$ $\iff$ it is differentiable at every point of $\Omega$ $\iff$ $u$ and $v$ are differentiable in $\Omega$ and satisfy the Cauchy&ndash;Riemann equations there. Continuity of the four partial derivatives, together with C&ndash;R, is a convenient <em>sufficient</em> condition.</li>
 <li>Points in Ω where f(z) is not analytic: singular points.</li>
 </ul>
 <p>f(x) is a real-valued function defined on I ⊂ R. F(z) is a complex-valued function defined in Ω ⊂ C. If I ⊂ Ω, x ∈ I, f(x) = F(x), and F(z) is analytic in Ω, then F(z) is an analytic extension of f(x).</p>
@@ -2034,9 +2043,9 @@ $$ \int_{L(A)}^{(B)} \vec{F}\cdot d\vec{r} = \int_{L} P\,dx + Q\,dy + R\,dz = \i
 <ul>
 <li>Trigonometric and Hyperbolic Functions:</li>
 </ul>
-<p>P(x) = cos(x) = (e^(ix) + e^(-ix))/2, Q(x) = sin(x) = (e^(ix) - e^(-ix))/2i</p>
-<p>In C, the analytic extension is:</p>
-<p>P(z) = cos(z), Q(z) = sin(z).</p>
+<p>On $\mathbb{R}$ the two functions satisfy $\cos x = \dfrac{e^{ix} + e^{-ix}}{2}$ and $\sin x = \dfrac{e^{ix} - e^{-ix}}{2i}$. Since $e^{z}$ is entire, the right-hand sides make sense for every complex $z$ and agree with $\cos x$, $\sin x$ on the real axis, so they <em>are</em> the analytic continuations:</p>
+<p>$$\cos z = \frac{e^{iz} + e^{-iz}}{2}, \qquad \sin z = \frac{e^{iz} - e^{-iz}}{2i}$$</p>
+<p>and by the identity theorem they are the only ones.</p>
 <p>Writing $z = x + iy$, $e^{iz} = e^{-y}(\cos x + i\sin x)$ and $e^{-iz} = e^{y}(\cos x - i\sin x)$, so</p>
 <p>$$\sin z = \frac{e^{iz} - e^{-iz}}{2i} = \frac{(e^{-y} - e^{y})\cos x + i(e^{-y} + e^{y})\sin x}{2i} = \sin x \cosh y + i \cos x \sinh y$$</p>
 <p>$$\cos z = \frac{e^{iz} + e^{-iz}}{2} = \cos x \cosh y - i \sin x \sinh y$$</p>
@@ -2050,34 +2059,35 @@ $$ \int_{L(A)}^{(B)} \vec{F}\cdot d\vec{r} = \int_{L} P\,dx + Q\,dy + R\,dz = \i
   <div class="page-card" id="p2-pg4">
     <div class="page-number">Page 4</div>
     <div class="page-content">
-      <p>The hyperbolic sine and cosine functions are also analytic on the complex plane:</p>
-<p>$$\sinh z = \frac{e^z - e^{-z}}{2}, \quad \cosh z = \frac{e^z + e^{-z}}{2}$$</p>
-<p>3. Root Functions:</p>
-<p>$$\omega_k = n\sqrt{z} = n\sqrt{|z|} \cdot e^{i\frac{\arg z + 2k\pi}{n}}, \quad k = 0, 1, 2, \ldots, n-1$$</p>
-<p>If the argument range is appropriately restricted, the multi-valued function can be "single-valued".</p>
-<ul>
-<li>Logarithmic Functions:</li>
-</ul>
-<p>$$\omega = \ln z \quad \text{where} \quad z = re^{i\theta}, \quad \omega = u + iv$$</p>
-<p>$$e^{u+iv} = re^{i\theta} = e^{u+iv}$$</p>
-<p>$$\therefore u = \ln r, v = \theta + 2k\pi$$</p>
-<p>$$\therefore \ln z = (\ln r + i(\theta + 2k\pi)) = \ln|z| + i\arg z$$</p>
-<p>The principal branch of the logarithm is:</p>
-<p>$$\ln z = \ln|z| + i\arg z + i2k\pi, \quad k \text{ is a fixed positive integer}$$</p>
-<p>The logarithmic function is multi-valued.</p>
-<p>In the cut complex plane, the logarithmic function is locally analytic.</p>
-<p>$$\frac{d(\ln z)}{dz} = \frac{d(\ln(x^2+y^2) + i\arctan\frac{y}{x})}{dz} = \frac{x}{(x^2+y^2)} - \frac{iy}{(x^2+y^2)^2} = \frac{1}{z}$$</p>
-<ul>
-<li>Integration of Analytic Functions:</li>
-</ul>
-<p>The complex function $f(z) = u(x,y) + iv(x,y)$ in the complex plane can be integrated along a simple closed path $\gamma$ from $A$ to $B$ as the sum of two line integrals:</p>
-<p>$$\int_{\gamma(A)}^{(B)} f(z) dz = \int_{\gamma(A)}^{(B)} u dx - v dy + i \int_{\gamma(A)}^{(B)} v dx + u dy$$</p>
-<p>Cauchy's Integral Theorem:</p>
-<p>If $f(z)$ is analytic in the interior of a simple closed path $\gamma$ and continuous on $\gamma$, then:</p>
-<p>$$\oint_{\gamma} f(z) dz = 0$$</p>
-<p>This theorem is similar to Green's theorem, where the partial derivatives satisfy:</p>
-<p>$$\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y}$$</p>
-<p>This is the Cauchy-Riemann condition.</p>
+<p>The hyperbolic functions are entire for the same reason:</p>
+$$ \operatorname{sh} z = \frac{e^{z} - e^{-z}}{2}, \qquad \operatorname{ch} z = \frac{e^{z} + e^{-z}}{2} $$
+<p>and the two families are related by $\sin iz = i\operatorname{sh} z$, $\cos iz = \operatorname{ch} z$.</p>
+
+<p><strong>3. Root functions.</strong></p>
+$$ w_k = \sqrt[n]{z} = \sqrt[n]{|z|}\;e^{\,i\frac{\arg z + 2k\pi}{n}}, \qquad k = 0, 1, \ldots, n-1 $$
+<p>so $\sqrt[n]{z}$ has $n$ values, lying at the vertices of a regular $n$-gon. Restricting $\arg z$ to an interval of length $2\pi$ &mdash; that is, cutting the plane along a ray from the origin &mdash; makes a single-valued analytic <em>branch</em>.</p>
+
+<p><strong>4. The logarithm.</strong> Solve $e^{w} = z$ for $w = u + iv$ with $z = re^{i\theta}$, $r > 0$:</p>
+$$ e^{u + iv} = e^{u}\big(\cos v + i\sin v\big) = r\big(\cos\theta + i\sin\theta\big) $$
+<p>Comparing moduli and arguments,</p>
+$$ e^{u} = r \ \Rightarrow\ u = \ln r, \qquad v = \theta + 2k\pi,\quad k \in \mathbb{Z} $$
+<p>so the logarithm is infinitely many-valued:</p>
+$$ \operatorname{Ln} z = \ln|z| + i\big(\arg z + 2k\pi\big) = \ln|z| + i\operatorname{Arg} z, \qquad k \in \mathbb{Z} $$
+<p>The <strong>principal branch</strong> is the one with $k = 0$ and $\arg z \in (-\pi, \pi]$:</p>
+$$ \ln z = \ln|z| + i\arg z $$
+<p>On the plane cut along the negative real axis (origin included), each branch is single-valued and analytic, with</p>
+$$ \frac{d}{dz}\ln z = \frac{1}{z} $$
+<p>Checking this from the real and imaginary parts $u = \tfrac12\ln(x^2+y^2)$, $v = \arctan\dfrac{y}{x}$,</p>
+$$ \frac{d}{dz}\ln z = \frac{\partial u}{\partial x} + i\frac{\partial v}{\partial x} = \frac{x}{x^2+y^2} + i\,\frac{-y}{x^2+y^2} = \frac{x - iy}{x^2 + y^2} = \frac{\bar{z}}{|z|^2} = \frac{1}{z} $$
+
+<p><strong>Integration of analytic functions.</strong> For $f(z) = u(x,y) + iv(x,y)$ and $dz = dx + i\,dy$, the integral along a path $\gamma$ from $A$ to $B$ splits into two real line integrals of the second kind:</p>
+$$ \int_{\gamma(A)}^{(B)} f(z)\,dz = \int_{\gamma(A)}^{(B)} u\,dx - v\,dy \;+\; i\int_{\gamma(A)}^{(B)} v\,dx + u\,dy $$
+<p><strong>Cauchy's integral theorem.</strong> If $f(z)$ is analytic inside a simple closed path $\gamma$ and continuous up to $\gamma$, then</p>
+$$ \oint_{\gamma} f(z)\,dz = 0 $$
+<p>Applying Green's theorem to the two real integrals, the integrands vanish precisely because of the Cauchy&ndash;Riemann equations:</p>
+$$ \oint_\gamma u\,dx - v\,dy = \iint_D \left(-\frac{\partial v}{\partial x} - \frac{\partial u}{\partial y}\right)dx\,dy = 0, \qquad \oint_\gamma v\,dx + u\,dy = \iint_D \left(\frac{\partial u}{\partial x} - \frac{\partial v}{\partial y}\right)dx\,dy = 0 $$
+<p>(This argument needs $u$, $v$ of class $C^1$; Goursat's proof removes that assumption.)</p>
+    
     </div>
   </div>
 
@@ -2086,7 +2096,8 @@ $$ \int_{L(A)}^{(B)} \vec{F}\cdot d\vec{r} = \int_{L} P\,dx + Q\,dy + R\,dz = \i
     <div class="page-number">Page 5</div>
     <div class="page-content">
       <p><strong>Cauchy Integral Formula:</strong></p>
-<p>Let the region D have boundary ∂D. If f(ξ) is analytic in D and continuous in D + ∂D, then f(ξ) = 1/(2πi) ∫(D) f(ξ) / (ξ - z) dξ.</p>
+<p>Let the region $D$ have boundary $\partial D$. If $f$ is analytic in $D$ and continuous on $\overline{D} = D \cup \partial D$, then for every $z \in D$</p>
+<p>$$f(z) = \frac{1}{2\pi i}\oint_{\partial D} \frac{f(\xi)}{\xi - z}\,d\xi$$</p>
 <p>Proof: ∀z ∈ D, let F(ξ) = f(ξ) / (ξ - z). Then F(ξ) is analytic in D except at z.</p>
 <p>Consider a circle Lp centered at z with radius ρ > 0. By Cauchy's integral theorem in the complex plane, ∫(∂D) f(ξ) / (ξ - z) dξ + ∫(Lp) f(ξ) / (ξ - z) dξ = 0.</p>
 <p>∴ ∫(∂D) f(ξ) / (ξ - z) dξ = ∫(Lp) f(ξ) / (ξ - z) dξ.</p>
@@ -2096,7 +2107,7 @@ $$ \int_{L(A)}^{(B)} \vec{F}\cdot d\vec{r} = \int_{L} P\,dx + Q\,dy + R\,dz = \i
 <p>∴ | ∫(Lp) f(ξ) / (ξ - z) dξ - 2πi f(z) | = | ∫(Lp) f(ξ) / (ξ - z) dξ - ∫(Lp) f(z) / (ξ - z) dξ |</p>
 <p>= | ∫(Lp) (f(ξ) - f(z)) / (ξ - z) dξ |</p>
 <p>∵ ∀ε > 0, ∃δ > 0, such that 0 &lt; ρ &lt; δ, | f(ξ) - f(z) | &lt; ε.</p>
-<p>∴ | ∫(Lp) f(ξ) / (ξ - z) dξ - 2πi f(z) | &lt; ε.</p>
+<p>so, by the ML estimate on the circle of radius $\rho$, $\left|\oint_{L_\rho}\frac{f(\xi)}{\xi - z}d\xi - 2\pi i f(z)\right| \le \frac{\varepsilon}{\rho}\cdot 2\pi\rho = 2\pi\varepsilon$. The left side does not depend on $\rho$, and $\varepsilon$ was arbitrary, so it is zero.</p>
 <p>Thus, the function f(ξ) in region D can be uniquely determined by its values on the boundary ∂D.</p>
 <p>Furthermore, f^(n)(z) = n! / (2πi) ∫(∂D) f(ξ) / (ξ - z)^(n+1) dξ, z ∈ D, n = 1, 2, 3.</p>
 <p>By Cauchy's integral formula, for $\Delta z \neq 0$,</p>
