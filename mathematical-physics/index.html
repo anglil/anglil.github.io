@@ -131,263 +131,148 @@
 
   <div class="page" id="math-physics-page-2">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 2</div>
-  <p>The general approach is:</p>
-  <p>1. The equation of the new coordinate axes in the x-y coordinate system is:
-  $$
-  \xi = y - \left[\frac{B + \sqrt{B^2 - 4AC}}{2A}\right]x\eta = y - \left[\frac{B - \sqrt{B^2 - 4AC}}{2A}\right]x
-  $$
-
-  2. The characteristic equation is:
-  $$
-  y_x = \frac{B \pm \sqrt{B^2 - 4AC}}{2A}
-  $$
-
-  3. The integral curve is:</p>
+  <p>Carrying this out in practice:</p>
+  <p><strong>1) The characteristic coordinates.</strong> The new axes in the $x$&ndash;$y$ plane are</p>
+  $$ \xi = y - \frac{B + \sqrt{B^2 - 4AC}}{2A}\,x, \qquad \eta = y - \frac{B - \sqrt{B^2 - 4AC}}{2A}\,x $$
+  <p><strong>2) The characteristic equation.</strong> Setting $A_1 = C_1 = 0$ in the coefficients of page 1 means $\xi$ and $\eta$ must each be constant along a curve satisfying</p>
+  $$ A\,dy^2 - B\,dx\,dy + C\,dx^2 = 0 \quad \Longleftrightarrow \quad \frac{dy}{dx} = \frac{B \pm \sqrt{B^2 - 4AC}}{2A} $$
+  <p><strong>3) The integral curves.</strong></p>
   <ul>
-    <li>If A, B, ..., F, C are constants, then the integral equation is:</li>
+    <li>If $A, B, \ldots, F$ are constants the characteristics are straight lines,
+    $$ y = \frac{B \pm \sqrt{B^2 - 4AC}}{2A}\,x + \text{const} $$
+    and in the new coordinates the equation loses its $u_{\xi\xi}$ and $u_{\eta\eta}$ terms, leaving $B_1 u_{\xi\eta} + D_1 u_\xi + E_1 u_\eta + F_1 u = G_1$.</li>
+    <li>If the coefficients are variable, the characteristic equation splits into two first-order ODEs, each integrating to a one-parameter family of curves.</li>
   </ul>
-  $$
-  y = \left[\frac{B \pm \sqrt{B^2 - 4AC}}{2A}\right]x + \text{const}
-  $$
-
-  <p>In the new coordinate system, the equation does not contain the terms of $\xi$ and $\eta$.</p>
+  <p>The sign of the discriminant $B^2 - 4AC$, which by $B_1^2 - 4A_1C_1 = J^2(B^2 - 4AC)$ is invariant under the change of coordinates, classifies the equation:</p>
   <ul>
-    <li>If A, B, ..., F, C are variable coefficients, the characteristic equation can be divided into two curves.</li>
+    <li><strong>Hyperbolic</strong> ($B^2 - 4AC > 0$): two real families of characteristics; canonical form $u_{\xi\eta} = \Psi$, or $u_{\alpha\alpha} - u_{\beta\beta} = \Psi$ after $\alpha = \xi+\eta$, $\beta = \xi-\eta$.</li>
+    <li><strong>Parabolic</strong> ($B^2 - 4AC = 0$): one real family; take $\xi$ along it and $\eta$ any independent function, giving $u_{\eta\eta} = \Psi$.</li>
+    <li><strong>Elliptic</strong> ($B^2 - 4AC &lt; 0$): the characteristics are complex conjugates $\xi = \alpha + i\beta$, $\eta = \alpha - i\beta$; using the real pair $(\alpha, \beta)$ gives $u_{\alpha\alpha} + u_{\beta\beta} = \Psi$.</li>
   </ul>
-  <p>The types of curves are:</p>
-  <ul>
-    <li>Hyperbolic type: two real characteristic lines.</li>
-    <li>Parabolic type: one real characteristic line, generally satisfying a linear equation with respect to the characteristic line.</li>
-    <li>Elliptic type: imaginary characteristic lines.</li>
-  </ul>
-  <p>2. First-order linear partial differential equations using characteristic lines method.
-  $$
-  a(x, y)u_x + b(x, y)u_y = f(x, y), \quad u(x, 0) = \varphi(x)
-  $$
 
-  The characteristic line is:
-  $$
-  \frac{dy}{dx} = \frac{b(x, y)}{a(x, y)}
-  $$
+  <p><strong>2. First-order linear partial differential equations by the method of characteristics.</strong></p>
+  $$ a(x, y)\,u_x + b(x, y)\,u_y = f(x, y), \qquad u(x, 0) = \varphi(x) $$
+  <p>The characteristic curves satisfy</p>
+  $$ \frac{dy}{dx} = \frac{b(x, y)}{a(x, y)}, \qquad\text{or in parametric form}\qquad \frac{dx}{ds} = a, \quad \frac{dy}{ds} = b $$
+  <p>Along such a curve the PDE collapses to an ODE, because</p>
+  $$ \frac{du}{ds} = u_x \frac{dx}{ds} + u_y \frac{dy}{ds} = a u_x + b u_y = f\bigl(x(s), y(s)\bigr) $$
+  <p>so that, starting from the point $(x_0, 0)$ where the curve meets the initial line,</p>
+  $$ u = \int_0^s f\bigl(x(\sigma), y(\sigma)\bigr)\,d\sigma + u(x_0, 0) = \int_0^s f\bigl(x(\sigma), y(\sigma)\bigr)\,d\sigma + \varphi(x_0) $$
 
-  The characteristic line equation is:
-  $$
-  y = y_0 + bs, \quad x = x_0 + as
-  $$
-
-  The integral curve is:
-  $$
-  u = \int_{(x_0, y_0)}^0 f(x(s), y(s))ds + u(x_0, 0)u = \int_{(x_0, y_0)}^0 f(x(s), y(s))ds + \varphi(x_0)
-  $$
-
-  Example:
-  $$
-  \begin{cases} a u_x + b u_y = f(x, y) \\ u(x, 0) = \varphi(x) \end{cases}\therefore \frac{dy}{dx} = \frac{b}{a}, \quad \text{characteristic line equation: } y = \frac{b}{a}x + C\therefore u = \int_{(x_0, y_0)}^0 f(x(s), y(s))ds + u(x_0, 0)\therefore u = \int_{(x_0, y_0)}^0 f(x(s), y(s))ds + \varphi(x_0)
-  $$
-
-  Of course, the characteristic line method can also be used to solve first-order linear partial differential equations. The general solution is:</p>
-  
-  <p>1. Equation: $a u_x + b u_y = f$</p>
-
-
-  
-  <p>2. Transformation: $y = \frac{b}{a}x + C$</p>
-
-
-  
-  <p>3. Integral curve: $y = \frac{b}{a}x + C$</p>
-
-
-
-  
-  
+  <p><strong>Example.</strong> Constant $a, b$:</p>
+  $$ \begin{cases} a u_x + b u_y = f(x, y) \\ u(x, 0) = \varphi(x) \end{cases} $$
+  <p>The characteristics are the straight lines $y = \dfrac{b}{a}x + C$, so the one through $(x, y)$ meets $y = 0$ at $x_0 = x - \dfrac{a}{b}y$, and $x(\sigma) = x_0 + a\sigma$, $y(\sigma) = b\sigma$ with $s = y/b$. Hence</p>
+  $$ u(x, y) = \varphi\!\left(x - \frac{a}{b}y\right) + \int_0^{y/b} f\bigl(x_0 + a\sigma,\; b\sigma\bigr)\,d\sigma $$
+  <p>The same method gives the general solution of the homogeneous equation $a u_x + b u_y = 0$, namely $u = \Phi\!\left(y - \frac{b}{a}x\right)$ for an arbitrary differentiable $\Phi$: $u$ is constant along each characteristic.</p>
   </div>
   <hr style="margin: 40px 0;" />
 
   <div class="page" id="math-physics-page-3">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 3</div>
-  <p>5. 1D wave equation d'Alembert formula:
-  
+  <p><strong>3. The one-dimensional wave equation &mdash; d'Alembert's formula.</strong></p>
   $$
   \begin{cases}
-  u_{tt} = a^2 u_{xx} & -\infty &lt; x &lt; \infty, t > 0 \\
+  u_{tt} = a^2 u_{xx} & -\infty &lt; x &lt; \infty,\; t > 0 \\
   u(x, 0) = \varphi(x) & -\infty &lt; x &lt; \infty \\
-  u_t(x, 0) = \psi(x) & -\infty &lt; x &lt; \infty.
+  u_t(x, 0) = \psi(x) & -\infty &lt; x &lt; \infty
   \end{cases}
   $$
-
-  
-  Solve using separation of variables, Fourier transform (Fourier x, Laplace t), and method of characteristics. Using the method of characteristics:
-  
-  $$
-  x \pm at = c. \quad \xi = x + at, \eta = x - at.
-  $$
-
-  
-  Solution:
-  
-  $$
-  u(x, t) = \frac{1}{2a} \int_{x-at}^{x+at} \psi(\xi) d\xi + \frac{1}{2} \left[ \varphi(x+at) + \varphi(x-at) \right].
-  $$
-
-  
-  $$
-  = \frac{1}{2} \left[ \varphi(x+at) + \frac{1}{a} \int_{x-0}^{x+at} \psi(\xi) d\xi \right] + \frac{1}{2} \left[ \varphi(x-at) - \frac{1}{a} \int_{x-0}^{x+at} \psi(\xi) d\xi \right].
-  $$
-
-  
-  $$
-  = f(x+at) + G(x-at). \quad \text{Left wave + right wave, wave speed is } a.
-  $$
-
-  
-  Properties of the solution:</p>
+  <p>This can be solved by separation of variables, by integral transform (Fourier in $x$, Laplace in $t$), or by characteristics. Taking characteristics, the characteristic equation $dx^2 - a^2 dt^2 = 0$ gives $x \pm at = c$, so</p>
+  $$ \xi = x + at, \qquad \eta = x - at \;\;\Longrightarrow\;\; u_{\xi\eta} = 0 \;\;\Longrightarrow\;\; u = F(\xi) + G(\eta) $$
+  <p>Fitting the initial data gives the solution</p>
+  $$ u(x, t) = \frac{1}{2}\left[\varphi(x+at) + \varphi(x-at)\right] + \frac{1}{2a}\int_{x-at}^{x+at} \psi(\zeta)\,d\zeta $$
+  <p>which splits into two travelling waves,</p>
+  $$ u = \underbrace{\frac{1}{2}\left[\varphi(x+at) + \frac{1}{a}\int_{x_0}^{x+at} \psi(\zeta)\,d\zeta\right]}_{F(x+at)} \;+\; \underbrace{\frac{1}{2}\left[\varphi(x-at) - \frac{1}{a}\int_{x_0}^{x-at} \psi(\zeta)\,d\zeta\right]}_{G(x-at)} $$
+  <p>$F(x+at)$ travels left and $G(x-at)$ travels right, both at speed $a$; the reference point $x_0$ cancels between them.</p>
+  <p>Properties of the solution:</p>
   <ul>
-    <li>Region of influence: $[x-at, x+at]$.</li>
-    <li>Determination region: $x+at = x_2 > x-at = x_1$ surrounding region.</li>
-    <li>Influence region: $x+at = x_2 &lt; x-at = x_1$ surrounding region.</li>
-    <li>Use parallelogram law to find the solution outside the determination region.</li>
+    <li><strong>Domain of dependence</strong> of the point $(x, t)$: the interval $[x-at,\; x+at]$ cut out of the initial line by the two characteristics through $(x,t)$. Data outside it cannot affect $u(x,t)$.</li>
+    <li><strong>Region of determinacy</strong> of an initial interval $[x_1, x_2]$: the triangle bounded by $x - at = x_1$, $x + at = x_2$ and $t = 0$, i.e. $x_1 + at \le x \le x_2 - at$, $0 \le t \le \dfrac{x_2-x_1}{2a}$. The data on $[x_1,x_2]$ alone determine $u$ there.</li>
+    <li><strong>Region of influence</strong> of $[x_1, x_2]$: the outward wedge $x_1 - at \le x \le x_2 + at$, $t \ge 0$, the set of points whose domain of dependence meets $[x_1,x_2]$.</li>
+    <li>Outside the region of determinacy the solution is continued by the <strong>parallelogram identity</strong>: for any parallelogram $ABCD$ whose sides are characteristics, $u(A) + u(C) = u(B) + u(D)$.</li>
   </ul>
-  <p>Boundary value problem of wave motion. e.g.
-  
+  <p>Boundary value problems for the wave equation. For example, on a half-line</p>
   $$
   \begin{cases}
-  u_{tt} = a^2 u_{xx}, & 0 &lt; x &lt; \infty, t > 0 \\
+  u_{tt} = a^2 u_{xx}, & 0 &lt; x &lt; \infty,\; t > 0 \\
   u(0, t) = 0, & t > 0 \\
-  u(x, 0) = \varphi(x), u_t(x, 0) = \psi(x).
+  u(x, 0) = \varphi(x),\; u_t(x, 0) = \psi(x).
   \end{cases}
   $$
+  <p>With the fixed end $u(0, t) = 0$, the solution of the whole-line problem vanishes at $x = 0$ for every $t$ precisely when the data are extended as <strong>odd</strong> functions: $\overline{\varphi}(-x) = -\varphi(x)$, $\overline{\psi}(-x) = -\psi(x)$ on $(-\infty, +\infty)$.</p>
+  <p>With the free end $u_x(0, t) = 0$ the same reasoning gives an <strong>even</strong> extension, $\overline{\varphi}(-x) = \varphi(x)$, $\overline{\psi}(-x) = \psi(x)$.</p>
+  <p>After the extension, d'Alembert's formula applies to the extended data and the result, restricted to $x > 0$, solves the half-line problem. This is the method of images: the reflected wave is the image source, inverted for a fixed end and upright for a free end.</p>
+  <p>On a finite interval $0 &lt; x &lt; L$ with $u(0,t) = u(L,t) = 0$, extending oddly about both ends produces a $2L$-periodic odd function. Expanding it in its Fourier sine series and applying d'Alembert term by term reproduces exactly the series obtained by separation of variables.</p>
 
-  
-  At the boundary $u(0, t) = 0$, to ensure that $u(x, t)$ is zero at all times ($t > 0$), $u_x(L) = 0$. Therefore, extend the initial condition symmetrically. (For $\varphi, \psi$ symmetric) $\Rightarrow (\overline{\varphi}, \overline{\psi}, x \in (-\infty, +\infty))$.</p>
-  <p>At the boundary $u(L, t) = 0$, to ensure that $u(x, t)$ is zero at all times ($t > 0$), $u(L) = 0$ (fixed boundary). Therefore, extend the initial condition symmetrically. (For $\varphi, \psi$ antisymmetric) $\Rightarrow (\overline{\varphi}, \overline{\psi}, x \in (-\infty, +\infty))$.</p>
-  <p>After this extension, the solution can be found using the d'Alembert formula. Mirror method.</p>
-  <p>If a basic condition function $\varphi(x)$ or $\psi(x)$ is symmetric and extended symmetrically, then after extension, it must be a periodic function. Its Fourier series can be expanded, and then the d'Alembert formula can be used to solve the solution in the form of separation of variables.</p>
-  <p>4. 3D wave equation Poisson formula - Huygens principle.
-  
+  <p><strong>4. The three-dimensional wave equation &mdash; Poisson's formula and Huygens' principle.</strong></p>
   $$
   \begin{cases}
-  u_{tt} = a^2 (u_{xx} + u_{yy} + u_{zz}) & (x, y, z) \in \mathbb{R}^3, t > 0 \\
-  u(x, 0) = \varphi(x), u_t(x, 0) = \psi(x).
+  u_{tt} = a^2 (u_{xx} + u_{yy} + u_{zz}) & (x, y, z) \in \mathbb{R}^3,\; t > 0 \\
+  u(\vec{x}, 0) = \varphi(\vec{x}),\quad u_t(\vec{x}, 0) = \psi(\vec{x}).
   \end{cases}
   $$
+  <p>In the spherically symmetric case $u = u(r,t)$ the Laplacian is $u_{rr} + \frac{2}{r}u_r$, and the substitution $v = r u$ turns the equation into the one-dimensional wave equation $v_{tt} = a^2 v_{rr}$. Applying d'Alembert to $v$ and dividing by $r$ gives</p>
+  $$ u(r, t) = \frac{1}{2r}\left[(r+at)\,\varphi(r+at) + (r-at)\,\varphi(r-at)\right] + \frac{1}{2ar}\int_{r-at}^{r+at} \alpha\,\psi(\alpha)\,d\alpha $$
+  <p>valid for $r > at$; for $r &lt; at$ the odd extension of $r\varphi(r)$ and $r\psi(r)$ through the origin is used, which is what keeps $u$ bounded at $r = 0$. The general case on page 4 removes the symmetry assumption by averaging over spheres.</p>
 
-  
-  Spherical symmetry solution:
-  
-  $$
-  u(r, t) = \frac{1}{2a} \int_{\varphi}^{r+at} \psi(\varphi) d\varphi + \frac{1}{2} \left[ (r+at) \varphi(r+at) + (r-at) \varphi(r-at) \right].
-  $$
-
-  
-  $$
-  u = u_r + \frac{\partial}{\partial r} u_r.
-  $$
-
-  
-
-  
-  <div class="figure"><img src="images/crop_ch06_page_003_2.png" class="page-img diagram-img" alt="Page 3 Diagram" /></div>
+  <div class="figure"><img src="images/crop_ch06_page_003_2.png" class="page-img diagram-img" alt="Characteristics of the one-dimensional wave equation: the backward light cone from (x0, t0) and its domain of dependence" /></div>
   </div>
   <hr style="margin: 40px 0;" />
 
   <div class="page" id="math-physics-page-4">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 4</div>
-  
-  The general case: Define the average value $\overline{u}(r,t)$ as $\frac{1}{4\pi} \int_{S(r,0)} u(P+r\vec{\xi},t) dS$. Thus, $\overline{u}_r(r,t) = \frac{1}{4\pi} \int_{S(r,0)} \nabla u(P+r\vec{\xi},t) \cdot \vec{\xi} dS$. $\vec{\xi}$: unit outward normal vector on the sphere.
-  $$
-  \overline{u}_r(r,t) = \frac{1}{4\pi r^2} \int_{S(r,0)} \nabla u \cdot \vec{\xi} dS = \frac{1}{4\pi r^2} \int_{S(r,0)} \nabla u \cdot dS= \frac{1}{4\pi r^2} \iiint_{B(r,0)} \nabla^2 u dV = \frac{1}{4\pi r^2} \iiint_{B(r,0)} u_{rr} dV
-  $$
+  <p><strong>The general case: spherical means.</strong> For a point $P$ define the mean of $u$ over the sphere of radius $r$ about $P$,</p>
+  $$ \bar{u}(r,t) = \frac{1}{4\pi} \iint_{|\vec{\xi}|=1} u(P + r\vec{\xi}, t)\, dS_{\xi}, $$
+  <p>where $\vec{\xi}$ is the outward unit normal. Differentiating under the integral and using the divergence theorem,</p>
+  $$ \bar{u}_r(r,t) = \frac{1}{4\pi r^2} \iint_{S(P,r)} \nabla u \cdot \vec{n}\, dS = \frac{1}{4\pi r^2} \iiint_{B(P,r)} \nabla^2 u\, dV . $$
+  <p>With $u_{tt} = a^2 \nabla^2 u$ this becomes</p>
+  $$ 4\pi r^2 a^2\, \bar{u}_r(r,t) = \frac{\partial^2}{\partial t^2} \iiint_{B(P,r)} u\, dV = \frac{\partial^2}{\partial t^2} \int_0^r 4\pi \rho^2 \bar{u}(\rho,t)\, d\rho . $$
+  <p>Differentiating once more with respect to $r$ gives the Darboux equation</p>
+  $$ a^2 \left( \bar{u}_{rr} + \frac{2}{r} \bar{u}_r \right) = \bar{u}_{tt}, \qquad \text{that is} \qquad (r\bar{u})_{tt} = a^2 (r\bar{u})_{rr}. $$
+  <p>So $v = r\bar{u}$ satisfies the one-dimensional wave equation on $r > 0$ with</p>
+  $$ v(r,0) = r\bar{\varphi}(r), \qquad v_t(r,0) = r\bar{\psi}(r), \qquad v(0,t) = 0 . $$
+  <p>Extending the data as odd functions of $r$ and applying d'Alembert's formula,</p>
+  $$ r\bar{u}(r,t) = \frac{1}{2}\Big[ (r+at)\bar{\varphi}_o(r+at) + (r-at)\bar{\varphi}_o(r-at) \Big] + \frac{1}{2a} \int_{r-at}^{r+at} \rho\, \bar{\psi}_o(\rho)\, d\rho . $$
+  <p>Letting $r \to 0$ and using L'H&ocirc;pital's rule recovers the value at $P$ itself:</p>
+  $$ u(P,t) = \frac{\partial}{\partial t}\big[\, t\, \bar{\varphi}(at) \,\big] + t\, \bar{\psi}(at) . $$
+  <p><strong>Poisson's formula</strong> for the three-dimensional wave equation follows at once:</p>
+  $$ u(P,t) = \frac{\partial}{\partial t} \left[ \frac{1}{4\pi a^2 t} \iint_{S(P,at)} \varphi\, dS \right] + \frac{1}{4\pi a^2 t} \iint_{S(P,at)} \psi\, dS . $$
+  <p>Only the data on the sphere of radius $at$ matter, so a sharp signal stays sharp: this is <strong>Huygens' principle</strong> in three dimensions.</p>
 
-  
-  <p>By $4\pi a^2 r^2 \overline{u}_r(r,t) = \iiint_{B(r,0)} u_{rr}(x,y,z,t) dV = \int_0^r \int_{S(r,s)} u_{rr}(x,y,z,t) ds dp$.</p>
-
-
-  
-  Both sides are equal, so $4\pi a^2 (r^2 \overline{u}_r)_r = r^2 \iiint_{B(r,0)} u_{rr} dV = \frac{\partial^2}{\partial t^2} \iiint_{B(r,0)} u dV = \frac{\partial^2}{\partial t^2} (r^2 \overline{u}_r)$. Thus, $a^2 (r^2 \overline{u}_r)_r = (r^2 \overline{u})_t$. Hence, $a^2 (r^2 \overline{u}_{rr} + 2r \overline{u}_r) = r^2 \overline{u}_{tt}$.
-  
-  
-  <p>2. Let $r\overline{u}(r,t) = 0$:</p>
-
-
-  $$
-  \therefore r(\overline{u})_t = a^2 (r\overline{u})_{rr}\therefore r\overline{u}(r,0) = r\overline{\varphi}(r), r\overline{u}_t(r,0) = r\overline{\psi}(r)
-  $$
-
-  
-  <p>D'Alembert's formula: $r\overline{u} = \frac{1}{2a} \int_{-at}^{at} \rho \overline{\psi}_e(\rho) d\rho + \frac{1}{2a} \left[ (r+at) \overline{\psi}_e(r+at) + (r-at) \overline{\psi}_e(r-at) \right]$</p>
-
-
-  $$
-  \therefore \overline{u}(r,t) = \frac{1}{2a} \int_{-at}^{at} \rho \overline{\psi}_e(\rho) d\rho + \frac{1}{2a} \left[ (r+at) \overline{\psi}_e(r+at) + (r-at) \overline{\psi}_e(r-at) \right]
-  $$
-
-  
-  <p>To find $\overline{\psi}(x,y,z)$ at the origin, let $r \to 0$, then</p>
-
-
-  $$
-  \overline{u}(r,t) \xrightarrow{r\to 0} \overline{u}(r,t;p) \xrightarrow{L'Hospital} t\overline{\psi}(at) + \frac{\partial}{\partial t}(t\overline{\psi}(at))= \frac{1}{4\pi a^2 t^2} \iiint_{S(at,0)} \overline{\psi}(x,y,z) dS + \frac{\partial}{\partial t} \left( \frac{1}{4\pi a^2 t^2} \iiint_{S(at,0)} \overline{\psi}(x,y,z) dS \right)\therefore \overline{u} = \frac{1}{4\pi a^2 t^2} \iiint_{S(at,0)} \overline{\psi}(x,y,z) dS + \frac{1}{4\pi a^2 t^2} \iiint_{S(at,0)} \frac{\partial}{\partial t} \overline{\psi}(x,y,z) dS= \frac{1}{4\pi a^2 t^2} \iiint_{S(at,0)} \frac{\partial}{\partial t} \overline{\psi}(x,y,z) dS = \frac{1}{4\pi a^2 t^2} \iiint_{S(at,0)} \frac{\partial}{\partial t} \overline{\psi}(x,y,z) dS
-  $$
-
-  5. 2D wave equation - one-dimensional wave, reflection.</p>
-  $$
-  \begin{cases}
-  
-  \frac{\partial^2 u}{\partial t^2} = a^2 \left( \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} \right) \\
-  
-  u|_{t=0} = \psi(x,y) \\
-  u_t|_{t=0} = \psi_t(x,y)
-  \end{cases}
-  $$
-
-  <p>Only need $\frac{t}{4\pi a^2 t^2} \iiint_{S(at,0)} \psi(x,y) dS$ and $\frac{\partial}{\partial t} \left( \frac{t}{4\pi a^2 t^2} \iiint_{S(at,0)} \psi(x,y) dS \right)$. Simplify into a circular region.
-  $$
-  (\xi-x)^2 + (y-y)^2 \leq (at)^2\therefore u = \frac{1}{4\pi a^2 t^2} \iiint_{S(at,0)} \psi(x,y) dS + \frac{\partial}{\partial t} \left( \frac{t}{4\pi a^2 t^2} \iiint_{S(at,0)} \psi(x,y) dS \right)= \frac{1}{4\pi a^2 t^2} \iiint_{S(at,0)} \psi(x,y) dS + \frac{\partial}{\partial t} \left( \frac{t}{4\pi a^2 t^2} \iiint_{S(at,0)} \psi(x,y) dS \right)= \frac{1}{4\pi a^2 t^2} \iiint_{S(at,0)} \psi(x,y) dS + \frac{\partial}{\partial t} \left( \frac{t}{4\pi a^2 t^2} \iiint_{S(at,0)} \psi(x,y) dS \right)
-  $$
-
-
-  
-  
+  <p><strong>5. The two-dimensional wave equation: the method of descent.</strong></p>
+  $$ \begin{cases} u_{tt} = a^2 ( u_{xx} + u_{yy} ), & (x,y) \in \mathbb{R}^2,\; t > 0 \\ u|_{t=0} = \varphi(x,y) \\ u_t|_{t=0} = \psi(x,y) \end{cases} $$
+  <p>Treat the two-dimensional problem as a three-dimensional one whose data do not depend on $z$. The surface integral over the sphere $S(P,at)$ then projects twice onto the disc $D(P,at)$, and with $r^2 = (\xi-x)^2 + (\eta-y)^2$,</p>
+  $$ \iint_{S(P,at)} f\, dS = 2 \iint_{D(P,at)} \frac{a t\, f(\xi,\eta)}{\sqrt{a^2t^2 - r^2}} \, d\xi\, d\eta . $$
+  $$ u(x,y,t) = \frac{1}{2\pi a} \frac{\partial}{\partial t} \iint_{D(P,at)} \frac{\varphi(\xi,\eta)\, d\xi\, d\eta}{\sqrt{a^2t^2 - r^2}} + \frac{1}{2\pi a} \iint_{D(P,at)} \frac{\psi(\xi,\eta)\, d\xi\, d\eta}{\sqrt{a^2t^2 - r^2}} . $$
+  <p>Here the whole disc contributes, not just its rim, so a disturbance leaves a tail behind it: Huygens' principle fails in two dimensions.</p>
   </div>
   <hr style="margin: 40px 0;" />
 
   <div class="page" id="math-physics-page-5">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 5</div>
-  <p>III. Separation of Variables</p>
-  <p>1. General Ideas</p>
-  <p>Handling non-homogeneous boundary conditions (taking a form of two-point non-homogeneous boundary conditions or non-homogeneous boundary conditions, specifically which boundary condition to satisfy when solving the characteristic equation. Because non-homogeneous boundary conditions can determine the characteristic function).</p>
-  <p>Delta function expansion, Sturm-Liouville</p>
-  <p>Fourier expansion → continuous spectrum: continuous spectrum, integral transform: Fourier</p>
-  <p>Sturm-Liouville theory</p>
-  <p>Second-order differential equation - AU'' + BU' + CU + DU' + EU + fU = 0</p>
-  $$
-  Through transformation {x = x(ξ,η) y = y(ξ,η) ∂(x,y) ∂(ξ,η) ≠ 0}
-  $$
+  <p><strong>III. Separation of Variables</strong></p>
+  <p><strong>1. The general idea.</strong> Separation needs homogeneous boundary conditions, because it is the boundary conditions that pick out the eigenfunctions. A problem with non-homogeneous boundary conditions is first reduced to one with homogeneous conditions by subtracting a particular function that carries the boundary data.</p>
+  <p>The expansion then follows the spectrum: a discrete spectrum gives a series in the eigenfunctions, a continuous spectrum gives an integral transform such as the Fourier transform. Either way the coefficients satisfy ordinary differential equations, and the eigenvalue problem that decides the spectrum is of Sturm&ndash;Liouville type.</p>
+  <p><strong>2. From a separable equation to the Sturm&ndash;Liouville form.</strong> Start from a second-order linear equation</p>
+  $$ A u_{xx} + B u_{xy} + C u_{yy} + D u_x + E u_y + F u = 0 . $$
+  <p>A change of variables</p>
+  $$ \xi = \xi(x,y), \quad \eta = \eta(x,y), \qquad \frac{\partial(\xi,\eta)}{\partial(x,y)} \neq 0 $$
+  <p>brings it to one of the three canonical forms. Write the result as</p>
+  $$ a(x,y) u_{xx} + c(x,y) u_{yy} + d(x,y) u_x + e(x,y) u_y + f(x,y) u = 0 . $$
+  <p>Look for a solution $u = X(x) Y(y)$ with $X$ and $Y$ twice differentiable. Substituting,</p>
+  $$ a X'' Y + c X Y'' + d X' Y + e X Y' + f X Y = 0 . $$
+  <p>The variables separate when the equation can be written as</p>
+  $$ \frac{a_1(x) X'' + a_2(x) X' + a_3(x) X}{X} = -\,\frac{b_1(y) Y'' + b_2(y) Y' + b_3(y) Y}{Y} = \lambda , $$
+  <p>with $\lambda$ a constant, so that</p>
+  $$ a_1 X'' + a_2 X' + (a_3 - \lambda) X = 0, \qquad b_1 Y'' + b_2 Y' + (b_3 + \lambda) Y = 0 . $$
+  <p>Each of these has the shape</p>
+  $$ C_1(x)\, u'' + C_2(x)\, u' + \big( C_3(x) + \lambda \big) u = 0 . $$
+  <p>Multiplying by the integrating factor</p>
+  $$ p(x) = \exp \int \frac{C_2(x)}{C_1(x)}\, dx , \qquad q(x) = \frac{C_3(x)}{C_1(x)}\, p(x), \qquad s(x) = \frac{p(x)}{C_1(x)} $$
+  <p>turns it into the self-adjoint, or <strong>Sturm&ndash;Liouville</strong>, form</p>
+  $$ \frac{d}{dx} \left( p(x) \frac{du}{dx} \right) + q(x)\, u + \lambda\, s(x)\, u = 0 . $$
 
-  <p>Transformed into standard form a(x,y)U'' + b(x,y)U' + c(x,y)U + d(x,y)U' + e(x,y)U + f(x,y)U = a</p>
-  <p>Assume the solution form of the equation is U = X(x)Y(y) (twice differentiable) Substitute into the above equation</p>
-  <p>aX''Y + cXY'' + dX'Y' + eXY' + fXY = a</p>
-  <p>Assume ∃ P(x,y) such that the above equation can be written as a1(x)X''Y + b1(x)X'Y' + a2(x)XY' + b2(x)XY + a3(x)X + b3(x)Y + f1(x)X + f2(x)Y = 0</p>
-  $$
-  Then a1X'' + a2X' + a3X = λ, b1Y'' + b2Y' + b3Y = -λ
-  $$
-
-  $$
-  So a1X'' + a2X' + (a3 - λ)X = 0, b1Y'' + b2Y' + (b3 + λ)Y = 0
-  $$
-
-  $$
-  Can be written as C1(x) d^2u/dx^2 + C2(x) du/dx + (C3(x) + λ)u = 0
-  $$
-
-  <p>Given P(x) = e^(C1(x)dx), q(x) = C3(x)/C1(x), s(x) = 1/C1(x), get d/dx(P d/dx) + q(x)u + λs(x)u = 0 => Sturm-Liouville equation</p>
-
-  
-  <div class="figure"><img src="images/crop_ch06_page_005_2.png" class="page-img diagram-img" alt="Page 5 Diagram" /></div>
-  
-  
-  
+  <div class="figure"><img src="images/crop_ch06_page_005_2.png" class="page-img diagram-img" alt="Separation of variables leads to a Sturm-Liouville problem" /></div>
   </div>
   <hr style="margin: 40px 0;" />
 
@@ -418,48 +303,40 @@
 
   <div class="page" id="math-physics-page-7">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 7</div>
-  <p>2) For all boundary and initial value problems, the partial differential equation can be linearized using the Duhamel principle (applicable to both one-dimensional and two-dimensional cases).</p>
+  <p><strong>2) Duhamel's principle.</strong> An inhomogeneous equation with homogeneous initial and boundary data is reduced to a family of homogeneous problems, one for each instant at which the source acts. It applies in any number of dimensions.</p>
   <p>Example:</p>
   $$
   \begin{cases}
-  u_{tt} = u_{xx} + f(x,t) & 0 &lt; x &lt; L, t > 0 \\
+  u_{tt} = u_{xx} + f(x,t) & 0 &lt; x &lt; L,\; t > 0 \\
   u(0,t) = u(L,t) = 0 & t > 0 \\
   u(x,0) = u_t(x,0) = 0 & 0 \leq x \leq L.
   \end{cases}
   $$
-  The solution is:
-  $$
-  u(x,t) = \int_0^t v(x,t-s;s) ds,
-  $$
-
-  where</p>
+  <p>The solution is</p>
+  $$ u(x,t) = \int_0^t v(x, t-s;\, s)\, ds $$
+  <p>where, for each fixed $s$,</p>
   $$
   \begin{cases}
-  v_{tt} = v_{xx} & 0 &lt; x &lt; L, t > 0 \\
+  v_{tt} = v_{xx} & 0 &lt; x &lt; L,\; t > 0 \\
   v(0,t;s) = v(L,t;s) = 0 & t > 0 \\
   v(x,0;s) = 0 & 0 \leq x \leq L \\
   v_t(x,0;s) = f(x,s) & 0 \leq x \leq L.
   \end{cases}
   $$
+  <p><strong>Proof.</strong> Differentiating the integral, the term from the upper limit is $v(x,0;t) = 0$, so</p>
+  $$ u_t = v(x,0;t) + \int_0^t v_t(x,t-s;s)\,ds = \int_0^t v_t(x,t-s;s)\,ds $$
+  <p>Differentiating once more, the boundary term is now $v_t(x,0;t) = f(x,t)$, giving</p>
+  $$ u_{tt} = f(x,t) + \int_0^t v_{tt}(x,t-s;s)\,ds = f(x,t) + \int_0^t v_{xx}(x,t-s;s)\,ds = u_{xx} + f(x,t) $$
+  <p>and $u(x,0) = u_t(x,0) = 0$, $u(0,t) = u(L,t) = 0$ follow at once from the corresponding properties of $v$.</p>
+  <p>For the heat equation the construction is the same, with the source entering through the initial value rather than the initial velocity: $u_t = a^2 u_{xx} + f$ with zero data is solved by $u = \int_0^t v(x,t-s;s)\,ds$ where $v_t = a^2 v_{xx}$ and $v(x,0;s) = f(x,s)$.</p>
 
-  <p>Proof:
-  $$
-  u_{tt} = \int_0^t v_{tt}(x,t-s;s) dsu_t = \int_0^t v_t(x,t-s;s) ds + v(x,0;s)= \int_0^t v_t(x,t-s;s) ds + v(x,0;s)= \int_0^t u_t(x,t-s;s) ds\therefore u_{tt} = \int_0^t u_{tt}(x,t-s;s) ds + u_t(x,0;s)= \alpha^2 u_{xx} + f(x,t)
-  $$
-
-  Other cases are easy to prove.</p>
-  <p>For the wave equation, the proof is similar to the heat equation.</p>
-  <p>3) Continuous spectrum and integral transformation.</p>
-  <p>By the Sturm-Liouville theory, \frac{d}{dx}(p\frac{du}{dx}) + q u + \lambda u = 0 when there are homogeneous boundary conditions on [a, b], the continuous spectrum can be determined. Each corresponding to a special function X_n(x), Y_n, etc. Using the principle of superposition, the sum of these special functions gives the general solution of the original equation.</p>
-  <p>If there are no such boundary conditions, there is no corresponding special function space. For the continuous spectrum, the integral transformation is used. The eigenvalues are continuous.</p>
-  <p>The solution satisfies the periodic boundary conditions in [-L, L] and can be Fourier expanded:</p>
-  $$
-  f(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty} (a_n \cos \frac{kn\pi}{L}x + b_n \sin \frac{kn\pi}{L}x)a_n = \frac{1}{L} \int_{-L}^{L} f(x) \cos \frac{kn\pi}{L}x dx, \quad k = 0, 1, 2, \ldotsb_n = \frac{1}{L} \int_{-L}^{L} f(x) \sin \frac{kn\pi}{L}x dx, \quad k = 1, 2, 3, \ldots
-  $$
-
-
-  
-  
+  <p><strong>3) Discrete and continuous spectra; integral transforms.</strong></p>
+  <p>By Sturm&ndash;Liouville theory, $\frac{d}{dx}\left(p\frac{du}{dx}\right) + qu + \lambda s u = 0$ with homogeneous boundary conditions on a finite interval $[a,b]$ has a <em>discrete</em> spectrum: a countable set of eigenvalues $\lambda_n$, each with its eigenfunction $X_n(x)$ &mdash; the trigonometric, Bessel, Legendre and other special functions met later. Superposition then gives the solution as a series $\sum_n c_n X_n(x) T_n(t)$.</p>
+  <p>Without such boundary conditions &mdash; on an infinite or semi-infinite interval &mdash; there is no countable eigenfunction basis. The spectrum is <em>continuous</em>, the sum over $n$ becomes an integral over $\lambda$, and the expansion becomes an integral transform.</p>
+  <p>On $[-L, L]$ with periodic boundary conditions the eigenfunctions are the trigonometric system and the expansion is the Fourier series</p>
+  $$ f(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty}\left(a_n \cos\frac{n\pi x}{L} + b_n \sin\frac{n\pi x}{L}\right) $$
+  $$ a_n = \frac{1}{L}\int_{-L}^{L} f(x)\cos\frac{n\pi x}{L}\,dx \;\; (n = 0, 1, 2, \ldots), \qquad b_n = \frac{1}{L}\int_{-L}^{L} f(x)\sin\frac{n\pi x}{L}\,dx \;\; (n = 1, 2, 3, \ldots) $$
+  <p>Letting $L \to \infty$ turns this series into the Fourier integral of page 8, the prototype of a continuous-spectrum expansion.</p>
   </div>
   <hr style="margin: 40px 0;" />
 
@@ -499,365 +376,122 @@
 
   <div class="page" id="math-physics-page-9">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 9</div>
-  <p>2. High-order case (Cartesian coordinates).</p>
-  <p>Example: 3D steady-state $u_{tt} = a^2 (u_{xx} + u_{yy} + u_{zz})$.</p>
-  
-  
-  <p>Separation of variables $u(x,y,z,t) = X(x)Y(y)Z(z)T(t) \Rightarrow \frac{T''}{a^2T} = \frac{\nabla^2u}{U} = -\lambda$.</p>
+  <p><strong>2. Higher dimensions in Cartesian coordinates.</strong></p>
+  <p>Example: the three-dimensional wave equation $u_{tt} = a^2(u_{xx} + u_{yy} + u_{zz})$.</p>
+  <p>Separating time from space, $u(x,y,z,t) = U(x,y,z)\,T(t)$, gives</p>
+  $$ \frac{T''}{a^2 T} = \frac{\nabla^2 U}{U} = -\lambda \;\;\Longrightarrow\;\; \nabla^2 U + \lambda U = 0 \quad \text{(Helmholtz)}, \qquad T'' + \lambda a^2 T = 0 $$
+  <p>On the box $(x,y,z) \in [0,L] \times [0,M] \times [0,N]$ with the first-kind (Dirichlet) condition $U = 0$ on the faces, separate again, $U = X(x)Y(y)Z(z)$:</p>
+  $$ \frac{X''}{X} + \frac{Y''}{Y} + \frac{Z''}{Z} + \lambda = 0 \;\;\Longrightarrow\;\; X'' + \alpha X = 0,\quad Y'' + \beta Y = 0,\quad Z'' + \gamma Z = 0,\quad \lambda = \alpha + \beta + \gamma $$
+  <p>so that</p>
+  $$ \alpha_l = \left(\frac{l\pi}{L}\right)^2, \qquad \beta_m = \left(\frac{m\pi}{M}\right)^2, \qquad \gamma_n = \left(\frac{n\pi}{N}\right)^2, \qquad l, m, n = 1, 2, \ldots $$
+  $$ \lambda_{lmn} = \left(\frac{l\pi}{L}\right)^2 + \left(\frac{m\pi}{M}\right)^2 + \left(\frac{n\pi}{N}\right)^2, \qquad \lambda_{\min} = \lambda_{111} $$
+  <p>with the eigenfunctions</p>
+  $$ U_{lmn}(x,y,z) = \sin\frac{l\pi x}{L}\,\sin\frac{m\pi y}{M}\,\sin\frac{n\pi z}{N} $$
+  <p>Solving the time equation, $T'' + \lambda a^2 T = 0$ gives $T_{lmn}(t) = A_{lmn}\cos(a\sqrt{\lambda_{lmn}}\,t) + B_{lmn}\sin(a\sqrt{\lambda_{lmn}}\,t)$, hence</p>
+  $$ u = \sum_{l,m,n=1}^{\infty} \left[A_{lmn}\cos\!\left(a\sqrt{\lambda_{lmn}}\,t\right) + B_{lmn}\sin\!\left(a\sqrt{\lambda_{lmn}}\,t\right)\right] U_{lmn}(x,y,z) $$
+  <p>For the heat equation $u_t = a^2 \nabla^2 u$ only the time factor changes: $T' + \lambda a^2 T = 0$ gives $T_{lmn}(t) = C_{lmn}\,e^{-\lambda_{lmn} a^2 t}$, and for the Laplace equation the spatial problem is the same with $\lambda = 0$.</p>
+  <p>Remark: higher-dimensional wave, heat and Laplace problems are all handled this way, and boundary conditions of the second and third kind only change the eigenfunctions ($\cos$ in place of $\sin$, or roots of a transcendental equation), not the method.</p>
 
-
-  
-  
-  <p>$\Rightarrow Helmholtz \nabla^2u + \lambda u = 0$.</p>
-
-  Assume $(x,y,z) \in [0,L] \times [0,M] \times [0,N]$. Under the first-order boundary condition, $U = X(x)Y(y)Z(z)$.
-  
-  <p>$\Rightarrow X'' + Y'' + Z'' + \lambda = 0 \Rightarrow \alpha_x = (\frac{Lx}{2})^2, \beta_y = (\frac{My}{2})^2, \gamma_z = (\frac{Nz}{2})^2$.</p>
-
-
-  
-  <p>$\lambda_{min} = \alpha_x + \beta_y + \gamma_z$.</p>
-
-
-  
-  <p>$\Rightarrow$ Eigenfunction sequence $U_{mn}(x,y,z) = \sin \frac{m\pi x}{M} \sin \frac{n\pi y}{N} \sin \frac{\pi z}{L}$.</p>
-
-
-  
-  <p>Solve $T'' + \lambda a^2 T = 0$.</p>
-
-
-  
-  <p>$T_{mn}(t) = C_{mn} e^{-\lambda_{mn}a^2t}$.</p>
-
-
-  
-  <p>$u = \sum_{m=1}^{\infty} \sum_{n=1}^{\infty} C_{mn} e^{-\lambda_{mn}a^2t} U_{mn}(x,y,z)$.</p>
-
-
-  <p>Remark: High-order wave and high-order Laplace can be solved. High-order boundary conditions are handled similarly to low-order cases.</p>
-  <p>3. High-order case (Cylindrical, Spherical coordinates).</p>
-  
-  This type of equation's high-order problem is transformed into solving $\nabla^2u + \lambda u = 0$ or $\nabla^2u = 0$.
-  
-  Special case: $\nabla^2u = 0$ in spherical coordinates. By the divergence theorem:
-  
-  
-  <p>$\int_{\Omega} \nabla \cdot \nabla u \, dv = 0 \quad \therefore \int_{\partial\Omega} \nabla u \cdot dS = 0 \quad \therefore \int_{\partial\Omega} \frac{\partial u}{\partial r} \, ds = 0$.</p>
-
-
-  
-  
-  <p>$\therefore \int_{\Omega} r^{n-1} \frac{\partial u}{\partial r} \, dw = 0 \quad \therefore \frac{\partial u}{\partial r} = \frac{C}{\omega_n r^{n-1}}$.</p>
-
-
-  
-  
-  <p>$\therefore u = \begin{cases} \frac{1}{2-n} \frac{C}{w_n r^{n-2}} & n \geq 3 \\ \frac{C}{2\pi} \ln r & n = 2. \end{cases}$</p>
-
-
-  
-  
-  <p>Or by $\nabla^2u = u_{rr} + \frac{n-1}{r} u_r = 0$. Set $u = \frac{1}{r} e^{\varphi}$, then $u_r = \frac{1}{r} u_t$.</p>
-
-
-  
-  
-  <p>$u_{rr} = -\frac{1}{r^2} u_t + \frac{1}{r} \frac{d}{dr} u_t = -\frac{1}{r^2} u_t + u_t \cdot \frac{1}{r^2}$. $\therefore \nabla^2u = \frac{1}{r^2} u_{tt} - \frac{1}{r^2} u_t + \frac{n-1}{r^2} u_t = 0$.</p>
-
-  $\therefore u_{tt} + (n-2) u_t = 0$. Similarly, we can solve the above result.
-  
-  <p>In cylindrical coordinates, $\begin{cases} x = r \cos \varphi \\ y = r \sin \varphi \\ z = z. \end{cases}$</p>
-
-
-  
-  
-  <p>$\nabla^2u = \frac{1}{r} \left( r u_r \right)_r + \frac{1}{r^2} u_{\varphi \varphi} + u_{zz}$.</p>
-
-
-  
-  
-  <p>In spherical coordinates, $\begin{cases} x = r \sin \theta \cos \varphi \\ y = r \sin \theta \sin \varphi \\ z = r \cos \theta. \end{cases}$</p>
-
-
-  
-  
-  <p>$\nabla^2u = \frac{1}{r^2} \left( r^2 u_r \right)_r + \frac{1}{r^2 \sin \theta} \left( \sin \theta u_{\theta} \right)_{\theta} + \frac{1}{r^2 \sin^2 \theta} u_{\varphi \varphi}$.</p>
-
-
-  
-  
-  <p>Spherical harmonics: $u_{xx} + u_{yy} = u_{\theta \theta} + u_{\varphi \varphi}$.</p>
-
-
-  
-  
-  <p>$\nabla^2u = \frac{1}{r^2} \left( r^2 u_r \right)_r + \frac{1}{r^2 \sin^2 \theta} \left( \sin \theta u_{\theta} \right)_{\theta} + \frac{1}{r^2 \sin^2 \theta} u_{\varphi \varphi}$.</p>
-
-
-  
-
+  <p><strong>3. Higher dimensions in cylindrical and spherical coordinates.</strong></p>
+  <p>Separating time again leaves $\nabla^2 u + \lambda u = 0$ or, for steady states, $\nabla^2 u = 0$.</p>
+  <p><strong>Special case: radial harmonic functions in $\mathbb{R}^n$.</strong> If $\nabla^2 u = 0$ with $u = u(r)$, the divergence theorem over the ball $B_r$ gives</p>
+  $$ \int_{B_r} \nabla\cdot\nabla u \, dV = 0 \;\;\Longrightarrow\;\; \oint_{\partial B_r} \nabla u \cdot d\vec{S} = \oint_{\partial B_r} \frac{\partial u}{\partial r}\, dS = 0 $$
+  <p>so that $\omega_n r^{n-1} u_r = C$, with $\omega_n$ the area of the unit sphere in $\mathbb{R}^n$, and therefore</p>
+  $$ \frac{\partial u}{\partial r} = \frac{C}{\omega_n r^{n-1}} \;\;\Longrightarrow\;\; u = \begin{cases} \dfrac{1}{2-n}\dfrac{C}{\omega_n r^{n-2}} & n \geq 3 \\[6pt] \dfrac{C}{2\pi}\ln r & n = 2 \end{cases} $$
+  <p>The same result follows from the radial form of the Laplacian, $\nabla^2 u = u_{rr} + \frac{n-1}{r}u_r = 0$: substituting $r = e^{\tau}$, so that $\frac{d}{dr} = e^{-\tau}\frac{d}{d\tau}$ and $u_{rr} = e^{-2\tau}(u_{\tau\tau} - u_\tau)$, gives</p>
+  $$ e^{-2\tau}\left[u_{\tau\tau} + (n-2)u_\tau\right] = 0 \;\;\Longrightarrow\;\; u_{\tau\tau} + (n-2)u_\tau = 0 $$
+  <p>whose solutions $u = A + Be^{-(n-2)\tau} = A + Br^{2-n}$ ($n \ne 2$) and $u = A + B\tau = A + B\ln r$ ($n = 2$) reproduce the above.</p>
+  <p>In <strong>cylindrical</strong> coordinates $x = r\cos\varphi$, $y = r\sin\varphi$, $z = z$:</p>
+  $$ \nabla^2 u = \frac{1}{r}\left(r u_r\right)_r + \frac{1}{r^2} u_{\varphi\varphi} + u_{zz} $$
+  <p>In <strong>spherical</strong> coordinates $x = r\sin\theta\cos\varphi$, $y = r\sin\theta\sin\varphi$, $z = r\cos\theta$:</p>
+  $$ \nabla^2 u = \frac{1}{r^2}\left(r^2 u_r\right)_r + \frac{1}{r^2 \sin\theta}\left(\sin\theta\, u_\theta\right)_\theta + \frac{1}{r^2 \sin^2\theta} u_{\varphi\varphi} $$
+  <p>The angular part is the Laplace&ndash;Beltrami operator on the unit sphere,</p>
+  $$ \Delta_S Y = \frac{1}{\sin\theta}\left(\sin\theta\, Y_\theta\right)_\theta + \frac{1}{\sin^2\theta} Y_{\varphi\varphi} $$
+  <p>whose eigenfunctions $\Delta_S Y_{lm} = -l(l+1) Y_{lm}$ are the <strong>spherical harmonics</strong>; they play the role here that $\cos n\theta, \sin n\theta$ play on the circle.</p>
   </div>
   <hr style="margin: 40px 0;" />
 
   <div class="page" id="math-physics-page-10">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 10</div>
-  <p>1. Laplace on a circular domain:
-  
+  <p><strong>1. The Laplace equation on a disc.</strong></p>
   $$
   \begin{cases}
-  u_{rr} + \frac{1}{r} u_r + \frac{1}{r^2} u_{\theta\theta} = 0 & 0 &lt; r &lt; r_0, 0 &lt; \theta &lt; 2\pi. \\
-  u(r=0) = \varphi(\theta) & 0 \leq \theta &lt; 2\pi \\
-  \lim_{r \to 0^+} u(r,\theta) &lt; \infty & 0 \leq \theta &lt; 2\pi \\
-  u(r,\theta) = u(r,2\pi) & 0 &lt; r &lt; r_0 \\
-  u_0(r,\theta) = u_0(r,2\pi) & 0 &lt; r &lt; r_0.
+  u_{rr} + \dfrac{1}{r} u_r + \dfrac{1}{r^2} u_{\theta\theta} = 0 & 0 &lt; r &lt; r_0,\; 0 \leq \theta &lt; 2\pi \\
+  u(r_0, \theta) = \varphi(\theta) & 0 \leq \theta &lt; 2\pi \\
+  \lim\limits_{r \to 0^+} |u(r,\theta)| &lt; \infty & 0 \leq \theta &lt; 2\pi \\
+  u(r, 0) = u(r, 2\pi),\;\; u_\theta(r, 0) = u_\theta(r, 2\pi) & 0 &lt; r &lt; r_0
   \end{cases}
   $$
+  <p>Setting $u(r,\theta) = R(r)\,\Phi(\theta)$,</p>
+  $$ \frac{r^2 R'' + r R'}{R} = -\frac{\Phi''}{\Phi} = \lambda \;\;\Longrightarrow\;\; \begin{cases} r^2 R'' + r R' - \lambda R = 0 \\ \Phi'' + \lambda \Phi = 0 \end{cases} $$
+  <p>The angular problem carries the periodic conditions:</p>
+  $$ \begin{cases} \Phi'' + \lambda \Phi = 0 \\ \Phi(0) = \Phi(2\pi),\;\; \Phi'(0) = \Phi'(2\pi) \end{cases} \;\;\Longrightarrow\;\; \lambda = n^2 \;\; (n = 0, 1, 2, \ldots) $$
+  $$ \Phi_n(\theta) = A_n \cos n\theta + B_n \sin n\theta $$
+  <p>The radial problem is an <strong>Euler equation</strong>, $r^2 R'' + r R' - n^2 R = 0$. Trying $R = r^k$ gives the indicial equation $k(k-1) + k - n^2 = k^2 - n^2 = 0$, so $k = \pm n$, and for the repeated root $n = 0$ the second solution is $\ln r$:</p>
+  $$ \begin{cases} R_0(r) = C_0 + D_0 \ln r & n = 0 \\ R_n(r) = C_n r^n + D_n r^{-n} & n = 1, 2, \ldots \end{cases} $$
+  <p>Boundedness at the centre, $|R(0)| &lt; \infty$, kills $\ln r$ and $r^{-n}$, leaving $R_n(r) = C_n r^n$ for $n = 0, 1, 2, \ldots$, hence</p>
+  $$ u(r, \theta) = \frac{A_0}{2} + \sum_{n=1}^{\infty} r^n\left(A_n \cos n\theta + B_n \sin n\theta\right) $$
+  <p>Imposing the boundary condition, $\varphi(\theta) = \frac{A_0}{2} + \sum_{n \geq 1} r_0^n (A_n \cos n\theta + B_n \sin n\theta)$ is the Fourier series of $\varphi$, so</p>
+  $$ A_n = \frac{1}{\pi r_0^{\,n}} \int_0^{2\pi} \varphi(\theta) \cos n\theta\, d\theta, \qquad B_n = \frac{1}{\pi r_0^{\,n}} \int_0^{2\pi} \varphi(\theta) \sin n\theta\, d\theta $$
+  <p>Variants of the domain change which conditions are available:</p>
+  <ul>
+    <li><strong>Annulus</strong> $r_1 &lt; r &lt; r_2$: the origin is not in the domain, so there is no boundedness condition &mdash; only periodicity. Both radial solutions survive, $R_0 = C_0 + D_0\ln r$ and $R_n = C_n r^n + D_n r^{-n}$, and the two constants are fixed by boundary data on both circles.</li>
+    <li><strong>Sector</strong> $0 &lt; \theta &lt; \theta_0$: periodicity is lost and is replaced by homogeneous conditions on the two straight edges, which quantise $\lambda$ as $\left(\frac{n\pi}{\theta_0}\right)^2$; boundedness at $r = 0$ still applies.</li>
+  </ul>
 
-  
-  $$
-  \sum u(r,\theta) = R(r) \cdot \Phi(\theta) \Rightarrow \begin{cases}
-  r^2 R'' + r R' - \lambda R = 0 \\
-  \Phi'' + \lambda \Phi = 0
-  \end{cases}
-  $$
-  Solve:
+  <p><strong>2. The Helmholtz equation on a disc.</strong></p>
   $$
   \begin{cases}
-  \Phi'' + \lambda \Phi = 0 \\
-  \Phi(0) = \Phi(2\pi), \Phi'(0) = \Phi'(2\pi).
-  \end{cases}
-  $$
-
-  
-  $$
-  \Rightarrow \lambda = n^2 (n = 0, 1, 2, \ldots)
-  $$
-
-  
-  $$
-  \therefore \Phi_n(\theta) = A_n \cos(n\theta) + B_n \sin(n\theta).
-  $$
-  Solve:
-  $$
-  r^2 R'' + r R' - \lambda R = 0
-  $$
-  \text{Euler equation.}
-  $$
-  \frac{d}{dr} \ln(R(r)) = -\frac{\lambda}{r^2} \Rightarrow \frac{d^2 R}{dr^2} = -\frac{1}{r^2} \frac{dR}{dr} + \frac{1}{r} \frac{d^2 R}{dr^2} \cdot \frac{1}{r} = \frac{1}{r^2} \frac{d^2 R}{dr^2} - \frac{1}{r^2} \frac{dR}{dr}.
-  $$
-
-  
-  $$
-  \therefore \begin{cases}
-  
-  n = 0 \text{ for } & R_0(r) = C_0 + d_0 \ln r \\
-  n = 1, 2, \ldots \text{ for } & R_n(r) = C_n r^n + d_n r^{-n}
-  \end{cases}
-  $$
-
-  
-  $$
-  \therefore |R(0)| &lt; \infty \therefore R_0(r) = C_0, R_n(r) = C_n r^n \quad n = 1, 2, \ldots
-  $$
-
-  
-  $$
-  \therefore R_n(r) = C_n r^n \quad n = 0, 1, 2, \ldots
-  $$
-
-  
-  $$
-  \therefore u(r,\theta) = \sum_{n=0}^{\infty} r^n (A_n \cos(n\theta) + B_n \sin(n\theta)) \text{Substituting general boundary conditions, we get: } \varphi(\theta) = \sum_{n=0}^{\infty} r_0^n (A_n \cos(n\theta) + B_n \sin(n\theta))
-  $$
-
-  
-  $$
-  \therefore \begin{cases}
-  
-  A_n = \frac{1}{\pi r_0} \int_0^{2\pi} \varphi(\theta) \cos(n\theta) d\theta \\
-  B_n = \frac{1}{\pi r_0} \int_0^{2\pi} \varphi(\theta) \sin(n\theta) d\theta.
-  \end{cases}
-  $$
-
-  
-  When the region is a ring, there is no natural condition, only periodic condition. $R_0(r) = C_0 + d_0 \ln r, R_n(r) = C_n r^n$ When the region is a sector, there is no periodic condition, only natural condition. Need to add additional boundary conditions. When the region is a sector, both are zero. The two boundary conditions are added. Need to add internal boundary conditions.</p>
-  <p>2. Helmholtz on a circular domain:
-  
-  $$
-  \begin{cases}
-  u_{rr} + \frac{1}{r} u_r + \frac{1}{r^2} u_{\theta\theta} + \lambda u = 0 & 0 &lt; r &lt; r_0, 0 &lt; \theta &lt; 2\pi \\
+  u_{rr} + \dfrac{1}{r} u_r + \dfrac{1}{r^2} u_{\theta\theta} + \lambda u = 0 & 0 &lt; r &lt; r_0,\; 0 \leq \theta &lt; 2\pi \\
   u(r_0, \theta) = 0 & 0 \leq \theta &lt; 2\pi \\
-  \lim_{r \to 0^+} u(r,\theta) &lt; \infty & 0 \leq \theta &lt; 2\pi \\
-  u(r,\theta) = u(r,2\pi) & 0 &lt; r &lt; r_0 \\
-  u_0(r,\theta) = u_0(r,2\pi) & 0 &lt; r &lt; r_0.
+  \lim\limits_{r \to 0^+} |u(r,\theta)| &lt; \infty & 0 \leq \theta &lt; 2\pi \\
+  u(r, 0) = u(r, 2\pi),\;\; u_\theta(r, 0) = u_\theta(r, 2\pi) & 0 &lt; r &lt; r_0
   \end{cases}
   $$
-
-  
-  $$
-  \therefore r^2 R'' + r R' + \lambda r^2 = -\frac{\partial^2}{\partial r^2} = \mu.
-  $$
-
-  
-  $$
-  \therefore \begin{cases}
-  
-  r^2 R'' + r R' + \lambda r^2 = -\frac{\partial^2}{\partial r^2} = \mu.
-  
-  \end{cases}
-  $$
-
-  
-  $$
-  \therefore \sum r^2 R'' + r R' + \lambda r^2 = 0.
-  $$
-
-  
-  $$
-  \therefore \sum r^2 R'' + r R' + \lambda r^2 = 0.
-  $$
-
-  
-
+  <p>Again with $u = R(r)\Phi(\theta)$, the separation constant now appears as</p>
+  $$ \frac{r^2 R'' + r R' + \lambda r^2 R}{R} = -\frac{\Phi''}{\Phi} = \mu $$
+  <p>giving the pair</p>
+  $$ \begin{cases} \Phi'' + \mu \Phi = 0, & \Phi(0) = \Phi(2\pi),\; \Phi'(0) = \Phi'(2\pi) \\ r^2 R'' + r R' + \left(\lambda r^2 - \mu\right) R = 0, & |R(0)| &lt; \infty,\; R(r_0) = 0 \end{cases} $$
+  <p>The radial equation is Bessel's equation in disguise; page 11 carries out the substitution and solves it by series.</p>
   </div>
   <hr style="margin: 40px 0;" />
 
   <div class="page" id="math-physics-page-11">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 11</div>
-  <p>The solution to the differential equation is given by:</p>
-  $$
-  \Phi'' + \mu \Phi = 0
-  $$
-
-  with boundary conditions:
-  $$
-  \Phi(0) = \Phi(2\pi), \quad \Phi'(0) = \Phi'(2\pi).
-  $$
-
-  The second-order differential equation for R(r) is:
-  $$
-  r^2 R'' + r R' + (n^2 - \lambda) R = 0
-  $$
-
-  with the boundary condition:
-  $$
-  R(0) &lt; \infty, \quad R(r) = 0.
-  $$
-
-  Substitute $x = \sqrt{\lambda} r$, then $x$ becomes a complex variable. The function $f(x) = R(r) = R(\frac{x}{\sqrt{\lambda}})$. Taking the derivative, we get:
-  $$
-  x^2 f'' + x f' + (x^2 - n^2) f = 0.
-  $$
-
-  This is the modified Bessel equation.</p>
-  <p>The cylindrical Helmholtz equation can be transformed into the modified Bessel equation. There is no general series solution:
-  $$
-  f(x) = x^c \sum_{k=0}^{\infty} a_k x^k.
-  $$
-
-  With the condition $k = 0, 1, 2, \ldots$ and substituting into the modified Bessel equation, we get:
-  $$
-  \sum_{k=0}^{\infty} \left[ \frac{(k+c)(k+c-1)}{k(k+2c)} a_k x^{k+2c} + \sum_{k=2}^{\infty} x^{k+c} \left[ \frac{(k+c)^2 - n^2}{k(k+2c)} a_k + a_{k-2} \right] \right] = 0.
-  $$
-
-  Simplifying, we obtain:
-  $$
-  \left[ (c^2 - n^2) a_0 x^c + \left[ (1+c)^2 - n^2 \right] a_1 x^{1+c} + \sum_{k=2}^{\infty} x^{k+c} \left[ \frac{(k+c)^2 - n^2}{k(k+2c)} a_k + a_{k-2} \right] \right] = 0.
-  $$
-
-  This leads to the recurrence relation:</p>
+  <p>From the angular problem</p>
+  $$ \Phi'' + \mu \Phi = 0, \qquad \Phi(0) = \Phi(2\pi), \quad \Phi'(0) = \Phi'(2\pi) $$
+  <p>periodicity forces $\mu = n^2$, $n = 0, 1, 2, \ldots$, with $\Phi_n = A_n\cos n\theta + B_n\sin n\theta$. The radial equation is then</p>
+  $$ r^2 R'' + r R' + \left(\lambda r^2 - n^2\right) R = 0, \qquad |R(0)| &lt; \infty, \quad R(r_0) = 0 $$
+  <p>Substituting $x = \sqrt{\lambda}\, r$ and $f(x) = R\!\left(\frac{x}{\sqrt{\lambda}}\right)$ clears $\lambda$ out of the equation:</p>
+  $$ x^2 f'' + x f' + \left(x^2 - n^2\right) f = 0 $$
+  <p>This is <strong>Bessel's equation</strong> of order $n$. (Replacing $x^2$ by $-x^2$ gives the <em>modified</em> Bessel equation of page 13.)</p>
+  <p>The point $x = 0$ is a regular singular point, so there is no ordinary power series solution; use the Frobenius ansatz</p>
+  $$ f(x) = x^c \sum_{k=0}^{\infty} a_k x^k, \qquad a_0 \neq 0 $$
+  <p>Substituting and collecting powers of $x$ gives</p>
+  $$ \left(c^2 - n^2\right) a_0 x^c + \left[(1+c)^2 - n^2\right] a_1 x^{1+c} + \sum_{k=2}^{\infty} \left\{\left[(k+c)^2 - n^2\right] a_k + a_{k-2}\right\} x^{k+c} = 0 $$
+  <p>so that</p>
   $$
   \begin{cases}
-  (c^2 - n^2) a_0 = 0 \\
-  (1+c)^2 - n^2 a_1 = 0 \\
-  \left[ \frac{(k+c)^2 - n^2}{k(k+2c)} a_k + a_{k-2} \right] = 0, \quad k = 2, 3, \ldots
+  \left(c^2 - n^2\right) a_0 = 0 & \text{(indicial equation)} \\
+  \left[(1+c)^2 - n^2\right] a_1 = 0 \\
+  \left[(k+c)^2 - n^2\right] a_k + a_{k-2} = 0, & k = 2, 3, \ldots
   \end{cases}
   $$
+  <p>Since $a_0 \neq 0$ the indicial equation gives $c = \pm n$, and with $c = \pm n$ the recurrence reads</p>
+  $$ a_k = -\frac{a_{k-2}}{(k+c)^2 - n^2} = -\frac{a_{k-2}}{k\,(k + 2c)} $$
 
-  
-  <p>If $c = n$:</p>
+  <p><strong>Case $c = n$.</strong> Then $\left[(1+n)^2 - n^2\right] a_1 = (2n+1)a_1 = 0$ forces $a_1 = 0$, so all odd coefficients vanish, and</p>
+  $$ a_{2m} = -\frac{a_{2m-2}}{2m\,(2m + 2c)} \;\;\Longrightarrow\;\; a_{2m} = \frac{(-1)^m\, a_0}{2^{2m}\, m!\, (1+c)(2+c)\cdots(m+c)} $$
+  <p>Normalising with $a_0 = \dfrac{1}{2^c\,\Gamma(1+c)}$ turns the product into a single Gamma function and gives the <strong>Bessel function of the first kind</strong></p>
+  $$ f_1(x) = J_c(x) = \sum_{m=0}^{\infty} \frac{(-1)^m}{m!\,\Gamma(m+1+c)}\left(\frac{x}{2}\right)^{2m+c} $$
 
-
-  $$
-  \begin{cases}
-  a_1 = 0 \\
-  a_{2m} = -\frac{a_{2m-2}}{k(k+2c)}, \quad k = 2, 3, \ldots
-  \end{cases}
-  $$
-
-  <p>Thus, we have:</p>
-  $$
-  a_{2m} = \frac{(-1)^m a_0}{2^{2m} m! (m+c)(m-1+c) \cdots (1+c)}.
-  $$
-
-  Therefore:
-  $$
-  f_1(x) = \sum_{m=0}^{\infty} a_{2m} x^{2m+c} = \sum_{m=0}^{\infty} \frac{(-1)^m}{m! \Gamma(m+1+c)} \left( \frac{x}{2} \right)^{2m+c}.
-  $$
-
-  
-  <p>If $c = -n$:</p>
-
-
-  
-  <p>I. $2n \notin \mathbb{Z}^+$, $k+2c = k-2n \neq 0$, $k = 1, 2, 3, \ldots$:</p>
-
-
-  $$
-  \begin{cases}
-  a_1 = 0 \\
-  a_{2m} = -\frac{a_{2m-2}}{k(k+2c)}, \quad k = 2, 3, \ldots
-  \end{cases}
-  $$
-
-  <p>Thus, we have:
-  $$
-  a_{2m} = \frac{(-1)^m a_0}{2^{2m} m! (m+c)(m-1+c) \cdots (1+c)}.
-  $$
-
-  II. $2n$ is an odd number, $\exists 0 \leq m_0 \in \mathbb{Z}^+$, such that $2m_0 + 1 + 2c = 0$:</p>
-  $$
-  \begin{cases}
-  a_1 = a_3 = \cdots = a_{2m_0-1} = 0 \\
-  a_{2m} = \frac{(-1)^m a_0}{2^{2m} m! (m+c)(m-1+c) \cdots (1+c)}, \quad m = 1, 2, \ldots, m_0.
-  \end{cases}
-  $$
-
-  <p>To ensure $a_{2m-1} = 0$ for all $m$, we need $a_{2m_0+1} = 0$. Thus, we have:
-  $$
-  a_{2m_0-2} = a_{2m_0} = \cdots = a_0 = 0.
-  $$
-
-  This implies:
-  $$
-  a_{2m} = \frac{(-1)^m a_0}{2^{2m} m! (m+c)(m-1+c) \cdots (1+c)}, \quad m = 1, 2, \ldots, m_0.
-  $$
-
-  III. $2n$ is an even number, $\exists 0 \leq m_0 \in \mathbb{Z}^+$, such that $2m_0 + 2c = 0$:</p>
-  $$
-  \begin{cases}
-  a_1 = a_3 = \cdots = a_{2m_0-1} = 0 \\
-  a_{2m} = \frac{(-1)^m a_0}{2^{2m} m! (m+c)(m-1+c) \cdots (1+c)}, \quad m = 1, 2, \ldots, m_0.
-  \end{cases}
-  $$
-
-  <p>This implies:</p>
-  $$
-  a_{2m-2} = a_{2m} = \cdots = a_0 = 0.
-  $$
-
-  Thus, we have:
-  $$
-  a_{2m} = \frac{(-1)^m a_0}{2^{2m} m! (m+c)(m-1+c) \cdots (1+c)}, \quad m = 1, 2, \ldots, m_0.
-  $$
-
-  Combining all three cases, if $c = -n$:
-  $$
-  f_2(x) = \sum_{m=0}^{\infty} a_{2m} x^{2m-n} = \sum_{m=0}^{\infty} \frac{(-1)^m}{m! \Gamma(m+1-n)} \left( \frac{x}{2} \right)^{2m-n}.
-  $$
-
-
+  <p><strong>Case $c = -n$.</strong> The recurrence $a_k = -\dfrac{a_{k-2}}{k(k-2n)}$ breaks down if $k - 2n = 0$ for some $k \ge 2$ in the chain, so three sub-cases arise.</p>
+  <p>I. $2n \notin \mathbb{Z}^{+}$. Then $k - 2n \neq 0$ for every $k$, the recurrence runs without obstruction, and the same computation gives a second solution</p>
+  $$ f_2(x) = J_{-n}(x) = \sum_{m=0}^{\infty} \frac{(-1)^m}{m!\,\Gamma(m+1-n)}\left(\frac{x}{2}\right)^{2m-n} $$
+  <p>II. $2n$ an odd integer ($n$ a half-integer). The obstruction $k = 2n$ falls on an <em>odd</em> $k$, where the recurrence demands $a_{k-2} = 0$; since $a_1 = 0$ already the chain of odd coefficients is consistently zero, the even chain is untouched, and $f_2 = J_{-n}$ exists as above.</p>
+  <p>III. $2n$ an even integer ($n$ an integer $\ge 1$). Now $k = 2n$ is even, and the recurrence demands $a_{2n-2} = 0$, which propagates back to $a_0 = 0$ &mdash; contradicting $a_0 \neq 0$. No second Frobenius solution of this form exists. Formally, $\dfrac{1}{\Gamma(m+1-n)} = 0$ for $m &lt; n$, so the series for $J_{-n}$ starts at $m = n$ and collapses to</p>
+  $$ J_{-n}(x) = (-1)^n J_n(x) $$
+  <p>which is not independent of $J_n$. A second solution must then be built another way &mdash; the Neumann function $Y_n$ of page 12.</p>
   </div>
   <hr style="margin: 40px 0;" />
 
@@ -898,268 +532,111 @@
 
   <div class="page" id="math-physics-page-13">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 13</div>
-  
-  
-  <p>The differential equation for the imaginary Bessel function is derived from:</p>
-  $$
-  y'' + \frac{1}{x} y' - (1 + \frac{n^2}{x^2}) y = 0
-  $$
+  <p><strong>The modified Bessel equation.</strong> Replacing $x^2$ by $-x^2$ in Bessel's equation gives</p>
+  $$ y'' + \frac{1}{x} y' - \left(1 + \frac{n^2}{x^2}\right) y = 0 $$
+  <p>Setting $x = -it$, so that $\dfrac{dx}{dt} = -i$, $\dfrac{dy}{dx} = i\dfrac{dy}{dt}$ and $\dfrac{d^2y}{dx^2} = -\dfrac{d^2y}{dt^2}$, the equation becomes</p>
+  $$ \frac{d^2 y}{dt^2} + \frac{1}{t}\frac{dy}{dt} + \left(1 - \frac{n^2}{t^2}\right) y = 0 $$
+  <p>which is the ordinary Bessel equation in $t = ix$. Hence $y = A\,J_n(ix) + B\,Y_n(ix)$, and the real combinations are taken as the <strong>modified Bessel functions</strong>:</p>
+  $$ I_n(x) = i^{-n} J_n(ix) = \sum_{m=0}^{\infty} \frac{1}{m!\,\Gamma(m+n+1)}\left(\frac{x}{2}\right)^{2m+n} $$
+  $$ K_\nu(x) = \frac{\pi}{2}\,\frac{I_{-\nu}(x) - I_{\nu}(x)}{\sin \nu\pi}, \qquad K_n(x) = \lim_{\nu \to n} K_\nu(x) $$
+  <p>so the general solution is $y = A\,I_n(x) + B\,K_n(x)$. Unlike $J_n$ and $Y_n$ these do not oscillate: $I_n(x) \sim \dfrac{e^{x}}{\sqrt{2\pi x}}$ grows and $K_n(x) \sim \sqrt{\dfrac{\pi}{2x}}\,e^{-x}$ decays as $x \to \infty$.</p>
 
-  
-  <p>Let $x = -it$, then $\frac{dx}{dt} = -i$, $\frac{dy}{dx} = -\frac{1}{i} \frac{dy}{dt}$, and $\frac{d^2y}{dx^2} = -\frac{d^2y}{dt^2}$.</p>
+  <p><strong>Generating function.</strong></p>
+  $$ e^{\frac{x}{2}\left(t - \frac{1}{t}\right)} = \sum_{n=-\infty}^{\infty} J_n(x)\, t^n $$
+  <p>To see it, multiply the two exponential series</p>
+  $$ e^{\frac{xt}{2}} = \sum_{k=0}^{\infty} \frac{1}{k!}\left(\frac{xt}{2}\right)^{k}, \qquad e^{-\frac{x}{2t}} = \sum_{j=0}^{\infty} \frac{(-1)^j}{j!}\left(\frac{x}{2t}\right)^{j} $$
+  <p>and collect the terms with $k - j = n$. The coefficient of $t^n$ is</p>
+  $$ \sum_{j=0}^{\infty} \frac{(-1)^j}{j!\,(n+j)!}\left(\frac{x}{2}\right)^{2j+n} = J_n(x) $$
 
+  <p><strong>Integral representation.</strong> Put $t = e^{i\theta}$, so that $\frac{x}{2}\left(t - \frac{1}{t}\right) = i x \sin\theta$:</p>
+  $$ e^{i x \sin\theta} = \sum_{n=-\infty}^{\infty} J_n(x)\, e^{i n \theta} $$
+  <p>which is a Fourier series in $\theta$; reading off its coefficients,</p>
+  $$ J_n(x) = \frac{1}{2\pi}\int_{-\pi}^{\pi} e^{i\left(x\sin\theta - n\theta\right)}\, d\theta = \frac{1}{\pi}\int_{0}^{\pi} \cos\left(x\sin\theta - n\theta\right) d\theta $$
+  <p>the imaginary part vanishing by oddness.</p>
 
-  <p>Thus, the original equation transforms to:</p>
+  <p><strong>The Helmholtz equation in spherical coordinates.</strong></p>
   $$
-  \frac{d^2y}{dt^2} + \frac{1}{t} \frac{dy}{dt} + (1 - \frac{n^2}{t^2}) y = 0
+  \begin{cases}
+  \dfrac{1}{r^2}\left(r^2 u_r\right)_r + \dfrac{1}{r^2}\left[\dfrac{1}{\sin\theta}\left(\sin\theta\, u_\theta\right)_\theta + \dfrac{1}{\sin^2\theta}\, u_{\phi\phi}\right] + \lambda u = 0 \\
+  u(r_0, \theta, \phi) = \varphi(\theta, \phi)
+  \end{cases}
   $$
+  <p>Separating radial from angular, $u = R(r)\,Y(\theta,\phi)$:</p>
+  $$ \frac{\left(r^2 R'\right)'}{R} + \lambda r^2 = -\frac{\Delta_S Y}{Y} = \mu $$
+  <p>The angular factor solves $\Delta_S Y + \mu Y = 0$, which has bounded single-valued solutions only for $\mu = l(l+1)$; separating once more, $Y = \Theta(\theta)\Phi(\phi)$ with $\Phi'' + m^2\Phi = 0$, leaves the <strong>associated Legendre equation</strong></p>
+  $$ \frac{1}{\sin\theta}\left(\sin\theta\, \Theta'\right)' + \left(\mu - \frac{m^2}{\sin^2\theta}\right)\Theta = 0 \quad \xrightarrow{\;x = \cos\theta\;} \quad \left[(1-x^2)\Theta'\right]' + \left[\mu - \frac{m^2}{1-x^2}\right]\Theta = 0 $$
+  <p>and the radial factor solves the <strong>spherical Bessel equation</strong></p>
+  $$ r^2 R'' + 2r R' + \left(\lambda r^2 - \mu\right) R = 0 $$
 
-  Therefore, the solution is:
-  $$
-  y = A J_n(i x) + B Y_n(i x)
-  $$
-
-  Where:
-  $$
-  J_n = i^n \sum_{m=0}^{\infty} \frac{1}{m! \Gamma(m+n)} \left( \frac{x}{2} \right)^{2m+n}
-  $$
-
-  $$
-  Y_n = i^{-n} \sum_{m=0}^{\infty} \frac{1}{m! \Gamma(m+n)} \left( \frac{x}{2} \right)^{2m+n}
-  $$
-
-  $$
-  K_n = \lim_{x \to n} \frac{1}{x} \frac{I_{n-1}(x) - I_n(x)}{\sin x}
-  $$
-
-  Thus:
-  $$
-  y = A Z_n(x) + B K_n(x)
-  $$
-
-  The Wronskian:
-  $$
-  W(x, t) = e^{\frac{x}{2} \left( t - \frac{1}{t} \right)} = \sum_{n=0}^{\infty} J_n(x) t^n
-  $$
-
-  
-  <p>Given $e^{\frac{x}{2} t} = \sum_{n=0}^{\infty} \frac{1}{n!} \left( \frac{xt}{2} \right)^n$, and $e^{-\frac{x}{2} t} = \sum_{n=0}^{\infty} \frac{1}{n!} \left( -\frac{xt}{2} \right)^n$.</p>
-
-
-  <p>The coefficients of \( t^n \) are:</p>
-  $$
-  \sum_{n=0}^{\infty} \frac{(-1)^n}{n!} \left( \frac{x}{2} \right)^{n+1} - \frac{1}{n! (n+1)} + \frac{1}{2n (n+2)} - \frac{1}{3! (n+3)} + \cdots
-  $$
-
-  
-  <p>In integral form, let $t = e^{ix}$, then:</p>
-
-
-  $$
-  e^{ix} = \sum_{n=0}^{\infty} \frac{1}{n!} \left( \frac{xt}{2} \right)^n
-  $$
-
-  $$
-  e^{-ix} = \sum_{n=0}^{\infty} \frac{1}{n!} \left( -\frac{xt}{2} \right)^n
-  $$
-
-  The coefficients of \( t^n \) are:
-  $$
-  \sum_{n=0}^{\infty} \frac{(-1)^n}{n!} \left( \frac{x}{2} \right)^{n+1} - \frac{1}{n! (n+1)} + \frac{1}{2n (n+2)} - \frac{1}{3! (n+3)} + \cdots
-  $$
-
-  The integral form of the Bessel function:
-  $$
-  J_n(x) = \frac{1}{2\pi} \int_{-\pi}^{\pi} e^{ix\omega - ik\omega} d\omega = \frac{1}{2\pi} \int_{0}^{\pi} \cos(x\omega - k\omega) d\omega
-  $$
-
-  For the Helmholtz equation:
-  $$
-  \left\{ \frac{1}{r^2} \left( r^2 u_r \right)_r + \frac{1}{r^2} \left[ \frac{1}{\sin\theta} \left( \Sigma \psi u_{\theta\theta} \right)_\theta + \frac{1}{\sin\theta} u_{\phi\phi} \right] + \lambda u = 0 \right.  \left. u(r_0, \theta) = \varphi(\theta), \text{ boundary condition} \right\}
-  $$
-
-  The solution is:
-  $$
-  u(r, \theta) = R(r) \Phi(\theta)  \frac{1}{r^2} \left( r^2 R' \right)' + \frac{1}{r} \left( \frac{1}{\sin\theta} \left( \Sigma \psi R' \right)_\theta + \frac{1}{\sin\theta} \frac{\Phi''}{\Phi} \right) + \lambda = 0
-  $$
-
-  The Legendre equation:
-  $$
-  \frac{1}{\sin\theta} \left( \Sigma \psi R' \right)' + \frac{-\lambda}{\sin\theta} = -\mu
-  $$
-
-  The spherical Bessel equation:
-  $$
-  r^2 R'' + 2r R' + (\lambda r^2 - \mu) R = 0
-  $$
-
-  The general form of the Bessel equation:
-  $$
-  x^2 f'' + a x f' + (b + c x^2) f = 0 \quad (c \neq 0)
-  $$
-
-  
-  <p>Let $x = kt^\alpha$, $u(t) = t^{-\beta} f(kt^\alpha)$</p>
-
-
-  <p>Then:
-  $$
-  \frac{dx}{dt} = \alpha kt^{\alpha-1}, \quad \frac{df}{dx} = \frac{df}{dt} \frac{dt}{dx} = \frac{df}{dt} \frac{1}{\alpha kt^{\alpha-1}} = \left( \beta t^{\beta-1} u + t^{\beta} \frac{d}{dt} \left( \alpha kt^{\alpha-1} \right) \right)
-  $$
-
-  Thus:
-  $$
-  \frac{df}{dt} = \frac{\beta}{\alpha k} t^{\beta-\alpha} u + \frac{\lambda}{\alpha k} t^{\beta-\alpha+1} \frac{d}{dt} \left( \alpha kt^{\alpha-1} \right)
-  $$
-
-  </p>
-  
-
+  <p><strong>Equations reducible to Bessel's.</strong> The general second-order equation</p>
+  $$ x^2 f'' + (1 - 2\alpha)\,x f' + \left[\beta^2\gamma^2 x^{2\beta} + \left(\alpha^2 - \nu^2\beta^2\right)\right] f = 0 $$
+  <p>is brought to Bessel's equation by the substitution $f(x) = x^{\alpha} u(t)$, $t = \gamma x^{\beta}$, and therefore has general solution</p>
+  $$ f(x) = x^{\alpha} Z_\nu\!\left(\gamma x^{\beta}\right), \qquad Z_\nu = A J_\nu + B Y_\nu $$
+  <p>Page 14 applies this to the spherical Bessel equation above.</p>
   </div>
   <hr style="margin: 40px 0;" />
 
   <div class="page" id="math-physics-page-14">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 14</div>
-  
-  
-  <p>The equation is:</p>
-  $$
-  \frac{d^2f}{dt^2} = \frac{d}{dt}\left(\frac{df}{dt}\right) = \sum_{n=1}^{\infty} \left[\frac{\beta(\beta-\alpha)}{2^n k^2} t^{\beta-2n} u + \frac{\beta-\alpha}{2^n k^2} t^{\beta-\alpha} \frac{du}{dt} + \frac{\beta-\alpha+1}{2^n k^2} t^{\beta-\alpha+1} \frac{d^2u}{dt^2}\right]
-  $$
+  <p><strong>1. Verifying the reduction.</strong> With $f(x) = x^{\alpha} u(t)$ and $t = \gamma x^{\beta}$,</p>
+  $$ \frac{dt}{dx} = \beta\gamma x^{\beta-1}, \qquad f' = \alpha x^{\alpha-1} u + \beta\gamma x^{\alpha+\beta-1} \dot{u} $$
+  $$ f'' = \alpha(\alpha-1) x^{\alpha-2} u + \beta\gamma(2\alpha+\beta-1) x^{\alpha+\beta-2}\dot{u} + \beta^2\gamma^2 x^{\alpha+2\beta-2}\ddot{u} $$
+  <p>Substituting into $x^2 f'' + (1-2\alpha)x f' + \left[\beta^2\gamma^2 x^{2\beta} + \alpha^2 - \nu^2\beta^2\right] f = 0$, the terms in $u$ and $\dot{u}$ that carry $\alpha$ cancel, and dividing by $\beta^2 x^{\alpha}$ leaves</p>
+  $$ t^2 \ddot{u} + t\,\dot{u} + \left(t^2 - \nu^2\right) u = 0 $$
+  <p>Bessel's equation of order $\nu$. Hence $f(x) = x^{\alpha} Z_\nu\!\left(\gamma x^{\beta}\right)$.</p>
 
-  This equation is then simplified and rewritten in a more compact form:
-  $$
-  \frac{d^2u}{dt^2} + \left[\frac{2\beta}{\alpha^2} t^2 \frac{d^2u}{dt^2} + \left(\frac{2\beta-\alpha+1}{\alpha^2} + \frac{\alpha}{\alpha^2}\right) t \frac{du}{dt} + \left(\frac{\beta(\beta-\alpha)}{\alpha^2} + \frac{\alpha\beta}{\alpha^2} + b + c\lambda t^{\alpha d}\right) u\right] = 0
-  $$
+  <p><strong>2. The spherical Bessel equation.</strong> Writing</p>
+  $$ r^2 R'' + 2 r R' + \left(\lambda r^2 - l(l+1)\right) R = 0 \quad \Longleftrightarrow \quad R'' + \frac{2}{r}R' + \left(\lambda - \frac{l(l+1)}{r^2}\right) R = 0 $$
+  <p>and matching coefficients gives $1 - 2\alpha = 2$, $2\beta - 2 = 0$, $\beta^2\gamma^2 = \lambda$ and $\alpha^2 - \nu^2\beta^2 = -l(l+1)$, that is</p>
+  $$ \alpha = -\frac{1}{2}, \qquad \beta = 1, \qquad \gamma = \sqrt{\lambda}, \qquad \nu^2 = \frac{1}{4} + l(l+1) = \left(l + \frac{1}{2}\right)^2 $$
+  <p>so the radial solutions are half-integer-order Bessel functions,</p>
+  $$ R(r) = \frac{1}{\sqrt{r}}\, Z_{l+\frac{1}{2}}\!\left(\sqrt{\lambda}\, r\right) $$
+  <p>conventionally normalised as the <strong>spherical Bessel functions</strong></p>
+  $$ j_l(x) = \sqrt{\frac{\pi}{2x}}\, J_{l+\frac{1}{2}}(x), \qquad y_l(x) = \sqrt{\frac{\pi}{2x}}\, Y_{l+\frac{1}{2}}(x) $$
+  <p>with, from the half-integer formulas of page 12, $j_0(x) = \dfrac{\sin x}{x}$ and $y_0(x) = -\dfrac{\cos x}{x}$. Regularity at the origin keeps only $j_l$.</p>
 
-  Further simplification leads to:
+  <p><strong>3. The Laplace equation in a ball.</strong></p>
   $$
-  t^2 \frac{d^2u}{dt^2} + \left[2\beta + (\alpha-1)\alpha + 1\right] t \frac{du}{dt} + \left[\beta(\beta-\alpha) + (\alpha\beta + b\alpha^2 + c\alpha^2 k^2 t^{\alpha d})\right] u = 0
+  \begin{cases}
+  \dfrac{1}{r^2}\left(r^2 u_r\right)_r + \dfrac{1}{r^2}\left[\dfrac{1}{\sin\theta}\left(\sin\theta\, u_\theta\right)_\theta + \dfrac{1}{\sin^2\theta}\,u_{\phi\phi}\right] = 0 & r &lt; 1 \\
+  u(1, \theta, \phi) = f(\theta, \phi) \\
+  \lim\limits_{r \to 0^+} |u| &lt; \infty \\
+  u(r, \theta, 0) = u(r, \theta, 2\pi), \quad u_\phi(r, \theta, 0) = u_\phi(r, \theta, 2\pi)
+  \end{cases}
   $$
-
-  This is a second-order linear differential equation, solved by the substitution
-  $$
-  u(t) = \sqrt{t} f\left(\frac{1}{\alpha} t\right)
-  $$
-
-  <p><strong>2. Solution using Bessel's equation.</strong></p>
-  <p>The solution is transformed into Bessel's equation of the first kind:
-  $$
-  t^2 u'' + t u' + (t^2 - \mu^2) u = 0
-  $$
-
-  The parameters are determined as:
-  $$
-  \alpha = 2, \quad d = 2, \quad b = -\mu, \quad c = \lambda
-  $$
-
-  The solution is then expressed as:
-  $$
-  u(t) = \sqrt{t} f\left(\frac{1}{\alpha} t\right) = \sqrt{t} f(x)
-  $$
-
-  3. <strong>Solution Using Laplace Transform:</strong></p>
-  <p>The problem is transformed into a Laplace domain problem. The transformed equation is:
-  $$
-  \frac{1}{\mu^2} (r^2 u_r)_{rr} + \frac{1}{\mu^2} \left[\frac{1}{\sin\theta} (\sin\theta u_\theta)_{\theta} + \frac{1}{\sin\theta} u_\phi\right] = 0
-  $$
-
-  with boundary conditions:</p>
-  <ul>
-  
-  <li>u(1, \theta, \phi) = f(\theta, \phi)</li>
-
-
-  
-  <li>\frac{\partial u}{\partial r}(r, 0, \phi) = 0</li>
-
-
-  
-  <li>u(r, 0, 0) = u(r, 0, 2\pi)</li>
-
-
-  
-  <li>u_\phi(r, 0, 0) = u_\phi(r, 0, 2\pi)</li>
-
-
-  </ul>
-  <p>The solution is expressed as:
-  $$
-  u = R(r) \Phi(\theta) \Theta(\phi)
-  $$
-
-  The transformed equation in the Laplace domain is:
-  $$
-  \frac{r^2 R''}{R} + \frac{1}{\sin\theta} \left[\frac{\sin\theta (\Theta' \Phi)'}{\Theta \Phi} - \frac{\alpha}{\sin^2\theta}\right] = -\mu
-  $$
-
-  This leads to the Euler equation:
-  $$
-  r^2 R'' + 2 r R' - \mu R = 0
-  $$
-
-  The solution is expressed as:
-  $$
-  \Phi = C_1 \cos m\theta + C_2 \sin m\theta, \quad \alpha = m^2
-  $$
-
-  The solution is then expressed as:
-  $$
-  u = R(r) \left(C_1 \cos m\theta + C_2 \sin m\theta\right)
-  $$
-
-  4. <strong>Final Solution:</strong></p>
-  <p>The final solution is expressed as:
-  $$
-  \frac{1}{\sin\theta} \left[\frac{\sin\theta (\Theta' \Phi)'}{\Theta \Phi} - \frac{m^2}{1 - \cos^2\theta}\right] = -\mu
-  $$
-
-  This leads to:
-  $$
-  \frac{\Theta''}{\Theta} + \cot\theta \frac{\Theta'}{\Theta} - \frac{m^2}{1 - \cos^2\theta} = -\mu
-  $$
-
-
-  
+  <p>Separating $u = R(r)\,\Theta(\theta)\,\Phi(\phi)$,</p>
+  $$ \frac{\left(r^2 R'\right)'}{R} = -\frac{1}{\sin\theta}\frac{\left(\sin\theta\, \Theta'\right)'}{\Theta} - \frac{1}{\sin^2\theta}\frac{\Phi''}{\Phi} = \mu $$
+  <p>Periodicity in $\phi$ gives $\Phi'' + m^2 \Phi = 0$, so</p>
+  $$ \Phi = C_1 \cos m\phi + C_2 \sin m\phi, \qquad m = 0, 1, 2, \ldots $$
+  <p>The radial equation is an <strong>Euler equation</strong>,</p>
+  $$ r^2 R'' + 2 r R' - \mu R = 0 $$
+  <p>Trying $R = r^k$ gives $k(k+1) = \mu$; with $\mu = l(l+1)$ the roots are $k = l$ and $k = -(l+1)$, so $R = A r^{l} + B r^{-(l+1)}$, and boundedness at the centre leaves $R_l(r) = r^{l}$.</p>
+  <p>What remains for $\Theta$ is the associated Legendre equation,</p>
+  $$ \frac{\Theta''}{\Theta} + \cot\theta\,\frac{\Theta'}{\Theta} - \frac{m^2}{\sin^2\theta} = -\mu \quad \xrightarrow{\;x = \cos\theta\;} \quad \left[(1-x^2)\Theta'\right]' + \left[l(l+1) - \frac{m^2}{1-x^2}\right]\Theta = 0 $$
+  <p>whose bounded solutions on $[-1,1]$ are the associated Legendre functions $P_l^m(x)$. The case $m = 0$ &mdash; axial symmetry &mdash; is the Legendre equation solved on page 15.</p>
   </div>
   <hr style="margin: 40px 0;" />
 
   <div class="page" id="math-physics-page-15">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 15</div>
-  <p>The differential equation is derived from the Legendre equation. The equation is:</p>
-  $$
-  \frac{d^2f}{dx^2} - 2x\frac{df}{dx} + \mu f = 0
-  $$
-
-  where $\mu = n(n+1)$. The solution is expressed as a power series:
-  $$
-  f(x) = \sum_{k=0}^{\infty} a_k x^k
-  $$
-
-  Substituting this into the differential equation yields:
-  $$
-  (1-x^2)\sum_{k=0}^{\infty} k(k-1) a_k x^{k-2} - 2x\sum_{k=0}^{\infty} k a_k x^{k-1} + n(n+1)\sum_{k=0}^{\infty} a_k x^k = 0
-  $$
-
-  Simplifying, we get:
-  $$
-  \sum_{k=0}^{\infty} \left[ (k+2)(k+1) a_{k+2} + [n(n+1) - k(k+1)] a_k \right] x^k = 0
-  $$
-
-  From this, we find the recurrence relation:
-  $$
-  a_{k+2} = \frac{(k-n)(k+n+1)}{(k+2)(k+1)} a_k, \quad k=0,1,2,\ldots
-  $$
-
-  The coefficients $a_{2m}$ and $a_{2m+1}$ are given by:</p>
+  <p>With $x = \cos\theta$ and $m = 0$, the associated Legendre equation of page 14 becomes <strong>Legendre's equation</strong></p>
+  $$ \left(1 - x^2\right)\frac{d^2 f}{dx^2} - 2x\,\frac{df}{dx} + \mu f = 0, \qquad -1 \leq x \leq 1 $$
+  <p>where it is convenient to write $\mu = n(n+1)$. Since $x = 0$ is an ordinary point, an ordinary power series will do:</p>
+  $$ f(x) = \sum_{k=0}^{\infty} a_k x^k $$
+  <p>Substituting,</p>
+  $$ \left(1-x^2\right)\sum_{k=0}^{\infty} k(k-1) a_k x^{k-2} - 2x \sum_{k=0}^{\infty} k a_k x^{k-1} + n(n+1) \sum_{k=0}^{\infty} a_k x^k = 0 $$
+  <p>and collecting the coefficient of $x^k$,</p>
+  $$ \sum_{k=0}^{\infty} \left\{ (k+2)(k+1) a_{k+2} + \left[n(n+1) - k(k+1)\right] a_k \right\} x^k = 0 $$
+  <p>which gives the recurrence</p>
+  $$ a_{k+2} = \frac{(k-n)(k+n+1)}{(k+2)(k+1)}\, a_k, \qquad k = 0, 1, 2, \ldots $$
+  <p>It links $a_k$ to $a_{k+2}$ only, so the even and odd coefficients form two independent chains, generated by $a_0$ and $a_1$:</p>
   $$
   \begin{cases}
-  a_{2m} = \frac{a_0}{(2m)!} (2m-2-n)(2m-4-n) \ldots (0-n) (2m-4+n+1) \ldots (0+n+1) \\
-  a_{2m+1} = \frac{a_1}{(2m+1)!} (2m-1-n)(2m-3-n) \ldots (1-n) (2m-1+n+1) \ldots (1+n+1)
+  a_{2m} = \dfrac{a_0}{(2m)!}\,(2m-2-n)(2m-4-n)\cdots(-n)\;\cdot\;(2m-1+n)(2m-3+n)\cdots(n+1) \\[8pt]
+  a_{2m+1} = \dfrac{a_1}{(2m+1)!}\,(2m-1-n)(2m-3-n)\cdots(1-n)\;\cdot\;(2m+n)(2m-2+n)\cdots(n+2)
   \end{cases}
   $$
-
-  <p>The series is either an even or odd function depending on the initial conditions. If $a_1 = 0$ and $a_0 \neq 0$, the series is even. If $a_1 \neq 0$ and $a_0 = 0$, the series is odd. The series is linearly independent.</p>
+  <p>The series is either an even or odd function depending on the initial conditions. If $a_1 = 0$ and $a_0 \neq 0$, the series is even. If $a_1 \neq 0$ and $a_0 = 0$, the series is odd. The two series $f_1$ (even) and $f_2$ (odd) are linearly independent.</p>
   <p>For $n$ not an integer, $f_1$ and $f_2$ are linearly independent, and the ratio test on the recurrence gives both series a radius of convergence of $1$: they converge for $|x| &lt; 1$ and diverge at $x = \pm 1$.</p>
   <p>When $n$ is a non-negative integer the numerator $(k-n)$ vanishes at $k = n$, so the recurrence terminates one of the two series: the even series for even $n$, the odd series for odd $n$. That series becomes a polynomial of degree $n$, while the other remains infinite and still diverges at $x = \pm 1$.</p>
   <p>Requiring the solution to stay bounded at $x = \pm 1$ therefore forces $n$ to be a non-negative integer and keeps only the terminating series. Normalising it by $P_n(1) = 1$ gives the Legendre polynomial $P_n(x)$. Negative integers give nothing new, since $n$ and $-(n+1)$ produce the same $\mu = n(n+1)$.</p>
@@ -1169,69 +646,36 @@
 
   <div class="page" id="math-physics-page-16">
     <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 16</div>
-  
-  <p>Given a function \( f(x) = A P_n(x) + B Q_n(x) \), where \( P_n(x) \) and \( Q_n(x) \) are Legendre polynomials, we can express \( f(x) \) as a series of Legendre polynomials. The coefficients \( A_n \) are determined by the boundary condition \( R_n(0) = f(0) \), where \( R_n(x) = A_n P_n(x) \).</p>
-  <p>The orthogonality and completeness of Legendre polynomials are discussed. The orthogonality condition is given by:
+  <p>For a problem with axial symmetry the angular factor satisfies Legendre's equation, whose general solution is $\Theta(x) = A P_l(x) + B Q_l(x)$ with $x = \cos\theta$. $P_l$ is the Legendre polynomial of page 15; $Q_l$, the Legendre function of the second kind, is the non-terminating series and diverges logarithmically at $x = \pm 1$, i.e. on the polar axis. Boundedness there forces $B = 0$.</p>
+  <p>Together with the radial factor $R_l(r) = A_l r^{l}$ from page 14, the interior solution with axial symmetry is</p>
+  $$ u(r, \theta) = \sum_{l=0}^{\infty} A_l\, r^{l}\, P_l(\cos\theta) $$
+  <p>and the coefficients $A_l$ are fixed by matching to the boundary data at $r = r_0$ &mdash; which requires expanding a given function in Legendre polynomials.</p>
+  <p><strong>Orthogonality and completeness.</strong> $\{P_n\}$ is the eigenfunction family of a singular Sturm&ndash;Liouville problem with $p = 1-x^2$ and weight $s = 1$, so</p>
   $$
-  \int_{-1}^{1} P_n(x) P_m(x) \, dx = \begin{cases} 0 & n \neq m \\ \frac{2}{2n+1} & n = m \end{cases}
+  \int_{-1}^{1} P_n(x) P_m(x) \, dx = \begin{cases} 0 & n \neq m \\[4pt] \dfrac{2}{2n+1} & n = m \end{cases}
   $$
-
-  The expansion $f(x) = \sum_n A_n P_n(x)$ then has coefficients
-  $$
-  A_n = \frac{2n+1}{2} \int_{-1}^{1} f(x) P_n(x) \, dx
-  $$
-
-  Legendre polynomials have the following properties:</p>
-  
-  <p>1. $P_n(x) = \dfrac{1}{2^n} \sum_{m=0}^{\lfloor n/2 \rfloor} \dfrac{(-1)^m (2n-2m)!}{m!\,(n-m)!\,(n-2m)!} x^{n-2m}$</p>
-
-
-  
-  <p>2. $P_n(1) = 1$, $P_n(-1) = (-1)^n$</p>
-
-
-  
-  <p>3. $|P_n(x)| \leq 1$ for $|x| \leq 1$</p>
-
-  <p>4. $P_n(x)$ has $n$ distinct roots in the interval $(-1, 1)$</p>
-  
-  <p>5. $(n+1) P_{n+1}(x) + n P_{n-1}(x) = (2n+1)\, x\, P_n(x)$ &nbsp;(Bonnet's recursion)</p>
-
-
-  <p>The Gamma function is defined as:
-  $$
-  \Gamma(z) = \int_0^\infty t^{z-1} e^{-t} \, dt
-  $$
-
-  The integral representation of Legendre polynomials is given by:
-  $$
-  P_n(x) = \frac{1}{2^n n!} \frac{d^n}{dx^n} \left( (x^2 - 1)^n \right)
-  $$
-
-  The Rodrigues' formula for Legendre polynomials is:
-  $$
-  P_n(x) = \frac{1}{2^n n!} \frac{d^n}{dx^n} \left( (x^2 - 1)^n \right)
-  $$
-
-  The integral representation of Legendre polynomials can be derived using the Cauchy integral formula:
-  $$
-  P_n(x) = \frac{1}{2\pi i} \oint_C \frac{1}{(z-x)^{n+1}} \left( \frac{1}{\sqrt{1+t^2-2tx}} \right)_{t=1}^{t=1} \, dz
-  $$
-
-  The integral is evaluated using the substitution \( t = \frac{2z-1}{2z+1} \), and the result is:
-  $$
-  P_n(x) = \frac{1}{2^n n!} \sum_{k=0}^n \binom{n}{k} \frac{(2n-2k)!}{k! (n-k)!} x^{n-2k}
-  $$
-
-  The final expression for Legendre polynomials is:
-  $$
-  P_n(x) = \frac{1}{2^n n!} \frac{d^n}{dx^n} \left( (x^2 - 1)^n \right)
-  $$
-
-  </p>
-  
-
-  
+  <p>and the family is complete: any piecewise-smooth $f$ on $[-1,1]$ expands as $f(x) = \sum_n A_n P_n(x)$ with</p>
+  $$ A_n = \frac{2n+1}{2} \int_{-1}^{1} f(x) P_n(x) \, dx $$
+  <p>Properties of the Legendre polynomials:</p>
+  <ol>
+    <li>$P_n(x) = \dfrac{1}{2^n} \sum_{m=0}^{\lfloor n/2 \rfloor} \dfrac{(-1)^m (2n-2m)!}{m!\,(n-m)!\,(n-2m)!}\, x^{n-2m}$</li>
+    <li>$P_n(1) = 1$, &nbsp; $P_n(-1) = (-1)^n$, &nbsp; $P_n(-x) = (-1)^n P_n(x)$</li>
+    <li>$|P_n(x)| \leq 1$ for $|x| \leq 1$</li>
+    <li>$P_n(x)$ has $n$ distinct roots in $(-1, 1)$</li>
+    <li>$(n+1) P_{n+1}(x) + n P_{n-1}(x) = (2n+1)\, x\, P_n(x)$ &nbsp;(Bonnet's recursion)</li>
+  </ol>
+  <p><strong>Rodrigues' formula.</strong></p>
+  $$ P_n(x) = \frac{1}{2^n\, n!} \frac{d^n}{dx^n}\left[\left(x^2 - 1\right)^n\right] $$
+  <p>Expanding $(x^2-1)^n$ by the binomial theorem and differentiating $n$ times reproduces property 1, which checks the formula.</p>
+  <p><strong>Generating function.</strong></p>
+  $$ \frac{1}{\sqrt{1 - 2xt + t^2}} = \sum_{n=0}^{\infty} P_n(x)\, t^{n}, \qquad |t| &lt; 1 $$
+  <p>This is the expansion of the Coulomb or Newtonian potential $\dfrac{1}{|\vec{r} - \vec{r}\,'|}$ in the ratio $t = r_{&lt;}/r_{>}$, with $x = \cos\gamma$ the angle between the two directions &mdash; which is why Legendre polynomials appear wherever a point source is expanded about an origin.</p>
+  <p><strong>Integral representations.</strong> Applying the Cauchy integral formula for the $n$-th derivative to Rodrigues' formula gives the <strong>Schl&auml;fli integral</strong></p>
+  $$ P_n(x) = \frac{1}{2\pi i} \oint_{C} \frac{\left(z^2 - 1\right)^{n}}{2^{n} (z - x)^{n+1}}\, dz $$
+  <p>with $C$ any simple closed contour encircling $z = x$. Taking $C$ to be the circle $z = x + \sqrt{x^2-1}\,e^{i\phi}$ reduces this to <strong>Laplace's integral</strong></p>
+  $$ P_n(x) = \frac{1}{\pi} \int_{0}^{\pi} \left(x + \sqrt{x^2 - 1}\,\cos\phi\right)^{n} d\phi $$
+  <p>from which $|P_n(x)| \leq 1$ on $[-1,1]$ follows immediately, since there $x + \sqrt{x^2-1}\cos\phi = \cos\theta + i\sin\theta\cos\phi$ has modulus at most 1.</p>
+  <p><em>Reminder.</em> The Gamma function used in the Bessel series of pages 11&ndash;13 is $\displaystyle \Gamma(z) = \int_0^{\infty} t^{z-1} e^{-t}\, dt$, with $\Gamma(n+1) = n!$ and simple poles at $z = 0, -1, -2, \ldots$</p>
   </div>
   <hr style="margin: 40px 0;" />
 
