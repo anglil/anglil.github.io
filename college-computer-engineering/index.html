@@ -4280,64 +4280,59 @@
     
   <div class="page" id="cpp-page-10">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 10</div>
-  <h3>Notes on Object-Oriented Programming</h3>
-  <h3># 3. Inheritance
-- <strong>Order</strong>: Base class -> Derived class
-- <strong>Inheritance</strong>:
-  - <strong>Virtual Members</strong>: Members of the derived class that can be overridden in the derived class.
-  - <strong>Base Class</strong>: The class that is inherited from.</h3>
-  <h3># 7. Polymorphism
-- <strong>Static Binding</strong>: 
-  - <strong>Strong Typing</strong>: Type checking (compile-time)
-  - <strong>Weak Typing</strong>: Function overloading, virtual functions.
-  - <strong>Template</strong>: Templates
-- <strong>Dynamic Binding</strong>: 
-  - <strong>Weak Typing</strong>: Virtual functions</h3>
-  <h3># 1. Operator Overloading:
-- <strong>Operator Overloading</strong>:
-  - <strong>Operator</strong> (operator symbol) (formal parameter)
-  - <strong>Function Name</strong>:
-    - As a member function: One operator, another by pointer/reference.
-    - As a friend function: Same as the operator in the class declaration.</h3>
-  <h3># 2. Virtual Functions:
-- <strong>Virtual Functions</strong>:
-  -</h3>
-  <pre><code class="language-cpp">  virtual function type function_name() = 0;
-  </code></pre>
+      <p>&#9314; <strong>The destructor</strong>, in the reverse order:</p>
+      <table>
+        <tr><td>the derived class<br>&darr;<br>the embedded object members<br>&darr;<br>the base classes</td></tr>
+      </table>
+
+      <h3>VII. Polymorphism</h3>
+      <table>
+        <tr><td rowspan="3"><strong>static binding</strong></td><td>forced polymorphism</td><td>casting between types</td><td rowspan="3">settled at compile time</td></tr>
+        <tr><td>overload polymorphism</td><td>overloaded functions, overloaded operators</td></tr>
+        <tr><td>parametric polymorphism</td><td>templates</td></tr>
+        <tr><td><strong>dynamic binding</strong></td><td>inclusion polymorphism</td><td>virtual functions</td><td>settled at run time</td></tr>
+      </table>
+
+      <p><strong>1. Overloading an operator.</strong></p>
+      <p style="text-align:center;"><em>return-type</em> <code>operator</code><em>&lt;the operator&gt;</em><code>(parameter list)</code></p>
+      <p>&mdash; the boxed part standing in place of the function's name. It may be done in either of two ways:</p>
+      <table>
+        <tr><td><em>as a member function</em></td><td>one parameter fewer, the missing one being supplied by the <code>this</code> pointer</td></tr>
+        <tr><td><em>as a friend function</em></td><td>as many parameters as the operator has operands; the friend function is declared inside the class</td></tr>
+      </table>
+
+      <p><strong>2. Virtual functions</strong> &mdash; which must be non-static member functions.</p>
+      <p style="text-align:center;"><code>virtual</code> <em>return-type</em> <em>function-name</em><code>(parameter list) { &hellip; }</code></p>
   </div>
   <hr />
 
     
   <div class="page" id="cpp-page-11">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 11</div>
-  <p>1) The virtual function of the derived class hides the base class's virtual function, hiding all other overloads of the base class.</p>
-  <p>2) Virtual functions are dynamically bound, but the function parameters are statically bound.</p>
-  <p>3) Virtual destructor virtual ~ClassName();</p>
-  <p>{
-    // Virtual function (modifies base class behavior)
-    virtual void modifyBaseClass() {
-        // Implementation
-    }</p>
-  <p>// Non-virtual function (should not be modified by derived class)
-    void nonVirtualFunction() {
-        // Implementation
-    }
-}</p>
-  <p>3. Function template:
-template&lt;typename T>
-typename FunctionName(Parameters) {
-    // Implementation
-}</p>
-  <p>T represents a generic type. It must be instantiated when called.</p>
-  <p>2. Class template:
-template&lt;typename T>
-class ClassName {
-    // Implementation
-};</p>
-  <p>template&lt;typename T>
-typename ClassName&lt;T>::FunctionName(Parameters) {
-    // Implementation
-}</p>
+      <p>1) A virtual function of the derived class covers over the virtual function of the base class, and hides every other overloaded form of the same name in the base class.</p>
+      <p>2) A virtual function is bound at run time; but its default parameter values are bound at compile time.</p>
+      <p>3) <em>A virtual destructor:</em> <code>virtual ~class-name();</code></p>
+      <ul>
+        <li>a virtual function in the derived class &mdash; which changes the behaviour of the base class;</li>
+        <li>a non-virtual function in the derived class &mdash; where the derived class is not meant to redefine what it does.</li>
+      </ul>
+      <p>Through a pointer of the base class's type one may reach the function of that name belonging to the derived class the pointer is at this moment pointing at.</p>
+
+      <p><strong>3.</strong></p>
+      <p>&#9312; <strong>Function templates.</strong></p>
+  <pre><code>template &lt;typename T&gt;
+  type-name function-name(parameter list)
+  { ... }</code></pre>
+      <p><code>T</code> stands for some abstract type; it has to be made concrete when the function is called.</p>
+      <p>&#9313; <strong>Class templates.</strong></p>
+  <pre><code>template &lt;typename T&gt;
+  class class-name
+  { ... };</code></pre>
+      <p>1) Defining its member functions outside the class:</p>
+  <pre><code>template &lt;typename T&gt;
+  type-name class-name&lt;T&gt;::function-name(parameter list)
+  { ... }</code></pre>
+      <p style="font-size:0.9rem; color:var(--text-light);">The original first wrote <code>template &lt;class T&gt;</code> and struck it out in favour of <code>template &lt;typename T&gt;</code>; in C++ the two spellings mean the same thing here.</p>
   </div>
   <hr />
 
