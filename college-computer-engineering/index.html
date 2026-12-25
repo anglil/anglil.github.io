@@ -5689,35 +5689,75 @@
     
   <div class="page" id="net-page-9">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 9</div>
-  <h3>Lecture 12: Transport Layer and Congestion Control</h3>
-  <p>1. <strong>Transport Layer's Basic Services and Their Implementation Methods:</strong></p>
-  <p>- <strong>Multiplexing and Demultiplexing:</strong> Using (source port, destination port, network layer port) to establish connections.
-   - <strong>Service Switching:</strong> Selective retransmission ARQ, through measuring each RTT and RTT statistics.
-   - <strong>Congestion Control:</strong> AIMD.</p>
-  <p>2. <strong>TCP Reliable Transmission and Data Link Layer ARQ Differences:</strong></p>
-  <p>| TCP | LLC |
-   |----|-----|
-   | Reliable Transmission Range | Entire Network | Collision Domain |
-   | Protocol | Selective Repeat | Selective Repeat |
-   | RTT | Estimated | 2Dpmax |
-   | Packet Loss | Router Buffer Overflow | Link Layer Protocol Conflict |</p>
-  <p>3. <strong>Transport Layer Congestion Control Objectives:</strong></p>
-  <p>- Determine appropriate user rate to send data, avoiding congestion caused by overloading.
-   - Make the network work as much as possible in the congestion avoidance state. SR = W x MSS / RTT</p>
-  <p>4. <strong>TCP Tahoe and TCP Reno's Window Adjustment Process:</strong></p>
-  <p>- <strong>TCP Tahoe:</strong>
-     1. When the transport layer is just exiting the congestion state,enable Slow Start, cwnd = 1, cwnd = cwnd x 2 (RTT)
-     2. From cwnd = ssthresh,enable Congestion Avoidance, cwnd = cwnd + 1 (RTT)
-     3. Packet loss, ssthresh = cwnd / 2.
-   - <strong>TCP Reno:</strong>
-     1. When the transport layer is in the congestion state,enable Slow Start, cwnd = 1, cwnd = cwnd x 2 (RTT)
-     2. Same as (1) and (2).
-     3. Discovering duplicate ACK (three), immediately retransmit, cwnd = cwnd / 2, reinitialize congestion avoidance
-     4. Continuous packet loss causing timeout, ssthresh = cwnd / 2.</p>
-  <p>5. <strong>TCP Transmission Rate and Packet Loss Rate Relationship:</strong></p>
-  <p>$$ \frac{2}{3}w = \frac{1}{p} - 1 \Rightarrow w \approx \sqrt{\frac{3}{2p}} $$</p>
+      <h3>Lecture 12. The transport layer and congestion control</h3>
+      <p><strong>1. The basic services the transport layer gives, and how they are brought about.</strong></p>
+      <ul>
+        <li>&#9312; <em>multiplexing and demultiplexing:</em> a connection is marked by the four of (source port, source IP, destination port, destination IP);</li>
+        <li>&#9313; <em>turning the service into a dependable one:</em> selective-repeat ARQ, the RTT being estimated by measuring it each time round;</li>
+        <li>&#9314; <em>congestion control:</em> AIMD.</li>
+      </ul>
 
-  <div class="figure"><img src="images/net_page_9_diag_1.png" class="diagram" alt="Page 9 Fallback Diagram" /></div>
+      <p><strong>2. How TCP's dependable carriage is like the data-link layer's ARQ, and how it differs.</strong></p>
+      <table>
+        <tr><th></th><th>TCP</th><th>the data-link LLC</th></tr>
+        <tr><td>how far the dependable carriage reaches</td><td>the whole network</td><td>the collision domain</td></tr>
+        <tr><td>protocol</td><td>selective repeat</td><td>selective repeat</td></tr>
+        <tr><td>RTT</td><td>estimated</td><td>$2D_{P\max}$</td></tr>
+        <tr><td>why packets are lost</td><td>a router's buffer overflows</td><td>bit errors or collisions in the link layer</td></tr>
+      </table>
+
+      <p><strong>3. What congestion control in the transport layer is for.</strong></p>
+      <p>To settle a sending rate for the user that suits the moment, so as to keep an overload from bringing on congestion; and to keep the network working, as nearly as may be, at the full load just short of congestion.</p>
+      <p>$$SR = \frac{W \times MSS}{RTT}$$</p>
+
+      <p><strong>4. How TCP Tahoe and TCP Reno work their windows.</strong></p>
+      <p>&#9312; <strong>TCP Tahoe.</strong></p>
+      <ol>
+        <li>When the carriage starts, or on coming out of congestion, slow start is used: $cwnd = 1$, and $cwnd = cwnd \times 2$ each RTT.</li>
+        <li>From $cwnd = ssthresh$ onward, congestion avoidance is used: $cwnd = cwnd + 1$ each RTT.</li>
+        <li>On a lost packet, back to step 1, with $ssthresh = cwnd/2$.</li>
+      </ol>
+      <p>&#9313; <strong>TCP Reno.</strong> Note that in slow start $cwnd = cwnd + 1$ on each ACK, and in congestion avoidance $cwnd = cwnd + 1/cwnd$ on each ACK.</p>
+      <ol>
+        <li>When the carriage starts, or on a time-out, slow start is used: $cwnd = 1$, and $cwnd = cwnd \times 2$ each RTT.</li>
+        <li>The same as step 2 of Tahoe.</li>
+        <li>On finding three duplicate ACKs, the packet is sent again at once: $cwnd = cwnd/2$, and congestion avoidance begins afresh.</li>
+        <li>When packets lost one after another bring on a time-out, back to step 1, with $ssthresh = cwnd/2$.</li>
+      </ol>
+
+      <p><strong>5. How TCP's sending rate stands to the loss rate.</strong></p>
+      <figure>
+        <svg viewBox="0 0 470 250" style="width:100%;max-width:470px;height:auto" role="img" aria-label="The congestion window saws up and down: it climbs from two thirds of W to four thirds of W over two thirds of W round-trip times, then halves, and so on; the mean is W." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="t9h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#171719"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#171719" stroke-width="1.4">
+            <path d="M60 226 V22" marker-end="url(#t9h)"/>
+            <path d="M40 180 H430" marker-end="url(#t9h)"/>
+            <path d="M60 100 H370" stroke-dasharray="4 4"/>
+            <path d="M140 140 V200" stroke-dasharray="4 4"/>
+            <path d="M60 212 V218 H140 V212"/>
+          </g>
+          <g fill="none" stroke="#171719" stroke-width="1.9">
+            <path d="M60 140 L140 60 L140 140 L220 60 L220 140 L300 60 L300 140 L340 100"/>
+            <path d="M344 96 L366 74" stroke-dasharray="5 5"/>
+          </g>
+          <g font-family="inherit" font-size="12.5" fill="#171719" text-anchor="end">
+            <text x="54" y="64">4W/3</text>
+            <text x="54" y="104">W</text>
+            <text x="54" y="144">2W/3</text>
+          </g>
+          <g font-family="inherit" font-size="12.5" fill="#171719">
+            <text x="68" y="32">cwnd</text>
+            <text x="392" y="176">t / RTT</text>
+            <text x="100" y="236" text-anchor="middle">2W/3</text>
+          </g>
+        </svg>
+      </figure>
+      <p>If the loss rate is $p$, then in each period $1/p$ packets are carried and one is lost, so</p>
+      <p>$$\frac{2}{3}W^{2} = \frac{1}{p} - 1 \qquad\Longrightarrow\qquad W \approx \sqrt{\frac{3}{2p}}$$</p>
 
   </div>
   <hr />
@@ -5725,27 +5765,30 @@
     
   <div class="page" id="net-page-10">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 10</div>
-  <p>6. AIMD algorithm and vector diagram analysis.</p>
-  <p>Two-user scenario: single bottleneck bandwidth C; system state: x1 bps, x2 bps.
-Efficiency line: x1 + x2 = C.
-Fairness line: x1 = x2
-AIMD: converges to efficiency, fairness, and optimality. => TCP Reno.</p>
-  <p>13th lecture P2P systems and their applications.</p>
-  <p>1. P2P technology characteristics and typical applications.
-Characteristics: decentralized resource utilization and peer-to-peer management.
-Applications: file sharing, information management, P2P computing...</p>
-  <p>2. Unstructured P2P system query principle (Gnutella network)
-Flood query; overlay network (application-level virtual network).</p>
-  <p>3. Unstructured P2P query efficiency and overlay network topology relationship
-N x N -> O(log N).</p>
-  <p>4. Structured P2P system query principle (DHT and Chord algorithm).
-DHT: Distributed Hash Table -> O(log N).</p>
-  <p>1. Information distribution method
-Circular naming space 0~N-1; Hash1 (node); Hash2 (resource) stored in the nearest successor node.
-2. Node interconnection method
-Each node stores the routing pointer to the next node in the sequence.
-3. Information search method.
-Sequentially traverse the nodes on the ring, find the resource pointer node, and use its returned global IP to find the resource.</p>
+      <p><strong>6. The AIMD algorithm, seen as a vector picture.</strong></p>
+      <p>Two users, one bottleneck of bandwidth $C$; the state of the system is $x_1$ bps and $x_2$ bps.</p>
+      <table>
+        <tr><td>the efficiency line</td><td>$x_1 + x_2 = C$</td></tr>
+        <tr><td>the fairness line</td><td>$x_1 = x_2$</td></tr>
+      </table>
+      <p>AIMD draws in towards the point that is best in both efficiency and fairness &mdash; and that is TCP Reno.</p>
+
+      <h3>Lecture 13. Peer-to-peer systems and what they are used for</h3>
+      <p><strong>1. What marks P2P, and where it is used.</strong></p>
+      <table>
+        <tr><td>what marks it</td><td>resources are used and shared out with no centre at all</td></tr>
+        <tr><td>what it is used for</td><td>sharing files, managing information, P2P computing, &hellip;</td></tr>
+      </table>
+
+      <p><strong>2. How an unstructured P2P system searches</strong> &mdash; the Gnutella network: the query is flooded over an overlay network, a virtual network built in the application layer.</p>
+
+      <p><strong>3. How the efficiency of an unstructured P2P query stands to the overlay's topology:</strong> $N \times N \rightarrow O(\log_2 N)$.</p>
+
+      <p><strong>4. How a structured P2P system searches</strong> &mdash; the DHT and the Chord algorithm.</p>
+      <p>DHT, the distributed hash table, brings the search down to $O(\log_2 N)$.</p>
+      <p>&#9312; <strong>How the information is spread about.</strong> The name space is a ring, $0$ to $N-1$; $\text{hash}_1$ is taken of the node and $\text{hash}_2$ of the resource, and the index of the resource is kept at the nearest node behind it on the ring.</p>
+      <p>&#9313; <strong>How the nodes join up.</strong> Every node keeps a routing pointer to the next node in order round the ring.</p>
+      <p>&#9314; <strong>How the information is looked for.</strong> The nodes on the ring are walked in order until the node holding the resource's index is found; the destination IP it gives then leads to the resource itself.</p>
   </div>
   <hr />
 
