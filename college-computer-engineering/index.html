@@ -7105,78 +7105,93 @@
     
   <div class="page" id="net2-page-11">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 11</div>
-  <p>(1) Establish when communication demand arises</p>
-  <p>(2) Source broadcast connection request to discover routing path</p>
-  <p>(3) Node maintains sequence number and broadcast id</p>
-  <h3>Five. Mobile Management in Cellular Networks</h3>
-  <p>1. Concept: Fixed network structure, cell-based; centralized location management and switching management</p>
-  <p>2. Features:
-   - FD (Frequency Division) / TD (Time Division) / CDMA (Code Division) + SD (Space Division)
-   - High installation costs
-   - Suitable for large-scale communication, high capacity, and high quality</p>
-  <p>3. Improving capacity:
-   - Increase cell capacity: voice activation, source compression, high-efficiency modulation,sectorization
-   - Use multiple access technology: FDMA->TDMA->CDMA
-   - Reduce cell area: microcells, picocells</p>
-  <p>4. Issue: Location management</p>
-  <p>5. Solution: Coverage methods, local affiliation methods; authentication, location update, call forwarding</p>
-  <p>6. Issue: Switching management
-   - (1) Intra-cell switching
-   - (2) Inter-cell switching
-   - (3) Inter-system switching</p>
-  <p>7. Solution:
-   - (1) Hard switching; soft switching (e.g., CDMA, improving QoS); reverse switching; forward switching
-   - (2) Macrocell covers multiple microcells
-   - (3) Integrating heterogeneous fixed and mobile networks</p>
+      <ol>
+        <li>it is set up only when there is something to carry;</li>
+        <li>the source broadcasts a connection request to find the routing path;</li>
+        <li>each node keeps a sequence number and a broadcast id.</li>
+      </ol>
+
+      <h3>V. Managing mobility in a cellular network</h3>
+      <p><strong>1. What it is:</strong> the network has a fixed structure, laid out in cells; position and handover are managed from a centre.</p>
+      <p><strong>2. What marks it:</strong> frequency division (FD), time division (TD) or code division (CD) together with space division (SD); it is dear to lay out; and it suits large-scale communication, of great capacity and high quality.</p>
+      <p><strong>3. How its capacity may be raised.</strong></p>
+      <table>
+        <tr><td>raise the capacity of a cell</td><td>speech activation, source compression, efficient modulation, cutting the cell into sectors</td></tr>
+        <tr><td>use a better multiple-access method</td><td>FDMA &rarr; TDMA &rarr; CDMA</td></tr>
+        <tr><td>make the cells smaller</td><td>microcells, picocells</td></tr>
+      </table>
+      <p><strong>4. The trouble:</strong> managing position.</p>
+      <p><strong>5. The cure:</strong> the covering method and the home-registration method &mdash; authentication, bringing the position up to date, and passing the call on.</p>
+      <p><strong>6. The trouble:</strong> managing handover.</p>
+      <ol>
+        <li>handover within a cell;</li>
+        <li>handover between cells;</li>
+        <li>handover between communication systems.</li>
+      </ol>
+      <p><strong>7. The cures.</strong></p>
+      <ol>
+        <li>hard handover; soft handover &mdash; CDMA, for instance, which raises the quality of service; backward handover; forward handover;</li>
+        <li>a macrocell covering a number of microcells;</li>
+        <li>bringing unlike fixed and mobile networks together into one.</li>
+      </ol>
   </div>
   <hr />
 
     
   <div class="page" id="net2-page-12">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 12</div>
-  <h3>Network Traffic Control Techniques</h3>
-  <h3># 1. Network Congestion and Traffic Control</h3>
-  <p>1. <strong>Challenges in Broadband Networks: Network Resource Management and Service Quality Control</strong></p>
-  <p>2. <strong>QoS (Quality of Service)</strong></p>
-  <p>(1) <strong>Concepts:</strong></p>
-  <p>- <strong>General Parameters:</strong> Bandwidth, delay, jitter, packet loss
-   - <strong>Specific Transmission/Application Parameters:</strong> Jitter, important data packet loss rate
-   - <strong>User Perspective (Network Edge):</strong> Connectivity, flexibility, security
-   - <strong>Network Perspective (Network Core):</strong> Resource utilization, redundancy for reliability</p>
-  <p>(2) <strong>Classification:</strong></p>
-  <p>- <strong>Strict:</strong> Hard
-   - <strong>Soft:</strong> Soft
-   - <strong>Perceptual:</strong> Perceptual
-   - <strong>Best-Effort Service Model:</strong> Best-Effort service
-   - <strong>Integrated Service (Int-Serv):</strong> Integrated service
-   - <strong>Differentiated Service (Diff-Serv):</strong> Differentiated service</p>
-  <p>(3) <strong>Necessity:</strong></p>
-  <p>- <strong>Traffic Growth Faster Than Bandwidth Growth:</strong> Bandwidth expansion cannot solve congestion
-     - Memory is cheaper -> longer delays and packet loss
-     - Connecting devices are cheaper -> bandwidth-limited wireless environments are more congested
-     - High-speed routers are cheaper -> low-speed links are more congested
-   - <strong>Limited Bandwidth at Network Edge and Wireless Environment</strong>
-   - <strong>End-to-end bandwidth is not infinite, always has bottlenecks</strong>
-   - <strong>Interzone switching and mobile host roaming require strict QoS</strong>
-   - <strong>QoS differentiation and tariffs require QoS guarantees</strong></p>
-  <p>(4) <strong>Costs:</strong></p>
-  <p>- <strong>Traffic Control and Management</strong>
-   - <strong>End-to-end QoS guarantees</strong>
-   - <strong>Wireless environment bandwidth guarantees</strong></p>
-  <h3># 2. Congestion</h3>
-  <p>(1) <strong>Concept:</strong> For established connections and new connection requests, the network cannot guarantee the agreed QoS.
-- <strong>No Congestion:</strong> Management
-- <strong>Congestion:</strong> Avoidance
-- <strong>Severe Congestion:</strong> Recovery</p>
-  <p>(2) <strong>Characteristics:</strong> Congestion is not a buffer overflow, not long delays</p>
-  <h3># 3. Single-Business Network Traffic Control and Resource Allocation</h3>
-  <p>1. <strong>Circuit Switching Network Traffic Control and Resource Allocation</strong></p>
-  <p>- <strong>Characteristics:</strong> Optimized bandwidth for QoS (example: 64 kbps)
-   - <strong>QoS:</strong> For voice optimization, needs to establish connections, may block, no queue delay
-   - <strong>Traffic Control:</strong> Blocks new connections when resources are insufficient; dynamic replaceable routing; trunk lines for interzone switching and wideband connections reserved resources</p>
-  <p>2. <strong>Packet Switching Network Traffic Control and Resource Allocation</strong></p>
-  <p>(1) <strong>LAN/MAN (Local Area Network/ Metropolitan Area Network)</strong></p>
-  <p>- <strong>Characteristics:</strong> Shared medium free access</p>
+      <h2>Controlling the traffic of a network</h2>
+
+      <h3>I. Congestion and flow control</h3>
+      <p><strong>1. What chiefly challenges a broadband network:</strong> managing the network's resources, and controlling the quality of service.</p>
+
+      <p><strong>2. Quality of service.</strong></p>
+      <p><strong>(1) What it is.</strong></p>
+      <ol>
+        <li><em>the parameters that serve everywhere:</em> bandwidth, delay, jitter, loss rate;</li>
+        <li><em>the parameters of a particular carriage or application:</em> time-out, and the loss rate of the data packets that matter;</li>
+        <li><em>from the user's side, at the edge of the network:</em> being joined up, suppleness, security;</li>
+        <li><em>from the network's side, in its core:</em> how well the resources are used, and dependability got by redundancy.</li>
+      </ol>
+      <p><strong>(2) The kinds.</strong></p>
+      <table>
+        <tr><td>1)</td><td>strict: hard; supple: soft; as it seems: perceptual</td></tr>
+        <tr><td>2)</td><td>the best-effort service model; the integrated service model (Int-Serv); the differentiated service model (Diff-Serv)</td></tr>
+      </table>
+      <p><strong>(3) Why it is wanted.</strong></p>
+      <ol>
+        <li>the traffic grows faster than the bandwidth, so adding bandwidth will not settle congestion:
+          <ul>
+            <li>memory gets cheaper &rarr; long delays bring losses;</li>
+            <li>the joining equipment gets cheaper &rarr; the wireless surroundings, where bandwidth is bounded, grow the more congested;</li>
+            <li>fast routers get cheaper &rarr; the slow links grow the more congested;</li>
+          </ul>
+        </li>
+        <li>the bandwidth at the edge of the network, and in wireless surroundings, is bounded;</li>
+        <li>the bandwidth from end to end can never be endless: there is always a bottleneck node;</li>
+        <li>handover between cells, and a mobile host roaming, both ask for a strict quality of service;</li>
+        <li>telling one quality of service from another, and charging for it, asks that the quality of service be promised.</li>
+      </ol>
+      <p><strong>(4) What it costs:</strong> 1) controlling and managing the traffic; 2) promising the quality of service from end to end; 3) promising bandwidth in wireless surroundings.</p>
+
+      <p><strong>3. Congestion.</strong></p>
+      <p><strong>(1) What it is:</strong> the network cannot keep, for the connections already set up and for the new requests, the quality of service that was agreed on.</p>
+      <table>
+        <tr><td>no congestion</td><td>&rarr;</td><td>manage it</td></tr>
+        <tr><td>middling congestion</td><td>&rarr;</td><td>avoid it</td></tr>
+        <tr><td>heavy congestion</td><td>&rarr;</td><td>recover from it</td></tr>
+      </table>
+      <p><strong>(2) What marks it:</strong> congestion is not a buffer overflowing, nor is it too long a delay.</p>
+
+      <h3>II. Flow control and the handing out of resources in a single-service network</h3>
+      <p><strong>1. In a circuit-switched network.</strong></p>
+      <table>
+        <tr><td>what marks it</td><td>the bandwidth is chosen to promise the quality of service &mdash; 64 kbps, say</td></tr>
+        <tr><td>quality of service</td><td>chosen for speech; a connection must be set up; it may block; there is no queueing delay</td></tr>
+        <tr><td>flow control</td><td>a new connection is barred when there are not resources enough; routes that can be changed as the work goes; and the trunks keep resources back for handover between cells and for broadband connections</td></tr>
+      </table>
+      <p><strong>2. In a packet-switched network.</strong></p>
+      <p><strong>(1) LAN and MAN</strong> &mdash; local-area and metropolitan-area. <em>What marks them:</em> free access to a shared medium.</p>
   </div>
   <hr />
 
