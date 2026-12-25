@@ -6541,50 +6541,70 @@
     
   <div class="page" id="net-page-27">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 27</div>
-  <p>3) Congestion Control
-RTT: round trip time Cwnd: Crowd Window
-MSS: Max Segment Size AIMD: Additive Increase/Multiplicative Decrease
-TCP Reno: fast retransmit + fast recovery + timeout</p>
-  <p>4) TCP Segment Structure, Control Bits
-16b Source 16b Destination
-32b Sequence Number (in bytes) ACK, SYN, FIN, RST, PSH, URG
-32b Acknowledgment Number (in bytes) data sequence number not used in connection establishment
-4b Header Length 6b NULL 6b {URG, ACK, PSH, RST, SYN, FIN}
-16b Checksum 16b Urgent Pointer (used with URG)</p>
-  <p>Optional fields: MSS (eg 1460); WScale (Real Window Size = Win x 2^wScale)</p>
-  <p>UDP: User Datagram Protocol (RDP, DNS, SNMP, TCP, RTCP...)</p>
-  <p>Chapter 7: Application Layer Technology
-1. Application Layer Overview
-16b Source 16b Destination
-16b Length 16b Checksum
-No connection, no handshake, no congestion control, no flow control</p>
-  <p>2. Client/Server Model</p>
+      <p><strong>3) Congestion control.</strong></p>
+      <table>
+        <tr><td>RTT</td><td>round trip time</td></tr>
+        <tr><td>cwnd</td><td>congestion window</td></tr>
+        <tr><td>MSS</td><td>maximum segment size</td></tr>
+        <tr><td>AIMD</td><td>additive increase / multiplicative decrease</td></tr>
+      </table>
+      <p><strong>TCP Reno:</strong> fast retransmit, fast recovery, and back to zero on a time-out.</p>
+
+      <p><strong>4) The shape of a TCP segment, and the control bits.</strong></p>
+      <table>
+        <tr><td>16 b source</td><td>16 b destination</td></tr>
+        <tr><td colspan="2">32 b sequence number &mdash; counted in bytes</td></tr>
+        <tr><td colspan="2">32 b acknowledgement number &mdash; counted in bytes</td></tr>
+        <tr><td>4 b header length</td><td>6 b null</td></tr>
+        <tr><td colspan="2">6 b of flags: <code>URG</code>, <code>ACK</code>, <code>PSH</code>, <code>RST</code>, <code>SYN</code>, <code>FIN</code></td></tr>
+        <tr><td>16 b window size</td><td>16 b checksum</td></tr>
+        <tr><td colspan="2">16 b urgent pointer &mdash; used together with <code>URG</code></td></tr>
+        <tr><td colspan="2">the options field: MSS (1460, say); WScale, the real window size being $\text{Win} \times 2^{\text{WScale}}$; &hellip;</td></tr>
+      </table>
+      <p style="font-size:0.9rem;">The six flags, in the page's own words: urgent, acknowledge, push, reset the connection, set the connection up, let the connection go.</p>
+
+      <p>&#9313; <strong>UDP, the user datagram protocol</strong> &mdash; used by RIP, DNS, SNMP, RTP, RTCP and the rest.</p>
+      <table>
+        <tr><td>16 b source</td><td>16 b destination</td></tr>
+        <tr><td>16 b total length</td><td>16 b checksum</td></tr>
+      </table>
+      <p>No connection, no handshake, no congestion control; packets may be lost and may come out of order.</p>
+
+      <h2>Chapter 7. The techniques of the application layer</h2>
+      <p><strong>1. The application layer in outline.</strong></p>
+      <table>
+        <tr><td>talk between processes</td><td>IPC on one and the same host; the application-layer protocols between different hosts</td></tr>
+        <tr><td>the user agent</td><td>the interface between the user and the network application</td></tr>
+        <tr><td>API</td><td>application programming interface: it lays down the interface between the application program and the transport layer</td></tr>
+      </table>
+      <p><strong>2. The client/server model.</strong></p>
   </div>
   <hr />
 
     
   <div class="page" id="net-page-28">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 28</div>
-  <p>3. DNS service (53 port)
-- Client UDP local DNS server (commonly known as resolver) →
-  - Query → DNS response ↑ (cached, time-out deleted)
-  - Can't → DNS upper-level DNS server →
-- Resource record components: Domain name, TTL, Type, Class, IP (Value).</p>
-  <p>4. Email (25 port)
-- Client TCP SMTP server, send email →
-  - Address in this server → store email → POP3/IMAP: download/undownload
-  - Address in other SMTP servers → send email to queue →
-- Compose, send, report, display, process.</p>
-  <p>5. WWW service (80 port)
-- URL: Uniform Resource Locator: Protocol (HTTP, FTP, Telnet); IP/DN; filename.</p>
+      <p><strong>3. The domain name service</strong> &mdash; port 53.</p>
+      <p>The client sends a UDP request to the local name server, calling the resolver.</p>
+      <ul>
+        <li>if it resolves, a UDP answer comes back, and the answer is kept in cache and thrown away when it times out;</li>
+        <li>if it cannot, a UDP request goes to the name server above it, and so on up.</li>
+      </ul>
+      <p>The resource record has five fields: domain name, TTL, type, class, and the IP (the value).</p>
+
+      <p><strong>4. Electronic mail</strong> &mdash; port 25.</p>
+      <p>The client opens a TCP connection to the SMTP server and sends the letter.</p>
+      <table>
+        <tr><td>the address is on this very server</td><td>&rarr;</td><td>it goes into the mailbox, and POP3 or IMAP fetches it &mdash; downloading, or not downloading</td></tr>
+        <tr><td>the address is on another SMTP server</td><td>&rarr;</td><td>it goes into the message queue to be sent on</td></tr>
+      </table>
+      <p>The five stages: composing, carrying, reporting, showing, and dealing with it.</p>
+
+      <p><strong>5. The World Wide Web</strong> &mdash; port 80.</p>
+      <p>The URL &mdash; the uniform resource locator &mdash; holds the protocol (HTTP, FTP, Telnet), the IP address or domain name, and the file name.</p>
   </div>
   <hr />
 
-    <!-- INSERT NETWORKS PAGES HERE -->
-  </div>
-
-  <!-- CHAPTER 5: COMPUTER NETWORKS 2 -->
-  <div id="chapter-networks2" class="chapter-container" style="display: none;">
     <div class="chapter-header" style="margin-bottom: 2rem;">
       <h1>5. Computer Networks II</h1>
       <p style="color: var(--text-light); font-style: italic;">English translation of Computer Networks II notes</p>
