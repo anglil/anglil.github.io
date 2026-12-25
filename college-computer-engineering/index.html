@@ -7198,95 +7198,109 @@
     
   <div class="page" id="net2-page-13">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 13</div>
-  <p>QoS: For data optimization, best effort work, may have delay jitter, may drop packets</p>
-  <p>Traffic control: competition/avoidance (e.g., Ethernet's CSMA/CD); competition/reservation (e.g., ATM's packet reservation multiple access); polling (e.g., FDDI token ring)</p>
-  <p>(2) PS-based WAN (Wide Area Network)</p>
-  <p>Features: store-forward, timeout retransmission</p>
-  <p>QoS: For data optimization, throughput, may have delay jitter, may drop packets</p>
-  <p>Traffic control: window-based flow control; traffic scheduling; buffer management</p>
-  <p>(3) Frame Relay (FR)</p>
-  <p>Features: end-to-end retransmission and error detection (intermediate nodes do not perform error detection), clear congestion notification</p>
-  <p>QoS: For high-speed data optimization, high throughput, guaranteed rate, low queue delay</p>
-  <p>Traffic control: forward congestion notification and backward congestion notification, selective packet discard (DE)</p>
-  <p>III. Multi-service network traffic control and resource allocation</p>
-  <p>1. ATM network traffic control and resource allocation</p>
-  <p>Features: state-based; high transmission speed; unpredictable traffic patterns and scales; multiple QoS requirements (sensitive to delay and packet loss); needs to adapt to different network scales (LAN and WAN)</p>
-  <p>QoS:</p>
-  <p>(1) CBR: Constant bit rate. Real-time service.</p>
-  <p>Traffic demand: PCR (peak rate)</p>
-  <p>Service demand: CLR (packet loss rate), CTD/CDV (delay)</p>
-  <p>(2) rt-VBR: Real-time variable bit rate. Real-time service. Generally used for image services</p>
-  <p>Traffic demand: PCR (peak rate), SCR (average rate)</p>
-  <p>Service demand: CLR (packet loss rate), CTD/CDV (delay)</p>
-  <p>(3) nrt-VBR: Non-real-time variable bit rate. Non-real-time service.</p>
-  <p>Traffic demand: PCR (peak rate), SCR (average rate)</p>
-  <p>Service demand: CLR (packet loss rate)</p>
-  <p>(4) ABR: Available bit rate. Non-real-time service. Generally used for data services</p>
-  <p>Traffic demand: PCR (peak rate), MCR (minimum rate), feedback</p>
-  <p>Service demand: CLR (packet loss rate)</p>
-  <p>(5) UBR: Unspecified bit rate. Non-real-time service. Must know peak rate</p>
-  <p>Traffic demand: PCR (peak rate)</p>
-  <p>Service demand: None</p>
-  <p>Traffic control:</p>
-  <p>(1) Access control (CAC - connection admission control)</p>
-  <p>1) At connection time, declare traffic demand and service requirements: CBR/VBR/ABR/UBR</p>
-  <p>2) Based on network performance, decide whether to accept this transmission's QoS request. If accepted, allocate a path and bandwidth for this transmission</p>
-  <p>Method: Token bucket</p>
-  <p>Double leaky bucket (one measures peak rate, one measures average rate)</p>
-  <p>Problem: Reported values and measured values may not be consistent</p>
-  <p>(2) Network monitoring (UPC - usage parameter control)</p>
-  <p>1) Traffic policing: Check if reported values and measured values are consistent</p>
-  <p>Method: Strict without token bucket algorithm</p>
-  <p>2) Traffic shaping: Terminal data is shaped, ensuring that traffic demand and service requirements are met and reported values are satisfied</p>
-  <p>Method: Token bucket (token bucket), buffering (buffering), spacing (spacing)</p>
+      <table>
+        <tr><td>quality of service</td><td>chosen for data, working as best it may; the delay may jitter, and packets may be lost</td></tr>
+        <tr><td>flow control</td><td>contention and back-off &mdash; CSMA/CD on Ethernet; contention and reservation &mdash; the packet-reservation multiple access of wireless ATM; polling &mdash; the token ring of FDDI</td></tr>
+      </table>
+      <p><strong>(2) A packet-switched wide-area network.</strong></p>
+      <table>
+        <tr><td>what marks it</td><td>store and forward; send again on a time-out</td></tr>
+        <tr><td>quality of service</td><td>chosen for data, and for throughput; the delay may jitter, and packets may be lost</td></tr>
+        <tr><td>flow control</td><td>flow control by a window; scheduling the traffic; managing the buffers</td></tr>
+      </table>
+      <p><strong>(3) Frame relay (FR).</strong></p>
+      <table>
+        <tr><td>what marks it</td><td>sending again, and finding and putting right errors, at the end points only &mdash; the stages in between do neither; and congestion is told plainly</td></tr>
+        <tr><td>quality of service</td><td>chosen for fast data: high throughput, a promised rate, little queueing delay</td></tr>
+        <tr><td>flow control</td><td>forward and backward congestion notification, and choosing what to throw away (DE)</td></tr>
+      </table>
+
+      <h3>III. Flow control and the handing out of resources in a many-service network</h3>
+      <p><strong>1. The ATM network.</strong></p>
+      <p><em>What marks it:</em> it rests on state; the carriage is fast; the pattern and the size of the traffic cannot be foretold; several qualities of service are asked for, some tender of delay and some of loss; and it must suit networks of every size, LAN and WAN alike.</p>
+      <p><em>The qualities of service.</em></p>
+      <table>
+        <tr><th></th><th>what the traffic asks</th><th>what the service asks</th></tr>
+        <tr><td>(1) CBR &mdash; a fixed rate; real-time work</td><td>PCR, the peak rate</td><td>CLR, the loss rate; CTD/CDV, the delay</td></tr>
+        <tr><td>(2) rt-VBR &mdash; a rate that varies, in real time; usually for picture traffic</td><td>PCR, the peak rate; SCR, the mean rate</td><td>CLR, the loss rate; CTD/CDV, the delay</td></tr>
+        <tr><td>(3) nrt-VBR &mdash; a rate that varies, not in real time</td><td>PCR, the peak rate; SCR, the mean rate</td><td>CLR, the loss rate</td></tr>
+        <tr><td>(4) ABR &mdash; whatever rate is to be had; not real-time; usually for data traffic</td><td>PCR, the peak rate; MCR, the least rate; feedback</td><td>CLR, the loss rate the network names</td></tr>
+        <tr><td>(5) UBR &mdash; no rate is asked for; not real-time; the peak rate must be known</td><td>PCR, the peak rate</td><td>none</td></tr>
+      </table>
+      <p><em>Flow control.</em></p>
+      <p><strong>(1) Connection admission control (CAC).</strong></p>
+      <ol>
+        <li>on coming in, what the traffic and the service ask for is declared: CBR / VBR / ABR / UBR;</li>
+        <li>by the network's own performance it is settled whether that request for a quality of service is taken; and if it is, a path and a bandwidth are handed out for the carriage.</li>
+      </ol>
+      <p><em>How:</em> the generic cell rate algorithm &mdash; the leaky bucket, and the double leaky bucket, one measuring the peak rate and the other the mean rate.</p>
+      <p><em>The trouble:</em> what was declared and what is measured may not agree.</p>
+      <p><strong>(2) Usage parameter control (UPC).</strong></p>
+      <ol>
+        <li><em>watching &mdash; traffic policing:</em> seeing whether what was declared and what is measured agree. <em>How:</em> nothing is as strict as the generic cell rate algorithm.</li>
+        <li><em>controlling &mdash; traffic shaping:</em> the terminal shapes the data so that what the traffic and the service ask for comes up to what was declared. <em>How:</em> the token bucket, buffering, and spacing.</li>
+      </ol>
   </div>
   <hr />
 
     
   <div class="page" id="net2-page-14">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 14</div>
-  <p>(3) Network Resource Management (network resource management)</p>
-  <p>1) Scheduling (scheduling)</p>
-  <p>- Packet Scheduling: DFBA (difference fair buffer allocation)
-- Data Packet Scheduling: Round Robin</p>
-  <p>2) Queuing (queueing)</p>
-  <p>3) Virtual Circuit Reservation (virtual path resource reservation)</p>
-  <p>(4) Selective Packet Discard (selective cell/frame/packet discard)</p>
-  <p>1) Packet Selective Discard (SCD): CLP (cell loss priority) low packets are discarded first.</p>
-  <p>2) Frame/Data Packet Selective Discard (SFD/SPD)</p>
-  <p>- PPD (partial packet discard): Discard part of the packet when the buffer overflows.
-- EPD (early packet discard): Discard the entire packet when the buffer exceeds the threshold.</p>
-  <p>(5) Feedback Control (feedback control): Suitable for ABR (available bit rate)</p>
-  <p>1) Source: Based on network control information to determine the sending rate.
-- RM (Resource Management Information): Periodic probe packets, each switch can write its own congestion status into the packet and return it to the source, informing the source of the network's congestion status.</p>
-  <p>2) Switch: Writes feedback information into RM to control the source rate.
-- VS-VD (Virtual Source-Virtual Destination): Divides the network into multiple entrances and exits based on switches as nodes, performing multi-level flow control to reduce the RM cycle time.</p>
-  <p>3) Destination: Congestion information is reported to the source.</p>
-  <p>2. Wired Internet Best-Effort service model (Best-Effort: Default) traffic control and resource allocation</p>
-  <p>Characteristics: Does not guarantee delay or reliability; IP: stateless; TCP: stateful</p>
-  <p>QoS: Best-Effort</p>
-  <p>Traffic Control:</p>
-  <p>1) Relying on timeout or repeated confirmation of the same packet to determine congestion.
-2) Relying on window rate limiting, estimating timeout and round-trip time.
-3) Relying on AIMD (Additive Increase Multiplicative Decrease) to control window changes: slow start + congestion avoidance -> fast retransmit + fast recovery.</p>
-  <p>3. Wired Internet Integrated Service Model (Int-Serv) traffic control and resource allocation</p>
-  <p>Characteristics: State-based; requires resource reservation; guarantees multiple QoS; high complexity; poor scalability</p>
-  <p>QoS: Int-Serv</p>
-  <p>Traffic Control: Resource Reservation Protocol RSVP</p>
-  <p>4. Wired Internet Differentiated Service Model (Diff-Serv) traffic control and resource allocation</p>
-  <p>Characteristics: Stateless; no resource reservation; weak QoS guarantee; simple implementation; good scalability</p>
-  <p>QoS: Diff-Serv</p>
-  <p>Traffic Control: IPv4 type of service domain/IPv6 differentiated service domain's 6-bit differentiated service model code point DSCP</p>
-  <p>5. Wireless Internet traffic control and resource allocation</p>
-  <p>Characteristics:</p>
-  <p>1) Fading:
-- Low bandwidth, high error rate: congestion loss, error loss.
-- Power attenuation: hidden terminal, exposed terminal.</p>
-  <p>2) Variable parameters:
-- Within the cell: time variation, position variation.
-- Between cells: inter-zone switching, re-routing, signaling resource consumption.</p>
-  <p>QoS challenges:</p>
-  <p>(1) Traffic Control</p>
+      <p><strong>(3) Network resource management.</strong></p>
+      <ol>
+        <li><em>scheduling:</em> cells are scheduled by DFBA (difference fair buffer allocation); packets by round robin;</li>
+        <li><em>queueing;</em></li>
+        <li><em>virtual path resource reservation.</em></li>
+      </ol>
+      <p><strong>(4) Selective cell / frame / packet discard.</strong></p>
+      <ol>
+        <li><em>selective cell discard (SCD):</em> the cells of low CLP &mdash; cell loss priority &mdash; are thrown away first;</li>
+        <li><em>selective frame or packet discard (SFD/SPD):</em>
+          <table>
+            <tr><td>PPD, partial packet discard</td><td>when the buffer overflows, some of the cells of a packet are thrown away</td></tr>
+            <tr><td>EPD, early packet discard</td><td>once the buffer passes a set mark, the whole packet is thrown away</td></tr>
+          </table>
+        </li>
+      </ol>
+      <p><strong>(5) Feedback control</strong> &mdash; it suits ABR, the available bit rate.</p>
+      <ol>
+        <li><em>at the source:</em> the sending rate is settled from the control information in the network. The RM &mdash; resource management &mdash; cell is a probe sent out on a regular beat; every switch may write its own state of congestion into it, and when it comes back the source knows how the network stands.</li>
+        <li><em>at the switch:</em> feedback is written into the RM cell to control the rate at the source. VS&ndash;VD, virtual source and virtual destination, takes the switches as nodes and cuts the network into many entrances and exits, controlling the flow in several stages and shortening the round of the RM cell.</li>
+        <li><em>at the destination:</em> it tells the source how the congestion stands.</li>
+      </ol>
+
+      <p><strong>2. The best-effort model on the wired Internet</strong> &mdash; the default.</p>
+      <table>
+        <tr><td>what marks it</td><td>neither delay nor dependability is promised; IP keeps no state, TCP does</td></tr>
+        <tr><td>quality of service</td><td>best effort</td></tr>
+        <tr><td rowspan="3">flow control</td><td>(1) congestion is judged by a time-out, or by the same packet being acknowledged over and over;</td></tr>
+        <tr><td>(2) the rate is held in by a window, the time-out and the round-trip time being estimated;</td></tr>
+        <tr><td>(3) the window is worked by AIMD &mdash; additive increase, multiplicative decrease: slow start and congestion avoidance, and then fast retransmit and fast recovery.</td></tr>
+      </table>
+
+      <p><strong>3. The integrated service model (Int-Serv) on the wired Internet.</strong></p>
+      <table>
+        <tr><td>what marks it</td><td>it rests on state; resources must be set aside; several qualities of service are promised; it is complicated; and it scales badly</td></tr>
+        <tr><td>quality of service</td><td>Int-Serv</td></tr>
+        <tr><td>flow control</td><td>the resource reservation protocol, RSVP</td></tr>
+      </table>
+
+      <p><strong>4. The differentiated service model (Diff-Serv) on the wired Internet.</strong></p>
+      <table>
+        <tr><td>what marks it</td><td>it keeps no state; no resources need be set aside; the quality of service is only weakly promised; it is simple to build; and it scales well</td></tr>
+        <tr><td>quality of service</td><td>Diff-Serv</td></tr>
+        <tr><td>flow control</td><td>the 6-bit differentiated services code point, DSCP, in IPv4's type-of-service field or IPv6's differentiated-service field</td></tr>
+      </table>
+
+      <p><strong>5. The wireless Internet.</strong></p>
+      <p><em>What marks it.</em></p>
+      <table>
+        <tr><td rowspan="2">(1) fading</td><td>1) low bandwidth and many bit errors: loss from congestion, and loss from bit errors</td></tr>
+        <tr><td>2) the power falls away: the hidden terminal, the exposed terminal</td></tr>
+        <tr><td rowspan="2">(2) the parameters change</td><td>1) within a cell: things change in time, and change with place</td></tr>
+        <tr><td>2) between cells: handover from one cell to another, routing afresh, and the resources that the signalling eats up</td></tr>
+      </table>
+      <p><em>What challenges the quality of service:</em> (1) flow control.</p>
   </div>
   <hr />
 
