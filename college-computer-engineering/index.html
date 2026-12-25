@@ -4220,53 +4220,60 @@
     
   <div class="page" id="cpp-page-8">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 8</div>
-  <h3>Notes on Dynamic Arrays and Inheritance</h3>
-  <p><strong>Dynamic Arrays (Dynamic):</strong>
-- `new type_name [subscript / dimension1] [subscript / dimension2] ...`
-- `n` elements</p>
-  <p><strong>Pointer to Array (Pointer):</strong>
-- `type_name (*p) [subscript / dimension2] ...`
-- `n-1` elements
-- `p` points to the dynamic array of type `type_name`.</p>
-  <p><strong>Delete Array:</strong>
-- `delete []p;`</p>
-  <p><strong>Array of Pointers:</strong>
-- `Array`
-- <strong>Note:</strong> Arrays share the same memory area, so `delete` will delete the same memory area twice.
-- <strong>Note:</strong> Create a new memory area, delete different memory areas, you must write it yourself!</p>
-  <p><strong>Six. Inheritance and Derivation:</strong></p>
-  <p>1. <strong>Declaration:</strong>
-   - `class derived_class_name: inheritance_mode base_class_name1, inheritance_mode base_class_name2 ...`
-   - `{ ... };`</p>
-  <p>2. <strong>Rules:</strong>
-   - Inheritance of all members except constructors and destructors (including copy constructors).
-   - The derived class must include the new members and new member functions.</p>
+      <p><strong>Dynamic arrays of several dimensions.</strong></p>
+      <p style="text-align:center;"><code>new</code> <em>type-name</em> <code>[subscript 1][subscript 2]</code>&hellip; &nbsp;&mdash;&nbsp; the subscripts after the first being $n$ of them,</p>
+      <p style="text-align:center;">which gives a pointer of the form <em>type-name</em> <code>(*p)[subscript 2]</code>&hellip; &nbsp;&mdash;&nbsp; $n-1$ of them,</p>
+      <p>that is, a pointer to an array of several dimensions of that type. It is given back with</p>
+      <p style="text-align:center;"><code>delete [] p;</code></p>
+
+      <p><strong>[ Why a copy constructor is wanted. ]</strong></p>
+      <ul>
+        <li><em>a shallow copy</em> &mdash; the two objects point at one and the same block of memory, so that a <code>delete</code> gives the same memory back twice;</li>
+        <li><em>a deep copy</em> &mdash; a fresh block of memory is made, and the two gives-back release different blocks of memory: so write one!</li>
+      </ul>
+
+      <h3>VI. Inheritance and derivation</h3>
+      <p><strong>1. Declaring it.</strong></p>
+      <p style="text-align:center;"><code>class</code> <em>derived-class-name</em> <code>:</code> <em>how it is inherited</em> <em>base-class-1</em><code>,</code> <em>how it is inherited</em> <em>base-class-2</em>, &hellip; <code>{ &hellip; };</code></p>
+      <ul>
+        <li>inheritance from several classes;</li>
+        <li>inheritance from one.</li>
+      </ul>
+
+      <p><strong>2. The rules.</strong></p>
+      <ul>
+        <li>Every member is inherited except the constructors and the destructor &mdash; the copy constructor included among those left out.</li>
+        <li>Where a new member of the derived class bears the same name, the hiding rule holds: the inner one takes precedence.</li>
+        <li>New constructors and a new destructor have to be added.</li>
+      </ul>
   </div>
   <hr />
 
     
   <div class="page" id="cpp-page-9">
   <div style="font-size:0.85rem; color:var(--accent-bright); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom: 1px solid var(--border); padding-bottom:0.3rem;">Page 9</div>
-  <p><strong>Type Compatibility Rule:</strong></p>
-  <p>Any problem that can be solved by the base class can be solved by a public derived class.</p>
-  <p>- <strong>Base Class Objects:</strong> Can be assigned to base class objects.
-- <strong>Base Class References:</strong> Can be referenced by base class references. → Inheritance (derived class) is involved.
-- <strong>Base Class Pointers:</strong> Can be assigned to base class pointers.</p>
-  <h3>3. Derived Class Constructors and Destructors</h3>
-  <p>- <strong>Default Constructor:</strong> Only initializes the new data members of the derived class.
-- If you want to initialize the members inherited from the base class, you need to write a constructor.
-- Destructors are similar.</p>
-  <h3># 1. Constructor Sequence:
-- Call the base class constructor (left to right).
-- Call the derived class constructor (left to right). Only base class data members.
-- Derived class new members constructed.</h3>
-  <h3># 2. Derived Class Constructor:</h3>
-  <pre><code class="language-cpp">C::C(C &amp;c1): B(c1)
-</code></pre>
-  <h3># 3. Destructor:</h3>
-  <pre><code class="language-cpp">C::~C()
-</code></pre>
-  <p><strong>Note:</strong> The derived class destructor calls the base class destructor.</p>
+      <p><strong>The rule of type compatibility.</strong></p>
+      <p>Wherever the base class can settle the matter, a publicly derived class will serve as well.</p>
+      <ul>
+        <li>An object of the derived class may be assigned to an object of the base class.</li>
+        <li>An object of the derived class may be used to give a reference to the base class its starting value &mdash; which is what makes the "copy constructor of a derived class" work.</li>
+        <li>The address of an object of the derived class may be assigned to a pointer to the base class.</li>
+      </ul>
+
+      <p><strong>3. The constructor and destructor of a derived class.</strong></p>
+      <p>The default constructor of the derived class gives starting values only to the data members newly added by the derived class. If the members inherited from the base class are to be given starting values too, a constructor has to be written; and the same holds for the destructor.</p>
+      <p>&#9312; <strong>The order of construction.</strong></p>
+      <table>
+        <tr><td>the constructors of the base classes are called, from left to right<br>&darr;<br>the constructors of the embedded objects are called, from left to right &mdash; these being only the data members of the base classes<br>&darr;<br>the new members of the derived class are constructed</td></tr>
+      </table>
+  <pre><code>derived-class-name::derived-class-name(parameter list)
+     : base-class-1(parameter list 1), ..., base-class-n(parameter list n),
+       embedded-object-1(parameter list 1), ...,
+       embedded-object-m(parameter list m)
+  { statements giving the derived class's new members their starting values }</code></pre>
+      <p>&#9313; <strong>The copy constructor:</strong></p>
+      <p style="text-align:center;"><code>C::C(C &amp;c1) : B(c1)</code></p>
+      <p>where <code>B(c1)</code> is a reference to the base class given an object of the derived class &mdash; which is allowed by the rule of type compatibility.</p>
   </div>
   <hr />
 
