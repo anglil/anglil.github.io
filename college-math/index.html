@@ -2776,55 +2776,26 @@ $$ 6 \Rightarrow 2 \Rightarrow 3 \Rightarrow 1 \Rightarrow 7 \Rightarrow 2, \qqu
   <div class="page-card" id="p2-pg31">
     <div class="page-number">Page 31</div>
     <div class="page-content">
-      <h3>Chapter 9: Properties of Continuous Functions on Closed Intervals</h3>
-<ul>
-<li><strong>Boundedness - Extreme Value Theorem</strong></li>
-</ul>
-<p>If a function \( f(x) \) is continuous on the closed interval \([a, b]\), then \( f(x) \) has a maximum and minimum value. That is, there exist points \( \xi \) and \( \eta \) in \([a, b]\) such that for all \( x \in [a, b] \), \( f(\xi) \leq f(x) \leq f(\eta) \).</p>
-<p><strong>Proof:</strong></p>
-<p>For any \( \varepsilon > 0 \), since \( f(x) \in C[a, b] \), we have:</p>
-<p>\[</p>
-<p>\forall x_0 \in [a, b], \exists \delta_{x_0} > 0, \forall x \in (x_0 - \delta_{x_0}, x_0 + \delta_{x_0}) \cap [a, b].</p>
-<p>\]</p>
-<p>\[</p>
-<p>|f(x) - f(x_0)| &lt; 1, |f(x)| &lt; |f(x_0)| + 1.</p>
-<p>\]</p>
-<p>\[</p>
-<p>\bigcup_{x_0 \in [a, b]} (x_0 - \delta_{x_0}, x_0 + \delta_{x_0}) \text{ forms an open cover of } [a, b].</p>
-<p>\]</p>
-<p>\[</p>
-<p>\text{There exist finitely many } x_0_1, x_0_2, \ldots, x_0_n \text{ such that }</p>
-<p>\]</p>
-<p>\[</p>
-<p>[a, b] \subseteq \bigcup_{k=1}^n (x_0_k - \delta_{x_0_k}, x_0_k + \delta_{x_0_k}).</p>
-<p>\]</p>
-<p>\[</p>
-<p>\therefore |f(x)| \leq \max_{1 \leq k \leq n} \{ |f(x_0_k)| + 1 \} \text{ is bounded.}</p>
-<p>\]</p>
-<p>Next, we prove that \( f(x) \) has a minimum value.</p>
-<p>By the completeness principle, \( f(x) \) has a lower bound, let \( m = \inf_{x \in [a, b]} f(x) \).</p>
-<p>For any \( n \in \mathbb{N}^+ \), there exists \( x_n \in [a, b] \) such that \( f(x_n) &lt; m + \frac{1}{n} \).</p>
-<p>Since \( \{x_n\} \subseteq [a, b] \) is bounded, there exists a convergent subsequence \( \{x_{n_k}\} \) with limit \( \xi \in [a, b] \).</p>
-<p>Since \( f(x) \) is continuous on \([a, b]\),</p>
-<p>\[</p>
-<p>\lim_{k \to \infty} f(x_{n_k}) = f(\xi).</p>
-<p>\]</p>
-<p>\[</p>
-<p>\therefore f(\xi) &lt; m + \frac{1}{n}.</p>
-<p>\]</p>
-<p>\[</p>
-<p>\lim_{k \to \infty} f(x_{n_k}) \leq \lim_{k \to \infty} (m + \frac{1}{n_k}) = m.</p>
-<p>\]</p>
-<p>\[</p>
-<p>\therefore f(\xi) \leq m.</p>
-<p>\]</p>
-<p>Since \( m \) is the lower bound, \( m \leq f(\xi) \).</p>
-<p>\(\therefore f(\xi) = m\). Thus, \( f(x) \) has a minimum value.</p>
-<ul>
-<li><strong>Intermediate Value Theorem</strong></li>
-</ul>
-<p>If \( f(x) \) is continuous on the closed interval \([a, b]\) and \( f(a) \neq f(b) \), then for any \( \mu \in (f(a), f(b)) \) or \( (f(b), f(a)) \), there exists \( \xi \in (a, b) \) such that \( f(\xi) = \mu \).</p>
-<p>\(\exists \xi \in (a, b), f(\xi) = \mu\).</p>
+<h3>Chapter 9. Continuous functions on a closed interval</h3>
+<p><strong>Boundedness and the extreme value theorem.</strong> If $f \in C[a,b]$ then $f$ is bounded and attains a greatest and a least value: there are $\xi, \eta \in [a,b]$ with</p>
+$$ f(\xi) \le f(x) \le f(\eta) \qquad \forall x \in [a, b] $$
+<p><strong>Proof that $f$ is bounded</strong> (by the finite covering theorem). Continuity at each point, with $\varepsilon = 1$, gives</p>
+$$ \forall x_0 \in [a,b]\ \ \exists\, \delta_{x_0} > 0\ \ \forall x \in (x_0 - \delta_{x_0},\, x_0 + \delta_{x_0}) \cap [a,b]: \quad |f(x) - f(x_0)| &lt; 1,\ \text{ so } |f(x)| &lt; |f(x_0)| + 1 $$
+<p>The family $\big\{(x_0 - \delta_{x_0},\ x_0 + \delta_{x_0}) : x_0 \in [a,b]\big\}$ is an open covering of $[a,b]$, so finitely many of them already cover it:</p>
+$$ [a,b] \subseteq \bigcup_{k=1}^{n}\big(\xi_k - \delta_{\xi_k},\ \xi_k + \delta_{\xi_k}\big) $$
+<p>Every $x \in [a,b]$ lies in one of these $n$ intervals, so</p>
+$$ |f(x)| \le \max_{1 \le k \le n}\big\{|f(\xi_k)| + 1\big\} $$
+<p>a bound independent of $x$. $\blacksquare$</p>
+<p><strong>Proof that the least value is attained</strong> (by the supremum principle and Bolzano&ndash;Weierstrass). Since $f$ is bounded, $m = \inf_{x \in [a,b]} f(x)$ exists. For each $n \in \mathbb{N}^{+}$, $m + \frac1n$ is not a lower bound, so there is an $x_n \in [a,b]$ with</p>
+$$ m \le f(x_n) &lt; m + \frac{1}{n} $$
+<p>$\{x_n\}$ is bounded, so some subsequence $x_{n_k} \to \xi$, and $\xi \in [a,b]$ because the interval is closed. By continuity $f(x_{n_k}) \to f(\xi)$, while</p>
+$$ m \le f(x_{n_k}) &lt; m + \frac{1}{n_k} \longrightarrow m $$
+<p>so by the squeeze $f(\xi) = m$: the infimum is attained and is therefore a minimum. Applying this to $-f$ gives the maximum. $\blacksquare$</p>
+
+<p><strong>Intermediate value theorem.</strong> If $f \in C[a,b]$ and $f(a) \neq f(b)$, then for every $\mu$ strictly between $f(a)$ and $f(b)$ there is a $\xi \in (a, b)$ with $f(\xi) = \mu$.</p>
+<p>It follows from the special case $\mu = 0$:</p>
+<p><strong>Zero-point theorem.</strong> If $f \in C[a,b]$ and $f(a)\,f(b) &lt; 0$, then $f(\xi) = 0$ for some $\xi \in (a,b)$. The proof is on the next page.</p>
+    
     </div>
   </div>
 
@@ -2832,31 +2803,30 @@ $$ 6 \Rightarrow 2 \Rightarrow 3 \Rightarrow 1 \Rightarrow 7 \Rightarrow 2, \qqu
   <div class="page-card" id="p2-pg32">
     <div class="page-number">Page 32</div>
     <div class="page-content">
-      <p>Proof: Let \(a_1 = a\), \(b_1 = b\), then \(c_1 = \frac{a_1 + b_1}{2}\).</p>
-<p>If \(f(c_1) = 0\), take \(c_1\), and we are done.</p>
-<p>If \(f(c_1) &lt; 0\), then \(a_2 = c_1\), \(b_2 = b_1\).</p>
-<p>If \(f(c_1) > 0\), then \(a_2 = a_1\), \(b_2 = c_1\), and \(c_2 = \frac{a_2 + b_2}{2}\).</p>
-<p>Or at some step, we find \(f(c_2) = 0\), or we generate an interval \([a_n, b_n]\) satisfying \(f(a_n) &lt; 0\), \(f(b_n) > 0\), by the interval套定理.</p>
-<p>\(\exists \xi = \lim_{n \to \infty} a_n = \lim_{n \to \infty} b_n\), \(f(\xi) = 0\), so \(f(a_n) \leq 0\), \(f(b_n) \geq 0\).</p>
-<p>\(\therefore f(\xi) = 0\).</p>
-<p><strong>The intermediate value theorem, from the zero-point theorem.</strong></p>
-<p>\(\because f(x) \in C[a, b]\), \(\therefore g(x) = f(x) - \mu \in C[a, b]\).</p>
-<p>\(\therefore g(a) g(b) &lt; 0\).</p>
-<p>By the zero point existence theorem, there exists \(\xi \in (a, b)\), \(g(\xi) = 0\), so \(f(\xi) = \mu\).</p>
+<p><strong>Proof of the zero-point theorem</strong> (by bisection and the nested interval theorem). Suppose $f(a) &lt; 0 &lt; f(b)$; the other case is the same with signs reversed. Put $a_1 = a$, $b_1 = b$ and $c_1 = \dfrac{a_1 + b_1}{2}$.</p>
 <ul>
-<li>Uniform Continuity Theorem (Heine-Borel)</li>
+<li>If $f(c_1) = 0$, take $\xi = c_1$ and stop.</li>
+<li>If $f(c_1) &lt; 0$, put $a_2 = c_1$, $b_2 = b_1$.</li>
+<li>If $f(c_1) > 0$, put $a_2 = a_1$, $b_2 = c_1$.</li>
 </ul>
-<p>If \(f(x)\) is continuous on \([a, b]\), then \(f(x)\) is uniformly continuous on \([a, b]\).</p>
-<p>Proof: For \(\epsilon > 0\), \(\forall x_0 \in [a, b]\), \(\exists \delta_{x_0} > 0\), \(x \in (x_0 - \delta_{x_0}, x_0 + \delta_{x_0}) \cap [a, b]\) such that \(|f(x) - f(x_0)| &lt; \frac{\epsilon}{3}\).</p>
-<p>Then \([a, b] \subseteq \bigcup_{x_0 \in [a, b]} (x_0 - \frac{\delta_{x_0}}{3}, x_0 + \frac{\delta_{x_0}}{3})\).</p>
-<p>\(\therefore \exists x_1, x_2, \ldots, x_n\), \([a, b] \subseteq \bigcup_{k=1}^n (x_{0k} - \frac{\delta_{x_k}}{3}, x_{0k} + \frac{\delta_{x_k}}{3})\).</p>
-<p>Let \(\delta = \min_{1 \leq k \leq n} (\frac{\delta_{x_k}}{3})\), when \(|x - t| &lt; \delta\), \(\exists l, m \in \{1, 2, \ldots, n\}\).</p>
-<p>\(x \in (x_{0l} - \frac{\delta_{x_l}}{3}, x_{0l} + \frac{\delta_{x_l}}{3})\), \(t \in (x_{0m} - \frac{\delta_{x_m}}{3}, x_{0m} + \frac{\delta_{x_m}}{3})\).</p>
-<p>Assume \(\delta_{x_l} \leq \delta_{x_m}\), then \(x_l \in (x_{0m} - \delta_{x_m}, x_{0m} + \delta_{x_m})\).</p>
-<p>Thus $$|f(x) - f(t)| \leq |f(x) - f(x_{0l})| + |f(x_{0l}) - f(x_{0m})| + |f(x_{0m}) - f(t)|$$</p>
-<p>and each of the three terms is less than $\epsilon/3$, because $x$, $t$ and $x_{0l}$ all lie in $(x_{0m} - \delta_{x_m},\, x_{0m} + \delta_{x_m})$ when $\delta_{x_l} \leq \delta_{x_m}$.</p>
-<p>$$\therefore\ |f(x) - f(t)| &lt; \epsilon \quad \text{whenever } |x - t| &lt; \delta$$</p>
-<p>$\therefore f(x)$ is uniformly continuous on $[a, b]$. $\blacksquare$</p>
+<p>Repeat with $c_2 = \dfrac{a_2+b_2}{2}$. Either the process stops at a zero, or it produces nested intervals $[a_n, b_n]$ with</p>
+$$ f(a_n) &lt; 0 &lt; f(b_n), \qquad b_n - a_n = \frac{b-a}{2^{\,n-1}} \longrightarrow 0 $$
+<p>By the nested interval theorem there is a unique $\xi = \lim a_n = \lim b_n$. By continuity,</p>
+$$ f(\xi) = \lim_{n\to\infty} f(a_n) \le 0 \qquad\text{and}\qquad f(\xi) = \lim_{n\to\infty} f(b_n) \ge 0 $$
+<p>the inequalities being preserved only weakly in the limit. Hence $f(\xi) = 0$. $\blacksquare$</p>
+<p><strong>The intermediate value theorem follows.</strong> Since $f \in C[a,b]$, so is $g(x) = f(x) - \mu$. As $\mu$ lies strictly between $f(a)$ and $f(b)$, the numbers $g(a) = f(a) - \mu$ and $g(b) = f(b) - \mu$ have opposite signs, so $g(a)g(b) &lt; 0$. By the zero-point theorem there is a $\xi \in (a,b)$ with $g(\xi) = 0$, that is $f(\xi) = \mu$. $\blacksquare$</p>
+
+<p><strong>Uniform continuity (Cantor's theorem).</strong> If $f \in C[a,b]$ then $f$ is uniformly continuous on $[a,b]$: the $\delta$ can be chosen independently of the point.</p>
+<p><strong>Proof</strong> (finite covering again). Given $\varepsilon > 0$, continuity gives</p>
+$$ \forall x_0 \in [a,b]\ \ \exists\, \delta_{x_0} > 0: \quad x \in (x_0 - \delta_{x_0},\, x_0 + \delta_{x_0}) \cap [a,b] \ \Longrightarrow\ |f(x) - f(x_0)| &lt; \frac{\varepsilon}{3} $$
+<p>Cover $[a,b]$ by the <em>shrunken</em> intervals $\left(x_0 - \dfrac{\delta_{x_0}}{3},\ x_0 + \dfrac{\delta_{x_0}}{3}\right)$ and extract a finite subcovering indexed by $x_{01}, \ldots, x_{0n}$. Put</p>
+$$ \delta = \min_{1 \le k \le n}\frac{\delta_{x_{0k}}}{3} > 0 $$
+<p>Let $|x - t| &lt; \delta$. Then $x$ lies in some $\left(x_{0l} - \tfrac{\delta_{x_{0l}}}{3},\ x_{0l} + \tfrac{\delta_{x_{0l}}}{3}\right)$ and $t$ in some $\left(x_{0m} - \tfrac{\delta_{x_{0m}}}{3},\ x_{0m} + \tfrac{\delta_{x_{0m}}}{3}\right)$. Assume $\delta_{x_{0l}} \le \delta_{x_{0m}}$ (otherwise exchange the two). Then</p>
+$$ |x_{0l} - x_{0m}| \le |x_{0l} - x| + |x - t| + |t - x_{0m}| &lt; \frac{\delta_{x_{0l}}}{3} + \delta + \frac{\delta_{x_{0m}}}{3} \le \delta_{x_{0m}} $$
+<p>so $x_{0l}$, and with it $x$ and $t$, all lie within $\delta_{x_{0m}}$ of $x_{0m}$. Therefore</p>
+$$ |f(x) - f(t)| \le |f(x) - f(x_{0l})| + |f(x_{0l}) - f(x_{0m})| + |f(x_{0m}) - f(t)| &lt; \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \varepsilon $$
+<p>whenever $|x - t| &lt; \delta$, with $\delta$ depending on $\varepsilon$ alone. $\blacksquare$</p>
+    
     </div>
   </div>
 
@@ -2864,23 +2834,26 @@ $$ 6 \Rightarrow 2 \Rightarrow 3 \Rightarrow 1 \Rightarrow 7 \Rightarrow 2, \qqu
   <div class="page-card" id="p2-pg33">
     <div class="page-number">Page 33</div>
     <div class="page-content">
-      <h3>Riemann Integration</h3>
-<ul>
-<li>Given a finite partition T = {x_0, x_1, ..., x_n} ⊂ [a, b], satisfying a = x_0 &lt; x_1 &lt; x_2 &lt; ... &lt; x_n = b. Then partition T is a partition of the interval [a, b]. Each interval [x_{k-1}, x_k] (k = 1, ..., n) is a subinterval of [a, b]. Δx_k = x_k - x_{k-1} is the length of the subinterval. λ = max{Δx_k} is the diameter of the partition T.</li>
-</ul>
-<p>If f(x) is defined on [a, b], for any partition T = {x_0, x_1, ..., x_n}, and any point ξ_k ∈ [x_{k-1}, x_k] (k = 1, ..., n), if lim(ξ_k) Δx_k exists, then f(x) ∈ R[a, b].</p>
-<p>∀I ∈ R, ∀ε > 0, ∃δ > 0, ∀T[a, b] = {x_0, x_1, ..., x_n}, ∀ξ_k ∈ [x_{k-1}, x_k], if λ &lt; δ, then |Σ(ξ_k) Δx_k - I| &lt; ε. (Definition)</p>
-<p>∴ Not integrable as:</p>
-<p>∀I ∈ R, ∃ε > 0, ∀δ > 0, ∃T[a, b] = {x_0, x_1, ..., x_n}, ∃ξ_k ∈ [x_{k-1}, x_k], if λ &lt; δ, then |Σ(ξ_k) Δx_k - I| &lt; ε.</p>
-<ul>
-<li>Necessary condition for integrable function:</li>
-</ul>
-<p>If f(x) ∈ R[a, b], then f(x) is bounded on [a, b].</p>
-<p>Proof: Since f(x) ∈ R[a, b], for any partition T and any point ξ_k ∈ [x_{k-1}, x_k], if the diameter λ &lt; δ, then</p>
-<p>|Σ(ξ_k) Δx_k - ∫_a^b f(x) dx| &lt; 1.</p>
-<p>∴ When λ &lt; δ, all integral sums are bounded.</p>
-<p>Suppose f(x) is unbounded on [a, b]. Then for any partition T of [a, b] with any diameter less than δ, the partition f(x) must be unbounded in at least one subinterval. Suppose f(x) is unbounded in [x_0, x_1]. ∴ ∀M > 0, ∃ξ_k ∈ [x_{k-1}, x_k] (k = 2, 3, ..., n), such that |f(ξ_k)| > |Σ(ξ_k) Δx_k| + M.</p>
-<p>∴ The integral sum and the integral in λ &lt; δ are unbounded. ∴ The integral sum and the integral in λ &lt; δ are unbounded.</p>
+<h3>Riemann Integration</h3>
+<p><strong>Partitions.</strong> A finite set $T = \{x_0, x_1, \ldots, x_n\}$ with</p>
+$$ a = x_0 &lt; x_1 &lt; x_2 &lt; \cdots &lt; x_n = b $$
+<p>is a <strong>partition</strong> of $[a,b]$. Each $[x_{k-1}, x_k]$ is a subinterval, $\Delta x_k = x_k - x_{k-1}$ its length, and</p>
+$$ \lambda = \max_{1 \le k \le n}\Delta x_k $$
+<p>the <strong>mesh</strong> of $T$.</p>
+<p><strong>Definition of the integral.</strong> Let $f$ be defined on $[a,b]$. If there is a number $I$ such that</p>
+$$ \forall \varepsilon > 0\ \ \exists\, \delta > 0\ \ \forall T\ \ \forall \xi_k \in [x_{k-1}, x_k]: \quad \lambda &lt; \delta \ \Longrightarrow\ \left|\sum_{k=1}^{n} f(\xi_k)\,\Delta x_k - I\right| &lt; \varepsilon $$
+<p>then $f$ is <strong>Riemann integrable</strong>, $f \in R[a,b]$, and $I = \displaystyle\int_a^b f(x)\,dx$. Negating it, $f$ is <em>not</em> integrable when</p>
+$$ \forall I \in \mathbb{R}\ \ \exists\, \varepsilon > 0\ \ \forall \delta > 0\ \ \exists\, T,\ \exists\, \xi_k: \quad \lambda &lt; \delta \ \text{ and } \ \left|\sum_{k=1}^{n} f(\xi_k)\,\Delta x_k - I\right| \ge \varepsilon $$
+<p>(the inequality reverses, which is what makes the negation say something).</p>
+
+<p><strong>A necessary condition: an integrable function is bounded.</strong></p>
+<p><strong>Proof.</strong> Let $f \in R[a,b]$ with integral $I$. Taking $\varepsilon = 1$ there is a $\delta > 0$ such that every Riemann sum with mesh $\lambda &lt; \delta$ satisfies</p>
+$$ \left|\sum_{k=1}^{n} f(\xi_k)\Delta x_k - I\right| &lt; 1 \quad\Longrightarrow\quad \left|\sum_{k=1}^{n} f(\xi_k)\Delta x_k\right| &lt; |I| + 1 $$
+<p>so all such sums are bounded by a fixed number. Now suppose $f$ were unbounded on $[a,b]$. Fix a partition $T$ with $\lambda &lt; \delta$; then $f$ is unbounded on at least one subinterval, say $[x_{j-1}, x_j]$. Choose the tags $\xi_k$ for $k \neq j$ arbitrarily and write $A = \sum_{k \neq j} f(\xi_k)\Delta x_k$. Given any $M > 0$, unboundedness provides a $\xi_j \in [x_{j-1}, x_j]$ with</p>
+$$ |f(\xi_j)| > \frac{|A| + M}{\Delta x_j} \quad\Longrightarrow\quad \left|\sum_{k=1}^{n} f(\xi_k)\Delta x_k\right| \ge |f(\xi_j)|\Delta x_j - |A| > M $$
+<p>So Riemann sums of mesh $&lt; \delta$ can be made arbitrarily large, contradicting the bound above. Hence $f$ is bounded. $\blacksquare$</p>
+<p>Boundedness is necessary but not sufficient: the Dirichlet function, $1$ on the rationals and $0$ on the irrationals, is bounded and not integrable.</p>
+    
     </div>
   </div>
 
@@ -2900,9 +2873,7 @@ $$ 6 \Rightarrow 2 \Rightarrow 3 \Rightarrow 1 \Rightarrow 7 \Rightarrow 2, \qqu
 <p>$$\sum_{k=1}^{n} m_k \Delta x_k \leq \sum_{k=1}^{n} f(\xi_k) \Delta x_k \leq \sum_{k=1}^{n} M_k \Delta x_k, \quad \xi_k \in [x_{k-1}, x_k]$$</p>
 <p>Thus,</p>
 <p>$$s(f, T) \leq \sum_{k=1}^{n} f(\xi_k) \Delta x_k \leq S(f, T)$$</p>
-<p>For the upper sum $S(f, T)$, we have:</p>
-<p>$$\sum_{k=1}^{n} f(\xi_k) \Delta x_k \leq S(f, T)$$</p>
-<p>For any $\epsilon > 0$, since $M_k = \sup_{x \in [x_{k-1}, x_k]} \{f(x)\}$, there exists $\xi_k \in [x_{k-1}, x_k]$ such that $M_k - \frac{\epsilon}{2^n} &lt; f(\xi_k)$. Thus,</p>
+<p>The upper sum is in fact the <em>least</em> upper bound of the Riemann sums over the choice of tags. For any $\epsilon > 0$, since $M_k = \sup_{x \in [x_{k-1}, x_k]} \{f(x)\}$, there exists $\xi_k \in [x_{k-1}, x_k]$ such that $M_k - \frac{\epsilon}{2^n} &lt; f(\xi_k)$. Thus,</p>
 <p>$$\sum_{k=1}^{n} (M_k - \frac{\epsilon}{2^n}) \Delta x_k &lt; \sum_{k=1}^{n} f(\xi_k) \Delta x_k$$</p>
 <p>This implies:</p>
 <p>$$S(f, T) - \epsilon &lt; \sum_{k=1}^{n} f(\xi_k) \Delta x_k$$</p>
@@ -2929,33 +2900,26 @@ $$ 6 \Rightarrow 2 \Rightarrow 3 \Rightarrow 1 \Rightarrow 7 \Rightarrow 2, \qqu
   <div class="page-card" id="p2-pg35">
     <div class="page-number">Page 35</div>
     <div class="page-content">
-<p>If T1 and T2 are any two partitions of [a, b], then S(f, T1) ≤ S(f, T2).</p>
-<p>Proof: Let T = T1 ∪ T2, then T1 ⊆ T, T2 ⊆ T. Therefore, S(f, T1) ≤ S(f, T), S(f, T) ≤ S(f, T2). Hence, S(f, T1) ≤ S(f, T2).</p>
-<p>Combining the above two propositions, for any T1 and T2, T = T1 + T2, then S(T1) ≤ S(T) ≤ S(T) ≤ S(T2). Thus, the lower sum S has an upper bound, and the upper sum S has a lower bound. Therefore, there exists a definite integral I = ∫ab f(x)dx, which is the definite integral of f(x) over [a, b].</p>
-<p>Since the upper sum is the upper bound of the lower sum, for any ε > 0, there exists T1 such that S(f, T1) &lt; I + ε/2. Let δ > 0 be the smallest interval length in T, and T is a partition of [a, b]. Let T2 = T ∪ T1. Then S(f, T2) ≤ S(f, T1). Therefore, S(f, T2) ≤ S(f, T).</p>
-<p>Thus, 0 ≤ S(f, T) - I = S(f, T) - S(f, T2) + S(f, T2) - I ≤ S(f, T) - S(f, T2) + S(f, T2) - I &lt; S(f, T) - S(f, T2) + ε/2.</p>
-<ul>
-<li>When T2 = T, i.e., all the points of T are also points of T. S(f, T) - S(f, T2) = 0.</li>
-<li>When T2 has only one point t that is not a point of T. Suppose t ∈ (x_{i-1}, x_i).</li>
-</ul>
-<p>Therefore, S(f, T) - S(f, T2) = M(x_i - x_{i-1}) - [M(t - x_{i-1}) + M(x_i - t)] ≤ 2M(x_i - x_{i-1}) ≤ 2Mδ. Where M = sup_{x∈[a,b]} |f(x)|.</p>
-<p>Given δ = min{ε/4n, M, δ}, then when T has a diameter λ &lt; δ, there is:</p>
-<p>0 ≤ S(f, T) - S(f, T2) &lt; ε/2.</p>
-<p>Therefore, 0 ≤ S(f, T) - I &lt; S(f, T) - S(f, T2) + ε/2 &lt; ε/2 + ε/2 = ε. Thus, lim S(f, T) = I.</p>
-<p>The formulas are:</p>
-<ul>
-<li>S(f, T1) ≤ S(f, T)</li>
-<li>S(f, T) ≤ S(f, T2)</li>
-<li>S(f, T1) ≤ S(f, T2)</li>
-<li>S(f, T1) ≤ S(f, T2)</li>
-<li>S(f, T) - S(f, T2) = 0</li>
-<li>S(f, T) - S(f, T2) = M(x_i - x_{i-1}) - [M(t - x_{i-1}) + M(x_i - t)]</li>
-<li>S(f, T) - S(f, T2) ≤ 2M(x_i - x_{i-1}) ≤ 2Mδ</li>
-<li>S(f, T) - S(f, T2) ≤ ε/2</li>
-<li>S(f, T) - S(f, T2) &lt; ε/2</li>
-<li>S(f, T) - S(f, T2) + ε/2 &lt; ε/2 + ε/2 = ε</li>
-<li>lim S(f, T) = I</li>
-</ul>
+<p><strong>Any lower sum is at most any upper sum.</strong> For partitions $T_1$, $T_2$ of $[a,b]$,</p>
+$$ s(f, T_1) \le S(f, T_2) $$
+<p><strong>Proof.</strong> Let $T = T_1 \cup T_2$, a refinement of both. By the previous page,</p>
+$$ s(f, T_1) \le s(f, T) \le S(f, T) \le S(f, T_2) \qquad \blacksquare $$
+<p>So the set of all lower sums is bounded above by every upper sum and the set of all upper sums is bounded below by every lower sum. By the supremum principle both</p>
+$$ \underline{I} = \sup_{T} s(f, T) \quad \text{(the lower integral)}, \qquad \overline{I} = \inf_{T} S(f, T) \quad \text{(the upper integral)} $$
+<p>exist, and $\underline{I} \le \overline{I}$.</p>
+
+<p><strong>Darboux's theorem:</strong> $\displaystyle\lim_{\lambda \to 0} S(f, T) = \overline{I}$ and $\displaystyle\lim_{\lambda \to 0} s(f, T) = \underline{I}$ &mdash; the upper and lower integrals are limits as the mesh shrinks, not merely infima and suprema over all partitions.</p>
+<p><strong>Proof</strong> (for the upper sums). Let $|f| \le M$ on $[a,b]$ and let $\varepsilon > 0$. By definition of the infimum there is a partition $T_1$, say with $p$ interior points, such that</p>
+$$ S(f, T_1) &lt; \overline{I} + \frac{\varepsilon}{2} $$
+<p>Let $T$ be any partition of mesh $\lambda$ and put $T_2 = T \cup T_1$, a refinement of both. Then $S(f, T_2) \le S(f, T_1)$ and $S(f, T_2) \le S(f, T)$, so</p>
+$$ 0 \le S(f, T) - \overline{I} = \big[S(f, T) - S(f, T_2)\big] + \big[S(f, T_2) - \overline{I}\big] &lt; \big[S(f, T) - S(f, T_2)\big] + \frac{\varepsilon}{2} $$
+<p>It remains to bound the first bracket. $T_2$ is obtained from $T$ by inserting at most $p$ points. Inserting one point $t \in (x_{i-1}, x_i)$ changes the upper sum by</p>
+$$ M_i\,(x_i - x_{i-1}) - \big[M'(t - x_{i-1}) + M''(x_i - t)\big] \le 2M\,(x_i - x_{i-1}) \le 2M\lambda $$
+<p>since all three suprema lie in $[-M, M]$. Doing this $p$ times,</p>
+$$ 0 \le S(f, T) - S(f, T_2) \le 2Mp\,\lambda $$
+<p>So taking $\delta = \dfrac{\varepsilon}{4Mp}$ (and $\delta$ arbitrary if $M = 0$), every partition with $\lambda &lt; \delta$ gives</p>
+$$ 0 \le S(f, T) - \overline{I} &lt; \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon \qquad\Longrightarrow\qquad \lim_{\lambda\to0} S(f, T) = \overline{I} \qquad \blacksquare $$
+    
     </div>
   </div>
 
@@ -2963,31 +2927,31 @@ $$ 6 \Rightarrow 2 \Rightarrow 3 \Rightarrow 1 \Rightarrow 7 \Rightarrow 2, \qqu
   <div class="page-card" id="p2-pg36">
     <div class="page-number">Page 36</div>
     <div class="page-content">
-      <ul>
-<li>Necessary and sufficient conditions for integrability: I = I̅</li>
-</ul>
-<p>Necessary condition: Suppose f(x) is integrable on [a, b]. lim (Σ f(ξ_k)Δx_k) = I</p>
-<p>For any ε > 0, there exists δ > 0. When the diameter of T &lt; δ, |Σ f(ξ_k)Δx_k - I| &lt; ε/2.</p>
-<p>For any partition T, there exists (ξ_k) (k=1, 2, ..., n). Because the upper sum is the upper bound and the lower sum is the lower bound</p>
-<p>Σ f(ξ_k)Δx_k > S(f, T) - ε/2</p>
-<p>|S(f, T) - I| ≤ |S(f, T) - Σ f(ξ_k)Δx_k| + |Σ f(ξ_k)Δx_k - I| &lt; ε</p>
-<p>lim S(f, T) = I</p>
-<p>Similarly, lim S(f, T) = I. Therefore, I = I̅</p>
-<p>Sufficient condition: Suppose lim S(f, T) = lim S(f, T), then I = I̅</p>
-<p>Since S(f, T) ≤ Σ f(ξ_k)Δx_k ≤ S(f, T).</p>
-<p>I = lim S(f, T) ≤ lim Σ f(ξ_k)Δx_k ≤ lim S(f, T) = I̅.</p>
-<p>Since I = I̅, lim Σ f(ξ_k)Δx_k = I = I̅. Thus, f(x) is integrable on [a, b].</p>
-<p>Since I = I̅, lim (S(f, T) - S(f, T)) = 0. Therefore, lim Σ (M_k - m_k)Δx_k = 0. Define w_k = M_k - m_k.</p>
-<p>lim Σ w_kΔx_k = 0.</p>
-<ul>
-<li>Commonly Integrable Functions</li>
-</ul>
-<p>① f(x) is continuous on [a, b] implies f(x) is integrable on [a, b].</p>
-<p>Proof: Since f(x) is continuous on [a, b], it is uniformly continuous on [a, b].</p>
-<p>For any ε > 0, there exists δ > 0. When x' and x'' ∈ [a, b] and |x' - x''| &lt; δ, |f(x') - f(x'')| &lt; ε/2.</p>
-<p>Therefore, for any partition T, the sum of w_kΔx_k is zero.</p>
-<p>ω_k = M_k - m_k = f(ξ_k) - f(η_k) &lt; ε/2 - a.</p>
-<p>Thus, for any partition T, the sum of w_kΔx_k is zero.</p>
+<p><strong>Criterion for integrability:</strong> $f$ bounded on $[a,b]$ is integrable $\iff \underline{I} = \overline{I}$, and the common value is the integral.</p>
+<p><strong>Necessity.</strong> Let $f \in R[a,b]$ with $\lim_{\lambda\to0}\sum f(\xi_k)\Delta x_k = I$. Given $\varepsilon > 0$ take $\delta$ with</p>
+$$ \left|\sum_{k} f(\xi_k)\Delta x_k - I\right| &lt; \frac{\varepsilon}{2} \qquad \text{whenever } \lambda &lt; \delta,\ \text{for every choice of tags} $$
+<p>For a fixed such $T$, since $S(f, T)$ is the supremum of the Riemann sums over the tags, there are tags with $\sum_k f(\xi_k)\Delta x_k > S(f,T) - \dfrac{\varepsilon}{2}$. Then</p>
+$$ |S(f,T) - I| \le \left|S(f,T) - \sum_k f(\xi_k)\Delta x_k\right| + \left|\sum_k f(\xi_k)\Delta x_k - I\right| &lt; \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon $$
+<p>so $\lim_{\lambda\to0} S(f,T) = I$, and by Darboux $\overline{I} = I$. The same argument with infima gives $\underline{I} = I$, hence $\underline{I} = \overline{I} = I$.</p>
+<p><strong>Sufficiency.</strong> Suppose $\underline{I} = \overline{I} = I$. Since $s(f,T) \le \sum_k f(\xi_k)\Delta x_k \le S(f,T)$ for every choice of tags, and both outer terms tend to $I$ as $\lambda \to 0$ by Darboux, the squeeze gives</p>
+$$ \lim_{\lambda\to0}\sum_{k} f(\xi_k)\,\Delta x_k = I $$
+<p>so $f \in R[a,b]$. $\blacksquare$</p>
+<p><strong>The oscillation form.</strong> Writing $\omega_k = M_k - m_k$ for the oscillation of $f$ on the $k$-th subinterval,</p>
+$$ S(f,T) - s(f,T) = \sum_{k=1}^{n}\big(M_k - m_k\big)\Delta x_k = \sum_{k=1}^{n}\omega_k\,\Delta x_k $$
+<p>so $\underline{I} = \overline{I}$ is the same as</p>
+$$ \lim_{\lambda\to0}\sum_{k=1}^{n}\omega_k\,\Delta x_k = 0 $$
+<p>which is the form used in practice.</p>
+
+<p><strong>Classes of integrable functions</strong></p>
+<p><strong>&#9312; A continuous function is integrable.</strong></p>
+<p><strong>Proof.</strong> $f \in C[a,b]$ is uniformly continuous there, so given $\varepsilon > 0$ there is a $\delta > 0$ with</p>
+$$ |x' - x''| &lt; \delta \ \Longrightarrow\ |f(x') - f(x'')| &lt; \frac{\varepsilon}{b-a} $$
+<p>On each subinterval of a partition with $\lambda &lt; \delta$, the supremum and infimum are attained (extreme value theorem), say at $\xi_k$ and $\eta_k$, and $|\xi_k - \eta_k| \le \Delta x_k &lt; \delta$, so</p>
+$$ \omega_k = M_k - m_k = f(\xi_k) - f(\eta_k) &lt; \frac{\varepsilon}{b-a} $$
+<p>Hence</p>
+$$ \sum_{k=1}^{n}\omega_k\,\Delta x_k &lt; \frac{\varepsilon}{b-a}\sum_{k=1}^{n}\Delta x_k = \frac{\varepsilon}{b-a}\,(b-a) = \varepsilon $$
+<p>and therefore $\lim_{\lambda\to0}\sum_k \omega_k \Delta x_k = 0$. $\blacksquare$</p>
+    
     </div>
   </div>
 
@@ -2995,29 +2959,28 @@ $$ 6 \Rightarrow 2 \Rightarrow 3 \Rightarrow 1 \Rightarrow 7 \Rightarrow 2, \qqu
   <div class="page-card" id="p2-pg37">
     <div class="page-number">Page 37</div>
     <div class="page-content">
-      <ul>
-<li>If f(x) is bounded and has only a finite number of discontinuities in [a, b], then f(x) is integrable in [a, b].</li>
-</ul>
-<p>Proof: Assume there is only one discontinuity point c such that a &lt; c &lt; b.</p>
-<p>Let ε > 0. Suppose |f(c)| ≤ M, ∀x ∈ [a, b].</p>
-<p>Take ε1 = ε / (1 + 8M), C1 = c - ε1, C2 = c + ε1, A = (C1, f(C1)), B = (C2, f(C2)).</p>
-<p>If F(x) = {f(x), x ∈ [a, c1] ∪ [c2, b]; g(x), x ∈ (c1, c2)}, g(x) is the line segment AB.</p>
-<p>Then F(x) is continuous in [a, b]. By the previous proposition, F(x) is integrable in [a, b].</p>
-<p>For any partition T, as long as λ &lt; δ, there is a sum of the form ∑(w_k * Δx_k) &lt; ε.</p>
+<p><strong>&#9313; A bounded function with finitely many discontinuities is integrable.</strong></p>
+<p><strong>Proof.</strong> Take one discontinuity $c$ with $a &lt; c &lt; b$; the general case follows by repeating the argument. Let $|f(x)| \le M$ on $[a,b]$ and let $\varepsilon > 0$. Put</p>
+$$ \varepsilon_1 = \frac{\varepsilon}{1 + 8M}, \qquad c_1 = c - \varepsilon_1, \quad c_2 = c + \varepsilon_1 $$
+<p>and define $F$ to agree with $f$ outside $(c_1, c_2)$ and to run along the chord between the endpoints inside it:</p>
+$$ F(x) = \begin{cases} f(x) & x \in [a, c_1] \cup [c_2, b] \\ \text{the segment joining } (c_1, f(c_1)) \text{ to } (c_2, f(c_2)) & x \in (c_1, c_2)\end{cases} $$
+<p>$F$ is continuous on $[a,b]$, hence integrable by &#9312;, so there is a $\delta > 0$ such that every partition of mesh $\lambda &lt; \delta$ has $\sum_k \omega_k(F)\,\Delta x_k &lt; \varepsilon_1$. Shrink $\delta$ further so that $\delta &lt; \varepsilon_1$.</p>
+<p>Now take any partition with $\lambda &lt; \delta$ and split its subintervals into two classes:</p>
 <ul>
-<li>In T = {x_0, ..., x_n} of the various intervals [x_{k-1}, x_k], one class completely includes [a, c1] ∪ [c2, b].</li>
+<li>those disjoint from $(c_1, c_2)$, where $f = F$ and so $\omega_k(f) = \omega_k(F)$; these contribute less than $\varepsilon_1$ in total;</li>
+<li>those meeting $(c_1, c_2)$. Their union is contained in $(c_1 - \delta,\ c_2 + \delta)$, of length $2\varepsilon_1 + 2\delta &lt; 4\varepsilon_1$, and on each of them $\omega_k(f) \le 2M$.</li>
 </ul>
-<p>Using the subscript 'k' to indicate those with intersections, and 'k'' to indicate those without, the total length is less than 4ε.</p>
-<p>∴ ∑(w_k * Δx_k) = ∑(w_k' * Δx_k') + ∑(w_k'' * Δx_k'') ≤ ∑(w_k' * Δx_k') + ∑(w_k'' * Δx_k'') ≤ ε + 2M * 4ε = ε + 8M * 4ε &lt; 2ε.</p>
-<p>Thus, lim(ε→0) ∑(w_k * Δx_k) = 0. The proof is similar for multiple discontinuities.</p>
-<ul>
-<li>If f(x) is monotonic in [a, b], then f(x) is integrable in [a, b].</li>
-</ul>
-<p>Proof: Assume f(x) is monotonic and non-constant in [a, b].</p>
-<p>For any ε > 0, take δ = ε / (f(b) - f(a)) > 0. For any partition T of [a, b], as long as λ &lt; δ, we have:</p>
-<p>0 &lt; ∑(w_k * Δx_k) = ∑(f(x_k) - f(x_{k-1})) * Δx_k &lt; ε.</p>
-<p>= ε / (f(b) - f(a)) * ∑(f(x_k) - f(x_{k-1})) = ε.</p>
-<p>Thus, lim(ε→0) ∑(w_k * Δx_k) = 0.</p>
+<p>Hence</p>
+$$ \sum_{k}\omega_k(f)\,\Delta x_k &lt; \varepsilon_1 + 2M\cdot 4\varepsilon_1 = \varepsilon_1\,(1 + 8M) = \varepsilon $$
+<p>so $\lim_{\lambda\to0}\sum_k \omega_k \Delta x_k = 0$ and $f \in R[a,b]$. $\blacksquare$</p>
+
+<p><strong>&#9314; A monotone function is integrable.</strong></p>
+<p><strong>Proof.</strong> Let $f$ be increasing on $[a,b]$ and not constant, so $f(b) - f(a) > 0$ (a constant function is trivially integrable). Given $\varepsilon > 0$ put</p>
+$$ \delta = \frac{\varepsilon}{f(b) - f(a)} > 0 $$
+<p>On each subinterval the supremum and infimum of a monotone function are its endpoint values, so $\omega_k = f(x_k) - f(x_{k-1}) \ge 0$. For a partition with mesh $\lambda &lt; \delta$,</p>
+$$ 0 \le \sum_{k=1}^{n}\omega_k\,\Delta x_k = \sum_{k=1}^{n}\big[f(x_k) - f(x_{k-1})\big]\Delta x_k \le \lambda \sum_{k=1}^{n}\big[f(x_k) - f(x_{k-1})\big] = \lambda\,\big[f(b) - f(a)\big] &lt; \varepsilon $$
+<p>the middle sum telescoping. Hence $\lim_{\lambda\to0}\sum_k\omega_k\Delta x_k = 0$. $\blacksquare$ Note that a monotone function may have infinitely many discontinuities &mdash; countably many &mdash; so &#9314; is not contained in &#9313;.</p>
+    
     </div>
   </div>
 
