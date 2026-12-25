@@ -41,7 +41,7 @@ title: Notes – Angli Liu
       <li><a href="/notes/algorithms 2.pdf" target="_blank">algorithms 2</a> (<a href="/algorithms/index.html#part-2" target="_blank">Algorithms</a>)</li>
       <li><a href="/notes/algorithms 3.pdf" target="_blank">algorithms 3</a> (<a href="/algorithms/index.html#part-3" target="_blank">Algorithms</a>)</li>
       <li><a href="/notes/machine learning.pdf" target="_blank">machine learning</a> (<a href="/machine-learning/index.html" target="_blank">Machine Learning</a>)</li>
-      <li><a href="/notes/reinforcement learning.pdf" target="_blank">reinforcement learning</a></li>
+      <li><a href="/notes/reinforcement learning.pdf" target="_blank">reinforcement learning</a> (<a href="/reinforcement-learning/index.html" target="_blank">Reinforcement Learning</a>)</li>
       <li><a href="/notes/circuits principles, experiments, and semiconductors.pdf" target="_blank">circuits principles, experiments, and semiconductors</a> (<a href="/college-electrical-engineering/index.html#circuits" target="_blank">College Electrical Engineering</a>)</li>
       <li><a href="/notes/communication circuits.pdf" target="_blank">communication circuits</a> (<a href="/college-electrical-engineering/index.html#communication" target="_blank">College Electrical Engineering</a>)</li>
       <li><a href="/notes/antennae.pdf" target="_blank">antennae</a> (<a href="/college-electrical-engineering/index.html#antennae" target="_blank">College Electrical Engineering</a>)</li>

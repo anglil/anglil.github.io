@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reinforcement Learning | Lecture Notes</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+      window.MathJax = {
+          tex: {
+              inlineMath: [["$", "$"], ["\\(", "\\)"]],
+              displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+              macros: {
+                  bm: ["\\boldsymbol{#1}", 1],
+                  argmax: ["\\operatorname*{arg\\,max}", 0],
+                  argmin: ["\\operatorname*{arg\\,min}", 0],
+                  Ind: ["\\mathbb{1}", 0]
+              }
+          }
+      };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    .page { margin-bottom: 3.2rem; }
+    .page-number {
+      font-size: 0.8rem;
+      color: var(--accent-bright);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.3rem;
+      font-family: 'Source Sans 3', sans-serif;
+    }
+    table.note-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.2rem 0 1.4rem;
+      font-size: 0.93em;
+    }
+    table.note-table th, table.note-table td {
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.65rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.note-table th {
+      color: var(--accent-bright);
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 600;
+      font-size: 0.84em;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    table.note-table td.rowhead {
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .marginal {
+      font-size: 0.9em;
+      color: var(--text-light);
+      border-left: 2px solid var(--border);
+      padding-left: 0.8rem;
+      margin: 1rem 0;
+    }
+    .figure img { max-width: 100%; height: auto; }
+    .chapter-header { margin-bottom: 2rem; }
+    .chapter-header .chapter-title {
+      border: none; margin: 0.2rem 0 0; font-size: 1.25rem;
+      color: var(--text-light); font-weight: 400;
+    }
+    @media (max-width: 720px) {
+      table.note-table { font-size: 0.8em; display: block; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<button id="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+
+<aside id="sidebar">
+  <div class="book-title">Reinforcement Learning<span>Angli Liu</span></div>
+  <nav>
+    <ul>
+      <li><a href="index.html" class="active">Lecture Notes</a></li>
+      <li class="part-label">Pages</li>
+      <li><a href="#pg1">1. Bayes-adaptive MDPs, sparse sampling</a></li>
+      <li><a href="#pg2">2. Three families; action selection</a></li>
+      <li><a href="#pg3">3. The belief MDP written out</a></li>
+      <li><a href="#pg4">4. The augmented MDP and its tree</a></li>
+      <li><a href="#pg5">5. UCT and lazy sampling</a></li>
+      <li><a href="#pg6">6. Motivation and the grid task</a></li>
+      <li><a href="#pg7">7. MCTS; BA-UCT and root sampling</a></li>
+      <li><a href="#pg8">8. BAMCP and the evaluation</a></li>
+    </ul>
+  </nav>
+</aside>
+
+<main id="content">
+  <div class="chapter-header">
+    <h1>Reinforcement Learning</h1>
+    <h2 class="chapter-title">Complete Lecture Notes</h2>
+  </div>
+
+  <p class="marginal">Transcribed from the handwritten notebook of eight pages. The notes
+  work towards one destination: Bayes-adaptive Monte Carlo planning (BAMCP) &mdash;
+  reading the exploration problem as a planning problem in belief space, and then making
+  that plan cheap enough to run. Crossings-out in the original are reproduced where they
+  carry information.</p>
+
+  <!-- ============================================================ PAGE 1 -->
+  <div class="page" id="pg1">
+    <div class="page-number">Page 1</div>
+
+    <p><strong>Objective of an MDP:</strong> maximise the expected sum of discounted
+    rewards.</p>
+
+    <p><strong>Bayes-adaptive MDP:</strong> augment the regular state of the agent with
+    the information it has acquired about the dynamics.</p>
+
+    <h3>Bayes-optimal behaviour</h3>
+
+    <p>Chooses actions that maximise expected <u>reward</u> as a function of the
+    <u>belief state</u>. Learning $+$ planning $\Rightarrow$ planning: once the belief is
+    part of the state, there is nothing left to learn, only to plan.</p>
+
+    <p>The environment is an MDP,</p>
+
+    $$\text{MDP}=\langle S,A,T,R,\gamma\rangle,\qquad
+      T:\;S\times A,\quad R:\;S\times A$$
+
+    <p>with policy $\pi:S\to A$ <del>and value $V$ a function of $A$</del>.</p>
+
+    <div class="box theorem">
+      <div class="box-title">Optimal policy</div>
+      $$\pi^{*}=\argmax_{a}Q(s,a)$$
+      $$Q(s,a)=\mathbb{E}\big[R(s,a)\big]
+        +\gamma\,\mathbb{E}_{s'\sim T(s,a)}\big[V(s')\big]$$
+      $$V(s)=\max_{a}Q(s,a)$$
+    </div>
+
+    <h3>Histories and belief states</h3>
+
+    <p><strong>History $H$:</strong> every finite sequence of steps in the environment
+    (the MDP).</p>
+
+    <p><strong>State space of the belief MDP</strong> (the belief state):</p>
+
+    <ol>
+      <li>$S^{+}=S\times H$ &mdash; pairs real states with histories;</li>
+      <li>it grows exponentially with the length of the history to be considered.</li>
+    </ol>
+
+    <p><strong>Approximate Bayes-optimal behaviour:</strong> the value of each action
+    selected is within $\varepsilon$ of the value of the exact Bayes-optimal action.</p>
+
+    <h3>Sparse sampling</h3>
+
+    <p>Recursively expanding a <em>full</em> search tree up to a certain depth $d$.</p>
+
+    <ul>
+      <li>At the root state, each of the $A$ actions is chosen a constant number of times
+        $C$, yielding a set of $A\cdot C$ children.</li>
+      <li>Once the tree is fully created, the leaves are each assigned a value of zero.</li>
+      <li>Starting at the leaves, the values are backed up and combined via Bellman,
+        giving the parents' values, until the root's value is determined.</li>
+      <li>Nodes in the search tree: $(A\cdot C)^{d}$.</li>
+    </ul>
+
+    <div class="figure">
+      <img src="images/sparse_sampling.png" alt="Sparse sampling: each action is tried C times, the leaves are valued at zero and the values are backed up by Bellman">
+      <div class="caption">The whole tree is built before anything is valued, which is
+      why the cost is $(A\cdot C)^{d}$ whether or not a branch was worth visiting.</div>
+    </div>
+
+    <p><strong>Bayesian sparse sampling</strong> preferentially expands only promising
+    parts of the tree by performing <u>rollouts</u>, or simulated
+    <u>trajectories</u>, up to the specified depth.</p>
+
+    <p><strong>Goal:</strong> addressing the exploration&nbsp;vs&nbsp;exploitation
+    dilemma.</p>
+
+    <p><strong>Policy:</strong> the action value function ($Q$ function) $Q(s,a)$, which
+    satisfies the Bellman equation</p>
+
+    $$Q(s_t,a_t)=\mathbb{E}\big(r_t\mid s_t,a_t\big)
+      +\gamma\,\mathbb{E}\Big[\max_{a\in A}Q(s_{t+1},a)\;\Big|\;s_t,a_t\Big]$$
+  </div>
+
+  <!-- ============================================================ PAGE 2 -->
+  <div class="page" id="pg2">
+    <div class="page-number">Page 2</div>
+
+    <h3>RL: learning a policy</h3>
+
+    <table class="note-table">
+      <thead><tr><th>family</th><th>what it estimates</th></tr></thead>
+      <tbody>
+        <tr><td class="rowhead">value based<br><span style="font-weight:400;font-size:0.9em">(learning + planning)</span></td>
+            <td>estimate the optimal $Q$-function directly &mdash;
+              <em>$Q$-learning</em> &mdash; from which a greedy policy is recovered</td></tr>
+        <tr><td class="rowhead">policy based<br><span style="font-weight:400;font-size:0.9em">(learning + planning)</span></td>
+            <td>estimate a good policy directly</td></tr>
+        <tr><td class="rowhead">model based<br><span style="font-weight:400;font-size:0.9em">(planning)</span></td>
+            <td>estimate the transition and reward models, and then determine a policy by
+              solving the planning problem in the learned model</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Classical action selection</h3>
+
+    <ul>
+      <li><strong>$\varepsilon$-greedy:</strong> with probability $1-\varepsilon$ choose
+        the current best estimate $a^{*}=\argmax_a\hat Q(s,a)$; otherwise choose a random
+        action $a\in A$.</li>
+      <li><strong>Boltzmann:</strong> sample a random action according to
+        $$P(a\mid s)=\frac{\exp\big(\hat Q(s,a)/\tau\big)}{Z},$$
+        where $\tau$ is a temperature parameter and $Z$ is a normalisation constant.</li>
+      <li><strong>Interval estimation:</strong> choose an action according to
+        $$a=\argmax_{a}\big[\hat Q(s,a)+U(s,a)\big],$$
+        where $U(s,a)$ is a $(1-\delta)$ upper confidence interval on the point estimate
+        $\hat Q(s,a)$.</li>
+    </ul>
+
+    <h3>Bayesian RL: model based</h3>
+
+    <p>A <u>prior</u> distribution is defined over the <u>transition</u> and
+    <u>reward</u> models, $P(\theta,\mu\mid s_0)$. Given experience (a history)</p>
+
+    $$s_0\,a_0\,r_0\,s_1\cdots s_t\,a_t\,r_t\,s_{t+1}$$
+
+    <p>one determines the posterior distribution</p>
+
+    $$P\big(\theta,\mu\mid s_0\,a_0\,r_0\,s_1\cdots s_t\,a_t\,r_t\,s_{t+1}\big)$$
+
+    <p><strong>Learning</strong> is updating the posterior; learning $\Rightarrow$
+    planning (action selection).</p>
+
+    <p>A Bayesian approach to learning optimally in an MDP is essentially equivalent to
+    solving a POMDP.</p>
+
+    <h3>One object, three names</h3>
+
+    $$\text{belief-state MDP}\;=\;\text{Bayes-adaptive MDP}\;=\;\text{meta-level MDP}$$
+
+    <p>Its state $b_t$ is given by a current <u>base-level</u> state $s_t$ and a
+    <u>posterior distribution</u> over the base-level <u>transition model</u> $\theta$
+    and <u>reward model</u> $\mu$:</p>
+
+    $$b_t=\big\langle P_t^{\theta},\,P_t^{\mu},\,s_t\big\rangle,\qquad
+      \begin{cases}
+      P_t^{\theta}=P\big(\theta\mid s_0 a_0\cdots s_{t-1}a_{t-1}s_t\big)\\[4pt]
+      P_t^{\mu}=P\big(\mu\mid s_0 a_0 r_0\cdots s_{t-1}a_{t-1}r_{t-1}\big)
+      \end{cases}$$
+  </div>
+
+  <!-- ============================================================ PAGE 3 -->
+  <div class="page" id="pg3">
+    <div class="page-number">Page 3</div>
+
+    <h3>Meta-level states are histories</h3>
+
+    $$b_t=\big\langle P_t^{\theta},P_t^{\mu},s_t\big\rangle
+      \;=\;\text{histories}\;:\quad
+      b_t\equiv s_0\,a_0\,r_0\cdots s_{t-1}\,a_{t-1}\,r_{t-1}\,s_t$$
+
+    <p><strong>State transition probability:</strong> the probability of a particular
+    history extension $r_t,s_{t+1}$ given the current history
+    $s_0 a_0 r_0\cdots s_{t-1}a_{t-1}r_{t-1}s_t$ and action $a_t$. That is,</p>
+
+    $$\text{meta-level belief states}\;=\;\text{base-level histories.}$$
+
+    <h3>The reward and the transition of the belief MDP</h3>
+
+    <p><strong>Reward.</strong> Integrating the unknown reward model out of the
+    posterior collapses the belief back onto the history:</p>
+
+    $$P\big(r_t\mid P_t^{\theta}P_t^{\mu}s_t a_t\big)
+      =\int_{\mu}P\big(r_t\mid s_t a_t \mu\big)\,P_t^{\mu}(\mu)\,d\mu
+      \;=\;P\big(r_t\mid s_0\cdots s_t a_t\big)$$
+
+    <p><strong>Transition.</strong> The new belief is a deterministic function of the old
+    belief and what just happened, so each posterior update enters as an indicator:</p>
+
+    $$\begin{aligned}
+    &P\big(P_{t+1}^{\theta}\,P_{t+1}^{\mu}\,s_{t+1}\;\big|\;P_t^{\theta}P_t^{\mu}s_t a_t\big)\\[4pt]
+    &\quad=\Ind\Big[P_{t+1}^{\theta}=P\big(\theta\mid s_0 a_0\cdots s_{t+1}\big)\Big]
+      \left[\int_{\theta}P\big(s_{t+1}\mid s_t a_t \theta\big)P_t^{\theta}(\theta)\,d\theta\right]\\[4pt]
+    &\qquad\cdot\int_{r_t}\Ind\Big[P_{t+1}^{\mu}=P\big(\mu\mid s_0\cdots s_t a_t r_t\big)\Big]
+      \int_{\mu}P\big(r_t\mid s_t a_t\mu\big)P_t^{\mu}(\mu)\,d\mu\;dr_t\\[4pt]
+    &\quad=P\big(r_t\,s_{t+1}\mid s_0\cdots s_t a_t\big)
+    \end{aligned}$$
+
+    <p class="marginal">Both lines end in the same place: once the belief is the history,
+    the dynamics of the belief MDP are simply the agent's own predictive distribution over
+    what happens next &mdash; which is <em>known</em>, even though $\theta$ and $\mu$ are
+    not.</p>
+
+    <h3>Action selection in the Bayes-RL setting</h3>
+
+    <p><strong>Myopic &mdash; Thompson sampling.</strong> Given a current belief state
+    $b_t=\langle P_t^{\theta},P_t^{\mu},s_t\rangle$, sample a transition and reward model,
+    $\theta$ and $\mu$, from the belief state distributions $P_t^{\theta}$ and
+    $P_t^{\mu}$; solve for the optimal $Q$-function $Q_{\theta\mu}(s,a)$ for this model;
+    then select the optimal action</p>
+
+    $$a_t=\argmax_{a\in A}Q_{\theta\mu}(s_t,a)$$
+
+    <p><strong>Optimal.</strong> Enumerating possible futures, averaging according to
+    their realisation probabilities, and choosing the best action.</p>
+
+    <p>The only guaranteed way to <u>approximate</u> Bayes-optimal action selection at a
+    given belief state is to <u>simulate the belief state MDP to the effective
+    horizon</u>.</p>
+  </div>
+
+  <!-- ============================================================ PAGE 4 -->
+  <div class="page" id="pg4">
+    <div class="page-number">Page 4</div>
+
+    <p class="marginal">Paper: <em>support planning in domains with richly structured
+    prior knowledge</em>.</p>
+
+    <h3>The formalism</h3>
+
+    <p>An MDP is a 5-tuple $M=\langle S,A,P,R,\gamma\rangle$:</p>
+
+    <ul>
+      <li>$S$: states;</li>
+      <li>$A$: actions;</li>
+      <li>$P:S\times A$, the transition probability;</li>
+      <li>$R:S\times A$, a bounded reward function;</li>
+      <li>$\gamma$: the discount factor.</li>
+    </ul>
+
+    <p>Assume $P$ is unknown &mdash; the &ldquo;dynamics&rdquo;. $P$ is a latent variable
+    subject to $P(\phi)$. Observing a history of actions and states</p>
+
+    $$h_t=s_1\,a_1\,s_2\,a_2\cdots a_{t-1}\,s_t,$$
+
+    <p>the posterior belief on $P$ is updated using Bayes' rule:</p>
+
+    $$P\big(P\mid h_t\big)\ \propto\ P\big(h_t\mid P\big)\,P(P)$$
+
+    <h3>The augmented MDP</h3>
+
+    <p>Augmented transition (the dynamics):</p>
+
+    $$P^{+}\big(\langle s,h\rangle,\,a,\,\langle s',h'\rangle\big)
+      =\Ind\big[h'=h,a,s'\big]\int_{P}P(s,a,s')\,P\big(P\mid h\big)\,dP$$
+
+    <p>Augmented reward:</p>
+
+    $$R^{+}\big(\langle s,h\rangle,a\big)=R(s,a)$$
+
+    <p>so that the augmented MDP &mdash; the Bayes-adaptive MDP, the belief-state MDP, the
+    meta-level MDP &mdash; is</p>
+
+    $$M^{+}=\big\langle S^{+},A,P^{+},R^{+},\gamma\big\rangle$$
+
+    <p>and the key point: <u>the dynamics of the BAMDP are known</u> ($P^{+}$).</p>
+
+    <p>The value to be optimised is then an ordinary optimal $Q$ over this augmented
+    state:</p>
+
+    $$Q^{*}\big(\langle s_t,h_t\rangle,a\big)
+      =\max_{\pi}\mathbb{E}_{\pi}
+      \left[\sum_{t'=t}^{\infty}\gamma^{\,t'-t}r_{t'}\;\middle|\;a_t=a\right]$$
+
+    <h3>The four ingredients</h3>
+
+    <ol>
+      <li>Use UCT to allocate search effort to promising branches of the
+        <u>state-action tree</u>.</li>
+      <li>Use sample-based rollouts to provide value estimates at each <u>node</u>.</li>
+      <li>Only sample a single transition model $P^{i}$ from the posterior at the
+        <u>root of the search tree</u>, at the start of each simulation $i$.</li>
+      <li>Use $P^{i}$ to generate all the necessary samples during this simulation.</li>
+    </ol>
+
+    <p>Essentially, a BAMDP is a POMDP.</p>
+
+    <h3>What the tree holds</h3>
+
+    <ul>
+      <li>state node: <strong>belief states</strong> $\langle s,h\rangle$;</li>
+      <li>action nodes: $a$;</li>
+      <li>visit counts: $N(\langle s,h\rangle)$ for state nodes,
+        $N(\langle s,h\rangle,a)$ for action nodes &mdash; initialised to $0$, updated
+        throughout the search;</li>
+      <li>value: $Q(\langle s,h\rangle,a)$, initialised to $0$, maintained for each action
+        node.</li>
+    </ul>
+
+    <div class="figure">
+      <img src="images/bamdp_tree.png" alt="A Bayes-adaptive MDP search tree: belief states at the state nodes, actions between them, and one sampled simulation picked out">
+      <div class="caption">Alternating state and action nodes. A child's history is the
+      parent's history with the action and the sampled next state appended,
+      $h'=h,a,s'$.</div>
+    </div>
+  </div>
+
+  <!-- ============================================================ PAGE 5 -->
+  <div class="page" id="pg5">
+    <div class="page-number">Page 5</div>
+
+    <h3>Traversal</h3>
+
+    <p>Each simulation traverses the tree without backtracking, by following the UCT
+    policy at state nodes, defined by</p>
+
+    $$\argmax_{a}\left[\,Q\big(\langle s,h\rangle,a\big)
+      +C\sqrt{\frac{\log N\big(\langle s,h\rangle\big)}
+                   {N\big(\langle s,h\rangle,a\big)}}\,\right]$$
+
+    <p>$\Downarrow$ &nbsp; $a$ $\Rightarrow$ traverse the tree.</p>
+
+    <p>Given an action, the <u>transition distribution $P^{i}$ corresponding to the
+    current simulation $i$</u> is used to <u>sample the next state</u>.</p>
+
+    <h3>Lazy sampling</h3>
+
+    <p>Sample $P$ lazily, creating only the particular transition probabilities that are
+    required as the simulation traverses the tree, and also during the rollout.</p>
+
+    <p>Take $P(s,a,\cdot)$ to be parametrised by a latent variable <u>$\theta_{s,a}$ for
+    each state and action pair</u>, depending on an additional set of latent variables
+    $\phi$:</p>
+
+    $$P(\Theta\mid h)=\int_{\phi}P\big(\Theta\mid\phi,h\big)\,P\big(\phi\mid h\big)\,d\phi$$
+
+    $$\Theta=\big\{\theta_{s,a}\mid s\in S,\ a\in A\big\},\qquad
+      \Theta_t=\big\{\theta_{s_1,a_1},\dots,\theta_{s_t,a_t}\big\}$$
+
+    $$P\big(\Theta\mid\phi,h\big)
+      =P\big(\theta_{s_1,a_1}\mid\phi,h\big)\,
+       P\big(\theta_{s_2,a_2}\mid\Theta_1,\phi,h\big)\cdots
+       P\big(\theta_{s_T,a_T}\mid\Theta_{T-1},\phi,h\big)\,
+       P\big(\Theta\setminus\Theta_T\mid\Theta_T,\phi,h\big)$$
+
+    <p>Written this way the chain can be stopped at any point: the first $T$ factors are
+    the parameters the simulation actually touched, and the last factor is everything it
+    never asked for.</p>
+
+    <p>If the transition parameters for $(\theta,\phi)$ at different states $s$ and
+    actions $a$ are independent, we can completely forgo sampling a complete $P$, and
+    instead draw any necessary parameters individually for each state-action pair.</p>
+
+    <h3>Measuring</h3>
+
+    <p>The metric in the evaluation is the <u>total undiscounted reward over many
+    steps</u>, while the paper optimises for the <u>discounted reward from the start
+    state</u>.</p>
+
+    <p><strong>Results:</strong> a planning-time / performance trade-off; performance
+    scales as a function of planning time.</p>
+  </div>
+
+  <!-- ============================================================ PAGE 6 -->
+  <div class="page" id="pg6">
+    <div class="page-number">Page 6</div>
+
+    <p>Compatible with arbitrary <u>priors</u> $(P)$.</p>
+
+    <h3>Motivation</h3>
+
+    <ul>
+      <li>solve large tasks with uncertainty about the dynamics;</li>
+      <li>take advantage of <u>structured prior knowledge</u> &mdash; sample the latent
+        parameters; &ldquo;transitions correlated&rdquo;; an arbitrary prior can be
+        plugged in;</li>
+      <li>rewards with discounts.</li>
+    </ul>
+
+    <p><strong>Formalism:</strong> Bayesian <u>model-based RL</u> &mdash; a distribution
+    over $R$ and $P$.</p>
+
+    <h3>Evaluation: the infinite grid task</h3>
+
+    <div class="figure">
+      <img src="images/grid_task.png" alt="The infinite grid task: reward depends on a row parameter and a column parameter, so the cells are correlated">
+      <div class="caption">A 2D grid in which a cell's reward is governed by a row
+      goodness parameter and a column goodness parameter. Learning that a column is good
+      says something about every cell in it &mdash; which is exactly the structured prior
+      the method is built to exploit.</div>
+    </div>
+
+    <h3>The problem, stated twice</h3>
+
+    <p>A typical MDP $M=\langle S,A,P,R,\gamma\rangle$, but $P$ is a <u>latent
+    variable</u> with <u>prior $P(P)$</u> &mdash; arbitrary, or carrying prior
+    knowledge.</p>
+
+    <p><strong>Goal:</strong> find an exploration policy that maximises the expected sum
+    of discounted rewards, over all possible dynamics that can happen:</p>
+
+    $$\int_{P}P(P)\;\mathbb{E}_{M(P)}
+      \left[\sum_{t=0}^{\infty}\gamma^{t}r_t\;\middle|\;s_0=s,\ h_0=s\right]dP$$
+
+    <p>Equivalent to solving an augmented MDP in belief space with <u>known
+    dynamics</u> $(P^{+})$:</p>
+
+    $$P^{+}\big(\langle s,h\rangle,a,\langle s',h'\rangle\big)
+      =\Ind\big[h'=h\,a\,s'\big]\int_{P}P(s,a,s')\,P\big(P\mid h\big)\,dP$$
+
+    <p class="marginal">The integral is over all possible transitions, weighted according
+    to the current posterior.</p>
+  </div>
+
+  <!-- ============================================================ PAGE 7 -->
+  <div class="page" id="pg7">
+    <div class="page-number">Page 7</div>
+
+    <h3>The major obstacle</h3>
+
+    <p>Computationally intractable to solve &mdash; except for bandits (MAB), where the
+    state space is just the posterior over transition states. Previous approaches did not
+    scale, and did not work with any prior but Dirichlet-multinomial models.</p>
+
+    <h3>Monte Carlo tree search &nbsp;<span style="font-size:0.8em">(Kocsis &amp; Szepesv&aacute;ri, 2006)</span></h3>
+
+    <div class="figure">
+      <img src="images/mcts_cycle.png" alt="The four stages of Monte Carlo tree search: selection, expansion, rollout and back-up">
+      <div class="caption">Selection $\rightarrow$ expansion $+$ rollout $\rightarrow$
+      update (back up).</div>
+    </div>
+
+    <p>A <u>forward search</u>, <u>online</u> algorithm that <u>averages
+    simulations</u>:</p>
+
+    <ul>
+      <li>start from the root node: the current state;</li>
+      <li>run a simulation down the tree;</li>
+      <li>when it gets to a <u>leaf node</u>, run the <u>rollout policy</u> to get the
+        value simulated;</li>
+      <li>back up the reward of each node on the path to the root, for this single
+        simulation;</li>
+      <li>average over simulations on the path.</li>
+    </ul>
+
+    <p><strong>UCB:</strong> upper confidence bounds. &nbsp;
+       <strong>UCT:</strong> UCB applied to trees.</p>
+
+    <p>In one simulation, treat each <strong>state node</strong> as a multi-armed bandit
+    problem (use UCB1). The state node decides where to go in the tree $\triangle$ put
+    more effort where it seems fruitful &mdash; so that most of the rewards are seen.</p>
+
+    <h3>Solution 1: BA-UCT</h3>
+
+    <p>&ldquo;Bayes-adaptive&rdquo; UCT: leverage a modern sample-based MDP solver,
+    MCTS&nbsp;/&nbsp;UCT, applied to the BAMDP.</p>
+
+    <p><strong>Issue:</strong> expensive <u>belief updates</u> at every tree node.
+    Multiple simulations, each with integrating over the posterior and sampling the
+    transition from the posterior &mdash; a belief update. On the order of $100\times$
+    simulations for each, so many simulations must be run $\Downarrow$ Monte Carlo
+    &mdash; not feasible for generating priors.</p>
+
+    <h3>Solution 2: BA-UCT + root sampling &nbsp;<span style="font-size:0.8em">(Silver &amp; Veness, 2010)</span></h3>
+
+    <p>Sample $P$ at the root, once for each simulation:</p>
+
+    <ul>
+      <li>one belief update per step;</li>
+      <li>still Bayes-optimal in the limit;</li>
+      <li>use this single $P$ &mdash; the sampled dynamics &mdash; throughout the
+        simulation, with no update inside it.</li>
+    </ul>
+
+    <p><strong>Issue:</strong> wasteful sampling. Each simulation only requires a small
+    subset of all the parameters of $P$. What is wanted is a <u>factorisation of the
+    prior</u> &mdash; some conditional independence to develop &mdash; so that only the
+    parameters we need are sampled.</p>
+  </div>
+
+  <!-- ============================================================ PAGE 8 -->
+  <div class="page" id="pg8">
+    <div class="page-number">Page 8</div>
+
+    <h3>Solution 3: BA-UCT + RS + lazy sampling</h3>
+
+    <p>Sample the MDP parameters <u>on demand</u>, based on the current simulation.</p>
+
+    <p><strong>Idea:</strong> minimise sampling overhead, put more effort on search.
+    Walking down from the state node, sample only the necessary parameters.</p>
+
+    <h3>BA-UCT + RS + LS + rollout learning</h3>
+
+    <p>Learn a better <u>rollout policy online</u> $\Rightarrow$
+    <strong>Bayes-adaptive Monte Carlo planning</strong>.</p>
+
+    <div class="box theorem">
+      <div class="box-title">1-step rollout</div>
+      <p>Choose action $\pi_k(s_1)$ and simulate the system to get reward $r_1$; then use
+      this reward to update the estimate of the value function:</p>
+      $$V_{k+1}(s_1)=(1-\gamma)\,V_k(s_1)+\gamma\times r_1$$
+    </div>
+
+    <div class="figure">
+      <img src="images/solution_ladder.png" alt="Each solution fixes the issue the one above it leaves, ending at BAMCP">
+      <div class="caption">Each step answers the objection raised against the one above
+      it; together they are BAMCP.</div>
+    </div>
+
+    <h3>Evaluation</h3>
+
+    <ol>
+      <li><strong>Dearden's maze:</strong> $264$ states, with a sparse
+        Dirichlet-multinomial prior.</li>
+      <li><strong>2D maze with infinite state space:</strong> planning time $\uparrow$,
+        return $\uparrow$. <del>The prior of the transition distribution matters a
+        lot</del> &mdash; the prior affects behaviour and performance (return,
+        reward).</li>
+      <li><strong>Standard domains:</strong> double-loop, Grid&nbsp;5, Grid&nbsp;10,
+        Dearden maze.</li>
+    </ol>
+
+    <h3>Results</h3>
+
+    <p>BAMCP gets the best sum of rewards, despite the fact that it optimises for
+    <del>infinite</del> discounted rewards rather than the undiscounted sum.</p>
+
+    <p>Planning time $\uparrow$, return flat or $\downarrow$ for other algorithms
+    <del>because of over-exploration</del> &mdash; because they are too
+    <strong>optimistic</strong>.</p>
+
+    <h3>Appendix: how solution 2 is run</h3>
+
+    <ol>
+      <li>set up the MCMC at the root node;</li>
+      <li>feed the samples of $P$ to the UCT algorithm.</li>
+    </ol>
+  </div>
+
+  <hr style="margin: 40px 0;" />
+
+  <p class="marginal">Source: the handwritten notebook
+  <a href="/notes/reinforcement learning.pdf" target="_blank">reinforcement learning</a>,
+  eight pages. &nbsp;<a href="/notes/">&larr; all notes</a></p>
+
+</main>
+</body>
+</html>
