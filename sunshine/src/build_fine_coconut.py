@@ -533,8 +533,8 @@ def main():
     if not selftest and "--arcsec30" in sys.argv:
         # Decide on the 30 arc-sec grid instead, and carry the answer up as
         # the share of each 2.5 arc-min cell that passes. Medellin's cell
-        # already reaches 16.3 at its warmest 2.5 arc-min subcell against a
-        # 16.2 floor, so the Aburra valley is only just unresolved here.
+        # already reaches 16.40 at its warmest 2.5 arc-min subcell against a
+        # 16.35 floor, so the Aburra valley is only just unresolved here.
         from check_sites import COCONUT as _CO, NON_COCONUT as _NC
         probes = {n: (la, lo) for n, la, lo in list(_CO)+list(_NC)+SITES}
         fine_prefix = "/tmp/coconut30" if "--compare-contours" in sys.argv else None
@@ -739,7 +739,7 @@ def main():
               "criteria": THRESHOLDS,
               "grid": f"{FINE} per degree",
               "simplify_tolerance_deg": SIMPLIFY_TOL,
-              "rule": ("S = min(L1-1.2, L2-L2floor, L3-18.0, WQn-16.2; the last on land "
+              "rule": ("S = min(L1-1.2, L2-L2floor, L3-17.8, WQn-16.35; the last on land "
                        "only); L2floor = 15.0 - 0.10*max(0, WQn-20.0) on land, 15.0 over "
                        "water; WQn on a 2.5 arc-min grid, ERA5 terms block-repeated "
                        "from 0.25 deg"),

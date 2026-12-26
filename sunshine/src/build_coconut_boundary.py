@@ -52,37 +52,39 @@ nor humidity is a criterion.
 
   L2 >= 15.0 degC   coldest-month mean. Inflorescences abort below 15 degC,
                     so below this a stand cannot renew itself even where
-                    mature palms survive. Binds at Beihai (15.0); removes
-                    Perth (13.1), Sydney (12.6), San Diego (13.4), Malta
-                    (13.3).
-  L3 >= 18.0 degC   annual mean, a heat-sum floor. Lowered from 22: once the
+                    mature palms survive. Binds at Tenerife, coldest month
+                    15.0 against a floor of 14.96; Beihai is next, 15.0
+                    against 14.41. Removes Perth (13.1), Sydney (12.6),
+                    San Diego (13.4), Malta (13.3).
+  L3 >= 17.8 degC   annual mean, a heat-sum floor. Lowered from 22: once the
                     coldest month clears 15 degC, a low annual mean means
                     cool summers rather than cold winters, which slows growth
                     without killing. 22 was double-counting winter cold and
                     excluded equable oceanic climates where coconuts do grow
                     -- the Canaries, Madeira, Bermuda and coastal Peru, all of
                     which have a tiny annual swing and never freeze.
-  WQn >= 16.2 degC  warmest-quarter mean daily MINIMUM, applied only where
+  WQn >= 16.35 degC warmest-quarter mean daily MINIMUM, applied only where
                     WorldClim has land data. How cold it gets at night in the
                     growing season. This is what separates an equable coast
                     from a tropical highland and from a cold-current desert
-                    coast: Brasilia 16.3, Funchal 17.7, Trujillo 17.9, Lima
-                    18.9, La Paz 21.6, Hualien 23.7, Yonaguni 25.6 against
-                    Swakopmund 16.0, Walvis Bay 15.6, Antofagasta 15.8, Dalat
-                    15.2, Kunming 15.0, Iquique 14.5, Nairobi 14.4, Bogota
-                    8.4.
+                    coast: Medellin 16.4, Brasilia 16.5, Baguio 16.6, Trujillo
+                    18.3, Lima 18.9, Funchal 19.1, Tenerife 20.4, Hualien
+                    24.7, Yonaguni 25.3 against Swakopmund 16.3, Walvis Bay
+                    15.9, Nairobi 14.6, Dalat 13.9, Bogota 9.2. Note that the
+                    other two cold-current coasts in the set, Iquique 17.4 and
+                    Antofagasta 18.0, clear this floor and are excluded by the
+                    coldest month and the annual mean instead.
 
-                    The floor sits in a 0.3 degC window and that is worth
-                    stating plainly. Brasilia grows coconuts and reads 16.3;
-                    Swakopmund on the Namib coast does not and reads 16.0.
-                    The two are within 0.3 degC on this axis, within 0.1 on
-                    warmest-quarter mean, and Brasilia leads on coldest month
-                    (19.1 vs 16.2) and annual mean (22.2 vs 18.9) -- but
-                    those floors are pinned at 15.0 by Beihai and 18.1 by
-                    Funchal, so neither can do the separating. Night minimum
-                    is the only axis left, and 16.2 is the only value that
-                    admits Brasilia while excluding Swakopmund. At 16.0
-                    Swakopmund returns. A 0.2 degC margin is thin, and the
+                    The floor sits in a 0.10 degC window and that is worth
+                    stating plainly. Medellin grows coconuts and reads 16.40;
+                    Swakopmund on the Namib coast does not and reads 16.30.
+                    Neither of the other land criteria can do the separating:
+                    Swakopmund clears the coldest-month floor by 1.20 and the
+                    annual mean by 1.10, and both of those are pinned from
+                    above by Tenerife at +0.04 and +0.10, so neither can be
+                    raised to catch it. Night minimum is the only axis left,
+                    and 16.35 is the only value that admits Medellin while
+                    excluding Swakopmund. A 0.05 degC margin is thin, and the
                     classification of the Namib coast should be read as
                     marginal rather than settled.
 
@@ -425,7 +427,7 @@ def main():
         "type": "FeatureCollection",
         "properties": {
             "criteria": THRESHOLDS,
-            "rule": ("S = min(L1-1.2, L2-L2floor, L3-18.0, WQn-16.2; the last on land only); "
+            "rule": ("S = min(L1-1.2, L2-L2floor, L3-17.8, WQn-16.35; the last on land only); "
                      "L2floor = 15.0 - 0.10*max(0, WQn-20.0) on land, 15.0 over water; "
                      "viable where S >= 0"),
             "simplify_tolerance_deg": SIMPLIFY_TOL,
