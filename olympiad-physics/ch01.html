@@ -215,35 +215,65 @@
     $$ \frac{\partial^2 y(x,t)}{\partial x^2} = -\frac{\omega^2}{v^2} A\cos\left(\omega t - \frac{\omega}{v}x + \varphi\right) $$
     $$ \therefore \frac{\partial^2 y}{\partial t^2} = v^2 \frac{\partial^2 y}{\partial x^2} $$
 
-&lt;!--
-  From here the existing file is faithful to original pages 9-20.
-  Keep it unchanged, starting at:
+    <p><strong>Transverse wave equation of a light flexible string:</strong></p>
+    <img src="images/ch01_string_element.png" alt="Element of a light flexible string under tension" style="max-width: 46%; display: block; margin: 1em auto;">
+    <p>For the element $ds$, with tensions $T_1$ and $T_2$ at its two ends making angles $\alpha_1$ and $\alpha_2$ with the $x$ axis:</p>
+    $$ \begin{cases} T_2\sin\alpha_2 - T_1\sin\alpha_1 = \rho\,ds\,\dfrac{\partial^2 y}{\partial t^2} \\[6pt]
+                     T_2\cos\alpha_2 - T_1\cos\alpha_1 = 0 \end{cases} $$
+    <p>For small displacements,</p>
+    $$ \begin{cases} \cos\alpha_1 \approx \cos\alpha_2 \approx 1 \quad (\text{so } T_1 = T_2 = T) \\[6pt]
+                     \sin\alpha_1 \approx \tan\alpha_1 = \left.\dfrac{\partial y}{\partial x}\right|_{x}, \qquad
+                     \sin\alpha_2 \approx \tan\alpha_2 = \left.\dfrac{\partial y}{\partial x}\right|_{x+dx} \end{cases} $$
+    $$ \therefore \frac{\partial^2 y}{\partial t^2} = \frac{T}{\rho}\frac{\partial^2 y}{\partial x^2}
+       \qquad\Longrightarrow\qquad v = \sqrt{\frac{T}{\rho}} $$
 
-      <p><strong>Transverse wave equation of a light flexible string:</strong></p>
+    <p><strong>Speed of sound in a rarefied gas:</strong></p>
+    <p>The gas may be taken to undergo an adiabatic process as the wave passes, so $PV^\gamma = C$:</p>
+    $$ V^\gamma dP + \gamma P V^{\gamma-1} dV = 0 \qquad\Longrightarrow\qquad \frac{dP}{dV} = -\gamma\frac{P}{V} $$
+    <p>By the definition of the bulk modulus, $dP = -B\dfrac{dV}{V}$, so $B = -V\dfrac{dP}{dV} = \gamma P$, hence</p>
+    $$ v = \sqrt{\frac{B}{\rho}} = \sqrt{\frac{\gamma P}{\rho}} = \sqrt{\frac{\gamma R T}{\mu}} $$
 
-  NOTE ON IMAGES
-  - images/ch01_curvature.png is NEW: crop the y-x axis figure from the middle
-    of original page 3 (the curve with v, v_x, v_y and the angle theta).
-  - images/ch01_ellipse.png should be re-cropped from original page 4, where the
-    ellipse carries the labels A, B, C, P with v and v_0. It is currently
-    attached to substituted polar-coordinate text.
-  - images/ch01_cycloid.png should be the two-circle rolling figure on original
-    page 7 (labels P, A, B, O, C, O', P'), not a sliding-bead figure.
+    <p><strong>&lt;2&gt; Energy and energy flux of a wave:</strong></p>
+    $$ \begin{cases}
+      \text{Kinetic: } dE_k = \tfrac{1}{2}dm\,v^2 = \tfrac{1}{2}\rho\,dV\left(\dfrac{\partial y}{\partial t}\right)^2
+        = \tfrac{1}{2}\rho\,dV\,\omega^2A^2\sin^2\!\left(\omega t - \dfrac{\omega}{v}x\right) \\[10pt]
+      \text{Potential: } \dfrac{F}{S} = Y\dfrac{\partial y}{\partial x} \ \Rightarrow\ F = \dfrac{YS}{dx}\,dy = k\,dy
+      \end{cases} $$
+    $$ dE_p = \tfrac{1}{2}k(dy)^2 = \tfrac{1}{2}\frac{YS}{dx}(dy)^2 = \tfrac{1}{2}\left(\frac{dy}{dx}\right)^2 Y\,(S\,dx)
+            = \tfrac{1}{2}\left(\frac{dy}{dx}\right)^2 Y\,dV
+            = \tfrac{1}{2}\rho\,dV\,\omega^2A^2\sin^2\!\left(\omega t - \frac{\omega}{v}x\right) $$
+    $$ \therefore dE = \rho\,dV\,\omega^2A^2\sin^2\!\left(\omega t - \frac{\omega}{v}x\right) $$
+    <p>So for a plane harmonic wave:</p>
+    $$ \begin{cases}
+      \text{energy density } \varepsilon = \dfrac{dE}{dV} = \rho\,\omega^2A^2\sin^2\!\left(\omega t - \dfrac{\omega}{v}x\right) \\[10pt]
+      \text{energy flux density } \vec{I} = \varepsilon\,\vec{v}, \qquad
+      I = \bar{\varepsilon}\,v = \tfrac{1}{2}\rho A^2\omega^2 v
+      \end{cases} $$
+    <p>And for a spherical wave, $I_1\cdot 4\pi r_1^2 = I_2\cdot 4\pi r_2^2$, so</p>
+    $$ \frac{I_1}{I_2} = \frac{r_2^2}{r_1^2} = \frac{A_1^2}{A_2^2}
+       \qquad\Longrightarrow\qquad y = \frac{A_0 r_0}{r}\cos(\omega t - kr) $$
 
-  REMOVED, because they are not in the original notebook:
-  - "4) General circular motion" (a_t = beta*R etc.) - invented; it displaced
-    the Kepler ellipse, which is item 4) in the original.
-  - "5) General curvilinear motion (e.g. Ellipse)" with v_theta, v_r, a_theta,
-    a_r - substituted boilerplate; replaced above by the actual item 4).
-  - The four extra scalar kinematic equations under "2) Uniformly accelerated"
-    (v_t^2 - v_0^2 = 2as, s = (v_0+v_t)t/2, delta-s = aT^2) - not on page 4.
-  - "a_n = v^2/R = omega^2 R = omega v = 4 pi^2 R / T^2" extras under circular
-    motion - only v^2/R n-hat is on the page, with the similar-triangle argument.
-  - The Cartesian component expansions of v and a under "① Linear quantities".
-  - The cycloid tautochrone material (v = sqrt(2gy), t = pi sqrt(R/g)) that was
-    filed under simple harmonic motion - original page 7 derives the rolling
-    wheel instead.
--->
+    <p><strong>&lt;3&gt; Interference of waves:</strong></p>
+    $$ y_1(x_1, t) = A_1\cos\left(\omega t - \frac{\omega}{v}x_1 + \varphi_1\right), \qquad
+       y_2(x_2, t) = A_2\cos\left(\omega t - \frac{\omega}{v}x_2 + \varphi_2\right) $$
+    <p>At a point $P$ the two waves combine into a simple harmonic motion of the same frequency,</p>
+    $$ y(t) = y_1(x_1, t) + y_2(x_2, t) = A\cos(\omega t + \varphi) $$
+    <img src="images/ch01_wave_interference.png" alt="Phasor addition of two coherent waves" style="max-width: 44%; display: block; margin: 1em auto;">
+    $$ \Delta\varphi = (\varphi_1 - \varphi_2) - \frac{\omega}{v}(x_1 - x_2), \qquad
+       A = \sqrt{A_1^2 + A_2^2 + 2A_1A_2\cos\Delta\varphi} $$
+    <p>When $\Delta\varphi = 2k\pi$ the interference is constructive and $A = A_1 + A_2$.</p>
+    <p>When $\Delta\varphi = (2k+1)\pi$ the interference is destructive and $A = |A_1 - A_2|$.</p>
+
+    <p><strong>&lt;4&gt; Standing waves</strong> &mdash; in essence the interference of two waves:</p>
+    $$ \text{left-travelling } y_1(x,t) = A\cos\left(\omega t + \frac{2\pi x}{\lambda}\right), \qquad
+       \text{right-travelling } y_2(x,t) = A\cos\left(\omega t - \frac{2\pi x}{\lambda}\right) $$
+    $$ \therefore y(x,t) = y_1(x,t) + y_2(x,t) = 2A\cos\frac{2\pi x}{\lambda}\cos\omega t $$
+    $$ \begin{cases}
+      \dfrac{2\pi x}{\lambda} = k\pi, \ \text{i.e. } x = k\dfrac{\lambda}{2}: & \text{the amplitude is largest &mdash; an antinode} \\[8pt]
+      \dfrac{2\pi x}{\lambda} = (2k+1)\dfrac{\pi}{2}, \ \text{i.e. } x = (2k+1)\dfrac{\lambda}{4}: & \text{the amplitude is zero &mdash; a node}
+      \end{cases} $$
+    <p>Both ends of a vibrating string must be nodes, so its length satisfies $L = k\dfrac{\lambda}{2}$.</p>
+    <p>The motion of an extranuclear electron around the nucleus is a matter wave, so the orbit circumference satisfies $2\pi R = k\lambda$.</p>
 
     <p><strong>④ Particle Dynamics:</strong></p>
     <p>Instantaneous effect: $\vec{F} = m\vec{a} = m\frac{d\vec{v}}{dt}$</p>
@@ -269,8 +299,14 @@
 
     <p><strong>3) Moments of inertia of typical geometric bodies:</strong></p>
     <p><strong>&lt;1&gt; Ring</strong></p>
-    <img src="images/ch01_ring.png" alt="Moment of inertia of a ring" style="max-width: 20%; display: block; margin: 1em auto;">
+    <img src="images/ch01_ring.png" alt="Moment of inertia of a ring, about the normal axis and about a diameter" style="max-width: 28%; display: block; margin: 1em auto;">
+    <p>About the axis &#9312; normal to its plane:</p>
     $$ I_1 = \int r^2 dm = mR^2 $$
+    <p>About a diameter &#9313;, where the element at angle $\theta$ lies a distance $R\cos\theta$ from the axis:</p>
+    $$ I_2 = 4\int_0^{\pi/2} r^2\,\frac{R\,d\theta}{2\pi R}\,m
+           = 4\int_0^{\pi/2} \frac{R^2\cos^2\theta\,d\theta}{2\pi}\,m
+           = \frac{2mR^2}{\pi}\int_0^{\pi/2}\frac{1+\cos 2\theta}{2}\,d\theta
+           = \frac{1}{2}mR^2 $$
     <p><strong>&lt;2&gt; Disk</strong></p>
     <img src="images/ch01_disk.png" alt="Moment of inertia of a disk" style="max-width: 20%; display: block; margin: 1em auto;">
     $$ I_2 = \int_0^R r^2 \frac{2\pi r dr}{\pi R^2} m = \frac{2m}{R^2}\int_0^R r^3 dr = \frac{1}{2}mR^2 $$
@@ -328,44 +364,44 @@
     $$ \therefore E = \frac{1}{2}m\frac{L^2}{m^2r^2\sin^2\theta} - \frac{GmM}{r} = \frac{L^2(1+\tan^2\theta)}{2mr^2\tan^2\theta} - \frac{GmM}{r} = \frac{L^2}{2mr^2\tan^2\theta} + \frac{L^2}{2mr^2} - \frac{GmM}{r} $$
     <p>Solving gives:</p>
     $$ \tan^2\theta = \frac{L^2}{2mr^2} / \left(E + \frac{GmM}{r} - \frac{L^2}{2mr^2}\right) = \frac{L^2}{2mr^2E + 2GmMmr - L^2} $$
-    $$ \therefore \tan\theta = \frac{L}{\sqrt{2mE\left[\left(r+\frac{GmM}{2E}\right)^2 - \left(\frac{GmM}{2E}\right)^2 + \frac{L^2}{2mE}\right]}} \quad \text{&lt;2&gt;} $$
+    $$ \therefore \tan\theta = \frac{L}{\sqrt{2mE\left[\left(r+\frac{GmM}{2E}\right)^2 - \left(\frac{GmM}{2E}\right)^2 - \frac{L^2}{2mE}\right]}} \quad \text{&lt;2&gt;} $$
     <p>Since $y = r\sin\alpha$, $x = r\cos\alpha$, equation &lt;1&gt; becomes:</p>
     $$ \frac{\sin\alpha \, dr + r\cos\alpha \, d\alpha}{\cos\alpha \, dr - r\sin\alpha \, d\alpha} = \frac{\tan\alpha - \tan\theta}{1 + \tan\alpha\tan\theta} = -\frac{1}{\tan\theta} + \frac{\frac{1}{\tan\alpha}+\tan\alpha}{1+\tan\alpha\tan\theta} $$
     <p>Separating variables gives:</p>
     $$ \frac{dr}{r\tan\theta} = -d\alpha $$
     <p>Substituting &lt;2&gt; yields:</p>
-    $$ \frac{L \, dr}{r\sqrt{2mE\left[\left(r+\frac{GmM}{2E}\right)^2 - \left(\frac{GmM}{2E}\right)^2 + \frac{L^2}{2mE}\right]}} = -d\alpha \quad \text{&lt;3&gt;} $$
+    $$ \frac{L \, dr}{r\sqrt{2mE\left[\left(r+\frac{GmM}{2E}\right)^2 - \left(\frac{GmM}{2E}\right)^2 - \frac{L^2}{2mE}\right]}} = -d\alpha \quad \text{&lt;3&gt;} $$
     <p>Let $u = \frac{1}{r}$, then:</p>
-    $$ \frac{L\left(-\frac{du}{u^2}\right)}{\frac{1}{u}\sqrt{2mE\left[\left(\frac{1}{u}+\frac{GmM}{2E}\right)^2 - \left(\frac{GmM}{2E}\right)^2 + \frac{L^2}{2mE}\right]}} = -d\alpha $$
+    $$ \frac{L\left(-\frac{du}{u^2}\right)}{\frac{1}{u}\sqrt{2mE\left[\left(\frac{1}{u}+\frac{GmM}{2E}\right)^2 - \left(\frac{GmM}{2E}\right)^2 - \frac{L^2}{2mE}\right]}} = -d\alpha $$
     <p>Simplifying gives:</p>
-    $$ \frac{du}{\sqrt{\frac{2mE}{L^2} + \left(\frac{GmM}{L^2}\right)^2 - \left(u - \frac{GmM}{L^2}\right)^2}} = d\alpha \quad \text{&lt;4&gt;} $$
-    <p>Let $u - \frac{GmM}{L^2} = \sqrt{\frac{2mE}{L^2} + \left(\frac{GmM}{L^2}\right)^2} \cos\beta$, then $d\beta = -d\alpha$.</p>
-    $$ \therefore u - \frac{GmM}{L^2} = \sqrt{\frac{2mE}{L^2} + \left(\frac{GmM}{L^2}\right)^2} \cos\alpha $$
+    $$ \frac{du}{\sqrt{\frac{2mE}{L^2} + \left(\frac{GMm^2}{L^2}\right)^2 - \left(u - \frac{GMm^2}{L^2}\right)^2}} = d\alpha \quad \text{&lt;4&gt;} $$
+    <p>Let $u - \frac{GMm^2}{L^2} = \sqrt{\frac{2mE}{L^2} + \left(\frac{GMm^2}{L^2}\right)^2} \cos\beta$, then $d\beta = -d\alpha$.</p>
+    $$ \therefore u - \frac{GMm^2}{L^2} = \sqrt{\frac{2mE}{L^2} + \left(\frac{GMm^2}{L^2}\right)^2} \cos\alpha $$
     <p>Substitute $u = \frac{1}{\sqrt{x^2+y^2}}$ and $\cos\alpha = \frac{x}{\sqrt{x^2+y^2}}$ into the above equation to get:</p>
-    $$ \frac{1}{\sqrt{x^2+y^2}} = \frac{GmM}{L^2} + \frac{\sqrt{2mEL^2 + (GmM)^2}}{L^2} \frac{x}{\sqrt{x^2+y^2}} \quad \text{&lt;5&gt;} $$
+    $$ \frac{1}{\sqrt{x^2+y^2}} = \frac{GMm^2}{L^2} + \frac{\sqrt{2mEL^2 + (GMm^2)^2}}{L^2} \frac{x}{\sqrt{x^2+y^2}} \quad \text{&lt;5&gt;} $$
     <p>Rearranging yields:</p>
-    $$ \frac{y^2}{-\frac{L^2}{2mE}} + \frac{\left(x - \frac{\sqrt{(GmM)^2+2mEL^2}}{2mE}\right)^2}{\left(\frac{GmM}{2E}\right)^2} = 1 \quad \text{&lt;6&gt;} $$
+    $$ \frac{y^2}{-\frac{L^2}{2mE}} + \frac{\left(x - \frac{\sqrt{(GMm^2)^2+2mEL^2}}{2mE}\right)^2}{\left(\frac{GmM}{2E}\right)^2} = 1 \quad \text{&lt;6&gt;} $$
 
     <p><strong>1. If $E = 0$:</strong></p>
     <p>For equation &lt;5&gt; we have:</p>
-    $$ \frac{1}{\sqrt{x^2+y^2}} = \frac{GmM}{L^2} + \frac{GmM}{L^2}\frac{x}{\sqrt{x^2+y^2}} $$
+    $$ \frac{1}{\sqrt{x^2+y^2}} = \frac{GMm^2}{L^2} + \frac{GMm^2}{L^2}\frac{x}{\sqrt{x^2+y^2}} $$
     <p>Simplifying gives:</p>
-    $$ 1 - \frac{2GmM}{L^2}x = \left(\frac{GmM}{L^2}\right)^2 y^2 $$
+    $$ 1 - \frac{2GMm^2}{L^2}x = \left(\frac{GMm^2}{L^2}\right)^2 y^2 $$
     <p>This is the equation of a parabola. &lt;7&gt;</p>
 
     <p><strong>2. If $E > 0$:</strong></p>
     <p>For equation &lt;6&gt; we have $-\frac{L^2}{2mE} &lt; 0$,</p>
-    $$ \therefore \frac{\left(x-\frac{\sqrt{(GmM)^2+2mEL^2}}{2mE}\right)^2}{\left(\frac{GmM}{2E}\right)^2} - \frac{y^2}{\left(\sqrt{\frac{L^2}{2mE}}\right)^2} = 1 $$
+    $$ \therefore \frac{\left(x-\frac{\sqrt{(GMm^2)^2+2mEL^2}}{2mE}\right)^2}{\left(\frac{GmM}{2E}\right)^2} - \frac{y^2}{\left(\sqrt{\frac{L^2}{2mE}}\right)^2} = 1 $$
     <p>This is a hyperbola. &lt;8&gt;</p>
 
     <p><strong>3. If $E &lt; 0$:</strong></p>
     <p>For equation &lt;6&gt; we have $-\frac{L^2}{2mE} > 0$,</p>
-    $$ \therefore \frac{\left(x-\frac{\sqrt{(GmM)^2+2mEL^2}}{2mE}\right)^2}{\left(\frac{GmM}{2E}\right)^2} + \frac{y^2}{\left(\sqrt{-\frac{L^2}{2mE}}\right)^2} = 1 $$
+    $$ \therefore \frac{\left(x-\frac{\sqrt{(GMm^2)^2+2mEL^2}}{2mE}\right)^2}{\left(\frac{GmM}{2E}\right)^2} + \frac{y^2}{\left(\sqrt{-\frac{L^2}{2mE}}\right)^2} = 1 $$
     <p>This is an ellipse. &lt;9&gt;</p>
 
-    <p>$\Delta$ When $(GmM)^2 + 2mEL^2 = 0$, i.e., $E = -\frac{(GmM)^2}{2mL^2} = -\frac{G^2mM^2}{2L^2}$,</p>
+    <p>$\Delta$ When $(GMm^2)^2 + 2mEL^2 = 0$, i.e., $E = -\frac{(GMm^2)^2}{2mL^2} = -\frac{G^2M^2m^3}{2L^2}$,</p>
     <p>equation &lt;9&gt; becomes $x^2 + y^2 = \left(-\frac{GmM}{2E}\right)^2$, which is the equation of a circle.</p>
-    <p>$\Delta$ When $E &lt; -\frac{GmM^2G}{2L^2}$, this situation does not exist ($\Delta &lt; 0$).</p>
+    <p>$\Delta$ When $E &lt; -\frac{G^2M^2m^3}{2L^2}$, this situation does not exist ($\Delta &lt; 0$).</p>
 
 <img src="images/ch01_orbit_families.png" alt="Families of orbits for same angular momentum and different energies" style="max-width: 60%; display: block; margin: 1em auto;">
 
