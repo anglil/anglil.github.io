@@ -447,7 +447,12 @@ def refine_wqn_30s(start_25, land_25, probes=None, gate_25=None, coast_25=None,
                 continue
             br, bc = rr_i[k]+rlo-r0, cc_i[k]+clo
             has_wc = bool(ln[br, bc])
-            probe_out[nm] = {"wqn30": round(float(wqn_keep[br, bc]), 1) if has_wc else None,
+            # Four decimals, not one. The WQn margins quoted in the write-up
+            # are differences against 16.35, so a value rounded to a tenth
+            # quantises every margin to 0.05: Medellin's +0.0833 was reported
+            # as +0.05 and Swakopmund's -0.0167 as -0.05. The verdict never
+            # used the rounded value, but anything reading this field did.
+            probe_out[nm] = {"wqn30": round(float(wqn_keep[br, bc]), 4) if has_wc else None,
                              "S30": round(float(Sb[br, bc]), 2),
                              "land": True, "worldclim": has_wc, "dist2": int(d2[k]),
                              "snapped_km": round(float(np.sqrt(d2[k]))*0.927, 1)}
@@ -618,13 +623,16 @@ def main():
             r = int((90.0-la)*FINE); c = int((lo+180.0)*FINE)
             p = probe30.get(nm)
             if p is not None:
-                # point verdict at 30 arc-sec; the enclosing cell's pass
-                # fraction is kept alongside it as context, not as the answer
+                # Point verdict at 30 arc-sec. The enclosing cell's pass
+                # fraction is deliberately NOT stored: it duplicates
+                # coconut_frac_025_v1, which is what the page shades, and the
+                # copy silently went stale -- ten sites drifted by up to 0.69,
+                # Cali holding 1.00 against 0.31 in the layer, and a paragraph
+                # of the write-up was written off the wrong one. Read the
+                # layer; see check_sites.pass_fraction().
                 got = bool(p["S30"] >= 0 and p["land"])
                 scored[nm] = {"lat": la, "lon": lo, "expected": want, "got": got,
-                              "wqn30": p["wqn30"], "S30": p["S30"],
-                              "cell_pass_fraction": round(float(
-                                  frac25[r, c]) if frac25 is not None else 0.0, 2)}
+                              "wqn30": p["wqn30"], "S30": p["S30"]}
             else:
                 got = bool(viable[r, c] and land[r, c])
                 scored[nm] = {"lat": la, "lon": lo, "expected": want, "got": got,
@@ -718,6 +726,11 @@ def main():
         print(f"  contouring at {csub*30} arc-sec cells "
               f"({cROWS}x{cCOLS}); viable {st['viable']:,}, "
               f"partly {st['partly']:,}", flush=True)
+    # The night minimum is refined to 30 arc-sec only when --arcsec30 ran; the
+    # rule string has to say which, or it describes a grid the numbers did not
+    # come from.
+    wqn_grid = "30 arc-sec" if ("--arcsec30" in sys.argv and not selftest) \
+        else f"{60/FINE:g} arc-min"
     B.RES, B.ROWS, B.COLS = cRES, cROWS, cCOLS
     lines = B.contours_lonlat(cS)
     print(f"  raw contours {len(lines)}, "
@@ -737,11 +750,15 @@ def main():
     gj = {"type": "FeatureCollection",
           "properties": {
               "criteria": THRESHOLDS,
-              "grid": f"{FINE} per degree",
+              # Report the grid the line was actually contoured on, not FINE.
+              # With --contour-sub the two differ: v13 was cut at csub=2, one
+              # arc-minute, while this field said "24 per degree" and sent a
+              # reader looking for a 2.5 arc-min lattice that is not there.
+              "grid": f"{round(1.0/cRES)} per degree",
               "simplify_tolerance_deg": SIMPLIFY_TOL,
               "rule": ("S = min(L1-1.2, L2-L2floor, L3-17.8, WQn-16.35; the last on land "
                        "only); L2floor = 15.0 - 0.10*max(0, WQn-20.0) on land, 15.0 over "
-                       "water; WQn on a 2.5 arc-min grid, ERA5 terms block-repeated "
+                       f"water; WQn on a {wqn_grid} grid, ERA5 terms block-repeated "
                        "from 0.25 deg"),
               "note": ("the line is contoured on the fine grid; the page tints from "
                        "coconut_frac_025_v1, the share of each 0.25 deg cell's land "

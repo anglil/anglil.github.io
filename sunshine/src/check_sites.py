@@ -174,7 +174,7 @@ def main():
               f"build; the tally above is authoritative and CI will refresh the "
               f"file on the next run.")
     score_drawn_line(fine)
-    check_pass_fractions(fine)
+    report_pass_fractions(fine)
     fine = {"sites": fine}
     moved = [n for n, d in fine["sites"].items()
              if d.get("snapped_km", 0) > 0.0]
@@ -250,57 +250,53 @@ def score_drawn_line(fine_sites):
     return n
 
 
-def check_pass_fractions(fine_sites):
-    """Cross-check each site's stored pass fraction against the shipped layer.
+def pass_fraction(lat, lon):
+    """The share of a site's 0.25 deg cell whose land clears the conjunction.
 
-    Both are meant to be one quantity, the share of a site's 0.25 deg cell
-    whose land clears the conjunction, but they come from different places:
-    cell_pass_fraction is written into coconut_fine_sites.json by a build,
-    while coconut_frac_025_v1.b64 is the layer the page shades. A build that
-    is not rerun after a threshold moves leaves the two disagreeing and
-    nothing noticed. Ten sites were out by more than 0.02 before this check
-    existed, the worst by 0.69 -- Cali read 1.00 in the JSON against 0.31 in
-    the layer, Medellin 0.28 against 0.00 -- and a paragraph of the paper was
-    written off the wrong one.
-
-    Where they differ, believe the layer: it is what the page draws, and it
-    is what the published boundary says. Sampling each cell's land against
-    that boundary tracks the layer to within 0.07 at every disagreeing site
-    and misses the JSON by as much as 0.7. The fix is to rerun
-    build_fine_coconut.py, never to hand-edit either file.
+    Read from coconut_frac_025_v1.b64, which is what the page shades. This used
+    to be duplicated into coconut_fine_sites.json as cell_pass_fraction, and the
+    copy went stale: ten of 92 sites drifted by more than 0.02 and the worst by
+    0.69, Cali holding 1.00 against 0.31 in the layer. Sampling each cell's land
+    against the published boundary -- a third measurement, independent of both --
+    tracked the layer to within 0.07 everywhere and missed the stored values by
+    up to 0.7, and recomputing from raw WorldClim 30 arc-sec tmin agreed with the
+    layer at 85 of 91 sites. The duplicate is gone; this is the only reader.
     """
     sun = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     path = os.path.join(sun, "coconut_frac_025_v1.b64")
     if not os.path.exists(path):
-        print("\n(no coconut_frac_025_v1.b64; skipping the pass-fraction check)")
-        return 0
-    frac = load_scaled(path, 1, 1.0)[0] / 100.0
-    bad, seen = [], 0
-    for name, d in fine_sites.items():
-        got = d.get("cell_pass_fraction")
-        if got is None:
+        return None
+    frac = load_scaled(path, 1, 1.0)[0]
+    r = int(round((90.0 - lat) / 0.25 - 0.5))
+    c = int(round((lon + 180.0) / 0.25 - 0.5))
+    return float(frac[r, c]) / 100.0
+
+
+def report_pass_fractions(fine_sites):
+    """Print the presence locations whose cell is only partly viable."""
+    stale = [n for n, d in fine_sites.items() if "cell_pass_fraction" in d]
+    if stale:
+        print(f"\n  note: {len(stale)} site records still carry cell_pass_fraction. "
+              f"That field was removed because it duplicated "
+              f"coconut_frac_025_v1 and went stale; rerun build_fine_coconut.py.")
+    # Only presence locations are interesting here. An absence sitting at 0.00
+    # is the envelope agreeing with the reference set; a presence below 1.00 is
+    # a classification resting on part of a cell, which is worth seeing.
+    pres = {n for n, _, _ in COCONUT}
+    rows = []
+    for n, d in fine_sites.items():
+        if n not in pres:
             continue
-        seen += 1
-        r = int(round((90.0 - d["lat"]) / 0.25 - 0.5))
-        c = int(round((d["lon"] + 180.0) / 0.25 - 0.5))
-        want = float(frac[r, c])
-        if abs(want - got) > 0.02:
-            bad.append((abs(want - got), name, got, want))
-    print("\nPass fraction: coconut_fine_sites.json against coconut_frac_025_v1")
-    if not bad:
-        print(f"  all {seen} sites agree within 0.02")
-        return 0
-    bad.sort(reverse=True)
-    print(f"  {len(bad)} of {seen} sites disagree by more than 0.02. The layer is "
-          f"the one the page draws and the one the boundary agrees with, so the "
-          f"stored values are stale:")
-    for _, name, got, want in bad[:12]:
-        print(f"    {name:16s} json {got:5.2f}   layer {want:5.2f}")
-    if len(bad) > 12:
-        print(f"    ... and {len(bad) - 12} more")
-    print("  rerun src/build_fine_coconut.py to regenerate coconut_fine_sites.json; "
-          "do not quote cell_pass_fraction from it until you have.")
-    return len(bad)
+        f = pass_fraction(d["lat"], d["lon"])
+        if f is not None and f < 1.0:
+            rows.append((f, n))
+    if not rows:
+        return
+    rows.sort()
+    print("\nPresence locations on a partly viable cell (share of the cell's land "
+          "that passes, from coconut_frac_025_v1)")
+    for f, n in rows:
+        print(f"    {n:16s} {f:5.2f}")
 
 
 if __name__ == "__main__":
