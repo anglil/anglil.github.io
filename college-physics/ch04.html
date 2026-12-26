@@ -75,9 +75,9 @@
 
   <h3>III. Interference of Light</h3>
   <p><strong>1. Conditions for Interference</strong></p>
-  <p>Superposition of waves requires the same vibration direction, same frequency, and constant phase difference. The optical disturbance is described by the electric field vector $\vec{E}(P, t) = \vec{E}_0(P) \cos[\omega t - \varphi(P)]$. In an isotropic medium, it can be represented by a complex scalar $u(P, t) = A(P) e^{-i[\omega t - \varphi(P)]} = u(P) e^{-i\omega t}$.</p>
-  <p>The light intensity is $I(P) = [A(P)]^2 = |u(P)|^2$. In a linear medium, $u(P) = u_1(P) + u_2(P)$:</p>
-  $$ I(P) = I_1(P) + I_2(P) + 2\sqrt{I_1(P) I_2(P)} \cos[\varphi_1(P) - \varphi_2(P)] $$
+  <p>Superposition of waves requires the same vibration direction, same frequency, and constant phase difference. The optical disturbance is described by the electric field vector $\vec{E}(P, t) = \vec{E}_0(P) \cos[\omega t - \varphi(P)]$. In an isotropic medium, and where the paraxial condition holds, it can be represented by a complex scalar $u(P, t) = A(P) e^{-i[\omega t - \varphi(P)]} = u(P) e^{-i\omega t}$.</p>
+  <p>The light intensity is $I(P) = [A(P)]^2 = u^*(P)\,u(P) = |u(P)|^2$. In a linear medium, $u(P) = u_1(P) + u_2(P)$, so</p>
+  $$ \begin{aligned} I(P) &= u^*(P)\,u(P) = \left[u_1^*(P) + u_2^*(P)\right]\left[u_1(P) + u_2(P)\right] \\ &= [A_1(P)]^2 + [A_2(P)]^2 + A_1(P)A_2(P)\left[e^{-i\varphi_1(P) + i\varphi_2(P)} + e^{i\varphi_1(P) - i\varphi_2(P)}\right] \\ &= I_1(P) + I_2(P) + 2\sqrt{I_1(P) I_2(P)} \cos[\varphi_1(P) - \varphi_2(P)] \end{aligned} $$
   <p>If the two amplitudes are equal ($I_1 = I_2 = A^2$), then $I(P) = 4A^2 \cos^2 \frac{\varphi_1 - \varphi_2}{2}$. Fringe visibility is defined as $\gamma = \frac{I_{max} - I_{min}}{I_{max} + I_{min}}$.</p>
 
   <p><strong>2. Temporal Coherence</strong></p>
@@ -105,11 +105,16 @@
   <p><strong>6. Amplitude Splitting Method</strong></p>
   <ul>
     <li><strong>Wedge-shaped equal thickness fringes:</strong> Path difference $\delta = 2nh + \frac{\lambda}{2}$.
-      <br>Constructive: $\delta = k\lambda$. Destructive: $\delta = (2k+1)\frac{\lambda}{2}$.
-      <br>Fringe spacing $\Delta x = \frac{\lambda}{2n\theta}$, thickness difference between fringes $\Delta h = \frac{\lambda}{2n}$.
+      <br>Constructive: $2nh + \frac{\lambda}{2} = k\lambda$ ($k = 1, 2, 3, \dots$). Destructive: $2nh + \frac{\lambda}{2} = (2k+1)\frac{\lambda}{2}$ ($k = 0, 1, 2, \dots$).
+      <br>Thickness difference between two bright (or dark) fringes $\Delta h = \frac{\lambda}{2n}$.
+      <br>On the wedge face $x = \frac{h}{\sin\theta} \approx \frac{h}{\theta}$, so the fringes sit at
+      $$ x = \left(k - \tfrac{1}{2}\right)\frac{\lambda}{2n\theta} \ \ (\text{bright},\ k = 1, 2, 3, \dots), \qquad x = k\,\frac{\lambda}{2n\theta} \ \ (\text{dark},\ k = 0, 1, 2, \dots) $$
+      <br>giving a fringe spacing $\Delta x = \frac{\lambda}{2n\theta}$.
     </li>
-    <li><strong>Newton's rings:</strong> Equal thickness fringes with $\delta = 2h + \frac{\lambda}{2}$. Using $r^2 \approx 2Rh$:
-      <br>Constructive radius: $r = \sqrt{\frac{(2k-1)R\lambda}{2}}$. Destructive radius: $r = \sqrt{kR\lambda}$.
+    <li><strong>Newton's rings:</strong> Equal thickness fringes with $\delta = 2h + \frac{\lambda}{2}$.
+      <br>Constructive: $2h + \frac{\lambda}{2} = k\lambda$ ($k = 1, 2, 3, \dots$). Destructive: $2h + \frac{\lambda}{2} = (2k+1)\frac{\lambda}{2}$ ($k = 0, 1, 2, \dots$), so the height difference of two bright (or dark) rings is $\Delta h = \frac{\lambda}{2}$.
+      <br>Using $r^2 = R^2 - (R - h)^2 \approx 2Rh$:
+      <br>Constructive radius: $r = \sqrt{\frac{(2k-1)R\lambda}{2}}$ ($k = 1, 2, 3, \dots$). Destructive radius: $r = \sqrt{kR\lambda}$ ($k = 0, 1, 2, \dots$).
       <br>Difference of squared radii: $\Delta r^2 = R\lambda$.
     </li>
     <li><strong>Thin film equal inclination fringes:</strong> Path difference $\delta = 2h\sqrt{n^2 - \sin^2 i} + \frac{\lambda}{2}$, and with $\sin i = n \sin r$, $\delta = 2nh \cos r + \frac{\lambda}{2}$.
@@ -145,12 +150,18 @@
       Off-axis bright fringes have width $\Delta x \approx \frac{f\lambda}{a}$; the central bright fringe has width $\Delta x = 2f\tan\theta \approx 2f\sin\theta = \frac{2f\lambda}{a}$.
     </li>
     <li><strong>Circular Aperture:</strong> The first minimum occurs at $\sin\theta = 1.22 \frac{\lambda}{D}$. By the Rayleigh criterion the two diffraction patterns are just resolved when their angular separation equals their angular radius, so the minimum resolvable angle is $\delta\theta = 1.22\frac{\lambda}{D}$ and the resolving power is $R = \frac{1}{\delta\theta}$ (the two patterns add incoherently). Large diameter objective lenses (telescopes) or short wavelength light (electron microscopes) increase resolving power.</li>
-    <li><strong>Grating (N slits):</strong> The intensity distribution is:
-      $$ I_\theta = I_0 \left(\frac{\sin\beta}{\beta}\right)^2 \left(\frac{\sin N\gamma}{\sin\gamma}\right)^2, \quad \gamma = \frac{\pi d \sin\theta}{\lambda} $$
+    <li><strong>Grating (N slits), screen at the focal plane:</strong> The intensity distribution is:
+      $$ I_\theta = I_0 \left(\frac{\sin\beta}{\beta}\right)^2 \left(\frac{\sin N\gamma}{\sin\gamma}\right)^2, \quad \beta = \frac{\pi a \sin\theta}{\lambda}, \quad \gamma = \frac{\pi d \sin\theta}{\lambda} $$
+      <p>$\left(\frac{\sin N\gamma}{\sin\gamma}\right)^2$ is the <strong>multiple-beam interference factor</strong>:</p>
       <ul>
-        <li>Principal maxima: $d \sin\theta = k\lambda$. Intensity is $N^2 I_0$.</li>
-        <li>Dark fringes: $Nd \sin\theta = k'\lambda$ (where $k'$ is not a multiple of $N$). Between two principal maxima, there are $N-1$ dark fringes and $N-2$ secondary maxima.</li>
-        <li>Missing orders: Occur when $k = \pm \frac{d}{a} k''$.</li>
+        <li>Principal maxima: $\gamma = k\pi$, i.e. $d \sin\theta = k\lambda$ ($k = 0, \pm1, \pm2, \dots$) — all equally bright. Intensity is $N^2 I_0$.</li>
+        <li>Dark fringes: $N\gamma = k'\pi$, i.e. $Nd \sin\theta = k'\lambda$, with $k' = \pm1, \pm2, \dots, \pm(N-1)$ in each period (that is, $k'$ not a multiple of $N$).</li>
+        <li>Secondary maxima lie between two dark fringes; between two principal maxima there are $N-1$ dark fringes and $N-2$ secondary maxima.</li>
+      </ul>
+      <p>$\left(\frac{\sin\beta}{\beta}\right)^2$ is the <strong>single-slit diffraction factor</strong>:</p>
+      <ul>
+        <li>Dark fringes: $\beta = k''\pi$, i.e. $a \sin\theta = k''\lambda$ ($k'' = 1, 2, 3, \dots$).</li>
+        <li>Missing orders: where the two coincide, $k = \pm \frac{d}{a} k''$ ($k'' = 1, 2, 3, \dots$).</li>
       </ul>
       <p>Grating spectrum: under polychromatic illumination the spectrum consists of a number of narrow, tall lines of different colours.</p>
       <ul>

@@ -164,10 +164,10 @@
   <img src="images/topic_conductor_reflection.png" alt="Conductor reflection diagram" class="diagram-inline" style="max-width: 15%; float: right; margin: 10px;">
   <p>For a good conductor, $\frac{\sigma}{\varepsilon\omega} \gg 1$. Phase matching gives $k_x = k_x' = \beta_x + i \alpha_x \implies \alpha_x = 0, \beta_x = k_x$.</p>
   $$ \tilde{k}^2 = \beta^2 - \alpha^2 + 2i \vec{\alpha} \cdot \vec{\beta} \approx i \omega \mu \sigma $$
-  $$ \therefore \beta^2 - \alpha^2 \approx 0, \quad \alpha_z \beta_z = \frac{1}{2} \omega \mu \sigma \gg \frac{1}{2} k_x^2 $$
+  $$ \therefore \beta^2 - \alpha^2 \approx 0, \quad \vec{\alpha} \cdot \vec{\beta} = \alpha_z \beta_z = \frac{1}{2} \omega \mu \sigma = \frac{1}{2} \omega \mu \varepsilon_0 \left(\frac{\sigma}{\omega \varepsilon_0}\right) \gg \frac{1}{2} k^2 > \frac{1}{2} k_x^2 $$
   <p>So, $\alpha_z \approx \beta_z \approx \sqrt{\frac{\omega \mu \sigma}{2}}$, and $\beta_x \ll \beta_z$. The skin depth is $\delta = \frac{1}{\alpha_z} = \sqrt{\frac{2}{\omega \mu \sigma}}$.</p>
   $$ \tilde{\vec{H}} \approx \frac{1}{\omega\mu} (\beta_z + i\alpha_z) \hat{n} \times \tilde{\vec{E}} \approx \sqrt{\frac{\sigma}{\omega\mu}} e^{i\frac{\pi}{4}} \hat{n} \times \tilde{\vec{E}} $$
-  <p>$\vec{H}$ lags $\vec{E}$ by $\frac{\pi}{4}$, and $\left|\frac{\tilde{H}}{\tilde{E}}\right| \gg 1$, meaning magnetic field energy dominates electric field energy inside the conductor.</p>
+  <p>$\vec{H}$ lags $\vec{E}$ by $\frac{\pi}{4}$, and $\left|\frac{\tilde{H}}{\tilde{E}}\right| = \sqrt{\frac{\sigma}{\omega\varepsilon}} \gg 1$, meaning magnetic field energy dominates electric field energy inside the conductor.</p>
   <p>At perpendicular incidence:</p>
   <div style="display: flex; gap: 32px; flex-wrap: wrap;">
     <div><strong>N wave</strong>
@@ -182,7 +182,7 @@
   <p style="clear: both;"><strong>Discussion: Electromagnetic wave in good conductor</strong></p>
   $$ \tilde{\vec{E}} = \tilde{\vec{E}}_0 e^{-\alpha z} e^{i(\beta z - \omega t)}, \qquad \tilde{\vec{H}} = \sqrt{\frac{\sigma}{\omega\mu}} e^{i\frac{\pi}{4}} \hat{n} \times \tilde{\vec{E}} $$
   $$ \vec{S} = \frac{1}{2} Re\{\tilde{\vec{E}} \times \tilde{\vec{H}}^*\} = \frac{1}{2} \sqrt{\frac{\sigma}{2\omega\mu}} E_0^2 e^{-2\alpha z} \hat{n} \implies S|_{z=0} = \frac{1}{2} \sqrt{\frac{\sigma}{2\omega\mu}} E_0^2 $$
-  <p>The Joule heating power density is $P = \frac{1}{2} \sigma E_0^2 e^{-2\alpha z}$. The total power loss per unit area is $P_L = \int_0^\infty P dz = S|_{z=0}$.</p>
+  <p>The Joule heating power density is $P = \frac{1}{2} Re\{\tilde{\vec{J}} \cdot \tilde{\vec{E}}^*\} = \frac{1}{2} Re\{\sigma \tilde{\vec{E}} \cdot \tilde{\vec{E}}^*\} = \frac{1}{2} \sigma E_0^2 e^{-2\alpha z}$. The total power loss per unit area is $P_L = \int_0^\infty P dz = S|_{z=0}$.</p>
   <p>Defining the surface current $\tilde{\vec{J}}_S = \hat{n} \times \tilde{\vec{H}}$ and surface resistance $R_S = \frac{1}{\sigma \delta}$, we can express the power loss as $P_L = \frac{1}{2} |\tilde{\vec{J}}_S|^2 R_S$.</p>
 
   <hr>

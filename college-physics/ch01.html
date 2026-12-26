@@ -63,7 +63,7 @@
     <li>Volume: $V$</li>
     <li>Temperature: $T$ (Equation of state)</li>
     <li>Pressure: $P$</li>
-    <li>Entropy: $S$ (Entropy differential representation)</li>
+    <li>Entropy: $S$ (the statistical expression of entropy)</li>
     <li>Internal energy: $E$ (Energy equation), $C_V = \left(\frac{\partial E}{\partial T}\right)_V$</li>
     <li>Enthalpy: $H = E + PV$, $C_P = \left(\frac{\partial H}{\partial T}\right)_P$</li>
     <li>Helmholtz free energy: $F = E - TS$</li>
@@ -118,7 +118,7 @@
   <p><strong>Most probable distribution method:</strong> If $P\{n_i\}_m \gg P_{\text{other}}$, take $\{n_i\}_m$ as the equilibrium distribution.</p>
 
   <p><strong>1. Localized Particles: Boltzmann Distribution</strong></p>
-  $$ W_{Bol}\{n_i\} = N! \prod \frac{g_i^{n_i}}{n_i!} = \prod C_{N}^{n_i} g_i^{n_i} $$
+  $$ W_{Bol}\{n_i\} = N! \prod_i \frac{g_i^{n_i}}{n_i!} = \prod_i C_{N - \sum_{j<i} n_j}^{n_i} g_i^{n_i} $$
   <p>From $$ \frac{\partial}{\partial n_i} \ln W_{Bol} + \alpha \frac{\partial}{\partial n_i} (N - \sum n_i) + \beta \frac{\partial}{\partial n_i} (E - \sum n_i \varepsilon_i) = 0 $$</p>
   <p>We get the Boltzmann distribution:</p>
   $$ n_i = g_i e^{-\alpha - \beta \varepsilon_i} $$
@@ -145,17 +145,23 @@
   <p>When $\Delta \varepsilon \ll kT$, we can use continuous integration:</p>
   $$ n(\varepsilon) = g(\varepsilon) f(\varepsilon) $$
   <p>(This does not consider energy quantization, but considers the uncertainty principle).</p>
-  <p>In a $2\gamma$-dimensional phase space, $\varepsilon = \varepsilon(q_1, q_2 \dots q_\gamma, p_1, p_2 \dots p_\gamma)$:</p>
+  <p>In a $2\gamma$-dimensional phase space, $\varepsilon = \varepsilon(q_1, q_2 \dots q_\gamma, p_1, p_2 \dots p_\gamma, y)$:</p>
   $$ \Omega(\varepsilon) = \int \dots \int_{(\varepsilon' \le \varepsilon)} dq_1 \dots dq_\gamma dp_1 \dots dp_\gamma $$
   $$ g(\varepsilon)d\varepsilon = \frac{d\Omega(\varepsilon)}{h^\gamma} $$
+  <p>In the two examples below, $J$ is the particle's internal degeneracy &mdash;
+  the number of states sharing the same translational energy, so $J = 2$ for the
+  two spin orientations of an electron, and $J = 1$ when there is no internal
+  freedom. It multiplies $g(\varepsilon)$, and therefore $z$, by a constant; since
+  $E$, $C_V$ and $P$ all follow from $\partial \ln z / \partial \beta$ and
+  $\partial \ln z / \partial y_k$, none of them depends on it.</p>
 
   <div class="example box">
     <div class="box-title">Example 1: Classical Particle</div>
     <p>Energy relation: $\varepsilon = \frac{p^2}{2m}$</p>
     <ul>
-      <li><strong>3D:</strong> $$ d\Omega(\varepsilon) = V \cdot 4\pi p^2 dp = 2\pi V (2m)^{3/2} \sqrt{\varepsilon} d\varepsilon \implies g(\varepsilon) d\varepsilon = \frac{2\pi V (2m)^{3/2}}{h^3} \sqrt{\varepsilon} d\varepsilon $$</li>
-      <li><strong>2D:</strong> $d\Omega(\varepsilon) = A \cdot 2\pi p dp = 2\pi A m d\varepsilon \implies g(\varepsilon) d\varepsilon = \frac{2\pi A m}{h^2} d\varepsilon$</li>
-      <li><strong>1D:</strong> $$ d\Omega(\varepsilon) = L \cdot 2 dp = L \cdot \sqrt{2m} \cdot \frac{1}{\sqrt{\varepsilon}} d\varepsilon \implies g(\varepsilon) d\varepsilon = \frac{L \sqrt{2m}}{h} \frac{1}{\sqrt{\varepsilon}} d\varepsilon $$</li>
+      <li><strong>3D:</strong> $$ d\Omega(\varepsilon) = V \cdot 4\pi p^2 dp = 2\pi V (2m)^{3/2} \sqrt{\varepsilon} d\varepsilon \implies g(\varepsilon) d\varepsilon = \frac{2\pi V J (2m)^{3/2}}{h^3} \sqrt{\varepsilon} d\varepsilon $$</li>
+      <li><strong>2D:</strong> $d\Omega(\varepsilon) = A \cdot 2\pi p dp = 2\pi A m d\varepsilon \implies g(\varepsilon) d\varepsilon = \frac{2\pi A J m}{h^2} d\varepsilon$</li>
+      <li><strong>1D:</strong> $$ d\Omega(\varepsilon) = L \cdot 2 dp = L \cdot \sqrt{2m} \cdot \frac{1}{\sqrt{\varepsilon}} d\varepsilon \implies g(\varepsilon) d\varepsilon = \frac{L J \sqrt{2m}}{h} \frac{1}{\sqrt{\varepsilon}} d\varepsilon $$</li>
     </ul>
   </div>
 
@@ -163,9 +169,9 @@
     <div class="box-title">Example 2: Ultra-relativistic Particle</div>
     <p>Energy relation: $\varepsilon = cp$</p>
     <ul>
-      <li><strong>3D:</strong> $$ d\Omega(\varepsilon) = V \cdot 4\pi p^2 dp = \frac{4\pi V}{c^3} \varepsilon^2 d\varepsilon \implies g(\varepsilon) d\varepsilon = \frac{4\pi V}{(hc)^3} \varepsilon^2 d\varepsilon $$</li>
-      <li><strong>2D:</strong> $$ d\Omega(\varepsilon) = A \cdot 2\pi p dp = \frac{2\pi A}{c^2} \varepsilon d\varepsilon \implies g(\varepsilon) d\varepsilon = \frac{2\pi A}{(hc)^2} \varepsilon d\varepsilon $$</li>
-      <li><strong>1D:</strong> $d\Omega(\varepsilon) = L \cdot 2 dp = \frac{2L}{c} d\varepsilon \implies g(\varepsilon) d\varepsilon = \frac{2L}{hc} d\varepsilon$</li>
+      <li><strong>3D:</strong> $$ d\Omega(\varepsilon) = V \cdot 4\pi p^2 dp = \frac{4\pi V}{c^3} \varepsilon^2 d\varepsilon \implies g(\varepsilon) d\varepsilon = \frac{4\pi V J}{(hc)^3} \varepsilon^2 d\varepsilon $$</li>
+      <li><strong>2D:</strong> $$ d\Omega(\varepsilon) = A \cdot 2\pi p dp = \frac{2\pi A}{c^2} \varepsilon d\varepsilon \implies g(\varepsilon) d\varepsilon = \frac{2\pi A J}{(hc)^2} \varepsilon d\varepsilon $$</li>
+      <li><strong>1D:</strong> $d\Omega(\varepsilon) = L \cdot 2 dp = \frac{2L}{c} d\varepsilon \implies g(\varepsilon) d\varepsilon = \frac{2LJ}{hc} d\varepsilon$</li>
     </ul>
   </div>
 
@@ -206,17 +212,17 @@
   <p><strong>1. Ideal gas of monoatomic molecules: semi-classical distribution, classical limit</strong></p>
   <ul>
     <li><strong>3D:</strong>
-      $$ z = \int_0^\infty e^{-\beta \varepsilon} \frac{2\pi V (2m)^{3/2}}{h^3} \sqrt{\varepsilon} d\varepsilon = V \left(\frac{2\pi m}{\beta h^2}\right)^{3/2} $$
+      $$ z = \int_0^\infty e^{-\beta \varepsilon} \frac{2\pi V J (2m)^{3/2}}{h^3} \sqrt{\varepsilon} d\varepsilon = JV \left(\frac{2\pi m}{\beta h^2}\right)^{3/2} $$
       $$ E = -N \frac{\partial}{\partial \beta} \ln z = \frac{3}{2} NkT $$
       $$ C_V = \left(\frac{\partial E}{\partial T}\right)_V = \frac{3}{2} Nk $$
       $$ P = \frac{N}{\beta} \frac{\partial \ln z}{\partial V} = \frac{NkT}{V} = \frac{2E}{3V} $$
     </li>
     <li><strong>2D:</strong>
-      $$ z = \int_0^\infty e^{-\beta \varepsilon} \frac{2\pi A m}{h^2} d\varepsilon = \frac{2\pi A m}{\beta h^2} $$
+      $$ z = \int_0^\infty e^{-\beta \varepsilon} \frac{2\pi A J m}{h^2} d\varepsilon = \frac{2\pi A J m}{\beta h^2} $$
       $$ E = NkT, \quad C_V = Nk, \quad P = \frac{NkT}{A} = \frac{E}{A} $$
     </li>
     <li><strong>1D:</strong>
-      $$ z = \int_0^\infty e^{-\beta \varepsilon} \frac{L \sqrt{2m}}{h} \frac{1}{\sqrt{\varepsilon}} d\varepsilon = \frac{L \sqrt{2\pi m}}{\sqrt{\beta} h} $$
+      $$ z = \int_0^\infty e^{-\beta \varepsilon} \frac{L J \sqrt{2m}}{h} \frac{1}{\sqrt{\varepsilon}} d\varepsilon = \frac{L J \sqrt{2\pi m}}{\sqrt{\beta} h} $$
       $$ E = \frac{1}{2} NkT, \quad C_V = \frac{1}{2} Nk, \quad P = \frac{NkT}{L} = \frac{2E}{L} $$
     </li>
   </ul>
@@ -224,15 +230,15 @@
   <p><strong>2. Ideal gas of monoatomic molecules: semi-classical distribution, ultra-relativistic limit</strong></p>
   <ul>
     <li><strong>3D:</strong>
-      $$ z = \int_0^\infty e^{-\beta \varepsilon} \frac{4\pi V}{(hc)^3} \varepsilon^2 d\varepsilon = \frac{8\pi V}{(\beta hc)^3} $$
+      $$ z = \int_0^\infty e^{-\beta \varepsilon} \frac{4\pi V J}{(hc)^3} \varepsilon^2 d\varepsilon = \frac{8\pi V J}{(\beta hc)^3} $$
       $$ E = 3NkT, \quad C_V = 3Nk, \quad P = \frac{NkT}{V} = \frac{E}{3V} $$
     </li>
     <li><strong>2D:</strong>
-      $$ z = \int_0^\infty e^{-\beta \varepsilon} \frac{2\pi A}{(hc)^2} \varepsilon d\varepsilon = \frac{2\pi A}{(\beta hc)^2} $$
+      $$ z = \int_0^\infty e^{-\beta \varepsilon} \frac{2\pi A J}{(hc)^2} \varepsilon d\varepsilon = \frac{2\pi A J}{(\beta hc)^2} $$
       $$ E = 2NkT, \quad C_V = 2Nk, \quad P = \frac{E}{2A} $$
     </li>
     <li><strong>1D:</strong>
-      $$ z = \int_0^\infty e^{-\beta \varepsilon} \frac{2L}{hc} d\varepsilon = \frac{2L}{\beta hc} $$
+      $$ z = \int_0^\infty e^{-\beta \varepsilon} \frac{2LJ}{hc} d\varepsilon = \frac{2LJ}{\beta hc} $$
       $$ E = NkT, \quad C_V = Nk, \quad P = \frac{E}{L} $$
     </li>
   </ul>
@@ -264,7 +270,7 @@
   $$ E^r = -N \frac{\partial}{\partial \beta} \ln z^r = NkT $$
   $$ C_V^r = Nk, \quad P = 0 $$
 
-  <p><strong>4. Paramagnetism of solids: Boltzmann distribution, spin</strong></p>
+  <p><strong>4. Paramagnetism of solids: Boltzmann distribution, magnetons</strong></p>
   $$ z = e^{\beta \mu B} + e^{-\beta \mu B}, \quad g_\uparrow = g_\downarrow = 1 $$
   $$ N_\uparrow = N \frac{e^{\beta\mu B}}{e^{\beta\mu B} + e^{-\beta\mu B}}, \quad N_\downarrow = N \frac{e^{-\beta\mu B}}{e^{\beta\mu B} + e^{-\beta\mu B}} $$
   <p>Magnetic moment:</p>
