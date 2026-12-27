@@ -1572,7 +1572,8 @@
   <div class="figure"><img src="images/page_45_diag_2.png" class="diagram" alt="RL low-pass section with the inductance in series and the resistance across the output" /><div class="caption">The $RL$ form of the same filter, which is easier to integrate.</div></div>
   <p>$$ H(\omega) = \frac{\dot{U}_C}{\dot{U}_s} = \frac{\dfrac{1}{j\omega C}}{R + \dfrac{1}{j\omega C}} = \frac{1}{1 + j\omega C R} $$</p>
   <p>$$ |H(\omega)| = \frac{1}{\sqrt{1 + (\omega C R)^2}} $$</p>
-  <p>$$ \theta(\omega) = \arctan\!\left(\frac{-\dfrac{1}{\omega C}}{0}\right) - \arctan\!\left(\frac{-\dfrac{1}{\omega C}}{R}\right) = -\arctan(\omega C R) $$</p>
+  <p>$$ \theta(\omega) = \arg\!\left(\frac{1}{j\omega C}\right) - \arg\!\left(R + \frac{1}{j\omega C}\right) = -\frac{\pi}{2} - \arctan\!\left(\frac{-\dfrac{1}{\omega C}}{R}\right) = -\arctan(\omega C R) $$</p>
+    <p style="font-size:0.9rem; color:var(--text-light);">The notebook writes the first term as $\arctan\big((-1/\omega C)/0\big)$ &mdash; the phase of a purely capacitive impedance, whose real part is zero. That quotient is undefined as written; the angle it stands for is $-\pi/2$, which is what is used above.</p>
   <div class="figure"><img src="images/page_45_diag_3.png" class="diagram" alt="Magnitude of the low-pass transfer function against frequency, flat at low frequency and falling through 0.707 at the cut-off frequency" /><div class="caption">The magnitude response: flat at low frequency, and down to $0.707$ at $\omega_c$.</div></div>
   <p>$$ \omega_c = \frac{1}{RC} = \frac{1}{\tau} $$</p>
   <p>and the range from $0$ to $\omega_c$ is called the <em>passband</em>. $\omega_c$ is also called the cut-off frequency, or half-power frequency; in engineering it is taken as the boundary between the filter's passing and its cutting off.</p>
