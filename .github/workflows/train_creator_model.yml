@@ -2,6 +2,12 @@ name: Train & Update Creator Predictor
 
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "train = retrain and publish the model; dump = export the raw upload corpus to the tmp-creator-corpus branch"
+        type: choice
+        options: [train, dump]
+        default: train
   schedule:
     - cron: "0 7 * * 1"   # Retrains every Monday at 07:00 UTC with latest uploads
   push:
@@ -12,7 +18,45 @@ permissions:
   contents: write
 
 jobs:
+  dump-corpus:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'dump'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install fetch dependencies
+        run: pip install requests isodate
+
+      - name: Fetch the raw upload corpus
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: cd scripts && python dump_corpus.py /tmp/corpus.json.gz
+
+      - name: Push it to a throwaway branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # An orphan branch, so the dump never enters master's history and the
+          # branch can simply be deleted afterwards.
+          mkdir /tmp/corpus-branch && cd /tmp/corpus-branch
+          git init -q
+          cp /tmp/corpus.json.gz .
+          git add corpus.json.gz
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "corpus dump $(date -u +%F)"
+          git push -f -q "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+              HEAD:refs/heads/tmp-creator-corpus
+          echo "pushed corpus.json.gz ($(du -h corpus.json.gz | cut -f1)) to tmp-creator-corpus"
+
   train-and-commit:
+    if: github.event_name != 'workflow_dispatch' || inputs.mode != 'dump'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
