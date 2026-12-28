@@ -221,8 +221,11 @@ def main():
     fig.legend(handles=handles, loc="lower center", ncol=6, fontsize=8.5, frameon=True,
                facecolor="white", edgecolor="#c3ccd3", bbox_to_anchor=(0.5, -0.004))
     fig.tight_layout(rect=[0, 0.042, 1, 1])
-    fig.savefig(out, bbox_inches="tight", facecolor="white")
-    print(f"wrote {out}")
+    dpi = next((int(a.split("=", 1)[1]) for a in sys.argv[1:]
+                if a.startswith("--dpi=")), None)
+    fig.savefig(out, bbox_inches="tight", facecolor="white",
+                **({"dpi": dpi} if dpi else {}))
+    print(f"wrote {out}" + (f" at {dpi} dpi" if dpi else ""))
     for _, focus, crit, extra, _, _ in PANELS:
         if focus:
             print(f"  {focus:<10} {subtitle(focus, crit, extra)}")
