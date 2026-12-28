@@ -62,14 +62,16 @@
     <p>Clear-sky sunshine for the whole world, variable patch resolution
        by region, with the original 2&nbsp;km Bay Area map preserved
        at high zoom, over an OpenStreetMap water/coast/road basemap in
-       the Bay Area. At world zooms the Bay shows the same layers as
-       everywhere else: its own pixels are a seven-year mean and the
-       world layers are a single year, so side by side they stepped by
-       about a colour stop. Hover or tap anywhere — the readout names the
-       layer and resolution; they are <i>not</i> the same instrument.
-       In the World view, temperature layers below show the coconut-palm
-       climate (water assumed available); the dark-green line is a single
-       decisive boundary — viable inside, not viable outside.</p>
+       the Bay Area. Below zoom&nbsp;8 the Bay shows the same layers as
+       everywhere else: its own pixels are a seven-year mean
+       (2019–2025) and the world layers there are not (2020 for the
+       CONUS tiles, 2020–2022 for ERA5), so side by side they stepped
+       by about a colour stop. Hover or tap anywhere — the readout names
+       the layer and resolution; they are <i>not</i> the same instrument.
+       In the World view, the coconut layers below map where the
+       climate lets a coconut palm survive unassisted (water assumed
+       available); the dark-green line is a single decisive boundary —
+       viable inside, not viable outside.</p>
     <div class="lbl">View</div>
     <div class="btns" id="view">
       <button data-view="world" class="on">World</button>
@@ -94,16 +96,19 @@
     <div id="boundaryWrap"><label><input type="checkbox" id="boundaryToggle" checked>
       Coconut: survival boundary line</label></div>
     <p class="coconutHint">Pick a coconut layer to replace the sunshine
-       colours; the dark-green line is the self-sustaining-in-the-wild
-       boundary. Pick any Sunshine layer above to go back.</p>
+       colours; the dark-green line is the unassisted-survival boundary,
+       its viable side tinted while a coconut layer is showing. Pick any
+       Sunshine layer above to go back.</p>
     </div>
     <div id="periodWrap">
     <div class="lbl">Period</div>
     <div class="btns" id="period"></div>
     </div>
-    <p id="tempNote" style="display:none;margin:6px 0 0">Temperature
-       layers have no monthly period (ERA5 1991–2020; coldest-month
-       land cap from WorldClim 1970–2000).</p>
+    <p id="tempNote" style="display:none;margin:6px 0 0">Coconut
+       layers have no monthly period: ERA5 1991–2020 for the freeze
+       minimum, coldest month and annual mean; WorldClim&nbsp;2.1
+       1970–2000 for the night minimum, the cool-wet gate and the
+       coldest-month land cap.</p>
     <div id="liveControls" style="display:none">
     <div class="lbl">Live now (Bay Area view only)</div>
     <div class="btns" id="live">
@@ -152,12 +157,9 @@
        underlying 0.25° cell. Native 0.25° cells appear from zoom 6.</p>
     <p><b>Bay Area layer</b> (zoom ≥ 8 wherever Bay pixels are in
        view, in either view and regardless of where the map centre
-       is; zooms 3–7 show means of the same pixels in blocks sized
-       to the zoom (0.48° at zoom 3 down to 0.04° at zoom 7),
-       painted only where Bay pixels cover at least half the block,
-       so the coarser world layers never replace Bay values inside
-       the Bay footprint; at zoom 2 the ERA5 4° mean takes over,
-       as everywhere): the
+       is; below zoom 8 the Bay falls through to the same world
+       layers as its surroundings, because a seven-year mean beside
+       one- to three-year world layers stepped by a colour stop): the
        original map, unchanged — NREL
        <a href="https://nsrdb.nlr.gov/" target="_blank">NSRDB</a> PSM v4
        satellite data at 2 km, 2019–2025, where strict clear-sky means
@@ -204,10 +206,11 @@
        tile basemap: outside the Bay Area the opaque sunshine layers,
        Natural Earth coastline and labels carry the map. The
        <b>Bay Area view</b> is masked to the nine counties only —
-       sunshine pixels, basemap, live imagery and coconut layers
-       show inside the county polygons and nowhere else; the
-       offshore pixels remain visible in World view, where they
-       keep the Bay footprint consistent with the world layers.</p>
+       sunshine pixels, basemap and live imagery show inside the
+       county polygons and nowhere else, and the coconut section, a
+       world-scale product, is not offered there; the offshore
+       pixels remain visible in World view, where they keep the Bay
+       footprint consistent with the world layers.</p>
     <p>Artifact correction (Bay Area layer, Dec 2026): isolated low
        patches over South Bay salt ponds/bay shore were a
        cloud-classification artifact — NSRDB cloud_type misread bright
@@ -265,10 +268,11 @@
        the documented next step, with Himawari (Asia-Pacific) and
        GOES full-disc (South America) domains. Hover always names the
        layer, resolution, and native-vs-modeled status.</p>
-    <p><b>Coconut temperature layers</b> (loaded only when first
-       selected; identical data and values in World and Bay Area views
-       at the same zoom). Four layers, four survival constraints.
-       <b>Rare-freeze min</b> is the 1-in-10-year coldest night
+    <p><b>Coconut survival layers</b> (World view only; loaded the
+       first time a coconut layer is picked, or once the sunshine data
+       is in while the boundary line is switched on). Five layers, one
+       per criterion.
+       <b>Freeze minimum</b> is the 1-in-10-year coldest night
        (10th percentile of annual daily-Tmin minima, 1991–2020):
        UF/IFAS HS40 (Broschat &amp; Crane) notes injury and possible
        death below 0&nbsp;°C and permanent trunk damage from prolonged
@@ -279,45 +283,37 @@
        Broschat 2010, HortTechnology 20:852–855, field chilling injury
        after hours below 4.4&nbsp;°C). <b>Coldest-month mean</b> captures
        the second failure mode — chronic cool winters that never quite
-       freeze (San Diego, Auckland) yet exclude natural long-term
-       coconuts; on land cells this layer is <i>land-capped</i> —
+       freeze (San Diego, Auckland) yet keep out palms that would have
+       to persist unaided; on land cells this layer is <i>land-capped</i> —
        never warmer than the WorldClim&nbsp;2.1 (1970–2000) land-only
        coldest-month maximum in/near the cell +0.4&nbsp;°C — because
        ocean-mixed grid cells inflate narrow coastal/delta land
-       (Venice, Louisiana: grid 14.5&nbsp;°C vs land ≈12.5&nbsp;°C);
+       (Venice, Louisiana: grid 14.5&nbsp;°C vs land ≈12.6&nbsp;°C);
        ocean cells are unchanged, and the cap is modelled and
-       period-mismatched, like the winter-light proxy.
-       <b>Winter warmth + light</b> (coldest-quarter mean
-       temperature + 2× coldest-quarter sunshine hours/day, threshold
-       ≥&nbsp;23) is the third constraint, added after Taipei exposed
-       the gap: no purely thermal factor excludes Taipei — it is warmer
-       and less chilled than Malta, Madeira, Brisbane and Perth — but
-       its north-east-monsoon winter averages only ≈2.4 sunshine
-       h/day, versus ≥4.9 h/day at every known-survival site; Sydney
-       remains out on coldest-month mean. The index is empirical
-       (1 h/day of winter sun ≈ 2&nbsp;°C effective: crown/soil solar
-       heating and photosynthesis through the chilling season), with
-       sunshine from the ERA5 2020–2022 proxy on this page.
-       <b>Annual mean</b> is the fourth constraint (≥&nbsp;18&nbsp;°C),
-       added after the Channel Islands and Tijuana exposed the gap:
-       ocean moderation gives them mild winters (coldest month
-       13.4–14.1&nbsp;°C, essentially no freeze) but cool years
-       (annual mean 15.3–16.7&nbsp;°C, far below marginal-survival
-       Madeira 18.1, Perth 18.4, Malta 19.4) — a heat-sum /
-       chronic-chilling floor. It is calibrated, not derived, and
-       steep-island cells read cool (Tenerife in-band). Reliable
-       fruiting still needs roughly 20–22&nbsp;°C annual mean.
-       Survival ≠ fruiting.</p>
-    <p><b>Boundary.</b> Where coconuts are self-sustaining in the wild —
-       not bare survival, and not a planting recommendation.
-       This is a thermal and light envelope: adequate water is
+       period-mismatched. <b>Annual mean</b> (≥&nbsp;17.8&nbsp;°C) is a
+       heat-sum floor, added after the Channel Islands and Tijuana
+       exposed the gap: ocean moderation gives them mild winters
+       (coldest month 12.9–14.1&nbsp;°C, no freeze) but cool years
+       (annual mean 14.6–16.7&nbsp;°C, against 17.9 at Tenerife and 18.1
+       at Funchal, the coolest years of any coconut site on the list).
+       It is calibrated, not derived. <b>Night minimum</b> (the warmest
+       quarter's mean daily minimum) and the <b>cool-wet gate</b>
+       (coldest-quarter temperature and rain together) are WorldClim&nbsp;2.1
+       and apply on land only; both are explained below. Reliable
+       fruiting needs roughly 20–22&nbsp;°C annual mean, a stricter bar
+       than this map applies: survival ≠ fruiting.</p>
+    <p><b>Boundary.</b> Where a coconut palm survives unassisted —
+       persists without being wrapped, heated or replaced — and not a
+       planting or yield recommendation.
+       This is a thermal envelope: adequate water is
        <i>assumed</i>, whether from rainfall, groundwater or irrigation.
        One decisive line, no uncertainty band:
-       a point is viable when <i>all five</i> hold —
+       a point is viable when <i>all five</i> criteria hold —
        rare-freeze minimum ≥&nbsp;+1.2&nbsp;°C <i>and</i>
        land-capped coldest-month mean ≥&nbsp;its floor <i>and</i>
        annual mean ≥&nbsp;17.8&nbsp;°C <i>and</i> warmest-quarter mean daily
-       <i>minimum</i> ≥&nbsp;16.35&nbsp;°C.
+       <i>minimum</i> ≥&nbsp;16.35&nbsp;°C <i>and</i> a coldest quarter
+       that is not both cool and wet (the gate, below).
        The coldest-month floor is 15&nbsp;°C, relaxed on land by
        0.1&nbsp;°C for every degree the warmest-quarter night minimum
        exceeds 20&nbsp;°C: a hot growing season rebuilds what a cool month
@@ -325,27 +321,33 @@
        East Asia and not in the cool-summer Atlantic. Over water the floor
        stays flat at 15. Equivalently
        S&nbsp;=&nbsp;min(L1−1.2, L2cap−L2floor, L3−17.8, WQn−16.35) with
-       L2floor&nbsp;=&nbsp;15&nbsp;−&nbsp;0.1·max(0,&nbsp;WQn−20) and the
-       line at S&nbsp;=&nbsp;0, so the readout's margin is the tightest
-       criterion's slack in its own units.</p>
+       L2floor&nbsp;=&nbsp;15&nbsp;−&nbsp;0.1·max(0,&nbsp;WQn−20), capped at
+       −0.5 where the gate fires, and the line at S&nbsp;=&nbsp;0, so the
+       readout's margin is the tightest criterion's slack in its own
+       units.</p>
     <p>The fifth is a gate rather than a floor, and it is conjunctive: a cell
        is excluded when its coldest quarter is <i>both</i> cooler than
        17.7&nbsp;°C <i>and</i> wetter than 135&nbsp;mm a month. Coconut bud
        rot needs the crown to stay wet at cool temperatures, so a cold
        quarter is survivable if it is dry and a wet one if it is warm. This
-       is leaf wetness, not soil water — irrigation is assumed throughout,
-       and the gate cannot exclude anywhere for being dry.</p>
-    <p><b>Why these four, and why these numbers.</b> All four are
+       is leaf wetness, not soil water — water supply is assumed throughout,
+       and the gate cannot exclude anywhere for being dry. It is decided per
+       2.5&nbsp;arc-minute WorldClim cell, on land only.</p>
+    <p><b>Why these five, and why these numbers.</b> All five are
        non-redundant on the global grid: removing any one changes the
-       classification of real cells. Measured over 1&nbsp;036&nbsp;800 cells,
-       coldest month is uniquely decisive on 12&nbsp;081 cells, annual mean
-       on 4&nbsp;482, night minimum on 3&nbsp;185 and rare-freeze minimum on
-       2&nbsp;653. The sliding part of the coldest-month floor earns its keep
-       too: holding the floor flat at 15&nbsp;°C would drop 664 cells, and
-       with them Shantou and Taipei. A warmest-quarter <i>mean</i> floor of
-       20&nbsp;°C rode along for one revision and was dropped: it decided 0
-       cells on its own. Note it is the warmest-quarter <i>night minimum</i>,
-       not that mean, which the coldest-month floor now slides against.</p>
+       classification of real cells. Measured over the
+       1&nbsp;036&nbsp;800 cells of the 0.25° grid, the coldest month is
+       the only failing criterion on 13&nbsp;250 cells, the night minimum on
+       3&nbsp;489, the annual mean on 2&nbsp;652 (almost all of them at sea),
+       the rare-freeze minimum on 2&nbsp;639, and the gate on 8 where it
+       cuts most of a cell: Amami Ōshima, northern Okinawa, the
+       Taipei–Keelung coast, Yilan and the Atherton Tableland. The sliding
+       part of the coldest-month floor earns its keep too: holding the
+       floor flat at 15&nbsp;°C would drop 663 cells, and with them
+       Shantou. A warmest-quarter <i>mean</i> floor of 20&nbsp;°C rode
+       along for one revision and was dropped: it decided 0 cells on its
+       own. Note it is the warmest-quarter <i>night minimum</i>, not that
+       mean, which the coldest-month floor now slides against.</p>
     <p><b>Why equable oceanic climates needed two more layers.</b> The
        Canaries, Madeira, Bermuda and coastal Peru all grow coconuts, and an
        annual-mean floor of 22&nbsp;°C excluded every one of them. They share
@@ -375,9 +377,11 @@
        different guise: it bundled a sunshine term, and the ~2000&nbsp;h/yr
        figure in the literature is a requirement for good <i>cropping</i>,
        not for survival. It was the only criterion excluding Hualien (−7.0
-       margin), Taipei (−6.1), Taitung (−3.5) and Yonaguni (−1.5) — all warm
-       and frost-free, with warmest quarters of 25.6–28.1&nbsp;°C and merely
-       <i>cloudy</i> winters, and all carrying coconut palms. Dropping it
+       margin), Taitung (−3.5) and Yonaguni (−1.5) — all warm and
+       frost-free, with warmest quarters of 25.6–28.0&nbsp;°C and merely
+       <i>cloudy</i> winters, and all with palms that persist unaided. (It
+       cut Taipei too, at −6.1; Taipei is now excluded on different
+       grounds, by the gate below.) Dropping it
        also removed a map artifact: over the open South Atlantic it sat
        within 0.1&nbsp;°C of its own threshold across a wide area, and its
        sunshine term is noisy, so isolated cells rose above it and the
@@ -387,9 +391,10 @@
        that does that job honestly is how cold it gets <b>at night</b> in the
        growing season — the warmest quarter's mean daily minimum. Funchal
        17.7&nbsp;°C, Lima 18.9, La&nbsp;Paz 21.6, Hualien 23.7, Yonaguni 25.6
-       against Dalat 15.2, Kunming 15.0, Nairobi 14.4, Bogotá 8.4, a
-       2.5&nbsp;°C gap between the lowest coconut site and the highest
-       non-coconut one. It is the same thing diurnal range was reaching for,
+       against Dalat 15.2, Kunming 15.0, Nairobi 14.4 and Bogotá 8.4 on the
+       0.25° layer. The gap is not always that wide: the closest pair,
+       Medellín and Swakopmund, is a tenth of a degree apart on the fine
+       grid (below). It is the same thing diurnal range was reaching for,
        done correctly: combining the swing with the mean, so a hot dry place
        still has warm nights while a cool highland does not.</p>
     <p><b>Why the night floor stops at the coastline.</b> WorldClim is a
@@ -401,21 +406,28 @@
        southward indents. The criterion is now applied only where WorldClim
        actually has land data; over open water the ERA5 planes decide, and
        those are genuinely defined there. One consequence is worth knowing
-       when reading the line: open sea is held to three criteria and land to
-       four, so a cool island can sit <i>outside</i> the line while the sea
-       around it is inside. The Azores are exactly that — Ponta Delgada
-       misses the coldest-month floor at 14.0&nbsp;°C and Vila do Porto at
-       14.8 — which is why the viable side is tinted rather than left for the
-       reader to infer from a bare line.</p>
-    <p><b>Water is assumed, not tested.</b> Precipitation is deliberately
-       not a criterion. A coconut needs roughly 1500&nbsp;mm a year, but
+       when reading the map: the ERA5 layers and the readout still score open
+       water, on three criteria, but the line is drawn around land only — a
+       cell with no land counts as failing — so the sea is never inside it,
+       and a cool island simply gets no ring. The Azores are exactly that:
+       Ponta Delgada misses the coldest-month floor at 14.0&nbsp;°C and Vila
+       do Porto at 14.8, and nothing is drawn around them.</p>
+    <p><b>Water is assumed, not tested.</b> Precipitation is not a test
+       of water supply. A coconut needs roughly 1500&nbsp;mm a year, but
        water is the one requirement that can be supplied locally, so the
        question this line answers is whether the <i>climate</i> permits a
        coconut given water — not whether rain alone delivers it. A dry
        cell inside the line means irrigate; a cell outside cannot be fixed
        by watering. This is why Mexicali is excluded for its 0.1&nbsp;°C
        freeze minimum and 14.2&nbsp;°C coldest month rather than for being
-       a desert: on water alone it would qualify.</p>
+       a desert: on water alone it would qualify. Rain enters once, as an
+       excess and only together with cold: the cool-wet gate can remove a
+       cell for a winter that is wet <i>and</i> cool, never for one that
+       is dry. Whether heavy rain is a limit on its own was checked
+       against the same sites, and it is not: the wettest quarter and the
+       wettest month anywhere on the list fall where palms persist
+       (Kochi, 1,777&nbsp;mm in a quarter; Mumbai, 798&nbsp;mm in a month),
+       so no ceiling is imposed.</p>
     <p><b>Cold-current coasts, without a sea-temperature layer.</b> An
        earlier version of this map put Walvis Bay inside the line and noted
        that what really rules coconuts out on the Benguela coast is a
@@ -467,20 +479,23 @@
        the assumption that Geraldton had to be excluded; it does not need to
        be, since growers report fruiting specimens there and put the Western
        Australian limit at Kalbarri and just south of it. With that corrected,
-       atmospheric dryness excluded nothing the four criteria above do not, and
+       atmospheric dryness excluded nothing the criteria above do not, and
        a flat ceiling on it is unworkable in any case — Chennai peaks at
        3.55&nbsp;kPa and Yangon at 3.73, both above Geraldton's 3.23, and all
        three are coconut country.</p>
-    <p><b>Calibration: survival, not fruiting quality.</b> The thresholds
-       come from the botanical literature on what a coconut needs to
-       <i>persist and renew itself</i>, which is a lower bar than good yield.
-       The species profile gives 0&nbsp;°C as the minimum temperature
-       tolerated with a 4–12&nbsp;°C stress range, and inflorescences abort
-       below 15&nbsp;°C — so freezing is the kill mechanism and
-       15&nbsp;°C is the reproduction floor. An earlier version used
-       18&nbsp;°C for the coldest month, which is a fruiting-quality number;
-       it wrongly excluded Hainan and the Leizhou peninsula, where coconuts
-       are abundant.</p>
+    <p><b>Calibration: survival, not fruiting quality.</b> The question is
+       whether a palm <i>persists</i> without help, which is a lower bar
+       than good yield and does not require it to fruit. The species
+       profile gives 0&nbsp;°C as the minimum temperature tolerated, with a
+       4–12&nbsp;°C stress range, so freezing is the kill mechanism and the
+       freeze floor sits just above it. The other thresholds are placed by
+       the check sites rather than read from the literature: 15&nbsp;°C
+       for the coldest month is where the sites put it, and the
+       literature figure it matches — inflorescences abort below about
+       15&nbsp;°C — is a fruiting effect this map does not test. An earlier
+       version used 18&nbsp;°C for the coldest month, which is a
+       fruiting-quality number; it wrongly excluded Hainan and the Leizhou
+       peninsula, where coconuts are abundant.</p>
     <p><b>Why the freeze minimum carries the line.</b> Brownsville and Tampa
        share a coldest-month mean of 15.8&nbsp;°C and land on opposite sides
        of the line; Zhanjiang, where coconuts are abundant, is half a degree
@@ -491,24 +506,27 @@
     <p><b>The line is drawn on a 30 arc-second grid.</b> The night
        minimum is rebuilt from WorldClim at 30&nbsp;arc-seconds, about
        1&nbsp;km, and the rule is evaluated there — roughly 933&nbsp;million
-       cells, 900 to a single 0.25° cell. The other three criteria are ERA5
-       at 0.25° native and are repeated into the fine grid rather than
+       cells, 900 to a single 0.25° cell. The three ERA5 criteria are
+       0.25° native and are repeated into the fine grid rather than
        downscaled: there is no builder for them here and no CDS access, and
        lapse-correcting them would invent structure the source does not
-       have. So fine detail enters through the night minimum alone, which is
-       the criterion the mountain valleys bind on. The tint is the share of
-       each 0.25° cell's land that passes. The line is a different question
-       — it asks whether half of a <i>cell's</i> land passes, and the answer
-       depends on how big that cell is — so it is contoured on
-       1&nbsp;arc-minute cells, about 1.9&nbsp;km, fine enough that a valley
-       floor is not averaged away with the ridges around it.</p>
+       have. So fine detail enters through the two WorldClim terms — the
+       night minimum at 30&nbsp;arc-seconds, which is the criterion the
+       mountain valleys bind on, and the gate at 2.5&nbsp;arc-minutes. The
+       tint is the share of each 0.25° cell's land that passes. The line is
+       a different question — it asks whether half of a <i>cell's</i> land
+       passes, and the answer depends on how big that cell is — so it is
+       contoured on 1&nbsp;arc-minute cells, about 1.9&nbsp;km, fine enough
+       that a valley floor is not averaged away with the ridges around
+       it.</p>
     <p><b>What the resolution bought.</b> Three misses were a 0.25° cell
        averaging its terrain, and the night minimum climbs as the grid
        tightens. Medellín sits at 1,495&nbsp;m on the floor of the Aburrá
        valley, which is about 10&nbsp;km wide and ringed by ground above
        2,500&nbsp;m: at 10&nbsp;arc-minutes its cell read 14.0&nbsp;°C, at
        2.5&nbsp;arc-minutes 15.7, and at 30&nbsp;arc-seconds 16.4. Cali went
-       14.0 → 18.1 → 18.2 the same way. Neither needed a threshold moved.
+       14.0 → 18.1 → 18.2 the same way, and Brasília, 16.3 on the 0.25°
+       layer, reads 16.5. None of them needed a threshold moved.
        The alternative would have: admitting Medellín by lowering the night
        floor to 15.7 also admits the whole Namib coast, and no other axis
        separates them — Swakopmund has the larger daytime rebound (27.2
@@ -516,27 +534,36 @@
     <p><b>Where the night floor sits, and how little room it has.</b>
        Resolution fixed the highlands but left Swakopmund inside, and the
        same axis that admits Medellín is the only one that orders the two
-       correctly. At 30&nbsp;arc-seconds Swakopmund reads 16.3&nbsp;°C and
-       Medellín 16.4, so the floor was raised from 16.2 to <b>16.35</b>,
+       correctly. At 30&nbsp;arc-seconds Swakopmund reads 16.33&nbsp;°C and
+       Medellín 16.43, so the floor was raised from 16.2 to <b>16.35</b>,
        which splits a gap of 0.1&nbsp;°C. That is the entire margin: no
        site in the sample falls between the old floor and the new one
        except Swakopmund, so nothing was lost, but a tenth of a degree is
        inside the noise of the underlying climatology, and the Namib
        classification should be read as marginal rather than settled. It is
-       not an isolated case — Medellín clears by 0.08, Funchal by 0.10 and
-       Brasília by 0.15, so several genuine sites sit within a sixth of a
-       degree of the line.</p>
+       not an isolated case — Coral Springs and Florianópolis clear the line
+       by 0.00, Tenerife by 0.04, Medellín by 0.08, Funchal and Laguna by
+       0.10 and Brasília by 0.15, so several genuine sites sit within a
+       sixth of a degree of it.</p>
     <p><b>Score against field reports.</b> On 91 sites with explicit
        palmtalk.org reports the rule is 91/91, and the line drawn on the
        map scores the same against the same list. <b>Treat that as a fit,
-       not an accuracy.</b> Four of the
-       thresholds were set against these very sites — the night floor at
-       16.35 to separate Swakopmund (16.3) from Medellín (16.4), the annual
-       mean at 17.8 for Tenerife, and the cool-wet gate to exclude northern
-       Taiwan — so a high score on the list the rule was tuned on is close
-       to circular. The margins say the same thing: Medellín clears by
-       0.05, Funchal by 0.10, Brasília by 0.15. The number worth watching
-       is how it does on a site it has never seen.</p>
+       not an accuracy.</b> Every threshold was set against these very
+       sites — the night floor at 16.35 to separate Swakopmund (16.3) from
+       Medellín (16.4), the annual mean at 17.8 for Tenerife, the cool-wet
+       gate to exclude northern Taiwan — so a high score on the list the
+       rule was tuned on is close to circular. The margins say the same
+       thing: Medellín clears by 0.08, Funchal by 0.10, Brasília by 0.15.
+       The fairer test is records the rule never saw. Of 340 distinct GBIF
+       coordinates for the species (a 2015 snapshot), 274 fall inside the
+       line and 45 just outside it on cells the grid cannot resolve. Of
+       the 21 on land the rule rejects, eight are glasshouse or herbarium
+       material far from any coconut climate, nine cluster around Sydney,
+       which the check list already records as absent, and four are
+       herbarium sheets from before 1965 or an undated record — none an
+       unassisted palm with recent evidence (src/screen_occurrences.py).
+       That is consistent with the line, but a 2015 snapshot is a weak
+       test, and the current archive would be a stronger one.</p>
     <p><b>Rule and line, which are not the same question.</b> The rule asks
        whether a site's own cell passes; the line asks whether half of a
        cell's land passes. For one release those disagreed: at
@@ -553,7 +580,7 @@
        and 30&nbsp;arc-seconds would cost about ten times the payload to
        change nothing. The hover readout takes its verdict from the line
        itself rather than re-scoring the criteria, so the two cannot drift
-       apart again; the four rows it shows are this 0.25° cell's own
+       apart again; the rows it shows are this 0.25° cell's own
        readings, and where they disagree with the line it says so. The standard throughout is
        <i>unassisted</i> survival: irrigation is assumed, as everywhere
        here, but a stand that persists only because it is tended, wrapped
@@ -574,10 +601,14 @@
        typhoons. Winter vapour-pressure deficit alone would cut Lima at 0.68
        kPa and Funchal at 0.77; winter rain alone would cut Medellín at 277
        mm a month and Cali at 188, above Taipei's 178. All four are real
-       coconut sites. Together, cool <i>and</i> wet removes exactly the
-       three and nothing else, and it is not a fitted pair: every threshold
-       from 16.8–18.6&nbsp;°C with 100–175&nbsp;mm gives the same verdict on
-       all the sites, 286 combinations.</p>
+       coconut sites. Together, cool <i>and</i> wet removes exactly those
+       three from the sites the other criteria admit (Perth is cool and wet
+       too, but already fails the coldest month), and it is not a fitted
+       pair: the temperature threshold can sit anywhere from 16.8 to
+       18.6&nbsp;°C and the rain threshold anywhere from 126 to 177&nbsp;mm
+       without changing a verdict. Yilan at 16.7&nbsp;°C, Yonaguni at 18.6,
+       Bermuda at 126&nbsp;mm and Taipei at 178 bound that box, and 17.7 with
+       135 sits well inside it.</p>
     <p><b>Where the land mask was wrong.</b> Saint Helena clears every
        criterion at +3.60 and was excluded anyway, because WorldClim has no
        land within 1,269&nbsp;km of it — at 10 arc-minutes one cell is about
@@ -597,76 +628,87 @@
        commercial limit, thin endosperm above 500&nbsp;m. Those are yield
        numbers. This map asks only whether the palm lives, and on that
        question Baguio is a genuine stand, which makes it the best evidence
-       here that a thermal envelope with no water term and no yield term is
-       measuring the right thing. Swakopmund, admitted by 0.13 in the
-       previous version, is now out. Separately, Rottnest
-       Island off Perth is included by <i>exactly</i> 0.00: its coldest
-       month reads 15.0 against a floor of 15.0, in a cell that is more than
-       half water, so that figure is substantially sea surface rather than
-       island climate. The wet gate does not reach it — Rottnest is cool but
-       not wet enough, around 113&nbsp;mm a month. It is the single most
-       marginal cell on the map and should be read as noise. The contrast
+       here that a thermal envelope with no water-supply term and no yield
+       term is measuring the right thing. Swakopmund, admitted by 0.13 in the
+       previous version, is now out. Separately, Rottnest Island off Perth
+       shows how thin a coastal margin can be: the settled east end is
+       outside the line, its cell reading 14.8&nbsp;°C against a floor of
+       15.0, while the western tip sits inside at exactly 0.00 in a cell
+       that is mostly sea, so that figure is substantially sea surface
+       rather than island climate. Read either verdict there as noise. The
+       wet gate does not reach the island — it is cool but not wet enough,
+       112&nbsp;mm a month or less. The contrast
        with the genuinely cold highlands stays sharp: Bogotá misses by 7.2,
        Mexico City by 5.4 and Nairobi by 1.8. Do not transfer these numbers
        to another dataset without recalibration.</p>
     <p><b>What the sliding floor fixed.</b> A flat 15&nbsp;°C coldest-month
        floor could not be right for both halves of its own margin. Shantou
-       (14.7) and Taipei (14.8) carry coconut palms; Vila do Porto in the
-       Azores (14.8) and Agadir (14.7) do not. No threshold on the other
-       three axes separates them: Funchal pins the annual mean at 18.1 and
-       Brasília pins the night minimum at 16.3, so neither floor can be
-       raised, and the warmest-quarter <i>mean</i> interleaves the two groups
-       outright — Funchal 20.5, then Vila do Porto 21.4, then Brasília 21.7,
-       with Agadir and Lima tied at 22.4. What does separate them is the
-       growing season: nights of 23–25&nbsp;°C at Shantou and Taipei against
-       18&nbsp;°C in the Azores and at Agadir. Letting the winter floor slide
-       0.1&nbsp;°C per degree of night warmth above 20&nbsp;°C admits both
-       coconut sites and still excludes both others, and it moves 664 cells
-       worldwide — mostly hot-summer subtropical margins in Pakistan, the
-       Gulf, northwest Australia and southeast China — without losing one.
-       Among named places only Shantou, Taipei and Luxor change hands, the
-       last joining Aswan a little upriver. The parameters are not finely
-       balanced: every relief rate from 0.064 to 0.15&nbsp;°C per degree
-       gives the same verdict on all 86 sites. Tightest survivor is
-       Alexandria, still out by 0.17&nbsp;°C; Riyadh is held out by the
-       freeze minimum rather than by this floor.</p>
+       (14.7) carries coconut palms that persist unaided; Vila do Porto in
+       the Azores (14.8) and Agadir (14.7) do not. No threshold on the other
+       three axes separates them: Tenerife and Funchal pin the annual mean
+       (17.9 and 18.1) and Medellín and Brasília pin the night minimum (16.43
+       and 16.5 on the fine grid), so neither floor can be raised, and the
+       warmest-quarter <i>mean</i> interleaves the two groups outright —
+       Funchal 20.5, then Vila do Porto 21.4, then Brasília 21.7, with Agadir
+       and Lima tied at 22.4. What does separate them is the growing season:
+       nights near 25&nbsp;°C at Shantou against 18&nbsp;°C in the Azores and
+       at Agadir. Letting the winter floor slide 0.1&nbsp;°C per degree of
+       night warmth above 20&nbsp;°C admits Shantou and still excludes both
+       others, and it moves 663 cells worldwide — hot-summer subtropical
+       margins in north India and Pakistan, Egypt and the Sahara's edge,
+       inland Australia and the Gulf, and a few in southeast China and
+       northwest Taiwan — without losing one. On the check list it decides
+       Shantou; elsewhere it decides Luxor, which joins Aswan a little
+       upriver, Puerto Peñasco, Port Said, and north Indian cities such as
+       Kanpur, Jaipur and Bikaner. The parameters are not finely balanced:
+       every relief rate from 0.062 to 0.181&nbsp;°C per degree gives the
+       same verdict on all 91 sites. The nearest exclusion is Alexandria,
+       out by 0.18&nbsp;°C; Riyadh is held out by the freeze minimum rather
+       than by this floor.</p>
     <p><b>Temperature sources/resolution.</b> ERA5 1991–2020 via the
        public WeatherBench2 aggregates: annual mean native 0.25° and
        coldest-month mean native 0.25° land-capped as above
        (weekly-mean reconstruction, climatology error
        ≈0.02&nbsp;°C before the cap); rare-freeze min native ~0.70° (daily-Tmin),
        bilinearly placed on the 0.25° grid and labelled as such — it
-       is <i>not</i> 0.25° detail. Coarse zooms average cells into
+       is <i>not</i> 0.25° detail. WorldClim&nbsp;2.1 (1970–2000) supplies
+       the night minimum (monthly Tmin at 30&nbsp;arc-seconds for the line,
+       10&nbsp;arc-minutes for the layer shown), the cool-wet gate (monthly
+       mean temperature and precipitation at 2.5&nbsp;arc-minutes) and the
+       coldest-month land cap. Coarse zooms average cells into
        0.5°/1°/2°/4° blocks (means, in-code decimation of the same
-       grid); the readout reports the underlying cell. In the Bay Area
-       at zoom&nbsp;≥&nbsp;9, in <i>both</i> views, coldest-month and
-       annual means switch to a <i>modelled</i> 2.5′ (~4.6&nbsp;km)
-       downscale — ERA5 native plus the WorldClim&nbsp;2.1 (1970–2000)
-       spatial delta (this deep coldest-month value is the modelled
-       land downscale, not the capped native plane); ocean cells replicate native, and the freeze
+       grid); the readout reports the underlying cell. Over the Bay Area
+       at zoom&nbsp;≥&nbsp;9 in World view, coldest-month and annual means
+       switch to a <i>modelled</i> 2.5′ (~4.6&nbsp;km) downscale — ERA5
+       native plus the WorldClim&nbsp;2.1 (1970–2000) spatial delta (this
+       deep coldest-month value is the modelled land downscale, not the
+       capped native plane); ocean cells replicate native, and the freeze
        layer is replicated, never downscaled, so no frost-pocket detail
        is fabricated. Everywhere else at high zoom stays native.</p>
     <p><b>Geography sanity, and flagged consequences.</b> The line
-       crosses central Florida (Tampa in, Jacksonville out), the Gulf
-       coast near Galveston (in-band, just outside; Houston/New Orleans
-       out; Venice in the Mississippi delta on the line, S&nbsp;≈&nbsp;0,
-       with the delta tip in-band), runs well offshore of California
-       (Channel Islands, Tijuana/San Diego and Los Angeles decisively
-       out on annual mean; San Francisco/San Jose decisively out),
-       passes between Okinawa (in) and Kagoshima (out), notches through
-       northern Taiwan (Taipei out on winter light, Taichung/Kaohsiung
-       in), Malta in-band with Sicily out, Brisbane in / Sydney out, Durban in / Cape Town
-       decisively out on annual mean, Florianópolis in / Buenos Aires out. Four consequences
-       of this definition are flagged rather than
-       hidden: the <b>Azores fall in-band</b> (annual mean
-       17.7&nbsp;°C; Tenerife likewise in-band on a steep-island cell);
-       <b>Fuzhou falls outside</b>
-       decisively (coldest month 10.3&nbsp;°C, winter monsoon); <b>Nairobi falls
-       inside</b> decisively (coldest month 17.4&nbsp;°C, freeze min
-       9.6&nbsp;°C, annual mean 19.4&nbsp;°C — equatorial highlands
-       punch no hole under these constraints); and <b>New Zealand
-       falls wholly outside</b> (Kaitaia and Auckland decisively out
-       on annual mean), so the line passes north of the country.</p>
+       crosses central Florida (Tampa in, Jacksonville out), stays south of
+       the Gulf coast (Galveston, Houston and New Orleans out on the freeze
+       minimum, Venice in the Mississippi delta on its coldest month), runs
+       well offshore of California (Channel Islands, Tijuana/San Diego and
+       Los Angeles decisively out, failing the coldest month and the annual
+       mean together; San Francisco/San Jose decisively out), passes
+       between Okinawa (in) and Kagoshima (out), notches through northern
+       Taiwan (Taipei, Keelung and Yilan out on the cool-wet gate,
+       Taichung/Kaohsiung in), keeps Malta and Sicily out, and puts
+       Brisbane in / Sydney out, Durban in / Cape Town decisively out and
+       Florianópolis in / Buenos Aires out. Four consequences of this
+       definition are flagged rather than hidden: the <b>Azores fall
+       outside</b> (Ponta Delgada misses the coldest-month floor by
+       1.0&nbsp;°C and Vila do Porto by 0.2) while <b>Tenerife is inside</b>
+       by 0.04, on a steep-island cell; <b>Fuzhou falls outside</b>
+       decisively (coldest month 10.3&nbsp;°C, winter monsoon); <b>Nairobi
+       falls outside</b> (night minimum 14.6&nbsp;°C on the fine grid against
+       16.35 — the equatorial highlands are cut by the growing-season
+       night, not by winter); and <b>mainland New Zealand falls wholly
+       outside</b> (Kaitaia and Auckland decisively out on the coldest
+       month, 11.9 and 11.1&nbsp;°C), so the line passes north of the main
+       islands; only the Kermadec Islands, about 1,000&nbsp;km to the
+       north-east, are inside.</p>
   </div>
   <div id="map"></div>
 </div>
@@ -676,7 +718,7 @@ const MONTHS=['Annual','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oc
 const MDAYS=[365.25,31,28.25,31,30,31,30,31,31,30,31,30,31];
 const METRICS=['strict','clearish','sun','ghi'];
 let metric='strict', period=0;
-let tempLayer=null; // null=sunshine; 'tL1','tL2','tL3','tL6' (coconut layers)
+let tempLayer=null; // null=sunshine; 'tL1','tL2','tL3','tL6','tL7' (coconut layers)
 let DATA=null, bayLayer=null;          // Bay Area NSRDB 2km
 let G=null, globalLayer=null;          // global ERA5 0.25deg quantized uint8
 let viewMode='world';
@@ -809,6 +851,7 @@ function applyViewScope(){
     if(varresLayer&&!map.hasLayer(varresLayer))varresLayer.addTo(map);
     if(coastLayer&&!map.hasLayer(coastLayer))coastLayer.addTo(map);
     updateCoastTier();
+    if(boundaryOn&&G)ensureTempLoaded(true); // a session restored in Bay view
   }
   applyCoconutScope();
   updateLabels(); drawBay(); scheduleTemp(); scheduleBoundary();
@@ -1028,11 +1071,12 @@ function gridHalf(values){
 }
 // === BAY CONSISTENCY BEGIN (needs DATA + map; no DOM) ===
 // Precedence over the Bay footprint is geographic, not view- or
-// centre-based: Bay native pixels (zoom >= 8) and Bay aggregate
-// block means (zooms 3-7) sit in bayPane above varres/ERA5 and are
-// opaque, so the world layers can never replace or tint Bay values
-// where Bay pixels exist -- in World view zoomed into the Bay, in
-// Bay Area view panned so the centre leaves the old bbox, alike.
+// centre-based: Bay native pixels (zoom >= 8) sit in bayPane above
+// varres/ERA5 and are opaque, so the world layers can never replace or
+// tint Bay values where Bay pixels exist -- in World view zoomed into
+// the Bay, in Bay Area view panned so the centre leaves the old bbox,
+// alike. Below zoom 8 the Bay falls through to the world layers: the
+// block means that used to cover zooms 3-7 are off (BAY_AGG_WORLD).
 // (Before: bayActive() required zoom>=8 AND centre in BAY_BBOX, so
 // at zooms 5-7 and whenever the centre was outside the bbox the
 // CONUS 2020 lattice (+154 h/yr median strict vs Bay at original
@@ -1160,8 +1204,11 @@ const BayAggLayer=L.Layer.extend({
     this._schedule();
   },
   onRemove(m){m.off('move zoom resize',this._reset);L.DomUtil.remove(this._canvas);},
+  // Leaflet sets _map to null when a layer is removed, and a frame queued
+  // just before a view switch still fires afterwards; every canvas layer
+  // here checks _map before drawing for that reason.
   _schedule(){if(this._raf)return;
-    this._raf=requestAnimationFrame(()=>{this._raf=0;this._draw();});},
+    this._raf=requestAnimationFrame(()=>{this._raf=0;if(this._map)this._draw();});},
   _draw(){
     const m=this._map,size=m.getSize(),dpr=CANVAS_DPR,cv=this._canvas;
     if(cv.width!==size.x*dpr||cv.height!==size.y*dpr){
@@ -1304,18 +1351,22 @@ function showBay(i){
     line('Strict clear-sky','strict')+`<br>`+
     line('Clear+prob. clear','clearish')+`<br>`+
     line('WMO sunshine','sun')+`<br>`+
-    `GHI: <b>${DATA.ghi[i][0]} kWh/m²/day</b>`+
-    (period?` · ${MONTHS[period]} ${DATA.ghi[i][period]}`:'')+
+    // two decimals, as every other layer's readout: the stored values
+    // carry trailing zeros trimmed, so 5.10 printed as "5.1" beside "5.34"
+    `GHI: <b>${Number(DATA.ghi[i][0]).toFixed(2)} kWh/m²/day</b>`+
+    (period?` · ${MONTHS[period]} ${Number(DATA.ghi[i][period]).toFixed(2)}`:'')+
     `<br><i>Bay Area NSRDB 2 km layer, 2019–2025.</i>`;
 }
 // ---------- Variable-resolution fine layers ----------
-// Native satellite tiles where a geostationary domain exists
-// (NSRDB GOES CONUS 0.02deg ~2km; NSRDB MSG/Meteosat Europe/Africa
-// 0.04deg ~4km; both 2020-2022, strict=cloud_type==0), covariate-
-// downscaled ERA5 elsewhere on land (0.1deg, TerraClimate radiation
-// ratio texture, modeled — labeled as such), ERA5 0.25deg backbone
-// underneath everywhere (oceans, poles, while fine tiles load).
-// Tiles are 2deg, fetched by viewport, cached; exact cell footprints.
+// Native satellite tiles where a geostationary domain exists (NSRDB
+// GOES pixels sampled on a 0.06deg lattice, 2020, for CONUS and Canada;
+// NSRDB MSG/Meteosat pixels on a 0.12deg lattice, 2020-2022, for
+// Europe/Africa; strict=cloud_type==0), covariate-downscaled ERA5
+// elsewhere on land (0.1deg, TerraClimate radiation ratio texture,
+// modeled -- labeled as such), ERA5 0.25deg backbone underneath
+// everywhere (oceans, poles, while fine tiles load). Tiles are
+// 1.8-2.4deg (varres_index5.json), fetched by viewport, cached; exact
+// cell footprints.
 let VARRES=null;               // index json
 const tileCache=new Map();     // key -> Uint8Array|null (null=loading/failed)
 // Keys the current frame actually drew. Eviction must never touch these:
@@ -1332,13 +1383,15 @@ function varresDomains(){return VARRES?VARRES.domains:[];}
 async function loadVarresIndex(){
   try{
     VARRES=await (await fetch('varres_index5.json')).json();
-    // Honesty suffix the index labels lack (consistency audit): the
-    // fix5 native domains' GHI is ERA5-downscaled, and their modeled
-    // water-fill cells are indistinguishable from native in hover.
+    // The labels in the index carry their own provenance: native vs
+    // modeled, the ERA5-downscaled GHI, and that a water-fill cell is not
+    // told apart from a native one in this readout. Guard against an index
+    // regenerated without that last clause rather than appending to it
+    // blindly, which once printed ".; GHI ..." after a full stop.
     for(const d of VARRES.domains)
-      if(/^(conus|msg)_fix/.test(d.id)&&!/water-fill cells modeled/.test(d.label))
-        d.label+=(/GHI ERA5-downscaled/.test(d.label)?'':'; GHI ERA5-downscaled (modeled)')+
-                 '; water-fill cells modeled, not distinguished in hover';
+      if(/_fix/.test(d.id)&&!/not distinguished/.test(d.label))
+        d.label=d.label.replace(/[.;\s]+$/,'')+
+                '; water-fill cells modeled, not distinguished in this readout';
     if(VARRES.beta)Object.assign(BETA,VARRES.beta);
     for(const d of VARRES.domains)d.tileSet=new Set(d.tiles.map(t=>t[0]+'_'+t[1]));
     scheduleVarres();
@@ -1481,7 +1534,7 @@ const VarresLayer=L.Layer.extend({
   },
   onRemove(m){m.off('move zoom resize',this._reset);L.DomUtil.remove(this._canvas);},
   _schedule(){if(this._raf)return;
-    this._raf=requestAnimationFrame(()=>{this._raf=0;this._draw();});},
+    this._raf=requestAnimationFrame(()=>{this._raf=0;if(this._map)this._draw();});},
   _draw(){
     const m=this._map,size=m.getSize(),dpr=CANVAS_DPR,cv=this._canvas;
     if(cv.width!==size.x*dpr||cv.height!==size.y*dpr){
@@ -1634,7 +1687,8 @@ map.on('mousemove click',e=>{
 });
 
 // ---------- Coconut temperature layers (lazy, one dataset both views) ----------
-// Assets fetch only on first temperature selection (~1.9 MB total):
+// Assets fetch together on the first coconut-layer pick, or quietly once the
+// sunshine data is in while the boundary box is checked (~4.1 MB in all):
 //  coconut_temp_025_v3.b64    whole-globe [L1,L2cap,L3,L4] on the 0.25deg grid
 //    (720x1440x4 int16 degC*10, predictor-residual zigzag-varint,
 //     gzip+base64; L3 native 0.25deg, L2cap = L2 land-capped at the
@@ -1645,7 +1699,7 @@ map.on('mousemove click',e=>{
 //  coconut_boundary_v13.geojson.gz.b64  decisive line, no band; two features,
 //    boundary_S0 and boundary_S0_pockets (closed rings whose interior fails):
 //    S=min(L1-1.2,L2cap-l2floor,L3-17.8,WQn-16.35; the last where land),
-//    capped at -0.5 where the cool-wet growing-season gate fires, with
+//    capped at -0.5 where the cool-wet gate fires, with
 //    l2floor=15-0.1*max(0,WQn-20) on land and a flat 15 over water;
 //    decided per 30 arc-sec cell, then contoured where half of a 1 arc-min
 //    cell's land passes; vertices thinned after (Douglas-Peucker only)
@@ -1653,13 +1707,19 @@ map.on('mousemove click',e=>{
 //    0 = warmest-quarter mean, tenths degC
 //    1 = 1 where WorldClim had land data for the cell, else 0
 //    2 = warmest-quarter mean daily minimum, tenths degC
+//  coconut_frac_025_v1.b64  share of each cell's land that passes, 0..100
+//    (the viable-side tint)
+//  coconut_wet_025_v1.b64   the gate's inputs as 0.25deg land means for the
+//    readout: coldest-quarter tavg (tenths degC) and precipitation (mm/mo);
+//    -32768 where the cell has no WorldClim land
+//  coconut_gate_fine_v1.b64 the gate's decision, 1 bit per 2.5' cell
 // Overview zooms decimate the same native grid in code (block means),
-// no separate overview file. Bay and World sample the identical arrays
-// through tempAt()/the same draw code; viewMode is never consulted, so
-// values at a given zoom are identical in both views by construction.
-// Deep Bay L2/L3 apply at zoom>=9 in both views; native elsewhere.
-// Single source of truth for the rule. The viability tint, the hover verdict
-// and the layer legends all read these, and src/check_layers_load.js compares
+// no separate overview file. The coconut section is World view only
+// (applyCoconutScope); deep Bay L2/L3 apply there at zoom>=9 over the Bay
+// Area, native elsewhere.
+// Single source of truth for the rule. The hover readout and the layer
+// legends read these (the tint and the line are built offline from the same
+// numbers), and src/check_layers_load.js compares
 // them against the criteria block inside the boundary file, so a rebuild that
 // changes one without the other fails the check instead of shipping a line
 // that disagrees with the readout.
@@ -1667,51 +1727,54 @@ const CRIT={l1:1.2,l2:15,l3:17.8,wqn:16.35,wq0:20,wrel:0.1,cqt:17.7,cqp:135};
 // Coldest-month floor, relaxed by growing-season night warmth: every degree of
 // warmest-quarter night minimum above wq0 buys wrel degrees of winter
 // tolerance. Land only -- wqn is land-only, so over water the floor stays flat
-// and the offshore line is unaffected. This is what separates Shantou (14.7)
-// and Taipei (14.8), which carry coconut palms, from Vila do Porto (14.8) and
-// Agadir (14.7), which do not; their growing-season nights are 23-25 °C
-// against 18 °C.
+// and the offshore line is unaffected. This is what separates Shantou (14.7),
+// where palms persist unaided, from Vila do Porto (14.8) and Agadir (14.7),
+// where they do not: Shantou's growing-season nights are near 25 °C against
+// 18 °C. Taipei (14.8, nights 23) clears this floor too and is excluded by the
+// cool-wet gate instead -- its palms are tended.
 function l2floor(wqn,land){
   return CRIT.l2-(land?CRIT.wrel*Math.max(0,wqn-CRIT.wq0):0);
 }
 const TEMP={
- tL1:{idx:0,title:'Coconut: freeze minimum (1-in-10-yr coldest night) °C · 1991–2020',
+ tL1:{idx:0,title:'Coconut: freeze minimum (1-in-10-yr coldest night) °C · ERA5 1991–2020, ~0.70°',
       lo:-20,hi:12.5,thr:1.2,band:null,
       ticks:[-20,-15,-10,-5,0,1.2,12.5],
       note:'Needs ≥ <b>+1.2 °C</b>. Freezing is the kill mechanism: the '+
            'species profile gives 0 °C as the minimum tolerated, so the '+
-           'decadal cold night must clear freezing. <b>This is the criterion '+
-           'that matters most</b> — it alone separates Zhanjiang (+5.3, '+
-           'never freezes) from Brownsville (−0.4) and Corpus Christi, whose '+
-           'coldest-month means are within 0.5 °C of Zhanjiang\'s. The floor '+
+           'decadal cold night must clear freezing. <b>It carries the line '+
+           'wherever winters are mild on average but freeze in outbreaks</b> '+
+           '— it alone separates Zhanjiang (+5.3, never freezes) from '+
+           'Brownsville (−0.4), whose coldest-month mean is within 0.5 °C '+
+           'of Zhanjiang\'s. The floor '+
            'is set by the southern limits, not a round number: the Florida '+
-           'east coast reaches Stuart (1.6) and stops at Vero Beach (0.7), '+
+           'east coast reaches Fort Pierce (1.4) and stops at Vero Beach (0.7), '+
            'and in Brazil it admits the Santa Catarina coast where growers '+
            'report coconut palms planted densely — Florianópolis 1.2, Laguna '+
            '1.3. Mexicali (0.1), Brownsville and inland Florida west of the '+
            'Everglades edge (Immokalee 1.0, Clewiston −0.2) all still fail. '+
-           'Dark-green line = combined boundary (all four criteria met).'},
- tL2:{idx:1,title:'Coconut: coldest-month mean °C · 1991–2020 (land-capped)',
+           'Dark-green line = combined boundary (all five criteria met).'},
+ tL2:{idx:1,title:'Coconut: coldest-month mean °C · ERA5 1991–2020, land-capped',
       lo:0,hi:26,thr:15,band:null,
       ticks:[0,5,10,15,20,26],
-      note:'Needs ≥ <b>15 °C</b> — the reproduction floor, not a fruiting '+
-           'optimum: inflorescences abort below 15 °C, so a stand below this '+
-           'cannot renew itself even where mature palms survive. An earlier '+
-           '18 °C here was a fruiting-quality number and wrongly excluded '+
+      note:'Needs ≥ <b>15 °C</b>, relaxed on land in hot growing seasons. '+
+           'The base is placed by the check sites rather than taken from a '+
+           'physiological constant; the literature figure it matches — '+
+           'inflorescences abort below about 15 °C — is a fruiting effect, '+
+           'and fruiting is not required here. An earlier '+
+           '18 °C was a fruiting-quality number and wrongly excluded '+
            'Hainan and the Leizhou peninsula. '+
            'On land the floor is <b>relaxed by 0.1 °C per degree</b> that the '+
            'warmest-quarter night minimum exceeds 20 °C, bottoming near 13.9 °C '+
            'in the hottest growing seasons: a long hot summer rebuilds what a '+
            'cool month draws down. That is what admits Shantou (14.7, nights '+
-           '24.7) and Taipei (14.8, nights 23.2) while still excluding Vila do '+
-           'Porto (14.8, nights 18.4) and Agadir (14.7, nights 18.3). Over '+
-           'water the floor stays flat at 15. '+
+           '24.7) while still excluding Vila do Porto (14.8, nights 18.4) and '+
+           'Agadir (14.7, nights 18.3). Over water the floor stays flat at 15. '+
            'Land cells are capped at the WorldClim 2.1 (1970–2000) '+
            'land-only coldest-month maximum in/near the cell +0.4 °C '+
            '(modelled, period-mismatched), removing ocean-mixing warm '+
            'bias in narrow coastal/delta cells; ocean cells unchanged. '+
-           'Dark-green line = combined boundary (all four criteria met).'},
- tL6:{bio:2,title:'Coconut: warmest-quarter mean daily minimum (°C) · WorldClim 2.1, 10′ aggregated to 0.25°',
+           'Dark-green line = combined boundary (all five criteria met).'},
+ tL6:{bio:2,title:'Coconut: warmest-quarter mean daily minimum °C · WorldClim 2.1 1970–2000, 10′ shown at 0.25° (the line uses 30″)',
       lo:0,hi:28,thr:16.35,band:null,
       ticks:[0,6,12,16.35,22,28],
       note:'Needs ≥ <b>16.35 °C</b>: how cold it gets at <b>night</b> during '+
@@ -1728,32 +1791,32 @@ const TEMP={
            'classification is marginal rather than settled. It replaced '+
            'winter warmth+light, which '+
            'bundled a sunshine term that is a <i>yield</i> requirement rather '+
-           'than a survival one and wrongly cut Hualien, Taipei, Taitung and '+
-           'Yonaguni for having cloudy — not cold — winters. Land only. '+
-           'Dark-green line = combined boundary (all four criteria met).'},
- tL7:{wet:true,invert:true,title:'Coconut: cool-and-wet growing-season gate · WorldClim 2.1 coldest quarter, 10′ aggregated to 0.25°',
+           'than a survival one and wrongly cut Hualien, Taitung and '+
+           'Yonaguni for having cloudy — not cold — winters. Land only: '+
+           'water is drawn blank. '+
+           'Dark-green line = combined boundary (all five criteria met).'},
+ tL7:{wet:true,invert:true,title:'Coconut: cool-wet gate, share of the cell cut (%) · WorldClim 2.1 1970–2000 coldest quarter, decided per 2.5′',
       lo:0,hi:100,thr:50,band:null,
       ticks:[0,25,50,75,100],
       note:'The one criterion that is not a threshold on a single number. '+
            'A cell is cut only where its coldest quarter is <b>both</b> '+
            'colder than <b>17.7 °C</b> <b>and</b> wetter than '+
-           '<b>135 mm a month</b>. Shown as the share of the cell that '+
-           'is cut, so it reads 0 or 100 at native resolution and in '+
-           'between only where a coarser zoom has averaged it. '+
+           '<b>135 mm a month</b>. The gate is decided per 2.5′ cell and '+
+           'shown as the share of each 0.25° cell it cuts, so a valley '+
+           'floor can sit ungated inside a cell that is mostly cut — '+
+           'Medellín is exactly that. '+
            'Neither half works alone, which is the whole point: Shantou '+
            'is <i>colder</i> than Taipei (14.8 against 15.6) and belongs '+
            'in, because it is dry at 44 mm; Medellín is <i>wetter</i> '+
            '(277 against Taipei\'s 178) and belongs in, because it is '+
-           'warm at 20.4. Only Taipei, Keelung and Yilan are cool and '+
-           'wet at once. Tenerife 16.2/45, Funchal 15.1/73 and Baguio '+
-           '18.4/17 all pass. This is what the north-east monsoon does '+
+           'warm at 20.4. On the check list only Taipei, Keelung and Yilan '+
+           'are cool and wet at once. Tenerife 16.2/45, Funchal 15.1/73 and '+
+           'Baguio 18.4/17 all pass. This is what the north-east monsoon does '+
            'to a winter that the temperature axes alone rank in the '+
-           'wrong order. Land only; it cannot admit a cell, only '+
-           'remove one. The gate is decided per 2.5 arc-min cell and this '+
-           'tint is the share of each 0.25° cell it cuts, so a valley '+
-           'floor can sit ungated inside a cell that is mostly cut — '+
-           'Medellín is exactly that. Dark-green line = combined boundary.'},
- tL3:{idx:2,title:'Coconut: annual mean °C · 1991–2020',
+           'wrong order. Land only (water is drawn blank); it cannot admit '+
+           'a cell, only remove one. '+
+           'Dark-green line = combined boundary (all five criteria met).'},
+ tL3:{idx:2,title:'Coconut: annual mean °C · ERA5 1991–2020',
       lo:0,hi:30,thr:17.8,band:null,
       ticks:[0,10,15,18,22,26,30],
       note:'Needs ≥ <b>17.8 °C</b>, a heat-sum floor — lowered from 22 °C, then from 18. '+
@@ -1765,7 +1828,7 @@ const TEMP={
            'mean) and never freeze. Ocean-moderated '+
            'coasts with mild winters but cool years (Channel Islands, '+
            'Tijuana/San Diego, Cape Town) fail here. '+
-           'Dark-green line = combined boundary (all four criteria met).'}
+           'Dark-green line = combined boundary (all five criteria met).'}
 };
 const TEMP_ROWS=720,TEMP_COLS=1440;
 const DEEP={rows:51,cols:93,r0:1225,c0:1320,latTop:90-1225/24,lonLeft:-125.0,res:1/24};
@@ -1777,7 +1840,8 @@ for(const b of document.querySelectorAll('#tempMetric button'))
   if(!TEMP[b.dataset.t])console.error('no TEMP definition for layer',b.dataset.t);
 // position on the colour ramp. d.invert flips it for layers where a lower
 // value is the favourable one, so warm colours always mean "good for
-// coconuts" whichever layer is showing. No current layer sets it.
+// coconuts" whichever layer is showing. Only the gate (tL7) sets it: a
+// smaller share of the cell cut is the favourable end.
 const GATE_FINE=24,GATE_ROWS=180*GATE_FINE,GATE_COLS=360*GATE_FINE,
       GATE_K=GATE_FINE/4;   // 2.5 arc-min subcells per 0.25 deg cell, per axis
 function gatedAt(lat,lon){
@@ -1791,17 +1855,15 @@ let TEMP_DATA=null,tempLoading=null,tempPyr=null,tempPyrLayer=null;
 let tempCanvasLayer=null,boundaryCanvasLayer=null,boundaryOn=true;
 // A bare line cannot say which of its sides is the viable one, and most of
 // the closed rings on this map are excluded pockets rather than islands of
-// suitability — the Azores sit in a notch where the sea clears every
-// criterion and the islands miss the coldest-month floor, which reads as
-// though the line were enclosing them as suitable. So the viable side is
-// tinted. Built from the same planes the readout uses, so the two can never
-// disagree.
+// suitability. So the viable side is tinted whenever a coconut layer is
+// showing; over sunshine the line is drawn bare (see BoundaryLayer) and the
+// pockets are told apart by their dashes.
 let viabPyr=null;
 // The tint is the share of each 0.25 deg cell's land that passes, worked
 // out on the 2.5 arc-min grid in src/build_fine_coconut.py and shipped as
 // coconut_frac_025_v1. Recomputing it here from the 0.25 deg planes would
-// put a different answer under the line: Cali's cell passes on 69% of its
-// land but fails as a cell mean. The line comes from the same 30 arc-sec
+// put a different answer under the line: Cali's cell passes on 31% of its
+// land while its 0.25 deg means fail outright (S -2.35). The line comes from the same 30 arc-sec
 // decision but is aggregated to 1 arc-min rather than 0.25 deg, so tint and
 // line answer the same question at different cell sizes and the tint is the
 // coarser of the two.
@@ -1827,7 +1889,7 @@ function syncTempUI(){
 }
 document.getElementById('boundaryToggle').onchange=e=>{
   boundaryOn=e.target.checked;
-  if(boundaryOn)ensureTempLoaded(); // boundary can overlay sunshine too
+  if(boundaryOn)ensureTempLoaded(!tempLayer); // the line overlays sunshine too
   scheduleBoundary();
 };
 function tempLegend(){
@@ -1884,9 +1946,11 @@ function boundaryParts(geom){
     return {rings,bbox:[w,s,e,n]};
   });
 }
-async function ensureTempLoaded(){
+// quiet: started for the boundary line alone (it is checked by default and
+// overlays sunshine too), so the readout is left to the sunshine hover.
+async function ensureTempLoaded(quiet){
   if(TEMP_DATA||tempLoading)return;
-  document.getElementById('readout').textContent='Loading temperature layers…';
+  if(!quiet)document.getElementById('readout').textContent='Loading temperature layers…';
   tempLoading=(async()=>{
     const [natBuf,deepBuf,bndBuf,bioBuf,fracBuf,wetBuf,gateBuf]=await Promise.all([
       fetchGzB64('coconut_temp_025_v3.b64'),
@@ -1940,16 +2004,21 @@ async function ensureTempLoaded(){
     viabPyr=null;
     tempPyr=null;tempPyrLayer=null;
     scheduleTemp();scheduleBoundary();
-    document.getElementById('readout').textContent='Hover the map…';
+    if(!quiet||tempLayer)document.getElementById('readout').textContent='Hover the map…';
   })().catch(e=>{
     tempLoading=null; // retry on next temperature click
-    document.getElementById('readout').textContent=
+    if(!quiet||tempLayer)document.getElementById('readout').textContent=
       'Failed to load temperature layers: '+e+' (click the layer again to retry)';
   });
 }
+// NaN marks a cell where the layer does not apply: the night minimum and
+// the gate are WorldClim, a land dataset, and over water the first holds
+// nearest-land fill (20.8 C in mid-Pacific) and the second a structural
+// zero. Painting either as data showed values the rule never uses there.
 function buildTempPyramid(){
   const d=TEMP[tempLayer],plane=TEMP_ROWS*TEMP_COLS;
   const base=new Float32Array(plane);
+  const onland=TEMP_DATA.bio.subarray(plane,2*plane);
   if(d.wet){
     // The gate is a conjunction of two fields, so there is no single number
     // to tint, and it is decided on a 2.5 arc-min cell rather than this
@@ -1963,12 +2032,15 @@ function buildTempPyramid(){
         const k=(i*GATE_K+a)*GATE_COLS+(j*GATE_K+b);
         n+=(g[k>>3]>>(7-(k&7)))&1;
       }
-      base[i*TEMP_COLS+j]=n*100/(GATE_K*GATE_K);
+      const k=i*TEMP_COLS+j;
+      // a cell the gate cut keeps its share even where the coarser 10'
+      // land flag misses it (a small island); open water is n/a
+      base[k]=(n||onland[k])?n*100/(GATE_K*GATE_K):NaN;
     }
   }else if(d.bio!==undefined){
     // the bioclim planes live in their own array
     const off=d.bio*plane;
-    for(let k=0;k<plane;k++)base[k]=TEMP_DATA.bio[off+k]/10;
+    for(let k=0;k<plane;k++)base[k]=onland[k]?TEMP_DATA.bio[off+k]/10:NaN;
   }else{
     const off=d.idx*plane;
     for(let k=0;k<plane;k++)base[k]=TEMP_DATA.planes[off+k]/10;
@@ -1977,9 +2049,15 @@ function buildTempPyramid(){
   for(const f of [2,4,8,16]){
     const prev=tempPyr[tempPyr.length-1],w=prev.w/2,h=prev.h/2;
     const dd=new Float32Array(w*h);
-    for(let i=0;i<h;i++)for(let j=0;j<w;j++)
-      dd[i*w+j]=(prev.data[(2*i)*prev.w+2*j]+prev.data[(2*i)*prev.w+2*j+1]+
-                 prev.data[(2*i+1)*prev.w+2*j]+prev.data[(2*i+1)*prev.w+2*j+1])/4;
+    for(let i=0;i<h;i++)for(let j=0;j<w;j++){
+      // mean of the applicable children; all four n/a stays n/a
+      let sum=0,cnt=0;
+      for(const k of [(2*i)*prev.w+2*j,(2*i)*prev.w+2*j+1,
+                      (2*i+1)*prev.w+2*j,(2*i+1)*prev.w+2*j+1]){
+        const v=prev.data[k];if(v===v){sum+=v;cnt++;}
+      }
+      dd[i*w+j]=cnt?sum/cnt:NaN;
+    }
     tempPyr.push({f,w,h,data:dd});
   }
   tempPyrLayer=tempLayer;
@@ -1997,7 +2075,7 @@ function makeOverlayLayer(pane,draw,active){
     },
     onRemove(m){m.off('move zoom resize',this._reset);L.DomUtil.remove(this._canvas);},
     _schedule(){if(this._raf)return;
-      this._raf=requestAnimationFrame(()=>{this._raf=0;this._draw();});},
+      this._raf=requestAnimationFrame(()=>{this._raf=0;if(this._map)this._draw();});},
     _draw(){
       const m=this._map,size=m.getSize(),dpr=CANVAS_DPR,cv=this._canvas;
       if(!TEMP_DATA||!active()){if(cv.width){cv.width=0;cv.height=0;}return;}
@@ -2012,6 +2090,7 @@ function makeOverlayLayer(pane,draw,active){
     }
   });
 }
+const TEMP_NA='#dfe9ee'; // the map's own water colour (#map background)
 const TempLayer=makeOverlayLayer('tempPane',(m,ctx,size)=>{
   if(tempPyrLayer!==tempLayer)buildTempPyramid();
   const z=m.getZoom(),d=TEMP[tempLayer];
@@ -2035,12 +2114,14 @@ const TempLayer=makeOverlayLayer('tempPane',(m,ctx,size)=>{
     for(let jj=j0;jj<=j1;jj++){
       const j=((jj%level.w)+level.w)%level.w;
       const v=level.data[i*level.w+j];
+      if(v!==v){ctx.fillStyle=TEMP_NA;   // not applicable: drawn as water
+        ctx.fillRect(xs[jj-j0],yT,xs[jj-j0+1]-xs[jj-j0]+0.5,yB-yT+0.5);continue;}
       const c=colorRGB(rampPos(d,v));
       ctx.fillStyle=`rgb(${c[0]},${c[1]},${c[2]})`;
       ctx.fillRect(xs[jj-j0],yT,xs[jj-j0+1]-xs[jj-j0]+0.5,yB-yT+0.5);
     }
   }
-  // Bay deep modelled L2/L3 at zoom>=9 (both views; L1 deep is native
+  // Bay deep modelled L2/L3 at zoom>=9 (World view; L1 deep is native
   // replicated, so the native draw above is already identical for tL1)
   if(z>=9&&(tempLayer==='tL2'||tempLayer==='tL3')){
     const p=d.idx-1,plane=DEEP.rows*DEEP.cols;
@@ -2092,7 +2173,11 @@ const BoundaryLayer=makeOverlayLayer('boundaryPane',(m,ctx,size)=>{
       }
     }
   };
-  // tint the viable side first, under the line
+  // tint the viable side first, under the line -- but only when a coconut
+  // layer is showing. Over sunshine the line is drawn bare: a green wash
+  // would shift every sunshine colour inside it, and those layers are drawn
+  // opaque precisely so nothing tints the value on top.
+  if(tempLayer){
   if(!viabPyr)buildViabPyramid();
   const z=m.getZoom();
   const lv=viabPyr[z<=2?4:(z===3?3:(z===4?2:(z===5?1:0)))];
@@ -2111,6 +2196,7 @@ const BoundaryLayer=makeOverlayLayer('boundaryPane',(m,ctx,size)=>{
       ctx.fillStyle='rgba(11,61,36,'+(0.16*v).toFixed(3)+')';
       ctx.fillRect(xs[jj-j0],yT,xs[jj-j0+1]-xs[jj-j0]+0.5,yB-yT+0.5);
     }
+  }
   }
   ctx.lineJoin='round';ctx.lineCap='round';
   trace(B.s0,false);
@@ -2134,7 +2220,7 @@ function scheduleBoundary(){
   boundaryCanvasLayer._schedule();
 }
 // The hover verdict has to BE the line's verdict, or the page says one thing
-// and draws another. It did: the readout scores the four criteria on this
+// and draws another. It did: the readout scores the criteria on this
 // 0.25 deg cell, while the line is contoured on the 30 arc-sec field, and at
 // Medellin the cell's night minimum reads 14.0 and fails while the fine one
 // reads 16.4 and passes -- so hovering a city inside the green boundary
@@ -2204,9 +2290,12 @@ function showTemp(lat,lon){
   const wi=Math.min(TEMP_ROWS-1,Math.max(0,Math.floor((90-lat)/0.25))),
         wj=Math.min(TEMP_COLS-1,Math.max(0,Math.floor((lon+180)/0.25)));
   const wplane=TEMP_ROWS*TEMP_COLS,wk=wi*TEMP_COLS+wj;
+  // -32768 = no WorldClim land in the cell (src/build_fine_coconut.py)
+  const wetNA=TEMP_DATA.wet[wk]===-32768||TEMP_DATA.wet[wplane+wk]===-32768;
   const cqt=TEMP_DATA.wet[wk]/10,cqp=TEMP_DATA.wet[wplane+wk];
   // the shipped decision, not a recomputation from the 0.25 deg means
   const gated=gatedAt(lat,lon);
+  const meanGated=!wetNA&&cqt<CRIT.cqt&&cqp>CRIT.cqp;
   // Land for the verdict is the build's union, not WorldClim's mask alone:
   // Saint Helena is absent from WorldClim entirely, so testing `land` here
   // would call it not-viable while the map draws it green. A non-zero pass
@@ -2216,7 +2305,7 @@ function showTemp(lat,lon){
   let S=Math.min(l1-CRIT.l1,l2-l2f,l3-CRIT.l3,land?wqn-CRIT.wqn:99);
   if(gated)S=Math.min(S,-0.5);
   // what this 0.25 deg cell says on its own, kept as the diagnostic behind
-  // the four rows below
+  // the rows below
   const coarse=!gated&&hasLand&&l1>=CRIT.l1&&l2>=l2f&&l3>=CRIT.l3
                &&(!land||wqn>=CRIT.wqn);
   const onLine=insideLine(lat,lon);
@@ -2248,14 +2337,24 @@ function showTemp(lat,lon){
       `(${l3>=CRIT.l3?'✓':'✗'} ≥ ${CRIT.l3} °C; ${fruit})<br>`+
     `${mark('tL6')}Night minimum: `+(land
       ?`<b>${wqn.toFixed(1)} °C</b> (${wqn>=CRIT.wqn?'✓':'✗'} ≥ ${CRIT.wqn} °C)`
-      :`<i>n/a over water</i>`)+`<br>`+
-    (land?`${mark('tL7')}Growing season: <b>${cqt.toFixed(1)} °C</b>, <b>${Math.round(cqp)} mm/mo</b> `+
+      :hasLand?`<i>n/a — no WorldClim data in this cell</i>`:`<i>n/a over water</i>`)+`<br>`+
+    ((land||gated)?`${mark('tL7')}Coldest quarter: `+
+      (wetNA?`<i>no WorldClim data in this cell</i> `
+            :`<b>${cqt.toFixed(1)} °C</b>, <b>${Math.round(cqp)} mm/mo</b> `)+
       `(${gated?'✗ cool and wet — excluded':'✓ not cool-and-wet'}`+
-      `; fails if below ${CRIT.cqt} °C and above ${CRIT.cqp} mm)<br>`:'')+
+      `; fails if below ${CRIT.cqt} °C and above ${CRIT.cqp} mm`+
+      (!wetNA&&meanGated!==gated
+        ?`; those are the 0.25° cell's means, while the gate is decided `+
+         `per 2.5′ cell, and the one at this point is ${gated?'':'not '}cut`
+        :'')+`)<br>`:'')+
     `<b>Coconut: ${pass?'VIABLE':'NOT VIABLE'}</b>`+
     (onLine===null?` · margin ${S>=0?'+':''}${S.toFixed(2)}`+
                    ` (${S>=0?'inside':'outside'} by the tightest criterion)`
      :` — this point is ${onLine?'inside':'outside'} the drawn line`)+
+    // open water: the rows still score the sea on the ERA5 planes, but a
+    // cell with no land counts as failing when the line is drawn
+    (!hasLand&&!onLine?` (open water: the line is drawn around land only, `+
+                       `so the rows above cannot admit the sea)`:'')+
     (onLine!==null&&onLine!==coarse
       ?`<br><b>The rows above disagree with it.</b> They score this 0.25° `+
        `cell; the line is drawn from the 30&nbsp;arc-second field, which `+
@@ -2264,14 +2363,15 @@ function showTemp(lat,lon){
        `averages it with the ridges around it does not. The line wins: it `+
        `is what the map shows.`
       :'')+
-    `<br><i>${prov} The four rows are this cell at 0.25°, `+
+    `<br><i>${prov} The rows are this cell at 0.25°, `+
     `S=min(L1−${CRIT.l1}, L2cap−${l2f.toFixed(2)}, L3−${CRIT.l3}, `+
     `WQn−${CRIT.wqn}; the last on land)`+
-    `${gated?', capped at −0.5 by the cool-wet growing-season gate':''}`+
+    `${gated?', capped at −0.5 by the cool-wet gate':''}`+
     `, currently ${S>=0?'+':''}${S.toFixed(2)}. `+
-    `Unassisted-survival limit: thermal envelope only, `+
-    `adequate water assumed (rain or groundwater), so stands that persist `+
-    `only when watered, wrapped or replanted do not count.</i>`;
+    `Unassisted-survival limit: four temperature thresholds and a `+
+    `cool-wet gate, with adequate water assumed (rain, groundwater or `+
+    `irrigation); stands that persist only when wrapped, heated or `+
+    `replanted do not count.</i>`;
 }
 
 // ---------- Labels: Bay Area (original) + global viewport labels ----------
@@ -2471,7 +2571,7 @@ const BayMaskLayer=L.Layer.extend({
   onRemove(m){m.off('moveend zoomend resize',this._reset);
     L.DomUtil.remove(this._canvas);},
   _schedule(){if(this._raf)return;
-    this._raf=requestAnimationFrame(()=>{this._raf=0;this._draw();});},
+    this._raf=requestAnimationFrame(()=>{this._raf=0;if(this._map)this._draw();});},
   _draw(){
     const m=this._map,size=m.getSize(),dpr=CANVAS_DPR,cv=this._canvas;
     if(viewMode!=='bayarea'||!countyRings){
@@ -2860,7 +2960,7 @@ const CoastLayer=L.Layer.extend({
   },
   _schedule(){
     if(this._raf)return;
-    this._raf=requestAnimationFrame(()=>{this._raf=0;this._draw();});
+    this._raf=requestAnimationFrame(()=>{this._raf=0;if(this._map)this._draw();});
   },
   _draw(){
     const m=this._map, size=m.getSize(), dpr=CANVAS_DPR;
@@ -3281,7 +3381,7 @@ const OsmLayer=L.Layer.extend({
   onRemove(m){m.off('moveend zoomend resize',this._reset);
     L.DomUtil.remove(this._canvas);},
   _schedule(){if(this._raf)return;
-    this._raf=requestAnimationFrame(()=>{this._raf=0;this._draw();});},
+    this._raf=requestAnimationFrame(()=>{this._raf=0;if(this._map)this._draw();});},
   _draw(){
     const m=this._map,size=m.getSize(),dpr=CANVAS_DPR,cv=this._canvas;
     if(!osmData||!osmInView()){
@@ -3354,7 +3454,12 @@ map.on('zoomend moveend',()=>{
 });
 legend();
 loadVarresIndex();
-loadGlobal().then(()=>{redraw();}).catch(e=>{
+loadGlobal().then(()=>{
+  redraw();
+  // The boundary box starts checked, so draw the line once the sunshine
+  // payload is in rather than leaving a ticked box with nothing on the map.
+  if(boundaryOn&&viewMode!=='bayarea')ensureTempLoaded(true);
+}).catch(e=>{
   document.getElementById('readout').textContent='Failed to load global data: '+e;
 });
 // Zoom-tiered coastline: 50m GeoJSON below zoom 6, fine 10m canvas

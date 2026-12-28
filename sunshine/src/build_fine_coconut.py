@@ -72,9 +72,13 @@ THRESHOLDS = {"L1": 1.2, "L2": 15.0, "L3": 17.8, "WQN": 16.35,
               # exclude Lima (0.68 kPa) and Funchal (0.77), and winter rain
               # alone would exclude Medellin (277 mm) and Cali (188), all four
               # real coconut sites. Together they remove Taipei, Keelung and
-              # Yilan and nothing else on the list. Not a fitted pair: every
-              # threshold in CQT 16.8-18.6 with CQP 100-175 gives the same
-              # verdict on every site, 286 combinations; these sit mid-range.
+              # Yilan from the sites the other criteria admit (Perth is cool
+              # and wet too but already fails the coldest month). Not a fitted
+              # pair: every CQT in 16.8-18.6 with every CQP in 126-177 gives the
+              # same verdict on every check site, scored on the gate inputs
+              # this build logs; Yilan (16.7 C), Yonaguni (18.6 C), Bermuda
+              # (126 mm) and Taipei (178 mm) bound that box, and the pair
+              # below sits inside it.
               "CQT": 17.7, "CQP": 135.0}
 NO_CONSTRAINT = 99.0
 WET_NODATA = -32768            # wet plane value for a cell with no WorldClim land
