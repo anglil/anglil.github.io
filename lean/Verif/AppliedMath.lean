@@ -22,14 +22,13 @@ theorem laplace_t_exp_antiderivative (b t : ℝ) (hb : b ≠ 0) :
     HasDerivAt (fun t => -(t/b + 1/b^2) * Real.exp (-b*t))
                (t * Real.exp (-b*t)) t := by
   have he : HasDerivAt (fun t : ℝ => Real.exp (-b*t)) (-b * Real.exp (-b*t)) t := by
-    simpa [mul_comm] using
-      (Real.hasDerivAt_exp (-b*t)).comp t ((hasDerivAt_id t).const_mul (-b))
+    simpa [mul_comm] using ((hasDerivAt_id t).const_mul (-b)).exp
   have hp : HasDerivAt (fun t : ℝ => -(t/b + 1/b^2)) (-(1/b)) t := by
-    simpa using (((hasDerivAt_id t).div_const b).add_const (1/b^2)).neg
-  have := hp.mul he
-  field_simp at this ⊢
-  convert this using 1
-  field_simp <;> ring
+    simpa [neg_add] using (((hasDerivAt_id t).div_const b).add_const (1/b^2)).neg
+  have hm := hp.mul he
+  convert hm using 1
+  field_simp
+  ring
 
 theorem rotation_generator_sq :
     (!![(0:ℝ), 1; -1, 0]) * (!![(0:ℝ), 1; -1, 0]) = -1 := by

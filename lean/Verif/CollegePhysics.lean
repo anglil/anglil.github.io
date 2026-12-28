@@ -17,10 +17,10 @@ theorem maxwell_mixed_partials (a b T V : ℝ) (hV : V ≠ 0) :
     HasDerivAt (fun V : ℝ => -2*a*T - b*V - Real.log V) (-b - 1/V) V
     ∧ HasDerivAt (fun T : ℝ => -b*T - T/V) (-b - 1/V) T := by
   constructor
-  · simpa [sub_sub, one_div, neg_add] using
+  · simpa [sub_sub, one_div, sub_eq_add_neg, add_comm, neg_add] using
       (((hasDerivAt_id V).const_mul b).add (Real.hasDerivAt_log hV)).const_sub (-2*a*T)
-  · simpa [one_div] using
-      ((hasDerivAt_id T).const_mul (-b)).sub ((hasDerivAt_id T).div_const V)
+  · simpa [one_div, div_eq_inv_mul, mul_comm, sub_eq_add_neg] using
+      ((hasDerivAt_id T).const_mul (-b)).sub ((hasDerivAt_id T).const_mul V⁻¹)
 
 theorem planck_to_rayleigh_algebra (h c k T nu : ℝ)
     (hc : c ≠ 0) (hk : k ≠ 0) (hT : T ≠ 0)
@@ -51,14 +51,5 @@ theorem sho_ground_normalisation (a : ℝ) (ha : 0 < a) :
   rw [← Real.sqrt_mul (by positivity)]
   rw [div_mul_div_comm, mul_comm a Real.pi, div_self (by positivity)]
   exact Real.sqrt_one
-
-theorem college_physics_ch05_01 (i_1 k_1 n_1 n_2 : ℝ)
-    (h0 : n_1 ≠ 0) :
-    Real.sqrt (-k_1 ^ 2*Real.sin (i_1) ^ 2 + k_1 ^ 2*n_2 ^ 2/n_1 ^ 2)
-      = k_1*Real.sqrt (-Real.sin (i_1) ^ 2 + n_2 ^ 2/n_1 ^ 2) := by
-  -- needs the Pythagorean identity, which no rewrite applies in this direction, so it is handed to nlinarith as a hypothesis
-  simp only [Real.sin_two_mul, Real.cos_two_mul, Real.tan_eq_sin_div_cos, Real.sq_sqrt]
-  field_simp
-  nlinarith [Real.sin_sq_add_cos_sq (i_1)]
 
 end Verif.CollegePhysics

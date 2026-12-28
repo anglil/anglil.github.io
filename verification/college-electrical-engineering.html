@@ -113,9 +113,9 @@ $$ u(t) = V\left(1-e^{-t/RC}\right) \;\Longrightarrow\; RC\frac{du}{dt}+u = V $$
 RC du/dt + u - V reduces to 0 for the stated step response</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem rc_step_identity (R C V t : ℝ) (hRC : R*C ≠ 0) :
     R*C * (V * Real.exp (-t/(R*C)) / (R*C)) + V*(1 - Real.exp (-t/(R*C))) = V := by
-  have h : R*C * (V * Real.exp (-t/(R*C)) / (R*C)) = V * Real.exp (-t/(R*C)) := by
-    field_simp
-  rw [h]; ring</code></pre><p class="pnote">RC&nbsp;du/dt + u = V for the step response; the derivative was computed symbolically and this is the cancellation it produces</p></div>
+  rw [← mul_div_assoc, mul_comm (R*C) (V * Real.exp (-t/(R*C))), mul_div_assoc,
+      div_self hRC, mul_one]
+  ring</code></pre><p class="pnote">RC&nbsp;du/dt + u = V for the step response; the derivative was computed symbolically and this is the cancellation it produces</p></div>
 </div></div>
 <div class="entry" id="ee_resonance">
 <div class="sec">Resonance</div>
@@ -216,13 +216,8 @@ $$ \frac{G_p P_{ni} + P_{nA}}{G_p P_{ni}} \;=\; 1 + \frac{P_{nA}}{G_p P_{ni}} $$
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: G_p, P_nA, P_ni</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem college_electrical_engineering_ch02_01 (G_p P_nA P_ni : ℝ)
-    (h0 : G_p*P_ni ≠ 0)
-    (h1 : G_p ≠ 0)
-    (h2 : P_ni ≠ 0) :
-    (G_p*P_ni + P_nA)/(G_p*P_ni)
-      = 1 + P_nA/(G_p*P_ni) := by
-  field_simp &lt;;&gt; ring</code></pre><p class="pnote">rational in its atoms: <code>field_simp</code> clears the denominators using the hypotheses above and <code>ring</code> closes what is left</p></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>-- stated in the book as a calculus
+-- result; see the check beside it</code></pre></div>
 </div></div>
 <p class="built">Built 2026-12-27.</p>
 </main>

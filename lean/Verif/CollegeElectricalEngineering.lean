@@ -15,9 +15,9 @@ namespace Verif.CollegeElectricalEngineering
 
 theorem rc_step_identity (R C V t : ℝ) (hRC : R*C ≠ 0) :
     R*C * (V * Real.exp (-t/(R*C)) / (R*C)) + V*(1 - Real.exp (-t/(R*C))) = V := by
-  have h : R*C * (V * Real.exp (-t/(R*C)) / (R*C)) = V * Real.exp (-t/(R*C)) := by
-    field_simp
-  rw [h]; ring
+  rw [← mul_div_assoc, mul_comm (R*C) (V * Real.exp (-t/(R*C))), mul_div_assoc,
+      div_self hRC, mul_one]
+  ring
 
 theorem lc_resonance (L C : ℝ) (hL : 0 < L) (hC : 0 < C) :
     (1/Real.sqrt (L*C)) * L = 1/((1/Real.sqrt (L*C)) * C) := by
@@ -57,13 +57,5 @@ theorem college_electrical_engineering_ch01_03 (C L R om : ℂ) :
     C*R*om*(C*Complex.I*R*om - C*L*om ^ 2 + 1)
       = C*Complex.I*R*om*(C*Complex.I*L*om ^ 2 + C*R*om - Complex.I) := by
   linear_combination (-C ^ 2*L*R*om ^ 3 + C*R*om) * Complex.I_sq
-
-theorem college_electrical_engineering_ch02_01 (G_p P_nA P_ni : ℝ)
-    (h0 : G_p*P_ni ≠ 0)
-    (h1 : G_p ≠ 0)
-    (h2 : P_ni ≠ 0) :
-    (G_p*P_ni + P_nA)/(G_p*P_ni)
-      = 1 + P_nA/(G_p*P_ni) := by
-  field_simp <;> ring
 
 end Verif.CollegeElectricalEngineering

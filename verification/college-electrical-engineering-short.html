@@ -107,9 +107,9 @@ $$ u(t) = V\left(1-e^{-t/RC}\right) \;\Longrightarrow\; RC\frac{du}{dt}+u = V $$
 RC du/dt + u - V reduces to 0 for the stated step response</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem rc_step_identity (R C V t : ℝ) (hRC : R*C ≠ 0) :
     R*C * (V * Real.exp (-t/(R*C)) / (R*C)) + V*(1 - Real.exp (-t/(R*C))) = V := by
-  have h : R*C * (V * Real.exp (-t/(R*C)) / (R*C)) = V * Real.exp (-t/(R*C)) := by
-    field_simp
-  rw [h]; ring</code></pre><p class="pnote">RC&nbsp;du/dt + u = V for the step response; the derivative was computed symbolically and this is the cancellation it produces</p></div>
+  rw [← mul_div_assoc, mul_comm (R*C) (V * Real.exp (-t/(R*C))), mul_div_assoc,
+      div_self hRC, mul_one]
+  ring</code></pre><p class="pnote">RC&nbsp;du/dt + u = V for the step response; the derivative was computed symbolically and this is the cancellation it produces</p></div>
 </div></div>
 <div class="entry" id="ee_resonance">
 <div class="sec">Resonance</div>

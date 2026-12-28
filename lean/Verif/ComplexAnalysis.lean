@@ -20,7 +20,7 @@ theorem arctan_integral (a b : ℝ) :
 theorem residue_at_i : (1 : ℂ)/(2*Complex.I) = -Complex.I/2 := by
   have h : Complex.I ^ 2 = -1 := Complex.I_sq
   field_simp
-  linear_combination 2*h
+  linear_combination h
 
 theorem sq_cauchy_riemann (u v : ℝ) :
     HasDerivAt (fun u : ℝ => u^2 - v^2) (2*u) u

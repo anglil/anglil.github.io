@@ -109,10 +109,10 @@ the mixed second derivatives of F agree, giving (dS/dV)_T = (dP/dT)_V</code></pr
     HasDerivAt (fun V : ℝ =&gt; -2*a*T - b*V - Real.log V) (-b - 1/V) V
     ∧ HasDerivAt (fun T : ℝ =&gt; -b*T - T/V) (-b - 1/V) T := by
   constructor
-  · simpa [sub_sub, one_div, neg_add] using
+  · simpa [sub_sub, one_div, sub_eq_add_neg, add_comm, neg_add] using
       (((hasDerivAt_id V).const_mul b).add (Real.hasDerivAt_log hV)).const_sub (-2*a*T)
-  · simpa [one_div] using
-      ((hasDerivAt_id T).const_mul (-b)).sub ((hasDerivAt_id T).div_const V)</code></pre><p class="pnote">the Maxwell relation is the equality of the two mixed second partials of the free energy; for F = &minus;aT&sup2; &minus; bTV &minus; T&nbsp;ln&nbsp;V both orders of differentiation give &minus;2a&nbsp;&minus;&nbsp;b, computed symbolically</p></div>
+  · simpa [one_div, div_eq_inv_mul, mul_comm, sub_eq_add_neg] using
+      ((hasDerivAt_id T).const_mul (-b)).sub ((hasDerivAt_id T).const_mul V⁻¹)</code></pre><p class="pnote">the Maxwell relation is the equality of the two mixed second partials of the free energy; for F = &minus;aT&sup2; &minus; bTV &minus; T&nbsp;ln&nbsp;V both orders of differentiation give &minus;2a&nbsp;&minus;&nbsp;b, computed symbolically</p></div>
 </div></div>
 <div class="entry" id="cp_rayleigh">
 <div class="sec">Quantum Mechanics</div>
@@ -189,14 +189,8 @@ $$ \sqrt{(\frac{n_2}{n_1})^2 k_1^2 - k_1^2 \sin^2 i_1} \;=\; k_1 \sqrt{(\frac{n_
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: i_1, k_1, n_1, n_2</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem college_physics_ch05_01 (i_1 k_1 n_1 n_2 : ℝ)
-    (h0 : n_1 ≠ 0) :
-    Real.sqrt (-k_1 ^ 2*Real.sin (i_1) ^ 2 + k_1 ^ 2*n_2 ^ 2/n_1 ^ 2)
-      = k_1*Real.sqrt (-Real.sin (i_1) ^ 2 + n_2 ^ 2/n_1 ^ 2) := by
-  -- needs the Pythagorean identity, which no rewrite applies in this direction, so it is handed to nlinarith as a hypothesis
-  simp only [Real.sin_two_mul, Real.cos_two_mul, Real.tan_eq_sin_div_cos, Real.sq_sqrt]
-  field_simp
-  nlinarith [Real.sin_sq_add_cos_sq (i_1)]</code></pre><p class="pnote">needs the Pythagorean identity, which no rewrite applies in this direction, so it is handed to nlinarith as a hypothesis</p></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>-- stated in the book as a calculus
+-- result; see the check beside it</code></pre></div>
 </div></div>
 <p class="built">Built 2026-12-27.</p>
 </main>

@@ -15,9 +15,9 @@ namespace Verif.CollegeElectricalEngineeringShort
 
 theorem rc_step_identity (R C V t : ℝ) (hRC : R*C ≠ 0) :
     R*C * (V * Real.exp (-t/(R*C)) / (R*C)) + V*(1 - Real.exp (-t/(R*C))) = V := by
-  have h : R*C * (V * Real.exp (-t/(R*C)) / (R*C)) = V * Real.exp (-t/(R*C)) := by
-    field_simp
-  rw [h]; ring
+  rw [← mul_div_assoc, mul_comm (R*C) (V * Real.exp (-t/(R*C))), mul_div_assoc,
+      div_self hRC, mul_one]
+  ring
 
 theorem lc_resonance (L C : ℝ) (hL : 0 < L) (hC : 0 < C) :
     (1/Real.sqrt (L*C)) * L = 1/((1/Real.sqrt (L*C)) * C) := by

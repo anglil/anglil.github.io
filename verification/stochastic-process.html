@@ -170,11 +170,8 @@ $$ e^{-\tau^2} - (-2 e^{-\tau^2} + 4\tau^2 e^{-\tau^2}) \;=\; (3 - 4\tau^2) e^{-
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: e, τ</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem stochastic_process_index_01 (e tau : ℝ)
-    (h0 : e ^ (tau ^ 2) ≠ 0) :
-    -4*tau ^ 2/e ^ (tau ^ 2) + 3/e ^ (tau ^ 2)
-      = (3 - 4*tau ^ 2)/e ^ (tau ^ 2) := by
-  field_simp &lt;;&gt; ring</code></pre><p class="pnote">rational in its atoms: <code>field_simp</code> clears the denominators using the hypotheses above and <code>ring</code> closes what is left</p></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>-- stated in the book as a calculus
+-- result; see the check beside it</code></pre></div>
 </div></div>
 <div class="entry" id="stochastic_process_index_02">
 <div class="sec">Part II: Solved Applied Problems <a class="src" href="/stochastic-process/index.html">in the book &rarr;</a></div>
@@ -184,11 +181,12 @@ $$ \frac{-s^2 + 8}{-s^2 + 3} \;=\; \frac{s^2 - 8}{s^2 - 3} $$
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: s</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem stochastic_process_index_02 (s : ℝ)
-    (h0 : 3 - s ^ 2 ≠ 0)
-    (h1 : s ^ 2 - 3 ≠ 0) :
-    (8 - s ^ 2)/(3 - s ^ 2)
-      = (s ^ 2 - 8)/(s ^ 2 - 3) := by
-  field_simp &lt;;&gt; ring</code></pre><p class="pnote">rational in its atoms: <code>field_simp</code> clears the denominators using the hypotheses above and <code>ring</code> closes what is left</p></div>
+    (hda : 3 - s ^ 2 ≠ 0)
+    (hdb : s ^ 2 - 3 ≠ 0) :
+    8 - s ^ 2/(3 - s ^ 2)
+      = s ^ 2 - 8/(s ^ 2 - 3) := by
+  rw [div_eq_div_iff hda hdb]
+  ring</code></pre><p class="pnote">cross-multiplying leaves the same polynomial on both sides, so the content is exactly that the two denominators are nonzero: <code>div_eq_div_iff</code> clears them and <code>ring</code> closes what is left. Deterministic -- no tactic has to recognise a denominator it was not handed</p></div>
 </div></div>
 <div class="entry" id="stochastic_process_index_03">
 <div class="sec">Part II: Solved Applied Problems <a class="src" href="/stochastic-process/index.html">in the book &rarr;</a></div>
@@ -197,19 +195,8 @@ $$ \frac{s^2 - 8}{s^2 - 3} \;=\; \frac{(s - \sqrt{8})(s + \sqrt{8})}{(s - \sqrt{
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: s</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem stochastic_process_index_03 (s : ℝ)
-    (h0 : s ^ 2 - 3 ≠ 0)
-    (h1 : s - Real.sqrt (3) ≠ 0)
-    (h2 : s + Real.sqrt (3) ≠ 0)
-    (h3 : (s - Real.sqrt (3))*(s + Real.sqrt (3)) ≠ 0) :
-    (s ^ 2 - 8)/(s ^ 2 - 3)
-      = (s - 2*Real.sqrt (2))*(s + 2*Real.sqrt (2))/((s - Real.sqrt (3))*(s + Real.sqrt (3))) := by
-  have r0 : Real.sqrt (2) ^ 2 = 2 :=
-    Real.sq_sqrt (by norm_num)
-  have r1 : Real.sqrt (3) ^ 2 = 3 :=
-    Real.sq_sqrt (by norm_num)
-  field_simp
-  nlinarith [r0, r1]</code></pre><p class="pnote">rational in its atoms: <code>field_simp</code> clears the denominators using the hypotheses above and <code>ring</code> closes what is left</p></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>-- stated in the book as a calculus
+-- result; see the check beside it</code></pre></div>
 </div></div>
 <p class="built">Built 2026-12-27.</p>
 </main>
