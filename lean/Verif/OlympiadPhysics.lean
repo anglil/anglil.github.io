@@ -57,32 +57,32 @@ theorem olympiad_physics_ch01_03 (G L M m r t : ℝ) :
 theorem olympiad_physics_ch01_04 (G L M m r th : ℝ)
     (hda : 2*m*r ^ 2*Real.tan (th) ^ 2 ≠ 0)
     (hdb : 2*m*r ^ 2*Real.tan (th) ^ 2 ≠ 0) :
-    -2*G*M*m ^ 2*r*Real.tan (th) ^ 2 + L ^ 2*(Real.tan (th) ^ 2 + 1)/(2*m*r ^ 2*Real.tan (th) ^ 2)
-      = -2*G*M*m ^ 2*r*Real.tan (th) ^ 2 + L ^ 2*Real.tan (th) ^ 2 + L ^ 2/(2*m*r ^ 2*Real.tan (th) ^ 2) := by
+    (-2*G*M*m ^ 2*r*Real.tan (th) ^ 2 + L ^ 2*(Real.tan (th) ^ 2 + 1))/(2*m*r ^ 2*Real.tan (th) ^ 2)
+      = (-2*G*M*m ^ 2*r*Real.tan (th) ^ 2 + L ^ 2*Real.tan (th) ^ 2 + L ^ 2)/(2*m*r ^ 2*Real.tan (th) ^ 2) := by
   rw [div_eq_div_iff hda hdb]
   ring
 
 theorem olympiad_physics_ch01_06 (a th : ℝ)
     (hda : Real.tan (a)*Real.tan (th) + 1 ≠ 0)
     (hdb : (Real.tan (a)*Real.tan (th) + 1)*Real.tan (a) ≠ 0) :
-    Real.tan (a) - Real.tan (th)/(Real.tan (a)*Real.tan (th) + 1)
-      = Real.tan (a) ^ 2 - Real.tan (a)*Real.tan (th)/((Real.tan (a)*Real.tan (th) + 1)*Real.tan (a)) := by
+    (Real.tan (a) - Real.tan (th))/(Real.tan (a)*Real.tan (th) + 1)
+      = (Real.tan (a) ^ 2 - Real.tan (a)*Real.tan (th))/((Real.tan (a)*Real.tan (th) + 1)*Real.tan (a)) := by
   rw [div_eq_div_iff hda hdb]
   ring
 
 theorem olympiad_physics_ch02_02 (E_y c q v_0 v_x : ℝ)
     (hda : c ^ 2*(c ^ 2 - v_0*v_x + v_0*(-v_0 + v_x)) ≠ 0)
     (hdb : c ^ 2 ≠ 0) :
-    E_y*q*(c ^ 2 - v_0 ^ 2)*(c ^ 2 - v_0*v_x)/(c ^ 2*(c ^ 2 - v_0*v_x + v_0*(-v_0 + v_x)))
-      = E_y*q*(c ^ 2 - v_0*v_x)/(c ^ 2) := by
+    (E_y*q*(c ^ 2 - v_0 ^ 2)*(c ^ 2 - v_0*v_x))/(c ^ 2*(c ^ 2 - v_0*v_x + v_0*(-v_0 + v_x)))
+      = (E_y*q*(c ^ 2 - v_0*v_x))/(c ^ 2) := by
   rw [div_eq_div_iff hda hdb]
   ring
 
 theorem olympiad_physics_ch03_03 (u v : ℝ)
     (hda : u*(u - v) ≠ 0)
     (hdb : u ≠ 0) :
-    v*(-u + v)/(u*(u - v))
-      = -v/(u) := by
+    (v*(-u + v))/(u*(u - v))
+      = (-v)/(u) := by
   rw [div_eq_div_iff hda hdb]
   ring
 
@@ -114,8 +114,8 @@ theorem olympiad_physics_ch03_09 (t lam lam_c : ℝ) :
 theorem olympiad_physics_ch05_01 (q e_r : ℝ)
     (hda : e_r ≠ 0)
     (hdb : e_r ≠ 0) :
-    q*(1 - e_r)/(e_r)
-      = -q*(e_r - 1)/(e_r) := by
+    (q*(1 - e_r))/(e_r)
+      = (-q*(e_r - 1))/(e_r) := by
   rw [div_eq_div_iff hda hdb]
   ring
 

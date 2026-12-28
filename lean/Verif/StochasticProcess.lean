@@ -43,8 +43,8 @@ theorem poisson_add_mgf (m1 m2 u : ℝ) :
 theorem stochastic_process_index_02 (s : ℝ)
     (hda : 3 - s ^ 2 ≠ 0)
     (hdb : s ^ 2 - 3 ≠ 0) :
-    8 - s ^ 2/(3 - s ^ 2)
-      = s ^ 2 - 8/(s ^ 2 - 3) := by
+    (8 - s ^ 2)/(3 - s ^ 2)
+      = (s ^ 2 - 8)/(s ^ 2 - 3) := by
   rw [div_eq_div_iff hda hdb]
   ring
 

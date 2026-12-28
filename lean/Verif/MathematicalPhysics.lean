@@ -36,8 +36,8 @@ theorem bessel_series_coefficient (k : ℕ) :
 theorem mathematical_physics_index_01 (l : ℝ)
     (hda : 4 ≠ 0)
     (hdb : 4 ≠ 0) :
-    4*l*(l + 1) + 1/(4)
-      = (2*l + 1) ^ 2/(4) := by
+    (4*l*(l + 1) + 1)/(4)
+      = ((2*l + 1) ^ 2)/(4) := by
   rw [div_eq_div_iff hda hdb]
   ring
 

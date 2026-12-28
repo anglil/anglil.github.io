@@ -16,11 +16,15 @@ namespace Verif.CollegePhysics
 theorem maxwell_mixed_partials (a b T V : ℝ) (hV : V ≠ 0) :
     HasDerivAt (fun V : ℝ => -2*a*T - b*V - Real.log V) (-b - 1/V) V
     ∧ HasDerivAt (fun T : ℝ => -b*T - T/V) (-b - 1/V) T := by
-  constructor
-  · simpa [sub_sub, one_div, sub_eq_add_neg, add_comm, neg_add] using
-      (((hasDerivAt_id V).const_mul b).add (Real.hasDerivAt_log hV)).const_sub (-2*a*T)
-  · simpa [one_div, div_eq_inv_mul, mul_comm, sub_eq_add_neg] using
-      ((hasDerivAt_id T).const_mul (-b)).sub ((hasDerivAt_id T).const_mul V⁻¹)
+  have hb : HasDerivAt (fun V : ℝ => -2*a*T - b*V) (-(b*1)) V :=
+    ((hasDerivAt_id V).const_mul b).const_sub (-2*a*T)
+  have h1 : HasDerivAt (fun V : ℝ => -2*a*T - b*V - Real.log V) (-(b*1) - V⁻¹) V :=
+    hb.sub (Real.hasDerivAt_log hV)
+  have h2 : HasDerivAt (fun T : ℝ => -b*T - T/V) (-b*1 - 1/V) T :=
+    ((hasDerivAt_id T).const_mul (-b)).sub ((hasDerivAt_id T).div_const V)
+  refine ⟨?_, ?_⟩
+  · convert h1 using 1; field_simp
+  · convert h2 using 1; ring
 
 theorem planck_to_rayleigh_algebra (h c k T nu : ℝ)
     (hc : c ≠ 0) (hk : k ≠ 0) (hT : T ≠ 0)
