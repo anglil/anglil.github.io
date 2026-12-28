@@ -160,7 +160,7 @@ def main():
         for name, want, d in sorted(bad):
             print(f"    {name:16s} should be {'in ' if want else 'out'} "
                   f" S30={d.get('S30', float('nan')):+.2f}"
-                  f"  night min {d.get('wqn30', float('nan')):.1f}")
+                  f"  night min {d['wqn30'] if d.get('wqn30') is not None else float('nan'):.1f}")
     # The build embeds its own summary in coconut_fine_sites.json. Relabelling
     # a site here needs no rebuild -- the verdicts above are recomputed from
     # the lists in this file -- so that embedded block goes stale the moment

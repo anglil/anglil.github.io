@@ -375,6 +375,13 @@ def refine_wqn_30s(start_25, land_25, probes=None, gate_25=None, coast_25=None,
     for nm, (la, lo) in (probes or {}).items():
         probe_rc[nm] = (int((90.0-la)*60*60/30), int((lo+180.0)*60*60/30))
     probe_out = {}
+    # Nearest cell WITH WorldClim data, for the reported night minimum only.
+    # A coastal site often snaps to a coastline-only land cell (Miami,
+    # Bermuda, Florianopolis, Vila do Porto), where the verdict is decided on
+    # the three ERA5 terms and there is no night minimum to report, though
+    # the source has one a cell or two inland. The verdict stays the snapped
+    # cell's; this only fills wqn30 so the field means the same at every site.
+    wc_probe = {}
     srcs = [rasterio.open(t) for t in tifs]
     assert srcs[0].height == H30 and srcs[0].width == W30, (srcs[0].shape, (H30, W30))
     vcount = np.zeros((H, W), dtype=np.int16)
@@ -438,6 +445,15 @@ def refine_wqn_30s(start_25, land_25, probes=None, gate_25=None, coast_25=None,
             if rhi < rlo:
                 continue
             clo, chi = max(pc-PROBE_R, 0), min(pc+PROBE_R, W30-1)
+            subw = ln[rlo-r0:rhi-r0+1, clo:chi+1]
+            if subw.any():
+                rw, cw = np.nonzero(subw)
+                d2w = (rw+rlo-pr)**2 + (cw+clo-pc)**2
+                kw = int(np.argmin(d2w))
+                bw = wc_probe.get(nm)
+                if bw is None or int(d2w[kw]) < bw[0]:
+                    wc_probe[nm] = (int(d2w[kw]),
+                                    round(float(wqn_keep[rw[kw]+rlo-r0, cw[kw]+clo]), 4))
             sub = lnf[rlo-r0:rhi-r0+1, clo:chi+1]
             if not sub.any():
                 continue
@@ -476,6 +492,10 @@ def refine_wqn_30s(start_25, land_25, probes=None, gate_25=None, coast_25=None,
     if vb_mm is not None:
         vb_mm.flush(); ln_mm.flush()
         del vb_mm, ln_mm
+    for nm, rec in probe_out.items():
+        if rec["wqn30"] is None and nm in wc_probe:
+            rec["wqn30"] = wc_probe[nm][1]
+            rec["wqn30_from_km"] = round(float(np.sqrt(wc_probe[nm][0]))*0.927, 1)
     return vcount, lcount, probe_out
 
 
@@ -657,6 +677,10 @@ def main():
                 got = bool(p["S30"] >= 0 and p["land"])
                 scored[nm] = {"lat": la, "lon": lo, "expected": want, "got": got,
                               "wqn30": p["wqn30"], "S30": p["S30"]}
+                if "wqn30_from_km" in p:
+                    # night minimum read inland of a coastline-only cell;
+                    # the verdict (S30) is still the snapped cell's
+                    scored[nm]["wqn30_from_km"] = p["wqn30_from_km"]
             else:
                 got = bool(viable[r, c] and land[r, c])
                 scored[nm] = {"lat": la, "lon": lo, "expected": want, "got": got,
