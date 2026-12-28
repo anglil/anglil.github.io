@@ -1,32 +1,33 @@
 #!/usr/bin/env python3
-"""Evaluate the coconut rule on a 2.5 arc-minute grid, not a 0.25 degree one.
+"""Evaluate the coconut rule on fine grids and write the shipped products.
 
-Why. Three of the four misses are a 0.25 deg cell averaging its terrain.
-Medellin sits at 1,495 m in the Aburra valley and its cell averages 1,952 m,
-so the cell reads 3.0 C colder than the city at a 6.5 C/km lapse; Cali is
-the same at 681 m and 4.4 C. Both fail the night minimum by 2.2 C, which
-the terrain more than accounts for. WorldClim at 10 arc-minutes (~18 km)
-cannot resolve a 10 km valley, so the error is in the source as much as in
+Why. A 0.25 deg cell averages a valley with the ridges around it: Medellin
+sits at 1,495 m on the floor of the Aburra valley, about 10 km wide, and
+its cell averages 1,952 m. WorldClim at 10 arc-minutes (~18 km) cannot
+resolve that valley either, so the error is in the source as much as in
 the regrid.
 
-What this does. Rebuilds the warmest-quarter night minimum at 2.5 arc-min
-(~4.6 km, 6 subcells per 0.25 deg cell), evaluates the whole rule there,
-contours the boundary there, and aggregates back to 0.25 deg as the
-fraction of each cell's land that passes.
+What this does. Rebuilds the warmest-quarter night minimum from WorldClim
+2.1 at 30 arc-sec with --arcsec30 (2.5 arc-min otherwise), decides the
+cool-wet gate per 2.5 arc-min cell, evaluates the whole rule there, and
+contours the line on 1 arc-min cells with --contour-sub=2. The tint is the
+share of each 0.25 deg cell's land that passes.
 
 What it does NOT do. The freeze minimum, coldest-month mean and annual mean
 are ERA5 at 0.25 deg native; this repo has no builder for them and no CDS
 credentials, so they are block-repeated to the fine grid rather than
 refined. No lapse-rate downscaling is applied to them: that would invent
 structure the source does not have. So fine detail enters only through the
-night minimum -- which is exactly the criterion Medellin and Cali bind on.
-Tenerife (binds on annual mean) and Baguio (needs finer ERA5) are expected
-to stay as they are.
+two WorldClim terms -- the night minimum, which Medellin and Cali bind on,
+and the gate.
 
-Runs in CI, where there is network. Outputs:
-  sunshine/coconut_frac_025_v1.b64         one plane, percent of cell land passing
-  sunshine/coconut_boundary_v13.geojson.gz.b64   the line, on 1 arc-min cells
-  sunshine/coconut_gate_fine_v1.b64              the cool-wet gate, 2.5 arc-min bitmask
+Runs in CI (.github/workflows/build_fine_coconut.yml), where there is
+network. Outputs:
+  sunshine/coconut_frac_025_v1.b64              share of each 0.25 deg cell's land passing (the tint)
+  sunshine/coconut_boundary_v13.geojson.gz.b64  the line, on 1 arc-min cells
+  sunshine/coconut_gate_fine_v1.b64             the cool-wet gate, 2.5 arc-min bitmask
+  sunshine/coconut_wet_025_v1.b64               the gate's two inputs as 0.25 deg land means
+  sunshine/coconut_fine_sites.json              point verdicts on the check_sites.py list
 """
 import base64
 import gzip
@@ -73,9 +74,10 @@ THRESHOLDS = {"L1": 1.2, "L2": 15.0, "L3": 17.8, "WQN": 16.35,
               # real coconut sites. Together they remove Taipei, Keelung and
               # Yilan and nothing else on the list. Not a fitted pair: every
               # threshold in CQT 16.8-18.6 with CQP 100-175 gives the same
-              # verdict on all 89 sites, 286 combinations; these sit mid-range.
+              # verdict on every site, 286 combinations; these sit mid-range.
               "CQT": 17.7, "CQP": 135.0}
 NO_CONSTRAINT = 99.0
+WET_NODATA = -32768            # wet plane value for a cell with no WorldClim land
 SIMPLIFY_TOL = 0.006           # deg; half a fine cell
 MIN_RING = 3                   # a triangle is the smallest real ring; v11 keeps these
 
@@ -580,12 +582,34 @@ def main():
                 print(f"           misses: {sorted(wrong)}", flush=True)
 
     if cq_tavg is not None:
-        print("\n  cool-wet gate inputs (coldest quarter):")
-        print(f"  {'site':14s} {'tavg':>7} {'prec mm':>9} {'cool':>6} {'wet':>5} {'gated':>6}")
-        for nm, la, lo in SITES:
+        # Every check site, not only the hand-picked SITES, so the gate's
+        # robustness claim (THRESHOLDS) can be re-scored from this log. A
+        # coastal site whose own 2.5 arc-min cell is sea reads the nearest
+        # WorldClim land cell within two cells instead of the sea's nodata.
+        from check_sites import COCONUT as _GC, NON_COCONUT as _GN
+        seen, gsites = set(), []
+        for nm, la, lo in list(_GC)+list(_GN)+SITES:
+            if nm not in seen:
+                seen.add(nm); gsites.append((nm, la, lo))
+        print("\n  cool-wet gate inputs (coldest quarter, nearest WorldClim land cell):")
+        print(f"  {'site':22s} {'tavg':>7} {'prec mm':>9} {'cool':>6} {'wet':>5} {'gated':>6}")
+        for nm, la, lo in gsites:
             r = int((90.0-la)*FINE); c = int((lo+180.0)*FINE)
+            best = None
+            for dr in range(-2, 3):
+                for dc in range(-2, 3):
+                    rr_, cc_ = r+dr, (c+dc) % W
+                    if 0 <= rr_ < H and wc_land[rr_, cc_]:
+                        d = dr*dr+dc*dc
+                        if best is None or d < best[0]:
+                            best = (d, rr_, cc_)
+            if best is None:
+                print(f"  {nm:22s} {'n/a':>7} {'n/a':>9}   (no WorldClim land within 2 cells)",
+                      flush=True)
+                continue
+            _, r, c = best
             t, pr = float(cq_tavg[r, c]), float(cq_prec[r, c])
-            print(f"  {nm:14s} {t:7.1f} {pr:9.0f} "
+            print(f"  {nm:22s} {t:7.1f} {pr:9.0f} "
                   f"{str(t < THRESHOLDS['CQT']):>6} {str(pr > THRESHOLDS['CQP']):>5} "
                   f"{str(bool(gate[r, c])):>6}", flush=True)
     print("\n  site           fine WQn   fine S   verdict")
@@ -677,11 +701,28 @@ def main():
     # is gated. Without them the hover would have to recompute a rule it has
     # no inputs for, and would disagree with the line.
     if cq_tavg is not None:
-        cqt25 = cq_tavg.reshape(ROWS, K, COLS, K).mean(axis=(1, 3))
-        cqp25 = cq_prec.reshape(ROWS, K, COLS, K).mean(axis=(1, 3))
+        # Means over each cell's WorldClim LAND only. Ocean subcells carry
+        # nodata, which warmest_quarter() turns into -3276.8 C for the
+        # temperature and clamps to 0 for the rain, so a plain mean over all
+        # 36 subcells drove coastal cells to -1,700 C (Funchal) and diluted
+        # their rain. A cell with no WorldClim land gets WET_NODATA, which
+        # the page shows as n/a. The gate itself never read these planes.
+        wl = wc_land.reshape(ROWS, K, COLS, K)
+        nl = wl.sum(axis=(1, 3))
+        has = nl > 0
+
+        def land_mean(a):
+            s = np.where(wl, a.reshape(ROWS, K, COLS, K), 0.0).sum(axis=(1, 3),
+                                                                   dtype=np.float64)
+            return s/np.maximum(nl, 1)
+        cqt25, cqp25 = land_mean(cq_tavg), land_mean(cq_prec)
         outw = os.path.join(SUNSHINE, "coconut_wet_025_v1.b64")
-        blobw = gzip.compress(encode_plane(np.rint(cqt25*10.0)) +
-                              encode_plane(np.rint(cqp25)), 9)
+        blobw = gzip.compress(
+            encode_plane(np.where(has, np.rint(cqt25*10.0), WET_NODATA)) +
+            encode_plane(np.where(has, np.rint(cqp25), WET_NODATA)), 9)
+        print(f"  wet planes: {int(has.sum()):,} cells with WorldClim land; coldest-quarter "
+              f"tavg {cqt25[has].min():.1f}..{cqt25[has].max():.1f} C, prec "
+              f"{cqp25[has].min():.0f}..{cqp25[has].max():.0f} mm/month", flush=True)
         with open(outw, "w") as f:
             f.write(base64.b64encode(blobw).decode())
         print(f"  wrote {outw} ({os.path.getsize(outw)/1e3:.0f} kB): "
@@ -759,7 +800,9 @@ def main():
               "rule": ("S = min(L1-1.2, L2-L2floor, L3-17.8, WQn-16.35; the last on land "
                        "only); L2floor = 15.0 - 0.10*max(0, WQn-20.0) on land, 15.0 over "
                        f"water; WQn on a {wqn_grid} grid, ERA5 terms block-repeated "
-                       "from 0.25 deg"),
+                       "from 0.25 deg; cool-wet gate: S capped at -0.5 where the "
+                       "coldest quarter averages below 17.7 C and above 135 mm a "
+                       "month, decided per 2.5 arc-min WorldClim land cell"),
               "note": ("the line is contoured on the fine grid; the page tints from "
                        "coconut_frac_025_v1, the share of each 0.25 deg cell's land "
                        "that passes, so tint and line come from the same field")},

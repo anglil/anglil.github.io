@@ -166,13 +166,23 @@ def main():
     # the lists in this file -- so that embedded block goes stale the moment
     # ground truth changes, and anyone reading the JSON would see the old
     # score. Say so rather than let two numbers sit side by side.
+    # Compare the whole tally, not just the count of correct sites: dropping
+    # a site that the build scored as a miss leaves "correct" unchanged and
+    # the stale total and miss list in place (Puerto Penasco did exactly that).
     emb = json.load(open(fine_path)).get("summary") or {}
-    if emb and emb.get("correct") != hit_co + hit_nc:
+    now = {"correct": hit_co + hit_nc, "total": seen,
+           "misses": sorted(name for name, _, _ in bad)}
+    if emb and any(emb.get(k) != v for k, v in now.items()):
         print(f"\n  note: coconut_fine_sites.json still carries the build's own "
               f"summary, {emb.get('correct')}/{emb.get('total')} "
               f"misses {emb.get('misses')}. Ground truth has moved since that "
               f"build; the tally above is authoritative and CI will refresh the "
               f"file on the next run.")
+    listed = {name for name, _, _ in COCONUT + NON_COCONUT}
+    dropped = sorted(set(fine) - listed)
+    if dropped:
+        print(f"\n  note: coconut_fine_sites.json scores {len(dropped)} site(s) no "
+              f"longer on the lists above: {', '.join(dropped)}. Rerun the build.")
     score_drawn_line(fine)
     report_pass_fractions(fine)
     fine = {"sites": fine}
