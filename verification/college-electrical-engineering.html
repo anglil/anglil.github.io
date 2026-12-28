@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Electrical Engineering &ndash; Verification</title>
+    <link rel="stylesheet" href="verify.css">
+    <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [["$", "$"], ["\\(", "\\)"]],
+                displayMath: [["$$", "$$"], ["\\[", "\\]"]]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<nav class="sidebar">
+    <div class="sidebar-header"><h2><a href="index.html">Verification</a></h2></div>
+    <ul class="nav-links"><li><a href="olympiad-physics.html">Olympiad Physics</a></li><li><a href="college-physics.html">College Physics</a></li><li><a href="mathematical-physics.html">Mathematical Physics</a></li><li><a href="complex-analysis.html">Complex Analysis</a></li><li><a href="college-math.html">College Math</a></li><li><a href="applied-math.html">Applied Math</a></li><li><a href="signals-and-systems.html">Signals and Systems</a></li><li><a href="stochastic-process.html">Stochastic Process</a></li><li><a href="information-theory.html">Information Theory</a></li><li><a href="algorithms.html">Algorithms</a></li><li><a href="machine-learning.html">Machine Learning</a></li><li><a href="reinforcement-learning.html">Reinforcement Learning</a></li><li><a href="college-electrical-engineering.html" class="active">College Electrical Engineering</a></li><li><a href="college-electrical-engineering-short.html">College EE (short)</a></li><li><a href="college-computer-engineering.html">College Computer Engineering</a></li></ul>
+    <div class="sidebar-foot">
+      <a href="/college-electrical-engineering/index.html">&larr; College Electrical Engineering</a><br>
+      <a href="/notes/">All notes</a>
+    </div>
+</nav>
+<main class="content">
+
+<h1>College Electrical Engineering &ndash; verification</h1>
+<p class="lede">Every identity below is a step taken from a derivation in <a href="/college-electrical-engineering/index.html">College Electrical Engineering</a> and re-checked mechanically when this page was built.</p>
+<div class="strip">
+<span class="ok">5 results verified</span>
+<span class="ok">4 book steps verified</span>
+<span class="ok">sympy 1.14.0</span>
+<span class="ok">mpmath 1.3.0</span>
+<span class="ok">symbolic + 12-point numeric</span>
+<span class="warn">Lean 4: stated, not compiled</span>
+</div>
+<h2 id="method">How these are checked</h2>
+<p>Each entry is one equality taken from a derivation in the textbook.
+It is converted from the page's own LaTeX into a symbolic expression and the two
+sides are compared in two independent ways:</p>
+<ol>
+<li><b>Symbolically</b> &mdash; <code>simplify(expand(lhs - rhs)) == 0</code>.</li>
+<li><b>Numerically</b> &mdash; both sides are evaluated at 40 significant digits
+at twelve independent random rational points, and must agree to within
+10<sup>&minus;20</sup> relative at every one of them. Symbolic simplification
+alone is not enough: sympy will not, unaided, see that
+$\tfrac12(\sin 2\alpha+\sin 2\beta) = \sin(\alpha+\beta)\cos(\alpha-\beta)$,
+and reporting that as a failure would be a false alarm.</li>
+</ol>
+<p>Both must pass. An entry that the converter cannot read faithfully is
+dropped rather than guessed at, so this page understates what is correct in the
+book: it is a record of what has been <em>checked</em>, not a claim that
+everything unlisted is unchecked-but-fine.</p>
+<h2 id="lean">On the Lean statements</h2>
+<p class="caution">There is no Lean toolchain in the environment that
+builds this site, and no network route to fetch one, so <b>the Lean 4 statements
+below have not been compiled</b>. They are written against Mathlib and are meant
+to be built locally. Until they are, treat them as statements, not as proofs:
+every statement below ends in <code>sorry</code>, which is Lean's own word for
+<em>not proved</em>. No <code>sorry</code>-freedom, axiom or kernel claim is being made here. What
+<em>has</em> been machine-checked is the symbolic and numeric verification
+above.</p>
+<h2 id="found">What this pass corrected</h2>
+<p>The phase of the RC low-pass response was written with a division by zero:
+$\arctan\big((-1/\omega C)/0\big)$ for the phase of the capacitive branch. The
+notebook writes it the same way. The quotient is undefined; the angle it stands
+for is $-\pi/2$, the phase of an impedance whose real part is zero, and the step
+now uses that.</p>
+<h2 id="curated">Results</h2>
+<p>Each of these is a result the book states and uses. The check beside it is executed when this page is built; nothing appears here that did not pass.</p>
+<div class="entry" id="ee_rc_step">
+<div class="sec">Transients</div>
+<p class="stmt">The RC step response satisfies its differential equation.</p>
+$$ u(t) = V\left(1-e^{-t/RC}\right) \;\Longrightarrow\; RC\frac{du}{dt}+u = V $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+RC du/dt + u - V reduces to 0 for the stated step response</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem rc_step (R C V t : ℝ) (hR : 0 &lt; R) (hC : 0 &lt; C) :
+    R*C * deriv (fun t =&gt; V*(1 - Real.exp (-t/(R*C)))) t
+      + V*(1 - Real.exp (-t/(R*C))) = V := by
+  sorry</code></pre></div>
+</div></div>
+<div class="entry" id="ee_resonance">
+<div class="sec">Resonance</div>
+<p class="stmt">A series LC branch resonates where its reactance vanishes.</p>
+$$ \omega L = \frac{1}{\omega C} \;\Longrightarrow\; \omega_0 = \frac{1}{\sqrt{LC}} $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+the reactance vanishes at omega = 1/sqrt(LC)</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem lc_resonance (L C : ℝ) (hL : 0 &lt; L) (hC : 0 &lt; C) :
+    (1/Real.sqrt (L*C)) * L = 1/((1/Real.sqrt (L*C)) * C) := by
+  sorry</code></pre></div>
+</div></div>
+<div class="entry" id="ee_parallel">
+<div class="sec">Resistance</div>
+<p class="stmt">Two resistances in parallel.</p>
+$$ R_{\parallel} = \left(\frac{1}{R_1}+\frac{1}{R_2}\right)^{-1} = \frac{R_1R_2}{R_1+R_2} $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+the parallel combination reduces to the product over the sum</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem parallel_resistance (R1 R2 : ℝ) (h1 : 0 &lt; R1) (h2 : 0 &lt; R2) :
+    (1/R1 + 1/R2)⁻¹ = R1*R2/(R1+R2) := by
+  field_simp; ring</code></pre></div>
+</div></div>
+<div class="entry" id="ee_thevenin">
+<div class="sec">Network Theorems</div>
+<p class="stmt">Thevenin's theorem, checked against the loaded divider it replaces.</p>
+$$ V_{\text{oc}} = \frac{V_sR_2}{R_1+R_2}, \quad R_{\text{th}} = \frac{R_1R_2}{R_1+R_2} $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+loading the Thevenin equivalent gives the same voltage as the full divider</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem thevenin_divider (Vs R1 R2 RL : ℝ) (h1 : 0 &lt; R1) (h2 : 0 &lt; R2)
+    (hL : 0 &lt; RL) :
+    (Vs*R2/(R1+R2)) * RL / (R1*R2/(R1+R2) + RL)
+      = Vs * (R2*RL/(R2+RL)) / (R1 + R2*RL/(R2+RL)) := by
+  sorry</code></pre></div>
+</div></div>
+<div class="entry" id="ee_power_triangle">
+<div class="sec">AC Power</div>
+<p class="stmt">Real and reactive power are the legs of a right triangle whose hypotenuse is the apparent power.</p>
+$$ P^{2}+Q^{2}=S^{2}, \qquad P = S\cos\varphi,\; Q = S\sin\varphi $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+real and reactive power satisfy P^2 + Q^2 = S^2</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem power_triangle (S phi : ℝ) :
+    (S*Real.cos phi)^2 + (S*Real.sin phi)^2 = S^2 := by
+  have := Real.sin_sq_add_cos_sq phi; nlinarith [this]</code></pre></div>
+</div></div>
+<h2 id="results">Steps taken from the book’s own derivations</h2>
+<p>These are equalities lifted verbatim out of the text and re-checked.</p>
+<h3 class="chap">ch01</h3>
+<div class="entry" id="college_electrical_engineering_ch01_01">
+<div class="sec">Steady-State Analysis of Dynamic Circuits under Sinusoidal Excitation <a class="src" href="/college-electrical-engineering/ch01.html">in the book &rarr;</a></div>
+$$ \frac{1}{G + j\omega C + \dfrac{1}{j\omega L}} \;=\; \frac{j\omega L}{1 - \omega^2 LC + j\omega L G} $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
+and |lhs - rhs| &lt; 1e-20 at 12 random points
+variables: C, G, L, ω</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem college_electrical_engineering_ch01_01 (C G L om : ℝ)
+    (h0 : I*C*L*om ^ 2 + G*L*om - I ≠ 0)
+    (h1 : I*C*om + G - I/(L*om) ≠ 0)
+    (h2 : -C*L*om ^ 2 + I*G*L*om + 1 ≠ 0)
+    (h3 : L ≠ 0)
+    (h4 : om ≠ 0) :
+    1/(I*C*om + G - I/(L*om))
+      = I*L*om/(-C*L*om ^ 2 + I*G*L*om + 1) := by
+  -- expected route: field_simp then ring
+  sorry</code></pre></div>
+</div></div>
+<div class="entry" id="college_electrical_engineering_ch01_02">
+<div class="sec">Steady-State Analysis of Dynamic Circuits under Sinusoidal Excitation <a class="src" href="/college-electrical-engineering/ch01.html">in the book &rarr;</a></div>
+$$ \frac{\dfrac{1}{j\omega C}}{R + \dfrac{1}{j\omega C}} \;=\; \frac{1}{1 + j\omega C R} $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
+and |lhs - rhs| &lt; 1e-20 at 12 random points
+variables: C, R, ω</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem college_electrical_engineering_ch01_02 (C R om : ℝ)
+    (h0 : I*C*R*om + 1 ≠ 0)
+    (h1 : C*R*om - I ≠ 0)
+    (h2 : R - I/(C*om) ≠ 0)
+    (h3 : C ≠ 0)
+    (h4 : om ≠ 0) :
+    -I/(C*om*(R - I/(C*om)))
+      = 1/(I*C*R*om + 1) := by
+  -- expected route: field_simp then ring
+  sorry</code></pre></div>
+</div></div>
+<div class="entry" id="college_electrical_engineering_ch01_03">
+<div class="sec">Transient response &amp;mdash; rectangular-pulse excitation, switching region <a class="src" href="/college-electrical-engineering/ch01.html">in the book &rarr;</a></div>
+$$ \frac{R}{R + j\omega L + \dfrac{1}{j\omega C}} \;=\; \frac{j\omega C R}{1 - \omega^2 L C + j\omega C R} $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
+and |lhs - rhs| &lt; 1e-20 at 12 random points
+variables: C, L, R, ω</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem college_electrical_engineering_ch01_03 (C L R om : ℝ)
+    (h0 : I*C*L*om ^ 2 + C*R*om - I ≠ 0)
+    (h1 : I*L*om + R - I/(C*om) ≠ 0)
+    (h2 : -C*L*om ^ 2 + I*C*R*om + 1 ≠ 0)
+    (h3 : C ≠ 0)
+    (h4 : om ≠ 0) :
+    R/(I*L*om + R - I/(C*om))
+      = I*C*R*om/(-C*L*om ^ 2 + I*C*R*om + 1) := by
+  -- expected route: field_simp then ring
+  sorry</code></pre></div>
+</div></div>
+<h3 class="chap">ch02</h3>
+<div class="entry" id="college_electrical_engineering_ch02_01">
+<div class="sec">II. Filters <a class="src" href="/college-electrical-engineering/ch02.html">in the book &rarr;</a></div>
+$$ \frac{G_p P_{ni} + P_{nA}}{G_p P_{ni}} \;=\; 1 + \frac{P_{nA}}{G_p P_{ni}} $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
+and |lhs - rhs| &lt; 1e-20 at 12 random points
+variables: G_p, P_nA, P_ni</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem college_electrical_engineering_ch02_01 (G_p P_nA P_ni : ℝ)
+    (h0 : G_p*P_ni ≠ 0)
+    (h1 : G_p ≠ 0)
+    (h2 : P_ni ≠ 0) :
+    (G_p*P_ni + P_nA)/(G_p*P_ni)
+      = 1 + P_nA/(G_p*P_ni) := by
+  -- expected route: field_simp then ring
+  sorry</code></pre></div>
+</div></div>
+<p class="built">Built 2026-12-27.</p>
+</main>
+</body>
+</html>

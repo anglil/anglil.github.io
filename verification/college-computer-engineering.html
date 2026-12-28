@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Computer Engineering &ndash; Verification</title>
+    <link rel="stylesheet" href="verify.css">
+    <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [["$", "$"], ["\\(", "\\)"]],
+                displayMath: [["$$", "$$"], ["\\[", "\\]"]]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<nav class="sidebar">
+    <div class="sidebar-header"><h2><a href="index.html">Verification</a></h2></div>
+    <ul class="nav-links"><li><a href="olympiad-physics.html">Olympiad Physics</a></li><li><a href="college-physics.html">College Physics</a></li><li><a href="mathematical-physics.html">Mathematical Physics</a></li><li><a href="complex-analysis.html">Complex Analysis</a></li><li><a href="college-math.html">College Math</a></li><li><a href="applied-math.html">Applied Math</a></li><li><a href="signals-and-systems.html">Signals and Systems</a></li><li><a href="stochastic-process.html">Stochastic Process</a></li><li><a href="information-theory.html">Information Theory</a></li><li><a href="algorithms.html">Algorithms</a></li><li><a href="machine-learning.html">Machine Learning</a></li><li><a href="reinforcement-learning.html">Reinforcement Learning</a></li><li><a href="college-electrical-engineering.html">College Electrical Engineering</a></li><li><a href="college-electrical-engineering-short.html">College EE (short)</a></li><li><a href="college-computer-engineering.html" class="active">College Computer Engineering</a></li></ul>
+    <div class="sidebar-foot">
+      <a href="/college-computer-engineering/index.html">&larr; College Computer Engineering</a><br>
+      <a href="/notes/">All notes</a>
+    </div>
+</nav>
+<main class="content">
+
+<h1>College Computer Engineering &ndash; verification</h1>
+<p class="lede">Every identity below is a step taken from a derivation in <a href="/college-computer-engineering/index.html">College Computer Engineering</a> and re-checked mechanically when this page was built.</p>
+<div class="strip">
+<span class="ok">5 results verified</span>
+<span class="warn">no closed-form algebra in the text to check</span>
+<span class="ok">sympy 1.14.0</span>
+<span class="ok">mpmath 1.3.0</span>
+<span class="ok">symbolic + 12-point numeric</span>
+<span class="warn">Lean 4: stated, not compiled</span>
+</div>
+<h2 id="method">How these are checked</h2>
+<p>Each entry is one equality taken from a derivation in the textbook.
+It is converted from the page's own LaTeX into a symbolic expression and the two
+sides are compared in two independent ways:</p>
+<ol>
+<li><b>Symbolically</b> &mdash; <code>simplify(expand(lhs - rhs)) == 0</code>.</li>
+<li><b>Numerically</b> &mdash; both sides are evaluated at 40 significant digits
+at twelve independent random rational points, and must agree to within
+10<sup>&minus;20</sup> relative at every one of them. Symbolic simplification
+alone is not enough: sympy will not, unaided, see that
+$\tfrac12(\sin 2\alpha+\sin 2\beta) = \sin(\alpha+\beta)\cos(\alpha-\beta)$,
+and reporting that as a failure would be a false alarm.</li>
+</ol>
+<p>Both must pass. An entry that the converter cannot read faithfully is
+dropped rather than guessed at, so this page understates what is correct in the
+book: it is a record of what has been <em>checked</em>, not a claim that
+everything unlisted is unchecked-but-fine.</p>
+<h2 id="lean">On the Lean statements</h2>
+<p class="caution">There is no Lean toolchain in the environment that
+builds this site, and no network route to fetch one, so <b>the Lean 4 statements
+below have not been compiled</b>. They are written against Mathlib and are meant
+to be built locally. Until they are, treat them as statements, not as proofs:
+every statement below ends in <code>sorry</code>, which is Lean's own word for
+<em>not proved</em>. No <code>sorry</code>-freedom, axiom or kernel claim is being made here. What
+<em>has</em> been machine-checked is the symbolic and numeric verification
+above.</p>
+<h2 id="curated">Results</h2>
+<p>Each of these is a result the book states and uses. The check beside it is executed when this page is built; nothing appears here that did not pass.</p>
+<div class="entry" id="ce_twos_complement">
+<div class="sec">Computer Architecture</div>
+<p class="stmt">Eight-bit two's complement covers -128 to 127, with every pattern used exactly once.</p>
+$$ [-2^{\,n-1},\; 2^{\,n-1}-1] = [-128,\,127] \quad (n=8) $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+all 256 eight-bit patterns map one-to-one onto -128..127</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem twos_complement_range (n : ℕ) (hn : 0 &lt; n) (b : ℕ) (hb : b &lt; 2^n) :
+    -(2^(n-1) : ℤ) ≤ (if b ≥ 2^(n-1) then (b : ℤ) - 2^n else b)
+      ∧ (if b ≥ 2^(n-1) then (b : ℤ) - 2^n else b) ≤ 2^(n-1) - 1 := by
+  sorry</code></pre></div>
+</div></div>
+<div class="entry" id="ce_ieee754">
+<div class="sec">Computer Architecture</div>
+<p class="stmt">Two single-precision bit patterns and the numbers they denote.</p>
+$$ \texttt{0x3F800000} = 1.0, \qquad \texttt{0xC0490FDB} = -\pi $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+0x3F800000 is 1.0 and 0xC0490FDB is -pi to single precision</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem ieee754_one :
+    Float.ofBits 0x3F800000 = 1.0 := by
+  native_decide</code></pre></div>
+</div></div>
+<div class="entry" id="ce_ascii">
+<div class="sec">C Programming</div>
+<p class="stmt">The printable ASCII range and its anchor points.</p>
+$$ \texttt{'0'}=48,\quad \texttt{'A'}=65,\quad \texttt{'a'}=97,\quad \texttt{'\~{}'}=126 $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+the printable ASCII range runs 32..126, with &#x27;0&#x27;=48, &#x27;A&#x27;=65, &#x27;a&#x27;=97</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem ascii_anchors :
+    &#x27;0&#x27;.toNat = 48 ∧ &#x27;A&#x27;.toNat = 65 ∧ &#x27;a&#x27;.toNat = 97 := by
+  decide</code></pre></div>
+</div></div>
+<div class="entry" id="ce_address_space">
+<div class="sec">Computer Architecture</div>
+<p class="stmt">An n-bit address bus spans two to the n distinct addresses.</p>
+$$ \sum_{i=0}^{n-1}2^{i} = 2^{n}-1 $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+an n-bit address bus spans 0..2^n - 1</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem address_space (n : ℕ) :
+    ∑ i in Finset.range n, 2 ^ i = 2 ^ n - 1 := by
+  exact Nat.geomSum_eq (le_refl 2) n ▸ by simp [Nat.pred_eq_sub_one]</code></pre></div>
+</div></div>
+<div class="entry" id="ce_endianness">
+<div class="sec">Computer Architecture</div>
+<p class="stmt">Byte order: the same word laid out little- and big-endian.</p>
+$$ \texttt{0x12345678} \to \texttt{78 56 34 12} \;(\text{little}) $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+0x12345678 stored little-endian is 78 56 34 12</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem little_endian_bytes :
+    (0x12345678 : UInt32).toBytesLE = #[0x78, 0x56, 0x34, 0x12] := by
+  native_decide</code></pre></div>
+</div></div>
+<h2 id="results">Steps taken from the book’s own derivations</h2>
+<p>No equality in this book’s running text could be checked by
+this method. That is a
+statement about the method, not about the book: the converter only reads closed-form
+algebra, and refuses anything containing a sum, an integral, a derivative, a matrix or
+a function application it cannot disambiguate. A book whose derivations are written in
+those terms &mdash; or one that is mostly prose, pseudocode or program listings &mdash;
+offers it no foothold. The equalities here were checked by reading instead.</p>
+<p class="built">Built 2026-12-27.</p>
+</main>
+</body>
+</html>

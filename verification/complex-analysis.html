@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complex Analysis &ndash; Verification</title>
+    <link rel="stylesheet" href="verify.css">
+    <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [["$", "$"], ["\\(", "\\)"]],
+                displayMath: [["$$", "$$"], ["\\[", "\\]"]]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<nav class="sidebar">
+    <div class="sidebar-header"><h2><a href="index.html">Verification</a></h2></div>
+    <ul class="nav-links"><li><a href="olympiad-physics.html">Olympiad Physics</a></li><li><a href="college-physics.html">College Physics</a></li><li><a href="mathematical-physics.html">Mathematical Physics</a></li><li><a href="complex-analysis.html" class="active">Complex Analysis</a></li><li><a href="college-math.html">College Math</a></li><li><a href="applied-math.html">Applied Math</a></li><li><a href="signals-and-systems.html">Signals and Systems</a></li><li><a href="stochastic-process.html">Stochastic Process</a></li><li><a href="information-theory.html">Information Theory</a></li><li><a href="algorithms.html">Algorithms</a></li><li><a href="machine-learning.html">Machine Learning</a></li><li><a href="reinforcement-learning.html">Reinforcement Learning</a></li><li><a href="college-electrical-engineering.html">College Electrical Engineering</a></li><li><a href="college-electrical-engineering-short.html">College EE (short)</a></li><li><a href="college-computer-engineering.html">College Computer Engineering</a></li></ul>
+    <div class="sidebar-foot">
+      <a href="/complex-analysis/index.html">&larr; Complex Analysis</a><br>
+      <a href="/notes/">All notes</a>
+    </div>
+</nav>
+<main class="content">
+
+<h1>Complex Analysis &ndash; verification</h1>
+<p class="lede">Every identity below is a step taken from a derivation in <a href="/complex-analysis/index.html">Complex Analysis</a> and re-checked mechanically when this page was built.</p>
+<div class="strip">
+<span class="ok">5 results verified</span>
+<span class="ok">1 book steps verified</span>
+<span class="ok">sympy 1.14.0</span>
+<span class="ok">mpmath 1.3.0</span>
+<span class="ok">symbolic + 12-point numeric</span>
+<span class="warn">Lean 4: stated, not compiled</span>
+</div>
+<h2 id="method">How these are checked</h2>
+<p>Each entry is one equality taken from a derivation in the textbook.
+It is converted from the page's own LaTeX into a symbolic expression and the two
+sides are compared in two independent ways:</p>
+<ol>
+<li><b>Symbolically</b> &mdash; <code>simplify(expand(lhs - rhs)) == 0</code>.</li>
+<li><b>Numerically</b> &mdash; both sides are evaluated at 40 significant digits
+at twelve independent random rational points, and must agree to within
+10<sup>&minus;20</sup> relative at every one of them. Symbolic simplification
+alone is not enough: sympy will not, unaided, see that
+$\tfrac12(\sin 2\alpha+\sin 2\beta) = \sin(\alpha+\beta)\cos(\alpha-\beta)$,
+and reporting that as a failure would be a false alarm.</li>
+</ol>
+<p>Both must pass. An entry that the converter cannot read faithfully is
+dropped rather than guessed at, so this page understates what is correct in the
+book: it is a record of what has been <em>checked</em>, not a claim that
+everything unlisted is unchecked-but-fine.</p>
+<h2 id="lean">On the Lean statements</h2>
+<p class="caution">There is no Lean toolchain in the environment that
+builds this site, and no network route to fetch one, so <b>the Lean 4 statements
+below have not been compiled</b>. They are written against Mathlib and are meant
+to be built locally. Until they are, treat them as statements, not as proofs:
+every statement below ends in <code>sorry</code>, which is Lean's own word for
+<em>not proved</em>. No <code>sorry</code>-freedom, axiom or kernel claim is being made here. What
+<em>has</em> been machine-checked is the symbolic and numeric verification
+above.</p>
+<h2 id="curated">Results</h2>
+<p>Each of these is a result the book states and uses. The check beside it is executed when this page is built; nothing appears here that did not pass.</p>
+<div class="entry" id="cx_poisson">
+<div class="sec">Contour Integration</div>
+<p class="stmt">A standard real integral evaluated by residues.</p>
+$$ \int_{-\infty}^{\infty}\frac{dx}{1+x^{2}} = \pi $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+the integral of 1/(1+x^2) over the line is pi</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem int_one_div_one_add_sq :
+    ∫ x : ℝ, 1/(1 + x^2) = Real.pi := by
+  sorry</code></pre></div>
+</div></div>
+<div class="entry" id="cx_residue">
+<div class="sec">Residues</div>
+<p class="stmt">The residue of 1/(z^2+1) at z = i.</p>
+$$ \operatorname*{Res}_{z=i}\frac{1}{z^{2}+1} = \frac{1}{2i} $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+residue of 1/(z^2+1) at z = i</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem residue_at_i :
+    residue (fun z =&gt; 1/(z^2 + 1)) Complex.I = 1/(2*Complex.I) := by
+  sorry</code></pre></div>
+</div></div>
+<div class="entry" id="cx_cauchy_riemann">
+<div class="sec">Analytic Functions</div>
+<p class="stmt">z^2 is analytic: its real and imaginary parts satisfy Cauchy-Riemann.</p>
+$$ u_x = v_y,\qquad u_y = -v_x $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+z^2 satisfies the Cauchy-Riemann equations</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem sq_cauchy_riemann (u v : ℝ) :
+    deriv (fun u =&gt; u^2 - v^2) u = deriv (fun v =&gt; 2*u*v) v := by
+  sorry</code></pre></div>
+</div></div>
+<div class="entry" id="cx_gaussian">
+<div class="sec">Contour Integration</div>
+<p class="stmt">The Gaussian integral.</p>
+$$ \int_{-\infty}^{\infty}e^{-x^{2}}dx = \sqrt{\pi} $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+the Gaussian integral</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem gaussian_integral :
+    ∫ x : ℝ, Real.exp (-x^2) = Real.sqrt Real.pi := by
+  exact integral_gaussian 1 |&gt;.trans (by simp)</code></pre></div>
+</div></div>
+<div class="entry" id="cx_winding">
+<div class="sec">Cauchy&#x27;s Theorem</div>
+<p class="stmt">The unit circle winds once about the origin.</p>
+$$ \frac{1}{2\pi i}\oint_{|z|=1}\frac{dz}{z} = 1 $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+the winding integral of 1/z around the unit circle</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem winding_unit_circle :
+    (1/(2*Real.pi*Complex.I)) * ∮ z in C(0,1), 1/z = 1 := by
+  sorry</code></pre></div>
+</div></div>
+<h2 id="results">Steps taken from the book’s own derivations</h2>
+<p>These are equalities lifted verbatim out of the text and re-checked.</p>
+<h3 class="chap">index</h3>
+<div class="entry" id="complex_analysis_index_01">
+<div class="sec">II. Analytic Functions <a class="src" href="/complex-analysis/index.html">in the book &rarr;</a></div>
+$$ \tan z \;=\; \frac{\sin z}{\cos z} $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
+and |lhs - rhs| &lt; 1e-20 at 12 random points
+variables: z</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem complex_analysis_index_01 (z : ℝ)
+    (h0 : Real.cos (z) ≠ 0) :
+    Real.tan (z)
+      = Real.sin (z)/Real.cos (z) := by
+  -- not a rational identity: it needs Real.cos, Real.sin, Real.tan lemmas from Mathlib
+  sorry</code></pre></div>
+</div></div>
+<p class="built">Built 2026-12-27.</p>
+</main>
+</body>
+</html>

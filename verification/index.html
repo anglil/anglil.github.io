@@ -11,27 +11,67 @@
   <div class="sidebar-header"><h2><a href="index.html">Verification</a></h2></div>
   <ul class="nav-links">
     <li><a href="olympiad-physics.html">Olympiad Physics</a></li>
+    <li><a href="college-physics.html">College Physics</a></li>
+    <li><a href="mathematical-physics.html">Mathematical Physics</a></li>
+    <li><a href="complex-analysis.html">Complex Analysis</a></li>
+    <li><a href="college-math.html">College Math</a></li>
+    <li><a href="applied-math.html">Applied Math</a></li>
+    <li><a href="signals-and-systems.html">Signals and Systems</a></li>
+    <li><a href="stochastic-process.html">Stochastic Process</a></li>
+    <li><a href="information-theory.html">Information Theory</a></li>
+    <li><a href="algorithms.html">Algorithms</a></li>
+    <li><a href="machine-learning.html">Machine Learning</a></li>
+    <li><a href="reinforcement-learning.html">Reinforcement Learning</a></li>
+    <li><a href="college-electrical-engineering.html">College Electrical Engineering</a></li>
+    <li><a href="college-electrical-engineering-short.html">College EE (short)</a></li>
+    <li><a href="college-computer-engineering.html">College Computer Engineering</a></li>
   </ul>
   <div class="sidebar-foot"><a href="/notes/">All notes</a></div>
 </nav>
 <main class="content">
 <h1>Verification</h1>
-<p class="lede">Machine-checked derivation steps from the compiled textbooks, with
-Lean 4 statements alongside.</p>
+<p class="lede">Machine-checked results from the compiled textbooks, with Lean 4
+statements alongside. 111 items across 15 books.</p>
+
 <h2>What these pages are</h2>
-<p>Each page takes equalities out of a textbook's derivations and re-checks them
-mechanically when the page is built &mdash; symbolically, and numerically at high
-precision at twelve independent random points. Both must agree before anything is
-listed. A step the converter cannot read faithfully is dropped rather than guessed
-at, so these pages record what has been <em>checked</em>, not everything that is
-correct.</p>
-<p class="caution">The Lean 4 statements are written against Mathlib but are
-<b>not compiled</b>: there is no Lean toolchain in the environment that builds
-this site. Every one ends in <code>sorry</code>. The symbolic and numeric checks
-are the actual evidence on these pages.</p>
+<p>Each page has two parts. <b>Results</b> are the things a book states and leans
+on &mdash; the capacity of a binary symmetric channel, the Bellman contraction, the
+Stefan&ndash;Boltzmann integral &mdash; each with a check that runs when the page is
+built. <b>Steps</b> are equalities lifted verbatim out of the book&rsquo;s own
+derivations and re-checked the same way.</p>
+<p>Checks are made twice where it is possible to: symbolically, and numerically at
+40 significant digits at twelve independent random points. Both must agree.
+Symbolic simplification alone is not enough &mdash; sympy will not, unaided, see
+that &frac12;(sin&nbsp;2&alpha;&nbsp;+&nbsp;sin&nbsp;2&beta;) =
+sin(&alpha;+&beta;)cos(&alpha;&minus;&beta;) &mdash; and reporting that as a failure
+would be a false alarm. Nothing that fails is published: it is reported back and
+fixed in the book instead.</p>
+
+<h2 id="lean">On the Lean statements</h2>
+<p class="caution">There is no Lean toolchain in the environment that builds this
+site, and no network route to fetch one, so <b>the Lean 4 statements are not
+compiled</b>. Every one ends in <code>sorry</code>, which is Lean&rsquo;s own word
+for <em>not proved</em>. No sorry-freedom, axiom or kernel claim is made anywhere
+on these pages. The symbolic and numeric checks are the actual evidence; the Lean
+is written against Mathlib so it can be built locally.</p>
+
 <h2>Books</h2>
 <ul>
-  <li><a href="olympiad-physics.html">Olympiad Physics</a> &mdash; 23 verified steps</li>
+  <li><a href="olympiad-physics.html">Olympiad Physics</a> &mdash; 31 verified</li>
+  <li><a href="college-physics.html">College Physics</a> &mdash; 7 verified</li>
+  <li><a href="mathematical-physics.html">Mathematical Physics</a> &mdash; 6 verified</li>
+  <li><a href="complex-analysis.html">Complex Analysis</a> &mdash; 6 verified</li>
+  <li><a href="college-math.html">College Math</a> &mdash; 6 verified</li>
+  <li><a href="applied-math.html">Applied Math</a> &mdash; 5 verified</li>
+  <li><a href="signals-and-systems.html">Signals and Systems</a> &mdash; 5 verified</li>
+  <li><a href="stochastic-process.html">Stochastic Process</a> &mdash; 8 verified</li>
+  <li><a href="information-theory.html">Information Theory</a> &mdash; 6 verified</li>
+  <li><a href="algorithms.html">Algorithms</a> &mdash; 5 verified</li>
+  <li><a href="machine-learning.html">Machine Learning</a> &mdash; 5 verified</li>
+  <li><a href="reinforcement-learning.html">Reinforcement Learning</a> &mdash; 4 verified</li>
+  <li><a href="college-electrical-engineering.html">College Electrical Engineering</a> &mdash; 9 verified</li>
+  <li><a href="college-electrical-engineering-short.html">College EE (short)</a> &mdash; 3 verified</li>
+  <li><a href="college-computer-engineering.html">College Computer Engineering</a> &mdash; 5 verified</li>
 </ul>
 </main>
 </body>

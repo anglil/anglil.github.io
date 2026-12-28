@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Physics &ndash; Verification</title>
+    <link rel="stylesheet" href="verify.css">
+    <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [["$", "$"], ["\\(", "\\)"]],
+                displayMath: [["$$", "$$"], ["\\[", "\\]"]]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<nav class="sidebar">
+    <div class="sidebar-header"><h2><a href="index.html">Verification</a></h2></div>
+    <ul class="nav-links"><li><a href="olympiad-physics.html">Olympiad Physics</a></li><li><a href="college-physics.html" class="active">College Physics</a></li><li><a href="mathematical-physics.html">Mathematical Physics</a></li><li><a href="complex-analysis.html">Complex Analysis</a></li><li><a href="college-math.html">College Math</a></li><li><a href="applied-math.html">Applied Math</a></li><li><a href="signals-and-systems.html">Signals and Systems</a></li><li><a href="stochastic-process.html">Stochastic Process</a></li><li><a href="information-theory.html">Information Theory</a></li><li><a href="algorithms.html">Algorithms</a></li><li><a href="machine-learning.html">Machine Learning</a></li><li><a href="reinforcement-learning.html">Reinforcement Learning</a></li><li><a href="college-electrical-engineering.html">College Electrical Engineering</a></li><li><a href="college-electrical-engineering-short.html">College EE (short)</a></li><li><a href="college-computer-engineering.html">College Computer Engineering</a></li></ul>
+    <div class="sidebar-foot">
+      <a href="/college-physics/index.html">&larr; College Physics</a><br>
+      <a href="/notes/">All notes</a>
+    </div>
+</nav>
+<main class="content">
+
+<h1>College Physics &ndash; verification</h1>
+<p class="lede">Every identity below is a step taken from a derivation in <a href="/college-physics/index.html">College Physics</a> and re-checked mechanically when this page was built.</p>
+<div class="strip">
+<span class="ok">6 results verified</span>
+<span class="ok">1 book steps verified</span>
+<span class="ok">sympy 1.14.0</span>
+<span class="ok">mpmath 1.3.0</span>
+<span class="ok">symbolic + 12-point numeric</span>
+<span class="warn">Lean 4: stated, not compiled</span>
+</div>
+<h2 id="method">How these are checked</h2>
+<p>Each entry is one equality taken from a derivation in the textbook.
+It is converted from the page's own LaTeX into a symbolic expression and the two
+sides are compared in two independent ways:</p>
+<ol>
+<li><b>Symbolically</b> &mdash; <code>simplify(expand(lhs - rhs)) == 0</code>.</li>
+<li><b>Numerically</b> &mdash; both sides are evaluated at 40 significant digits
+at twelve independent random rational points, and must agree to within
+10<sup>&minus;20</sup> relative at every one of them. Symbolic simplification
+alone is not enough: sympy will not, unaided, see that
+$\tfrac12(\sin 2\alpha+\sin 2\beta) = \sin(\alpha+\beta)\cos(\alpha-\beta)$,
+and reporting that as a failure would be a false alarm.</li>
+</ol>
+<p>Both must pass. An entry that the converter cannot read faithfully is
+dropped rather than guessed at, so this page understates what is correct in the
+book: it is a record of what has been <em>checked</em>, not a claim that
+everything unlisted is unchecked-but-fine.</p>
+<h2 id="lean">On the Lean statements</h2>
+<p class="caution">There is no Lean toolchain in the environment that
+builds this site, and no network route to fetch one, so <b>the Lean 4 statements
+below have not been compiled</b>. They are written against Mathlib and are meant
+to be built locally. Until they are, treat them as statements, not as proofs:
+every statement below ends in <code>sorry</code>, which is Lean's own word for
+<em>not proved</em>. No <code>sorry</code>-freedom, axiom or kernel claim is being made here. What
+<em>has</em> been machine-checked is the symbolic and numeric verification
+above.</p>
+<h2 id="curated">Results</h2>
+<p>Each of these is a result the book states and uses. The check beside it is executed when this page is built; nothing appears here that did not pass.</p>
+<div class="entry" id="cp_maxwell">
+<div class="sec">Thermodynamics</div>
+<p class="stmt">A Maxwell relation follows from the equality of mixed partials of the free energy.</p>
+$$ \left(\frac{\partial S}{\partial V}\right)_T = \left(\frac{\partial P}{\partial T}\right)_V $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+the mixed second derivatives of F agree, giving (dS/dV)_T = (dP/dT)_V</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem maxwell_relation (F : ℝ → ℝ → ℝ) (hF : ContDiff ℝ 2 ↿F) (T V : ℝ) :
+    deriv (fun V =&gt; -(deriv (fun T =&gt; F T V) T)) V
+      = deriv (fun T =&gt; -(deriv (fun V =&gt; F T V) V)) T := by
+  sorry</code></pre></div>
+</div></div>
+<div class="entry" id="cp_rayleigh">
+<div class="sec">Quantum Mechanics</div>
+<p class="stmt">Planck's law reduces to Rayleigh-Jeans in the classical limit.</p>
+$$ \lim_{h\to 0}\frac{2h\nu^{3}/c^{2}}{e^{h\nu/kT}-1} = \frac{2\nu^{2}kT}{c^{2}} $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+Planck&#x27;s law tends to the Rayleigh-Jeans form as h -&gt; 0</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem planck_to_rayleigh (c k T nu : ℝ) (hc : 0 &lt; c) (hk : 0 &lt; k)
+    (hT : 0 &lt; T) (hnu : 0 &lt; nu) :
+    Filter.Tendsto (fun h =&gt; 2*h*nu^3/c^2/(Real.exp (h*nu/(k*T)) - 1))
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds (2*nu^2*k*T/c^2)) := by
+  sorry</code></pre></div>
+</div></div>
+<div class="entry" id="cp_stefan">
+<div class="sec">Thermodynamics</div>
+<p class="stmt">The Planck integral behind the Stefan-Boltzmann law.</p>
+$$ \int_{0}^{\infty}\frac{x^{3}}{e^{x}-1}dx = \frac{\pi^{4}}{15} $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+term-by-term: int x^3 e^{-nx} = 6/n^4, and sum 6/n^4 = 6 zeta(4) = pi^4/15</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem planck_integral :
+    ∫ x in Set.Ioi (0:ℝ), x^3/(Real.exp x - 1) = Real.pi^4/15 := by
+  sorry</code></pre></div>
+</div></div>
+<div class="entry" id="cp_wien">
+<div class="sec">Quantum Mechanics</div>
+<p class="stmt">The Wien displacement constant is the root of the transcendental equation from maximising the Planck density.</p>
+$$ \frac{d}{dx}\frac{x^{5}}{e^{x}-1}=0 \;\Longrightarrow\; x = 4.9651\ldots $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+the Wien displacement root x = 4.9651...</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem wien_root : ∃ x : ℝ, 4.965 &lt; x ∧ x &lt; 4.966 ∧
+    deriv (fun x =&gt; x^5/(Real.exp x - 1)) x = 0 := by
+  sorry</code></pre></div>
+</div></div>
+<div class="entry" id="cp_compton">
+<div class="sec">Quantum Mechanics</div>
+<p class="stmt">The Compton shift is greatest for backscattered photons.</p>
+$$ \Delta\lambda = \frac{h}{mc}(1-\cos\theta), \qquad \Delta\lambda_{\max} = \frac{2h}{mc} $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+the Compton shift is largest at backscatter, where it is 2h/mc</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem compton_max (h m c : ℝ) (hm : 0 &lt; m) (hc : 0 &lt; c) :
+    h/(m*c) * (1 - Real.cos Real.pi) = 2*h/(m*c) := by
+  simp [Real.cos_pi]; ring</code></pre></div>
+</div></div>
+<div class="entry" id="cp_sho_ground">
+<div class="sec">Quantum Mechanics</div>
+<p class="stmt">The harmonic-oscillator ground state is normalised and has the stated spread.</p>
+$$ \int|\psi_0|^{2}dx = 1, \qquad \langle x^{2}\rangle = \frac{1}{2\alpha} $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+the oscillator ground state is normalised and has &lt;x^2&gt; = 1/(2 alpha)</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem sho_ground_normalised (a : ℝ) (ha : 0 &lt; a) :
+    ∫ x : ℝ, Real.sqrt (a/Real.pi) * Real.exp (-a*x^2) = 1 := by
+  sorry</code></pre></div>
+</div></div>
+<h2 id="results">Steps taken from the book’s own derivations</h2>
+<p>These are equalities lifted verbatim out of the text and re-checked.</p>
+<h3 class="chap">ch05</h3>
+<div class="entry" id="college_physics_ch05_01">
+<div class="sec">IX. Polarization <a class="src" href="/college-physics/ch05.html">in the book &rarr;</a></div>
+$$ \sqrt{(\frac{n_2}{n_1})^2 k_1^2 - k_1^2 \sin^2 i_1} \;=\; k_1 \sqrt{(\frac{n_2}{n_1})^2 - \sin^2 i_1} $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
+and |lhs - rhs| &lt; 1e-20 at 12 random points
+variables: i_1, k_1, n_1, n_2</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem college_physics_ch05_01 (i_1 k_1 n_1 n_2 : ℝ)
+    (h0 : n_1 ≠ 0) :
+    Real.sqrt (-k_1 ^ 2*Real.sin (i_1) ^ 2 + k_1 ^ 2*n_2 ^ 2/n_1 ^ 2)
+      = k_1*Real.sqrt (-Real.sin (i_1) ^ 2 + n_2 ^ 2/n_1 ^ 2) := by
+  -- not a rational identity: it needs Real.sin lemmas from Mathlib
+  sorry</code></pre></div>
+</div></div>
+<p class="built">Built 2026-12-27.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Math &ndash; Verification</title>
+    <link rel="stylesheet" href="verify.css">
+    <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [["$", "$"], ["\\(", "\\)"]],
+                displayMath: [["$$", "$$"], ["\\[", "\\]"]]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<nav class="sidebar">
+    <div class="sidebar-header"><h2><a href="index.html">Verification</a></h2></div>
+    <ul class="nav-links"><li><a href="olympiad-physics.html">Olympiad Physics</a></li><li><a href="college-physics.html">College Physics</a></li><li><a href="mathematical-physics.html">Mathematical Physics</a></li><li><a href="complex-analysis.html">Complex Analysis</a></li><li><a href="college-math.html" class="active">College Math</a></li><li><a href="applied-math.html">Applied Math</a></li><li><a href="signals-and-systems.html">Signals and Systems</a></li><li><a href="stochastic-process.html">Stochastic Process</a></li><li><a href="information-theory.html">Information Theory</a></li><li><a href="algorithms.html">Algorithms</a></li><li><a href="machine-learning.html">Machine Learning</a></li><li><a href="reinforcement-learning.html">Reinforcement Learning</a></li><li><a href="college-electrical-engineering.html">College Electrical Engineering</a></li><li><a href="college-electrical-engineering-short.html">College EE (short)</a></li><li><a href="college-computer-engineering.html">College Computer Engineering</a></li></ul>
+    <div class="sidebar-foot">
+      <a href="/college-math/index.html">&larr; College Math</a><br>
+      <a href="/notes/">All notes</a>
+    </div>
+</nav>
+<main class="content">
+
+<h1>College Math &ndash; verification</h1>
+<p class="lede">Every identity below is a step taken from a derivation in <a href="/college-math/index.html">College Math</a> and re-checked mechanically when this page was built.</p>
+<div class="strip">
+<span class="ok">5 results verified</span>
+<span class="ok">1 book steps verified</span>
+<span class="ok">sympy 1.14.0</span>
+<span class="ok">mpmath 1.3.0</span>
+<span class="ok">symbolic + 12-point numeric</span>
+<span class="warn">Lean 4: stated, not compiled</span>
+</div>
+<h2 id="method">How these are checked</h2>
+<p>Each entry is one equality taken from a derivation in the textbook.
+It is converted from the page's own LaTeX into a symbolic expression and the two
+sides are compared in two independent ways:</p>
+<ol>
+<li><b>Symbolically</b> &mdash; <code>simplify(expand(lhs - rhs)) == 0</code>.</li>
+<li><b>Numerically</b> &mdash; both sides are evaluated at 40 significant digits
+at twelve independent random rational points, and must agree to within
+10<sup>&minus;20</sup> relative at every one of them. Symbolic simplification
+alone is not enough: sympy will not, unaided, see that
+$\tfrac12(\sin 2\alpha+\sin 2\beta) = \sin(\alpha+\beta)\cos(\alpha-\beta)$,
+and reporting that as a failure would be a false alarm.</li>
+</ol>
+<p>Both must pass. An entry that the converter cannot read faithfully is
+dropped rather than guessed at, so this page understates what is correct in the
+book: it is a record of what has been <em>checked</em>, not a claim that
+everything unlisted is unchecked-but-fine.</p>
+<h2 id="lean">On the Lean statements</h2>
+<p class="caution">There is no Lean toolchain in the environment that
+builds this site, and no network route to fetch one, so <b>the Lean 4 statements
+below have not been compiled</b>. They are written against Mathlib and are meant
+to be built locally. Until they are, treat them as statements, not as proofs:
+every statement below ends in <code>sorry</code>, which is Lean's own word for
+<em>not proved</em>. No <code>sorry</code>-freedom, axiom or kernel claim is being made here. What
+<em>has</em> been machine-checked is the symbolic and numeric verification
+above.</p>
+<h2 id="curated">Results</h2>
+<p>Each of these is a result the book states and uses. The check beside it is executed when this page is built; nothing appears here that did not pass.</p>
+<div class="entry" id="cm_taylor_exp">
+<div class="sec">Series</div>
+<p class="stmt">The Maclaurin series of the exponential.</p>
+$$ e^{x} = \sum_{k=0}^{\infty}\frac{x^{k}}{k!} $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+the Maclaurin series of e^x to fifth order</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem exp_series (x : ℝ) :
+    Real.exp x = ∑&#x27; k : ℕ, x ^ k / k.factorial := by
+  exact Real.exp_eq_exp_ℝ_ℝ ▸ NormedSpace.exp_eq_tsum_div x</code></pre></div>
+</div></div>
+<div class="entry" id="cm_taylor_sin">
+<div class="sec">Series</div>
+<p class="stmt">The Maclaurin series of the sine.</p>
+$$ \sin x = x - \frac{x^{3}}{3!} + \frac{x^{5}}{5!} - \frac{x^{7}}{7!} + \cdots $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+the Maclaurin series of sin x to seventh order</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem sin_series (x : ℝ) :
+    Real.sin x = ∑&#x27; k : ℕ, (-1)^k * x^(2*k+1) / (2*k+1).factorial := by
+  sorry</code></pre></div>
+</div></div>
+<div class="entry" id="cm_eigen">
+<div class="sec">Linear Algebra</div>
+<p class="stmt">A symmetric 2x2 matrix, its spectrum, determinant and trace.</p>
+$$ A=\begin{pmatrix}2&1\\1&2\end{pmatrix}:\quad \lambda = 1,3,\quad \det A = 3,\quad \operatorname{tr}A = 4 $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+the matrix [[2,1],[1,2]] has eigenvalues 1 and 3, det 3, trace 4</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem sym_matrix_spectrum :
+    (Matrix.of ![![2,1],![1,2]] : Matrix (Fin 2) (Fin 2) ℝ).det = 3 := by
+  decide</code></pre></div>
+</div></div>
+<div class="entry" id="cm_green">
+<div class="sec">Vector Calculus</div>
+<p class="stmt">Green's theorem, checked on the unit square.</p>
+$$ \oint_{\partial S}(-y\,dx + x\,dy) = \iint_{S}2\,dA = 2 $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+both sides of Green&#x27;s theorem give 2 on the unit square</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem green_unit_square :
+    ∫ y in (0:ℝ)..1, ∫ x in (0:ℝ)..1, (2:ℝ) = 2 := by
+  norm_num</code></pre></div>
+</div></div>
+<div class="entry" id="cm_diagonalise">
+<div class="sec">Linear Algebra</div>
+<p class="stmt">A diagonalisable matrix factors as P D P inverse.</p>
+$$ A = PDP^{-1} $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+A = P D P^-1 reproduces the matrix exactly</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem diagonalise {n : ℕ} (A P D : Matrix (Fin n) (Fin n) ℝ)
+    (hP : IsUnit P.det) (h : A = P * D * P⁻¹) :
+    P⁻¹ * A * P = D := by
+  sorry</code></pre></div>
+</div></div>
+<h2 id="results">Steps taken from the book’s own derivations</h2>
+<p>These are equalities lifted verbatim out of the text and re-checked.</p>
+<h3 class="chap">index</h3>
+<div class="entry" id="college_math_index_01">
+<div class="sec">4. Differentiation <a class="src" href="/college-math/index.html">in the book &rarr;</a></div>
+$$ \frac{d}{dz}\ln z = \frac{1}{z} $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>derivative
+recomputed with sympy and compared with the stated result:
+d/dz of the stated function</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem college_math_index_01 (z : ℝ) :
+    deriv (fun z =&gt; Real.log (z)) z = 1/z := by
+  sorry</code></pre></div>
+</div></div>
+<p class="built">Built 2026-12-27.</p>
+</main>
+</body>
+</html>

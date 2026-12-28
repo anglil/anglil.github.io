@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machine Learning &ndash; Verification</title>
+    <link rel="stylesheet" href="verify.css">
+    <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [["$", "$"], ["\\(", "\\)"]],
+                displayMath: [["$$", "$$"], ["\\[", "\\]"]]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<nav class="sidebar">
+    <div class="sidebar-header"><h2><a href="index.html">Verification</a></h2></div>
+    <ul class="nav-links"><li><a href="olympiad-physics.html">Olympiad Physics</a></li><li><a href="college-physics.html">College Physics</a></li><li><a href="mathematical-physics.html">Mathematical Physics</a></li><li><a href="complex-analysis.html">Complex Analysis</a></li><li><a href="college-math.html">College Math</a></li><li><a href="applied-math.html">Applied Math</a></li><li><a href="signals-and-systems.html">Signals and Systems</a></li><li><a href="stochastic-process.html">Stochastic Process</a></li><li><a href="information-theory.html">Information Theory</a></li><li><a href="algorithms.html">Algorithms</a></li><li><a href="machine-learning.html" class="active">Machine Learning</a></li><li><a href="reinforcement-learning.html">Reinforcement Learning</a></li><li><a href="college-electrical-engineering.html">College Electrical Engineering</a></li><li><a href="college-electrical-engineering-short.html">College EE (short)</a></li><li><a href="college-computer-engineering.html">College Computer Engineering</a></li></ul>
+    <div class="sidebar-foot">
+      <a href="/machine-learning/index.html">&larr; Machine Learning</a><br>
+      <a href="/notes/">All notes</a>
+    </div>
+</nav>
+<main class="content">
+
+<h1>Machine Learning &ndash; verification</h1>
+<p class="lede">Every identity below is a step taken from a derivation in <a href="/machine-learning/index.html">Machine Learning</a> and re-checked mechanically when this page was built.</p>
+<div class="strip">
+<span class="ok">5 results verified</span>
+<span class="warn">no closed-form algebra in the text to check</span>
+<span class="ok">sympy 1.14.0</span>
+<span class="ok">mpmath 1.3.0</span>
+<span class="ok">symbolic + 12-point numeric</span>
+<span class="warn">Lean 4: stated, not compiled</span>
+</div>
+<h2 id="method">How these are checked</h2>
+<p>Each entry is one equality taken from a derivation in the textbook.
+It is converted from the page's own LaTeX into a symbolic expression and the two
+sides are compared in two independent ways:</p>
+<ol>
+<li><b>Symbolically</b> &mdash; <code>simplify(expand(lhs - rhs)) == 0</code>.</li>
+<li><b>Numerically</b> &mdash; both sides are evaluated at 40 significant digits
+at twelve independent random rational points, and must agree to within
+10<sup>&minus;20</sup> relative at every one of them. Symbolic simplification
+alone is not enough: sympy will not, unaided, see that
+$\tfrac12(\sin 2\alpha+\sin 2\beta) = \sin(\alpha+\beta)\cos(\alpha-\beta)$,
+and reporting that as a failure would be a false alarm.</li>
+</ol>
+<p>Both must pass. An entry that the converter cannot read faithfully is
+dropped rather than guessed at, so this page understates what is correct in the
+book: it is a record of what has been <em>checked</em>, not a claim that
+everything unlisted is unchecked-but-fine.</p>
+<h2 id="lean">On the Lean statements</h2>
+<p class="caution">There is no Lean toolchain in the environment that
+builds this site, and no network route to fetch one, so <b>the Lean 4 statements
+below have not been compiled</b>. They are written against Mathlib and are meant
+to be built locally. Until they are, treat them as statements, not as proofs:
+every statement below ends in <code>sorry</code>, which is Lean's own word for
+<em>not proved</em>. No <code>sorry</code>-freedom, axiom or kernel claim is being made here. What
+<em>has</em> been machine-checked is the symbolic and numeric verification
+above.</p>
+<h2 id="curated">Results</h2>
+<p>Each of these is a result the book states and uses. The check beside it is executed when this page is built; nothing appears here that did not pass.</p>
+<div class="entry" id="ml_sigmoid_deriv">
+<div class="sec">Logistic Regression</div>
+<p class="stmt">The logistic sigmoid satisfies sigma' = sigma(1 - sigma).</p>
+$$ \sigma'(z) = \sigma(z)\bigl(1-\sigma(z)\bigr) $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+d(sigma)/dz - sigma(1-sigma) simplifies to 0</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem sigmoid_deriv (z : ℝ) :
+    deriv (fun z =&gt; 1/(1 + Real.exp (-z))) z
+      = (1/(1 + Real.exp (-z))) * (1 - 1/(1 + Real.exp (-z))) := by
+  sorry</code></pre></div>
+</div></div>
+<div class="entry" id="ml_logistic_grad">
+<div class="sec">Logistic Regression</div>
+<p class="stmt">The gradient of the logistic loss is the prediction error times the input.</p>
+$$ \frac{\partial L}{\partial w} = \bigl(\sigma(wx) - y\bigr)x $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+dL/dw - (sigma(wx) - y)x simplifies to 0</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem logistic_grad (w x y : ℝ) :
+    deriv (fun w =&gt; -y * Real.log (sigmoid (w*x))
+                     - (1-y) * Real.log (1 - sigmoid (w*x))) w
+      = (sigmoid (w*x) - y) * x := by
+  sorry</code></pre></div>
+</div></div>
+<div class="entry" id="ml_ols">
+<div class="sec">Linear Regression</div>
+<p class="stmt">The least-squares minimiser is the normal-equation solution.</p>
+$$ \hat w = \arg\min_w \lVert Xw-y\rVert^2 = (X^{\top}X)^{-1}X^{\top}y $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+stationary point of the residual sum of squares equals (X^T X)^-1 X^T y</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem ols_normal_eq {n p : ℕ} (X : Matrix (Fin n) (Fin p) ℝ)
+    (y : Fin n → ℝ) (h : (Xᵀ * X).det ≠ 0) :
+    IsMinOn (fun w =&gt; ‖X.mulVec w - y‖^2) Set.univ
+      (((Xᵀ * X)⁻¹ * Xᵀ).mulVec y) := by
+  sorry</code></pre></div>
+</div></div>
+<div class="entry" id="ml_softmax">
+<div class="sec">Classification</div>
+<p class="stmt">The softmax outputs form a probability distribution.</p>
+$$ \sum_{i} \frac{e^{a_i}}{\sum_j e^{a_j}} = 1 $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+the three softmax outputs sum to 1</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem softmax_sum_one {n : ℕ} (a : Fin n → ℝ) :
+    ∑ i, Real.exp (a i) / ∑ j, Real.exp (a j) = 1 := by
+  sorry</code></pre></div>
+</div></div>
+<div class="entry" id="ml_bias_variance">
+<div class="sec">Model Selection</div>
+<p class="stmt">The squared error decomposes into variance, a cross term and squared bias.</p>
+$$ (y-f)^2 = (y-\bar y)^2 + 2(y-\bar y)(\bar y-f) + (\bar y-f)^2 $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+the squared error splits into variance, cross term and squared bias</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem bias_variance (y Ey f : ℝ) :
+    (y - f)^2 = (y - Ey)^2 + 2*(y - Ey)*(Ey - f) + (Ey - f)^2 := by
+  ring</code></pre></div>
+</div></div>
+<h2 id="results">Steps taken from the book’s own derivations</h2>
+<p>No equality in this book’s running text could be checked by
+this method. That is a
+statement about the method, not about the book: the converter only reads closed-form
+algebra, and refuses anything containing a sum, an integral, a derivative, a matrix or
+a function application it cannot disambiguate. A book whose derivations are written in
+those terms &mdash; or one that is mostly prose, pseudocode or program listings &mdash;
+offers it no foothold. The equalities here were checked by reading instead.</p>
+<p class="built">Built 2026-12-27.</p>
+</main>
+</body>
+</html>

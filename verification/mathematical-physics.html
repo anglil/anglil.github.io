@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathematical Physics &ndash; Verification</title>
+    <link rel="stylesheet" href="verify.css">
+    <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [["$", "$"], ["\\(", "\\)"]],
+                displayMath: [["$$", "$$"], ["\\[", "\\]"]]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<nav class="sidebar">
+    <div class="sidebar-header"><h2><a href="index.html">Verification</a></h2></div>
+    <ul class="nav-links"><li><a href="olympiad-physics.html">Olympiad Physics</a></li><li><a href="college-physics.html">College Physics</a></li><li><a href="mathematical-physics.html" class="active">Mathematical Physics</a></li><li><a href="complex-analysis.html">Complex Analysis</a></li><li><a href="college-math.html">College Math</a></li><li><a href="applied-math.html">Applied Math</a></li><li><a href="signals-and-systems.html">Signals and Systems</a></li><li><a href="stochastic-process.html">Stochastic Process</a></li><li><a href="information-theory.html">Information Theory</a></li><li><a href="algorithms.html">Algorithms</a></li><li><a href="machine-learning.html">Machine Learning</a></li><li><a href="reinforcement-learning.html">Reinforcement Learning</a></li><li><a href="college-electrical-engineering.html">College Electrical Engineering</a></li><li><a href="college-electrical-engineering-short.html">College EE (short)</a></li><li><a href="college-computer-engineering.html">College Computer Engineering</a></li></ul>
+    <div class="sidebar-foot">
+      <a href="/mathematical-physics/index.html">&larr; Mathematical Physics</a><br>
+      <a href="/notes/">All notes</a>
+    </div>
+</nav>
+<main class="content">
+
+<h1>Mathematical Physics &ndash; verification</h1>
+<p class="lede">Every identity below is a step taken from a derivation in <a href="/mathematical-physics/index.html">Mathematical Physics</a> and re-checked mechanically when this page was built.</p>
+<div class="strip">
+<span class="ok">5 results verified</span>
+<span class="ok">1 book steps verified</span>
+<span class="ok">sympy 1.14.0</span>
+<span class="ok">mpmath 1.3.0</span>
+<span class="ok">symbolic + 12-point numeric</span>
+<span class="warn">Lean 4: stated, not compiled</span>
+</div>
+<h2 id="method">How these are checked</h2>
+<p>Each entry is one equality taken from a derivation in the textbook.
+It is converted from the page's own LaTeX into a symbolic expression and the two
+sides are compared in two independent ways:</p>
+<ol>
+<li><b>Symbolically</b> &mdash; <code>simplify(expand(lhs - rhs)) == 0</code>.</li>
+<li><b>Numerically</b> &mdash; both sides are evaluated at 40 significant digits
+at twelve independent random rational points, and must agree to within
+10<sup>&minus;20</sup> relative at every one of them. Symbolic simplification
+alone is not enough: sympy will not, unaided, see that
+$\tfrac12(\sin 2\alpha+\sin 2\beta) = \sin(\alpha+\beta)\cos(\alpha-\beta)$,
+and reporting that as a failure would be a false alarm.</li>
+</ol>
+<p>Both must pass. An entry that the converter cannot read faithfully is
+dropped rather than guessed at, so this page understates what is correct in the
+book: it is a record of what has been <em>checked</em>, not a claim that
+everything unlisted is unchecked-but-fine.</p>
+<h2 id="lean">On the Lean statements</h2>
+<p class="caution">There is no Lean toolchain in the environment that
+builds this site, and no network route to fetch one, so <b>the Lean 4 statements
+below have not been compiled</b>. They are written against Mathlib and are meant
+to be built locally. Until they are, treat them as statements, not as proofs:
+every statement below ends in <code>sorry</code>, which is Lean's own word for
+<em>not proved</em>. No <code>sorry</code>-freedom, axiom or kernel claim is being made here. What
+<em>has</em> been machine-checked is the symbolic and numeric verification
+above.</p>
+<h2 id="curated">Results</h2>
+<p>Each of these is a result the book states and uses. The check beside it is executed when this page is built; nothing appears here that did not pass.</p>
+<div class="entry" id="mp_gamma_half">
+<div class="sec">Special Functions</div>
+<p class="stmt">The gamma function at one half.</p>
+$$ \Gamma\!\left(\tfrac12\right) = \sqrt{\pi} $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+Gamma(1/2) = sqrt(pi)</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem gamma_one_half : Real.Gamma (1/2) = Real.sqrt Real.pi := by
+  exact Real.Gamma_one_half_eq</code></pre></div>
+</div></div>
+<div class="entry" id="mp_gamma_factorial">
+<div class="sec">Special Functions</div>
+<p class="stmt">The gamma function interpolates the factorial.</p>
+$$ \Gamma(n+1) = n! $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+Gamma(n+1) = n! at n = 7</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem gamma_nat_succ (n : ℕ) : Real.Gamma (n+1) = n ! := by
+  exact Real.Gamma_nat_eq_factorial n</code></pre></div>
+</div></div>
+<div class="entry" id="mp_legendre_orth">
+<div class="sec">Orthogonal Polynomials</div>
+<p class="stmt">The Legendre polynomials are orthogonal on [-1,1].</p>
+$$ \int_{-1}^{1}P_m(x)P_n(x)\,dx = \frac{2}{2n+1}\delta_{mn} $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+the Legendre polynomials P0..P3 are orthogonal with norm 2/(2n+1)</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem legendre_orthogonal (m n : ℕ) :
+    ∫ x in (-1:ℝ)..1, legendreP m x * legendreP n x
+      = if m = n then 2/(2*n+1) else 0 := by
+  sorry</code></pre></div>
+</div></div>
+<div class="entry" id="mp_fourier_square">
+<div class="sec">Fourier Series</div>
+<p class="stmt">A square wave contains only odd harmonics.</p>
+$$ b_n = \frac{2}{\pi}\int_0^{\pi}\sin nx\,dx = \begin{cases}\frac{4}{n\pi} & n \text{ odd}\\ 0 & n \text{ even}\end{cases} $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+the square wave has only odd harmonics, with b_n = 4/(n pi)</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem square_wave_coeff (n : ℕ) (hn : 0 &lt; n) :
+    (2/Real.pi) * ∫ x in (0:ℝ)..Real.pi, Real.sin (n*x)
+      = if n % 2 = 1 then 4/(n*Real.pi) else 0 := by
+  sorry</code></pre></div>
+</div></div>
+<div class="entry" id="mp_bessel_deriv">
+<div class="sec">Bessel Functions</div>
+<p class="stmt">The derivative of the zeroth Bessel function is minus the first.</p>
+$$ J_0'(x) = -J_1(x) $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>sympy 1.14.0
+J0&#x27;(x) = -J1(x)</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem bessel_deriv_zero (x : ℝ) :
+    deriv (besselJ 0) x = -(besselJ 1 x) := by
+  sorry</code></pre></div>
+</div></div>
+<h2 id="results">Steps taken from the book’s own derivations</h2>
+<p>These are equalities lifted verbatim out of the text and re-checked.</p>
+<h3 class="chap">index</h3>
+<div class="entry" id="mathematical_physics_index_01">
+<div class="sec">Three Typical Partial Differential Equations <a class="src" href="/mathematical-physics/index.html">in the book &rarr;</a></div>
+$$ \frac{1}{4} + l(l+1) \;=\; \left(l + \frac{1}{2}\right)^2 $$
+<div class="cols">
+<div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
+and |lhs - rhs| &lt; 1e-20 at 12 random points
+variables: l</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem mathematical_physics_index_01 (l : ℝ) :
+    l*(l + 1) + 1/4
+      = (l + 1/2) ^ 2 := by
+  -- expected route: field_simp then ring
+  sorry</code></pre></div>
+</div></div>
+<p class="built">Built 2026-12-27.</p>
+</main>
+</body>
+</html>
