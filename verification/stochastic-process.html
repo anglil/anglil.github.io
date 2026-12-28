@@ -108,7 +108,7 @@ the Poisson masses sum to 1</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem poisson_normalisation (lam : ℝ) :
     Real.exp (-lam) * Real.exp lam = 1 := by
   rw [← Real.exp_add]
-  simp</code></pre><p class="pnote">the masses sum to e^(&amp;minus;&amp;lambda;)&amp;middot;e^&amp;lambda; = 1 once the exponential series is summed; this is that last step</p></div>
+  simp</code></pre><p class="pnote">the masses sum to e^(&minus;&lambda;)&middot;e^&lambda; = 1 once the exponential series is summed; this is that last step</p></div>
 </div></div>
 <div class="entry" id="sp_poisson_moments">
 <div class="sec">The Poisson Process</div>
@@ -119,7 +119,7 @@ $$ \mathbb{E}[N] = \lambda, \qquad \operatorname{Var}[N] = \lambda $$
 mean and variance both come out as lambda</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem poisson_variance_identity (lam : ℝ) :
     (lam^2 + lam) - lam^2 = lam := by
-  ring</code></pre><p class="pnote">E[N&amp;sup2;] = &amp;lambda;&amp;sup2;+&amp;lambda; and E[N] = &amp;lambda; were computed symbolically; the variance is their difference</p></div>
+  ring</code></pre><p class="pnote">E[N&sup2;] = &lambda;&sup2;+&lambda; and E[N] = &lambda; were computed symbolically; the variance is their difference</p></div>
 </div></div>
 <div class="entry" id="sp_exp_memoryless">
 <div class="sec">Interarrival Times</div>
@@ -144,7 +144,7 @@ pi P = pi for the two-state chain with a = 1/4, b = 1/3</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem two_state_stationary (a b : ℝ) (hab : a + b ≠ 0) :
     (b/(a+b)) * (1-a) + (a/(a+b)) * b = b/(a+b)
     ∧ (b/(a+b)) * a + (a/(a+b)) * (1-b) = a/(a+b) := by
-  constructor &lt;;&gt; field_simp &lt;;&gt; ring</code></pre><p class="pnote">&amp;pi;P = &amp;pi; written out for the two-state chain</p></div>
+  constructor &lt;;&gt; field_simp &lt;;&gt; ring</code></pre><p class="pnote">&pi;P = &pi; written out for the two-state chain</p></div>
 </div></div>
 <div class="entry" id="sp_poisson_sum">
 <div class="sec">The Poisson Process</div>
@@ -175,7 +175,7 @@ variables: e, τ</code></pre></div>
     -4*tau ^ 2/e ^ (tau ^ 2) + 3/e ^ (tau ^ 2)
       = (3 - 4*tau ^ 2)/e ^ (tau ^ 2) := by
   field_simp
-  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
+  ring</code></pre><p class="pnote">rational in its atoms: <code>field_simp</code> clears the denominators using the hypotheses above and <code>ring</code> closes what is left</p></div>
 </div></div>
 <div class="entry" id="stochastic_process_index_02">
 <div class="sec">Part II: Solved Applied Problems <a class="src" href="/stochastic-process/index.html">in the book &rarr;</a></div>
@@ -190,7 +190,7 @@ variables: s</code></pre></div>
     (8 - s ^ 2)/(3 - s ^ 2)
       = (s ^ 2 - 8)/(s ^ 2 - 3) := by
   field_simp
-  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
+  ring</code></pre><p class="pnote">rational in its atoms: <code>field_simp</code> clears the denominators using the hypotheses above and <code>ring</code> closes what is left</p></div>
 </div></div>
 <div class="entry" id="stochastic_process_index_03">
 <div class="sec">Part II: Solved Applied Problems <a class="src" href="/stochastic-process/index.html">in the book &rarr;</a></div>
@@ -207,7 +207,7 @@ variables: s</code></pre></div>
     (s ^ 2 - 8)/(s ^ 2 - 3)
       = (s - 2*Real.sqrt (2))*(s + 2*Real.sqrt (2))/((s - Real.sqrt (3))*(s + Real.sqrt (3))) := by
   field_simp
-  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
+  ring</code></pre><p class="pnote">rational in its atoms: <code>field_simp</code> clears the denominators using the hypotheses above and <code>ring</code> closes what is left</p></div>
 </div></div>
 <p class="built">Built 2026-12-27.</p>
 </main>

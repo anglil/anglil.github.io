@@ -107,7 +107,7 @@ $$ u(t) = V\left(1-e^{-t/RC}\right) \;\Longrightarrow\; RC\frac{du}{dt}+u = V $$
 RC du/dt + u - V reduces to 0 for the stated step response</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem rc_step_identity (R C V t : ℝ) (hRC : R*C ≠ 0) :
     R*C * (V * Real.exp (-t/(R*C)) / (R*C)) + V*(1 - Real.exp (-t/(R*C))) = V := by
-  field_simp</code></pre><p class="pnote">RC&amp;nbsp;du/dt + u = V for the step response; the derivative was computed symbolically and this is the cancellation it produces</p></div>
+  field_simp</code></pre><p class="pnote">RC&nbsp;du/dt + u = V for the step response; the derivative was computed symbolically and this is the cancellation it produces</p></div>
 </div></div>
 <div class="entry" id="ee_resonance">
 <div class="sec">Resonance</div>
@@ -123,7 +123,7 @@ the reactance vanishes at omega = 1/sqrt(LC)</code></pre></div>
   have hsq : Real.sqrt (L*C) * Real.sqrt (L*C) = L*C :=
     Real.mul_self_sqrt (le_of_lt hpos)
   field_simp
-  linear_combination hsq</code></pre><p class="pnote">the inductor&amp;rsquo;s reactance equals the capacitor&amp;rsquo;s exactly at &amp;omega;&amp;#8320; = 1/&amp;radic;(LC)</p></div>
+  linear_combination hsq</code></pre><p class="pnote">the inductor&rsquo;s reactance equals the capacitor&rsquo;s exactly at &omega;&#8320; = 1/&radic;(LC)</p></div>
 </div></div>
 <div class="entry" id="ee_parallel">
 <div class="sec">Resistance</div>

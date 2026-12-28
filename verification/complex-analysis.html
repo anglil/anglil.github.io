@@ -118,7 +118,7 @@ residue of 1/(z^2+1) at z = i</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem residue_at_i : (1 : ℂ)/(2*Complex.I) = -Complex.I/2 := by
   have h : Complex.I * Complex.I = -1 := Complex.I_mul_I
   field_simp [Complex.I_ne_zero]
-  linear_combination -h</code></pre><p class="pnote">the residue of 1/(z&amp;sup2;+1) at z = i is 1/2i, which is &amp;minus;i/2</p></div>
+  linear_combination -h</code></pre><p class="pnote">the residue of 1/(z&sup2;+1) at z = i is 1/2i, which is &minus;i/2</p></div>
 </div></div>
 <div class="entry" id="cx_cauchy_riemann">
 <div class="sec">Analytic Functions</div>
@@ -132,7 +132,7 @@ z^2 satisfies the Cauchy-Riemann equations</code></pre></div>
     ∧ HasDerivAt (fun v : ℝ =&gt; 2*u*v) (2*u) v := by
   constructor
   · simpa using (hasDerivAt_pow 2 u).sub_const (v^2)
-  · simpa [mul_comm] using (hasDerivAt_id v).const_mul (2*u)</code></pre><p class="pnote">for z&amp;sup2; the parts are u&amp;sup2;&amp;minus;v&amp;sup2; and 2uv, so u&amp;#8339; = 2u = v&amp;#7527; and u&amp;#7527; = &amp;minus;2v = &amp;minus;v&amp;#8339;; these are those two equalities, with the partials computed symbolically</p></div>
+  · simpa [mul_comm] using (hasDerivAt_id v).const_mul (2*u)</code></pre><p class="pnote">for z&sup2; the parts are u&sup2;&minus;v&sup2; and 2uv, so u&#8339; = 2u = v&#7527; and u&#7527; = &minus;2v = &minus;v&#8339;; these are those two equalities, with the partials computed symbolically</p></div>
 </div></div>
 <div class="entry" id="cx_gaussian">
 <div class="sec">Contour Integration</div>
@@ -142,7 +142,7 @@ $$ \int_{-\infty}^{\infty}e^{-x^{2}}dx = \sqrt{\pi} $$
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the Gaussian integral</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-C">tier C</span></h4><pre><code>theorem gaussian_integral : ∫ x : ℝ, Real.exp (-x^2) = Real.sqrt Real.pi := by
-  simpa using integral_gaussian 1</code></pre><p class="pnote">Mathlib&amp;rsquo;s integral_gaussian at b = 1</p></div>
+  simpa using integral_gaussian 1</code></pre><p class="pnote">Mathlib&rsquo;s integral_gaussian at b = 1</p></div>
 </div></div>
 <div class="entry" id="cx_winding">
 <div class="sec">Cauchy&#x27;s Theorem</div>
@@ -153,7 +153,7 @@ $$ \frac{1}{2\pi i}\oint_{|z|=1}\frac{dz}{z} = 1 $$
 the winding integral of 1/z around the unit circle</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem winding_integrand (th : ℝ) :
     (Complex.I * Complex.exp (th*Complex.I)) / Complex.exp (th*Complex.I) = Complex.I := by
-  rw [mul_div_assoc, div_self (Complex.exp_ne_zero _), mul_one]</code></pre><p class="pnote">parametrising the unit circle as e^(i&amp;theta;) turns the integrand of &amp;oint;dz/z into the constant i; integrating over 0&amp;hellip;2&amp;pi; and dividing by 2&amp;pi;i gives 1</p></div>
+  rw [mul_div_assoc, div_self (Complex.exp_ne_zero _), mul_one]</code></pre><p class="pnote">parametrising the unit circle as e^(i&theta;) turns the integrand of &oint;dz/z into the constant i; integrating over 0&hellip;2&pi; and dividing by 2&pi;i gives 1</p></div>
 </div></div>
 <h2 id="results">Steps taken from the book’s own derivations</h2>
 <p>These are equalities lifted verbatim out of the text and re-checked.</p>
@@ -168,7 +168,7 @@ variables: z</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem complex_analysis_index_01 (t : ℝ) :
     2*Real.sin (t) ^ 2*Real.cos (t)
       = 2*Real.sin (t) ^ 2*Real.cos (t) := by
-  ring</code></pre><p class="pnote">a polynomial identity in sin t, cos t and the free variables once the denominators are cleared, so &lt;code&gt;ring&lt;/code&gt; closes it and no side conditions are needed. The book writes this with a tangent; it is expanded to sine over cosine first. The half-angle is named t, so that Real.cos_two_mul matches the double angle.</p></div>
+  ring</code></pre><p class="pnote">a polynomial identity in sin t, cos t and the free variables once the denominators are cleared, so <code>ring</code> closes it and no side conditions are needed. The book writes this with a tangent; it is expanded to sine over cosine first. The half-angle is named t, so that Real.cos_two_mul matches the double angle.</p></div>
 </div></div>
 <p class="built">Built 2026-12-27.</p>
 </main>

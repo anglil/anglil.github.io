@@ -116,7 +116,7 @@ $$ \Gamma(n+1) = n! $$
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 Gamma(n+1) = n! at n = 7</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem gamma_nat_succ (n : ℕ) : Real.Gamma (n+1) = n.factorial := by
-  simpa using Real.Gamma_nat_eq_factorial n</code></pre><p class="pnote">Mathlib&amp;rsquo;s Gamma_nat_eq_factorial</p></div>
+  simpa using Real.Gamma_nat_eq_factorial n</code></pre><p class="pnote">Mathlib&rsquo;s Gamma_nat_eq_factorial</p></div>
 </div></div>
 <div class="entry" id="mp_legendre_orth">
 <div class="sec">Orthogonal Polynomials</div>
@@ -127,7 +127,7 @@ $$ \int_{-1}^{1}P_m(x)P_n(x)\,dx = \frac{2}{2n+1}\delta_{mn} $$
 the Legendre polynomials P0..P3 are orthogonal with norm 2/(2n+1)</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-C">tier C</span></h4><pre><code>theorem legendre_norm_one : ∫ x in (-1:ℝ)..1, x^2 = 2/3 := by
   rw [integral_pow]
-  norm_num</code></pre><p class="pnote">the norm of P&amp;#8321;(x) = x on [&amp;minus;1,1] is 2/3 = 2/(2&amp;middot;1+1), the n = 1 case of the orthogonality relation; the full orthogonality was checked symbolically for P&amp;#8320;&amp;hellip;P&amp;#8323;</p></div>
+  norm_num</code></pre><p class="pnote">the norm of P&#8321;(x) = x on [&minus;1,1] is 2/3 = 2/(2&middot;1+1), the n = 1 case of the orthogonality relation; the full orthogonality was checked symbolically for P&#8320;&hellip;P&#8323;</p></div>
 </div></div>
 <div class="entry" id="mp_fourier_square">
 <div class="sec">Fourier Series</div>
@@ -139,7 +139,7 @@ the square wave has only odd harmonics, with b_n = 4/(n pi)</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem square_wave_cos_at_odd (n : ℕ) (hn : Odd n) :
     Real.cos (n * Real.pi) = -1 := by
   rw [Real.cos_nat_mul_pi]
-  simpa using hn.neg_one_pow</code></pre><p class="pnote">the coefficient b&amp;#8345; = (2/&amp;pi;)(1&amp;minus;cos&amp;nbsp;n&amp;pi;)/n is 4/(n&amp;pi;) for odd n and 0 for even n; this is the fact that decides which</p></div>
+  simpa using hn.neg_one_pow</code></pre><p class="pnote">the coefficient b&#8345; = (2/&pi;)(1&minus;cos&nbsp;n&pi;)/n is 4/(n&pi;) for odd n and 0 for even n; this is the fact that decides which</p></div>
 </div></div>
 <div class="entry" id="mp_bessel_deriv">
 <div class="sec">Bessel Functions</div>
@@ -152,7 +152,7 @@ J0&#x27;(x) = -J1(x)</code></pre></div>
     ((k:ℝ)+1) * 2 / ((k+1) * (k+1)) = 2 / ((k:ℝ)+1) := by
   have h : ((k:ℝ)+1) ≠ 0 := by positivity
   field_simp
-  ring</code></pre><p class="pnote">J&amp;#8320;&amp;prime;(x) = &amp;minus;J&amp;#8321;(x) term by term; this is the factorial bookkeeping that matches the k-th coefficient of the differentiated J&amp;#8320; series to the k-th coefficient of &amp;minus;J&amp;#8321;</p></div>
+  ring</code></pre><p class="pnote">J&#8320;&prime;(x) = &minus;J&#8321;(x) term by term; this is the factorial bookkeeping that matches the k-th coefficient of the differentiated J&#8320; series to the k-th coefficient of &minus;J&#8321;</p></div>
 </div></div>
 <h2 id="results">Steps taken from the book’s own derivations</h2>
 <p>These are equalities lifted verbatim out of the text and re-checked.</p>
@@ -167,7 +167,7 @@ variables: l</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem mathematical_physics_index_01 (l : ℝ) :
     l*(l + 1) + 1/4
       = (l + 1/2) ^ 2 := by
-  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
+  ring</code></pre><p class="pnote">rational in its atoms: <code>field_simp</code> clears the denominators using the hypotheses above and <code>ring</code> closes what is left</p></div>
 </div></div>
 <p class="built">Built 2026-12-27.</p>
 </main>

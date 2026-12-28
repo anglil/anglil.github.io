@@ -120,7 +120,7 @@ T^2/r^3 depends only on GM, not on the orbit radius</code></pre></div>
     (hGM : G*M ≠ 0) (h : G*M*T^2 = (2*Real.pi)^2 * r^3) :
     T^2/r^3 = 4*Real.pi^2/(G*M) := by
   field_simp
-  linear_combination h</code></pre><p class="pnote">the circular-orbit condition GM/r&amp;sup2; = &amp;omega;&amp;sup2;r, cleared of denominators; the ratio T&amp;sup2;/r&amp;sup3; comes out depending only on GM, which is the law</p></div>
+  linear_combination h</code></pre><p class="pnote">the circular-orbit condition GM/r&sup2; = &omega;&sup2;r, cleared of denominators; the ratio T&sup2;/r&sup3; comes out depending only on GM, which is the law</p></div>
 </div></div>
 <div class="entry" id="oly_escape">
 <div class="sec">Universal Gravitation</div>
@@ -133,7 +133,7 @@ zero total energy gives v = sqrt(2GM/R)</code></pre></div>
     Real.sqrt (2*G*M/R)^2 / 2 = G*M/R := by
   rw [Real.sq_sqrt h]
   field_simp
-  ring</code></pre><p class="pnote">zero total energy gives v = &amp;radic;(2GM/R)</p></div>
+  ring</code></pre><p class="pnote">zero total energy gives v = &radic;(2GM/R)</p></div>
 </div></div>
 <div class="entry" id="oly_ring_diameter">
 <div class="sec">Rotational Motion</div>
@@ -145,7 +145,7 @@ integrating R^2 sin^2(theta) around the ring gives mR^2/2</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem ring_inertia_diameter (m R : ℝ) (hpi : Real.pi ≠ 0) :
     (R^2 * m/(2*Real.pi)) * Real.pi = m*R^2/2 := by
   field_simp
-  ring</code></pre><p class="pnote">&amp;int;&amp;#8320;&amp;sup2;&amp;#8319;sin&amp;sup2;&amp;theta;&amp;nbsp;d&amp;theta; = &amp;pi;, so the ring&amp;rsquo;s moment about a diameter is &amp;frac12;mR&amp;sup2;; the integral was computed symbolically and this is what it leaves</p></div>
+  ring</code></pre><p class="pnote">&int;&#8320;&sup2;&#8319;sin&sup2;&theta;&nbsp;d&theta; = &pi;, so the ring&rsquo;s moment about a diameter is &frac12;mR&sup2;; the integral was computed symbolically and this is what it leaves</p></div>
 </div></div>
 <div class="entry" id="oly_string_wave">
 <div class="sec">Waves</div>
@@ -157,7 +157,7 @@ v^2 rho = T, as the transverse wave equation requires</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem string_wave_speed (T rho : ℝ) (h : 0 ≤ T/rho) (hr : rho ≠ 0) :
     Real.sqrt (T/rho)^2 * rho = T := by
   rw [Real.sq_sqrt h]
-  field_simp</code></pre><p class="pnote">v&amp;sup2;&amp;rho; = T, as the transverse wave equation requires</p></div>
+  field_simp</code></pre><p class="pnote">v&sup2;&rho; = T, as the transverse wave equation requires</p></div>
 </div></div>
 <div class="entry" id="oly_range">
 <div class="sec">Kinematics</div>
@@ -170,7 +170,7 @@ the projectile range is stationary at 45 degrees</code></pre></div>
     v^2 * (2 * Real.cos (2*(Real.pi/4)))/g = 0 := by
   have h : 2*(Real.pi/4) = Real.pi/2 := by ring
   rw [h, Real.cos_pi_div_two]
-  simp</code></pre><p class="pnote">the range derivative vanishes at 45&amp;deg;, where cos&amp;nbsp;2&amp;theta; = 0</p></div>
+  simp</code></pre><p class="pnote">the range derivative vanishes at 45&deg;, where cos&nbsp;2&theta; = 0</p></div>
 </div></div>
 <h2 id="results">Steps taken from the book’s own derivations</h2>
 <p>These are equalities lifted verbatim out of the text and re-checked.</p>
@@ -185,7 +185,7 @@ variables: θ</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem olympiad_physics_ch01_01 (t : ℝ) :
     -4*Real.sin (t)*Real.cos (t) ^ 3 + 4*Real.sin (t)*Real.cos (t)
       = 4*Real.sin (t) ^ 3*Real.cos (t) := by
-  linear_combination (-4*Real.sin (t)*Real.cos (t)) * Real.sin_sq_add_cos_sq (t)</code></pre><p class="pnote">true modulo sin&amp;sup2;&amp;nbsp;+&amp;nbsp;cos&amp;sup2;&amp;nbsp;=&amp;nbsp;1. The cofactor was found here by polynomial division and checked to reproduce the difference exactly, so &lt;code&gt;linear_combination&lt;/code&gt; discharges the goal by &lt;code&gt;ring&lt;/code&gt;. The book writes this with a tangent; it is expanded to sine over cosine first. The half-angle is named t, so that Real.cos_two_mul matches the double angle.</p></div>
+  linear_combination (-4*Real.sin (t)*Real.cos (t)) * Real.sin_sq_add_cos_sq (t)</code></pre><p class="pnote">true modulo sin&sup2;&nbsp;+&nbsp;cos&sup2;&nbsp;=&nbsp;1. The cofactor was found here by polynomial division and checked to reproduce the difference exactly, so <code>linear_combination</code> discharges the goal by <code>ring</code>. The book writes this with a tangent; it is expanded to sine over cosine first. The half-angle is named t, so that Real.cos_two_mul matches the double angle.</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch01_02">
 <div class="sec">1. Kinematics, Dynamics <a class="src" href="/olympiad-physics/ch01.html">in the book &rarr;</a></div>
@@ -197,7 +197,7 @@ variables: R, ϕ</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch01_02 (R t : ℝ) :
     4*R*Real.sin (t)*Real.cos (t) ^ 2
       = 4*R*Real.sin (t)*Real.cos (t) ^ 2 := by
-  ring</code></pre><p class="pnote">a polynomial identity in sin t, cos t and the free variables once the denominators are cleared, so &lt;code&gt;ring&lt;/code&gt; closes it and no side conditions are needed. The half-angle is named t, so that Real.cos_two_mul matches the double angle.</p></div>
+  ring</code></pre><p class="pnote">a polynomial identity in sin t, cos t and the free variables once the denominators are cleared, so <code>ring</code> closes it and no side conditions are needed. The half-angle is named t, so that Real.cos_two_mul matches the double angle.</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch01_03">
 <div class="sec">1. Kinematics, Dynamics <a class="src" href="/olympiad-physics/ch01.html">in the book &rarr;</a></div>
@@ -209,7 +209,7 @@ variables: G, L, M, m, r, θ</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem olympiad_physics_ch01_03 (G L M m r t : ℝ) :
     -16*G*M*m ^ 3*r ^ 3*Real.sin (t) ^ 6 + 8*L ^ 2*m*r ^ 2*Real.sin (t) ^ 4
       = -16*G*M*m ^ 3*r ^ 3*Real.sin (t) ^ 6 + 8*L ^ 2*m*r ^ 2*Real.sin (t) ^ 6 + 8*L ^ 2*m*r ^ 2*Real.sin (t) ^ 4*Real.cos (t) ^ 2 := by
-  linear_combination (-8*L ^ 2*m*r ^ 2*Real.sin (t) ^ 4) * Real.sin_sq_add_cos_sq (t)</code></pre><p class="pnote">true modulo sin&amp;sup2;&amp;nbsp;+&amp;nbsp;cos&amp;sup2;&amp;nbsp;=&amp;nbsp;1. The cofactor was found here by polynomial division and checked to reproduce the difference exactly, so &lt;code&gt;linear_combination&lt;/code&gt; discharges the goal by &lt;code&gt;ring&lt;/code&gt;. The book writes this with a tangent; it is expanded to sine over cosine first. The half-angle is named t, so that Real.cos_two_mul matches the double angle.</p></div>
+  linear_combination (-8*L ^ 2*m*r ^ 2*Real.sin (t) ^ 4) * Real.sin_sq_add_cos_sq (t)</code></pre><p class="pnote">true modulo sin&sup2;&nbsp;+&nbsp;cos&sup2;&nbsp;=&nbsp;1. The cofactor was found here by polynomial division and checked to reproduce the difference exactly, so <code>linear_combination</code> discharges the goal by <code>ring</code>. The book writes this with a tangent; it is expanded to sine over cosine first. The half-angle is named t, so that Real.cos_two_mul matches the double angle.</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch01_04">
 <div class="sec">1. Kinematics, Dynamics <a class="src" href="/olympiad-physics/ch01.html">in the book &rarr;</a></div>
@@ -226,7 +226,7 @@ variables: G, L, M, m, r, θ</code></pre></div>
     -G*M*m/r + L ^ 2*(Real.tan (th) ^ 2 + 1)/(2*m*r ^ 2*Real.tan (th) ^ 2)
       = -G*M*m/r + L ^ 2/(2*m*r ^ 2) + L ^ 2/(2*m*r ^ 2*Real.tan (th) ^ 2) := by
   field_simp
-  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
+  ring</code></pre><p class="pnote">rational in its atoms: <code>field_simp</code> clears the denominators using the hypotheses above and <code>ring</code> closes what is left</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch01_05">
 <div class="sec">1. Kinematics, Dynamics <a class="src" href="/olympiad-physics/ch01.html">in the book &rarr;</a></div>
@@ -243,7 +243,7 @@ variables: E, G, L, M, m, r</code></pre></div>
     L ^ 2/(2*m*r ^ 2*(E + G*M*m/r - L ^ 2/(2*m*r ^ 2)))
       = L ^ 2/(2*E*m*r ^ 2 + 2*G*M*m ^ 2*r - L ^ 2) := by
   field_simp
-  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
+  ring</code></pre><p class="pnote">rational in its atoms: <code>field_simp</code> clears the denominators using the hypotheses above and <code>ring</code> closes what is left</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch01_06">
 <div class="sec">1. Kinematics, Dynamics <a class="src" href="/olympiad-physics/ch01.html">in the book &rarr;</a></div>
@@ -259,7 +259,7 @@ variables: α, θ</code></pre></div>
     (Real.tan (a) - Real.tan (th))/(Real.tan (a)*Real.tan (th) + 1)
       = -1/Real.tan (a) + (Real.tan (a) + 1/Real.tan (a))/(Real.tan (a)*Real.tan (th) + 1) := by
   field_simp
-  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
+  ring</code></pre><p class="pnote">rational in its atoms: <code>field_simp</code> clears the denominators using the hypotheses above and <code>ring</code> closes what is left</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch01_07">
 <div class="sec">1. Kinematics, Dynamics <a class="src" href="/olympiad-physics/ch01.html">in the book &rarr;</a></div>
@@ -275,7 +275,7 @@ variables: G, R, d, r, x, π, σ</code></pre></div>
     G*R*d*Real.pi*sig*(-R ^ 2 + r ^ 2 + x ^ 2)/(r ^ 2*x)
       = G*R*d*x*Real.pi*sig*(1 + (-R ^ 2 + r ^ 2)/x ^ 2)/r ^ 2 := by
   field_simp
-  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
+  ring</code></pre><p class="pnote">rational in its atoms: <code>field_simp</code> clears the denominators using the hypotheses above and <code>ring</code> closes what is left</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch01_08">
 <div class="sec">Special Topic: Two Acceleration Modes of a Car <a class="src" href="/olympiad-physics/ch01.html">in the book &rarr;</a></div>
@@ -290,7 +290,7 @@ variables: P_0, d, f, m, v</code></pre></div>
     d*v*(P_0*m/f - m*(P_0 - f*v)/f)/(P_0 - f*v)
       = d*v*(P_0*m/(f*(P_0 - f*v)) - m/f) := by
   field_simp
-  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
+  ring</code></pre><p class="pnote">rational in its atoms: <code>field_simp</code> clears the denominators using the hypotheses above and <code>ring</code> closes what is left</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch01_09">
 <div class="sec">Special Topic: Tension Distribution in Ropes with Friction and Gravity <a class="src" href="/olympiad-physics/ch01.html">in the book &rarr;</a></div>
@@ -304,7 +304,7 @@ variables: L, M, R, T_0, d, g, θ</code></pre></div>
     d*th*(T_0 + M*R*g*Real.sin (th)/L) + M*R*d*g*th*Real.sin (th)/L
       = T_0*d*th + 2*M*R*d*g*th*Real.sin (th)/L := by
   field_simp
-  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
+  ring</code></pre><p class="pnote">rational in its atoms: <code>field_simp</code> clears the denominators using the hypotheses above and <code>ring</code> closes what is left</p></div>
 </div></div>
 <h3 class="chap">ch02</h3>
 <div class="entry" id="olympiad_physics_ch02_01">
@@ -321,7 +321,7 @@ variables: v, v_S, ν</code></pre></div>
     v/(v/nu - v_S/nu)
       = v*nu/(v - v_S) := by
   field_simp
-  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
+  ring</code></pre><p class="pnote">rational in its atoms: <code>field_simp</code> clears the denominators using the hypotheses above and <code>ring</code> closes what is left</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch02_02">
 <div class="sec">⑤ Relativistic Dynamics <a class="src" href="/olympiad-physics/ch02.html">in the book &rarr;</a></div>
@@ -339,7 +339,7 @@ variables: E_y, c, q, v_0, v_x</code></pre></div>
     E_y*q*(1 - v_0 ^ 2/c ^ 2)/(v_0*(-v_0 + v_x)/(c ^ 2 - v_0*v_x) + 1)
       = E_y*q - E_y*q*v_0*v_x/c ^ 2 := by
   field_simp
-  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
+  ring</code></pre><p class="pnote">rational in its atoms: <code>field_simp</code> clears the denominators using the hypotheses above and <code>ring</code> closes what is left</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch02_03">
 <div class="sec">Special Topic: Threshold Energy in Two-Body Reactions <a class="src" href="/olympiad-physics/ch02.html">in the book &rarr;</a></div>
@@ -351,7 +351,7 @@ variables: E_1, P_1, c, m_20</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch02_03 (E_1 P_1 c m_20 : ℝ) :
     Real.sqrt (-P_1 ^ 2*c ^ 2 + (E_1 + c ^ 2*m_20) ^ 2)
       = Real.sqrt (E_1 ^ 2 + 2*E_1*c ^ 2*m_20 - P_1 ^ 2*c ^ 2 + c ^ 4*m_20 ^ 2) := by
-  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
+  ring</code></pre><p class="pnote">rational in its atoms: <code>field_simp</code> clears the denominators using the hypotheses above and <code>ring</code> closes what is left</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch02_04">
 <div class="sec">Special Topic: Threshold Energy in Two-Body Reactions <a class="src" href="/olympiad-physics/ch02.html">in the book &rarr;</a></div>
@@ -368,7 +368,7 @@ variables: E_1, P_1, c, m_20</code></pre></div>
     P_1*c ^ 2*m_20/((E_1 + c ^ 2*m_20)*Real.sqrt (-P_1 ^ 2*c ^ 2/(E_1 + c ^ 2*m_20) ^ 2 + 1))
       = P_1*c ^ 2*m_20/Real.sqrt (-P_1 ^ 2*c ^ 2 + (E_1 + c ^ 2*m_20) ^ 2) := by
   field_simp
-  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
+  ring</code></pre><p class="pnote">rational in its atoms: <code>field_simp</code> clears the denominators using the hypotheses above and <code>ring</code> closes what is left</p></div>
 </div></div>
 <h3 class="chap">ch03</h3>
 <div class="entry" id="olympiad_physics_ch03_01">
@@ -385,7 +385,7 @@ variables: c, h, m, v, λ</code></pre></div>
     Real.sqrt ((-c ^ 4*m ^ 2 + c ^ 2*h ^ 2/lam ^ 2)/(c ^ 2 - v ^ 2))/c
       = Real.sqrt ((-c ^ 2*m ^ 2 + h ^ 2/lam ^ 2)/(c ^ 2 - v ^ 2)) := by
   field_simp
-  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
+  ring</code></pre><p class="pnote">rational in its atoms: <code>field_simp</code> clears the denominators using the hypotheses above and <code>ring</code> closes what is left</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch03_02">
 <div class="sec">5. Mirror Imaging <a class="src" href="/olympiad-physics/ch03.html">in the book &rarr;</a></div>
@@ -402,7 +402,7 @@ variables: u, v</code></pre></div>
     (-2*u*v/(u + v) + v)/(-2*u*v/(u + v) + u)
       = (-u*v + v ^ 2)/(u ^ 2 - u*v) := by
   field_simp
-  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
+  ring</code></pre><p class="pnote">rational in its atoms: <code>field_simp</code> clears the denominators using the hypotheses above and <code>ring</code> closes what is left</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch03_03">
 <div class="sec">5. Mirror Imaging <a class="src" href="/olympiad-physics/ch03.html">in the book &rarr;</a></div>
@@ -418,7 +418,7 @@ variables: u, v</code></pre></div>
     (-u*v + v ^ 2)/(u ^ 2 - u*v)
       = -v/u := by
   field_simp
-  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
+  ring</code></pre><p class="pnote">rational in its atoms: <code>field_simp</code> clears the denominators using the hypotheses above and <code>ring</code> closes what is left</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch03_04">
 <div class="sec">1. Interference of Light: Same frequency, same direction of vibration, fixed phase difference. <a class="src" href="/olympiad-physics/ch03.html">in the book &rarr;</a></div>
@@ -433,7 +433,7 @@ variables: h, n, θ_2, λ</code></pre></div>
     -lam/2 + (-2*h*n*Real.sin (th_2) ^ 2 + 2*h*n)/Real.cos (th_2)
       = 2*h*n*(1 - Real.sin (th_2) ^ 2)/Real.cos (th_2) - lam/2 := by
   field_simp
-  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
+  ring</code></pre><p class="pnote">rational in its atoms: <code>field_simp</code> clears the denominators using the hypotheses above and <code>ring</code> closes what is left</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch03_05">
 <div class="sec">1. Interference of Light: Same frequency, same direction of vibration, fixed phase difference. <a class="src" href="/olympiad-physics/ch03.html">in the book &rarr;</a></div>
@@ -445,7 +445,7 @@ variables: h, n, θ_2, λ</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem olympiad_physics_ch03_05 (h n th_2 lam : ℝ) :
     -8*h*n*Real.sin (th_2) ^ 2 + 8*h*n - 2*lam*Real.cos (th_2)
       = 8*h*n*Real.cos (th_2) ^ 2 - 2*lam*Real.cos (th_2) := by
-  linear_combination (-8*h*n) * Real.sin_sq_add_cos_sq (th_2)</code></pre><p class="pnote">true modulo sin&amp;sup2;&amp;nbsp;+&amp;nbsp;cos&amp;sup2;&amp;nbsp;=&amp;nbsp;1. The cofactor was found here by polynomial division and checked to reproduce the difference exactly, so &lt;code&gt;linear_combination&lt;/code&gt; discharges the goal by &lt;code&gt;ring&lt;/code&gt;.</p></div>
+  linear_combination (-8*h*n) * Real.sin_sq_add_cos_sq (th_2)</code></pre><p class="pnote">true modulo sin&sup2;&nbsp;+&nbsp;cos&sup2;&nbsp;=&nbsp;1. The cofactor was found here by polynomial division and checked to reproduce the difference exactly, so <code>linear_combination</code> discharges the goal by <code>ring</code>.</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch03_06">
 <div class="sec">1. Interference of Light: Same frequency, same direction of vibration, fixed phase difference. <a class="src" href="/olympiad-physics/ch03.html">in the book &rarr;</a></div>
@@ -457,7 +457,7 @@ variables: α, β</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch03_06 (a b : ℝ) :
     -4*Real.sin (a)*Real.sin (b)*Real.cos (a) ^ 2 - 4*Real.sin (b) ^ 2*Real.cos (a)*Real.cos (b)
       = -4*Real.sin (a)*Real.sin (b)*Real.cos (a) ^ 2 - 4*Real.sin (b) ^ 2*Real.cos (a)*Real.cos (b) := by
-  ring</code></pre><p class="pnote">a polynomial identity in sin t, cos t and the free variables once the denominators are cleared, so &lt;code&gt;ring&lt;/code&gt; closes it and no side conditions are needed.</p></div>
+  ring</code></pre><p class="pnote">a polynomial identity in sin t, cos t and the free variables once the denominators are cleared, so <code>ring</code> closes it and no side conditions are needed.</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch03_07">
 <div class="sec">1. Interference of Light: Same frequency, same direction of vibration, fixed phase difference. <a class="src" href="/olympiad-physics/ch03.html">in the book &rarr;</a></div>
@@ -469,7 +469,7 @@ variables: α, β</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem olympiad_physics_ch03_07 (a b : ℝ) :
     -4*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a)*Real.cos (b) - 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 2 - 4*Real.sin (a)*Real.sin (b)*Real.cos (a) ^ 2*Real.cos (b) ^ 2 - 4*Real.sin (b) ^ 2*Real.cos (a) ^ 3*Real.cos (b)
       = -4*Real.sin (a)*Real.sin (b)*Real.cos (a) ^ 2 - 4*Real.sin (b) ^ 2*Real.cos (a)*Real.cos (b) := by
-  linear_combination (-4*Real.sin (a)*Real.sin (b) ^ 3 - 4*Real.sin (a)*Real.sin (b)*Real.cos (b) ^ 2 + 4*Real.sin (a)*Real.sin (b) - 4*Real.sin (b) ^ 2*Real.cos (a)*Real.cos (b)) * Real.sin_sq_add_cos_sq (a) + (4*Real.sin (a) ^ 3*Real.sin (b) - 4*Real.sin (a)*Real.sin (b)) * Real.sin_sq_add_cos_sq (b)</code></pre><p class="pnote">true modulo sin&amp;sup2;&amp;nbsp;+&amp;nbsp;cos&amp;sup2;&amp;nbsp;=&amp;nbsp;1. The cofactor was found here by polynomial division and checked to reproduce the difference exactly, so &lt;code&gt;linear_combination&lt;/code&gt; discharges the goal by &lt;code&gt;ring&lt;/code&gt;.</p></div>
+  linear_combination (-4*Real.sin (a)*Real.sin (b) ^ 3 - 4*Real.sin (a)*Real.sin (b)*Real.cos (b) ^ 2 + 4*Real.sin (a)*Real.sin (b) - 4*Real.sin (b) ^ 2*Real.cos (a)*Real.cos (b)) * Real.sin_sq_add_cos_sq (a) + (4*Real.sin (a) ^ 3*Real.sin (b) - 4*Real.sin (a)*Real.sin (b)) * Real.sin_sq_add_cos_sq (b)</code></pre><p class="pnote">true modulo sin&sup2;&nbsp;+&nbsp;cos&sup2;&nbsp;=&nbsp;1. The cofactor was found here by polynomial division and checked to reproduce the difference exactly, so <code>linear_combination</code> discharges the goal by <code>ring</code>.</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch03_08">
 <div class="sec">1. Interference of Light: Same frequency, same direction of vibration, fixed phase difference. <a class="src" href="/olympiad-physics/ch03.html">in the book &rarr;</a></div>
@@ -481,7 +481,7 @@ variables: α, β</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem olympiad_physics_ch03_08 (a b : ℝ) :
     4*Real.sin (a) ^ 4*Real.cos (a) ^ 2*Real.cos (b) ^ 4 - 2*Real.sin (a) ^ 4*Real.cos (a) ^ 2*Real.cos (b) ^ 2 + 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a) ^ 3*Real.cos (b) ^ 3 - 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a) ^ 3*Real.cos (b) - 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) ^ 5 + 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) ^ 3 - 4*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 4*Real.cos (b) ^ 2 - 2*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 4 - 4*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 2*Real.cos (b) ^ 4 + 8*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 2*Real.cos (b) ^ 2 - 2*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (b) ^ 4 - 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 5*Real.cos (b) + 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 3*Real.cos (b) ^ 3 + 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 3*Real.cos (b) - 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a)*Real.cos (b) ^ 3 + 4*Real.sin (b) ^ 4*Real.cos (a) ^ 4*Real.cos (b) ^ 2 - 2*Real.sin (b) ^ 4*Real.cos (a) ^ 2*Real.cos (b) ^ 2
       = 4*Real.sin (a) ^ 4*Real.cos (a) ^ 2*Real.cos (b) ^ 4 - 2*Real.sin (a) ^ 4*Real.cos (a) ^ 2*Real.cos (b) ^ 2 - 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a) ^ 3*Real.cos (b) ^ 3 + 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a) ^ 3*Real.cos (b) + 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) ^ 5 - 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) ^ 3 - 4*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 4*Real.cos (b) ^ 2 - 2*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 4 - 4*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 2*Real.cos (b) ^ 4 + 8*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 2*Real.cos (b) ^ 2 - 2*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (b) ^ 4 + 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 5*Real.cos (b) - 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 3*Real.cos (b) ^ 3 - 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 3*Real.cos (b) + 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a)*Real.cos (b) ^ 3 + 4*Real.sin (b) ^ 4*Real.cos (a) ^ 4*Real.cos (b) ^ 2 - 2*Real.sin (b) ^ 4*Real.cos (a) ^ 2*Real.cos (b) ^ 2 := by
-  linear_combination (8*Real.sin (a) ^ 3*Real.sin (b) ^ 3*Real.cos (a)*Real.cos (b) + 8*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) ^ 3 - 8*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) - 8*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 3*Real.cos (b) + 8*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a)*Real.cos (b) ^ 3) * Real.sin_sq_add_cos_sq (a) + (-8*Real.sin (a) ^ 5*Real.sin (b)*Real.cos (a)*Real.cos (b) - 8*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) ^ 3 + 8*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b)) * Real.sin_sq_add_cos_sq (b)</code></pre><p class="pnote">true modulo sin&amp;sup2;&amp;nbsp;+&amp;nbsp;cos&amp;sup2;&amp;nbsp;=&amp;nbsp;1. The cofactor was found here by polynomial division and checked to reproduce the difference exactly, so &lt;code&gt;linear_combination&lt;/code&gt; discharges the goal by &lt;code&gt;ring&lt;/code&gt;. The book writes this with a tangent; it is expanded to sine over cosine first.</p></div>
+  linear_combination (8*Real.sin (a) ^ 3*Real.sin (b) ^ 3*Real.cos (a)*Real.cos (b) + 8*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) ^ 3 - 8*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) - 8*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 3*Real.cos (b) + 8*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a)*Real.cos (b) ^ 3) * Real.sin_sq_add_cos_sq (a) + (-8*Real.sin (a) ^ 5*Real.sin (b)*Real.cos (a)*Real.cos (b) - 8*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) ^ 3 + 8*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b)) * Real.sin_sq_add_cos_sq (b)</code></pre><p class="pnote">true modulo sin&sup2;&nbsp;+&nbsp;cos&sup2;&nbsp;=&nbsp;1. The cofactor was found here by polynomial division and checked to reproduce the difference exactly, so <code>linear_combination</code> discharges the goal by <code>ring</code>. The book writes this with a tangent; it is expanded to sine over cosine first.</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch03_09">
 <div class="sec">Special Topic: Interaction between Electron and Photon <a class="src" href="/olympiad-physics/ch03.html">in the book &rarr;</a></div>
@@ -493,7 +493,7 @@ variables: θ, λ, λ_c</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch03_09 (t lam lam_c : ℝ) :
     2*lam ^ 2*Real.sin (t) ^ 2*Real.cos (t) + 2*lam*lam_c*Real.sin (t) ^ 2*Real.cos (t)
       = 2*lam ^ 2*Real.sin (t) ^ 2*Real.cos (t) + 2*lam*lam_c*Real.sin (t) ^ 2*Real.cos (t) := by
-  ring</code></pre><p class="pnote">a polynomial identity in sin t, cos t and the free variables once the denominators are cleared, so &lt;code&gt;ring&lt;/code&gt; closes it and no side conditions are needed. The book writes this with a tangent; it is expanded to sine over cosine first. The half-angle is named t, so that Real.cos_two_mul matches the double angle.</p></div>
+  ring</code></pre><p class="pnote">a polynomial identity in sin t, cos t and the free variables once the denominators are cleared, so <code>ring</code> closes it and no side conditions are needed. The book writes this with a tangent; it is expanded to sine over cosine first. The half-angle is named t, so that Real.cos_two_mul matches the double angle.</p></div>
 </div></div>
 <h3 class="chap">ch05</h3>
 <div class="entry" id="olympiad_physics_ch05_01">
@@ -508,7 +508,7 @@ variables: q, ϵ_r</code></pre></div>
     -q + q/e_r
       = -q*(e_r - 1)/e_r := by
   field_simp
-  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
+  ring</code></pre><p class="pnote">rational in its atoms: <code>field_simp</code> clears the denominators using the hypotheses above and <code>ring</code> closes what is left</p></div>
 </div></div>
 <h3 class="chap">ch06</h3>
 <div class="entry" id="olympiad_physics_ch06_01">
@@ -525,7 +525,7 @@ variables: I_0, a, π, ρ</code></pre></div>
     -Real.sqrt (2)*I_0*rho/(4*a*Real.pi) + I_0*rho/(2*a*Real.pi)
       = I_0*rho*(2 - Real.sqrt (2))/(4*a*Real.pi) := by
   field_simp
-  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
+  ring</code></pre><p class="pnote">rational in its atoms: <code>field_simp</code> clears the denominators using the hypotheses above and <code>ring</code> closes what is left</p></div>
 </div></div>
 <h3 class="chap">ch07</h3>
 <div class="entry" id="olympiad_physics_ch07_01">
@@ -540,7 +540,7 @@ variables: R_V, R_x</code></pre></div>
     -R_V*R_x/(R_V + R_x) + R_x
       = R_x ^ 2/(R_V + R_x) := by
   field_simp
-  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
+  ring</code></pre><p class="pnote">rational in its atoms: <code>field_simp</code> clears the denominators using the hypotheses above and <code>ring</code> closes what is left</p></div>
 </div></div>
 <h3 class="chap">ch09</h3>
 <div class="entry" id="olympiad_physics_ch09_01">
@@ -557,7 +557,7 @@ variables: C, I, L, R, ω</code></pre></div>
     Real.sqrt (I ^ 2*R ^ 2 + (I*L*om - I/(C*om)) ^ 2)
       = I*Real.sqrt (R ^ 2 + (L*om - 1/(C*om)) ^ 2) := by
   field_simp
-  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
+  ring</code></pre><p class="pnote">rational in its atoms: <code>field_simp</code> clears the denominators using the hypotheses above and <code>ring</code> closes what is left</p></div>
 </div></div>
 <p class="built">Built 2026-12-27.</p>
 </main>

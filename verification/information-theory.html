@@ -110,7 +110,7 @@ H(p) - H(1-p) simplifies to 0</code></pre></div>
       = -(1-p) * Real.logb 2 (1-p) - (1-(1-p)) * Real.logb 2 (1-(1-p)) := by
   have h : (1 : ℝ) - (1 - p) = p := by ring
   rw [h]
-  ring</code></pre><p class="pnote">pure rearrangement once 1&amp;minus;(1&amp;minus;p) is rewritten to p</p></div>
+  ring</code></pre><p class="pnote">pure rearrangement once 1&minus;(1&minus;p) is rewritten to p</p></div>
 </div></div>
 <div class="entry" id="it_entropy_max">
 <div class="sec">Entropy</div>
@@ -124,7 +124,7 @@ dH/dp = 0 only at p = 1/2, where H = 1 bit</code></pre></div>
   have h : Real.logb 2 ((1:ℝ)/2) = -1 := by
     rw [one_div, Real.logb_inv, Real.logb_self_eq_one] &lt;;&gt; norm_num
   rw [h]
-  norm_num</code></pre><p class="pnote">narrowed from &amp;ldquo;the maximum is one bit&amp;rdquo; to the value at p = 1/2, which is what makes it one bit; maximality itself follows from the concavity below</p></div>
+  norm_num</code></pre><p class="pnote">narrowed from &ldquo;the maximum is one bit&rdquo; to the value at p = 1/2, which is what makes it one bit; maximality itself follows from the concavity below</p></div>
 </div></div>
 <div class="entry" id="it_entropy_concave">
 <div class="sec">Entropy</div>
@@ -137,7 +137,7 @@ H &lt; 0 on (0,1): the entropy is concave</code></pre></div>
     (h0 : 0 &lt; p) (h1 : p &lt; 1) : 0 &lt; p * (1 - p) * Real.log 2 := by
   have h2 : 0 &lt; Real.log 2 := Real.log_pos (by norm_num)
   have h3 : 0 &lt; 1 - p := by linarith
-  positivity</code></pre><p class="pnote">the second derivative of the binary entropy is &amp;minus;1/(p(1&amp;minus;p)ln&amp;nbsp;2); what is checked is that the denominator is positive on (0,1), which is what makes the whole thing negative</p></div>
+  positivity</code></pre><p class="pnote">the second derivative of the binary entropy is &minus;1/(p(1&minus;p)ln&nbsp;2); what is checked is that the denominator is positive on (0,1), which is what makes the whole thing negative</p></div>
 </div></div>
 <div class="entry" id="it_kl_nonneg">
 <div class="sec">Relative Entropy</div>
@@ -148,7 +148,7 @@ $$ D(p\,\|\,q) \ge 0, \qquad D(p\,\|\,q) = 0 \iff p = q $$
 D(p||q) = 0 and dD/dq = 0 at q = p, and D is convex in q</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem kl_two_point_bound (p q : ℝ) (hp : 0 &lt; p) (hq : 0 &lt; q) :
     Real.log (q/p) ≤ q/p - 1 :=
-  Real.log_le_sub_one_of_pos (by positivity)</code></pre><p class="pnote">the inequality the two-point Gibbs argument rests on, log&amp;nbsp;x &amp;le; x&amp;nbsp;&amp;minus;&amp;nbsp;1. Applying it to each outcome and adding gives D(p&amp;#8214;q) &amp;ge; 0</p></div>
+  Real.log_le_sub_one_of_pos (by positivity)</code></pre><p class="pnote">the inequality the two-point Gibbs argument rests on, log&nbsp;x &le; x&nbsp;&minus;&nbsp;1. Applying it to each outcome and adding gives D(p&#8214;q) &ge; 0</p></div>
 </div></div>
 <div class="entry" id="it_bsc_capacity">
 <div class="sec">Channel Capacity</div>
@@ -159,7 +159,7 @@ $$ C = \max_{P_X} I(X;Y) = 1 - H(p) $$
 I(X;Y) is stationary at a uniform input, where it equals 1 - H(p)</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem bsc_uniform_input_gives_uniform_output (p : ℝ) :
     (1/2 : ℝ) * (1-p) + (1 - 1/2) * p = 1/2 := by
-  ring</code></pre><p class="pnote">the step that makes the capacity 1&amp;nbsp;&amp;minus;&amp;nbsp;H(p): a uniform input through a symmetric channel gives a uniform output whatever the crossover probability, so H(Y) = 1 and I(X;Y) = 1&amp;nbsp;&amp;minus;&amp;nbsp;H(p)</p></div>
+  ring</code></pre><p class="pnote">the step that makes the capacity 1&nbsp;&minus;&nbsp;H(p): a uniform input through a symmetric channel gives a uniform output whatever the crossover probability, so H(Y) = 1 and I(X;Y) = 1&nbsp;&minus;&nbsp;H(p)</p></div>
 </div></div>
 <div class="entry" id="it_uniform_max">
 <div class="sec">Entropy</div>
@@ -173,7 +173,7 @@ the only stationary point of H on the 3-simplex is uniform</code></pre></div>
   have h : Real.logb 2 ((1:ℝ)/3) = -Real.logb 2 3 := by
     rw [one_div, Real.logb_inv]
   rw [h]
-  ring</code></pre><p class="pnote">the entropy of the uniform distribution on three symbols is log&amp;#8322;3, the value the maximum attains</p></div>
+  ring</code></pre><p class="pnote">the entropy of the uniform distribution on three symbols is log&#8322;3, the value the maximum attains</p></div>
 </div></div>
 <h2 id="results">Steps taken from the book’s own derivations</h2>
 <p>No equality in this book’s running text could be checked by

@@ -110,7 +110,7 @@ the Laplace integral of e^{-at}u(t)</code></pre></div>
   have h : HasDerivAt (fun t : ℝ =&gt; Real.exp (-a*t)) (-a * Real.exp (-a*t)) t := by
     simpa [mul_comm] using
       (Real.hasDerivAt_exp (-a*t)).comp t ((hasDerivAt_id t).const_mul (-a))
-  simpa [div_eq_mul_inv, mul_comm, mul_assoc, ha] using (h.div_const a).neg</code></pre><p class="pnote">the antiderivative behind &amp;int;e^(&amp;minus;at)dt = 1/a; evaluated from 0 to &amp;infin; it gives the Laplace transform</p></div>
+  simpa [div_eq_mul_inv, mul_comm, mul_assoc, ha] using (h.div_const a).neg</code></pre><p class="pnote">the antiderivative behind &int;e^(&minus;at)dt = 1/a; evaluated from 0 to &infin; it gives the Laplace transform</p></div>
 </div></div>
 <div class="entry" id="sig_rect_sinc">
 <div class="sec">The Fourier Transform</div>
@@ -127,7 +127,7 @@ the transform of a rect of width T is sin(pi f T)/(pi f) = T sinc(pi f T)</code>
   field_simp [Complex.exp_ne_zero]
   push_cast
   ring_nf
-  simp [Complex.ext_iff, Real.sin_sq_add_cos_sq]</code></pre><p class="pnote">the rectangular pulse&amp;rsquo;s transform is (e^(ix)&amp;minus;e^(&amp;minus;ix))/2i, which is sin&amp;nbsp;x by Euler; dividing by &amp;pi;f gives the sinc. The exponential step is Complex.exp_mul_I, recorded under Euler&amp;rsquo;s relation below</p></div>
+  simp [Complex.ext_iff, Real.sin_sq_add_cos_sq]</code></pre><p class="pnote">the rectangular pulse&rsquo;s transform is (e^(ix)&minus;e^(&minus;ix))/2i, which is sin&nbsp;x by Euler; dividing by &pi;f gives the sinc. The exponential step is Complex.exp_mul_I, recorded under Euler&rsquo;s relation below</p></div>
 </div></div>
 <div class="entry" id="sig_parseval">
 <div class="sec">Energy and Power</div>
@@ -151,7 +151,7 @@ convolving with a delta reproduces the signal</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-C">tier C</span></h4><pre><code>theorem conv_delta_sifting {α : Type*} [MeasurableSpace α]
     [MeasurableSingletonClass α] (f : α → ℝ) (a : α) :
     ∫ x, f x ∂(MeasureTheory.Measure.dirac a) = f a :=
-  MeasureTheory.integral_dirac f a</code></pre><p class="pnote">the sifting property, stated where it is actually true &amp;mdash; against the Dirac &lt;em&gt;measure&lt;/em&gt;. The previous version of this entry was wrong: it integrated against a function that vanishes almost everywhere</p></div>
+  MeasureTheory.integral_dirac f a</code></pre><p class="pnote">the sifting property, stated where it is actually true &mdash; against the Dirac <em>measure</em>. The previous version of this entry was wrong: it integrated against a function that vanishes almost everywhere</p></div>
 </div></div>
 <div class="entry" id="sig_euler">
 <div class="sec">Phasors</div>

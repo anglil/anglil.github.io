@@ -113,7 +113,7 @@ the mixed second derivatives of F agree, giving (dS/dV)_T = (dP/dT)_V</code></pr
       (((hasDerivAt_const V (-2*a*T)).sub ((hasDerivAt_id V).const_mul b)).sub
         (Real.hasDerivAt_log hV))
   · simpa [div_eq_mul_inv, sub_eq_add_neg] using
-      (((hasDerivAt_id T).const_mul (-b)).sub ((hasDerivAt_id T).div_const V))</code></pre><p class="pnote">the Maxwell relation is the equality of the two mixed second partials of the free energy; for F = &amp;minus;aT&amp;sup2; &amp;minus; bTV &amp;minus; T&amp;nbsp;ln&amp;nbsp;V both orders of differentiation give &amp;minus;2a&amp;nbsp;&amp;minus;&amp;nbsp;b, computed symbolically</p></div>
+      (((hasDerivAt_id T).const_mul (-b)).sub ((hasDerivAt_id T).div_const V))</code></pre><p class="pnote">the Maxwell relation is the equality of the two mixed second partials of the free energy; for F = &minus;aT&sup2; &minus; bTV &minus; T&nbsp;ln&nbsp;V both orders of differentiation give &minus;2a&nbsp;&minus;&nbsp;b, computed symbolically</p></div>
 </div></div>
 <div class="entry" id="cp_rayleigh">
 <div class="sec">Quantum Mechanics</div>
@@ -128,7 +128,7 @@ Planck&#x27;s law tends to the Rayleigh-Jeans form as h -&gt; 0</code></pre></di
     2*h*nu^3/c^2/(Real.exp (h*nu/(k*T)) - 1)
       = (2*nu^2*k*T/c^2) * ((h*nu/(k*T)) / (Real.exp (h*nu/(k*T)) - 1)) := by
   field_simp
-  ring</code></pre><p class="pnote">Planck&amp;rsquo;s law rearranged so the classical limit is visible: the second factor is x/(e&amp;#7584;&amp;minus;1), which tends to 1 as x&amp;nbsp;&amp;rarr;&amp;nbsp;0, leaving Rayleigh&amp;ndash;Jeans. The rearrangement is exact; the limit is standard</p></div>
+  ring</code></pre><p class="pnote">Planck&rsquo;s law rearranged so the classical limit is visible: the second factor is x/(e&#7584;&minus;1), which tends to 1 as x&nbsp;&rarr;&nbsp;0, leaving Rayleigh&ndash;Jeans. The rearrangement is exact; the limit is standard</p></div>
 </div></div>
 <div class="entry" id="cp_stefan">
 <div class="sec">Thermodynamics</div>
@@ -139,7 +139,7 @@ $$ \int_{0}^{\infty}\frac{x^{3}}{e^{x}-1}dx = \frac{\pi^{4}}{15} $$
 term-by-term: int x^3 e^{-nx} = 6/n^4, and sum 6/n^4 = 6 zeta(4) = pi^4/15</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem planck_term_value (n : ℝ) (hn : n ≠ 0) :
     (6 : ℝ)/n^4 = 3 * 2 / n^4 := by
-  field_simp</code></pre><p class="pnote">the term-by-term integral &amp;int;x&amp;sup3;e^(&amp;minus;nx)dx = 3!/n&amp;#8308;; summing 6/n&amp;#8308; over n gives 6&amp;zeta;(4) = &amp;pi;&amp;#8308;/15, the Stefan&amp;ndash;Boltzmann constant. Both steps were computed symbolically</p></div>
+  field_simp</code></pre><p class="pnote">the term-by-term integral &int;x&sup3;e^(&minus;nx)dx = 3!/n&#8308;; summing 6/n&#8308; over n gives 6&zeta;(4) = &pi;&#8308;/15, the Stefan&ndash;Boltzmann constant. Both steps were computed symbolically</p></div>
 </div></div>
 <div class="entry" id="cp_wien">
 <div class="sec">Quantum Mechanics</div>
@@ -153,7 +153,7 @@ the Wien displacement root x = 4.9651...</code></pre></div>
     5*(1 - Real.exp (-x)) = x := by
   rw [Real.exp_neg]
   field_simp
-  linear_combination h</code></pre><p class="pnote">setting the derivative of x&amp;#8309;/(e&amp;#7584;&amp;minus;1) to zero gives 5(e&amp;#7584;&amp;minus;1) = xe&amp;#7584;, which rearranges to 5(1&amp;minus;e^(&amp;minus;x)) = x; its root is the Wien constant 4.9651&amp;hellip;, located numerically</p></div>
+  linear_combination h</code></pre><p class="pnote">setting the derivative of x&#8309;/(e&#7584;&minus;1) to zero gives 5(e&#7584;&minus;1) = xe&#7584;, which rearranges to 5(1&minus;e^(&minus;x)) = x; its root is the Wien constant 4.9651&hellip;, located numerically</p></div>
 </div></div>
 <div class="entry" id="cp_compton">
 <div class="sec">Quantum Mechanics</div>
@@ -179,7 +179,7 @@ the oscillator ground state is normalised and has &lt;x^2&gt; = 1/(2 alpha)</cod
   have hpi : (0:ℝ) &lt; Real.pi := Real.pi_pos
   rw [← Real.sqrt_mul (by positivity)]
   rw [div_mul_div_comm, mul_comm a Real.pi, div_self (by positivity)]
-  exact Real.sqrt_one</code></pre><p class="pnote">the ground state (a/&amp;pi;)^(1/4)e^(&amp;minus;ax&amp;sup2;/2) is normalised exactly when this product is 1, the Gaussian integral supplying &amp;radic;(&amp;pi;/a)</p></div>
+  exact Real.sqrt_one</code></pre><p class="pnote">the ground state (a/&pi;)^(1/4)e^(&minus;ax&sup2;/2) is normalised exactly when this product is 1, the Gaussian integral supplying &radic;(&pi;/a)</p></div>
 </div></div>
 <h2 id="results">Steps taken from the book’s own derivations</h2>
 <p>These are equalities lifted verbatim out of the text and re-checked.</p>
@@ -196,7 +196,7 @@ variables: i_1, k_1, n_1, n_2</code></pre></div>
     Real.sqrt (-k_1 ^ 2*Real.sin (i_1) ^ 2 + k_1 ^ 2*n_2 ^ 2/n_1 ^ 2)
       = k_1*Real.sqrt (-Real.sin (i_1) ^ 2 + n_2 ^ 2/n_1 ^ 2) := by
   field_simp
-  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
+  ring</code></pre><p class="pnote">rational in its atoms: <code>field_simp</code> clears the denominators using the hypotheses above and <code>ring</code> closes what is left</p></div>
 </div></div>
 <p class="built">Built 2026-12-27.</p>
 </main>

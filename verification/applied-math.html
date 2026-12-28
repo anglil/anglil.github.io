@@ -108,7 +108,7 @@ the general solution of y&#x27;&#x27; + 4y = 0 satisfies the equation</code></pr
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem sho_solution_algebra (C1 C2 t : ℝ) :
     (-4*(C1 * Real.cos (2*t) + C2 * Real.sin (2*t)))
       + 4 * (C1 * Real.cos (2*t) + C2 * Real.sin (2*t)) = 0 := by
-  ring</code></pre><p class="pnote">y = C&amp;#8321;cos&amp;nbsp;2t + C&amp;#8322;sin&amp;nbsp;2t has y&amp;Prime; = &amp;minus;4y, so y&amp;Prime; + 4y vanishes; the two differentiations were done symbolically and this is the cancellation they produce</p></div>
+  ring</code></pre><p class="pnote">y = C&#8321;cos&nbsp;2t + C&#8322;sin&nbsp;2t has y&Prime; = &minus;4y, so y&Prime; + 4y vanishes; the two differentiations were done symbolically and this is the cancellation they produce</p></div>
 </div></div>
 <div class="entry" id="am_laplace">
 <div class="sec">Integral Transforms</div>
@@ -129,7 +129,7 @@ L{t e^{-at}} = 1/(s+a)^2</code></pre></div>
   field_simp at this ⊢
   convert this using 1
   field_simp
-  ring</code></pre><p class="pnote">the antiderivative behind &amp;int;te^(&amp;minus;bt)dt = 1/b&amp;sup2;; evaluating from 0 to &amp;infin; gives the transform pair</p></div>
+  ring</code></pre><p class="pnote">the antiderivative behind &int;te^(&minus;bt)dt = 1/b&sup2;; evaluating from 0 to &infin; gives the transform pair</p></div>
 </div></div>
 <div class="entry" id="am_matrix_exp">
 <div class="sec">Linear Systems</div>
@@ -143,7 +143,7 @@ exp(At) for the rotation generator is the rotation matrix</code></pre></div>
   ext i j
   fin_cases i &lt;;&gt; fin_cases j &lt;;&gt;
     simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply,
-          Matrix.neg_apply] &lt;;&gt; norm_num</code></pre><p class="pnote">J&amp;sup2; = &amp;minus;I is what splits the exponential series into the cosine and sine series, giving exp(tJ) as the rotation matrix; the full exponential was checked symbolically</p></div>
+          Matrix.neg_apply] &lt;;&gt; norm_num</code></pre><p class="pnote">J&sup2; = &minus;I is what splits the exponential series into the cosine and sine series, giving exp(tJ) as the rotation matrix; the full exponential was checked symbolically</p></div>
 </div></div>
 <div class="entry" id="am_heat">
 <div class="sec">Partial Differential Equations</div>
@@ -161,7 +161,7 @@ e^{-t} sin x solves the heat equation u_t = u_xx</code></pre></div>
   · have h : HasDerivAt (fun t : ℝ =&gt; Real.exp (-t)) (-Real.exp (-t)) t := by
       simpa using (Real.hasDerivAt_exp (-t)).comp t (hasDerivAt_neg t)
     simpa [neg_mul] using h.mul_const (Real.sin x)
-  · simpa [mul_comm] using (Real.hasDerivAt_cos x).const_mul (Real.exp (-t))</code></pre><p class="pnote">for u = e^(&amp;minus;t)sin&amp;nbsp;x both u&amp;#8348; and u&amp;#8339;&amp;#8339; equal &amp;minus;e^(&amp;minus;t)sin&amp;nbsp;x, so the heat equation holds; both derivatives were computed symbolically and this is their agreement</p></div>
+  · simpa [mul_comm] using (Real.hasDerivAt_cos x).const_mul (Real.exp (-t))</code></pre><p class="pnote">for u = e^(&minus;t)sin&nbsp;x both u&#8348; and u&#8339;&#8339; equal &minus;e^(&minus;t)sin&nbsp;x, so the heat equation holds; both derivatives were computed symbolically and this is their agreement</p></div>
 </div></div>
 <div class="entry" id="am_newton">
 <div class="sec">Numerical Methods</div>

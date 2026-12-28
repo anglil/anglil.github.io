@@ -108,7 +108,7 @@ all 256 eight-bit patterns map one-to-one onto -128..127</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem twos_complement_range (b : ℕ) (hb : b &lt; 256) :
     -128 ≤ (if 128 ≤ b then (b : ℤ) - 256 else b)
     ∧ (if 128 ≤ b then (b : ℤ) - 256 else b) ≤ 127 := by
-  constructor &lt;;&gt; split_ifs with h &lt;;&gt; push_cast &lt;;&gt; omega</code></pre><p class="pnote">every one of the 256 eight-bit patterns lands in &amp;minus;128&amp;hellip;127, and the map is injective because it is a translation on each half</p></div>
+  constructor &lt;;&gt; split_ifs with h &lt;;&gt; push_cast &lt;;&gt; omega</code></pre><p class="pnote">every one of the 256 eight-bit patterns lands in &minus;128&hellip;127, and the map is injective because it is a translation on each half</p></div>
 </div></div>
 <div class="entry" id="ce_ieee754">
 <div class="sec">Computer Architecture</div>
@@ -119,7 +119,7 @@ $$ \texttt{0x3F800000} = 1.0, \qquad \texttt{0xC0490FDB} = -\pi $$
 0x3F800000 is 1.0 and 0xC0490FDB is -pi to single precision</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem ieee754_one_bits :
     (0x3F800000 : ℕ) = 127 * 2^23 ∧ (127 : ℤ) - 127 = 0 := by
-  constructor &lt;;&gt; norm_num</code></pre><p class="pnote">0x3F800000 is sign 0, exponent field 127, mantissa 0; with the bias of 127 the exponent is 0, so the value is 1.0&amp;nbsp;&amp;times;&amp;nbsp;2&amp;#8304; = 1.0</p></div>
+  constructor &lt;;&gt; norm_num</code></pre><p class="pnote">0x3F800000 is sign 0, exponent field 127, mantissa 0; with the bias of 127 the exponent is 0, so the value is 1.0&nbsp;&times;&nbsp;2&#8304; = 1.0</p></div>
 </div></div>
 <div class="entry" id="ce_ascii">
 <div class="sec">C Programming</div>
@@ -147,7 +147,7 @@ an n-bit address bus spans 0..2^n - 1</code></pre></div>
     rw [Finset.sum_range_succ, ih]
     have h : 1 ≤ 2 ^ m := Nat.one_le_two_pow
     have h2 : (2:ℕ) ^ (m+1) = 2 ^ m + 2 ^ m := by ring
-    omega</code></pre><p class="pnote">an n-bit bus spans 2&amp;#8319; addresses</p></div>
+    omega</code></pre><p class="pnote">an n-bit bus spans 2&#8319; addresses</p></div>
 </div></div>
 <div class="entry" id="ce_endianness">
 <div class="sec">Computer Architecture</div>

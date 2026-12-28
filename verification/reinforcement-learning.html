@@ -107,7 +107,7 @@ $$ \sum_{t=0}^{\infty}\gamma^{t} = \frac{1}{1-\gamma}\quad(0<\gamma<1) $$
 sum of g^t equals 1/(1-g) at g = 1/2, 1/3, 9/10 and 99/100</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem discounted_geom_finite (g : ℝ) (hg : g ≠ 1) (n : ℕ) :
     ∑ i in Finset.range n, g ^ i = (g ^ n - 1) / (g - 1) :=
-  geom_sum_eq hg n</code></pre><p class="pnote">the partial sums; letting n&amp;nbsp;&amp;rarr;&amp;nbsp;&amp;infin; with |g|&amp;nbsp;&amp;lt;&amp;nbsp;1 gives 1/(1&amp;minus;g). Stated finitely so it needs no convergence argument</p></div>
+  geom_sum_eq hg n</code></pre><p class="pnote">the partial sums; letting n&nbsp;&rarr;&nbsp;&infin; with |g|&nbsp;&lt;&nbsp;1 gives 1/(1&minus;g). Stated finitely so it needs no convergence argument</p></div>
 </div></div>
 <div class="entry" id="rl_policy_eval">
 <div class="sec">Policy Evaluation</div>
@@ -119,7 +119,7 @@ V = (I - gamma P)^-1 R satisfies V = R + gamma P V exactly</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem policy_eval_two_state :
     (20:ℚ)/11 = 1 + (9/10) * ((1/2) * ((20:ℚ)/11) + (1/2) * 0)
     ∧ (0:ℚ) = 0 + (9/10) * (0 * ((20:ℚ)/11) + 1 * 0) := by
-  constructor &lt;;&gt; norm_num</code></pre><p class="pnote">the Bellman equation checked exactly, in rationals, on the two-state chain the book uses: V = (I&amp;nbsp;&amp;minus;&amp;nbsp;&amp;gamma;P)&amp;#8315;&amp;sup1;R satisfies V = R + &amp;gamma;PV. Written out row by row rather than with the matrix API, so the proof is pure arithmetic</p></div>
+  constructor &lt;;&gt; norm_num</code></pre><p class="pnote">the Bellman equation checked exactly, in rationals, on the two-state chain the book uses: V = (I&nbsp;&minus;&nbsp;&gamma;P)&#8315;&sup1;R satisfies V = R + &gamma;PV. Written out row by row rather than with the matrix API, so the proof is pure arithmetic</p></div>
 </div></div>
 <div class="entry" id="rl_contraction">
 <div class="sec">Convergence</div>
