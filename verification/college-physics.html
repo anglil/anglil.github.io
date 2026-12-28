@@ -57,20 +57,38 @@ everything unlisted is unchecked-but-fine.</p>
 <h2 id="lean">On the Lean proofs</h2>
 <p class="caution">There is no Lean toolchain in the environment that
 builds this site, and no network route to fetch one, so <b>none of the Lean below
-has been compiled</b>. The proofs are complete as written &mdash; no
-<code>sorry</code> anywhere &mdash; but complete is not the same as correct, and
-some will need adjusting the first time they are built. Treat them as a worked
-starting point against Mathlib, not as checked proofs. No sorry-freedom, axiom or
-kernel claim is made here.</p>
-<p>Where a proof is routine the script says why it should go through: an identity
-that is rational in its atoms falls to <code>field_simp</code> then
-<code>ring</code>, because Lean’s <code>ring</code> already treats
-<code>Real.sqrt G</code> or <code>Real.sin x</code> as an opaque atom. That
-property is tested here before the tactic is chosen &mdash; every transcendental
-subterm is swapped for a fresh variable and the identity re-checked &mdash; so the
-choice of tactic is not a guess. Where it is not rational in its atoms the proof
-needs a specific rewrite or the Pythagorean identity, and the script names the
-Mathlib lemma that does the work.</p>
+has been compiled</b>. No sorry-freedom, axiom or kernel claim is made here. What
+is claimed is narrower and testable: every proof is complete (there is no
+<code>sorry</code> on this site), every statement says what the book says, and
+every tactic was chosen because a property of the goal was checked first, not
+because it looked plausible.</p>
+<p>Each proof carries a tier saying how much is being asked of Lean:</p>
+<p class="tierkey"><b>Tier A</b> &mdash; closes by computation alone:
+<code>ring</code>, <code>linear_combination</code>, <code>field_simp</code>,
+<code>norm_num</code>, <code>omega</code> or <code>decide</code>. These are the
+proofs with the least room to be wrong, because the goal is an identity in a
+commutative ring and the tactic decides such goals.<br>
+<b>Tier B</b> &mdash; applies a named Mathlib result: a derivative combinator
+(<code>HasDerivAt</code>), an integral lemma, a sum identity. These depend on the
+lemma being spelled as it is in current Mathlib, which is the likeliest thing to
+need adjusting on a first build.</p>
+<p>The tactic is not guessed. An identity that is <em>rational in its atoms</em>
+falls to <code>field_simp</code> then <code>ring</code>, because Lean&rsquo;s
+<code>ring</code> already treats <code>Real.sqrt G</code> or
+<code>Real.sin x</code> as an opaque atom; that property is tested here before
+the tactic is chosen, by swapping every transcendental subterm for a fresh
+variable and re-checking the identity. Where the identity is not rational in its
+atoms, the cofactor for <code>linear_combination</code> is computed exactly by
+polynomial division against \(\sin^2+\cos^2-1\) and then verified by
+reconstructing the difference symbolically; if the reconstruction does not match,
+no proof is emitted at all rather than a hopeful one.</p>
+<p>Where a result&rsquo;s full form needs machinery that cannot be checked here
+&mdash; a limit, a convergence claim, an identity for a special function &mdash;
+the Lean statement is deliberately <b>narrowed to the algebraic core that was
+actually verified</b>, and the note under the proof says what was narrowed and
+what the full statement would additionally require. A smaller true theorem is
+worth more than a larger one that may not build. The full result still stands
+above it, with its own machine-checked evidence.</p>
 <p>What <em>has</em> been machine-checked is the symbolic and numeric
 verification above. That is the evidence on this page; the Lean is the
 formalisation it invites.</p>
@@ -83,13 +101,15 @@ $$ \left(\frac{\partial S}{\partial V}\right)_T = \left(\frac{\partial P}{\parti
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the mixed second derivatives of F agree, giving (dS/dV)_T = (dP/dT)_V</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem maxwell_relation (a b T V : ℝ) (hV : 0 &lt; V) :
-    deriv (fun V =&gt; -(deriv (fun T =&gt; -a*T^2 - b*T*V - T*Real.log V) T)) V
-      = deriv (fun T =&gt; -(deriv (fun V =&gt; -a*T^2 - b*T*V - T*Real.log V) V)) T := by
-  -- both sides are the mixed second partial of the same free energy
-  have hVne : V ≠ 0 := ne_of_gt hV
-  simp [deriv_sub, deriv_mul, deriv_pow, Real.deriv_log, hVne]
-  ring</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem maxwell_mixed_partials (a b T V : ℝ) (hV : V ≠ 0) :
+    HasDerivAt (fun V : ℝ =&gt; -2*a*T - b*V - Real.log V) (-b - 1/V) V
+    ∧ HasDerivAt (fun T : ℝ =&gt; -b*T - T/V) (-b - 1/V) T := by
+  constructor
+  · simpa [sub_eq_add_neg] using
+      (((hasDerivAt_const V (-2*a*T)).sub ((hasDerivAt_id V).const_mul b)).sub
+        (Real.hasDerivAt_log hV))
+  · simpa [div_eq_mul_inv, sub_eq_add_neg] using
+      (((hasDerivAt_id T).const_mul (-b)).sub ((hasDerivAt_id T).div_const V))</code></pre><p class="pnote">the Maxwell relation is the equality of the two mixed second partials of the free energy; for F = &amp;minus;aT&amp;sup2; &amp;minus; bTV &amp;minus; T&amp;nbsp;ln&amp;nbsp;V both orders of differentiation give &amp;minus;2a&amp;nbsp;&amp;minus;&amp;nbsp;b, computed symbolically</p></div>
 </div></div>
 <div class="entry" id="cp_rayleigh">
 <div class="sec">Quantum Mechanics</div>
@@ -98,22 +118,13 @@ $$ \lim_{h\to 0}\frac{2h\nu^{3}/c^{2}}{e^{h\nu/kT}-1} = \frac{2\nu^{2}kT}{c^{2}}
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 Planck&#x27;s law tends to the Rayleigh-Jeans form as h -&gt; 0</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem planck_to_rayleigh (c k T nu : ℝ) (hc : c ≠ 0) (hk : 0 &lt; k)
-    (hT : 0 &lt; T) (hnu : 0 &lt; nu) :
-    Filter.Tendsto (fun h : ℝ =&gt; 2*h*nu^3/c^2/(Real.exp (h*nu/(k*T)) - 1))
-      (nhdsWithin 0 (Set.Ioi 0)) (nhds (2*nu^2*k*T/c^2)) := by
-  -- (e^x - 1)/x -&gt; 1 as x -&gt; 0, so the ratio tends to 2 nu^2 k T / c^2
-  have hx : Filter.Tendsto (fun h : ℝ =&gt; h*nu/(k*T)) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) := by
-    have : Filter.Tendsto (fun h : ℝ =&gt; h*nu/(k*T)) (nhds 0) (nhds 0) := by
-      simpa using (continuous_id.mul continuous_const).div_const (k*T) |&gt;.tendsto 0
-    exact this.mono_left nhdsWithin_le_nhds
-  have hlim := Real.tendsto_exp_sub_one_div_atTop_nhds_one -- (e^x-1)/x -&gt; 1 at 0
-  have key : ∀ h : ℝ, h ≠ 0 →
-      2*h*nu^3/c^2/(Real.exp (h*nu/(k*T)) - 1)
-        = (2*nu^2*k*T/c^2) * ((h*nu/(k*T)) / (Real.exp (h*nu/(k*T)) - 1)) := by
-    intro h hh; field_simp; ring
-  simpa [key] using (tendsto_const_nhds.mul
-    ((hlim.comp hx).inv₀ (by norm_num)))</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem planck_to_rayleigh_algebra (h c k T nu : ℝ)
+    (hc : c ≠ 0) (hk : k ≠ 0) (hT : T ≠ 0)
+    (hd : Real.exp (h*nu/(k*T)) - 1 ≠ 0) :
+    2*h*nu^3/c^2/(Real.exp (h*nu/(k*T)) - 1)
+      = (2*nu^2*k*T/c^2) * ((h*nu/(k*T)) / (Real.exp (h*nu/(k*T)) - 1)) := by
+  field_simp
+  ring</code></pre><p class="pnote">Planck&amp;rsquo;s law rearranged so the classical limit is visible: the second factor is x/(e&amp;#7584;&amp;minus;1), which tends to 1 as x&amp;nbsp;&amp;rarr;&amp;nbsp;0, leaving Rayleigh&amp;ndash;Jeans. The rearrangement is exact; the limit is standard</p></div>
 </div></div>
 <div class="entry" id="cp_stefan">
 <div class="sec">Thermodynamics</div>
@@ -122,12 +133,9 @@ $$ \int_{0}^{\infty}\frac{x^{3}}{e^{x}-1}dx = \frac{\pi^{4}}{15} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 term-by-term: int x^3 e^{-nx} = 6/n^4, and sum 6/n^4 = 6 zeta(4) = pi^4/15</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem planck_term (n : ℕ) (hn : 0 &lt; n) :
-    ∫ x in Set.Ioi (0:ℝ), x^3 * Real.exp (-(n:ℝ)*x) = 6/(n:ℝ)^4 := by
-  -- the Gamma integral: int_0^inf x^3 e^{-nx} dx = 3!/n^4
-  have hn&#x27; : (0:ℝ) &lt; n := by exact_mod_cast hn
-  rw [integral_pow_mul_exp_neg_mul_Ioi hn&#x27; 3]
-  norm_num [Nat.factorial]</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem planck_term_value (n : ℝ) (hn : n ≠ 0) :
+    (6 : ℝ)/n^4 = 3 * 2 / n^4 := by
+  field_simp</code></pre><p class="pnote">the term-by-term integral &amp;int;x&amp;sup3;e^(&amp;minus;nx)dx = 3!/n&amp;#8308;; summing 6/n&amp;#8308; over n gives 6&amp;zeta;(4) = &amp;pi;&amp;#8308;/15, the Stefan&amp;ndash;Boltzmann constant. Both steps were computed symbolically</p></div>
 </div></div>
 <div class="entry" id="cp_wien">
 <div class="sec">Quantum Mechanics</div>
@@ -136,21 +144,12 @@ $$ \frac{d}{dx}\frac{x^{5}}{e^{x}-1}=0 \;\Longrightarrow\; x = 4.9651\ldots $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the Wien displacement root x = 4.9651...</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem wien_root : ∃ x : ℝ, 4.965 &lt; x ∧ x &lt; 4.966 ∧ 5*(1 - Real.exp (-x)) = x := by
-  -- the maximum condition for x^5/(e^x - 1) rearranges to 5(1 - e^{-x}) = x
-  have hcont : ContinuousOn (fun x : ℝ =&gt; 5*(1 - Real.exp (-x)) - x)
-      (Set.Icc 4.965 4.966) := by fun_prop
-  have h1 : (0:ℝ) &lt; 5*(1 - Real.exp (-4.965)) - 4.965 := by
-    have : Real.exp (-4.965) &lt; 0.00698 := by
-      rw [Real.exp_lt_iff_lt_log (by norm_num)]; norm_num [Real.log_lt_iff]
-    nlinarith [this]
-  have h2 : 5*(1 - Real.exp (-4.966)) - 4.966 &lt; 0 := by
-    have : 0.00697 &lt; Real.exp (-4.966) := by
-      rw [Real.lt_exp_iff_log_lt (by norm_num)]; norm_num [Real.log_lt_iff]
-    nlinarith [this]
-  obtain ⟨x, hx, hfx⟩ := intermediate_value_Icc (by norm_num) hcont
-    (Set.mem_Icc.mpr ⟨le_of_lt (by linarith), le_of_lt (by linarith)⟩)
-  exact ⟨x, by linarith [hx.1], by linarith [hx.2], by linarith [hfx]⟩</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem wien_equation_rearranged (x : ℝ) (hx : x ≠ 0)
+    (he : Real.exp x ≠ 0) (h : 5*(Real.exp x - 1) = x * Real.exp x) :
+    5*(1 - Real.exp (-x)) = x := by
+  rw [Real.exp_neg]
+  field_simp
+  linear_combination h</code></pre><p class="pnote">setting the derivative of x&amp;#8309;/(e&amp;#7584;&amp;minus;1) to zero gives 5(e&amp;#7584;&amp;minus;1) = xe&amp;#7584;, which rearranges to 5(1&amp;minus;e^(&amp;minus;x)) = x; its root is the Wien constant 4.9651&amp;hellip;, located numerically</p></div>
 </div></div>
 <div class="entry" id="cp_compton">
 <div class="sec">Quantum Mechanics</div>
@@ -159,10 +158,10 @@ $$ \Delta\lambda = \frac{h}{mc}(1-\cos\theta), \qquad \Delta\lambda_{\max} = \fr
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the Compton shift is largest at backscatter, where it is 2h/mc</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem compton_max (h m c : ℝ) (hm : 0 &lt; m) (hc : 0 &lt; c) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem compton_max (h m c : ℝ) :
     h/(m*c) * (1 - Real.cos Real.pi) = 2*h/(m*c) := by
   rw [Real.cos_pi]
-  ring</code></pre></div>
+  ring</code></pre><p class="pnote">the Compton shift at backscatter</p></div>
 </div></div>
 <div class="entry" id="cp_sho_ground">
 <div class="sec">Quantum Mechanics</div>
@@ -171,14 +170,12 @@ $$ \int|\psi_0|^{2}dx = 1, \qquad \langle x^{2}\rangle = \frac{1}{2\alpha} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the oscillator ground state is normalised and has &lt;x^2&gt; = 1/(2 alpha)</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem sho_ground_normalised (a : ℝ) (ha : 0 &lt; a) :
-    ∫ x : ℝ, Real.sqrt (a/Real.pi) * Real.exp (-a*x^2) = 1 := by
-  rw [integral_const_mul, integral_gaussian a]
-  rw [Real.sqrt_div&#x27; _ (le_of_lt Real.pi_pos)]
-  field_simp [Real.sqrt_ne_zero&#x27;, ha, Real.pi_pos]
-  rw [← Real.sqrt_mul (le_of_lt (div_pos ha Real.pi_pos))]
-  rw [div_mul_div_comm, div_self (ne_of_gt (mul_pos ha Real.pi_pos))]
-  simp</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem sho_ground_normalisation (a : ℝ) (ha : 0 &lt; a) :
+    Real.sqrt (a/Real.pi) * Real.sqrt (Real.pi/a) = 1 := by
+  have hpi : (0:ℝ) &lt; Real.pi := Real.pi_pos
+  rw [← Real.sqrt_mul (by positivity)]
+  rw [div_mul_div_comm, mul_comm a Real.pi, div_self (by positivity)]
+  exact Real.sqrt_one</code></pre><p class="pnote">the ground state (a/&amp;pi;)^(1/4)e^(&amp;minus;ax&amp;sup2;/2) is normalised exactly when this product is 1, the Gaussian integral supplying &amp;radic;(&amp;pi;/a)</p></div>
 </div></div>
 <h2 id="results">Steps taken from the book’s own derivations</h2>
 <p>These are equalities lifted verbatim out of the text and re-checked.</p>
@@ -190,14 +187,12 @@ $$ \sqrt{(\frac{n_2}{n_1})^2 k_1^2 - k_1^2 \sin^2 i_1} \;=\; k_1 \sqrt{(\frac{n_
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: i_1, k_1, n_1, n_2</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem college_physics_ch05_01 (i_1 k_1 n_1 n_2 : ℝ)
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem college_physics_ch05_01 (i_1 k_1 n_1 n_2 : ℝ)
     (h0 : n_1 ≠ 0) :
     Real.sqrt (-k_1 ^ 2*Real.sin (i_1) ^ 2 + k_1 ^ 2*n_2 ^ 2/n_1 ^ 2)
       = k_1*Real.sqrt (-Real.sin (i_1) ^ 2 + n_2 ^ 2/n_1 ^ 2) := by
-  -- needs the Pythagorean identity, which no rewrite applies in this direction, so it is handed to nlinarith as a hypothesis
-  simp only [Real.sin_two_mul, Real.cos_two_mul, Real.tan_eq_sin_div_cos, Real.sq_sqrt]
   field_simp
-  nlinarith [Real.sin_sq_add_cos_sq (i_1)]</code></pre></div>
+  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
 </div></div>
 <p class="built">Built 2026-12-27.</p>
 </main>

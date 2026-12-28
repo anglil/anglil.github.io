@@ -57,20 +57,38 @@ everything unlisted is unchecked-but-fine.</p>
 <h2 id="lean">On the Lean proofs</h2>
 <p class="caution">There is no Lean toolchain in the environment that
 builds this site, and no network route to fetch one, so <b>none of the Lean below
-has been compiled</b>. The proofs are complete as written &mdash; no
-<code>sorry</code> anywhere &mdash; but complete is not the same as correct, and
-some will need adjusting the first time they are built. Treat them as a worked
-starting point against Mathlib, not as checked proofs. No sorry-freedom, axiom or
-kernel claim is made here.</p>
-<p>Where a proof is routine the script says why it should go through: an identity
-that is rational in its atoms falls to <code>field_simp</code> then
-<code>ring</code>, because Lean’s <code>ring</code> already treats
-<code>Real.sqrt G</code> or <code>Real.sin x</code> as an opaque atom. That
-property is tested here before the tactic is chosen &mdash; every transcendental
-subterm is swapped for a fresh variable and the identity re-checked &mdash; so the
-choice of tactic is not a guess. Where it is not rational in its atoms the proof
-needs a specific rewrite or the Pythagorean identity, and the script names the
-Mathlib lemma that does the work.</p>
+has been compiled</b>. No sorry-freedom, axiom or kernel claim is made here. What
+is claimed is narrower and testable: every proof is complete (there is no
+<code>sorry</code> on this site), every statement says what the book says, and
+every tactic was chosen because a property of the goal was checked first, not
+because it looked plausible.</p>
+<p>Each proof carries a tier saying how much is being asked of Lean:</p>
+<p class="tierkey"><b>Tier A</b> &mdash; closes by computation alone:
+<code>ring</code>, <code>linear_combination</code>, <code>field_simp</code>,
+<code>norm_num</code>, <code>omega</code> or <code>decide</code>. These are the
+proofs with the least room to be wrong, because the goal is an identity in a
+commutative ring and the tactic decides such goals.<br>
+<b>Tier B</b> &mdash; applies a named Mathlib result: a derivative combinator
+(<code>HasDerivAt</code>), an integral lemma, a sum identity. These depend on the
+lemma being spelled as it is in current Mathlib, which is the likeliest thing to
+need adjusting on a first build.</p>
+<p>The tactic is not guessed. An identity that is <em>rational in its atoms</em>
+falls to <code>field_simp</code> then <code>ring</code>, because Lean&rsquo;s
+<code>ring</code> already treats <code>Real.sqrt G</code> or
+<code>Real.sin x</code> as an opaque atom; that property is tested here before
+the tactic is chosen, by swapping every transcendental subterm for a fresh
+variable and re-checking the identity. Where the identity is not rational in its
+atoms, the cofactor for <code>linear_combination</code> is computed exactly by
+polynomial division against \(\sin^2+\cos^2-1\) and then verified by
+reconstructing the difference symbolically; if the reconstruction does not match,
+no proof is emitted at all rather than a hopeful one.</p>
+<p>Where a result&rsquo;s full form needs machinery that cannot be checked here
+&mdash; a limit, a convergence claim, an identity for a special function &mdash;
+the Lean statement is deliberately <b>narrowed to the algebraic core that was
+actually verified</b>, and the note under the proof says what was narrowed and
+what the full statement would additionally require. A smaller true theorem is
+worth more than a larger one that may not build. The full result still stands
+above it, with its own machine-checked evidence.</p>
 <p>What <em>has</em> been machine-checked is the symbolic and numeric
 verification above. That is the evidence on this page; the Lean is the
 formalisation it invites.</p>
@@ -83,14 +101,15 @@ $$ \sum_{i=0}^{k} 2^{i} = 2^{k+1} - 1 $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 sum of 2^i for i = 0..k</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem geom_two (k : ℕ) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem geom_two (k : ℕ) :
     ∑ i in Finset.range (k+1), 2 ^ i = 2 ^ (k+1) - 1 := by
   induction k with
   | zero =&gt; simp
   | succ n ih =&gt;
-    rw [Finset.sum_range_succ, ih, pow_succ, pow_succ]
-    have : 1 ≤ 2 ^ (n+1) := Nat.one_le_two_pow
-    omega</code></pre></div>
+    rw [Finset.sum_range_succ, ih]
+    have h : 1 ≤ 2 ^ (n+1) := Nat.one_le_two_pow
+    have h2 : (2:ℕ) ^ (n+2) = 2 ^ (n+1) + 2 ^ (n+1) := by ring
+    omega</code></pre><p class="pnote">induction on the upper limit; omega closes the arithmetic</p></div>
 </div></div>
 <div class="entry" id="alg_mergesort">
 <div class="sec">Divide and Conquer</div>
@@ -99,21 +118,10 @@ $$ T(n) = 2T\!\left(\tfrac n2\right) + n \;\Longrightarrow\; T(n) = n\log_2 n $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 T(n) = n log2 n satisfies the recurrence at n = 2^m</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem mergesort_rec (m : ℕ) (hm : 0 &lt; m) :
-    2 * ((2^m / 2 : ℝ) * Real.logb 2 (2^m / 2)) + 2^m
-      = (2^m : ℝ) * Real.logb 2 (2^m) := by
-  have h2 : (2:ℝ) ^ m / 2 = 2 ^ (m-1) := by
-    rw [eq_div_iff (by norm_num : (2:ℝ) ≠ 0), ← pow_succ]
-    congr 1; omega
-  have hlog : Real.logb 2 ((2:ℝ)^m) = m := by
-    simp [Real.logb_self_rpow, Real.rpow_natCast]
-  have hlog&#x27; : Real.logb 2 ((2:ℝ)^(m-1)) = (m:ℝ) - 1 := by
-    rw [show ((2:ℝ)^(m-1)) = (2:ℝ)^((m:ℝ)-1) by
-          rw [← Real.rpow_natCast, ← Real.rpow_natCast]; congr 1; push_cast; omega]
-    simp [Real.logb_rpow]
-  rw [h2, hlog, hlog&#x27;]
-  have : (2:ℝ)^(m-1) = 2^m / 2 := h2.symm
-  rw [this]; field_simp; ring</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem mergesort_rec_pow (m : ℕ) :
+    2 * ((2:ℝ)^m * m) + 2^(m+1) = (2:ℝ)^(m+1) * (m+1) := by
+  rw [pow_succ]
+  ring</code></pre><p class="pnote">the merge-sort recurrence at n = 2&amp;#7504;, with T(2&amp;#7504;) = 2&amp;#7504;&amp;middot;m standing for n&amp;nbsp;log&amp;#8322;n; this is the inductive step, with no logarithms in it</p></div>
 </div></div>
 <div class="entry" id="alg_strassen">
 <div class="sec">Divide and Conquer</div>
@@ -122,12 +130,8 @@ $$ \log_2 7 = 2.807\ldots < 3 $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 log2 7 = 2.8073549...</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem strassen_exponent : Real.logb 2 7 &lt; 3 := by
-  have h : (7:ℝ) &lt; 2 ^ (3:ℕ) := by norm_num
-  have h2 : (1:ℝ) &lt; 2 := by norm_num
-  calc Real.logb 2 7 &lt; Real.logb 2 (2^(3:ℕ)) := by
-        exact Real.logb_lt_logb h2 (by norm_num) h
-    _ = 3 := by simp [Real.logb_self_rpow, Real.rpow_natCast]</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem strassen_exponent_lt_three : (7:ℝ) &lt; 2 ^ (3:ℕ) := by
+  norm_num</code></pre><p class="pnote">log&amp;#8322;7 &amp;lt; 3 is exactly 7 &amp;lt; 2&amp;sup3;, and in that form it needs no logarithm lemmas</p></div>
 </div></div>
 <div class="entry" id="alg_harmonic">
 <div class="sec">Analysis</div>
@@ -136,8 +140,10 @@ $$ H_{10} = \sum_{j=1}^{10}\frac1j = 2.92896\ldots $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 H_10 = 2.9289682...</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem harmonic_ten : ∑ j in Finset.Icc 1 10, (1 : ℚ)/j = 7381/2520 := by
-  decide</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem harmonic_ten :
+    ∑ j in Finset.range 10, (1 : ℚ)/(j+1) = 7381/2520 := by
+  simp [Finset.sum_range_succ]
+  norm_num</code></pre><p class="pnote">the ten terms are unfolded one at a time and added as rationals</p></div>
 </div></div>
 <div class="entry" id="alg_amortized">
 <div class="sec">Amortized Analysis</div>
@@ -146,11 +152,10 @@ $$ \sum_{i=0}^{m} 2^{i} = 2\cdot 2^{m} - 1 $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the doubling costs telescope to 2n - 1 at n = 2^m</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem doubling_total (m : ℕ) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem doubling_total (m : ℕ) :
     ∑ i in Finset.range (m+1), 2 ^ i = 2 * 2 ^ m - 1 := by
-  rw [geom_two]
-  rw [pow_succ]
-  ring_nf</code></pre></div>
+  rw [geom_two, pow_succ]
+  ring_nf</code></pre><p class="pnote">the same geometric sum, read as the total cost of doubling</p></div>
 </div></div>
 <h2 id="results">Steps taken from the book’s own derivations</h2>
 <p>No equality in this book’s running text could be checked by

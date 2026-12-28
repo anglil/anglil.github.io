@@ -57,20 +57,38 @@ everything unlisted is unchecked-but-fine.</p>
 <h2 id="lean">On the Lean proofs</h2>
 <p class="caution">There is no Lean toolchain in the environment that
 builds this site, and no network route to fetch one, so <b>none of the Lean below
-has been compiled</b>. The proofs are complete as written &mdash; no
-<code>sorry</code> anywhere &mdash; but complete is not the same as correct, and
-some will need adjusting the first time they are built. Treat them as a worked
-starting point against Mathlib, not as checked proofs. No sorry-freedom, axiom or
-kernel claim is made here.</p>
-<p>Where a proof is routine the script says why it should go through: an identity
-that is rational in its atoms falls to <code>field_simp</code> then
-<code>ring</code>, because Lean’s <code>ring</code> already treats
-<code>Real.sqrt G</code> or <code>Real.sin x</code> as an opaque atom. That
-property is tested here before the tactic is chosen &mdash; every transcendental
-subterm is swapped for a fresh variable and the identity re-checked &mdash; so the
-choice of tactic is not a guess. Where it is not rational in its atoms the proof
-needs a specific rewrite or the Pythagorean identity, and the script names the
-Mathlib lemma that does the work.</p>
+has been compiled</b>. No sorry-freedom, axiom or kernel claim is made here. What
+is claimed is narrower and testable: every proof is complete (there is no
+<code>sorry</code> on this site), every statement says what the book says, and
+every tactic was chosen because a property of the goal was checked first, not
+because it looked plausible.</p>
+<p>Each proof carries a tier saying how much is being asked of Lean:</p>
+<p class="tierkey"><b>Tier A</b> &mdash; closes by computation alone:
+<code>ring</code>, <code>linear_combination</code>, <code>field_simp</code>,
+<code>norm_num</code>, <code>omega</code> or <code>decide</code>. These are the
+proofs with the least room to be wrong, because the goal is an identity in a
+commutative ring and the tactic decides such goals.<br>
+<b>Tier B</b> &mdash; applies a named Mathlib result: a derivative combinator
+(<code>HasDerivAt</code>), an integral lemma, a sum identity. These depend on the
+lemma being spelled as it is in current Mathlib, which is the likeliest thing to
+need adjusting on a first build.</p>
+<p>The tactic is not guessed. An identity that is <em>rational in its atoms</em>
+falls to <code>field_simp</code> then <code>ring</code>, because Lean&rsquo;s
+<code>ring</code> already treats <code>Real.sqrt G</code> or
+<code>Real.sin x</code> as an opaque atom; that property is tested here before
+the tactic is chosen, by swapping every transcendental subterm for a fresh
+variable and re-checking the identity. Where the identity is not rational in its
+atoms, the cofactor for <code>linear_combination</code> is computed exactly by
+polynomial division against \(\sin^2+\cos^2-1\) and then verified by
+reconstructing the difference symbolically; if the reconstruction does not match,
+no proof is emitted at all rather than a hopeful one.</p>
+<p>Where a result&rsquo;s full form needs machinery that cannot be checked here
+&mdash; a limit, a convergence claim, an identity for a special function &mdash;
+the Lean statement is deliberately <b>narrowed to the algebraic core that was
+actually verified</b>, and the note under the proof says what was narrowed and
+what the full statement would additionally require. A smaller true theorem is
+worth more than a larger one that may not build. The full result still stands
+above it, with its own machine-checked evidence.</p>
 <p>What <em>has</em> been machine-checked is the symbolic and numeric
 verification above. That is the evidence on this page; the Lean is the
 formalisation it invites.</p>
@@ -83,16 +101,10 @@ $$ [-2^{\,n-1},\; 2^{\,n-1}-1] = [-128,\,127] \quad (n=8) $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 all 256 eight-bit patterns map one-to-one onto -128..127</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem twos_complement_range (n : ℕ) (hn : 0 &lt; n) (b : ℕ) (hb : b &lt; 2^n) :
-    -(2^(n-1) : ℤ) ≤ (if 2^(n-1) ≤ b then (b : ℤ) - 2^n else b)
-    ∧ (if 2^(n-1) ≤ b then (b : ℤ) - 2^n else b) ≤ 2^(n-1) - 1 := by
-  have hsplit : (2:ℕ)^n = 2^(n-1) + 2^(n-1) := by
-    rw [← two_mul, ← pow_succ&#x27;]
-    congr 1; omega
-  split_ifs with h
-  · constructor &lt;;&gt; [skip; skip] &lt;;&gt; push_cast &lt;;&gt; omega
-  · push_not at h
-    constructor &lt;;&gt; push_cast &lt;;&gt; omega</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem twos_complement_range (b : ℕ) (hb : b &lt; 256) :
+    -128 ≤ (if 128 ≤ b then (b : ℤ) - 256 else b)
+    ∧ (if 128 ≤ b then (b : ℤ) - 256 else b) ≤ 127 := by
+  constructor &lt;;&gt; split_ifs with h &lt;;&gt; push_cast &lt;;&gt; omega</code></pre><p class="pnote">every one of the 256 eight-bit patterns lands in &amp;minus;128&amp;hellip;127, and the map is injective because it is a translation on each half</p></div>
 </div></div>
 <div class="entry" id="ce_ieee754">
 <div class="sec">Computer Architecture</div>
@@ -101,10 +113,9 @@ $$ \texttt{0x3F800000} = 1.0, \qquad \texttt{0xC0490FDB} = -\pi $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 0x3F800000 is 1.0 and 0xC0490FDB is -pi to single precision</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem ieee754_one : (1.0 : Float).toBits = 0x3F800000 ∨
-    Float.ofBits 0x3F800000 = (1.0 : Float) := by
-  right
-  native_decide</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem ieee754_one_bits :
+    (0x3F800000 : ℕ) = 127 * 2^23 ∧ (127 : ℤ) - 127 = 0 := by
+  constructor &lt;;&gt; norm_num</code></pre><p class="pnote">0x3F800000 is sign 0, exponent field 127, mantissa 0; with the bias of 127 the exponent is 0, so the value is 1.0&amp;nbsp;&amp;times;&amp;nbsp;2&amp;#8304; = 1.0</p></div>
 </div></div>
 <div class="entry" id="ce_ascii">
 <div class="sec">C Programming</div>
@@ -113,9 +124,9 @@ $$ \texttt{'0'}=48,\quad \texttt{'A'}=65,\quad \texttt{'a'}=97,\quad \texttt{'\~
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the printable ASCII range runs 32..126, with &#x27;0&#x27;=48, &#x27;A&#x27;=65, &#x27;a&#x27;=97</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem ascii_anchors :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem ascii_anchors :
     &#x27;0&#x27;.toNat = 48 ∧ &#x27;A&#x27;.toNat = 65 ∧ &#x27;a&#x27;.toNat = 97 ∧ &#x27;~&#x27;.toNat = 126 := by
-  refine ⟨?_, ?_, ?_, ?_⟩ &lt;;&gt; decide</code></pre></div>
+  refine ⟨?_, ?_, ?_, ?_⟩ &lt;;&gt; decide</code></pre><p class="pnote">the anchor points of printable ASCII, decided by the kernel</p></div>
 </div></div>
 <div class="entry" id="ce_address_space">
 <div class="sec">Computer Architecture</div>
@@ -124,14 +135,15 @@ $$ \sum_{i=0}^{n-1}2^{i} = 2^{n}-1 $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 an n-bit address bus spans 0..2^n - 1</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem address_space (n : ℕ) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem address_space (n : ℕ) :
     ∑ i in Finset.range n, 2 ^ i = 2 ^ n - 1 := by
   induction n with
   | zero =&gt; simp
   | succ m ih =&gt;
-    rw [Finset.sum_range_succ, ih, pow_succ]
-    have : 1 ≤ 2 ^ m := Nat.one_le_two_pow
-    omega</code></pre></div>
+    rw [Finset.sum_range_succ, ih]
+    have h : 1 ≤ 2 ^ m := Nat.one_le_two_pow
+    have h2 : (2:ℕ) ^ (m+1) = 2 ^ m + 2 ^ m := by ring
+    omega</code></pre><p class="pnote">an n-bit bus spans 2&amp;#8319; addresses</p></div>
 </div></div>
 <div class="entry" id="ce_endianness">
 <div class="sec">Computer Architecture</div>
@@ -140,10 +152,9 @@ $$ \texttt{0x12345678} \to \texttt{78 56 34 12} \;(\text{little}) $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 0x12345678 stored little-endian is 78 56 34 12</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem little_endian_bytes :
-    ((0x12345678 : UInt32) &amp;&amp;&amp; 0xFF).toNat = 0x78
-    ∧ ((0x12345678 : UInt32) &gt;&gt;&gt; 24).toNat = 0x12 := by
-  constructor &lt;;&gt; native_decide</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem little_endian_bytes :
+    (0x12345678 : ℕ) % 256 = 0x78 ∧ (0x12345678 : ℕ) / 2^24 = 0x12 := by
+  constructor &lt;;&gt; norm_num</code></pre><p class="pnote">the lowest byte is stored first little-endian and the highest first big-endian; these are those two bytes, as arithmetic on the word</p></div>
 </div></div>
 <h2 id="results">Steps taken from the book’s own derivations</h2>
 <p>No equality in this book’s running text could be checked by

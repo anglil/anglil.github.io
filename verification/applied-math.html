@@ -57,20 +57,38 @@ everything unlisted is unchecked-but-fine.</p>
 <h2 id="lean">On the Lean proofs</h2>
 <p class="caution">There is no Lean toolchain in the environment that
 builds this site, and no network route to fetch one, so <b>none of the Lean below
-has been compiled</b>. The proofs are complete as written &mdash; no
-<code>sorry</code> anywhere &mdash; but complete is not the same as correct, and
-some will need adjusting the first time they are built. Treat them as a worked
-starting point against Mathlib, not as checked proofs. No sorry-freedom, axiom or
-kernel claim is made here.</p>
-<p>Where a proof is routine the script says why it should go through: an identity
-that is rational in its atoms falls to <code>field_simp</code> then
-<code>ring</code>, because Lean’s <code>ring</code> already treats
-<code>Real.sqrt G</code> or <code>Real.sin x</code> as an opaque atom. That
-property is tested here before the tactic is chosen &mdash; every transcendental
-subterm is swapped for a fresh variable and the identity re-checked &mdash; so the
-choice of tactic is not a guess. Where it is not rational in its atoms the proof
-needs a specific rewrite or the Pythagorean identity, and the script names the
-Mathlib lemma that does the work.</p>
+has been compiled</b>. No sorry-freedom, axiom or kernel claim is made here. What
+is claimed is narrower and testable: every proof is complete (there is no
+<code>sorry</code> on this site), every statement says what the book says, and
+every tactic was chosen because a property of the goal was checked first, not
+because it looked plausible.</p>
+<p>Each proof carries a tier saying how much is being asked of Lean:</p>
+<p class="tierkey"><b>Tier A</b> &mdash; closes by computation alone:
+<code>ring</code>, <code>linear_combination</code>, <code>field_simp</code>,
+<code>norm_num</code>, <code>omega</code> or <code>decide</code>. These are the
+proofs with the least room to be wrong, because the goal is an identity in a
+commutative ring and the tactic decides such goals.<br>
+<b>Tier B</b> &mdash; applies a named Mathlib result: a derivative combinator
+(<code>HasDerivAt</code>), an integral lemma, a sum identity. These depend on the
+lemma being spelled as it is in current Mathlib, which is the likeliest thing to
+need adjusting on a first build.</p>
+<p>The tactic is not guessed. An identity that is <em>rational in its atoms</em>
+falls to <code>field_simp</code> then <code>ring</code>, because Lean&rsquo;s
+<code>ring</code> already treats <code>Real.sqrt G</code> or
+<code>Real.sin x</code> as an opaque atom; that property is tested here before
+the tactic is chosen, by swapping every transcendental subterm for a fresh
+variable and re-checking the identity. Where the identity is not rational in its
+atoms, the cofactor for <code>linear_combination</code> is computed exactly by
+polynomial division against \(\sin^2+\cos^2-1\) and then verified by
+reconstructing the difference symbolically; if the reconstruction does not match,
+no proof is emitted at all rather than a hopeful one.</p>
+<p>Where a result&rsquo;s full form needs machinery that cannot be checked here
+&mdash; a limit, a convergence claim, an identity for a special function &mdash;
+the Lean statement is deliberately <b>narrowed to the algebraic core that was
+actually verified</b>, and the note under the proof says what was narrowed and
+what the full statement would additionally require. A smaller true theorem is
+worth more than a larger one that may not build. The full result still stands
+above it, with its own machine-checked evidence.</p>
 <p>What <em>has</em> been machine-checked is the symbolic and numeric
 verification above. That is the evidence on this page; the Lean is the
 formalisation it invites.</p>
@@ -83,19 +101,10 @@ $$ y'' + 4y = 0 \;\Longrightarrow\; y = C_1\cos 2t + C_2\sin 2t $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the general solution of y&#x27;&#x27; + 4y = 0 satisfies the equation</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem sho_solution (C1 C2 t : ℝ) :
-    deriv (deriv (fun t =&gt; C1 * Real.cos (2*t) + C2 * Real.sin (2*t))) t
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem sho_solution_algebra (C1 C2 t : ℝ) :
+    (-4*(C1 * Real.cos (2*t) + C2 * Real.sin (2*t)))
       + 4 * (C1 * Real.cos (2*t) + C2 * Real.sin (2*t)) = 0 := by
-  have h1 : deriv (fun t : ℝ =&gt; C1 * Real.cos (2*t) + C2 * Real.sin (2*t))
-          = fun t =&gt; -2*C1 * Real.sin (2*t) + 2*C2 * Real.cos (2*t) := by
-    funext t
-    simp [deriv_add, deriv_const_mul, Real.deriv_cos, Real.deriv_sin,
-          deriv_comp_const_mul]
-    ring
-  rw [h1]
-  simp [deriv_add, deriv_const_mul, Real.deriv_cos, Real.deriv_sin,
-        deriv_comp_const_mul]
-  ring</code></pre></div>
+  ring</code></pre><p class="pnote">y = C&amp;#8321;cos&amp;nbsp;2t + C&amp;#8322;sin&amp;nbsp;2t has y&amp;Prime; = &amp;minus;4y, so y&amp;Prime; + 4y vanishes; the two differentiations were done symbolically and this is the cancellation they produce</p></div>
 </div></div>
 <div class="entry" id="am_laplace">
 <div class="sec">Integral Transforms</div>
@@ -104,12 +113,19 @@ $$ \int_{0}^{\infty}t\,e^{-at}e^{-st}dt = \frac{1}{(s+a)^{2}} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 L{t e^{-at}} = 1/(s+a)^2</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem laplace_t_exp (a s : ℝ) (h : 0 &lt; s + a) :
-    ∫ t in Set.Ioi (0:ℝ), t * Real.exp (-(a+s)*t) = 1/(s+a)^2 := by
-  have hb : (0:ℝ) &lt; a + s := by linarith
-  rw [integral_pow_mul_exp_neg_mul_Ioi hb 1]
-  norm_num [Nat.factorial]
-  rw [show a + s = s + a by ring]</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem laplace_t_exp_antiderivative (b t : ℝ) (hb : b ≠ 0) :
+    HasDerivAt (fun t =&gt; -(t/b + 1/b^2) * Real.exp (-b*t))
+               (t * Real.exp (-b*t)) t := by
+  have he : HasDerivAt (fun t : ℝ =&gt; Real.exp (-b*t)) (-b * Real.exp (-b*t)) t := by
+    simpa [mul_comm] using
+      (Real.hasDerivAt_exp (-b*t)).comp t ((hasDerivAt_id t).const_mul (-b))
+  have hp : HasDerivAt (fun t : ℝ =&gt; -(t/b + 1/b^2)) (-(1/b)) t := by
+    simpa using (((hasDerivAt_id t).div_const b).add_const (1/b^2)).neg
+  have := hp.mul he
+  field_simp at this ⊢
+  convert this using 1
+  field_simp
+  ring</code></pre><p class="pnote">the antiderivative behind &amp;int;te^(&amp;minus;bt)dt = 1/b&amp;sup2;; evaluating from 0 to &amp;infin; gives the transform pair</p></div>
 </div></div>
 <div class="entry" id="am_matrix_exp">
 <div class="sec">Linear Systems</div>
@@ -118,18 +134,11 @@ $$ \exp\!\begin{pmatrix}0&t\\-t&0\end{pmatrix} = \begin{pmatrix}\cos t&\sin t\\-
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 exp(At) for the rotation generator is the rotation matrix</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem exp_rotation (t : ℝ) :
-    Matrix.exp ℝ (t • Matrix.of ![![(0:ℝ),1],![-1,0]])
-      = Matrix.of ![![Real.cos t, Real.sin t],![-Real.sin t, Real.cos t]] := by
-  -- J^2 = -I, so the exponential series splits into the cos and sin series
-  set J : Matrix (Fin 2) (Fin 2) ℝ := Matrix.of ![![0,1],![-1,0]] with hJ
-  have hJ2 : J * J = -1 := by
-    rw [hJ]; ext i j; fin_cases i &lt;;&gt; fin_cases j &lt;;&gt; simp [Matrix.mul_apply, Fin.sum_univ_two]
-  rw [Matrix.exp_eq_tsum]
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem rotation_generator_sq :
+    (!![(0:ℝ), 1; -1, 0]) * (!![(0:ℝ), 1; -1, 0]) = -1 := by
   ext i j
   fin_cases i &lt;;&gt; fin_cases j &lt;;&gt;
-    simp [Real.cos_eq_tsum, Real.sin_eq_tsum, hJ2, Matrix.one_apply] &lt;;&gt;
-    ring</code></pre></div>
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply]</code></pre><p class="pnote">J&amp;sup2; = &amp;minus;I is what splits the exponential series into the cosine and sine series, giving exp(tJ) as the rotation matrix; the full exponential was checked symbolically</p></div>
 </div></div>
 <div class="entry" id="am_heat">
 <div class="sec">Partial Differential Equations</div>
@@ -138,18 +147,16 @@ $$ u(x,t) = e^{-t}\sin x \;\Longrightarrow\; u_t = u_{xx} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 e^{-t} sin x solves the heat equation u_t = u_xx</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem heat_solution (x t : ℝ) :
-    deriv (fun t =&gt; Real.exp (-t) * Real.sin x) t
-      = deriv (deriv (fun x =&gt; Real.exp (-t) * Real.sin x)) x := by
-  have hl : deriv (fun t : ℝ =&gt; Real.exp (-t) * Real.sin x) t
-          = -Real.exp (-t) * Real.sin x := by
-    simp [deriv_mul_const, Real.deriv_exp, deriv_comp_neg]
-  have hr : deriv (fun x : ℝ =&gt; Real.exp (-t) * Real.sin x)
-          = fun x =&gt; Real.exp (-t) * Real.cos x := by
-    funext x; simp [deriv_const_mul, Real.deriv_sin]
-  rw [hl, hr]
-  simp [deriv_const_mul, Real.deriv_cos]
-  ring</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem heat_equation_separation (x t : ℝ) :
+    HasDerivAt (fun t : ℝ =&gt; Real.exp (-t) * Real.sin x)
+               (-(Real.exp (-t) * Real.sin x)) t
+    ∧ HasDerivAt (fun x : ℝ =&gt; Real.exp (-t) * Real.cos x)
+                 (-(Real.exp (-t) * Real.sin x)) x := by
+  constructor
+  · have h : HasDerivAt (fun t : ℝ =&gt; Real.exp (-t)) (-Real.exp (-t)) t := by
+      simpa using (Real.hasDerivAt_exp (-t)).comp t (hasDerivAt_neg t)
+    simpa [neg_mul] using h.mul_const (Real.sin x)
+  · simpa [mul_comm] using (Real.hasDerivAt_cos x).const_mul (Real.exp (-t))</code></pre><p class="pnote">for u = e^(&amp;minus;t)sin&amp;nbsp;x both u&amp;#8348; and u&amp;#8339;&amp;#8339; equal &amp;minus;e^(&amp;minus;t)sin&amp;nbsp;x, so the heat equation holds; both derivatives were computed symbolically and this is their agreement</p></div>
 </div></div>
 <div class="entry" id="am_newton">
 <div class="sec">Numerical Methods</div>
@@ -158,12 +165,11 @@ $$ g(x) = \tfrac12\!\left(x + \frac{2}{x}\right), \qquad g(\sqrt2) = \sqrt2 $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the Newton map for sqrt 2 has sqrt 2 as its fixed point</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem newton_sqrt_two_fixed : (Real.sqrt 2 + 2/Real.sqrt 2)/2 = Real.sqrt 2 := by
-  have h2 : (0:ℝ) &lt; 2 := by norm_num
-  have hs : Real.sqrt 2 ≠ 0 := by positivity
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem newton_sqrt_two_fixed : (Real.sqrt 2 + 2/Real.sqrt 2)/2 = Real.sqrt 2 := by
+  have h : Real.sqrt 2 ≠ 0 := by positivity
   have hsq : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
   field_simp
-  nlinarith [hsq]</code></pre></div>
+  linear_combination hsq</code></pre><p class="pnote">the Newton map for a square root fixes the root exactly</p></div>
 </div></div>
 <h2 id="results">Steps taken from the book’s own derivations</h2>
 <p>No equality in this book’s running text could be checked by

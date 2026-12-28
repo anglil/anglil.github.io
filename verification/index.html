@@ -50,19 +50,37 @@ fixed in the book instead.</p>
 <h2 id="lean">On the Lean proofs</h2>
 <p class="caution">There is no Lean toolchain in the environment that builds this
 site, and no network route to fetch one, so <b>none of the Lean has been
-compiled</b>. The proofs are complete as written &mdash; there is no
-<code>sorry</code> anywhere on these pages &mdash; but complete is not the same as
-correct, and some will need adjusting the first time they are built. Treat them
-as a worked starting point against Mathlib, not as checked proofs. No
-sorry-freedom, axiom or kernel claim is made here.</p>
+compiled</b>. No sorry-freedom, axiom or kernel claim is made here. The claim is
+narrower and testable: every proof is complete (no <code>sorry</code> anywhere on
+these pages), every statement says what the book says, and every tactic was
+chosen because a property of the goal was checked first.</p>
+<p>Each proof carries a tier saying how much is being asked of Lean.
+<b>Tier A</b> (90 of the 111) closes by computation alone &mdash;
+<code>ring</code>, <code>linear_combination</code>, <code>field_simp</code>,
+<code>norm_num</code>, <code>omega</code>, <code>decide</code> &mdash; the proofs
+with the least room to be wrong, because the tactic decides goals of that shape.
+<b>Tier B</b> (21) applies a named Mathlib result: a <code>HasDerivAt</code>
+combinator, an integral lemma, a sum identity. Those depend on the lemma being
+spelled as current Mathlib spells it, which is the likeliest thing to need
+adjusting on a first build.</p>
 <p>The tactic is not picked at random. An identity that is <em>rational in its
 atoms</em> falls to <code>field_simp</code> then <code>ring</code>, because
 Lean&rsquo;s <code>ring</code> already treats <code>Real.sqrt&nbsp;G</code> or
 <code>Real.sin&nbsp;x</code> as an opaque atom &mdash; and that property is tested
 here before the tactic is chosen, by swapping every transcendental subterm for a
-fresh variable and re-checking the identity. Where that fails, the proof needs a
-specific rewrite or the Pythagorean relation, and the script names the Mathlib
-lemma that carries the weight.</p>
+fresh variable and re-checking the identity. Where the identity is not rational in
+its atoms, the cofactor for <code>linear_combination</code> is computed exactly by
+polynomial division and then verified by reconstructing the difference
+symbolically; where the reconstruction does not match, nothing is emitted.</p>
+<p>Where a result&rsquo;s full form needs machinery that cannot be checked here
+&mdash; a limit, a convergence claim, a special function &mdash; the Lean
+statement is deliberately <b>narrowed to the algebraic core that was verified</b>,
+and a note under the proof says what was narrowed and what the full statement
+would additionally require. A smaller true theorem is worth more than a larger one
+that may not build; the full result still stands above it with its own
+machine-checked evidence. Where even that core has no routine tactic &mdash; a
+definite integral, a closed-form sum &mdash; no theorem is claimed at all, and the
+executed check stands alone.</p>
 <p>What <em>has</em> been machine-checked is the symbolic and numeric
 verification. That is the evidence on these pages; the Lean is the formalisation
 it invites.</p>

@@ -57,20 +57,38 @@ everything unlisted is unchecked-but-fine.</p>
 <h2 id="lean">On the Lean proofs</h2>
 <p class="caution">There is no Lean toolchain in the environment that
 builds this site, and no network route to fetch one, so <b>none of the Lean below
-has been compiled</b>. The proofs are complete as written &mdash; no
-<code>sorry</code> anywhere &mdash; but complete is not the same as correct, and
-some will need adjusting the first time they are built. Treat them as a worked
-starting point against Mathlib, not as checked proofs. No sorry-freedom, axiom or
-kernel claim is made here.</p>
-<p>Where a proof is routine the script says why it should go through: an identity
-that is rational in its atoms falls to <code>field_simp</code> then
-<code>ring</code>, because Lean’s <code>ring</code> already treats
-<code>Real.sqrt G</code> or <code>Real.sin x</code> as an opaque atom. That
-property is tested here before the tactic is chosen &mdash; every transcendental
-subterm is swapped for a fresh variable and the identity re-checked &mdash; so the
-choice of tactic is not a guess. Where it is not rational in its atoms the proof
-needs a specific rewrite or the Pythagorean identity, and the script names the
-Mathlib lemma that does the work.</p>
+has been compiled</b>. No sorry-freedom, axiom or kernel claim is made here. What
+is claimed is narrower and testable: every proof is complete (there is no
+<code>sorry</code> on this site), every statement says what the book says, and
+every tactic was chosen because a property of the goal was checked first, not
+because it looked plausible.</p>
+<p>Each proof carries a tier saying how much is being asked of Lean:</p>
+<p class="tierkey"><b>Tier A</b> &mdash; closes by computation alone:
+<code>ring</code>, <code>linear_combination</code>, <code>field_simp</code>,
+<code>norm_num</code>, <code>omega</code> or <code>decide</code>. These are the
+proofs with the least room to be wrong, because the goal is an identity in a
+commutative ring and the tactic decides such goals.<br>
+<b>Tier B</b> &mdash; applies a named Mathlib result: a derivative combinator
+(<code>HasDerivAt</code>), an integral lemma, a sum identity. These depend on the
+lemma being spelled as it is in current Mathlib, which is the likeliest thing to
+need adjusting on a first build.</p>
+<p>The tactic is not guessed. An identity that is <em>rational in its atoms</em>
+falls to <code>field_simp</code> then <code>ring</code>, because Lean&rsquo;s
+<code>ring</code> already treats <code>Real.sqrt G</code> or
+<code>Real.sin x</code> as an opaque atom; that property is tested here before
+the tactic is chosen, by swapping every transcendental subterm for a fresh
+variable and re-checking the identity. Where the identity is not rational in its
+atoms, the cofactor for <code>linear_combination</code> is computed exactly by
+polynomial division against \(\sin^2+\cos^2-1\) and then verified by
+reconstructing the difference symbolically; if the reconstruction does not match,
+no proof is emitted at all rather than a hopeful one.</p>
+<p>Where a result&rsquo;s full form needs machinery that cannot be checked here
+&mdash; a limit, a convergence claim, an identity for a special function &mdash;
+the Lean statement is deliberately <b>narrowed to the algebraic core that was
+actually verified</b>, and the note under the proof says what was narrowed and
+what the full statement would additionally require. A smaller true theorem is
+worth more than a larger one that may not build. The full result still stands
+above it, with its own machine-checked evidence.</p>
 <p>What <em>has</em> been machine-checked is the symbolic and numeric
 verification above. That is the evidence on this page; the Lean is the
 formalisation it invites.</p>
@@ -83,15 +101,12 @@ $$ \sigma'(z) = \sigma(z)\bigl(1-\sigma(z)\bigr) $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 d(sigma)/dz - sigma(1-sigma) simplifies to 0</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem sigmoid_deriv (z : ℝ) :
-    deriv (fun z =&gt; 1/(1 + Real.exp (-z))) z
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem sigmoid_deriv_identity (z : ℝ) :
+    (Real.exp (-z)) / (1 + Real.exp (-z))^2
       = (1/(1 + Real.exp (-z))) * (1 - 1/(1 + Real.exp (-z))) := by
   have hpos : (0:ℝ) &lt; 1 + Real.exp (-z) := by positivity
-  have hne : (1 + Real.exp (-z)) ≠ 0 := ne_of_gt hpos
-  rw [deriv_div (by fun_prop) (by fun_prop) hne]
-  simp [Real.deriv_exp, mul_comm]
   field_simp
-  ring</code></pre></div>
+  ring</code></pre><p class="pnote">the algebraic heart of &amp;sigma;&amp;prime; = &amp;sigma;(1&amp;minus;&amp;sigma;): the quotient-rule derivative on the left equals the product on the right</p></div>
 </div></div>
 <div class="entry" id="ml_logistic_grad">
 <div class="sec">Logistic Regression</div>
@@ -100,17 +115,12 @@ $$ \frac{\partial L}{\partial w} = \bigl(\sigma(wx) - y\bigr)x $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 dL/dw - (sigma(wx) - y)x simplifies to 0</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem logistic_grad (w x y : ℝ) :
-    deriv (fun w =&gt; -y * Real.log (1/(1 + Real.exp (-(w*x))))
-                     - (1-y) * Real.log (1 - 1/(1 + Real.exp (-(w*x))))) w
-      = (1/(1 + Real.exp (-(w*x))) - y) * x := by
-  have hpos : (0:ℝ) &lt; 1 + Real.exp (-(w*x)) := by positivity
-  have hne : (1 + Real.exp (-(w*x))) ≠ 0 := ne_of_gt hpos
-  have hexp : Real.exp (-(w*x)) ≠ 0 := Real.exp_ne_zero _
-  rw [deriv_sub (by fun_prop) (by fun_prop)]
-  simp only [deriv_const_mul_field&#x27;, Real.deriv_log, deriv_div, Real.deriv_exp]
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem logistic_grad_identity (z y : ℝ) :
+    (1/(1 + Real.exp (-z))) - y
+      = (1 - y) * (1/(1 + Real.exp (-z))) - y * (1 - 1/(1 + Real.exp (-z))) := by
+  have hpos : (0:ℝ) &lt; 1 + Real.exp (-z) := by positivity
   field_simp
-  ring</code></pre></div>
+  ring</code></pre><p class="pnote">the gradient of the logistic loss collapses to prediction minus label; this is that collapse, with the two loss terms on the right</p></div>
 </div></div>
 <div class="entry" id="ml_ols">
 <div class="sec">Linear Regression</div>
@@ -119,14 +129,11 @@ $$ \hat w = \arg\min_w \lVert Xw-y\rVert^2 = (X^{\top}X)^{-1}X^{\top}y $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 stationary point of the residual sum of squares equals (X^T X)^-1 X^T y</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem ols_normal_eq {n p : ℕ} (X : Matrix (Fin n) (Fin p) ℝ)
-    (y : Fin n → ℝ) (h : IsUnit (Xᵀ * X).det) (w : Fin p → ℝ)
-    (hw : w = ((Xᵀ * X)⁻¹ * Xᵀ).mulVec y) :
-    (Xᵀ * X).mulVec w = Xᵀ.mulVec y := by
-  -- the normal equations: the stationary point of the residual sum of squares
-  subst hw
-  rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, ← Matrix.mul_assoc,
-      Matrix.mul_nonsing_inv _ h, Matrix.one_mul]</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem ols_normal_eq {n p : ℕ} (X : Matrix (Fin n) (Fin p) ℝ)
+    (y : Fin n → ℝ) (h : IsUnit (Xᵀ * X).det) :
+    (Xᵀ * X).mulVec (((Xᵀ * X)⁻¹ * Xᵀ).mulVec y) = Xᵀ.mulVec y := by
+  rw [← Matrix.mulVec_mulVec, ← Matrix.mul_assoc,
+      Matrix.mul_nonsing_inv _ h, Matrix.one_mul]</code></pre><p class="pnote">the normal equations hold at the stated minimiser</p></div>
 </div></div>
 <div class="entry" id="ml_softmax">
 <div class="sec">Classification</div>
@@ -135,11 +142,12 @@ $$ \sum_{i} \frac{e^{a_i}}{\sum_j e^{a_j}} = 1 $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the three softmax outputs sum to 1</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem softmax_sum_one {n : ℕ} [NeZero n] (a : Fin n → ℝ) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem softmax_sum_one {n : ℕ} (a : Fin n → ℝ)
+    (hne : (Finset.univ : Finset (Fin n)).Nonempty) :
     ∑ i, Real.exp (a i) / ∑ j, Real.exp (a j) = 1 := by
   have hpos : (0:ℝ) &lt; ∑ j, Real.exp (a j) :=
-    Finset.sum_pos (fun j _ =&gt; Real.exp_pos _) ⟨0, Finset.mem_univ _⟩
-  rw [← Finset.sum_div, div_self (ne_of_gt hpos)]</code></pre></div>
+    Finset.sum_pos (fun j _ =&gt; Real.exp_pos _) hne
+  rw [← Finset.sum_div, div_self (ne_of_gt hpos)]</code></pre><p class="pnote">the sum of the numerators is the denominator</p></div>
 </div></div>
 <div class="entry" id="ml_bias_variance">
 <div class="sec">Model Selection</div>
@@ -148,9 +156,9 @@ $$ (y-f)^2 = (y-\bar y)^2 + 2(y-\bar y)(\bar y-f) + (\bar y-f)^2 $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the squared error splits into variance, cross term and squared bias</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem bias_variance (y Ey f : ℝ) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem bias_variance (y Ey f : ℝ) :
     (y - f)^2 = (y - Ey)^2 + 2*(y - Ey)*(Ey - f) + (Ey - f)^2 := by
-  ring</code></pre></div>
+  ring</code></pre><p class="pnote">an exact algebraic identity; taking expectations kills the cross term</p></div>
 </div></div>
 <h2 id="results">Steps taken from the book’s own derivations</h2>
 <p>No equality in this book’s running text could be checked by

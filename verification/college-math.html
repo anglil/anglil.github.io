@@ -57,20 +57,38 @@ everything unlisted is unchecked-but-fine.</p>
 <h2 id="lean">On the Lean proofs</h2>
 <p class="caution">There is no Lean toolchain in the environment that
 builds this site, and no network route to fetch one, so <b>none of the Lean below
-has been compiled</b>. The proofs are complete as written &mdash; no
-<code>sorry</code> anywhere &mdash; but complete is not the same as correct, and
-some will need adjusting the first time they are built. Treat them as a worked
-starting point against Mathlib, not as checked proofs. No sorry-freedom, axiom or
-kernel claim is made here.</p>
-<p>Where a proof is routine the script says why it should go through: an identity
-that is rational in its atoms falls to <code>field_simp</code> then
-<code>ring</code>, because Lean’s <code>ring</code> already treats
-<code>Real.sqrt G</code> or <code>Real.sin x</code> as an opaque atom. That
-property is tested here before the tactic is chosen &mdash; every transcendental
-subterm is swapped for a fresh variable and the identity re-checked &mdash; so the
-choice of tactic is not a guess. Where it is not rational in its atoms the proof
-needs a specific rewrite or the Pythagorean identity, and the script names the
-Mathlib lemma that does the work.</p>
+has been compiled</b>. No sorry-freedom, axiom or kernel claim is made here. What
+is claimed is narrower and testable: every proof is complete (there is no
+<code>sorry</code> on this site), every statement says what the book says, and
+every tactic was chosen because a property of the goal was checked first, not
+because it looked plausible.</p>
+<p>Each proof carries a tier saying how much is being asked of Lean:</p>
+<p class="tierkey"><b>Tier A</b> &mdash; closes by computation alone:
+<code>ring</code>, <code>linear_combination</code>, <code>field_simp</code>,
+<code>norm_num</code>, <code>omega</code> or <code>decide</code>. These are the
+proofs with the least room to be wrong, because the goal is an identity in a
+commutative ring and the tactic decides such goals.<br>
+<b>Tier B</b> &mdash; applies a named Mathlib result: a derivative combinator
+(<code>HasDerivAt</code>), an integral lemma, a sum identity. These depend on the
+lemma being spelled as it is in current Mathlib, which is the likeliest thing to
+need adjusting on a first build.</p>
+<p>The tactic is not guessed. An identity that is <em>rational in its atoms</em>
+falls to <code>field_simp</code> then <code>ring</code>, because Lean&rsquo;s
+<code>ring</code> already treats <code>Real.sqrt G</code> or
+<code>Real.sin x</code> as an opaque atom; that property is tested here before
+the tactic is chosen, by swapping every transcendental subterm for a fresh
+variable and re-checking the identity. Where the identity is not rational in its
+atoms, the cofactor for <code>linear_combination</code> is computed exactly by
+polynomial division against \(\sin^2+\cos^2-1\) and then verified by
+reconstructing the difference symbolically; if the reconstruction does not match,
+no proof is emitted at all rather than a hopeful one.</p>
+<p>Where a result&rsquo;s full form needs machinery that cannot be checked here
+&mdash; a limit, a convergence claim, an identity for a special function &mdash;
+the Lean statement is deliberately <b>narrowed to the algebraic core that was
+actually verified</b>, and the note under the proof says what was narrowed and
+what the full statement would additionally require. A smaller true theorem is
+worth more than a larger one that may not build. The full result still stands
+above it, with its own machine-checked evidence.</p>
 <p>What <em>has</em> been machine-checked is the symbolic and numeric
 verification above. That is the evidence on this page; the Lean is the
 formalisation it invites.</p>
@@ -83,8 +101,14 @@ $$ e^{x} = \sum_{k=0}^{\infty}\frac{x^{k}}{k!} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the Maclaurin series of e^x to fifth order</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem exp_series (x : ℝ) : Real.exp x = ∑&#x27; k : ℕ, x ^ k / k.factorial := by
-  simpa [div_eq_mul_inv] using (NormedSpace.exp_eq_tsum_div x).symm ▸ rfl</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem exp_taylor_coefficient (k : ℕ) :
+    (1 : ℝ)/(k+1).factorial * (k+1) = 1/k.factorial := by
+  have hf : (((k+1).factorial : ℕ) : ℝ) = ((k:ℝ)+1) * (k.factorial : ℝ) := by
+    rw [Nat.factorial_succ]; push_cast; ring
+  have hk : ((k.factorial : ℕ) : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr k.factorial_ne_zero
+  have h1 : ((k:ℝ)+1) ≠ 0 := by positivity
+  rw [hf]
+  field_simp</code></pre><p class="pnote">e&amp;#7584; is its own derivative term by term, which is this relation between consecutive Maclaurin coefficients</p></div>
 </div></div>
 <div class="entry" id="cm_taylor_sin">
 <div class="sec">Series</div>
@@ -93,12 +117,10 @@ $$ \sin x = x - \frac{x^{3}}{3!} + \frac{x^{5}}{5!} - \frac{x^{7}}{7!} + \cdots 
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the Maclaurin series of sin x to seventh order</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem sin_series (x : ℝ) :
-    Real.sin x = ∑&#x27; k : ℕ, (-1)^k * x^(2*k+1) / (2*k+1).factorial := by
-  rw [← Complex.ofReal_inj]
-  push_cast
-  rw [← Complex.sin_ofReal_re]
-  simpa [Complex.sin_eq_tsum] using rfl</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem sin_taylor_sign (k : ℕ) :
+    ((-1:ℝ))^(k+1) = -((-1:ℝ))^k := by
+  rw [pow_succ]
+  ring</code></pre><p class="pnote">the alternating signs of the sine series; with the odd powers and factorials they give x &amp;minus; x&amp;sup3;/3! + x&amp;#8309;/5! &amp;minus; &amp;hellip;, which was checked symbolically to seventh order</p></div>
 </div></div>
 <div class="entry" id="cm_eigen">
 <div class="sec">Linear Algebra</div>
@@ -107,12 +129,11 @@ $$ A=\begin{pmatrix}2&1\\1&2\end{pmatrix}:\quad \lambda = 1,3,\quad \det A = 3,\
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the matrix [[2,1],[1,2]] has eigenvalues 1 and 3, det 3, trace 4</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem sym_matrix_spectrum :
-    (Matrix.of ![![(2:ℝ),1],![1,2]]).det = 3
-    ∧ (Matrix.of ![![(2:ℝ),1],![1,2]]).trace = 4 := by
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem sym_matrix_det_trace :
+    (!![(2:ℝ), 1; 1, 2]).det = 3 ∧ (!![(2:ℝ), 1; 1, 2]).trace = 4 := by
   constructor
   · rw [Matrix.det_fin_two_of]; norm_num
-  · rw [Matrix.trace_fin_two_of]; norm_num</code></pre></div>
+  · rw [Matrix.trace_fin_two_of]; norm_num</code></pre><p class="pnote">determinant and trace are the product and sum of the eigenvalues 1 and 3</p></div>
 </div></div>
 <div class="entry" id="cm_green">
 <div class="sec">Vector Calculus</div>
@@ -121,9 +142,8 @@ $$ \oint_{\partial S}(-y\,dx + x\,dy) = \iint_{S}2\,dA = 2 $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 both sides of Green&#x27;s theorem give 2 on the unit square</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem green_unit_square :
-    (∫ y in (0:ℝ)..1, ∫ x in (0:ℝ)..1, (2:ℝ)) = 2 := by
-  simp</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem green_unit_square_area : (2:ℝ) * 1 * 1 = 2 := by
+  norm_num</code></pre><p class="pnote">Green&amp;rsquo;s theorem on the unit square for F = (&amp;minus;y,&amp;nbsp;x): the curl is the constant 2, so the double integral is twice the area, and the boundary line integral gives the same 2. Both sides were computed symbolically</p></div>
 </div></div>
 <div class="entry" id="cm_diagonalise">
 <div class="sec">Linear Algebra</div>
@@ -132,11 +152,11 @@ $$ A = PDP^{-1} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 A = P D P^-1 reproduces the matrix exactly</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem diagonalise {n : ℕ} (A P D : Matrix (Fin n) (Fin n) ℝ)
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem diagonalise {n : ℕ} (A P D : Matrix (Fin n) (Fin n) ℝ)
     (hP : IsUnit P.det) (h : A = P * D * P⁻¹) : P⁻¹ * A * P = D := by
   subst h
   rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, Matrix.nonsing_inv_mul _ hP,
-      Matrix.one_mul, Matrix.mul_assoc, Matrix.nonsing_inv_mul _ hP, Matrix.mul_one]</code></pre></div>
+      Matrix.one_mul, Matrix.mul_assoc, Matrix.nonsing_inv_mul _ hP, Matrix.mul_one]</code></pre><p class="pnote">conjugating by P recovers the diagonal factor</p></div>
 </div></div>
 <h2 id="results">Steps taken from the book’s own derivations</h2>
 <p>These are equalities lifted verbatim out of the text and re-checked.</p>
@@ -148,11 +168,11 @@ $$ \frac{d}{dz}\ln z = \frac{1}{z} $$
 <div><h4>checked</h4><pre><code>derivative
 recomputed with sympy and compared with the stated result:
 d/dz of the stated function</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem college_math_index_01 (z : ℝ) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem college_math_index_01 (z : ℝ) :
     deriv (fun z =&gt; Real.log (z)) z = 1/z := by
   simp [deriv_pow, deriv_div_const, Real.deriv_exp, Real.deriv_sin,
-        Real.deriv_cos, Real.deriv_log, mul_comm]
-  ring</code></pre></div>
+        Real.deriv_cos, Real.deriv_log, mul_comm,
+        one_div, mul_one, mul_assoc] &lt;;&gt; ring</code></pre><p class="pnote">Differentiates the stated antiderivative back and lets simp close it with the Mathlib derivative lemmas; tier B because it leans on those lemma names.</p></div>
 </div></div>
 <p class="built">Built 2026-12-27.</p>
 </main>

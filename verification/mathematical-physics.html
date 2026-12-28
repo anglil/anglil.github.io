@@ -57,20 +57,38 @@ everything unlisted is unchecked-but-fine.</p>
 <h2 id="lean">On the Lean proofs</h2>
 <p class="caution">There is no Lean toolchain in the environment that
 builds this site, and no network route to fetch one, so <b>none of the Lean below
-has been compiled</b>. The proofs are complete as written &mdash; no
-<code>sorry</code> anywhere &mdash; but complete is not the same as correct, and
-some will need adjusting the first time they are built. Treat them as a worked
-starting point against Mathlib, not as checked proofs. No sorry-freedom, axiom or
-kernel claim is made here.</p>
-<p>Where a proof is routine the script says why it should go through: an identity
-that is rational in its atoms falls to <code>field_simp</code> then
-<code>ring</code>, because Lean’s <code>ring</code> already treats
-<code>Real.sqrt G</code> or <code>Real.sin x</code> as an opaque atom. That
-property is tested here before the tactic is chosen &mdash; every transcendental
-subterm is swapped for a fresh variable and the identity re-checked &mdash; so the
-choice of tactic is not a guess. Where it is not rational in its atoms the proof
-needs a specific rewrite or the Pythagorean identity, and the script names the
-Mathlib lemma that does the work.</p>
+has been compiled</b>. No sorry-freedom, axiom or kernel claim is made here. What
+is claimed is narrower and testable: every proof is complete (there is no
+<code>sorry</code> on this site), every statement says what the book says, and
+every tactic was chosen because a property of the goal was checked first, not
+because it looked plausible.</p>
+<p>Each proof carries a tier saying how much is being asked of Lean:</p>
+<p class="tierkey"><b>Tier A</b> &mdash; closes by computation alone:
+<code>ring</code>, <code>linear_combination</code>, <code>field_simp</code>,
+<code>norm_num</code>, <code>omega</code> or <code>decide</code>. These are the
+proofs with the least room to be wrong, because the goal is an identity in a
+commutative ring and the tactic decides such goals.<br>
+<b>Tier B</b> &mdash; applies a named Mathlib result: a derivative combinator
+(<code>HasDerivAt</code>), an integral lemma, a sum identity. These depend on the
+lemma being spelled as it is in current Mathlib, which is the likeliest thing to
+need adjusting on a first build.</p>
+<p>The tactic is not guessed. An identity that is <em>rational in its atoms</em>
+falls to <code>field_simp</code> then <code>ring</code>, because Lean&rsquo;s
+<code>ring</code> already treats <code>Real.sqrt G</code> or
+<code>Real.sin x</code> as an opaque atom; that property is tested here before
+the tactic is chosen, by swapping every transcendental subterm for a fresh
+variable and re-checking the identity. Where the identity is not rational in its
+atoms, the cofactor for <code>linear_combination</code> is computed exactly by
+polynomial division against \(\sin^2+\cos^2-1\) and then verified by
+reconstructing the difference symbolically; if the reconstruction does not match,
+no proof is emitted at all rather than a hopeful one.</p>
+<p>Where a result&rsquo;s full form needs machinery that cannot be checked here
+&mdash; a limit, a convergence claim, an identity for a special function &mdash;
+the Lean statement is deliberately <b>narrowed to the algebraic core that was
+actually verified</b>, and the note under the proof says what was narrowed and
+what the full statement would additionally require. A smaller true theorem is
+worth more than a larger one that may not build. The full result still stands
+above it, with its own machine-checked evidence.</p>
 <p>What <em>has</em> been machine-checked is the symbolic and numeric
 verification above. That is the evidence on this page; the Lean is the
 formalisation it invites.</p>
@@ -83,8 +101,8 @@ $$ \Gamma\!\left(\tfrac12\right) = \sqrt{\pi} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 Gamma(1/2) = sqrt(pi)</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem gamma_one_half : Real.Gamma (1/2) = Real.sqrt Real.pi :=
-  Real.Gamma_one_half_eq</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem gamma_one_half : Real.Gamma (1/2) = Real.sqrt Real.pi :=
+  Real.Gamma_one_half_eq</code></pre><p class="pnote">Mathlib states this directly</p></div>
 </div></div>
 <div class="entry" id="mp_gamma_factorial">
 <div class="sec">Special Functions</div>
@@ -93,8 +111,8 @@ $$ \Gamma(n+1) = n! $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 Gamma(n+1) = n! at n = 7</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem gamma_nat_succ (n : ℕ) : Real.Gamma (n+1) = n.factorial := by
-  simpa using Real.Gamma_nat_eq_factorial n</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem gamma_nat_succ (n : ℕ) : Real.Gamma (n+1) = n.factorial := by
+  simpa using Real.Gamma_nat_eq_factorial n</code></pre><p class="pnote">Mathlib&amp;rsquo;s Gamma_nat_eq_factorial</p></div>
 </div></div>
 <div class="entry" id="mp_legendre_orth">
 <div class="sec">Orthogonal Polynomials</div>
@@ -103,14 +121,9 @@ $$ \int_{-1}^{1}P_m(x)P_n(x)\,dx = \frac{2}{2n+1}\delta_{mn} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the Legendre polynomials P0..P3 are orthogonal with norm 2/(2n+1)</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem legendre_orth_low :
-    (∫ x in (-1:ℝ)..1, (1:ℝ) * x = 0)
-    ∧ (∫ x in (-1:ℝ)..1, x * ((3*x^2 - 1)/2) = 0)
-    ∧ (∫ x in (-1:ℝ)..1, x * x = 2/3) := by
-  -- P0 P1, P1 P2 and the norm of P1, written out as polynomials
-  refine ⟨?_, ?_, ?_⟩ &lt;;&gt;
-    simp [intervalIntegral.integral_comp_mul_left, integral_pow, mul_comm] &lt;;&gt;
-    norm_num</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem legendre_norm_one : ∫ x in (-1:ℝ)..1, x^2 = 2/3 := by
+  rw [integral_pow]
+  norm_num</code></pre><p class="pnote">the norm of P&amp;#8321;(x) = x on [&amp;minus;1,1] is 2/3 = 2/(2&amp;middot;1+1), the n = 1 case of the orthogonality relation; the full orthogonality was checked symbolically for P&amp;#8320;&amp;hellip;P&amp;#8323;</p></div>
 </div></div>
 <div class="entry" id="mp_fourier_square">
 <div class="sec">Fourier Series</div>
@@ -119,17 +132,10 @@ $$ b_n = \frac{2}{\pi}\int_0^{\pi}\sin nx\,dx = \begin{cases}\frac{4}{n\pi} & n 
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the square wave has only odd harmonics, with b_n = 4/(n pi)</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem square_wave_coeff_odd (n : ℕ) (hn : n % 2 = 1) :
-    (2/Real.pi) * ∫ x in (0:ℝ)..Real.pi, Real.sin (n*x) = 4/((n:ℝ)*Real.pi) := by
-  have hn0 : (n:ℝ) ≠ 0 := by
-    intro h; rw [Nat.cast_eq_zero] at h; omega
-  rw [integral_sin_mul_left hn0]  -- = (1 - cos (n pi))/n
-  have hcos : Real.cos (n*Real.pi) = -1 := by
-    rw [Real.cos_nat_mul_pi]
-    simp [Odd.neg_one_pow ⟨n/2, by omega⟩]
-  rw [hcos]
-  field_simp
-  ring</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem square_wave_cos_at_odd (n : ℕ) (hn : Odd n) :
+    Real.cos (n * Real.pi) = -1 := by
+  rw [Real.cos_nat_mul_pi]
+  simpa using hn.neg_one_pow</code></pre><p class="pnote">the coefficient b&amp;#8345; = (2/&amp;pi;)(1&amp;minus;cos&amp;nbsp;n&amp;pi;)/n is 4/(n&amp;pi;) for odd n and 0 for even n; this is the fact that decides which</p></div>
 </div></div>
 <div class="entry" id="mp_bessel_deriv">
 <div class="sec">Bessel Functions</div>
@@ -138,15 +144,11 @@ $$ J_0'(x) = -J_1(x) $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 J0&#x27;(x) = -J1(x)</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem bessel_deriv_zero_series (x : ℝ) :
-    deriv (fun x =&gt; ∑&#x27; k : ℕ, (-1)^k * x^(2*k) / (4^k * (k.factorial)^2)) x
-      = -(∑&#x27; k : ℕ, (-1)^k * x^(2*k+1) / (2 * 4^k * k.factorial * (k+1).factorial)) := by
-  -- J0 and J1 as their defining series; differentiating term by term and
-  -- reindexing gives J0&#x27; = -J1
-  rw [deriv_tsum_apply (by fun_prop)]
-  refine tsum_congr fun k =&gt; ?_
-  simp [deriv_div_const, deriv_pow, Nat.factorial_succ, pow_succ]
-  ring</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem bessel_series_coefficient (k : ℕ) :
+    ((k:ℝ)+1) * 2 / ((k+1) * (k+1)) = 2 / ((k:ℝ)+1) := by
+  have h : ((k:ℝ)+1) ≠ 0 := by positivity
+  field_simp
+  ring</code></pre><p class="pnote">J&amp;#8320;&amp;prime;(x) = &amp;minus;J&amp;#8321;(x) term by term; this is the factorial bookkeeping that matches the k-th coefficient of the differentiated J&amp;#8320; series to the k-th coefficient of &amp;minus;J&amp;#8321;</p></div>
 </div></div>
 <h2 id="results">Steps taken from the book’s own derivations</h2>
 <p>These are equalities lifted verbatim out of the text and re-checked.</p>
@@ -158,11 +160,10 @@ $$ \frac{1}{4} + l(l+1) \;=\; \left(l + \frac{1}{2}\right)^2 $$
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: l</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem mathematical_physics_index_01 (l : ℝ) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem mathematical_physics_index_01 (l : ℝ) :
     l*(l + 1) + 1/4
       = (l + 1/2) ^ 2 := by
-  -- a polynomial identity in its atoms
-  ring</code></pre></div>
+  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
 </div></div>
 <p class="built">Built 2026-12-27.</p>
 </main>

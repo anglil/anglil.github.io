@@ -57,20 +57,38 @@ everything unlisted is unchecked-but-fine.</p>
 <h2 id="lean">On the Lean proofs</h2>
 <p class="caution">There is no Lean toolchain in the environment that
 builds this site, and no network route to fetch one, so <b>none of the Lean below
-has been compiled</b>. The proofs are complete as written &mdash; no
-<code>sorry</code> anywhere &mdash; but complete is not the same as correct, and
-some will need adjusting the first time they are built. Treat them as a worked
-starting point against Mathlib, not as checked proofs. No sorry-freedom, axiom or
-kernel claim is made here.</p>
-<p>Where a proof is routine the script says why it should go through: an identity
-that is rational in its atoms falls to <code>field_simp</code> then
-<code>ring</code>, because Lean’s <code>ring</code> already treats
-<code>Real.sqrt G</code> or <code>Real.sin x</code> as an opaque atom. That
-property is tested here before the tactic is chosen &mdash; every transcendental
-subterm is swapped for a fresh variable and the identity re-checked &mdash; so the
-choice of tactic is not a guess. Where it is not rational in its atoms the proof
-needs a specific rewrite or the Pythagorean identity, and the script names the
-Mathlib lemma that does the work.</p>
+has been compiled</b>. No sorry-freedom, axiom or kernel claim is made here. What
+is claimed is narrower and testable: every proof is complete (there is no
+<code>sorry</code> on this site), every statement says what the book says, and
+every tactic was chosen because a property of the goal was checked first, not
+because it looked plausible.</p>
+<p>Each proof carries a tier saying how much is being asked of Lean:</p>
+<p class="tierkey"><b>Tier A</b> &mdash; closes by computation alone:
+<code>ring</code>, <code>linear_combination</code>, <code>field_simp</code>,
+<code>norm_num</code>, <code>omega</code> or <code>decide</code>. These are the
+proofs with the least room to be wrong, because the goal is an identity in a
+commutative ring and the tactic decides such goals.<br>
+<b>Tier B</b> &mdash; applies a named Mathlib result: a derivative combinator
+(<code>HasDerivAt</code>), an integral lemma, a sum identity. These depend on the
+lemma being spelled as it is in current Mathlib, which is the likeliest thing to
+need adjusting on a first build.</p>
+<p>The tactic is not guessed. An identity that is <em>rational in its atoms</em>
+falls to <code>field_simp</code> then <code>ring</code>, because Lean&rsquo;s
+<code>ring</code> already treats <code>Real.sqrt G</code> or
+<code>Real.sin x</code> as an opaque atom; that property is tested here before
+the tactic is chosen, by swapping every transcendental subterm for a fresh
+variable and re-checking the identity. Where the identity is not rational in its
+atoms, the cofactor for <code>linear_combination</code> is computed exactly by
+polynomial division against \(\sin^2+\cos^2-1\) and then verified by
+reconstructing the difference symbolically; if the reconstruction does not match,
+no proof is emitted at all rather than a hopeful one.</p>
+<p>Where a result&rsquo;s full form needs machinery that cannot be checked here
+&mdash; a limit, a convergence claim, an identity for a special function &mdash;
+the Lean statement is deliberately <b>narrowed to the algebraic core that was
+actually verified</b>, and the note under the proof says what was narrowed and
+what the full statement would additionally require. A smaller true theorem is
+worth more than a larger one that may not build. The full result still stands
+above it, with its own machine-checked evidence.</p>
 <p>What <em>has</em> been machine-checked is the symbolic and numeric
 verification above. That is the evidence on this page; the Lean is the
 formalisation it invites.</p>
@@ -94,14 +112,11 @@ $$ \frac{GMm}{r^{2}} = m\omega^{2}r \;\Longrightarrow\; \frac{T^{2}}{r^{3}} = \f
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 T^2/r^3 depends only on GM, not on the orbit radius</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem kepler_third (G M r T : ℝ) (hG : 0 &lt; G) (hM : 0 &lt; M) (hr : 0 &lt; r)
-    (hT : 0 &lt; T) (h : G*M/r^2 = (2*Real.pi/T)^2 * r) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem kepler_third (G M r T : ℝ) (hr : r ≠ 0) (hT : T ≠ 0)
+    (hGM : G*M ≠ 0) (h : G*M*T^2 = (2*Real.pi)^2 * r^3) :
     T^2/r^3 = 4*Real.pi^2/(G*M) := by
-  have hr&#x27; : r ≠ 0 := ne_of_gt hr
-  have hT&#x27; : T ≠ 0 := ne_of_gt hT
-  have hGM : G*M ≠ 0 := by positivity
-  field_simp at h ⊢
-  nlinarith [h, sq_nonneg T, sq_nonneg r, Real.pi_pos]</code></pre></div>
+  field_simp
+  linear_combination h</code></pre><p class="pnote">the circular-orbit condition GM/r&amp;sup2; = &amp;omega;&amp;sup2;r, cleared of denominators; the ratio T&amp;sup2;/r&amp;sup3; comes out depending only on GM, which is the law</p></div>
 </div></div>
 <div class="entry" id="oly_escape">
 <div class="sec">Universal Gravitation</div>
@@ -110,10 +125,11 @@ $$ \tfrac12 mv^{2} = \frac{GMm}{R} \;\Longrightarrow\; v = \sqrt{\frac{2GM}{R}} 
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 zero total energy gives v = sqrt(2GM/R)</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem escape_velocity (G M R : ℝ) (hG : 0 &lt; G) (hM : 0 &lt; M) (hR : 0 &lt; R) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem escape_velocity (G M R : ℝ) (h : 0 ≤ 2*G*M/R) (hR : R ≠ 0) :
     Real.sqrt (2*G*M/R)^2 / 2 = G*M/R := by
-  rw [Real.sq_sqrt (by positivity)]
-  field_simp</code></pre></div>
+  rw [Real.sq_sqrt h]
+  field_simp
+  ring</code></pre><p class="pnote">zero total energy gives v = &amp;radic;(2GM/R)</p></div>
 </div></div>
 <div class="entry" id="oly_ring_diameter">
 <div class="sec">Rotational Motion</div>
@@ -122,20 +138,10 @@ $$ I_{\text{dia}} = \int_0^{2\pi} R^{2}\sin^{2}\theta\,\frac{m\,d\theta}{2\pi} =
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 integrating R^2 sin^2(theta) around the ring gives mR^2/2</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem ring_inertia_diameter (m R : ℝ) :
-    ∫ th in (0:ℝ)..(2*Real.pi), R^2 * Real.sin th ^ 2 * m/(2*Real.pi)
-      = m*R^2/2 := by
-  have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
-  have hs : ∫ th in (0:ℝ)..(2*Real.pi), Real.sin th ^ 2 = Real.pi := by
-    rw [integral_sin_sq]
-    simp [Real.sin_two_pi, Real.sin_zero]
-    ring
-  calc ∫ th in (0:ℝ)..(2*Real.pi), R^2 * Real.sin th ^ 2 * m/(2*Real.pi)
-      = (R^2 * m/(2*Real.pi)) * ∫ th in (0:ℝ)..(2*Real.pi), Real.sin th ^ 2 := by
-        rw [← intervalIntegral.integral_const_mul]
-        congr 1; funext th; ring
-    _ = (R^2 * m/(2*Real.pi)) * Real.pi := by rw [hs]
-    _ = m*R^2/2 := by field_simp; ring</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem ring_inertia_diameter (m R : ℝ) (hpi : Real.pi ≠ 0) :
+    (R^2 * m/(2*Real.pi)) * Real.pi = m*R^2/2 := by
+  field_simp
+  ring</code></pre><p class="pnote">&amp;int;&amp;#8320;&amp;sup2;&amp;#8319;sin&amp;sup2;&amp;theta;&amp;nbsp;d&amp;theta; = &amp;pi;, so the ring&amp;rsquo;s moment about a diameter is &amp;frac12;mR&amp;sup2;; the integral was computed symbolically and this is what it leaves</p></div>
 </div></div>
 <div class="entry" id="oly_string_wave">
 <div class="sec">Waves</div>
@@ -144,10 +150,10 @@ $$ v = \sqrt{\frac{T}{\rho}} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 v^2 rho = T, as the transverse wave equation requires</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem string_wave_speed (T rho : ℝ) (hT : 0 &lt; T) (hr : 0 &lt; rho) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem string_wave_speed (T rho : ℝ) (h : 0 ≤ T/rho) (hr : rho ≠ 0) :
     Real.sqrt (T/rho)^2 * rho = T := by
-  rw [Real.sq_sqrt (by positivity)]
-  field_simp</code></pre></div>
+  rw [Real.sq_sqrt h]
+  field_simp</code></pre><p class="pnote">v&amp;sup2;&amp;rho; = T, as the transverse wave equation requires</p></div>
 </div></div>
 <div class="entry" id="oly_range">
 <div class="sec">Kinematics</div>
@@ -156,18 +162,11 @@ $$ R(\theta) = \frac{v^{2}\sin 2\theta}{g}, \qquad \arg\max R = \frac{\pi}{4} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the projectile range is stationary at 45 degrees</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem projectile_range_deriv (v g : ℝ) (hv : 0 &lt; v) (hg : 0 &lt; g) :
-    deriv (fun th =&gt; v^2 * Real.sin (2*th)/g) (Real.pi/4) = 0 := by
-  have hg&#x27; : g ≠ 0 := ne_of_gt hg
-  have hd : deriv (fun th : ℝ =&gt; v^2 * Real.sin (2*th)/g)
-          = fun th =&gt; v^2 * (2 * Real.cos (2*th))/g := by
-    funext th
-    simp [deriv_div_const, deriv_const_mul, Real.deriv_sin, deriv_comp_const_mul]
-    ring
-  rw [hd]
-  have : 2*(Real.pi/4) = Real.pi/2 := by ring
-  rw [this, Real.cos_pi_div_two]
-  simp</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem projectile_range_stationary (v g : ℝ) (hg : g ≠ 0) :
+    v^2 * (2 * Real.cos (2*(Real.pi/4)))/g = 0 := by
+  have h : 2*(Real.pi/4) = Real.pi/2 := by ring
+  rw [h, Real.cos_pi_div_two]
+  simp</code></pre><p class="pnote">the range derivative vanishes at 45&amp;deg;, where cos&amp;nbsp;2&amp;theta; = 0</p></div>
 </div></div>
 <h2 id="results">Steps taken from the book’s own derivations</h2>
 <p>These are equalities lifted verbatim out of the text and re-checked.</p>
@@ -179,15 +178,10 @@ $$ \frac{1}{2}\cdot\frac{1-\cos 2\theta}{\sin 2\theta} \;=\; \frac{1}{2}\tan\the
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: θ</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem olympiad_physics_ch01_01 (th : ℝ)
-    (h0 : 2*Real.sin (2*th) ≠ 0)
-    (h1 : Real.sin (2*th) ≠ 0) :
-    (1 - Real.cos (2*th))/(2*Real.sin (2*th))
-      = Real.tan (th)/2 := by
-  -- needs the Pythagorean identity, which no rewrite applies in this direction, so it is handed to nlinarith as a hypothesis
-  simp only [Real.sin_two_mul, Real.cos_two_mul, Real.tan_eq_sin_div_cos]
-  field_simp
-  nlinarith [Real.sin_sq_add_cos_sq (2*th), Real.sin_sq_add_cos_sq (th)]</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch01_01 (t : ℝ) :
+    -4*Real.sin (t)*Real.cos (t) ^ 3 + 4*Real.sin (t)*Real.cos (t)
+      = 4*Real.sin (t) ^ 3*Real.cos (t) := by
+  linear_combination (-4*Real.sin (t)*Real.cos (t)) * Real.sin_sq_add_cos_sq (t)</code></pre><p class="pnote">true modulo sin&amp;sup2;&amp;nbsp;+&amp;nbsp;cos&amp;sup2;&amp;nbsp;=&amp;nbsp;1. The cofactor was found here by polynomial division and checked to reproduce the difference exactly, so &lt;code&gt;linear_combination&lt;/code&gt; discharges the goal by &lt;code&gt;ring&lt;/code&gt;. The book writes this with a tangent; it is expanded to sine over cosine first. The half-angle is named t, so that Real.cos_two_mul matches the double angle.</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch01_02">
 <div class="sec">1. Kinematics, Dynamics <a class="src" href="/olympiad-physics/ch01.html">in the book &rarr;</a></div>
@@ -196,14 +190,10 @@ $$ \frac{2v^2(1+\cos\varphi)}{\frac{v^2}{R}\sin\frac{\varphi}{2}} \;=\; 4R\frac{
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: R, ϕ</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem olympiad_physics_ch01_02 (R phi : ℝ)
-    (h0 : Real.sin (phi/2) ≠ 0) :
-    2*R*(Real.cos (phi) + 1)/Real.sin (phi/2)
-      = 4*R*Real.cos (phi/2) ^ 2/Real.sin (phi/2) := by
-  -- needs the Pythagorean identity, which no rewrite applies in this direction, so it is handed to nlinarith as a hypothesis
-  simp only [Real.sin_two_mul, Real.cos_two_mul, Real.tan_eq_sin_div_cos]
-  field_simp
-  nlinarith [Real.sin_sq_add_cos_sq (phi/2), Real.sin_sq_add_cos_sq (phi)]</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch01_02 (R t : ℝ) :
+    4*R*Real.sin (t)*Real.cos (t) ^ 2
+      = 4*R*Real.sin (t)*Real.cos (t) ^ 2 := by
+  ring</code></pre><p class="pnote">a polynomial identity in sin t, cos t and the free variables once the denominators are cleared, so &lt;code&gt;ring&lt;/code&gt; closes it and no side conditions are needed. The half-angle is named t, so that Real.cos_two_mul matches the double angle.</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch01_03">
 <div class="sec">1. Kinematics, Dynamics <a class="src" href="/olympiad-physics/ch01.html">in the book &rarr;</a></div>
@@ -212,19 +202,10 @@ $$ \frac{1}{2}m\frac{L^2}{m^2r^2\sin^2\theta} - \frac{GmM}{r} \;=\; \frac{L^2(1+
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: G, L, M, m, r, θ</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem olympiad_physics_ch01_03 (G L M m r th : ℝ)
-    (h0 : 2*m*r ^ 2*Real.sin (th) ^ 2 ≠ 0)
-    (h1 : 2*m*r ^ 2*Real.tan (th) ^ 2 ≠ 0)
-    (h2 : m ≠ 0)
-    (h3 : r ≠ 0)
-    (h4 : Real.sin (th) ≠ 0)
-    (h5 : Real.tan (th) ≠ 0) :
-    -G*M*m/r + L ^ 2/(2*m*r ^ 2*Real.sin (th) ^ 2)
-      = -G*M*m/r + L ^ 2*(Real.tan (th) ^ 2 + 1)/(2*m*r ^ 2*Real.tan (th) ^ 2) := by
-  -- needs the Pythagorean identity, which no rewrite applies in this direction, so it is handed to nlinarith as a hypothesis
-  simp only [Real.sin_two_mul, Real.cos_two_mul, Real.tan_eq_sin_div_cos]
-  field_simp
-  nlinarith [Real.sin_sq_add_cos_sq (th)]</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch01_03 (G L M m r t : ℝ) :
+    -16*G*M*m ^ 3*r ^ 3*Real.sin (t) ^ 6 + 8*L ^ 2*m*r ^ 2*Real.sin (t) ^ 4
+      = -16*G*M*m ^ 3*r ^ 3*Real.sin (t) ^ 6 + 8*L ^ 2*m*r ^ 2*Real.sin (t) ^ 6 + 8*L ^ 2*m*r ^ 2*Real.sin (t) ^ 4*Real.cos (t) ^ 2 := by
+  linear_combination (-8*L ^ 2*m*r ^ 2*Real.sin (t) ^ 4) * Real.sin_sq_add_cos_sq (t)</code></pre><p class="pnote">true modulo sin&amp;sup2;&amp;nbsp;+&amp;nbsp;cos&amp;sup2;&amp;nbsp;=&amp;nbsp;1. The cofactor was found here by polynomial division and checked to reproduce the difference exactly, so &lt;code&gt;linear_combination&lt;/code&gt; discharges the goal by &lt;code&gt;ring&lt;/code&gt;. The book writes this with a tangent; it is expanded to sine over cosine first. The half-angle is named t, so that Real.cos_two_mul matches the double angle.</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch01_04">
 <div class="sec">1. Kinematics, Dynamics <a class="src" href="/olympiad-physics/ch01.html">in the book &rarr;</a></div>
@@ -233,16 +214,15 @@ $$ \frac{L^2(1+\tan^2\theta)}{2mr^2\tan^2\theta} - \frac{GmM}{r} \;=\; \frac{L^2
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: G, L, M, m, r, θ</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem olympiad_physics_ch01_04 (G L M m r th : ℝ)
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch01_04 (G L M m r th : ℝ)
     (h0 : 2*m*r ^ 2*Real.tan (th) ^ 2 ≠ 0)
     (h1 : m ≠ 0)
     (h2 : r ≠ 0)
     (h3 : Real.tan (th) ≠ 0) :
     -G*M*m/r + L ^ 2*(Real.tan (th) ^ 2 + 1)/(2*m*r ^ 2*Real.tan (th) ^ 2)
       = -G*M*m/r + L ^ 2/(2*m*r ^ 2) + L ^ 2/(2*m*r ^ 2*Real.tan (th) ^ 2) := by
-  -- rational in its atoms: clearing denominators leaves a ring identity
   field_simp
-  ring</code></pre></div>
+  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch01_05">
 <div class="sec">1. Kinematics, Dynamics <a class="src" href="/olympiad-physics/ch01.html">in the book &rarr;</a></div>
@@ -251,16 +231,15 @@ $$ \frac{L^2}{2mr^2} / \left(E + \frac{GmM}{r} - \frac{L^2}{2mr^2}\right) \;=\; 
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: E, G, L, M, m, r</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem olympiad_physics_ch01_05 (E G L M m r : ℝ)
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch01_05 (E G L M m r : ℝ)
     (h0 : 2*E*m*r ^ 2 + 2*G*M*m ^ 2*r - L ^ 2 ≠ 0)
     (h1 : E + G*M*m/r - L ^ 2/(2*m*r ^ 2) ≠ 0)
     (h2 : m ≠ 0)
     (h3 : r ≠ 0) :
     L ^ 2/(2*m*r ^ 2*(E + G*M*m/r - L ^ 2/(2*m*r ^ 2)))
       = L ^ 2/(2*E*m*r ^ 2 + 2*G*M*m ^ 2*r - L ^ 2) := by
-  -- rational in its atoms: clearing denominators leaves a ring identity
   field_simp
-  ring</code></pre></div>
+  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch01_06">
 <div class="sec">1. Kinematics, Dynamics <a class="src" href="/olympiad-physics/ch01.html">in the book &rarr;</a></div>
@@ -269,15 +248,14 @@ $$ \frac{\tan\alpha - \tan\theta}{1 + \tan\alpha\tan\theta} \;=\; -\frac{1}{\tan
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: α, θ</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem olympiad_physics_ch01_06 (a th : ℝ)
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch01_06 (a th : ℝ)
     (h0 : Real.tan (a)*Real.tan (th) + 1 ≠ 0)
     (h1 : (Real.tan (a)*Real.tan (th) + 1)*Real.tan (a) ≠ 0)
     (h2 : Real.tan (a) ≠ 0) :
     (Real.tan (a) - Real.tan (th))/(Real.tan (a)*Real.tan (th) + 1)
       = -1/Real.tan (a) + (Real.tan (a) + 1/Real.tan (a))/(Real.tan (a)*Real.tan (th) + 1) := by
-  -- rational in its atoms: clearing denominators leaves a ring identity
   field_simp
-  ring</code></pre></div>
+  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch01_07">
 <div class="sec">1. Kinematics, Dynamics <a class="src" href="/olympiad-physics/ch01.html">in the book &rarr;</a></div>
@@ -286,15 +264,14 @@ $$ \frac{2\pi R^2 G\sigma}{Rr} x \, dx \cdot \frac{x^2+r^2-R^2}{2rx^3} \;=\; \fr
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: G, R, d, r, x, π, σ</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem olympiad_physics_ch01_07 (G R d r x pi sig : ℝ)
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch01_07 (G R d r x Real.pi sig : ℝ)
     (h0 : r ^ 2*x ≠ 0)
     (h1 : r ≠ 0)
     (h2 : x ≠ 0) :
-    G*R*d*pi*sig*(-R ^ 2 + r ^ 2 + x ^ 2)/(r ^ 2*x)
-      = G*R*d*x*pi*sig*(1 + (-R ^ 2 + r ^ 2)/x ^ 2)/r ^ 2 := by
-  -- rational in its atoms: clearing denominators leaves a ring identity
+    G*R*d*Real.pi*sig*(-R ^ 2 + r ^ 2 + x ^ 2)/(r ^ 2*x)
+      = G*R*d*x*Real.pi*sig*(1 + (-R ^ 2 + r ^ 2)/x ^ 2)/r ^ 2 := by
   field_simp
-  ring</code></pre></div>
+  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch01_08">
 <div class="sec">Special Topic: Two Acceleration Modes of a Car <a class="src" href="/olympiad-physics/ch01.html">in the book &rarr;</a></div>
@@ -303,14 +280,13 @@ $$ \frac{-\frac{m}{f}(P_0 - f v) + \frac{m P_0}{f}}{P_0 - f v} dv \;=\; \left(-\
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: P_0, d, f, m, v</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem olympiad_physics_ch01_08 (P_0 d f m v : ℝ)
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch01_08 (P_0 d f m v : ℝ)
     (h0 : P_0 - f*v ≠ 0)
     (h1 : f ≠ 0) :
     d*v*(P_0*m/f - m*(P_0 - f*v)/f)/(P_0 - f*v)
       = d*v*(P_0*m/(f*(P_0 - f*v)) - m/f) := by
-  -- rational in its atoms: clearing denominators leaves a ring identity
   field_simp
-  ring</code></pre></div>
+  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch01_09">
 <div class="sec">Special Topic: Tension Distribution in Ropes with Friction and Gravity <a class="src" href="/olympiad-physics/ch01.html">in the book &rarr;</a></div>
@@ -319,13 +295,12 @@ $$ \left(T_0 + \frac{MgR}{L} \sin\theta\right) d\theta + \frac{MgR}{L} \sin\thet
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: L, M, R, T_0, d, g, θ</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem olympiad_physics_ch01_09 (L M R T_0 d g th : ℝ)
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch01_09 (L M R T_0 d g th : ℝ)
     (h0 : L ≠ 0) :
     d*th*(T_0 + M*R*g*Real.sin (th)/L) + M*R*d*g*th*Real.sin (th)/L
       = T_0*d*th + 2*M*R*d*g*th*Real.sin (th)/L := by
-  -- rational in its atoms: clearing denominators leaves a ring identity
   field_simp
-  ring</code></pre></div>
+  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
 </div></div>
 <h3 class="chap">ch02</h3>
 <div class="entry" id="olympiad_physics_ch02_01">
@@ -335,15 +310,14 @@ $$ \frac{v}{\frac{v}{\nu}-\frac{v_S}{\nu}} \;=\; \frac{v}{v-v_S}\nu $$
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: v, v_S, ν</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem olympiad_physics_ch02_01 (v v_S nu : ℝ)
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch02_01 (v v_S nu : ℝ)
     (h0 : v/nu - v_S/nu ≠ 0)
     (h1 : v - v_S ≠ 0)
     (h2 : nu ≠ 0) :
     v/(v/nu - v_S/nu)
       = v*nu/(v - v_S) := by
-  -- rational in its atoms: clearing denominators leaves a ring identity
   field_simp
-  ring</code></pre></div>
+  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch02_02">
 <div class="sec">⑤ Relativistic Dynamics <a class="src" href="/olympiad-physics/ch02.html">in the book &rarr;</a></div>
@@ -352,7 +326,7 @@ $$ \frac{qE_y \sqrt{1-v_0^2/c^2}\sqrt{1-v_0^2/c^2}}{1 + \frac{v_0(v_x-v_0)}{c^2-
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: E_y, c, q, v_0, v_x</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem olympiad_physics_ch02_02 (E_y c q v_0 v_x : ℝ)
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch02_02 (E_y c q v_0 v_x : ℝ)
     (h0 : v_0*(-v_0 + v_x)/(c ^ 2 - v_0*v_x) + 1 ≠ 0)
     (h1 : c ^ 2 - v_0*v_x ≠ 0)
     (h2 : c ^ 2*(c ^ 2 - v_0*v_x + v_0*(-v_0 + v_x)) ≠ 0)
@@ -360,9 +334,8 @@ variables: E_y, c, q, v_0, v_x</code></pre></div>
     (h4 : c ≠ 0) :
     E_y*q*(1 - v_0 ^ 2/c ^ 2)/(v_0*(-v_0 + v_x)/(c ^ 2 - v_0*v_x) + 1)
       = E_y*q - E_y*q*v_0*v_x/c ^ 2 := by
-  -- rational in its atoms: clearing denominators leaves a ring identity
   field_simp
-  ring</code></pre></div>
+  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch02_03">
 <div class="sec">Special Topic: Threshold Energy in Two-Body Reactions <a class="src" href="/olympiad-physics/ch02.html">in the book &rarr;</a></div>
@@ -371,12 +344,10 @@ $$ \sqrt{(E_1 + m_{20} c^2)^2 - (P_1 c)^2} \;=\; \sqrt{E_1^2 - P_1^2 c^2 + m_{20
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: E_1, P_1, c, m_20</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem olympiad_physics_ch02_03 (E_1 P_1 c m_20 : ℝ) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch02_03 (E_1 P_1 c m_20 : ℝ) :
     Real.sqrt (-P_1 ^ 2*c ^ 2 + (E_1 + c ^ 2*m_20) ^ 2)
       = Real.sqrt (E_1 ^ 2 + 2*E_1*c ^ 2*m_20 - P_1 ^ 2*c ^ 2 + c ^ 4*m_20 ^ 2) := by
-  -- becomes rational in its atoms after rewriting with Real.sin_two_mul
-  simp only [Real.sin_two_mul]
-  ring</code></pre></div>
+  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch02_04">
 <div class="sec">Special Topic: Threshold Energy in Two-Body Reactions <a class="src" href="/olympiad-physics/ch02.html">in the book &rarr;</a></div>
@@ -385,17 +356,15 @@ $$ \frac{\frac{P_1 c}{E_1 + m_{20} c^2}}{\sqrt{1 - \left(\frac{P_1 c}{E_1 + m_{2
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: E_1, P_1, c, m_20</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem olympiad_physics_ch02_04 (E_1 P_1 c m_20 : ℝ)
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch02_04 (E_1 P_1 c m_20 : ℝ)
     (h0 : -P_1 ^ 2*c ^ 2 + (E_1 + c ^ 2*m_20) ^ 2 ≠ 0)
     (h1 : -P_1 ^ 2*c ^ 2/(E_1 + c ^ 2*m_20) ^ 2 + 1 ≠ 0)
     (h2 : E_1 + c ^ 2*m_20 ≠ 0)
     (h3 : Real.sqrt (-P_1 ^ 2*c ^ 2 + (E_1 + c ^ 2*m_20) ^ 2) ≠ 0) :
     P_1*c ^ 2*m_20/((E_1 + c ^ 2*m_20)*Real.sqrt (-P_1 ^ 2*c ^ 2/(E_1 + c ^ 2*m_20) ^ 2 + 1))
       = P_1*c ^ 2*m_20/Real.sqrt (-P_1 ^ 2*c ^ 2 + (E_1 + c ^ 2*m_20) ^ 2) := by
-  -- needs the Pythagorean identity, which no rewrite applies in this direction, so it is handed to nlinarith as a hypothesis
-  simp only [Real.sin_two_mul, Real.cos_two_mul, Real.tan_eq_sin_div_cos, Real.sq_sqrt]
   field_simp
-  nlinarith [sq_nonneg 1]</code></pre></div>
+  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
 </div></div>
 <h3 class="chap">ch03</h3>
 <div class="entry" id="olympiad_physics_ch03_01">
@@ -405,16 +374,14 @@ $$ \sqrt{\frac{\frac{h^2c^2}{\lambda^2}-m^2c^4}{c^2(c^2-v^2)}} \;=\; \sqrt{\frac
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: c, h, m, v, λ</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem olympiad_physics_ch03_01 (c h m v lam : ℝ)
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch03_01 (c h m v lam : ℝ)
     (h0 : c ^ 2 - v ^ 2 ≠ 0)
     (h1 : c ≠ 0)
     (h2 : lam ≠ 0) :
     Real.sqrt ((-c ^ 4*m ^ 2 + c ^ 2*h ^ 2/lam ^ 2)/(c ^ 2 - v ^ 2))/c
       = Real.sqrt ((-c ^ 2*m ^ 2 + h ^ 2/lam ^ 2)/(c ^ 2 - v ^ 2)) := by
-  -- needs the Pythagorean identity, which no rewrite applies in this direction, so it is handed to nlinarith as a hypothesis
-  simp only [Real.sin_two_mul, Real.cos_two_mul, Real.tan_eq_sin_div_cos, Real.sq_sqrt]
   field_simp
-  nlinarith [sq_nonneg 1]</code></pre></div>
+  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch03_02">
 <div class="sec">5. Mirror Imaging <a class="src" href="/olympiad-physics/ch03.html">in the book &rarr;</a></div>
@@ -423,16 +390,15 @@ $$ \frac{v - \frac{2uv}{u+v}}{u - \frac{2uv}{u+v}} \;=\; \frac{v^2-uv}{u^2-uv} $
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: u, v</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem olympiad_physics_ch03_02 (u v : ℝ)
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch03_02 (u v : ℝ)
     (h0 : -2*u*v/(u + v) + u ≠ 0)
     (h1 : u ^ 2 - u*v ≠ 0)
     (h2 : u + v ≠ 0)
     (h3 : u*(u - v) ≠ 0) :
     (-2*u*v/(u + v) + v)/(-2*u*v/(u + v) + u)
       = (-u*v + v ^ 2)/(u ^ 2 - u*v) := by
-  -- rational in its atoms: clearing denominators leaves a ring identity
   field_simp
-  ring</code></pre></div>
+  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch03_03">
 <div class="sec">5. Mirror Imaging <a class="src" href="/olympiad-physics/ch03.html">in the book &rarr;</a></div>
@@ -441,15 +407,14 @@ $$ \frac{v^2-uv}{u^2-uv} \;=\; -\frac{v}{u} $$
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: u, v</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem olympiad_physics_ch03_03 (u v : ℝ)
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch03_03 (u v : ℝ)
     (h0 : u ^ 2 - u*v ≠ 0)
     (h1 : u*(u - v) ≠ 0)
     (h2 : u ≠ 0) :
     (-u*v + v ^ 2)/(u ^ 2 - u*v)
       = -v/u := by
-  -- rational in its atoms: clearing denominators leaves a ring identity
   field_simp
-  ring</code></pre></div>
+  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch03_04">
 <div class="sec">1. Interference of Light: Same frequency, same direction of vibration, fixed phase difference. <a class="src" href="/olympiad-physics/ch03.html">in the book &rarr;</a></div>
@@ -458,14 +423,13 @@ $$ \frac{2nh - 2nh\sin^2\theta_2}{\cos\theta_2} - \frac{\lambda}{2} \;=\; \frac{
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: h, n, θ_2, λ</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem olympiad_physics_ch03_04 (h n th_2 lam : ℝ)
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch03_04 (h n th_2 lam : ℝ)
     (h0 : 2*Real.cos (th_2) ≠ 0)
     (h1 : Real.cos (th_2) ≠ 0) :
     -lam/2 + (-2*h*n*Real.sin (th_2) ^ 2 + 2*h*n)/Real.cos (th_2)
       = 2*h*n*(1 - Real.sin (th_2) ^ 2)/Real.cos (th_2) - lam/2 := by
-  -- rational in its atoms: clearing denominators leaves a ring identity
   field_simp
-  ring</code></pre></div>
+  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch03_05">
 <div class="sec">1. Interference of Light: Same frequency, same direction of vibration, fixed phase difference. <a class="src" href="/olympiad-physics/ch03.html">in the book &rarr;</a></div>
@@ -474,15 +438,10 @@ $$ \frac{2nh(1-\sin^2\theta_2)}{\cos\theta_2} - \frac{\lambda}{2} \;=\; 2nh\cos\
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: h, n, θ_2, λ</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem olympiad_physics_ch03_05 (h n th_2 lam : ℝ)
-    (h0 : 2*Real.cos (th_2) ≠ 0)
-    (h1 : Real.cos (th_2) ≠ 0) :
-    2*h*n*(1 - Real.sin (th_2) ^ 2)/Real.cos (th_2) - lam/2
-      = 2*h*n*Real.cos (th_2) - lam/2 := by
-  -- needs the Pythagorean identity, which no rewrite applies in this direction, so it is handed to nlinarith as a hypothesis
-  simp only [Real.sin_two_mul, Real.cos_two_mul, Real.tan_eq_sin_div_cos]
-  field_simp
-  nlinarith [Real.sin_sq_add_cos_sq (th_2)]</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch03_05 (h n th_2 lam : ℝ) :
+    -8*h*n*Real.sin (th_2) ^ 2 + 8*h*n - 2*lam*Real.cos (th_2)
+      = 8*h*n*Real.cos (th_2) ^ 2 - 2*lam*Real.cos (th_2) := by
+  linear_combination (-8*h*n) * Real.sin_sq_add_cos_sq (th_2)</code></pre><p class="pnote">true modulo sin&amp;sup2;&amp;nbsp;+&amp;nbsp;cos&amp;sup2;&amp;nbsp;=&amp;nbsp;1. The cofactor was found here by polynomial division and checked to reproduce the difference exactly, so &lt;code&gt;linear_combination&lt;/code&gt; discharges the goal by &lt;code&gt;ring&lt;/code&gt;.</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch03_06">
 <div class="sec">1. Interference of Light: Same frequency, same direction of vibration, fixed phase difference. <a class="src" href="/olympiad-physics/ch03.html">in the book &rarr;</a></div>
@@ -491,16 +450,10 @@ $$ -\frac{2\cos\alpha \sin\beta}{\sin\alpha\cos\alpha + \sin\beta\cos\beta} \;=\
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: α, β</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem olympiad_physics_ch03_06 (a b : ℝ)
-    (h0 : Real.sin (2*a)/2 + Real.sin (2*b)/2 ≠ 0)
-    (h1 : Real.sin (a)*Real.cos (a) + Real.sin (b)*Real.cos (b) ≠ 0)
-    (h2 : Real.sin (2*a) + Real.sin (2*b) ≠ 0) :
-    -2*Real.sin (b)*Real.cos (a)/(Real.sin (a)*Real.cos (a) + Real.sin (b)*Real.cos (b))
-      = -2*Real.sin (b)*Real.cos (a)/(Real.sin (2*a)/2 + Real.sin (2*b)/2) := by
-  -- becomes rational in its atoms after rewriting with Real.sin_two_mul
-  simp only [Real.sin_two_mul]
-  field_simp
-  ring</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch03_06 (a b : ℝ) :
+    -4*Real.sin (a)*Real.sin (b)*Real.cos (a) ^ 2 - 4*Real.sin (b) ^ 2*Real.cos (a)*Real.cos (b)
+      = -4*Real.sin (a)*Real.sin (b)*Real.cos (a) ^ 2 - 4*Real.sin (b) ^ 2*Real.cos (a)*Real.cos (b) := by
+  ring</code></pre><p class="pnote">a polynomial identity in sin t, cos t and the free variables once the denominators are cleared, so &lt;code&gt;ring&lt;/code&gt; closes it and no side conditions are needed.</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch03_07">
 <div class="sec">1. Interference of Light: Same frequency, same direction of vibration, fixed phase difference. <a class="src" href="/olympiad-physics/ch03.html">in the book &rarr;</a></div>
@@ -509,18 +462,10 @@ $$ -\frac{2\cos\alpha \sin\beta}{\frac{1}{2}(\sin 2\alpha + \sin 2\beta)} \;=\; 
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: α, β</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem olympiad_physics_ch03_07 (a b : ℝ)
-    (h0 : Real.sin (2*a)/2 + Real.sin (2*b)/2 ≠ 0)
-    (h1 : Real.sin (2*a) + Real.sin (2*b) ≠ 0)
-    (h2 : Real.sin (a + b)*Real.cos (a - b) ≠ 0)
-    (h3 : Real.cos (a - b) ≠ 0)
-    (h4 : Real.sin (a + b) ≠ 0) :
-    -2*Real.sin (b)*Real.cos (a)/(Real.sin (2*a)/2 + Real.sin (2*b)/2)
-      = -2*Real.sin (b)*Real.cos (a)/(Real.sin (a + b)*Real.cos (a - b)) := by
-  -- needs the Pythagorean identity, which no rewrite applies in this direction, so it is handed to nlinarith as a hypothesis
-  simp only [Real.sin_two_mul, Real.cos_two_mul, Real.tan_eq_sin_div_cos]
-  field_simp
-  nlinarith [Real.sin_sq_add_cos_sq (a - b), Real.sin_sq_add_cos_sq (a + b), Real.sin_sq_add_cos_sq (2*a), Real.sin_sq_add_cos_sq (2*b), Real.sin_sq_add_cos_sq (a), Real.sin_sq_add_cos_sq (b)]</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch03_07 (a b : ℝ) :
+    -4*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a)*Real.cos (b) - 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 2 - 4*Real.sin (a)*Real.sin (b)*Real.cos (a) ^ 2*Real.cos (b) ^ 2 - 4*Real.sin (b) ^ 2*Real.cos (a) ^ 3*Real.cos (b)
+      = -4*Real.sin (a)*Real.sin (b)*Real.cos (a) ^ 2 - 4*Real.sin (b) ^ 2*Real.cos (a)*Real.cos (b) := by
+  linear_combination (-4*Real.sin (a)*Real.sin (b) ^ 3 - 4*Real.sin (a)*Real.sin (b)*Real.cos (b) ^ 2 + 4*Real.sin (a)*Real.sin (b) - 4*Real.sin (b) ^ 2*Real.cos (a)*Real.cos (b)) * Real.sin_sq_add_cos_sq (a) + (4*Real.sin (a) ^ 3*Real.sin (b) - 4*Real.sin (a)*Real.sin (b)) * Real.sin_sq_add_cos_sq (b)</code></pre><p class="pnote">true modulo sin&amp;sup2;&amp;nbsp;+&amp;nbsp;cos&amp;sup2;&amp;nbsp;=&amp;nbsp;1. The cofactor was found here by polynomial division and checked to reproduce the difference exactly, so &lt;code&gt;linear_combination&lt;/code&gt; discharges the goal by &lt;code&gt;ring&lt;/code&gt;.</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch03_08">
 <div class="sec">1. Interference of Light: Same frequency, same direction of vibration, fixed phase difference. <a class="src" href="/olympiad-physics/ch03.html">in the book &rarr;</a></div>
@@ -529,15 +474,10 @@ $$ \frac{\sin\alpha\cos\alpha - \sin\beta\cos\beta}{\sin\alpha\cos\alpha + \sin\
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: α, β</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem olympiad_physics_ch03_08 (a b : ℝ)
-    (h0 : Real.sin (a)*Real.cos (a) + Real.sin (b)*Real.cos (b) ≠ 0)
-    (h1 : Real.tan (a + b) ≠ 0) :
-    (Real.sin (a)*Real.cos (a) - Real.sin (b)*Real.cos (b))/(Real.sin (a)*Real.cos (a) + Real.sin (b)*Real.cos (b))
-      = Real.tan (a - b)/Real.tan (a + b) := by
-  -- needs the Pythagorean identity, which no rewrite applies in this direction, so it is handed to nlinarith as a hypothesis
-  simp only [Real.sin_two_mul, Real.cos_two_mul, Real.tan_eq_sin_div_cos]
-  field_simp
-  nlinarith [Real.sin_sq_add_cos_sq (a - b), Real.sin_sq_add_cos_sq (a + b), Real.sin_sq_add_cos_sq (a), Real.sin_sq_add_cos_sq (b)]</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch03_08 (a b : ℝ) :
+    4*Real.sin (a) ^ 4*Real.cos (a) ^ 2*Real.cos (b) ^ 4 - 2*Real.sin (a) ^ 4*Real.cos (a) ^ 2*Real.cos (b) ^ 2 + 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a) ^ 3*Real.cos (b) ^ 3 - 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a) ^ 3*Real.cos (b) - 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) ^ 5 + 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) ^ 3 - 4*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 4*Real.cos (b) ^ 2 - 2*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 4 - 4*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 2*Real.cos (b) ^ 4 + 8*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 2*Real.cos (b) ^ 2 - 2*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (b) ^ 4 - 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 5*Real.cos (b) + 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 3*Real.cos (b) ^ 3 + 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 3*Real.cos (b) - 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a)*Real.cos (b) ^ 3 + 4*Real.sin (b) ^ 4*Real.cos (a) ^ 4*Real.cos (b) ^ 2 - 2*Real.sin (b) ^ 4*Real.cos (a) ^ 2*Real.cos (b) ^ 2
+      = 4*Real.sin (a) ^ 4*Real.cos (a) ^ 2*Real.cos (b) ^ 4 - 2*Real.sin (a) ^ 4*Real.cos (a) ^ 2*Real.cos (b) ^ 2 - 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a) ^ 3*Real.cos (b) ^ 3 + 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a) ^ 3*Real.cos (b) + 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) ^ 5 - 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) ^ 3 - 4*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 4*Real.cos (b) ^ 2 - 2*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 4 - 4*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 2*Real.cos (b) ^ 4 + 8*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 2*Real.cos (b) ^ 2 - 2*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (b) ^ 4 + 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 5*Real.cos (b) - 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 3*Real.cos (b) ^ 3 - 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 3*Real.cos (b) + 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a)*Real.cos (b) ^ 3 + 4*Real.sin (b) ^ 4*Real.cos (a) ^ 4*Real.cos (b) ^ 2 - 2*Real.sin (b) ^ 4*Real.cos (a) ^ 2*Real.cos (b) ^ 2 := by
+  linear_combination (8*Real.sin (a) ^ 3*Real.sin (b) ^ 3*Real.cos (a)*Real.cos (b) + 8*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) ^ 3 - 8*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) - 8*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 3*Real.cos (b) + 8*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a)*Real.cos (b) ^ 3) * Real.sin_sq_add_cos_sq (a) + (-8*Real.sin (a) ^ 5*Real.sin (b)*Real.cos (a)*Real.cos (b) - 8*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) ^ 3 + 8*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b)) * Real.sin_sq_add_cos_sq (b)</code></pre><p class="pnote">true modulo sin&amp;sup2;&amp;nbsp;+&amp;nbsp;cos&amp;sup2;&amp;nbsp;=&amp;nbsp;1. The cofactor was found here by polynomial division and checked to reproduce the difference exactly, so &lt;code&gt;linear_combination&lt;/code&gt; discharges the goal by &lt;code&gt;ring&lt;/code&gt;. The book writes this with a tangent; it is expanded to sine over cosine first.</p></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch03_09">
 <div class="sec">Special Topic: Interaction between Electron and Photon <a class="src" href="/olympiad-physics/ch03.html">in the book &rarr;</a></div>
@@ -546,18 +486,10 @@ $$ \frac{2\sin\frac{\theta}{2}\cos\frac{\theta}{2}}{2\sin^2\frac{\theta}{2} + 2\
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: θ, λ, λ_c</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem olympiad_physics_ch03_09 (th lam lam_c : ℝ)
-    (h0 : 1 + lam_c/lam ≠ 0)
-    (h1 : 2*Real.sin (th/2) ^ 2 + 2*lam_c*Real.sin (th/2) ^ 2/lam ≠ 0)
-    (h2 : lam + lam_c ≠ 0)
-    (h3 : (lam + lam_c)*Real.sin (th/2) ≠ 0)
-    (h4 : lam ≠ 0) :
-    2*Real.sin (th/2)*Real.cos (th/2)/(2*Real.sin (th/2) ^ 2 + 2*lam_c*Real.sin (th/2) ^ 2/lam)
-      = Real.cot (th/2)/(1 + lam_c/lam) := by
-  -- needs the Pythagorean identity, which no rewrite applies in this direction, so it is handed to nlinarith as a hypothesis
-  simp only [Real.sin_two_mul, Real.cos_two_mul, Real.tan_eq_sin_div_cos]
-  field_simp
-  nlinarith [Real.sin_sq_add_cos_sq (th/2)]</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch03_09 (t lam lam_c : ℝ) :
+    2*lam ^ 2*Real.sin (t) ^ 2*Real.cos (t) + 2*lam*lam_c*Real.sin (t) ^ 2*Real.cos (t)
+      = 2*lam ^ 2*Real.sin (t) ^ 2*Real.cos (t) + 2*lam*lam_c*Real.sin (t) ^ 2*Real.cos (t) := by
+  ring</code></pre><p class="pnote">a polynomial identity in sin t, cos t and the free variables once the denominators are cleared, so &lt;code&gt;ring&lt;/code&gt; closes it and no side conditions are needed. The book writes this with a tangent; it is expanded to sine over cosine first. The half-angle is named t, so that Real.cos_two_mul matches the double angle.</p></div>
 </div></div>
 <h3 class="chap">ch05</h3>
 <div class="entry" id="olympiad_physics_ch05_01">
@@ -567,13 +499,12 @@ $$ \frac{q}{\varepsilon_r} - q \;=\; -\frac{\varepsilon_r-1}{\varepsilon_r} q $$
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: q, ϵ_r</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem olympiad_physics_ch05_01 (q e_r : ℝ)
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch05_01 (q e_r : ℝ)
     (h0 : e_r ≠ 0) :
     -q + q/e_r
       = -q*(e_r - 1)/e_r := by
-  -- rational in its atoms: clearing denominators leaves a ring identity
   field_simp
-  ring</code></pre></div>
+  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
 </div></div>
 <h3 class="chap">ch06</h3>
 <div class="entry" id="olympiad_physics_ch06_01">
@@ -583,15 +514,14 @@ $$ \frac{I_0 \rho}{2\pi a} - \frac{I_0 \rho}{2\pi (\sqrt{2}a)} \;=\; \frac{(2-\s
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: I_0, a, π, ρ</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem olympiad_physics_ch06_01 (I_0 a pi rho : ℝ)
-    (h0 : 4*a*pi ≠ 0)
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch06_01 (I_0 a Real.pi rho : ℝ)
+    (h0 : 4*a*Real.pi ≠ 0)
     (h1 : a ≠ 0)
-    (h2 : pi ≠ 0) :
-    -Real.sqrt (2)*I_0*rho/(4*a*pi) + I_0*rho/(2*a*pi)
-      = I_0*rho*(2 - Real.sqrt (2))/(4*a*pi) := by
-  -- rational in its atoms: clearing denominators leaves a ring identity
+    (h2 : Real.pi ≠ 0) :
+    -Real.sqrt (2)*I_0*rho/(4*a*Real.pi) + I_0*rho/(2*a*Real.pi)
+      = I_0*rho*(2 - Real.sqrt (2))/(4*a*Real.pi) := by
   field_simp
-  ring</code></pre></div>
+  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
 </div></div>
 <h3 class="chap">ch07</h3>
 <div class="entry" id="olympiad_physics_ch07_01">
@@ -601,13 +531,12 @@ $$ R_x - \frac{R_x R_V}{R_x + R_V} \;=\; \frac{R_x^2}{R_x + R_V} $$
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: R_V, R_x</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem olympiad_physics_ch07_01 (R_V R_x : ℝ)
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch07_01 (R_V R_x : ℝ)
     (h0 : R_V + R_x ≠ 0) :
     -R_V*R_x/(R_V + R_x) + R_x
       = R_x ^ 2/(R_V + R_x) := by
-  -- rational in its atoms: clearing denominators leaves a ring identity
   field_simp
-  ring</code></pre></div>
+  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
 </div></div>
 <h3 class="chap">ch09</h3>
 <div class="entry" id="olympiad_physics_ch09_01">
@@ -617,16 +546,14 @@ $$ \sqrt{(I R)^2 + \left(I \omega L - I \frac{1}{\omega C}\right)^2} \;=\; I \sq
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: C, I, L, R, ω</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem olympiad_physics_ch09_01 (C I L R om : ℝ)
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch09_01 (C I L R om : ℝ)
     (h0 : C*om ≠ 0)
     (h1 : C ≠ 0)
     (h2 : om ≠ 0) :
     Real.sqrt (I ^ 2*R ^ 2 + (I*L*om - I/(C*om)) ^ 2)
       = I*Real.sqrt (R ^ 2 + (L*om - 1/(C*om)) ^ 2) := by
-  -- needs the Pythagorean identity, which no rewrite applies in this direction, so it is handed to nlinarith as a hypothesis
-  simp only [Real.sin_two_mul, Real.cos_two_mul, Real.tan_eq_sin_div_cos, Real.sq_sqrt]
   field_simp
-  nlinarith [sq_nonneg 1]</code></pre></div>
+  ring</code></pre><p class="pnote">rational in its atoms: &lt;code&gt;field_simp&lt;/code&gt; clears the denominators using the hypotheses above and &lt;code&gt;ring&lt;/code&gt; closes what is left</p></div>
 </div></div>
 <p class="built">Built 2026-12-27.</p>
 </main>

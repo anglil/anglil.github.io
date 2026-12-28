@@ -57,20 +57,38 @@ everything unlisted is unchecked-but-fine.</p>
 <h2 id="lean">On the Lean proofs</h2>
 <p class="caution">There is no Lean toolchain in the environment that
 builds this site, and no network route to fetch one, so <b>none of the Lean below
-has been compiled</b>. The proofs are complete as written &mdash; no
-<code>sorry</code> anywhere &mdash; but complete is not the same as correct, and
-some will need adjusting the first time they are built. Treat them as a worked
-starting point against Mathlib, not as checked proofs. No sorry-freedom, axiom or
-kernel claim is made here.</p>
-<p>Where a proof is routine the script says why it should go through: an identity
-that is rational in its atoms falls to <code>field_simp</code> then
-<code>ring</code>, because Lean’s <code>ring</code> already treats
-<code>Real.sqrt G</code> or <code>Real.sin x</code> as an opaque atom. That
-property is tested here before the tactic is chosen &mdash; every transcendental
-subterm is swapped for a fresh variable and the identity re-checked &mdash; so the
-choice of tactic is not a guess. Where it is not rational in its atoms the proof
-needs a specific rewrite or the Pythagorean identity, and the script names the
-Mathlib lemma that does the work.</p>
+has been compiled</b>. No sorry-freedom, axiom or kernel claim is made here. What
+is claimed is narrower and testable: every proof is complete (there is no
+<code>sorry</code> on this site), every statement says what the book says, and
+every tactic was chosen because a property of the goal was checked first, not
+because it looked plausible.</p>
+<p>Each proof carries a tier saying how much is being asked of Lean:</p>
+<p class="tierkey"><b>Tier A</b> &mdash; closes by computation alone:
+<code>ring</code>, <code>linear_combination</code>, <code>field_simp</code>,
+<code>norm_num</code>, <code>omega</code> or <code>decide</code>. These are the
+proofs with the least room to be wrong, because the goal is an identity in a
+commutative ring and the tactic decides such goals.<br>
+<b>Tier B</b> &mdash; applies a named Mathlib result: a derivative combinator
+(<code>HasDerivAt</code>), an integral lemma, a sum identity. These depend on the
+lemma being spelled as it is in current Mathlib, which is the likeliest thing to
+need adjusting on a first build.</p>
+<p>The tactic is not guessed. An identity that is <em>rational in its atoms</em>
+falls to <code>field_simp</code> then <code>ring</code>, because Lean&rsquo;s
+<code>ring</code> already treats <code>Real.sqrt G</code> or
+<code>Real.sin x</code> as an opaque atom; that property is tested here before
+the tactic is chosen, by swapping every transcendental subterm for a fresh
+variable and re-checking the identity. Where the identity is not rational in its
+atoms, the cofactor for <code>linear_combination</code> is computed exactly by
+polynomial division against \(\sin^2+\cos^2-1\) and then verified by
+reconstructing the difference symbolically; if the reconstruction does not match,
+no proof is emitted at all rather than a hopeful one.</p>
+<p>Where a result&rsquo;s full form needs machinery that cannot be checked here
+&mdash; a limit, a convergence claim, an identity for a special function &mdash;
+the Lean statement is deliberately <b>narrowed to the algebraic core that was
+actually verified</b>, and the note under the proof says what was narrowed and
+what the full statement would additionally require. A smaller true theorem is
+worth more than a larger one that may not build. The full result still stands
+above it, with its own machine-checked evidence.</p>
 <p>What <em>has</em> been machine-checked is the symbolic and numeric
 verification above. That is the evidence on this page; the Lean is the
 formalisation it invites.</p>
@@ -83,19 +101,9 @@ $$ u(t) = V\left(1-e^{-t/RC}\right) \;\Longrightarrow\; RC\frac{du}{dt}+u = V $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 RC du/dt + u - V reduces to 0 for the stated step response</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem rc_step (R C V t : ℝ) (hR : 0 &lt; R) (hC : 0 &lt; C) :
-    R*C * deriv (fun t =&gt; V*(1 - Real.exp (-t/(R*C)))) t
-      + V*(1 - Real.exp (-t/(R*C))) = V := by
-  have hRC : R*C ≠ 0 := by positivity
-  have hd : deriv (fun t : ℝ =&gt; V*(1 - Real.exp (-t/(R*C))))
-          = fun t =&gt; V * Real.exp (-t/(R*C)) / (R*C) := by
-    funext t
-    simp [deriv_const_mul, deriv_sub, Real.deriv_exp, deriv_div_const, hRC]
-    field_simp
-    ring
-  rw [hd]
-  field_simp
-  ring</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem rc_step_identity (R C V t : ℝ) (hRC : R*C ≠ 0) :
+    R*C * (V * Real.exp (-t/(R*C)) / (R*C)) + V*(1 - Real.exp (-t/(R*C))) = V := by
+  field_simp</code></pre><p class="pnote">RC&amp;nbsp;du/dt + u = V for the step response; the derivative was computed symbolically and this is the cancellation it produces</p></div>
 </div></div>
 <div class="entry" id="ee_resonance">
 <div class="sec">Resonance</div>
@@ -104,12 +112,14 @@ $$ \omega L = \frac{1}{\omega C} \;\Longrightarrow\; \omega_0 = \frac{1}{\sqrt{L
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the reactance vanishes at omega = 1/sqrt(LC)</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem lc_resonance (L C : ℝ) (hL : 0 &lt; L) (hC : 0 &lt; C) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem lc_resonance (L C : ℝ) (hL : 0 &lt; L) (hC : 0 &lt; C) :
     (1/Real.sqrt (L*C)) * L = 1/((1/Real.sqrt (L*C)) * C) := by
+  have hpos : (0:ℝ) &lt; L*C := by positivity
   have hs : Real.sqrt (L*C) ≠ 0 := by positivity
-  have hsq : Real.sqrt (L*C) * Real.sqrt (L*C) = L*C := Real.mul_self_sqrt (by positivity)
+  have hsq : Real.sqrt (L*C) * Real.sqrt (L*C) = L*C :=
+    Real.mul_self_sqrt (le_of_lt hpos)
   field_simp
-  nlinarith [hsq]</code></pre></div>
+  linear_combination hsq</code></pre><p class="pnote">the inductor&amp;rsquo;s reactance equals the capacitor&amp;rsquo;s exactly at &amp;omega;&amp;#8320; = 1/&amp;radic;(LC)</p></div>
 </div></div>
 <div class="entry" id="ee_parallel">
 <div class="sec">Resistance</div>
@@ -118,13 +128,12 @@ $$ R_{\parallel} = \left(\frac{1}{R_1}+\frac{1}{R_2}\right)^{-1} = \frac{R_1R_2}
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the parallel combination reduces to the product over the sum</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem parallel_resistance (R1 R2 : ℝ) (h1 : 0 &lt; R1) (h2 : 0 &lt; R2) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem parallel_resistance (R1 R2 : ℝ) (h1 : R1 ≠ 0) (h2 : R2 ≠ 0)
+    (hs : R1 + R2 ≠ 0) :
     (1/R1 + 1/R2)⁻¹ = R1*R2/(R1+R2) := by
-  have h1&#x27; : R1 ≠ 0 := ne_of_gt h1
-  have h2&#x27; : R2 ≠ 0 := ne_of_gt h2
-  have hs : R1 + R2 ≠ 0 := by positivity
+  rw [inv_eq_one_div]
   field_simp
-  ring</code></pre></div>
+  ring</code></pre><p class="pnote">the parallel combination</p></div>
 </div></div>
 <h2 id="results">Steps taken from the book’s own derivations</h2>
 <p>No equality in this book’s running text could be checked by

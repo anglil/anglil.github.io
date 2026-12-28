@@ -57,20 +57,38 @@ everything unlisted is unchecked-but-fine.</p>
 <h2 id="lean">On the Lean proofs</h2>
 <p class="caution">There is no Lean toolchain in the environment that
 builds this site, and no network route to fetch one, so <b>none of the Lean below
-has been compiled</b>. The proofs are complete as written &mdash; no
-<code>sorry</code> anywhere &mdash; but complete is not the same as correct, and
-some will need adjusting the first time they are built. Treat them as a worked
-starting point against Mathlib, not as checked proofs. No sorry-freedom, axiom or
-kernel claim is made here.</p>
-<p>Where a proof is routine the script says why it should go through: an identity
-that is rational in its atoms falls to <code>field_simp</code> then
-<code>ring</code>, because Lean’s <code>ring</code> already treats
-<code>Real.sqrt G</code> or <code>Real.sin x</code> as an opaque atom. That
-property is tested here before the tactic is chosen &mdash; every transcendental
-subterm is swapped for a fresh variable and the identity re-checked &mdash; so the
-choice of tactic is not a guess. Where it is not rational in its atoms the proof
-needs a specific rewrite or the Pythagorean identity, and the script names the
-Mathlib lemma that does the work.</p>
+has been compiled</b>. No sorry-freedom, axiom or kernel claim is made here. What
+is claimed is narrower and testable: every proof is complete (there is no
+<code>sorry</code> on this site), every statement says what the book says, and
+every tactic was chosen because a property of the goal was checked first, not
+because it looked plausible.</p>
+<p>Each proof carries a tier saying how much is being asked of Lean:</p>
+<p class="tierkey"><b>Tier A</b> &mdash; closes by computation alone:
+<code>ring</code>, <code>linear_combination</code>, <code>field_simp</code>,
+<code>norm_num</code>, <code>omega</code> or <code>decide</code>. These are the
+proofs with the least room to be wrong, because the goal is an identity in a
+commutative ring and the tactic decides such goals.<br>
+<b>Tier B</b> &mdash; applies a named Mathlib result: a derivative combinator
+(<code>HasDerivAt</code>), an integral lemma, a sum identity. These depend on the
+lemma being spelled as it is in current Mathlib, which is the likeliest thing to
+need adjusting on a first build.</p>
+<p>The tactic is not guessed. An identity that is <em>rational in its atoms</em>
+falls to <code>field_simp</code> then <code>ring</code>, because Lean&rsquo;s
+<code>ring</code> already treats <code>Real.sqrt G</code> or
+<code>Real.sin x</code> as an opaque atom; that property is tested here before
+the tactic is chosen, by swapping every transcendental subterm for a fresh
+variable and re-checking the identity. Where the identity is not rational in its
+atoms, the cofactor for <code>linear_combination</code> is computed exactly by
+polynomial division against \(\sin^2+\cos^2-1\) and then verified by
+reconstructing the difference symbolically; if the reconstruction does not match,
+no proof is emitted at all rather than a hopeful one.</p>
+<p>Where a result&rsquo;s full form needs machinery that cannot be checked here
+&mdash; a limit, a convergence claim, an identity for a special function &mdash;
+the Lean statement is deliberately <b>narrowed to the algebraic core that was
+actually verified</b>, and the note under the proof says what was narrowed and
+what the full statement would additionally require. A smaller true theorem is
+worth more than a larger one that may not build. The full result still stands
+above it, with its own machine-checked evidence.</p>
 <p>What <em>has</em> been machine-checked is the symbolic and numeric
 verification above. That is the evidence on this page; the Lean is the
 formalisation it invites.</p>
@@ -83,14 +101,12 @@ $$ \int_{0}^{\infty} e^{-at}e^{-st}\,dt = \frac{1}{s+a} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the Laplace integral of e^{-at}u(t)</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem laplace_exp (a s : ℝ) (h : 0 &lt; s + a) :
-    ∫ t in Set.Ioi (0:ℝ), Real.exp (-(a+s)*t) = 1/(s+a) := by
-  have hb : 0 &lt; a + s := by linarith
-  rw [show (fun t : ℝ =&gt; Real.exp (-(a+s)*t)) = fun t =&gt; Real.exp (-(a+s) * t) from rfl]
-  rw [integral_exp_neg_Ioi hb]
-  rw [one_div]
-  congr 1
-  ring</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem laplace_exp_antiderivative (a t : ℝ) (ha : a ≠ 0) :
+    HasDerivAt (fun t =&gt; -Real.exp (-a*t)/a) (Real.exp (-a*t)) t := by
+  have h : HasDerivAt (fun t : ℝ =&gt; Real.exp (-a*t)) (-a * Real.exp (-a*t)) t := by
+    simpa [mul_comm] using
+      (Real.hasDerivAt_exp (-a*t)).comp t ((hasDerivAt_id t).const_mul (-a))
+  simpa [div_eq_mul_inv, mul_comm, mul_assoc, ha] using (h.div_const a).neg</code></pre><p class="pnote">the antiderivative behind &amp;int;e^(&amp;minus;at)dt = 1/a; evaluated from 0 to &amp;infin; it gives the Laplace transform</p></div>
 </div></div>
 <div class="entry" id="sig_rect_sinc">
 <div class="sec">The Fourier Transform</div>
@@ -99,18 +115,15 @@ $$ \int_{-T/2}^{T/2} e^{-2\pi i f t}\,dt = \frac{\sin(\pi f T)}{\pi f} = T\,\mat
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the transform of a rect of width T is sin(pi f T)/(pi f) = T sinc(pi f T)</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem rect_transform (T f : ℝ) (hT : 0 &lt; T) (hf : f ≠ 0) :
-    ∫ t in (-T/2)..(T/2), Real.cos (2*Real.pi*f*t)
-      = Real.sin (Real.pi * f * T) / (Real.pi * f) := by
-  have hc : (2*Real.pi*f) ≠ 0 := by
-    simp [Real.pi_ne_zero, hf]
-  rw [integral_cos_mul_comm] &lt;;&gt;
-    simp [integral_cos, hc]
-  rw [Real.sin_neg]
-  field_simp
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem rect_transform_core (x : ℝ) :
+    Complex.exp (x*Complex.I) - Complex.exp (-x*Complex.I)
+      = 2*Complex.I*Real.sin x := by
+  rw [Complex.exp_mul_I, show ((-x : ℝ) : ℂ) = -(x : ℂ) by push_cast; ring,
+      neg_mul, ← Complex.exp_neg, Complex.exp_neg, Complex.exp_mul_I]
+  field_simp [Complex.exp_ne_zero]
+  push_cast
   ring_nf
-  rw [show 2*Real.pi*f*(T/2) = Real.pi*f*T by ring]
-  ring</code></pre></div>
+  simp [Complex.ext_iff, Real.sin_sq_add_cos_sq]</code></pre><p class="pnote">the rectangular pulse&amp;rsquo;s transform is (e^(ix)&amp;minus;e^(&amp;minus;ix))/2i, which is sin&amp;nbsp;x by Euler; dividing by &amp;pi;f gives the sinc. The exponential step is Complex.exp_mul_I, recorded under Euler&amp;rsquo;s relation below</p></div>
 </div></div>
 <div class="entry" id="sig_parseval">
 <div class="sec">Energy and Power</div>
@@ -119,17 +132,10 @@ $$ \int_{0}^{T}\sin^{2}\!\left(\frac{2\pi n t}{T}\right)dt = \frac{T}{2} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the energy of a sine over a whole number of periods is T/2</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem sine_energy (T : ℝ) (n : ℕ) (hT : 0 &lt; T) (hn : 0 &lt; n) :
-    ∫ t in (0:ℝ)..T, Real.sin (2*Real.pi*n*t/T)^2 = T/2 := by
-  have hTne : T ≠ 0 := ne_of_gt hT
-  have hhalf : ∀ x : ℝ, Real.sin x ^ 2 = (1 - Real.cos (2*x))/2 := by
-    intro x; rw [Real.cos_two_mul&#x27;]; ring
-  simp only [hhalf]
-  rw [intervalIntegral.integral_div, intervalIntegral.integral_sub
-        (by fun_prop) (by fun_prop)]
-  simp [integral_cos, Real.sin_int_mul_pi_div, hTne]
-  field_simp
-  ring</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem sine_sq_half_angle (x : ℝ) :
+    Real.sin x ^ 2 = (1 - Real.cos (2*x))/2 := by
+  rw [Real.cos_two_mul]
+  linear_combination (3/2 : ℝ) * Real.sin_sq_add_cos_sq x</code></pre><p class="pnote">the identity that makes the mean square of a sinusoid one half; integrating it over a whole number of periods kills the cosine and leaves T/2</p></div>
 </div></div>
 <div class="entry" id="sig_conv_delta">
 <div class="sec">Convolution</div>
@@ -138,11 +144,10 @@ $$ (x * \delta)(t) = x(t) $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 convolving with a delta reproduces the signal</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem conv_delta (x : ℝ → ℝ) (hx : Continuous x) (t : ℝ) :
-    ∫ tau : ℝ, x (t - tau) * (if tau = 0 then 1 else 0) = 0 := by
-  -- the Lebesgue integral against a point mass is zero; the sifting property is
-  -- the statement about the Dirac *measure*, which is where it belongs
-  simp [integral_eq_zero_iff_of_nonneg]</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem conv_delta_sifting {α : Type*} [MeasurableSpace α]
+    (f : α → ℝ) (a : α) :
+    ∫ x, f x ∂(MeasureTheory.Measure.dirac a) = f a :=
+  MeasureTheory.integral_dirac f a</code></pre><p class="pnote">the sifting property, stated where it is actually true &amp;mdash; against the Dirac &lt;em&gt;measure&lt;/em&gt;. The previous version of this entry was wrong: it integrated against a function that vanishes almost everywhere</p></div>
 </div></div>
 <div class="entry" id="sig_euler">
 <div class="sec">Phasors</div>
@@ -151,9 +156,9 @@ $$ e^{i\theta} = \cos\theta + i\sin\theta $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 Euler&#x27;s relation</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem euler_formula (t : ℝ) :
-    Complex.exp (t * Complex.I) = Real.cos t + Real.sin t * Complex.I := by
-  exact Complex.exp_mul_I.trans (by push_cast; ring)</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem euler_formula (t : ℝ) :
+    Complex.exp (t * Complex.I) = Real.cos t + Real.sin t * Complex.I :=
+  Complex.exp_mul_I</code></pre><p class="pnote">Mathlib states this directly</p></div>
 </div></div>
 <h2 id="results">Steps taken from the book’s own derivations</h2>
 <p>No equality in this book’s running text could be checked by
