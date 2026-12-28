@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Olympiad Physics &ndash; Verification</title>
-    <link rel="stylesheet" href="verify.css?v=ef042d00">
+    <link rel="stylesheet" href="verify.css?v=c6ffbb10">
     <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
     <script>
         window.MathJax = {
@@ -55,47 +55,58 @@ dropped rather than guessed at, so this page understates what is correct in the
 book: it is a record of what has been <em>checked</em>, not a claim that
 everything unlisted is unchecked-but-fine.</p>
 <h2 id="lean">On the Lean proofs</h2>
-<p class="caution">There is no Lean toolchain in the environment that
-builds this site, and no network route to fetch one, so <b>none of the Lean below
-has been compiled</b>. No sorry-freedom, axiom or kernel claim is made here. What
-is claimed is narrower and testable: every proof is complete (there is no
-<code>sorry</code> on this site), every statement says what the book says, and
-every tactic was chosen because a property of the goal was checked first, not
-because it looked plausible.</p>
+<div class="buildbox">
+<b>These proofs compile.</b> Every Lean theorem on this site is built on each
+change by <a href="https://github.com/anglil/anglil.github.io/actions/workflows/lean.yml">a
+GitHub Actions workflow</a> that pins the toolchain to whatever Mathlib master
+currently uses, fetches Mathlib and runs <code>lake build</code>. The last run
+built all 15 modules with
+<b>0 errors</b> and no <code>sorry</code>.
+<div class="meta">
+<a href="https://github.com/anglil/anglil.github.io/actions/runs/52253608120">run #5</a> &middot;
+toolchain <code>leanprover/lean4:v4.38.0-rc2</code> &middot;
+Mathlib <code>b7808c32e982</code> &middot;
+94 theorems &middot;
+sources in <a href="https://github.com/anglil/anglil.github.io/tree/master/lean">lean/</a>
+</div></div>
+<p>The proofs below are the files that workflow builds, character for character:
+the page and the Lake project are generated from one string, so a proof cannot
+be adjusted here and left stale there. What is <em>not</em> claimed is that
+Mathlib will never move underneath them &mdash; the workflow tracks master, so a
+later run can go red for reasons that have nothing to do with the mathematics.
+That is why it runs on every change rather than once.</p>
 <p>Each proof carries a tier saying how much is being asked of Lean. The tier is
-<em>derived from the proof text when this page is built</em>, not asserted by hand,
-so a badge cannot drift away from what its script actually does:</p>
+<em>derived from the proof text when this page is built</em>, not asserted by
+hand, so a badge cannot drift away from what its script actually does:</p>
 <p class="tierkey"><b>Tier A</b> &mdash; closes by a decision procedure alone
 (<code>ring</code>, <code>norm_num</code>, <code>field_simp</code>,
 <code>linear_combination</code>, <code>omega</code>, <code>decide</code>), naming
 no library lemma at all. Nothing in it can go stale.<br>
 <b>Tier B</b> &mdash; a decision procedure plus one or more settled Mathlib
 lemmas, such as <code>Real.exp_add</code> or
-<code>Real.sin_sq_add_cos_sq</code>. The arithmetic is still decided; the only
-exposure is a lemma name.<br>
+<code>Real.sin_sq_add_cos_sq</code>.<br>
 <b>Tier C</b> &mdash; applies a structural Mathlib result: a
-<code>HasDerivAt</code> combinator, an integral lemma, a matrix-inverse lemma.
-This is where a first build is likeliest to need adjusting.</p>
+<code>HasDerivAt</code> combinator, an integral lemma, a matrix-inverse
+lemma.</p>
 <p>The tactic is not guessed. An identity that is <em>rational in its atoms</em>
 falls to <code>field_simp</code> then <code>ring</code>, because Lean&rsquo;s
 <code>ring</code> already treats <code>Real.sqrt G</code> or
 <code>Real.sin x</code> as an opaque atom; that property is tested here before
-the tactic is chosen, by swapping every transcendental subterm for a fresh
-variable and re-checking the identity. Where the identity is not rational in its
-atoms, the cofactor for <code>linear_combination</code> is computed exactly by
-polynomial division against \(\sin^2+\cos^2-1\) and then verified by
-reconstructing the difference symbolically; if the reconstruction does not match,
-no proof is emitted at all rather than a hopeful one.</p>
-<p>Where a result&rsquo;s full form needs machinery that cannot be checked here
-&mdash; a limit, a convergence claim, an identity for a special function &mdash;
-the Lean statement is deliberately <b>narrowed to the algebraic core that was
-actually verified</b>, and the note under the proof says what was narrowed and
-what the full statement would additionally require. A smaller true theorem is
-worth more than a larger one that may not build. The full result still stands
-above it, with its own machine-checked evidence.</p>
-<p>What <em>has</em> been machine-checked is the symbolic and numeric
-verification above. That is the evidence on this page; the Lean is the
-formalisation it invites.</p>
+the tactic is chosen. Where the identity is not rational in its atoms, the
+cofactor for <code>linear_combination</code> is computed exactly by polynomial
+division and verified by reconstructing the difference symbolically; if the
+reconstruction does not match, no proof is emitted at all.</p>
+<p>Where a result&rsquo;s full form needs machinery that cannot be checked here,
+the Lean statement is <b>narrowed to the algebraic core that was verified</b>,
+and the note under the proof says what was narrowed. Where even that has no
+routine proof &mdash; a definite integral, a closed-form sum, a square root of a
+symbolic argument, or a step whose two sides are the same rational function
+written two ways &mdash; <b>no theorem is claimed at all</b>, and the executed
+check stands alone. That is why there are 94 theorems
+against 111 checked items: the gap is the part that has evidence but no honest
+one-line formalisation.</p>
+<p>What has been machine-checked twice over is the symbolic and numeric
+verification above. The Lean is the formalisation it invites, and now builds.</p>
 <h2 id="found">What this pass corrected</h2>
 <p>Running these checks over the book turned up one step that is not an identity.
 In the orbit derivation of chapter 1, the textbook had</p>
@@ -116,7 +127,7 @@ $$ \frac{GMm}{r^{2}} = m\omega^{2}r \;\Longrightarrow\; \frac{T^{2}}{r^{3}} = \f
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 T^2/r^3 depends only on GM, not on the orbit radius</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem kepler_third (G M r T : ℝ) (hr : r ≠ 0) (hT : T ≠ 0)
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem kepler_third (G M r T : ℝ) (hr : r ≠ 0) (hT : T ≠ 0)
     (hG : G ≠ 0) (hM : M ≠ 0) (h : G*M*T^2 = (2*Real.pi)^2 * r^3) :
     T^2/r^3 = 4*Real.pi^2/(G*M) := by
   field_simp
@@ -129,7 +140,7 @@ $$ \tfrac12 mv^{2} = \frac{GMm}{R} \;\Longrightarrow\; v = \sqrt{\frac{2GM}{R}} 
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 zero total energy gives v = sqrt(2GM/R)</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem escape_velocity (G M R : ℝ) (h : 0 ≤ 2*G*M/R) (hR : R ≠ 0) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem escape_velocity (G M R : ℝ) (h : 0 ≤ 2*G*M/R) (hR : R ≠ 0) :
     Real.sqrt (2*G*M/R)^2 / 2 = G*M/R := by
   rw [Real.sq_sqrt h]
   field_simp &lt;;&gt; ring</code></pre><p class="pnote">zero total energy gives v = &radic;(2GM/R)</p></div>
@@ -141,7 +152,7 @@ $$ I_{\text{dia}} = \int_0^{2\pi} R^{2}\sin^{2}\theta\,\frac{m\,d\theta}{2\pi} =
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 integrating R^2 sin^2(theta) around the ring gives mR^2/2</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem ring_inertia_diameter (m R : ℝ) (hpi : Real.pi ≠ 0) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem ring_inertia_diameter (m R : ℝ) (hpi : Real.pi ≠ 0) :
     (R^2 * m/(2*Real.pi)) * Real.pi = m*R^2/2 := by
   field_simp &lt;;&gt; ring</code></pre><p class="pnote">the integral of sin&sup2;&theta; over a full turn (0 to 2&pi;) is &pi;, so the ring&rsquo;s moment about a diameter is &frac12;mR&sup2;; the integral was computed symbolically and this is what it leaves</p></div>
 </div></div>
@@ -152,7 +163,7 @@ $$ v = \sqrt{\frac{T}{\rho}} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 v^2 rho = T, as the transverse wave equation requires</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem string_wave_speed (T rho : ℝ) (h : 0 ≤ T/rho) (hr : rho ≠ 0) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem string_wave_speed (T rho : ℝ) (h : 0 ≤ T/rho) (hr : rho ≠ 0) :
     Real.sqrt (T/rho)^2 * rho = T := by
   rw [Real.sq_sqrt h]
   field_simp</code></pre><p class="pnote">v&sup2;&rho; = T, as the transverse wave equation requires</p></div>
@@ -164,7 +175,7 @@ $$ R(\theta) = \frac{v^{2}\sin 2\theta}{g}, \qquad \arg\max R = \frac{\pi}{4} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the projectile range is stationary at 45 degrees</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem projectile_range_stationary (v g : ℝ) (hg : g ≠ 0) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem projectile_range_stationary (v g : ℝ) (hg : g ≠ 0) :
     v^2 * (2 * Real.cos (2*(Real.pi/4)))/g = 0 := by
   have h : 2*(Real.pi/4) = Real.pi/2 := by ring
   rw [h, Real.cos_pi_div_two]
@@ -180,7 +191,7 @@ $$ \frac{1}{2}\cdot\frac{1-\cos 2\theta}{\sin 2\theta} \;=\; \frac{1}{2}\tan\the
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: θ</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem olympiad_physics_ch01_01 (t : ℝ) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem olympiad_physics_ch01_01 (t : ℝ) :
     -4*Real.sin (t)*Real.cos (t) ^ 3 + 4*Real.sin (t)*Real.cos (t)
       = 4*Real.sin (t) ^ 3*Real.cos (t) := by
   linear_combination (-4*Real.sin (t)*Real.cos (t)) * Real.sin_sq_add_cos_sq (t)</code></pre><p class="pnote">true modulo sin&sup2;&nbsp;+&nbsp;cos&sup2;&nbsp;=&nbsp;1. The cofactor was found here by polynomial division and checked to reproduce the difference exactly, so <code>linear_combination</code> discharges the goal by <code>ring</code>. The book writes this with a tangent; it is expanded to sine over cosine first. The half-angle is named t, so that Real.cos_two_mul matches the double angle.</p></div>
@@ -192,7 +203,7 @@ $$ \frac{2v^2(1+\cos\varphi)}{\frac{v^2}{R}\sin\frac{\varphi}{2}} \;=\; 4R\frac{
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: R, ϕ</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch01_02 (R t : ℝ) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch01_02 (R t : ℝ) :
     4*R*Real.sin (t)*Real.cos (t) ^ 2
       = 4*R*Real.sin (t)*Real.cos (t) ^ 2 := by
   ring</code></pre><p class="pnote">a polynomial identity in sin t, cos t and the free variables once the denominators are cleared, so <code>ring</code> closes it and no side conditions are needed. The half-angle is named t, so that Real.cos_two_mul matches the double angle.</p></div>
@@ -204,7 +215,7 @@ $$ \frac{1}{2}m\frac{L^2}{m^2r^2\sin^2\theta} - \frac{GmM}{r} \;=\; \frac{L^2(1+
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: G, L, M, m, r, θ</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem olympiad_physics_ch01_03 (G L M m r t : ℝ) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem olympiad_physics_ch01_03 (G L M m r t : ℝ) :
     -16*G*M*m ^ 3*r ^ 3*Real.sin (t) ^ 6 + 8*L ^ 2*m*r ^ 2*Real.sin (t) ^ 4
       = -16*G*M*m ^ 3*r ^ 3*Real.sin (t) ^ 6 + 8*L ^ 2*m*r ^ 2*Real.sin (t) ^ 6 + 8*L ^ 2*m*r ^ 2*Real.sin (t) ^ 4*Real.cos (t) ^ 2 := by
   linear_combination (-8*L ^ 2*m*r ^ 2*Real.sin (t) ^ 4) * Real.sin_sq_add_cos_sq (t)</code></pre><p class="pnote">true modulo sin&sup2;&nbsp;+&nbsp;cos&sup2;&nbsp;=&nbsp;1. The cofactor was found here by polynomial division and checked to reproduce the difference exactly, so <code>linear_combination</code> discharges the goal by <code>ring</code>. The book writes this with a tangent; it is expanded to sine over cosine first. The half-angle is named t, so that Real.cos_two_mul matches the double angle.</p></div>
@@ -216,7 +227,7 @@ $$ \frac{L^2(1+\tan^2\theta)}{2mr^2\tan^2\theta} - \frac{GmM}{r} \;=\; \frac{L^2
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: G, L, M, m, r, θ</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch01_04 (G L M m r th : ℝ)
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch01_04 (G L M m r th : ℝ)
     (hda : 2*m*r ^ 2*Real.tan (th) ^ 2 ≠ 0)
     (hdb : 2*m*r ^ 2*Real.tan (th) ^ 2 ≠ 0) :
     (-2*G*M*m ^ 2*r*Real.tan (th) ^ 2 + L ^ 2*(Real.tan (th) ^ 2 + 1))/(2*m*r ^ 2*Real.tan (th) ^ 2)
@@ -231,7 +242,7 @@ $$ \frac{L^2}{2mr^2} / \left(E + \frac{GmM}{r} - \frac{L^2}{2mr^2}\right) \;=\; 
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: E, G, L, M, m, r</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>-- stated in the book as a calculus
+<div><h4>Lean 4 <span class="tag">no theorem claimed</span></h4><pre><code>-- stated in the book as a calculus
 -- result; see the check beside it</code></pre></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch01_06">
@@ -241,7 +252,7 @@ $$ \frac{\tan\alpha - \tan\theta}{1 + \tan\alpha\tan\theta} \;=\; -\frac{1}{\tan
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: α, θ</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch01_06 (a th : ℝ)
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch01_06 (a th : ℝ)
     (hda : Real.tan (a)*Real.tan (th) + 1 ≠ 0)
     (hdb : (Real.tan (a)*Real.tan (th) + 1)*Real.tan (a) ≠ 0) :
     (Real.tan (a) - Real.tan (th))/(Real.tan (a)*Real.tan (th) + 1)
@@ -256,7 +267,7 @@ $$ \frac{2\pi R^2 G\sigma}{Rr} x \, dx \cdot \frac{x^2+r^2-R^2}{2rx^3} \;=\; \fr
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: G, R, d, r, x, π, σ</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>-- stated in the book as a calculus
+<div><h4>Lean 4 <span class="tag">no theorem claimed</span></h4><pre><code>-- stated in the book as a calculus
 -- result; see the check beside it</code></pre></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch01_08">
@@ -266,7 +277,7 @@ $$ \frac{-\frac{m}{f}(P_0 - f v) + \frac{m P_0}{f}}{P_0 - f v} dv \;=\; \left(-\
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: P_0, d, f, m, v</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>-- stated in the book as a calculus
+<div><h4>Lean 4 <span class="tag">no theorem claimed</span></h4><pre><code>-- stated in the book as a calculus
 -- result; see the check beside it</code></pre></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch01_09">
@@ -276,7 +287,7 @@ $$ \left(T_0 + \frac{MgR}{L} \sin\theta\right) d\theta + \frac{MgR}{L} \sin\thet
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: L, M, R, T_0, d, g, θ</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>-- stated in the book as a calculus
+<div><h4>Lean 4 <span class="tag">no theorem claimed</span></h4><pre><code>-- stated in the book as a calculus
 -- result; see the check beside it</code></pre></div>
 </div></div>
 <h3 class="chap">ch02</h3>
@@ -287,7 +298,7 @@ $$ \frac{v}{\frac{v}{\nu}-\frac{v_S}{\nu}} \;=\; \frac{v}{v-v_S}\nu $$
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: v, v_S, ν</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>-- stated in the book as a calculus
+<div><h4>Lean 4 <span class="tag">no theorem claimed</span></h4><pre><code>-- stated in the book as a calculus
 -- result; see the check beside it</code></pre></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch02_02">
@@ -297,7 +308,7 @@ $$ \frac{qE_y \sqrt{1-v_0^2/c^2}\sqrt{1-v_0^2/c^2}}{1 + \frac{v_0(v_x-v_0)}{c^2-
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: E_y, c, q, v_0, v_x</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch02_02 (E_y c q v_0 v_x : ℝ)
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch02_02 (E_y c q v_0 v_x : ℝ)
     (hda : c ^ 2*(c ^ 2 - v_0*v_x + v_0*(-v_0 + v_x)) ≠ 0)
     (hdb : c ^ 2 ≠ 0) :
     (E_y*q*(c ^ 2 - v_0 ^ 2)*(c ^ 2 - v_0*v_x))/(c ^ 2*(c ^ 2 - v_0*v_x + v_0*(-v_0 + v_x)))
@@ -312,7 +323,7 @@ $$ \sqrt{(E_1 + m_{20} c^2)^2 - (P_1 c)^2} \;=\; \sqrt{E_1^2 - P_1^2 c^2 + m_{20
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: E_1, P_1, c, m_20</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>-- stated in the book as a calculus
+<div><h4>Lean 4 <span class="tag">no theorem claimed</span></h4><pre><code>-- stated in the book as a calculus
 -- result; see the check beside it</code></pre></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch02_04">
@@ -322,7 +333,7 @@ $$ \frac{\frac{P_1 c}{E_1 + m_{20} c^2}}{\sqrt{1 - \left(\frac{P_1 c}{E_1 + m_{2
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: E_1, P_1, c, m_20</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>-- stated in the book as a calculus
+<div><h4>Lean 4 <span class="tag">no theorem claimed</span></h4><pre><code>-- stated in the book as a calculus
 -- result; see the check beside it</code></pre></div>
 </div></div>
 <h3 class="chap">ch03</h3>
@@ -333,7 +344,7 @@ $$ \sqrt{\frac{\frac{h^2c^2}{\lambda^2}-m^2c^4}{c^2(c^2-v^2)}} \;=\; \sqrt{\frac
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: c, h, m, v, λ</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>-- stated in the book as a calculus
+<div><h4>Lean 4 <span class="tag">no theorem claimed</span></h4><pre><code>-- stated in the book as a calculus
 -- result; see the check beside it</code></pre></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch03_02">
@@ -343,7 +354,7 @@ $$ \frac{v - \frac{2uv}{u+v}}{u - \frac{2uv}{u+v}} \;=\; \frac{v^2-uv}{u^2-uv} $
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: u, v</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>-- stated in the book as a calculus
+<div><h4>Lean 4 <span class="tag">no theorem claimed</span></h4><pre><code>-- stated in the book as a calculus
 -- result; see the check beside it</code></pre></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch03_03">
@@ -353,7 +364,7 @@ $$ \frac{v^2-uv}{u^2-uv} \;=\; -\frac{v}{u} $$
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: u, v</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch03_03 (u v : ℝ)
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch03_03 (u v : ℝ)
     (hda : u*(u - v) ≠ 0)
     (hdb : u ≠ 0) :
     (v*(-u + v))/(u*(u - v))
@@ -368,7 +379,7 @@ $$ \frac{2nh - 2nh\sin^2\theta_2}{\cos\theta_2} - \frac{\lambda}{2} \;=\; \frac{
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: h, n, θ_2, λ</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>-- stated in the book as a calculus
+<div><h4>Lean 4 <span class="tag">no theorem claimed</span></h4><pre><code>-- stated in the book as a calculus
 -- result; see the check beside it</code></pre></div>
 </div></div>
 <div class="entry" id="olympiad_physics_ch03_05">
@@ -378,7 +389,7 @@ $$ \frac{2nh(1-\sin^2\theta_2)}{\cos\theta_2} - \frac{\lambda}{2} \;=\; 2nh\cos\
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: h, n, θ_2, λ</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem olympiad_physics_ch03_05 (h n th_2 lam : ℝ) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem olympiad_physics_ch03_05 (h n th_2 lam : ℝ) :
     -8*h*n*Real.sin (th_2) ^ 2 + 8*h*n - 2*lam*Real.cos (th_2)
       = 8*h*n*Real.cos (th_2) ^ 2 - 2*lam*Real.cos (th_2) := by
   linear_combination (-8*h*n) * Real.sin_sq_add_cos_sq (th_2)</code></pre><p class="pnote">true modulo sin&sup2;&nbsp;+&nbsp;cos&sup2;&nbsp;=&nbsp;1. The cofactor was found here by polynomial division and checked to reproduce the difference exactly, so <code>linear_combination</code> discharges the goal by <code>ring</code>.</p></div>
@@ -390,7 +401,7 @@ $$ -\frac{2\cos\alpha \sin\beta}{\sin\alpha\cos\alpha + \sin\beta\cos\beta} \;=\
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: α, β</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch03_06 (a b : ℝ) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch03_06 (a b : ℝ) :
     -4*Real.sin (a)*Real.sin (b)*Real.cos (a) ^ 2 - 4*Real.sin (b) ^ 2*Real.cos (a)*Real.cos (b)
       = -4*Real.sin (a)*Real.sin (b)*Real.cos (a) ^ 2 - 4*Real.sin (b) ^ 2*Real.cos (a)*Real.cos (b) := by
   ring</code></pre><p class="pnote">a polynomial identity in sin t, cos t and the free variables once the denominators are cleared, so <code>ring</code> closes it and no side conditions are needed.</p></div>
@@ -402,7 +413,7 @@ $$ -\frac{2\cos\alpha \sin\beta}{\frac{1}{2}(\sin 2\alpha + \sin 2\beta)} \;=\; 
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: α, β</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem olympiad_physics_ch03_07 (a b : ℝ) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem olympiad_physics_ch03_07 (a b : ℝ) :
     -4*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a)*Real.cos (b) - 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 2 - 4*Real.sin (a)*Real.sin (b)*Real.cos (a) ^ 2*Real.cos (b) ^ 2 - 4*Real.sin (b) ^ 2*Real.cos (a) ^ 3*Real.cos (b)
       = -4*Real.sin (a)*Real.sin (b)*Real.cos (a) ^ 2 - 4*Real.sin (b) ^ 2*Real.cos (a)*Real.cos (b) := by
   linear_combination (-4*Real.sin (a)*Real.sin (b) ^ 3 - 4*Real.sin (a)*Real.sin (b)*Real.cos (b) ^ 2 + 4*Real.sin (a)*Real.sin (b) - 4*Real.sin (b) ^ 2*Real.cos (a)*Real.cos (b)) * Real.sin_sq_add_cos_sq (a) + (4*Real.sin (a) ^ 3*Real.sin (b) - 4*Real.sin (a)*Real.sin (b)) * Real.sin_sq_add_cos_sq (b)</code></pre><p class="pnote">true modulo sin&sup2;&nbsp;+&nbsp;cos&sup2;&nbsp;=&nbsp;1. The cofactor was found here by polynomial division and checked to reproduce the difference exactly, so <code>linear_combination</code> discharges the goal by <code>ring</code>.</p></div>
@@ -414,7 +425,7 @@ $$ \frac{\sin\alpha\cos\alpha - \sin\beta\cos\beta}{\sin\alpha\cos\alpha + \sin\
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: α, β</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem olympiad_physics_ch03_08 (a b : ℝ) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem olympiad_physics_ch03_08 (a b : ℝ) :
     4*Real.sin (a) ^ 4*Real.cos (a) ^ 2*Real.cos (b) ^ 4 - 2*Real.sin (a) ^ 4*Real.cos (a) ^ 2*Real.cos (b) ^ 2 + 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a) ^ 3*Real.cos (b) ^ 3 - 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a) ^ 3*Real.cos (b) - 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) ^ 5 + 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) ^ 3 - 4*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 4*Real.cos (b) ^ 2 - 2*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 4 - 4*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 2*Real.cos (b) ^ 4 + 8*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 2*Real.cos (b) ^ 2 - 2*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (b) ^ 4 - 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 5*Real.cos (b) + 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 3*Real.cos (b) ^ 3 + 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 3*Real.cos (b) - 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a)*Real.cos (b) ^ 3 + 4*Real.sin (b) ^ 4*Real.cos (a) ^ 4*Real.cos (b) ^ 2 - 2*Real.sin (b) ^ 4*Real.cos (a) ^ 2*Real.cos (b) ^ 2
       = 4*Real.sin (a) ^ 4*Real.cos (a) ^ 2*Real.cos (b) ^ 4 - 2*Real.sin (a) ^ 4*Real.cos (a) ^ 2*Real.cos (b) ^ 2 - 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a) ^ 3*Real.cos (b) ^ 3 + 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a) ^ 3*Real.cos (b) + 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) ^ 5 - 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) ^ 3 - 4*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 4*Real.cos (b) ^ 2 - 2*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 4 - 4*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 2*Real.cos (b) ^ 4 + 8*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 2*Real.cos (b) ^ 2 - 2*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (b) ^ 4 + 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 5*Real.cos (b) - 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 3*Real.cos (b) ^ 3 - 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 3*Real.cos (b) + 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a)*Real.cos (b) ^ 3 + 4*Real.sin (b) ^ 4*Real.cos (a) ^ 4*Real.cos (b) ^ 2 - 2*Real.sin (b) ^ 4*Real.cos (a) ^ 2*Real.cos (b) ^ 2 := by
   linear_combination (8*Real.sin (a) ^ 3*Real.sin (b) ^ 3*Real.cos (a)*Real.cos (b) + 8*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) ^ 3 - 8*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) - 8*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 3*Real.cos (b) + 8*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a)*Real.cos (b) ^ 3) * Real.sin_sq_add_cos_sq (a) + (-8*Real.sin (a) ^ 5*Real.sin (b)*Real.cos (a)*Real.cos (b) - 8*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) ^ 3 + 8*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b)) * Real.sin_sq_add_cos_sq (b)</code></pre><p class="pnote">true modulo sin&sup2;&nbsp;+&nbsp;cos&sup2;&nbsp;=&nbsp;1. The cofactor was found here by polynomial division and checked to reproduce the difference exactly, so <code>linear_combination</code> discharges the goal by <code>ring</code>. The book writes this with a tangent; it is expanded to sine over cosine first.</p></div>
@@ -426,7 +437,7 @@ $$ \frac{2\sin\frac{\theta}{2}\cos\frac{\theta}{2}}{2\sin^2\frac{\theta}{2} + 2\
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: θ, λ, λ_c</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch03_09 (t lam lam_c : ℝ) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch03_09 (t lam lam_c : ℝ) :
     2*lam ^ 2*Real.sin (t) ^ 2*Real.cos (t) + 2*lam*lam_c*Real.sin (t) ^ 2*Real.cos (t)
       = 2*lam ^ 2*Real.sin (t) ^ 2*Real.cos (t) + 2*lam*lam_c*Real.sin (t) ^ 2*Real.cos (t) := by
   ring</code></pre><p class="pnote">a polynomial identity in sin t, cos t and the free variables once the denominators are cleared, so <code>ring</code> closes it and no side conditions are needed. The book writes this with a tangent; it is expanded to sine over cosine first. The half-angle is named t, so that Real.cos_two_mul matches the double angle.</p></div>
@@ -439,7 +450,7 @@ $$ \frac{q}{\varepsilon_r} - q \;=\; -\frac{\varepsilon_r-1}{\varepsilon_r} q $$
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: q, ϵ_r</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch05_01 (q e_r : ℝ)
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch05_01 (q e_r : ℝ)
     (hda : e_r ≠ 0)
     (hdb : e_r ≠ 0) :
     (q*(1 - e_r))/(e_r)
@@ -455,7 +466,7 @@ $$ \frac{I_0 \rho}{2\pi a} - \frac{I_0 \rho}{2\pi (\sqrt{2}a)} \;=\; \frac{(2-\s
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: I_0, a, π, ρ</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>-- stated in the book as a calculus
+<div><h4>Lean 4 <span class="tag">no theorem claimed</span></h4><pre><code>-- stated in the book as a calculus
 -- result; see the check beside it</code></pre></div>
 </div></div>
 <h3 class="chap">ch07</h3>
@@ -466,7 +477,7 @@ $$ R_x - \frac{R_x R_V}{R_x + R_V} \;=\; \frac{R_x^2}{R_x + R_V} $$
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: R_V, R_x</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>-- stated in the book as a calculus
+<div><h4>Lean 4 <span class="tag">no theorem claimed</span></h4><pre><code>-- stated in the book as a calculus
 -- result; see the check beside it</code></pre></div>
 </div></div>
 <h3 class="chap">ch09</h3>
@@ -477,7 +488,7 @@ $$ \sqrt{(I R)^2 + \left(I \omega L - I \frac{1}{\omega C}\right)^2} \;=\; I \sq
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: C, I, L, R, ω</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>-- stated in the book as a calculus
+<div><h4>Lean 4 <span class="tag">no theorem claimed</span></h4><pre><code>-- stated in the book as a calculus
 -- result; see the check beside it</code></pre></div>
 </div></div>
 <p class="built">Built 2026-12-28.</p>

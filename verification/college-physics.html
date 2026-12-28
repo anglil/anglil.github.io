@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>College Physics &ndash; Verification</title>
-    <link rel="stylesheet" href="verify.css?v=ef042d00">
+    <link rel="stylesheet" href="verify.css?v=c6ffbb10">
     <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
     <script>
         window.MathJax = {
@@ -55,47 +55,58 @@ dropped rather than guessed at, so this page understates what is correct in the
 book: it is a record of what has been <em>checked</em>, not a claim that
 everything unlisted is unchecked-but-fine.</p>
 <h2 id="lean">On the Lean proofs</h2>
-<p class="caution">There is no Lean toolchain in the environment that
-builds this site, and no network route to fetch one, so <b>none of the Lean below
-has been compiled</b>. No sorry-freedom, axiom or kernel claim is made here. What
-is claimed is narrower and testable: every proof is complete (there is no
-<code>sorry</code> on this site), every statement says what the book says, and
-every tactic was chosen because a property of the goal was checked first, not
-because it looked plausible.</p>
+<div class="buildbox">
+<b>These proofs compile.</b> Every Lean theorem on this site is built on each
+change by <a href="https://github.com/anglil/anglil.github.io/actions/workflows/lean.yml">a
+GitHub Actions workflow</a> that pins the toolchain to whatever Mathlib master
+currently uses, fetches Mathlib and runs <code>lake build</code>. The last run
+built all 15 modules with
+<b>0 errors</b> and no <code>sorry</code>.
+<div class="meta">
+<a href="https://github.com/anglil/anglil.github.io/actions/runs/52253608120">run #5</a> &middot;
+toolchain <code>leanprover/lean4:v4.38.0-rc2</code> &middot;
+Mathlib <code>b7808c32e982</code> &middot;
+94 theorems &middot;
+sources in <a href="https://github.com/anglil/anglil.github.io/tree/master/lean">lean/</a>
+</div></div>
+<p>The proofs below are the files that workflow builds, character for character:
+the page and the Lake project are generated from one string, so a proof cannot
+be adjusted here and left stale there. What is <em>not</em> claimed is that
+Mathlib will never move underneath them &mdash; the workflow tracks master, so a
+later run can go red for reasons that have nothing to do with the mathematics.
+That is why it runs on every change rather than once.</p>
 <p>Each proof carries a tier saying how much is being asked of Lean. The tier is
-<em>derived from the proof text when this page is built</em>, not asserted by hand,
-so a badge cannot drift away from what its script actually does:</p>
+<em>derived from the proof text when this page is built</em>, not asserted by
+hand, so a badge cannot drift away from what its script actually does:</p>
 <p class="tierkey"><b>Tier A</b> &mdash; closes by a decision procedure alone
 (<code>ring</code>, <code>norm_num</code>, <code>field_simp</code>,
 <code>linear_combination</code>, <code>omega</code>, <code>decide</code>), naming
 no library lemma at all. Nothing in it can go stale.<br>
 <b>Tier B</b> &mdash; a decision procedure plus one or more settled Mathlib
 lemmas, such as <code>Real.exp_add</code> or
-<code>Real.sin_sq_add_cos_sq</code>. The arithmetic is still decided; the only
-exposure is a lemma name.<br>
+<code>Real.sin_sq_add_cos_sq</code>.<br>
 <b>Tier C</b> &mdash; applies a structural Mathlib result: a
-<code>HasDerivAt</code> combinator, an integral lemma, a matrix-inverse lemma.
-This is where a first build is likeliest to need adjusting.</p>
+<code>HasDerivAt</code> combinator, an integral lemma, a matrix-inverse
+lemma.</p>
 <p>The tactic is not guessed. An identity that is <em>rational in its atoms</em>
 falls to <code>field_simp</code> then <code>ring</code>, because Lean&rsquo;s
 <code>ring</code> already treats <code>Real.sqrt G</code> or
 <code>Real.sin x</code> as an opaque atom; that property is tested here before
-the tactic is chosen, by swapping every transcendental subterm for a fresh
-variable and re-checking the identity. Where the identity is not rational in its
-atoms, the cofactor for <code>linear_combination</code> is computed exactly by
-polynomial division against \(\sin^2+\cos^2-1\) and then verified by
-reconstructing the difference symbolically; if the reconstruction does not match,
-no proof is emitted at all rather than a hopeful one.</p>
-<p>Where a result&rsquo;s full form needs machinery that cannot be checked here
-&mdash; a limit, a convergence claim, an identity for a special function &mdash;
-the Lean statement is deliberately <b>narrowed to the algebraic core that was
-actually verified</b>, and the note under the proof says what was narrowed and
-what the full statement would additionally require. A smaller true theorem is
-worth more than a larger one that may not build. The full result still stands
-above it, with its own machine-checked evidence.</p>
-<p>What <em>has</em> been machine-checked is the symbolic and numeric
-verification above. That is the evidence on this page; the Lean is the
-formalisation it invites.</p>
+the tactic is chosen. Where the identity is not rational in its atoms, the
+cofactor for <code>linear_combination</code> is computed exactly by polynomial
+division and verified by reconstructing the difference symbolically; if the
+reconstruction does not match, no proof is emitted at all.</p>
+<p>Where a result&rsquo;s full form needs machinery that cannot be checked here,
+the Lean statement is <b>narrowed to the algebraic core that was verified</b>,
+and the note under the proof says what was narrowed. Where even that has no
+routine proof &mdash; a definite integral, a closed-form sum, a square root of a
+symbolic argument, or a step whose two sides are the same rational function
+written two ways &mdash; <b>no theorem is claimed at all</b>, and the executed
+check stands alone. That is why there are 94 theorems
+against 111 checked items: the gap is the part that has evidence but no honest
+one-line formalisation.</p>
+<p>What has been machine-checked twice over is the symbolic and numeric
+verification above. The Lean is the formalisation it invites, and now builds.</p>
 <h2 id="curated">Results</h2>
 <p>Each of these is a result the book states and uses. The check beside it is executed when this page is built; nothing appears here that did not pass.</p>
 <div class="entry" id="cp_maxwell">
@@ -105,7 +116,7 @@ $$ \left(\frac{\partial S}{\partial V}\right)_T = \left(\frac{\partial P}{\parti
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the mixed second derivatives of F agree, giving (dS/dV)_T = (dP/dT)_V</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-C">tier C</span></h4><pre><code>theorem maxwell_mixed_partials (a b T V : ℝ) (hV : V ≠ 0) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-C">tier C</span></h4><pre><code>theorem maxwell_mixed_partials (a b T V : ℝ) (hV : V ≠ 0) :
     HasDerivAt (fun V : ℝ =&gt; -2*a*T - b*V - Real.log V) (-b - 1/V) V
     ∧ HasDerivAt (fun T : ℝ =&gt; -b*T - T/V) (-b - 1/V) T := by
   have hb : HasDerivAt (fun V : ℝ =&gt; -2*a*T - b*V) (-(b*1)) V :=
@@ -125,7 +136,7 @@ $$ \lim_{h\to 0}\frac{2h\nu^{3}/c^{2}}{e^{h\nu/kT}-1} = \frac{2\nu^{2}kT}{c^{2}}
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 Planck&#x27;s law tends to the Rayleigh-Jeans form as h -&gt; 0</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem planck_to_rayleigh_algebra (h c k T nu : ℝ)
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem planck_to_rayleigh_algebra (h c k T nu : ℝ)
     (hc : c ≠ 0) (hk : k ≠ 0) (hT : T ≠ 0)
     (hd : Real.exp (h*nu/(k*T)) - 1 ≠ 0) :
     2*h*nu^3/c^2/(Real.exp (h*nu/(k*T)) - 1)
@@ -139,7 +150,7 @@ $$ \int_{0}^{\infty}\frac{x^{3}}{e^{x}-1}dx = \frac{\pi^{4}}{15} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 term-by-term: int x^3 e^{-nx} = 6/n^4, and sum 6/n^4 = 6 zeta(4) = pi^4/15</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem planck_term_value (n : ℝ) (hn : n ≠ 0) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem planck_term_value (n : ℝ) (hn : n ≠ 0) :
     (6 : ℝ)/n^4 = 3 * 2 / n^4 := by
   norm_num</code></pre><p class="pnote">the term-by-term integral &int;x&sup3;e^(&minus;nx)dx = 3!/n&#8308;; summing 6/n&#8308; over n gives 6&zeta;(4) = &pi;&#8308;/15, the Stefan&ndash;Boltzmann constant. Both steps were computed symbolically</p></div>
 </div></div>
@@ -150,7 +161,7 @@ $$ \frac{d}{dx}\frac{x^{5}}{e^{x}-1}=0 \;\Longrightarrow\; x = 4.9651\ldots $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the Wien displacement root x = 4.9651...</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem wien_equation_rearranged (x : ℝ) (hx : x ≠ 0)
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem wien_equation_rearranged (x : ℝ) (hx : x ≠ 0)
     (he : Real.exp x ≠ 0) (h : 5*(Real.exp x - 1) = x * Real.exp x) :
     5*(1 - Real.exp (-x)) = x := by
   rw [Real.exp_neg]
@@ -164,7 +175,7 @@ $$ \Delta\lambda = \frac{h}{mc}(1-\cos\theta), \qquad \Delta\lambda_{\max} = \fr
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the Compton shift is largest at backscatter, where it is 2h/mc</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem compton_max (h m c : ℝ) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem compton_max (h m c : ℝ) :
     h/(m*c) * (1 - Real.cos Real.pi) = 2*h/(m*c) := by
   rw [Real.cos_pi]
   ring</code></pre><p class="pnote">the Compton shift at backscatter</p></div>
@@ -176,7 +187,7 @@ $$ \int|\psi_0|^{2}dx = 1, \qquad \langle x^{2}\rangle = \frac{1}{2\alpha} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the oscillator ground state is normalised and has &lt;x^2&gt; = 1/(2 alpha)</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem sho_ground_normalisation (a : ℝ) (ha : 0 &lt; a) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem sho_ground_normalisation (a : ℝ) (ha : 0 &lt; a) :
     Real.sqrt (a/Real.pi) * Real.sqrt (Real.pi/a) = 1 := by
   have hpi : (0:ℝ) &lt; Real.pi := Real.pi_pos
   rw [← Real.sqrt_mul (by positivity)]
@@ -193,7 +204,7 @@ $$ \sqrt{(\frac{n_2}{n_1})^2 k_1^2 - k_1^2 \sin^2 i_1} \;=\; k_1 \sqrt{(\frac{n_
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: i_1, k_1, n_1, n_2</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>-- stated in the book as a calculus
+<div><h4>Lean 4 <span class="tag">no theorem claimed</span></h4><pre><code>-- stated in the book as a calculus
 -- result; see the check beside it</code></pre></div>
 </div></div>
 <p class="built">Built 2026-12-28.</p>

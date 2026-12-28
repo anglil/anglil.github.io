@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Information Theory &ndash; Verification</title>
-    <link rel="stylesheet" href="verify.css?v=ef042d00">
+    <link rel="stylesheet" href="verify.css?v=c6ffbb10">
     <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
     <script>
         window.MathJax = {
@@ -55,47 +55,58 @@ dropped rather than guessed at, so this page understates what is correct in the
 book: it is a record of what has been <em>checked</em>, not a claim that
 everything unlisted is unchecked-but-fine.</p>
 <h2 id="lean">On the Lean proofs</h2>
-<p class="caution">There is no Lean toolchain in the environment that
-builds this site, and no network route to fetch one, so <b>none of the Lean below
-has been compiled</b>. No sorry-freedom, axiom or kernel claim is made here. What
-is claimed is narrower and testable: every proof is complete (there is no
-<code>sorry</code> on this site), every statement says what the book says, and
-every tactic was chosen because a property of the goal was checked first, not
-because it looked plausible.</p>
+<div class="buildbox">
+<b>These proofs compile.</b> Every Lean theorem on this site is built on each
+change by <a href="https://github.com/anglil/anglil.github.io/actions/workflows/lean.yml">a
+GitHub Actions workflow</a> that pins the toolchain to whatever Mathlib master
+currently uses, fetches Mathlib and runs <code>lake build</code>. The last run
+built all 15 modules with
+<b>0 errors</b> and no <code>sorry</code>.
+<div class="meta">
+<a href="https://github.com/anglil/anglil.github.io/actions/runs/52253608120">run #5</a> &middot;
+toolchain <code>leanprover/lean4:v4.38.0-rc2</code> &middot;
+Mathlib <code>b7808c32e982</code> &middot;
+94 theorems &middot;
+sources in <a href="https://github.com/anglil/anglil.github.io/tree/master/lean">lean/</a>
+</div></div>
+<p>The proofs below are the files that workflow builds, character for character:
+the page and the Lake project are generated from one string, so a proof cannot
+be adjusted here and left stale there. What is <em>not</em> claimed is that
+Mathlib will never move underneath them &mdash; the workflow tracks master, so a
+later run can go red for reasons that have nothing to do with the mathematics.
+That is why it runs on every change rather than once.</p>
 <p>Each proof carries a tier saying how much is being asked of Lean. The tier is
-<em>derived from the proof text when this page is built</em>, not asserted by hand,
-so a badge cannot drift away from what its script actually does:</p>
+<em>derived from the proof text when this page is built</em>, not asserted by
+hand, so a badge cannot drift away from what its script actually does:</p>
 <p class="tierkey"><b>Tier A</b> &mdash; closes by a decision procedure alone
 (<code>ring</code>, <code>norm_num</code>, <code>field_simp</code>,
 <code>linear_combination</code>, <code>omega</code>, <code>decide</code>), naming
 no library lemma at all. Nothing in it can go stale.<br>
 <b>Tier B</b> &mdash; a decision procedure plus one or more settled Mathlib
 lemmas, such as <code>Real.exp_add</code> or
-<code>Real.sin_sq_add_cos_sq</code>. The arithmetic is still decided; the only
-exposure is a lemma name.<br>
+<code>Real.sin_sq_add_cos_sq</code>.<br>
 <b>Tier C</b> &mdash; applies a structural Mathlib result: a
-<code>HasDerivAt</code> combinator, an integral lemma, a matrix-inverse lemma.
-This is where a first build is likeliest to need adjusting.</p>
+<code>HasDerivAt</code> combinator, an integral lemma, a matrix-inverse
+lemma.</p>
 <p>The tactic is not guessed. An identity that is <em>rational in its atoms</em>
 falls to <code>field_simp</code> then <code>ring</code>, because Lean&rsquo;s
 <code>ring</code> already treats <code>Real.sqrt G</code> or
 <code>Real.sin x</code> as an opaque atom; that property is tested here before
-the tactic is chosen, by swapping every transcendental subterm for a fresh
-variable and re-checking the identity. Where the identity is not rational in its
-atoms, the cofactor for <code>linear_combination</code> is computed exactly by
-polynomial division against \(\sin^2+\cos^2-1\) and then verified by
-reconstructing the difference symbolically; if the reconstruction does not match,
-no proof is emitted at all rather than a hopeful one.</p>
-<p>Where a result&rsquo;s full form needs machinery that cannot be checked here
-&mdash; a limit, a convergence claim, an identity for a special function &mdash;
-the Lean statement is deliberately <b>narrowed to the algebraic core that was
-actually verified</b>, and the note under the proof says what was narrowed and
-what the full statement would additionally require. A smaller true theorem is
-worth more than a larger one that may not build. The full result still stands
-above it, with its own machine-checked evidence.</p>
-<p>What <em>has</em> been machine-checked is the symbolic and numeric
-verification above. That is the evidence on this page; the Lean is the
-formalisation it invites.</p>
+the tactic is chosen. Where the identity is not rational in its atoms, the
+cofactor for <code>linear_combination</code> is computed exactly by polynomial
+division and verified by reconstructing the difference symbolically; if the
+reconstruction does not match, no proof is emitted at all.</p>
+<p>Where a result&rsquo;s full form needs machinery that cannot be checked here,
+the Lean statement is <b>narrowed to the algebraic core that was verified</b>,
+and the note under the proof says what was narrowed. Where even that has no
+routine proof &mdash; a definite integral, a closed-form sum, a square root of a
+symbolic argument, or a step whose two sides are the same rational function
+written two ways &mdash; <b>no theorem is claimed at all</b>, and the executed
+check stands alone. That is why there are 94 theorems
+against 111 checked items: the gap is the part that has evidence but no honest
+one-line formalisation.</p>
+<p>What has been machine-checked twice over is the symbolic and numeric
+verification above. The Lean is the formalisation it invites, and now builds.</p>
 <h2 id="curated">Results</h2>
 <p>Each of these is a result the book states and uses. The check beside it is executed when this page is built; nothing appears here that did not pass.</p>
 <div class="entry" id="it_entropy_symmetry">
@@ -105,7 +116,7 @@ $$ H(p) = H(1-p) $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 H(p) - H(1-p) simplifies to 0</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem binary_entropy_symm (p : ℝ) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem binary_entropy_symm (p : ℝ) :
     -p * Real.logb 2 p - (1-p) * Real.logb 2 (1-p)
       = -(1-p) * Real.logb 2 (1-p) - (1-(1-p)) * Real.logb 2 (1-(1-p)) := by
   have h : (1 : ℝ) - (1 - p) = p := by ring
@@ -119,7 +130,7 @@ $$ \max_{p} H(p) = H\!\left(\tfrac12\right) = 1 \text{ bit} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 dH/dp = 0 only at p = 1/2, where H = 1 bit</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem binEntropy_half_eq_one :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem binEntropy_half_eq_one :
     -(1/2 : ℝ) * Real.logb 2 (1/2) - (1/2) * Real.logb 2 (1/2) = 1 := by
   have h : Real.logb 2 ((1:ℝ)/2) = -1 := by
     rw [one_div, Real.logb_inv, Real.logb_self_eq_one] &lt;;&gt; norm_num
@@ -133,7 +144,7 @@ $$ \frac{d^2H}{dp^2} &lt; 0 \quad (0 &lt; p &lt; 1) $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 H &lt; 0 on (0,1): the entropy is concave</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-C">tier C</span></h4><pre><code>theorem binEntropy_second_deriv_denom_pos (p : ℝ)
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-C">tier C</span></h4><pre><code>theorem binEntropy_second_deriv_denom_pos (p : ℝ)
     (h0 : 0 &lt; p) (h1 : p &lt; 1) : 0 &lt; p * (1 - p) * Real.log 2 := by
   have h2 : 0 &lt; Real.log 2 := Real.log_pos (by norm_num)
   have h3 : 0 &lt; 1 - p := by linarith
@@ -146,7 +157,7 @@ $$ D(p\,\|\,q) \ge 0, \qquad D(p\,\|\,q) = 0 \iff p = q $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 D(p||q) = 0 and dD/dq = 0 at q = p, and D is convex in q</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem kl_two_point_bound (p q : ℝ) (hp : 0 &lt; p) (hq : 0 &lt; q) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem kl_two_point_bound (p q : ℝ) (hp : 0 &lt; p) (hq : 0 &lt; q) :
     Real.log (q/p) ≤ q/p - 1 :=
   Real.log_le_sub_one_of_pos (by positivity)</code></pre><p class="pnote">the inequality the two-point Gibbs argument rests on, log&nbsp;x &le; x&nbsp;&minus;&nbsp;1. Applying it to each outcome and adding gives D(p&#8214;q) &ge; 0</p></div>
 </div></div>
@@ -157,7 +168,7 @@ $$ C = \max_{P_X} I(X;Y) = 1 - H(p) $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 I(X;Y) is stationary at a uniform input, where it equals 1 - H(p)</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem bsc_uniform_input_gives_uniform_output (p : ℝ) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem bsc_uniform_input_gives_uniform_output (p : ℝ) :
     (1/2 : ℝ) * (1-p) + (1 - 1/2) * p = 1/2 := by
   ring</code></pre><p class="pnote">the step that makes the capacity 1&nbsp;&minus;&nbsp;H(p): a uniform input through a symmetric channel gives a uniform output whatever the crossover probability, so H(Y) = 1 and I(X;Y) = 1&nbsp;&minus;&nbsp;H(p)</p></div>
 </div></div>
@@ -168,7 +179,7 @@ $$ \arg\max_{P} H(P) = \left(\tfrac13,\tfrac13,\tfrac13\right) $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the only stationary point of H on the 3-simplex is uniform</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem uniform_entropy_three :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem uniform_entropy_three :
     -3 * ((1/3 : ℝ) * Real.logb 2 (1/3)) = Real.logb 2 3 := by
   have h : Real.logb 2 ((1:ℝ)/3) = -Real.logb 2 3 := by
     rw [one_div, Real.logb_inv]

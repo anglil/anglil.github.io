@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mathematical Physics &ndash; Verification</title>
-    <link rel="stylesheet" href="verify.css?v=ef042d00">
+    <link rel="stylesheet" href="verify.css?v=c6ffbb10">
     <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
     <script>
         window.MathJax = {
@@ -55,47 +55,58 @@ dropped rather than guessed at, so this page understates what is correct in the
 book: it is a record of what has been <em>checked</em>, not a claim that
 everything unlisted is unchecked-but-fine.</p>
 <h2 id="lean">On the Lean proofs</h2>
-<p class="caution">There is no Lean toolchain in the environment that
-builds this site, and no network route to fetch one, so <b>none of the Lean below
-has been compiled</b>. No sorry-freedom, axiom or kernel claim is made here. What
-is claimed is narrower and testable: every proof is complete (there is no
-<code>sorry</code> on this site), every statement says what the book says, and
-every tactic was chosen because a property of the goal was checked first, not
-because it looked plausible.</p>
+<div class="buildbox">
+<b>These proofs compile.</b> Every Lean theorem on this site is built on each
+change by <a href="https://github.com/anglil/anglil.github.io/actions/workflows/lean.yml">a
+GitHub Actions workflow</a> that pins the toolchain to whatever Mathlib master
+currently uses, fetches Mathlib and runs <code>lake build</code>. The last run
+built all 15 modules with
+<b>0 errors</b> and no <code>sorry</code>.
+<div class="meta">
+<a href="https://github.com/anglil/anglil.github.io/actions/runs/52253608120">run #5</a> &middot;
+toolchain <code>leanprover/lean4:v4.38.0-rc2</code> &middot;
+Mathlib <code>b7808c32e982</code> &middot;
+94 theorems &middot;
+sources in <a href="https://github.com/anglil/anglil.github.io/tree/master/lean">lean/</a>
+</div></div>
+<p>The proofs below are the files that workflow builds, character for character:
+the page and the Lake project are generated from one string, so a proof cannot
+be adjusted here and left stale there. What is <em>not</em> claimed is that
+Mathlib will never move underneath them &mdash; the workflow tracks master, so a
+later run can go red for reasons that have nothing to do with the mathematics.
+That is why it runs on every change rather than once.</p>
 <p>Each proof carries a tier saying how much is being asked of Lean. The tier is
-<em>derived from the proof text when this page is built</em>, not asserted by hand,
-so a badge cannot drift away from what its script actually does:</p>
+<em>derived from the proof text when this page is built</em>, not asserted by
+hand, so a badge cannot drift away from what its script actually does:</p>
 <p class="tierkey"><b>Tier A</b> &mdash; closes by a decision procedure alone
 (<code>ring</code>, <code>norm_num</code>, <code>field_simp</code>,
 <code>linear_combination</code>, <code>omega</code>, <code>decide</code>), naming
 no library lemma at all. Nothing in it can go stale.<br>
 <b>Tier B</b> &mdash; a decision procedure plus one or more settled Mathlib
 lemmas, such as <code>Real.exp_add</code> or
-<code>Real.sin_sq_add_cos_sq</code>. The arithmetic is still decided; the only
-exposure is a lemma name.<br>
+<code>Real.sin_sq_add_cos_sq</code>.<br>
 <b>Tier C</b> &mdash; applies a structural Mathlib result: a
-<code>HasDerivAt</code> combinator, an integral lemma, a matrix-inverse lemma.
-This is where a first build is likeliest to need adjusting.</p>
+<code>HasDerivAt</code> combinator, an integral lemma, a matrix-inverse
+lemma.</p>
 <p>The tactic is not guessed. An identity that is <em>rational in its atoms</em>
 falls to <code>field_simp</code> then <code>ring</code>, because Lean&rsquo;s
 <code>ring</code> already treats <code>Real.sqrt G</code> or
 <code>Real.sin x</code> as an opaque atom; that property is tested here before
-the tactic is chosen, by swapping every transcendental subterm for a fresh
-variable and re-checking the identity. Where the identity is not rational in its
-atoms, the cofactor for <code>linear_combination</code> is computed exactly by
-polynomial division against \(\sin^2+\cos^2-1\) and then verified by
-reconstructing the difference symbolically; if the reconstruction does not match,
-no proof is emitted at all rather than a hopeful one.</p>
-<p>Where a result&rsquo;s full form needs machinery that cannot be checked here
-&mdash; a limit, a convergence claim, an identity for a special function &mdash;
-the Lean statement is deliberately <b>narrowed to the algebraic core that was
-actually verified</b>, and the note under the proof says what was narrowed and
-what the full statement would additionally require. A smaller true theorem is
-worth more than a larger one that may not build. The full result still stands
-above it, with its own machine-checked evidence.</p>
-<p>What <em>has</em> been machine-checked is the symbolic and numeric
-verification above. That is the evidence on this page; the Lean is the
-formalisation it invites.</p>
+the tactic is chosen. Where the identity is not rational in its atoms, the
+cofactor for <code>linear_combination</code> is computed exactly by polynomial
+division and verified by reconstructing the difference symbolically; if the
+reconstruction does not match, no proof is emitted at all.</p>
+<p>Where a result&rsquo;s full form needs machinery that cannot be checked here,
+the Lean statement is <b>narrowed to the algebraic core that was verified</b>,
+and the note under the proof says what was narrowed. Where even that has no
+routine proof &mdash; a definite integral, a closed-form sum, a square root of a
+symbolic argument, or a step whose two sides are the same rational function
+written two ways &mdash; <b>no theorem is claimed at all</b>, and the executed
+check stands alone. That is why there are 94 theorems
+against 111 checked items: the gap is the part that has evidence but no honest
+one-line formalisation.</p>
+<p>What has been machine-checked twice over is the symbolic and numeric
+verification above. The Lean is the formalisation it invites, and now builds.</p>
 <h2 id="curated">Results</h2>
 <p>Each of these is a result the book states and uses. The check beside it is executed when this page is built; nothing appears here that did not pass.</p>
 <div class="entry" id="mp_gamma_half">
@@ -105,7 +116,7 @@ $$ \Gamma\!\left(\tfrac12\right) = \sqrt{\pi} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 Gamma(1/2) = sqrt(pi)</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem gamma_one_half : Real.Gamma (1/2) = Real.sqrt Real.pi :=
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem gamma_one_half : Real.Gamma (1/2) = Real.sqrt Real.pi :=
   Real.Gamma_one_half_eq</code></pre><p class="pnote">Mathlib states this directly</p></div>
 </div></div>
 <div class="entry" id="mp_gamma_factorial">
@@ -115,7 +126,7 @@ $$ \Gamma(n+1) = n! $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 Gamma(n+1) = n! at n = 7</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem gamma_nat_succ (n : ℕ) : Real.Gamma (n+1) = n.factorial := by
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem gamma_nat_succ (n : ℕ) : Real.Gamma (n+1) = n.factorial := by
   simpa using Real.Gamma_nat_eq_factorial n</code></pre><p class="pnote">Mathlib&rsquo;s Gamma_nat_eq_factorial</p></div>
 </div></div>
 <div class="entry" id="mp_legendre_orth">
@@ -125,7 +136,7 @@ $$ \int_{-1}^{1}P_m(x)P_n(x)\,dx = \frac{2}{2n+1}\delta_{mn} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the Legendre polynomials P0..P3 are orthogonal with norm 2/(2n+1)</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-C">tier C</span></h4><pre><code>theorem legendre_norm_one : ∫ x in (-1:ℝ)..1, x^2 = 2/3 := by
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-C">tier C</span></h4><pre><code>theorem legendre_norm_one : ∫ x in (-1:ℝ)..1, x^2 = 2/3 := by
   rw [integral_pow]
   norm_num</code></pre><p class="pnote">the norm of P&#8321;(x) = x on [&minus;1,1] is 2/3 = 2/(2&middot;1+1), the n = 1 case of the orthogonality relation; the full orthogonality was checked symbolically for P&#8320;&hellip;P&#8323;</p></div>
 </div></div>
@@ -136,7 +147,7 @@ $$ b_n = \frac{2}{\pi}\int_0^{\pi}\sin nx\,dx = \begin{cases}\frac{4}{n\pi} & n 
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the square wave has only odd harmonics, with b_n = 4/(n pi)</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem square_wave_cos_at_odd (n : ℕ) (hn : Odd n) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem square_wave_cos_at_odd (n : ℕ) (hn : Odd n) :
     Real.cos (n * Real.pi) = -1 := by
   rw [Real.cos_nat_mul_pi]
   simpa using hn.neg_one_pow</code></pre><p class="pnote">the coefficient b&#8345; = (2/&pi;)(1&minus;cos&nbsp;n&pi;)/n is 4/(n&pi;) for odd n and 0 for even n; this is the fact that decides which</p></div>
@@ -148,7 +159,7 @@ $$ J_0'(x) = -J_1(x) $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 J0&#x27;(x) = -J1(x)</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem bessel_series_coefficient (k : ℕ) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem bessel_series_coefficient (k : ℕ) :
     ((k:ℝ)+1) * 2 / ((k+1) * (k+1)) = 2 / ((k:ℝ)+1) := by
   have h : ((k:ℝ)+1) ≠ 0 := by positivity
   field_simp &lt;;&gt; ring</code></pre><p class="pnote">J&#8320;&prime;(x) = &minus;J&#8321;(x) term by term; this is the factorial bookkeeping that matches the k-th coefficient of the differentiated J&#8320; series to the k-th coefficient of &minus;J&#8321;</p></div>
@@ -163,7 +174,7 @@ $$ \frac{1}{4} + l(l+1) \;=\; \left(l + \frac{1}{2}\right)^2 $$
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: l</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem mathematical_physics_index_01 (l : ℝ) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem mathematical_physics_index_01 (l : ℝ) :
     (4*l*(l + 1) + 1)/(4)
       = ((2*l + 1) ^ 2)/(4) := by
   rw [div_eq_div_iff (by norm_num) (by norm_num)]

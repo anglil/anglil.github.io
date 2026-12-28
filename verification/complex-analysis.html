@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Complex Analysis &ndash; Verification</title>
-    <link rel="stylesheet" href="verify.css?v=ef042d00">
+    <link rel="stylesheet" href="verify.css?v=c6ffbb10">
     <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
     <script>
         window.MathJax = {
@@ -55,47 +55,58 @@ dropped rather than guessed at, so this page understates what is correct in the
 book: it is a record of what has been <em>checked</em>, not a claim that
 everything unlisted is unchecked-but-fine.</p>
 <h2 id="lean">On the Lean proofs</h2>
-<p class="caution">There is no Lean toolchain in the environment that
-builds this site, and no network route to fetch one, so <b>none of the Lean below
-has been compiled</b>. No sorry-freedom, axiom or kernel claim is made here. What
-is claimed is narrower and testable: every proof is complete (there is no
-<code>sorry</code> on this site), every statement says what the book says, and
-every tactic was chosen because a property of the goal was checked first, not
-because it looked plausible.</p>
+<div class="buildbox">
+<b>These proofs compile.</b> Every Lean theorem on this site is built on each
+change by <a href="https://github.com/anglil/anglil.github.io/actions/workflows/lean.yml">a
+GitHub Actions workflow</a> that pins the toolchain to whatever Mathlib master
+currently uses, fetches Mathlib and runs <code>lake build</code>. The last run
+built all 15 modules with
+<b>0 errors</b> and no <code>sorry</code>.
+<div class="meta">
+<a href="https://github.com/anglil/anglil.github.io/actions/runs/52253608120">run #5</a> &middot;
+toolchain <code>leanprover/lean4:v4.38.0-rc2</code> &middot;
+Mathlib <code>b7808c32e982</code> &middot;
+94 theorems &middot;
+sources in <a href="https://github.com/anglil/anglil.github.io/tree/master/lean">lean/</a>
+</div></div>
+<p>The proofs below are the files that workflow builds, character for character:
+the page and the Lake project are generated from one string, so a proof cannot
+be adjusted here and left stale there. What is <em>not</em> claimed is that
+Mathlib will never move underneath them &mdash; the workflow tracks master, so a
+later run can go red for reasons that have nothing to do with the mathematics.
+That is why it runs on every change rather than once.</p>
 <p>Each proof carries a tier saying how much is being asked of Lean. The tier is
-<em>derived from the proof text when this page is built</em>, not asserted by hand,
-so a badge cannot drift away from what its script actually does:</p>
+<em>derived from the proof text when this page is built</em>, not asserted by
+hand, so a badge cannot drift away from what its script actually does:</p>
 <p class="tierkey"><b>Tier A</b> &mdash; closes by a decision procedure alone
 (<code>ring</code>, <code>norm_num</code>, <code>field_simp</code>,
 <code>linear_combination</code>, <code>omega</code>, <code>decide</code>), naming
 no library lemma at all. Nothing in it can go stale.<br>
 <b>Tier B</b> &mdash; a decision procedure plus one or more settled Mathlib
 lemmas, such as <code>Real.exp_add</code> or
-<code>Real.sin_sq_add_cos_sq</code>. The arithmetic is still decided; the only
-exposure is a lemma name.<br>
+<code>Real.sin_sq_add_cos_sq</code>.<br>
 <b>Tier C</b> &mdash; applies a structural Mathlib result: a
-<code>HasDerivAt</code> combinator, an integral lemma, a matrix-inverse lemma.
-This is where a first build is likeliest to need adjusting.</p>
+<code>HasDerivAt</code> combinator, an integral lemma, a matrix-inverse
+lemma.</p>
 <p>The tactic is not guessed. An identity that is <em>rational in its atoms</em>
 falls to <code>field_simp</code> then <code>ring</code>, because Lean&rsquo;s
 <code>ring</code> already treats <code>Real.sqrt G</code> or
 <code>Real.sin x</code> as an opaque atom; that property is tested here before
-the tactic is chosen, by swapping every transcendental subterm for a fresh
-variable and re-checking the identity. Where the identity is not rational in its
-atoms, the cofactor for <code>linear_combination</code> is computed exactly by
-polynomial division against \(\sin^2+\cos^2-1\) and then verified by
-reconstructing the difference symbolically; if the reconstruction does not match,
-no proof is emitted at all rather than a hopeful one.</p>
-<p>Where a result&rsquo;s full form needs machinery that cannot be checked here
-&mdash; a limit, a convergence claim, an identity for a special function &mdash;
-the Lean statement is deliberately <b>narrowed to the algebraic core that was
-actually verified</b>, and the note under the proof says what was narrowed and
-what the full statement would additionally require. A smaller true theorem is
-worth more than a larger one that may not build. The full result still stands
-above it, with its own machine-checked evidence.</p>
-<p>What <em>has</em> been machine-checked is the symbolic and numeric
-verification above. That is the evidence on this page; the Lean is the
-formalisation it invites.</p>
+the tactic is chosen. Where the identity is not rational in its atoms, the
+cofactor for <code>linear_combination</code> is computed exactly by polynomial
+division and verified by reconstructing the difference symbolically; if the
+reconstruction does not match, no proof is emitted at all.</p>
+<p>Where a result&rsquo;s full form needs machinery that cannot be checked here,
+the Lean statement is <b>narrowed to the algebraic core that was verified</b>,
+and the note under the proof says what was narrowed. Where even that has no
+routine proof &mdash; a definite integral, a closed-form sum, a square root of a
+symbolic argument, or a step whose two sides are the same rational function
+written two ways &mdash; <b>no theorem is claimed at all</b>, and the executed
+check stands alone. That is why there are 94 theorems
+against 111 checked items: the gap is the part that has evidence but no honest
+one-line formalisation.</p>
+<p>What has been machine-checked twice over is the symbolic and numeric
+verification above. The Lean is the formalisation it invites, and now builds.</p>
 <h2 id="curated">Results</h2>
 <p>Each of these is a result the book states and uses. The check beside it is executed when this page is built; nothing appears here that did not pass.</p>
 <div class="entry" id="cx_poisson">
@@ -105,7 +116,7 @@ $$ \int_{-\infty}^{\infty}\frac{dx}{1+x^{2}} = \pi $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the integral of 1/(1+x^2) over the line is pi</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-C">tier C</span></h4><pre><code>theorem arctan_integral (a b : ℝ) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-C">tier C</span></h4><pre><code>theorem arctan_integral (a b : ℝ) :
     ∫ x in a..b, 1/(1 + x^2) = Real.arctan b - Real.arctan a :=
   integral_one_div_one_add_sq</code></pre><p class="pnote">Mathlib has this integral by name</p></div>
 </div></div>
@@ -116,7 +127,7 @@ $$ \operatorname*{Res}_{z=i}\frac{1}{z^{2}+1} = \frac{1}{2i} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 residue of 1/(z^2+1) at z = i</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem residue_at_i : (1 : ℂ)/(2*Complex.I) = -Complex.I/2 := by
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem residue_at_i : (1 : ℂ)/(2*Complex.I) = -Complex.I/2 := by
   have h : Complex.I ^ 2 = -1 := Complex.I_sq
   field_simp
   linear_combination h</code></pre><p class="pnote">the residue of 1/(z&sup2;+1) at z = i is 1/2i, which is &minus;i/2</p></div>
@@ -128,7 +139,7 @@ $$ u_x = v_y,\qquad u_y = -v_x $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 z^2 satisfies the Cauchy-Riemann equations</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-C">tier C</span></h4><pre><code>theorem sq_cauchy_riemann (u v : ℝ) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-C">tier C</span></h4><pre><code>theorem sq_cauchy_riemann (u v : ℝ) :
     HasDerivAt (fun u : ℝ =&gt; u^2 - v^2) (2*u) u
     ∧ HasDerivAt (fun v : ℝ =&gt; 2*u*v) (2*u) v := by
   constructor
@@ -142,7 +153,7 @@ $$ \int_{-\infty}^{\infty}e^{-x^{2}}dx = \sqrt{\pi} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the Gaussian integral</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-C">tier C</span></h4><pre><code>theorem gaussian_integral : ∫ x : ℝ, Real.exp (-x^2) = Real.sqrt Real.pi := by
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-C">tier C</span></h4><pre><code>theorem gaussian_integral : ∫ x : ℝ, Real.exp (-x^2) = Real.sqrt Real.pi := by
   simpa using integral_gaussian 1</code></pre><p class="pnote">Mathlib&rsquo;s integral_gaussian at b = 1</p></div>
 </div></div>
 <div class="entry" id="cx_winding">
@@ -152,7 +163,7 @@ $$ \frac{1}{2\pi i}\oint_{|z|=1}\frac{dz}{z} = 1 $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the winding integral of 1/z around the unit circle</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem winding_integrand (th : ℝ) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem winding_integrand (th : ℝ) :
     (Complex.I * Complex.exp (th*Complex.I)) / Complex.exp (th*Complex.I) = Complex.I := by
   rw [mul_div_assoc, div_self (Complex.exp_ne_zero _), mul_one]</code></pre><p class="pnote">parametrising the unit circle as e^(i&theta;) turns the integrand of &oint;dz/z into the constant i; integrating over 0&hellip;2&pi; and dividing by 2&pi;i gives 1</p></div>
 </div></div>
@@ -166,7 +177,7 @@ $$ \tan z \;=\; \frac{\sin z}{\cos z} $$
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: z</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem complex_analysis_index_01 (t : ℝ) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem complex_analysis_index_01 (t : ℝ) :
     2*Real.sin (t) ^ 2*Real.cos (t)
       = 2*Real.sin (t) ^ 2*Real.cos (t) := by
   ring</code></pre><p class="pnote">a polynomial identity in sin t, cos t and the free variables once the denominators are cleared, so <code>ring</code> closes it and no side conditions are needed. The book writes this with a tangent; it is expanded to sine over cosine first. The half-angle is named t, so that Real.cos_two_mul matches the double angle.</p></div>

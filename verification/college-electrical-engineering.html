@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>College Electrical Engineering &ndash; Verification</title>
-    <link rel="stylesheet" href="verify.css?v=ef042d00">
+    <link rel="stylesheet" href="verify.css?v=c6ffbb10">
     <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
     <script>
         window.MathJax = {
@@ -55,47 +55,58 @@ dropped rather than guessed at, so this page understates what is correct in the
 book: it is a record of what has been <em>checked</em>, not a claim that
 everything unlisted is unchecked-but-fine.</p>
 <h2 id="lean">On the Lean proofs</h2>
-<p class="caution">There is no Lean toolchain in the environment that
-builds this site, and no network route to fetch one, so <b>none of the Lean below
-has been compiled</b>. No sorry-freedom, axiom or kernel claim is made here. What
-is claimed is narrower and testable: every proof is complete (there is no
-<code>sorry</code> on this site), every statement says what the book says, and
-every tactic was chosen because a property of the goal was checked first, not
-because it looked plausible.</p>
+<div class="buildbox">
+<b>These proofs compile.</b> Every Lean theorem on this site is built on each
+change by <a href="https://github.com/anglil/anglil.github.io/actions/workflows/lean.yml">a
+GitHub Actions workflow</a> that pins the toolchain to whatever Mathlib master
+currently uses, fetches Mathlib and runs <code>lake build</code>. The last run
+built all 15 modules with
+<b>0 errors</b> and no <code>sorry</code>.
+<div class="meta">
+<a href="https://github.com/anglil/anglil.github.io/actions/runs/52253608120">run #5</a> &middot;
+toolchain <code>leanprover/lean4:v4.38.0-rc2</code> &middot;
+Mathlib <code>b7808c32e982</code> &middot;
+94 theorems &middot;
+sources in <a href="https://github.com/anglil/anglil.github.io/tree/master/lean">lean/</a>
+</div></div>
+<p>The proofs below are the files that workflow builds, character for character:
+the page and the Lake project are generated from one string, so a proof cannot
+be adjusted here and left stale there. What is <em>not</em> claimed is that
+Mathlib will never move underneath them &mdash; the workflow tracks master, so a
+later run can go red for reasons that have nothing to do with the mathematics.
+That is why it runs on every change rather than once.</p>
 <p>Each proof carries a tier saying how much is being asked of Lean. The tier is
-<em>derived from the proof text when this page is built</em>, not asserted by hand,
-so a badge cannot drift away from what its script actually does:</p>
+<em>derived from the proof text when this page is built</em>, not asserted by
+hand, so a badge cannot drift away from what its script actually does:</p>
 <p class="tierkey"><b>Tier A</b> &mdash; closes by a decision procedure alone
 (<code>ring</code>, <code>norm_num</code>, <code>field_simp</code>,
 <code>linear_combination</code>, <code>omega</code>, <code>decide</code>), naming
 no library lemma at all. Nothing in it can go stale.<br>
 <b>Tier B</b> &mdash; a decision procedure plus one or more settled Mathlib
 lemmas, such as <code>Real.exp_add</code> or
-<code>Real.sin_sq_add_cos_sq</code>. The arithmetic is still decided; the only
-exposure is a lemma name.<br>
+<code>Real.sin_sq_add_cos_sq</code>.<br>
 <b>Tier C</b> &mdash; applies a structural Mathlib result: a
-<code>HasDerivAt</code> combinator, an integral lemma, a matrix-inverse lemma.
-This is where a first build is likeliest to need adjusting.</p>
+<code>HasDerivAt</code> combinator, an integral lemma, a matrix-inverse
+lemma.</p>
 <p>The tactic is not guessed. An identity that is <em>rational in its atoms</em>
 falls to <code>field_simp</code> then <code>ring</code>, because Lean&rsquo;s
 <code>ring</code> already treats <code>Real.sqrt G</code> or
 <code>Real.sin x</code> as an opaque atom; that property is tested here before
-the tactic is chosen, by swapping every transcendental subterm for a fresh
-variable and re-checking the identity. Where the identity is not rational in its
-atoms, the cofactor for <code>linear_combination</code> is computed exactly by
-polynomial division against \(\sin^2+\cos^2-1\) and then verified by
-reconstructing the difference symbolically; if the reconstruction does not match,
-no proof is emitted at all rather than a hopeful one.</p>
-<p>Where a result&rsquo;s full form needs machinery that cannot be checked here
-&mdash; a limit, a convergence claim, an identity for a special function &mdash;
-the Lean statement is deliberately <b>narrowed to the algebraic core that was
-actually verified</b>, and the note under the proof says what was narrowed and
-what the full statement would additionally require. A smaller true theorem is
-worth more than a larger one that may not build. The full result still stands
-above it, with its own machine-checked evidence.</p>
-<p>What <em>has</em> been machine-checked is the symbolic and numeric
-verification above. That is the evidence on this page; the Lean is the
-formalisation it invites.</p>
+the tactic is chosen. Where the identity is not rational in its atoms, the
+cofactor for <code>linear_combination</code> is computed exactly by polynomial
+division and verified by reconstructing the difference symbolically; if the
+reconstruction does not match, no proof is emitted at all.</p>
+<p>Where a result&rsquo;s full form needs machinery that cannot be checked here,
+the Lean statement is <b>narrowed to the algebraic core that was verified</b>,
+and the note under the proof says what was narrowed. Where even that has no
+routine proof &mdash; a definite integral, a closed-form sum, a square root of a
+symbolic argument, or a step whose two sides are the same rational function
+written two ways &mdash; <b>no theorem is claimed at all</b>, and the executed
+check stands alone. That is why there are 94 theorems
+against 111 checked items: the gap is the part that has evidence but no honest
+one-line formalisation.</p>
+<p>What has been machine-checked twice over is the symbolic and numeric
+verification above. The Lean is the formalisation it invites, and now builds.</p>
 <h2 id="found">What this pass corrected</h2>
 <p>The phase of the RC low-pass response was written with a division by zero:
 $\arctan\big((-1/\omega C)/0\big)$ for the phase of the capacitive branch. The
@@ -111,7 +122,7 @@ $$ u(t) = V\left(1-e^{-t/RC}\right) \;\Longrightarrow\; RC\frac{du}{dt}+u = V $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 RC du/dt + u - V reduces to 0 for the stated step response</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem rc_step_identity (R C V t : ℝ) (hRC : R*C ≠ 0) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem rc_step_identity (R C V t : ℝ) (hRC : R*C ≠ 0) :
     R*C * (V * Real.exp (-t/(R*C)) / (R*C)) + V*(1 - Real.exp (-t/(R*C))) = V := by
   rw [← mul_div_assoc, mul_comm (R*C) (V * Real.exp (-t/(R*C))), mul_div_assoc,
       div_self hRC, mul_one]
@@ -124,7 +135,7 @@ $$ \omega L = \frac{1}{\omega C} \;\Longrightarrow\; \omega_0 = \frac{1}{\sqrt{L
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the reactance vanishes at omega = 1/sqrt(LC)</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem lc_resonance (L C : ℝ) (hL : 0 &lt; L) (hC : 0 &lt; C) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem lc_resonance (L C : ℝ) (hL : 0 &lt; L) (hC : 0 &lt; C) :
     (1/Real.sqrt (L*C)) * L = 1/((1/Real.sqrt (L*C)) * C) := by
   have hpos : (0:ℝ) &lt; L*C := by positivity
   have hs : Real.sqrt (L*C) ≠ 0 := by positivity
@@ -139,7 +150,7 @@ $$ R_{\parallel} = \left(\frac{1}{R_1}+\frac{1}{R_2}\right)^{-1} = \frac{R_1R_2}
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the parallel combination reduces to the product over the sum</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem parallel_resistance (R1 R2 : ℝ) (h1 : R1 ≠ 0) (h2 : R2 ≠ 0)
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem parallel_resistance (R1 R2 : ℝ) (h1 : R1 ≠ 0) (h2 : R2 ≠ 0)
     (hs : R1 + R2 ≠ 0) :
     (1/R1 + 1/R2) * (R1*R2/(R1+R2)) = 1 := by
   field_simp &lt;;&gt; ring</code></pre><p class="pnote">the parallel combination</p></div>
@@ -151,7 +162,7 @@ $$ V_{\text{oc}} = \frac{V_sR_2}{R_1+R_2}, \quad R_{\text{th}} = \frac{R_1R_2}{R
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 loading the Thevenin equivalent gives the same voltage as the full divider</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem thevenin_divider (Vs R1 R2 RL : ℝ)
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem thevenin_divider (Vs R1 R2 RL : ℝ)
     (h2 : R2 + RL ≠ 0) (hs : R1 + R2 ≠ 0)
     (hd1 : R1*R2/(R1+R2) + RL ≠ 0) (hd2 : R1 + R2*RL/(R2+RL) ≠ 0) :
     (Vs*R2/(R1+R2)) * RL / (R1*R2/(R1+R2) + RL)
@@ -165,7 +176,7 @@ $$ P^{2}+Q^{2}=S^{2}, \qquad P = S\cos\varphi,\; Q = S\sin\varphi $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 real and reactive power satisfy P^2 + Q^2 = S^2</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem power_triangle (S phi : ℝ) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem power_triangle (S phi : ℝ) :
     (S*Real.cos phi)^2 + (S*Real.sin phi)^2 = S^2 := by
   linear_combination S^2 * Real.sin_sq_add_cos_sq phi</code></pre><p class="pnote">P&sup2; + Q&sup2; = S&sup2;; the cofactor is exactly S&sup2;, so linear_combination closes it by ring</p></div>
 </div></div>
@@ -179,7 +190,7 @@ $$ \frac{1}{G + j\omega C + \dfrac{1}{j\omega L}} \;=\; \frac{j\omega L}{1 - \om
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: C, G, L, ω</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem college_electrical_engineering_ch01_01 (C G L om : ℂ) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem college_electrical_engineering_ch01_01 (C G L om : ℂ) :
     L*om*(-C*L*om ^ 2 + Complex.I*G*L*om + 1)
       = Complex.I*L*om*(C*Complex.I*L*om ^ 2 - Complex.I + G*L*om) := by
   linear_combination (-C*L ^ 2*om ^ 3 + L*om) * Complex.I_sq</code></pre><p class="pnote">an identity over the complex numbers, cleared of denominators so no side condition is needed. The cofactor of <code>Complex.I_sq</code> was found by division and checked to reproduce the difference exactly, so <code>linear_combination</code> closes it by <code>ring</code></p></div>
@@ -191,7 +202,7 @@ $$ \frac{\dfrac{1}{j\omega C}}{R + \dfrac{1}{j\omega C}} \;=\; \frac{1}{1 + j\om
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: C, R, ω</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem college_electrical_engineering_ch01_02 (C R om : ℂ) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem college_electrical_engineering_ch01_02 (C R om : ℂ) :
     -Complex.I*(C*Complex.I*R*om + 1)
       = C*R*om - Complex.I := by
   linear_combination (-C*R*om) * Complex.I_sq</code></pre><p class="pnote">an identity over the complex numbers, cleared of denominators so no side condition is needed. The cofactor of <code>Complex.I_sq</code> was found by division and checked to reproduce the difference exactly, so <code>linear_combination</code> closes it by <code>ring</code></p></div>
@@ -203,7 +214,7 @@ $$ \frac{R}{R + j\omega L + \dfrac{1}{j\omega C}} \;=\; \frac{j\omega C R}{1 - \
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: C, L, R, ω</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem college_electrical_engineering_ch01_03 (C L R om : ℂ) :
+<div><h4>Lean 4 <span class="ok">compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem college_electrical_engineering_ch01_03 (C L R om : ℂ) :
     C*R*om*(C*Complex.I*R*om - C*L*om ^ 2 + 1)
       = C*Complex.I*R*om*(C*Complex.I*L*om ^ 2 + C*R*om - Complex.I) := by
   linear_combination (-C ^ 2*L*R*om ^ 3 + C*R*om) * Complex.I_sq</code></pre><p class="pnote">an identity over the complex numbers, cleared of denominators so no side condition is needed. The cofactor of <code>Complex.I_sq</code> was found by division and checked to reproduce the difference exactly, so <code>linear_combination</code> closes it by <code>ring</code></p></div>
@@ -216,7 +227,7 @@ $$ \frac{G_p P_{ni} + P_{nA}}{G_p P_{ni}} \;=\; 1 + \frac{P_{nA}}{G_p P_{ni}} $$
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: G_p, P_nA, P_ni</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>-- stated in the book as a calculus
+<div><h4>Lean 4 <span class="tag">no theorem claimed</span></h4><pre><code>-- stated in the book as a calculus
 -- result; see the check beside it</code></pre></div>
 </div></div>
 <p class="built">Built 2026-12-28.</p>
