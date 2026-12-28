@@ -63,7 +63,7 @@ def main(meta_path):
     simulate = os.environ.get("SIMULATE_UPLOAD_FROM", "").strip()
     now = datetime.now(timezone.utc)
     cutoff = now - timedelta(days=LOOKBACK_DAYS)
-    candidates = {}
+    candidates, simulated = {}, set()
     for creator, cid in channels.items():
         if not cid.startswith("UC"):
             continue
@@ -77,6 +77,7 @@ def main(meta_path):
         items = resp.get("items", [])
         if creator == simulate and items:
             # Test hook: forget the newest upload so it looks new.
+            simulated.add(items[0]["contentDetails"]["videoId"])
             seen.discard(items[0]["contentDetails"]["videoId"])
             log(f"[{creator}] simulating a new upload: {items[0]['contentDetails']['videoId']}")
         fresh = 0
@@ -111,7 +112,8 @@ def main(meta_path):
             continue
         uploads.append({"creator": candidates[item["id"]], "video_id": item["id"],
                         "title": snip.get("title", "")[:120],
-                        "published": snip.get("publishedAt", "")})
+                        "published": snip.get("publishedAt", ""),
+                        **({"simulated": True} if item["id"] in simulated else {})})
     for u in uploads:
         log(f"NEW: {u['creator']} {u['video_id']} {u['published']} {u['title']}")
     if not uploads:

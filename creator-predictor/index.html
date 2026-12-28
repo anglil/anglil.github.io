@@ -423,7 +423,7 @@ title: Creator Predictor
       $("ctxLen").textContent = meta.window_size;
       $("nCountries").textContent = meta.countries.length - 1;
       const when = meta.updated_utc || meta.last_trained_utc;
-      const trig = (meta.trigger_uploads || [])[0];
+      const trig = (meta.trigger_uploads || []).find(u => !u.simulated);
       if (when) {
         $("trainedStamp").textContent = meta.update_mode === "finetune" && trig
           ? `(model updated ${when}, after a new ${pretty(trig.creator)} upload)`
