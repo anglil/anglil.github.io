@@ -13,6 +13,8 @@ on:
   push:
     paths:
       - "scripts/train_and_export.py"
+      - "scripts/creator_*.py"
+      - "scripts/geo_data.json"
 
 permissions:
   contents: write
@@ -76,7 +78,9 @@ jobs:
         run: |
           pip install --upgrade pip
           pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install onnx sentence-transformers isodate pycountry requests numpy
+          # reverse_geocoder: offline GeoNames lookup for uploader coordinates.
+          # onnxruntime: checks the exported graph against torch before publishing.
+          pip install onnx onnxruntime sentence-transformers isodate requests numpy reverse_geocoder
 
       - name: Train unified model & export ONNX artifacts
         env:

@@ -7,9 +7,6 @@ without pulling in the training stack.
 import os
 from datetime import datetime
 
-import isodate
-import requests
-
 MIN_VIDEOS = 10
 MIN_DURATION_MIN = 3.1
 
@@ -48,6 +45,7 @@ DISPLAY_CREATORS = ["simon_wilson", "timmy_karter", "gifgas", "sabbatical",
 
 def api_get(path: str, api_key: str, **params):
     """YouTube API call that fails with the API's own message, not a KeyError."""
+    import requests                      # only needed when actually fetching
     params["key"] = api_key
     resp = requests.get(f"https://www.googleapis.com/youtube/v3/{path}",
                         params=params, timeout=20)
@@ -99,6 +97,7 @@ def fetch_raw_videos(channel_id: str, api_key: str, field_coverage=None) -> list
     Keeps the raw text and the uploader-declared location fields; labelling
     happens downstream so it can be re-run without re-fetching.
     """
+    import isodate
     ch = api_get("channels", api_key, part="contentDetails", id=channel_id)
     if not ch.get("items"):
         raise SystemExit(f"Channel {channel_id} returned no items -- wrong id, or "
