@@ -22,7 +22,10 @@ current state.
   2020–2022.
 - `varres_index5.json` with `tiles_canada_fix6/`, `tiles_conus_fix5/`,
   `tiles_conus/`, `tiles_msg_fix5/`, `tiles_msg/` and `tiles_ratio/` — the
-  variable-resolution world tiles (see "Variable resolution" below).
+  variable-resolution world tiles (see "Variable resolution" below). The
+  Canada set is drawn first, so `varres/mask_canada_over_conus.py` keeps its
+  modeled water fill off cells the CONUS product observes; rerun it after
+  any rebuild of `tiles_canada_fix6/`.
 - `coastline10.b64.part0`–`part1`, `coastline_global.geojson` — Natural
   Earth 10 m and 50 m coastlines; `cities.json`, `cities_global.json` —
   labels.

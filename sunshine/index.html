@@ -51,7 +51,10 @@
   .coconutBox button{padding:6px 9px;font-size:12.5px;border-color:#c4d6b8}
   .coconutBox button.on{background:#0b3d24;border-color:#0b3d24;color:#fff}
   .coconutHint{font-size:11.5px;line-height:1.45;color:#4a6b4f;margin:7px 0 0}
-  @media(max-width:700px){#app{flex-direction:column}#side{width:auto;border-right:none;border-bottom:1px solid #e5e0d8}#map{min-height:60vh}}
+  /* Narrow screens stack the panel above the map. The panel is capped and
+     scrolls on its own: uncapped, its text ran to many screens and pushed the
+     map off the bottom of the page. */
+  @media(max-width:700px){#app{flex-direction:column}#side{width:auto;max-height:42vh;flex-shrink:0;border-right:none;border-bottom:1px solid #e5e0d8}#map{min-height:0}}
 </style>
 </head>
 <body>
@@ -166,9 +169,10 @@
        the satellite cloud classification for the whole pixel is
        <i>Clear</i> (cloud_type = 0), the slightest detected cloud
        disqualifying the sample. Nearshore ocean pixels in the NSRDB
-       CONUS domain are likewise <i>observed</i> (flag=5 in the
-       readout); modeled offshore pixels beyond them are flagged as
-       such. ERA5's 0.25° proxy will not match the
+       CONUS domain are likewise <i>observed</i> (“Ocean (observed)”
+       in the readout); modeled offshore pixels beyond them are
+       labelled as such (both in the Bay Area view; see the basemap
+       note below). ERA5's 0.25° proxy will not match the
        2 km NSRDB values cell-for-cell; the readout says which layer
        you are looking at.</p>
     <p>Why no single satellite dataset covers the world at 2 km: NSRDB's
@@ -201,16 +205,22 @@
        ~5 m, drawn as a translucent tint over the sunshine cells so
        values stay visible and narrow water the 2 km cells cannot
        resolve — Foster City/Redwood Shores lagoons included — reads
-       correctly. © OpenStreetMap contributors, ODbL; extract
+       correctly. The extract ends in open water, so in World view the
+       sea itself is left untinted (its shore is still drawn); the Bay
+       Area view tints it inside the counties. © OpenStreetMap contributors, ODbL; extract
        processed by Geofabrik GmbH, 2026-12-21. There is no raster
        tile basemap: outside the Bay Area the opaque sunshine layers,
        Natural Earth coastline and labels carry the map. The
        <b>Bay Area view</b> is masked to the nine counties only —
        sunshine pixels, basemap and live imagery show inside the
        county polygons and nowhere else, and the coconut section, a
-       world-scale product, is not offered there; the offshore
-       pixels remain visible in World view, where they keep the Bay
-       footprint consistent with the world layers.</p>
+       world-scale product, is not offered there. The Bay data's own
+       offshore pixels (observed and modeled) are drawn in that view,
+       inside the counties' coastal waters, but not in World view:
+       there the world layer's modeled offshore fill, extended from the
+       sunny coast, reads 500–900&nbsp;h above them, and drawing both
+       left a hard rectangle in open water. World view shows the county
+       pixels and leaves the sea to the world layers.</p>
     <p>Artifact correction (Bay Area layer, Dec 2026): isolated low
        patches over South Bay salt ponds/bay shore were a
        cloud-classification artifact — NSRDB cloud_type misread bright
@@ -227,12 +237,14 @@
        salt flats), so coarse proxy cells no longer show through
        holes in the fine layers. Open-ocean water next to a fine coast:
        where the satellite domain includes a nearshore ocean strip those
-       pixels are observed (Bay Area flag=5, 2019–2025 — offshore is
-       in fact <i>less</i> sunny than the foggy coast); beyond it, fill
-       is modeled from a smooth soft-min coastal reference capped at
-       the adjacent coast, releasing to the bilinear ERA5 backbone over
-       200 km (Bay Area flag=4 pixels to 130 km offshore; CONUS/MSG
-       offshore fill cells likewise). Data layers are drawn opaque so
+       pixels are observed (the Bay Area's “Ocean (observed)” pixels,
+       2019–2025 — offshore is in fact <i>less</i> sunny than the foggy
+       coast); beyond it, fill is modeled from a smooth soft-min coastal
+       reference capped at the adjacent coast, releasing to the bilinear
+       ERA5 backbone over 200 km (the Bay Area's offshore modeled pixels
+       reach 130 km out; CONUS/MSG offshore fill cells likewise). Where
+       two satellite products meet, the observed cells of each win over
+       the other's modeled fill. Data layers are drawn opaque so
        lower layers cannot tint the top value.</p>
     <p>Live layer (Bay Area view only; never shown in World view):
        NOAA <a href="https://nowcoast.noaa.gov/" target="_blank">nowCOAST</a>
@@ -267,7 +279,13 @@
        multi-billion-value pull throttled by the data service and is
        the documented next step, with Himawari (Asia-Pacific) and
        GOES full-disc (South America) domains. Hover always names the
-       layer, resolution, and native-vs-modeled status.</p>
+       layer, resolution, and native-vs-modeled status. The fine layers
+       switch on with zoom: the 0.1° modeled layer and the Meteosat
+       tiles from zoom&nbsp;5, the GOES tiles and the fill-corrected
+       Meteosat set from zoom&nbsp;6. So North America shows the modeled
+       layer at zoom&nbsp;5 and its native pixels from zoom&nbsp;6, and
+       values can step at that switch (Denver strict 2,568 h modeled
+       against 2,220 h native).</p>
     <p><b>Coconut survival layers</b> (World view only; loaded the
        first time a coconut layer is picked, or once the sunshine data
        is in while the boundary line is switched on). Five layers, one
@@ -727,11 +745,11 @@ let viewMode='world';
 // bbox, an opaque mask (bayMaskPane, below) covers everything
 // outside the nine county polygons, and no world layer (ERA5 grid,
 // varres tiles, NE coastline, global labels, coconut boundary)
-// renders there. The offshore flag4/flag5 pixels, OSM basemap,
-// nowCOAST and coconut fields still exist underneath for World
-// view consistency, but in Bay view the mask keeps only the
-// counties visible. World view is unconstrained, unmasked, and
-// keeps geographic Bay precedence at native zoom.
+// renders there. The offshore flag4/flag5 pixels are drawn only in
+// Bay view (bayOffshoreHidden), where the mask keeps the counties'
+// coastal waters; the coconut section is not offered there at all
+// (applyCoconutScope). World view is unconstrained, unmasked, and
+// keeps geographic Bay precedence for the county pixels at native zoom.
 const BAY_COUNTY_BOUNDS=[[36.893,-123.633],[38.864,-121.208]];
 const BAY_VIEW_BOUNDS=[[36.82,-123.72],[38.94,-121.12]];
 const BAY_VIEW_MINZOOM=8;
@@ -1006,15 +1024,21 @@ const GlobalLayer=L.GridLayer.extend({
     const i0=Math.max(0,Math.floor((90-Math.min(nw.lat,85.1))/cellDeg));
     const i1=Math.min(level.h-1,Math.floor((90-Math.max(se.lat,-85.1))/cellDeg));
     const j0=Math.floor((nw.lng+180)/cellDeg), j1=Math.floor((se.lng+180)/cellDeg);
+    // Edges are rounded to whole pixels. Fractional edges left each boundary
+    // pixel part-covered by both neighbours, and two partial covers do not add
+    // up to an opaque pixel, so the pale map background showed through as a
+    // grid of light lines between cells.
     for(let i=i0;i<=i1;i++){
       const latTop=90-i*cellDeg, latBot=latTop-cellDeg;
-      const yTop=map.project([Math.min(latTop,85.0511),0],z).y-origin.y;
-      const yBot=map.project([Math.max(latBot,-85.0511),0],z).y-origin.y;
+      const yTop=Math.round(map.project([Math.min(latTop,85.0511),0],z).y-origin.y);
+      const yBot=Math.round(map.project([Math.max(latBot,-85.0511),0],z).y-origin.y);
+      if(yBot<=yTop)continue;
       for(let jj=j0;jj<=j1;jj++){
         const j=((jj%level.w)+level.w)%level.w;
         const lonLeft=-180+jj*cellDeg;
-        const xL=map.project([0,lonLeft],z).x-origin.x;
-        const xR=map.project([0,lonLeft+cellDeg],z).x-origin.x;
+        const xL=Math.round(map.project([0,lonLeft],z).x-origin.x);
+        const xR=Math.round(map.project([0,lonLeft+cellDeg],z).x-origin.x);
+        if(xR<=xL)continue;
         const v=level.data[i*level.w+j];
         const c=colorRGB((v-lo)/(hi-lo));
         ctx.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},1)`;
@@ -1270,6 +1294,17 @@ function showBayAgg(a){
 // pan/zoom leaked a padded retina canvas (~12 MiB on iPhone) plus its
 // moveend handler, until iOS killed the tab and it reloaded to World.
 let bayRenderer=null, bayRects=null, bayStyleKey=null;
+// The Bay's own offshore pixels -- observed ocean (flag 5) and the modeled
+// taper beyond it (flag 4) -- are drawn in Bay view only, where the counties
+// mask keeps just the counties' coastal waters. In World view they met the
+// world layer's modeled offshore fill in a hard rectangle 130 km out and
+// along 36.9 N: offshore of the Bay that fill, extended from the sunny coast,
+// reads 500-900 h strict above the Bay's marine-layer values. World view
+// therefore draws the county pixels only and leaves the sea to the world
+// layers, and the hover falls through the same way.
+function bayOffshoreHidden(i){
+  return viewMode!=='bayarea'&&!!DATA.flag&&(DATA.flag[i]===4||DATA.flag[i]===5);
+}
 function drawBay(){
   if(!DATA)return;
   scheduleBayAgg();
@@ -1291,7 +1326,7 @@ function drawBay(){
     }
     bayStyleKey=null;
   }
-  const key=metric+'/'+period;
+  const key=metric+'/'+period+'/'+viewMode;
   if(key!==bayStyleKey){           // restyle only when the data shown changes
     bayStyleKey=key;
     const [lo,hi]=scale(), vals=DATA[metric];
@@ -1300,7 +1335,7 @@ function drawBay(){
       // opaque even for masked no-data (flag2): 0.55 grey let the
       // CONUS/ERA5 underlayer tint the two Point Reyes pixels
       bayRects[i].setStyle({fillColor:v==null?'#bbbbbb':color((v-lo)/(hi-lo)),
-                            fillOpacity:1});
+                            fillOpacity:bayOffshoreHidden(i)?0:1});
     }
   }
   if(bayNativeInView()){
@@ -1670,7 +1705,7 @@ map.on('mousemove click',e=>{
   }
   if(map.getZoom()>=8){
     const i=bayPixelAt(lat,lon);
-    if(i>=0){showBay(i);return;}
+    if(i>=0&&!bayOffshoreHidden(i)){showBay(i);return;}
   }else{
     const a=bayAggAt(lat,lon);
     if(a){showBayAgg(a);return;}
@@ -1686,7 +1721,7 @@ map.on('mousemove click',e=>{
   if(f)showFine(f); else showGlobal(lat,lon);
 });
 
-// ---------- Coconut temperature layers (lazy, one dataset both views) ----------
+// ---------- Coconut layers (lazy, World view only) ----------
 // Assets fetch together on the first coconut-layer pick, or quietly once the
 // sunshine data is in while the boundary box is checked (~4.1 MB in all):
 //  coconut_temp_025_v3.b64    whole-globe [L1,L2cap,L3,L4] on the 0.25deg grid
@@ -2194,7 +2229,9 @@ const BoundaryLayer=makeOverlayLayer('boundaryPane',(m,ctx,size)=>{
       const j=((jj%lv.w)+lv.w)%lv.w, v=lv.data[i*lv.w+j];
       if(v<=0.02)continue;
       ctx.fillStyle='rgba(11,61,36,'+(0.16*v).toFixed(3)+')';
-      ctx.fillRect(xs[jj-j0],yT,xs[jj-j0+1]-xs[jj-j0]+0.5,yB-yT+0.5);
+      // exact edges: the cells are translucent, so an overlap is tinted twice
+      // and drew a darker grid line along every cell boundary
+      ctx.fillRect(xs[jj-j0],yT,xs[jj-j0+1]-xs[jj-j0],yB-yT);
     }
   }
   }
@@ -2474,9 +2511,10 @@ document.querySelectorAll('#labels button').forEach(b=>{
 });
 // ---------- Live overlay: NOAA nowCOAST WMS (Americas) ----------
 const LIVE={
- vis:{url:'https://nowcoast.noaa.gov/geoserver/observations/satellite/wms',layer:'goes_visible_imagery',label:'GOES visible'},
- fog:{url:'https://nowcoast.noaa.gov/geoserver/observations/satellite/wms',layer:'goes_shortwave_imagery',label:'GOES shortwave-IR (fog)'},
- radar:{url:'https://nowcoast.noaa.gov/geoserver/observations/weather_radar/wms',layer:'conus_base_reflectivity_mosaic',label:'MRMS radar'}};
+ vis:{url:'https://nowcoast.noaa.gov/geoserver/observations/satellite/wms',layer:'goes_visible_imagery',label:'GOES visible',area:'Americas'},
+ fog:{url:'https://nowcoast.noaa.gov/geoserver/observations/satellite/wms',layer:'goes_shortwave_imagery',label:'GOES shortwave-IR (fog)',area:'Americas'},
+ // MRMS is a CONUS mosaic, not an Americas-wide product like GOES
+ radar:{url:'https://nowcoast.noaa.gov/geoserver/observations/weather_radar/wms',layer:'conus_base_reflectivity_mosaic',label:'MRMS radar',area:'CONUS'}};
 let liveMode='auto', liveLayer=null, liveTime=null, liveKind=null;
 function autoKind(){
   // local solar time at map center
@@ -2523,7 +2561,7 @@ async function refreshLive(){
       liveLayer.addTo(map); liveKind=kind;
     }
     if(t&&t!==liveTime){liveTime=t;liveLayer.setParams({time:t});}
-    st.textContent=cfg.label+' (Americas)'+(liveMode==='auto'?' (auto)':'')+(t?' · '+fmtAge(t):' · latest available');
+    st.textContent=cfg.label+' ('+cfg.area+')'+(liveMode==='auto'?' (auto)':'')+(t?' · '+fmtAge(t):' · latest available');
   }catch(e){
     st.textContent='Live imagery unavailable right now.';
     nt.textContent='Could not reach NOAA nowCOAST; climatology unaffected. Retrying in 5 min.';
@@ -2540,7 +2578,7 @@ refreshLive();
 setInterval(()=>{if(!document.hidden)refreshLive();},5*60*1000);
 setInterval(()=>{if(!document.hidden&&viewMode==='bayarea'&&liveTime&&liveMode!=='off'&&liveKind)
   document.getElementById('liveStatus').textContent=
-    LIVE[liveKind].label+' (Americas)'+(liveMode==='auto'?' (auto)':'')+' · '+fmtAge(liveTime);},60*1000);
+    LIVE[liveKind].label+' ('+LIVE[liveKind].area+')'+(liveMode==='auto'?' (auto)':'')+' · '+fmtAge(liveTime);},60*1000);
 // ---------- Boundaries ----------
 // World coastline: Natural Earth 10m (407k points, 5 m tolerance),
 // delta/varint-encoded + gzip + base64 in coastline10.b64.part0-1.
@@ -2553,7 +2591,7 @@ let countyLayer=null;
 // erased (destination-out, one ring at a time so the union of the
 // nine counties is the only transparent area). Everything under it
 // -- offshore flag4/flag5 pixels, OSM basemap outside the counties,
-// nowCOAST, coconut field -- is covered outside the counties and
+// nowCOAST -- is covered outside the counties and
 // untouched inside them. Added only in Bay view; World view never
 // sees it, so world rendering is unchanged. Redrawn on
 // moveend/zoomend/resize like the OSM canvas; during a drag the
@@ -3298,6 +3336,7 @@ function osmDraw(ctx,data,view,zoom,project,stats){
     const traceFill=()=>{
       ctx.beginPath();
       for(const ri of rings){
+        if(style.fillSkip&&style.fillSkip(ri))continue;
         let pts=decimatedPts(ri);
         const bb=layer.ringBBox, o=ri*4;
         const inside=bb[o]/1e5>=view.west&&bb[o+2]/1e5<=view.east&&
@@ -3349,8 +3388,20 @@ function osmDraw(ctx,data,view,zoom,project,stats){
     fill:zoom>=8?'rgba(105,140,105,0.20)':'rgba(105,140,105,0.14)',
     stroke:'rgba(85,115,90,0.45)',width:zoom>=12?1.0:0.7,
     strokeInsetOnly:true});
+  // The sea polygon is clipped to the extract's bbox, so its fill stops
+  // in open water along a rectangle. Bay view hides that under the
+  // counties mask; World view has no mask, and the tint drew a box over the
+  // Pacific from Point Arena to Monterey Bay. There the sea is left
+  // unfilled -- the coastline stroke still draws the shore -- while lakes,
+  // lagoons, sloughs and salt ponds keep their tint.
+  const frameRing=ri=>{
+    const bb=L.water_all.ringBBox,o=ri*4,e=0.002*1e5;
+    return bb[o]<=OSM_BBOX.lonMin*1e5+e||bb[o+2]>=OSM_BBOX.lonMax*1e5-e||
+           bb[o+1]<=OSM_BBOX.latMin*1e5+e||bb[o+3]>=OSM_BBOX.latMax*1e5-e;
+  };
   drawLayer(L.water_all,{skipSmall:true,
     fill:zoom>=8?'rgba(75,135,185,0.24)':(zoom>=6?'rgba(75,135,185,0.19)':'rgba(75,135,185,0.15)'),
+    fillSkip:view.world?frameRing:null,
     stroke:'rgba(47,93,122,0.55)',width:zoom<=8?0.8:(zoom<=11?1.0:1.2),
     strokeInsetOnly:true});
   if(zoom>=8)drawLayer(L.waterway1,{
@@ -3409,7 +3460,8 @@ const OsmLayer=L.Layer.extend({
               (0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*scale-origin.y-p.y];
     };
     osmDraw(ctx,osmData,
-      {west:b.getWest(),east:b.getEast(),south:b.getSouth(),north:b.getNorth()},
+      {west:b.getWest(),east:b.getEast(),south:b.getSouth(),north:b.getNorth(),
+       world:viewMode!=='bayarea'},
       z,project,null);
   }
 });
