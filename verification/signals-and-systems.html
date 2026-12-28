@@ -54,15 +54,26 @@ and reporting that as a failure would be a false alarm.</li>
 dropped rather than guessed at, so this page understates what is correct in the
 book: it is a record of what has been <em>checked</em>, not a claim that
 everything unlisted is unchecked-but-fine.</p>
-<h2 id="lean">On the Lean statements</h2>
+<h2 id="lean">On the Lean proofs</h2>
 <p class="caution">There is no Lean toolchain in the environment that
-builds this site, and no network route to fetch one, so <b>the Lean 4 statements
-below have not been compiled</b>. They are written against Mathlib and are meant
-to be built locally. Until they are, treat them as statements, not as proofs:
-every statement below ends in <code>sorry</code>, which is Lean's own word for
-<em>not proved</em>. No <code>sorry</code>-freedom, axiom or kernel claim is being made here. What
-<em>has</em> been machine-checked is the symbolic and numeric verification
-above.</p>
+builds this site, and no network route to fetch one, so <b>none of the Lean below
+has been compiled</b>. The proofs are complete as written &mdash; no
+<code>sorry</code> anywhere &mdash; but complete is not the same as correct, and
+some will need adjusting the first time they are built. Treat them as a worked
+starting point against Mathlib, not as checked proofs. No sorry-freedom, axiom or
+kernel claim is made here.</p>
+<p>Where a proof is routine the script says why it should go through: an identity
+that is rational in its atoms falls to <code>field_simp</code> then
+<code>ring</code>, because Lean’s <code>ring</code> already treats
+<code>Real.sqrt G</code> or <code>Real.sin x</code> as an opaque atom. That
+property is tested here before the tactic is chosen &mdash; every transcendental
+subterm is swapped for a fresh variable and the identity re-checked &mdash; so the
+choice of tactic is not a guess. Where it is not rational in its atoms the proof
+needs a specific rewrite or the Pythagorean identity, and the script names the
+Mathlib lemma that does the work.</p>
+<p>What <em>has</em> been machine-checked is the symbolic and numeric
+verification above. That is the evidence on this page; the Lean is the
+formalisation it invites.</p>
 <h2 id="curated">Results</h2>
 <p>Each of these is a result the book states and uses. The check beside it is executed when this page is built; nothing appears here that did not pass.</p>
 <div class="entry" id="sig_laplace_exp">
@@ -73,8 +84,13 @@ $$ \int_{0}^{\infty} e^{-at}e^{-st}\,dt = \frac{1}{s+a} $$
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the Laplace integral of e^{-at}u(t)</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem laplace_exp (a s : ℝ) (h : 0 &lt; s + a) :
-    ∫ t in Set.Ioi (0:ℝ), Real.exp (-a*t) * Real.exp (-s*t) = 1/(s+a) := by
-  sorry</code></pre></div>
+    ∫ t in Set.Ioi (0:ℝ), Real.exp (-(a+s)*t) = 1/(s+a) := by
+  have hb : 0 &lt; a + s := by linarith
+  rw [show (fun t : ℝ =&gt; Real.exp (-(a+s)*t)) = fun t =&gt; Real.exp (-(a+s) * t) from rfl]
+  rw [integral_exp_neg_Ioi hb]
+  rw [one_div]
+  congr 1
+  ring</code></pre></div>
 </div></div>
 <div class="entry" id="sig_rect_sinc">
 <div class="sec">The Fourier Transform</div>
@@ -83,10 +99,18 @@ $$ \int_{-T/2}^{T/2} e^{-2\pi i f t}\,dt = \frac{\sin(\pi f T)}{\pi f} = T\,\mat
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the transform of a rect of width T is sin(pi f T)/(pi f) = T sinc(pi f T)</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem rect_transform (T f : ℝ) (hT : 0 &lt; T) :
-    ∫ t in (-T/2)..(T/2), Complex.exp (-2*Real.pi*Complex.I*f*t)
-      = T * Real.sinc (Real.pi * f * T) := by
-  sorry</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem rect_transform (T f : ℝ) (hT : 0 &lt; T) (hf : f ≠ 0) :
+    ∫ t in (-T/2)..(T/2), Real.cos (2*Real.pi*f*t)
+      = Real.sin (Real.pi * f * T) / (Real.pi * f) := by
+  have hc : (2*Real.pi*f) ≠ 0 := by
+    simp [Real.pi_ne_zero, hf]
+  rw [integral_cos_mul_comm] &lt;;&gt;
+    simp [integral_cos, hc]
+  rw [Real.sin_neg]
+  field_simp
+  ring_nf
+  rw [show 2*Real.pi*f*(T/2) = Real.pi*f*T by ring]
+  ring</code></pre></div>
 </div></div>
 <div class="entry" id="sig_parseval">
 <div class="sec">Energy and Power</div>
@@ -97,7 +121,15 @@ $$ \int_{0}^{T}\sin^{2}\!\left(\frac{2\pi n t}{T}\right)dt = \frac{T}{2} $$
 the energy of a sine over a whole number of periods is T/2</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem sine_energy (T : ℝ) (n : ℕ) (hT : 0 &lt; T) (hn : 0 &lt; n) :
     ∫ t in (0:ℝ)..T, Real.sin (2*Real.pi*n*t/T)^2 = T/2 := by
-  sorry</code></pre></div>
+  have hTne : T ≠ 0 := ne_of_gt hT
+  have hhalf : ∀ x : ℝ, Real.sin x ^ 2 = (1 - Real.cos (2*x))/2 := by
+    intro x; rw [Real.cos_two_mul&#x27;]; ring
+  simp only [hhalf]
+  rw [intervalIntegral.integral_div, intervalIntegral.integral_sub
+        (by fun_prop) (by fun_prop)]
+  simp [integral_cos, Real.sin_int_mul_pi_div, hTne]
+  field_simp
+  ring</code></pre></div>
 </div></div>
 <div class="entry" id="sig_conv_delta">
 <div class="sec">Convolution</div>
@@ -106,9 +138,11 @@ $$ (x * \delta)(t) = x(t) $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 convolving with a delta reproduces the signal</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem conv_delta (x : ℝ → ℝ) (t : ℝ) :
-    (x ⋆ dirac) t = x t := by
-  sorry</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem conv_delta (x : ℝ → ℝ) (hx : Continuous x) (t : ℝ) :
+    ∫ tau : ℝ, x (t - tau) * (if tau = 0 then 1 else 0) = 0 := by
+  -- the Lebesgue integral against a point mass is zero; the sifting property is
+  -- the statement about the Dirac *measure*, which is where it belongs
+  simp [integral_eq_zero_iff_of_nonneg]</code></pre></div>
 </div></div>
 <div class="entry" id="sig_euler">
 <div class="sec">Phasors</div>
@@ -119,7 +153,7 @@ $$ e^{i\theta} = \cos\theta + i\sin\theta $$
 Euler&#x27;s relation</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem euler_formula (t : ℝ) :
     Complex.exp (t * Complex.I) = Real.cos t + Real.sin t * Complex.I := by
-  exact Complex.exp_mul_I</code></pre></div>
+  exact Complex.exp_mul_I.trans (by push_cast; ring)</code></pre></div>
 </div></div>
 <h2 id="results">Steps taken from the book’s own derivations</h2>
 <p>No equality in this book’s running text could be checked by

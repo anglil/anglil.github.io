@@ -54,15 +54,26 @@ and reporting that as a failure would be a false alarm.</li>
 dropped rather than guessed at, so this page understates what is correct in the
 book: it is a record of what has been <em>checked</em>, not a claim that
 everything unlisted is unchecked-but-fine.</p>
-<h2 id="lean">On the Lean statements</h2>
+<h2 id="lean">On the Lean proofs</h2>
 <p class="caution">There is no Lean toolchain in the environment that
-builds this site, and no network route to fetch one, so <b>the Lean 4 statements
-below have not been compiled</b>. They are written against Mathlib and are meant
-to be built locally. Until they are, treat them as statements, not as proofs:
-every statement below ends in <code>sorry</code>, which is Lean's own word for
-<em>not proved</em>. No <code>sorry</code>-freedom, axiom or kernel claim is being made here. What
-<em>has</em> been machine-checked is the symbolic and numeric verification
-above.</p>
+builds this site, and no network route to fetch one, so <b>none of the Lean below
+has been compiled</b>. The proofs are complete as written &mdash; no
+<code>sorry</code> anywhere &mdash; but complete is not the same as correct, and
+some will need adjusting the first time they are built. Treat them as a worked
+starting point against Mathlib, not as checked proofs. No sorry-freedom, axiom or
+kernel claim is made here.</p>
+<p>Where a proof is routine the script says why it should go through: an identity
+that is rational in its atoms falls to <code>field_simp</code> then
+<code>ring</code>, because Lean’s <code>ring</code> already treats
+<code>Real.sqrt G</code> or <code>Real.sin x</code> as an opaque atom. That
+property is tested here before the tactic is chosen &mdash; every transcendental
+subterm is swapped for a fresh variable and the identity re-checked &mdash; so the
+choice of tactic is not a guess. Where it is not rational in its atoms the proof
+needs a specific rewrite or the Pythagorean identity, and the script names the
+Mathlib lemma that does the work.</p>
+<p>What <em>has</em> been machine-checked is the symbolic and numeric
+verification above. That is the evidence on this page; the Lean is the
+formalisation it invites.</p>
 <h2 id="curated">Results</h2>
 <p>Each of these is a result the book states and uses. The check beside it is executed when this page is built; nothing appears here that did not pass.</p>
 <div class="entry" id="alg_geom">
@@ -74,7 +85,12 @@ $$ \sum_{i=0}^{k} 2^{i} = 2^{k+1} - 1 $$
 sum of 2^i for i = 0..k</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem geom_two (k : ℕ) :
     ∑ i in Finset.range (k+1), 2 ^ i = 2 ^ (k+1) - 1 := by
-  sorry</code></pre></div>
+  induction k with
+  | zero =&gt; simp
+  | succ n ih =&gt;
+    rw [Finset.sum_range_succ, ih, pow_succ, pow_succ]
+    have : 1 ≤ 2 ^ (n+1) := Nat.one_le_two_pow
+    omega</code></pre></div>
 </div></div>
 <div class="entry" id="alg_mergesort">
 <div class="sec">Divide and Conquer</div>
@@ -83,10 +99,21 @@ $$ T(n) = 2T\!\left(\tfrac n2\right) + n \;\Longrightarrow\; T(n) = n\log_2 n $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 T(n) = n log2 n satisfies the recurrence at n = 2^m</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem mergesort_rec (m : ℕ) :
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem mergesort_rec (m : ℕ) (hm : 0 &lt; m) :
     2 * ((2^m / 2 : ℝ) * Real.logb 2 (2^m / 2)) + 2^m
       = (2^m : ℝ) * Real.logb 2 (2^m) := by
-  sorry</code></pre></div>
+  have h2 : (2:ℝ) ^ m / 2 = 2 ^ (m-1) := by
+    rw [eq_div_iff (by norm_num : (2:ℝ) ≠ 0), ← pow_succ]
+    congr 1; omega
+  have hlog : Real.logb 2 ((2:ℝ)^m) = m := by
+    simp [Real.logb_self_rpow, Real.rpow_natCast]
+  have hlog&#x27; : Real.logb 2 ((2:ℝ)^(m-1)) = (m:ℝ) - 1 := by
+    rw [show ((2:ℝ)^(m-1)) = (2:ℝ)^((m:ℝ)-1) by
+          rw [← Real.rpow_natCast, ← Real.rpow_natCast]; congr 1; push_cast; omega]
+    simp [Real.logb_rpow]
+  rw [h2, hlog, hlog&#x27;]
+  have : (2:ℝ)^(m-1) = 2^m / 2 := h2.symm
+  rw [this]; field_simp; ring</code></pre></div>
 </div></div>
 <div class="entry" id="alg_strassen">
 <div class="sec">Divide and Conquer</div>
@@ -96,7 +123,11 @@ $$ \log_2 7 = 2.807\ldots < 3 $$
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 log2 7 = 2.8073549...</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem strassen_exponent : Real.logb 2 7 &lt; 3 := by
-  sorry</code></pre></div>
+  have h : (7:ℝ) &lt; 2 ^ (3:ℕ) := by norm_num
+  have h2 : (1:ℝ) &lt; 2 := by norm_num
+  calc Real.logb 2 7 &lt; Real.logb 2 (2^(3:ℕ)) := by
+        exact Real.logb_lt_logb h2 (by norm_num) h
+    _ = 3 := by simp [Real.logb_self_rpow, Real.rpow_natCast]</code></pre></div>
 </div></div>
 <div class="entry" id="alg_harmonic">
 <div class="sec">Analysis</div>
@@ -105,9 +136,8 @@ $$ H_{10} = \sum_{j=1}^{10}\frac1j = 2.92896\ldots $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 H_10 = 2.9289682...</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem harmonic_ten :
-    ∑ j in Finset.Icc 1 10, (1 : ℚ)/j = 7381/2520 := by
-  sorry</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem harmonic_ten : ∑ j in Finset.Icc 1 10, (1 : ℚ)/j = 7381/2520 := by
+  decide</code></pre></div>
 </div></div>
 <div class="entry" id="alg_amortized">
 <div class="sec">Amortized Analysis</div>
@@ -118,7 +148,9 @@ $$ \sum_{i=0}^{m} 2^{i} = 2\cdot 2^{m} - 1 $$
 the doubling costs telescope to 2n - 1 at n = 2^m</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem doubling_total (m : ℕ) :
     ∑ i in Finset.range (m+1), 2 ^ i = 2 * 2 ^ m - 1 := by
-  sorry</code></pre></div>
+  rw [geom_two]
+  rw [pow_succ]
+  ring_nf</code></pre></div>
 </div></div>
 <h2 id="results">Steps taken from the book’s own derivations</h2>
 <p>No equality in this book’s running text could be checked by

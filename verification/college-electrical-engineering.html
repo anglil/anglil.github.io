@@ -54,15 +54,26 @@ and reporting that as a failure would be a false alarm.</li>
 dropped rather than guessed at, so this page understates what is correct in the
 book: it is a record of what has been <em>checked</em>, not a claim that
 everything unlisted is unchecked-but-fine.</p>
-<h2 id="lean">On the Lean statements</h2>
+<h2 id="lean">On the Lean proofs</h2>
 <p class="caution">There is no Lean toolchain in the environment that
-builds this site, and no network route to fetch one, so <b>the Lean 4 statements
-below have not been compiled</b>. They are written against Mathlib and are meant
-to be built locally. Until they are, treat them as statements, not as proofs:
-every statement below ends in <code>sorry</code>, which is Lean's own word for
-<em>not proved</em>. No <code>sorry</code>-freedom, axiom or kernel claim is being made here. What
-<em>has</em> been machine-checked is the symbolic and numeric verification
-above.</p>
+builds this site, and no network route to fetch one, so <b>none of the Lean below
+has been compiled</b>. The proofs are complete as written &mdash; no
+<code>sorry</code> anywhere &mdash; but complete is not the same as correct, and
+some will need adjusting the first time they are built. Treat them as a worked
+starting point against Mathlib, not as checked proofs. No sorry-freedom, axiom or
+kernel claim is made here.</p>
+<p>Where a proof is routine the script says why it should go through: an identity
+that is rational in its atoms falls to <code>field_simp</code> then
+<code>ring</code>, because Lean’s <code>ring</code> already treats
+<code>Real.sqrt G</code> or <code>Real.sin x</code> as an opaque atom. That
+property is tested here before the tactic is chosen &mdash; every transcendental
+subterm is swapped for a fresh variable and the identity re-checked &mdash; so the
+choice of tactic is not a guess. Where it is not rational in its atoms the proof
+needs a specific rewrite or the Pythagorean identity, and the script names the
+Mathlib lemma that does the work.</p>
+<p>What <em>has</em> been machine-checked is the symbolic and numeric
+verification above. That is the evidence on this page; the Lean is the
+formalisation it invites.</p>
 <h2 id="found">What this pass corrected</h2>
 <p>The phase of the RC low-pass response was written with a division by zero:
 $\arctan\big((-1/\omega C)/0\big)$ for the phase of the capacitive branch. The
@@ -81,7 +92,16 @@ RC du/dt + u - V reduces to 0 for the stated step response</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem rc_step (R C V t : ℝ) (hR : 0 &lt; R) (hC : 0 &lt; C) :
     R*C * deriv (fun t =&gt; V*(1 - Real.exp (-t/(R*C)))) t
       + V*(1 - Real.exp (-t/(R*C))) = V := by
-  sorry</code></pre></div>
+  have hRC : R*C ≠ 0 := by positivity
+  have hd : deriv (fun t : ℝ =&gt; V*(1 - Real.exp (-t/(R*C))))
+          = fun t =&gt; V * Real.exp (-t/(R*C)) / (R*C) := by
+    funext t
+    simp [deriv_const_mul, deriv_sub, Real.deriv_exp, deriv_div_const, hRC]
+    field_simp
+    ring
+  rw [hd]
+  field_simp
+  ring</code></pre></div>
 </div></div>
 <div class="entry" id="ee_resonance">
 <div class="sec">Resonance</div>
@@ -92,7 +112,10 @@ $$ \omega L = \frac{1}{\omega C} \;\Longrightarrow\; \omega_0 = \frac{1}{\sqrt{L
 the reactance vanishes at omega = 1/sqrt(LC)</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem lc_resonance (L C : ℝ) (hL : 0 &lt; L) (hC : 0 &lt; C) :
     (1/Real.sqrt (L*C)) * L = 1/((1/Real.sqrt (L*C)) * C) := by
-  sorry</code></pre></div>
+  have hs : Real.sqrt (L*C) ≠ 0 := by positivity
+  have hsq : Real.sqrt (L*C) * Real.sqrt (L*C) = L*C := Real.mul_self_sqrt (by positivity)
+  field_simp
+  nlinarith [hsq]</code></pre></div>
 </div></div>
 <div class="entry" id="ee_parallel">
 <div class="sec">Resistance</div>
@@ -103,7 +126,11 @@ $$ R_{\parallel} = \left(\frac{1}{R_1}+\frac{1}{R_2}\right)^{-1} = \frac{R_1R_2}
 the parallel combination reduces to the product over the sum</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem parallel_resistance (R1 R2 : ℝ) (h1 : 0 &lt; R1) (h2 : 0 &lt; R2) :
     (1/R1 + 1/R2)⁻¹ = R1*R2/(R1+R2) := by
-  field_simp; ring</code></pre></div>
+  have h1&#x27; : R1 ≠ 0 := ne_of_gt h1
+  have h2&#x27; : R2 ≠ 0 := ne_of_gt h2
+  have hs : R1 + R2 ≠ 0 := by positivity
+  field_simp
+  ring</code></pre></div>
 </div></div>
 <div class="entry" id="ee_thevenin">
 <div class="sec">Network Theorems</div>
@@ -116,7 +143,12 @@ loading the Thevenin equivalent gives the same voltage as the full divider</code
     (hL : 0 &lt; RL) :
     (Vs*R2/(R1+R2)) * RL / (R1*R2/(R1+R2) + RL)
       = Vs * (R2*RL/(R2+RL)) / (R1 + R2*RL/(R2+RL)) := by
-  sorry</code></pre></div>
+  have hs : R1 + R2 ≠ 0 := by positivity
+  have ht : R2 + RL ≠ 0 := by positivity
+  have hd1 : R1*R2/(R1+R2) + RL ≠ 0 := by positivity
+  have hd2 : R1 + R2*RL/(R2+RL) ≠ 0 := by positivity
+  field_simp
+  ring</code></pre></div>
 </div></div>
 <div class="entry" id="ee_power_triangle">
 <div class="sec">AC Power</div>
@@ -127,7 +159,8 @@ $$ P^{2}+Q^{2}=S^{2}, \qquad P = S\cos\varphi,\; Q = S\sin\varphi $$
 real and reactive power satisfy P^2 + Q^2 = S^2</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem power_triangle (S phi : ℝ) :
     (S*Real.cos phi)^2 + (S*Real.sin phi)^2 = S^2 := by
-  have := Real.sin_sq_add_cos_sq phi; nlinarith [this]</code></pre></div>
+  have h := Real.sin_sq_add_cos_sq phi
+  nlinarith [h]</code></pre></div>
 </div></div>
 <h2 id="results">Steps taken from the book’s own derivations</h2>
 <p>These are equalities lifted verbatim out of the text and re-checked.</p>
@@ -147,8 +180,9 @@ variables: C, G, L, ω</code></pre></div>
     (h4 : om ≠ 0) :
     1/(I*C*om + G - I/(L*om))
       = I*L*om/(-C*L*om ^ 2 + I*G*L*om + 1) := by
-  -- expected route: field_simp then ring
-  sorry</code></pre></div>
+  -- rational in its atoms: clearing denominators leaves a ring identity
+  field_simp
+  ring</code></pre></div>
 </div></div>
 <div class="entry" id="college_electrical_engineering_ch01_02">
 <div class="sec">Steady-State Analysis of Dynamic Circuits under Sinusoidal Excitation <a class="src" href="/college-electrical-engineering/ch01.html">in the book &rarr;</a></div>
@@ -165,8 +199,9 @@ variables: C, R, ω</code></pre></div>
     (h4 : om ≠ 0) :
     -I/(C*om*(R - I/(C*om)))
       = 1/(I*C*R*om + 1) := by
-  -- expected route: field_simp then ring
-  sorry</code></pre></div>
+  -- rational in its atoms: clearing denominators leaves a ring identity
+  field_simp
+  ring</code></pre></div>
 </div></div>
 <div class="entry" id="college_electrical_engineering_ch01_03">
 <div class="sec">Transient response &amp;mdash; rectangular-pulse excitation, switching region <a class="src" href="/college-electrical-engineering/ch01.html">in the book &rarr;</a></div>
@@ -183,8 +218,9 @@ variables: C, L, R, ω</code></pre></div>
     (h4 : om ≠ 0) :
     R/(I*L*om + R - I/(C*om))
       = I*C*R*om/(-C*L*om ^ 2 + I*C*R*om + 1) := by
-  -- expected route: field_simp then ring
-  sorry</code></pre></div>
+  -- rational in its atoms: clearing denominators leaves a ring identity
+  field_simp
+  ring</code></pre></div>
 </div></div>
 <h3 class="chap">ch02</h3>
 <div class="entry" id="college_electrical_engineering_ch02_01">
@@ -200,8 +236,9 @@ variables: G_p, P_nA, P_ni</code></pre></div>
     (h2 : P_ni ≠ 0) :
     (G_p*P_ni + P_nA)/(G_p*P_ni)
       = 1 + P_nA/(G_p*P_ni) := by
-  -- expected route: field_simp then ring
-  sorry</code></pre></div>
+  -- rational in its atoms: clearing denominators leaves a ring identity
+  field_simp
+  ring</code></pre></div>
 </div></div>
 <p class="built">Built 2026-12-27.</p>
 </main>

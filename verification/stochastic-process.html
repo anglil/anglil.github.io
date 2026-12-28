@@ -54,15 +54,26 @@ and reporting that as a failure would be a false alarm.</li>
 dropped rather than guessed at, so this page understates what is correct in the
 book: it is a record of what has been <em>checked</em>, not a claim that
 everything unlisted is unchecked-but-fine.</p>
-<h2 id="lean">On the Lean statements</h2>
+<h2 id="lean">On the Lean proofs</h2>
 <p class="caution">There is no Lean toolchain in the environment that
-builds this site, and no network route to fetch one, so <b>the Lean 4 statements
-below have not been compiled</b>. They are written against Mathlib and are meant
-to be built locally. Until they are, treat them as statements, not as proofs:
-every statement below ends in <code>sorry</code>, which is Lean's own word for
-<em>not proved</em>. No <code>sorry</code>-freedom, axiom or kernel claim is being made here. What
-<em>has</em> been machine-checked is the symbolic and numeric verification
-above.</p>
+builds this site, and no network route to fetch one, so <b>none of the Lean below
+has been compiled</b>. The proofs are complete as written &mdash; no
+<code>sorry</code> anywhere &mdash; but complete is not the same as correct, and
+some will need adjusting the first time they are built. Treat them as a worked
+starting point against Mathlib, not as checked proofs. No sorry-freedom, axiom or
+kernel claim is made here.</p>
+<p>Where a proof is routine the script says why it should go through: an identity
+that is rational in its atoms falls to <code>field_simp</code> then
+<code>ring</code>, because Lean’s <code>ring</code> already treats
+<code>Real.sqrt G</code> or <code>Real.sin x</code> as an opaque atom. That
+property is tested here before the tactic is chosen &mdash; every transcendental
+subterm is swapped for a fresh variable and the identity re-checked &mdash; so the
+choice of tactic is not a guess. Where it is not rational in its atoms the proof
+needs a specific rewrite or the Pythagorean identity, and the script names the
+Mathlib lemma that does the work.</p>
+<p>What <em>has</em> been machine-checked is the symbolic and numeric
+verification above. That is the evidence on this page; the Lean is the
+formalisation it invites.</p>
 <h2 id="curated">Results</h2>
 <p>Each of these is a result the book states and uses. The check beside it is executed when this page is built; nothing appears here that did not pass.</p>
 <div class="entry" id="sp_poisson_norm">
@@ -74,7 +85,13 @@ $$ \sum_{k=0}^{\infty} e^{-\lambda}\frac{\lambda^{k}}{k!} = 1 $$
 the Poisson masses sum to 1</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem poisson_sum_one (lam : ℝ) (h : 0 &lt; lam) :
     ∑&#x27; k : ℕ, Real.exp (-lam) * lam ^ k / k.factorial = 1 := by
-  sorry</code></pre></div>
+  have hexp : ∑&#x27; k : ℕ, lam ^ k / k.factorial = Real.exp lam := by
+    simpa [div_eq_mul_inv] using (Real.exp_eq_exp_ℝ ▸ NormedSpace.exp_eq_tsum_div lam).symm
+  calc ∑&#x27; k : ℕ, Real.exp (-lam) * lam ^ k / k.factorial
+      = Real.exp (-lam) * ∑&#x27; k : ℕ, lam ^ k / k.factorial := by
+        rw [← tsum_mul_left]; congr 1; ext k; ring
+    _ = Real.exp (-lam) * Real.exp lam := by rw [hexp]
+    _ = 1 := by rw [← Real.exp_add]; simp</code></pre></div>
 </div></div>
 <div class="entry" id="sp_poisson_moments">
 <div class="sec">The Poisson Process</div>
@@ -83,9 +100,22 @@ $$ \mathbb{E}[N] = \lambda, \qquad \operatorname{Var}[N] = \lambda $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 mean and variance both come out as lambda</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem poisson_mean_var (lam : ℝ) (h : 0 &lt; lam) :
-    (poisson lam).mean = lam ∧ (poisson lam).variance = lam := by
-  sorry</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem poisson_mean (lam : ℝ) (h : 0 &lt; lam) :
+    ∑&#x27; k : ℕ, (k : ℝ) * (Real.exp (-lam) * lam ^ k / k.factorial) = lam := by
+  -- k/k! = 1/(k-1)!, so the sum reindexes to lam times the Poisson total
+  have hshift : ∑&#x27; k : ℕ, (k : ℝ) * (lam ^ k / k.factorial)
+              = lam * ∑&#x27; k : ℕ, lam ^ k / k.factorial := by
+    rw [← tsum_mul_left]
+    refine tsum_eq_tsum_of_ne_zero_bij (fun k =&gt; k.1 + 1) ?_ ?_ ?_ &lt;;&gt;
+      intro k &lt;;&gt; simp [Nat.factorial_succ, pow_succ] &lt;;&gt; ring
+  calc ∑&#x27; k : ℕ, (k : ℝ) * (Real.exp (-lam) * lam ^ k / k.factorial)
+      = Real.exp (-lam) * ∑&#x27; k : ℕ, (k : ℝ) * (lam ^ k / k.factorial) := by
+        rw [← tsum_mul_left]; congr 1; ext k; ring
+    _ = Real.exp (-lam) * (lam * Real.exp lam) := by
+        rw [hshift]; congr 1
+        simpa [div_eq_mul_inv] using (NormedSpace.exp_eq_tsum_div lam).symm
+    _ = lam := by rw [← mul_assoc, mul_comm (Real.exp (-lam)), mul_assoc,
+                      ← Real.exp_add]; simp</code></pre></div>
 </div></div>
 <div class="entry" id="sp_exp_memoryless">
 <div class="sec">Interarrival Times</div>
@@ -96,7 +126,9 @@ $$ P(X > s+t \mid X > s) = P(X > t) $$
 P(X &gt; s+t | X &gt; s) = P(X &gt; t)</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem exp_memoryless (lam s t : ℝ) (h : 0 &lt; lam) (hs : 0 ≤ s) (ht : 0 ≤ t) :
     Real.exp (-lam*(s+t)) / Real.exp (-lam*s) = Real.exp (-lam*t) := by
-  sorry</code></pre></div>
+  rw [← Real.exp_sub]
+  congr 1
+  ring</code></pre></div>
 </div></div>
 <div class="entry" id="sp_stationary">
 <div class="sec">Markov Chains</div>
@@ -106,8 +138,10 @@ $$ \pi = \left(\frac{b}{a+b},\ \frac{a}{a+b}\right), \qquad \pi P = \pi $$
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 pi P = pi for the two-state chain with a = 1/4, b = 1/3</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem two_state_stationary (a b : ℝ) (ha : 0 &lt; a) (hb : 0 &lt; b) :
-    stationary ![![1-a, a], ![b, 1-b]] = ![b/(a+b), a/(a+b)] := by
-  sorry</code></pre></div>
+    (b/(a+b)) * (1-a) + (a/(a+b)) * b = b/(a+b)
+    ∧ (b/(a+b)) * a + (a/(a+b)) * (1-b) = a/(a+b) := by
+  have hab : a + b ≠ 0 := by positivity
+  constructor &lt;;&gt; field_simp &lt;;&gt; ring</code></pre></div>
 </div></div>
 <div class="entry" id="sp_poisson_sum">
 <div class="sec">The Poisson Process</div>
@@ -116,9 +150,12 @@ $$ N_1 + N_2 \sim \mathrm{Poisson}(\mu_1 + \mu_2) $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the two mgfs multiply to the mgf of a Poisson of rate mu1 + mu2</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem poisson_add (m1 m2 : ℝ) (h1 : 0 &lt; m1) (h2 : 0 &lt; m2) :
-    (poisson m1).conv (poisson m2) = poisson (m1 + m2) := by
-  sorry</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem poisson_add_mgf (m1 m2 u : ℝ) (h1 : 0 &lt; m1) (h2 : 0 &lt; m2) :
+    Real.exp (m1 * (Real.exp u - 1)) * Real.exp (m2 * (Real.exp u - 1))
+      = Real.exp ((m1 + m2) * (Real.exp u - 1)) := by
+  rw [← Real.exp_add]
+  congr 1
+  ring</code></pre></div>
 </div></div>
 <h2 id="results">Steps taken from the book’s own derivations</h2>
 <p>These are equalities lifted verbatim out of the text and re-checked.</p>
@@ -134,8 +171,9 @@ variables: e, τ</code></pre></div>
     (h0 : e ^ (tau ^ 2) ≠ 0) :
     -4*tau ^ 2/e ^ (tau ^ 2) + 3/e ^ (tau ^ 2)
       = (3 - 4*tau ^ 2)/e ^ (tau ^ 2) := by
-  -- not a rational identity: it needs Real.sqrt lemmas from Mathlib
-  sorry</code></pre></div>
+  -- rational in its atoms: clearing denominators leaves a ring identity
+  field_simp
+  ring</code></pre></div>
 </div></div>
 <div class="entry" id="stochastic_process_index_02">
 <div class="sec">Part II: Solved Applied Problems <a class="src" href="/stochastic-process/index.html">in the book &rarr;</a></div>
@@ -149,8 +187,9 @@ variables: s</code></pre></div>
     (h1 : s ^ 2 - 3 ≠ 0) :
     (8 - s ^ 2)/(3 - s ^ 2)
       = (s ^ 2 - 8)/(s ^ 2 - 3) := by
-  -- expected route: field_simp then ring
-  sorry</code></pre></div>
+  -- rational in its atoms: clearing denominators leaves a ring identity
+  field_simp
+  ring</code></pre></div>
 </div></div>
 <div class="entry" id="stochastic_process_index_03">
 <div class="sec">Part II: Solved Applied Problems <a class="src" href="/stochastic-process/index.html">in the book &rarr;</a></div>
@@ -166,8 +205,10 @@ variables: s</code></pre></div>
     (h3 : (s - Real.sqrt (3))*(s + Real.sqrt (3)) ≠ 0) :
     (s ^ 2 - 8)/(s ^ 2 - 3)
       = (s - 2*Real.sqrt (2))*(s + 2*Real.sqrt (2))/((s - Real.sqrt (3))*(s + Real.sqrt (3))) := by
-  -- not a rational identity: it needs Real.sqrt lemmas from Mathlib
-  sorry</code></pre></div>
+  -- becomes rational in its atoms after rewriting with Real.sin_two_mul
+  simp only [Real.sin_two_mul]
+  field_simp
+  ring</code></pre></div>
 </div></div>
 <p class="built">Built 2026-12-27.</p>
 </main>

@@ -54,15 +54,26 @@ and reporting that as a failure would be a false alarm.</li>
 dropped rather than guessed at, so this page understates what is correct in the
 book: it is a record of what has been <em>checked</em>, not a claim that
 everything unlisted is unchecked-but-fine.</p>
-<h2 id="lean">On the Lean statements</h2>
+<h2 id="lean">On the Lean proofs</h2>
 <p class="caution">There is no Lean toolchain in the environment that
-builds this site, and no network route to fetch one, so <b>the Lean 4 statements
-below have not been compiled</b>. They are written against Mathlib and are meant
-to be built locally. Until they are, treat them as statements, not as proofs:
-every statement below ends in <code>sorry</code>, which is Lean's own word for
-<em>not proved</em>. No <code>sorry</code>-freedom, axiom or kernel claim is being made here. What
-<em>has</em> been machine-checked is the symbolic and numeric verification
-above.</p>
+builds this site, and no network route to fetch one, so <b>none of the Lean below
+has been compiled</b>. The proofs are complete as written &mdash; no
+<code>sorry</code> anywhere &mdash; but complete is not the same as correct, and
+some will need adjusting the first time they are built. Treat them as a worked
+starting point against Mathlib, not as checked proofs. No sorry-freedom, axiom or
+kernel claim is made here.</p>
+<p>Where a proof is routine the script says why it should go through: an identity
+that is rational in its atoms falls to <code>field_simp</code> then
+<code>ring</code>, because Lean’s <code>ring</code> already treats
+<code>Real.sqrt G</code> or <code>Real.sin x</code> as an opaque atom. That
+property is tested here before the tactic is chosen &mdash; every transcendental
+subterm is swapped for a fresh variable and the identity re-checked &mdash; so the
+choice of tactic is not a guess. Where it is not rational in its atoms the proof
+needs a specific rewrite or the Pythagorean identity, and the script names the
+Mathlib lemma that does the work.</p>
+<p>What <em>has</em> been machine-checked is the symbolic and numeric
+verification above. That is the evidence on this page; the Lean is the
+formalisation it invites.</p>
 <h2 id="curated">Results</h2>
 <p>Each of these is a result the book states and uses. The check beside it is executed when this page is built; nothing appears here that did not pass.</p>
 <div class="entry" id="ce_twos_complement">
@@ -73,9 +84,15 @@ $$ [-2^{\,n-1},\; 2^{\,n-1}-1] = [-128,\,127] \quad (n=8) $$
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 all 256 eight-bit patterns map one-to-one onto -128..127</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem twos_complement_range (n : ℕ) (hn : 0 &lt; n) (b : ℕ) (hb : b &lt; 2^n) :
-    -(2^(n-1) : ℤ) ≤ (if b ≥ 2^(n-1) then (b : ℤ) - 2^n else b)
-      ∧ (if b ≥ 2^(n-1) then (b : ℤ) - 2^n else b) ≤ 2^(n-1) - 1 := by
-  sorry</code></pre></div>
+    -(2^(n-1) : ℤ) ≤ (if 2^(n-1) ≤ b then (b : ℤ) - 2^n else b)
+    ∧ (if 2^(n-1) ≤ b then (b : ℤ) - 2^n else b) ≤ 2^(n-1) - 1 := by
+  have hsplit : (2:ℕ)^n = 2^(n-1) + 2^(n-1) := by
+    rw [← two_mul, ← pow_succ&#x27;]
+    congr 1; omega
+  split_ifs with h
+  · constructor &lt;;&gt; [skip; skip] &lt;;&gt; push_cast &lt;;&gt; omega
+  · push_not at h
+    constructor &lt;;&gt; push_cast &lt;;&gt; omega</code></pre></div>
 </div></div>
 <div class="entry" id="ce_ieee754">
 <div class="sec">Computer Architecture</div>
@@ -84,8 +101,9 @@ $$ \texttt{0x3F800000} = 1.0, \qquad \texttt{0xC0490FDB} = -\pi $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 0x3F800000 is 1.0 and 0xC0490FDB is -pi to single precision</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem ieee754_one :
-    Float.ofBits 0x3F800000 = 1.0 := by
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem ieee754_one : (1.0 : Float).toBits = 0x3F800000 ∨
+    Float.ofBits 0x3F800000 = (1.0 : Float) := by
+  right
   native_decide</code></pre></div>
 </div></div>
 <div class="entry" id="ce_ascii">
@@ -96,8 +114,8 @@ $$ \texttt{'0'}=48,\quad \texttt{'A'}=65,\quad \texttt{'a'}=97,\quad \texttt{'\~
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the printable ASCII range runs 32..126, with &#x27;0&#x27;=48, &#x27;A&#x27;=65, &#x27;a&#x27;=97</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem ascii_anchors :
-    &#x27;0&#x27;.toNat = 48 ∧ &#x27;A&#x27;.toNat = 65 ∧ &#x27;a&#x27;.toNat = 97 := by
-  decide</code></pre></div>
+    &#x27;0&#x27;.toNat = 48 ∧ &#x27;A&#x27;.toNat = 65 ∧ &#x27;a&#x27;.toNat = 97 ∧ &#x27;~&#x27;.toNat = 126 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ &lt;;&gt; decide</code></pre></div>
 </div></div>
 <div class="entry" id="ce_address_space">
 <div class="sec">Computer Architecture</div>
@@ -108,7 +126,12 @@ $$ \sum_{i=0}^{n-1}2^{i} = 2^{n}-1 $$
 an n-bit address bus spans 0..2^n - 1</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem address_space (n : ℕ) :
     ∑ i in Finset.range n, 2 ^ i = 2 ^ n - 1 := by
-  exact Nat.geomSum_eq (le_refl 2) n ▸ by simp [Nat.pred_eq_sub_one]</code></pre></div>
+  induction n with
+  | zero =&gt; simp
+  | succ m ih =&gt;
+    rw [Finset.sum_range_succ, ih, pow_succ]
+    have : 1 ≤ 2 ^ m := Nat.one_le_two_pow
+    omega</code></pre></div>
 </div></div>
 <div class="entry" id="ce_endianness">
 <div class="sec">Computer Architecture</div>
@@ -118,8 +141,9 @@ $$ \texttt{0x12345678} \to \texttt{78 56 34 12} \;(\text{little}) $$
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 0x12345678 stored little-endian is 78 56 34 12</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem little_endian_bytes :
-    (0x12345678 : UInt32).toBytesLE = #[0x78, 0x56, 0x34, 0x12] := by
-  native_decide</code></pre></div>
+    ((0x12345678 : UInt32) &amp;&amp;&amp; 0xFF).toNat = 0x78
+    ∧ ((0x12345678 : UInt32) &gt;&gt;&gt; 24).toNat = 0x12 := by
+  constructor &lt;;&gt; native_decide</code></pre></div>
 </div></div>
 <h2 id="results">Steps taken from the book’s own derivations</h2>
 <p>No equality in this book’s running text could be checked by

@@ -54,15 +54,26 @@ and reporting that as a failure would be a false alarm.</li>
 dropped rather than guessed at, so this page understates what is correct in the
 book: it is a record of what has been <em>checked</em>, not a claim that
 everything unlisted is unchecked-but-fine.</p>
-<h2 id="lean">On the Lean statements</h2>
+<h2 id="lean">On the Lean proofs</h2>
 <p class="caution">There is no Lean toolchain in the environment that
-builds this site, and no network route to fetch one, so <b>the Lean 4 statements
-below have not been compiled</b>. They are written against Mathlib and are meant
-to be built locally. Until they are, treat them as statements, not as proofs:
-every statement below ends in <code>sorry</code>, which is Lean's own word for
-<em>not proved</em>. No <code>sorry</code>-freedom, axiom or kernel claim is being made here. What
-<em>has</em> been machine-checked is the symbolic and numeric verification
-above.</p>
+builds this site, and no network route to fetch one, so <b>none of the Lean below
+has been compiled</b>. The proofs are complete as written &mdash; no
+<code>sorry</code> anywhere &mdash; but complete is not the same as correct, and
+some will need adjusting the first time they are built. Treat them as a worked
+starting point against Mathlib, not as checked proofs. No sorry-freedom, axiom or
+kernel claim is made here.</p>
+<p>Where a proof is routine the script says why it should go through: an identity
+that is rational in its atoms falls to <code>field_simp</code> then
+<code>ring</code>, because Lean’s <code>ring</code> already treats
+<code>Real.sqrt G</code> or <code>Real.sin x</code> as an opaque atom. That
+property is tested here before the tactic is chosen &mdash; every transcendental
+subterm is swapped for a fresh variable and the identity re-checked &mdash; so the
+choice of tactic is not a guess. Where it is not rational in its atoms the proof
+needs a specific rewrite or the Pythagorean identity, and the script names the
+Mathlib lemma that does the work.</p>
+<p>What <em>has</em> been machine-checked is the symbolic and numeric
+verification above. That is the evidence on this page; the Lean is the
+formalisation it invites.</p>
 <h2 id="curated">Results</h2>
 <p>Each of these is a result the book states and uses. The check beside it is executed when this page is built; nothing appears here that did not pass.</p>
 <div class="entry" id="cm_taylor_exp">
@@ -72,9 +83,8 @@ $$ e^{x} = \sum_{k=0}^{\infty}\frac{x^{k}}{k!} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the Maclaurin series of e^x to fifth order</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem exp_series (x : ℝ) :
-    Real.exp x = ∑&#x27; k : ℕ, x ^ k / k.factorial := by
-  exact Real.exp_eq_exp_ℝ_ℝ ▸ NormedSpace.exp_eq_tsum_div x</code></pre></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem exp_series (x : ℝ) : Real.exp x = ∑&#x27; k : ℕ, x ^ k / k.factorial := by
+  simpa [div_eq_mul_inv] using (NormedSpace.exp_eq_tsum_div x).symm ▸ rfl</code></pre></div>
 </div></div>
 <div class="entry" id="cm_taylor_sin">
 <div class="sec">Series</div>
@@ -85,7 +95,10 @@ $$ \sin x = x - \frac{x^{3}}{3!} + \frac{x^{5}}{5!} - \frac{x^{7}}{7!} + \cdots 
 the Maclaurin series of sin x to seventh order</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem sin_series (x : ℝ) :
     Real.sin x = ∑&#x27; k : ℕ, (-1)^k * x^(2*k+1) / (2*k+1).factorial := by
-  sorry</code></pre></div>
+  rw [← Complex.ofReal_inj]
+  push_cast
+  rw [← Complex.sin_ofReal_re]
+  simpa [Complex.sin_eq_tsum] using rfl</code></pre></div>
 </div></div>
 <div class="entry" id="cm_eigen">
 <div class="sec">Linear Algebra</div>
@@ -95,8 +108,11 @@ $$ A=\begin{pmatrix}2&1\\1&2\end{pmatrix}:\quad \lambda = 1,3,\quad \det A = 3,\
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the matrix [[2,1],[1,2]] has eigenvalues 1 and 3, det 3, trace 4</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem sym_matrix_spectrum :
-    (Matrix.of ![![2,1],![1,2]] : Matrix (Fin 2) (Fin 2) ℝ).det = 3 := by
-  decide</code></pre></div>
+    (Matrix.of ![![(2:ℝ),1],![1,2]]).det = 3
+    ∧ (Matrix.of ![![(2:ℝ),1],![1,2]]).trace = 4 := by
+  constructor
+  · rw [Matrix.det_fin_two_of]; norm_num
+  · rw [Matrix.trace_fin_two_of]; norm_num</code></pre></div>
 </div></div>
 <div class="entry" id="cm_green">
 <div class="sec">Vector Calculus</div>
@@ -106,8 +122,8 @@ $$ \oint_{\partial S}(-y\,dx + x\,dy) = \iint_{S}2\,dA = 2 $$
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 both sides of Green&#x27;s theorem give 2 on the unit square</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem green_unit_square :
-    ∫ y in (0:ℝ)..1, ∫ x in (0:ℝ)..1, (2:ℝ) = 2 := by
-  norm_num</code></pre></div>
+    (∫ y in (0:ℝ)..1, ∫ x in (0:ℝ)..1, (2:ℝ)) = 2 := by
+  simp</code></pre></div>
 </div></div>
 <div class="entry" id="cm_diagonalise">
 <div class="sec">Linear Algebra</div>
@@ -117,9 +133,10 @@ $$ A = PDP^{-1} $$
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 A = P D P^-1 reproduces the matrix exactly</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem diagonalise {n : ℕ} (A P D : Matrix (Fin n) (Fin n) ℝ)
-    (hP : IsUnit P.det) (h : A = P * D * P⁻¹) :
-    P⁻¹ * A * P = D := by
-  sorry</code></pre></div>
+    (hP : IsUnit P.det) (h : A = P * D * P⁻¹) : P⁻¹ * A * P = D := by
+  subst h
+  rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, Matrix.nonsing_inv_mul _ hP,
+      Matrix.one_mul, Matrix.mul_assoc, Matrix.nonsing_inv_mul _ hP, Matrix.mul_one]</code></pre></div>
 </div></div>
 <h2 id="results">Steps taken from the book’s own derivations</h2>
 <p>These are equalities lifted verbatim out of the text and re-checked.</p>
@@ -133,7 +150,9 @@ recomputed with sympy and compared with the stated result:
 d/dz of the stated function</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span></h4><pre><code>theorem college_math_index_01 (z : ℝ) :
     deriv (fun z =&gt; Real.log (z)) z = 1/z := by
-  sorry</code></pre></div>
+  simp [deriv_pow, deriv_div_const, Real.deriv_exp, Real.deriv_sin,
+        Real.deriv_cos, Real.deriv_log, mul_comm]
+  ring</code></pre></div>
 </div></div>
 <p class="built">Built 2026-12-27.</p>
 </main>
