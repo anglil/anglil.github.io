@@ -14,7 +14,7 @@ set_option linter.unusedSectionVars false
 namespace Verif.ReinforcementLearning
 
 theorem discounted_geom_finite (g : ℝ) (hg : g ≠ 1) (n : ℕ) :
-    ∑ i in Finset.range n, g ^ i = (g ^ n - 1) / (g - 1) :=
+    ∑ i ∈ Finset.range n, g ^ i = (g ^ n - 1) / (g - 1) :=
   geom_sum_eq hg n
 
 theorem policy_eval_two_state :

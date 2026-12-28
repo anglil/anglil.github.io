@@ -108,9 +108,10 @@ the Laplace integral of e^{-at}u(t)</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-C">tier C</span></h4><pre><code>theorem laplace_exp_antiderivative (a t : ℝ) (ha : a ≠ 0) :
     HasDerivAt (fun t =&gt; -Real.exp (-a*t)/a) (Real.exp (-a*t)) t := by
   have h : HasDerivAt (fun t : ℝ =&gt; Real.exp (-a*t)) (-a * Real.exp (-a*t)) t := by
-    simpa [mul_comm] using
-      (Real.hasDerivAt_exp (-a*t)).comp t ((hasDerivAt_id t).const_mul (-a))
-  simpa [div_eq_mul_inv, mul_comm, mul_assoc, ha] using (h.div_const a).neg</code></pre><p class="pnote">the antiderivative behind &int;e^(&minus;at)dt = 1/a; evaluated from 0 to &infin; it gives the Laplace transform</p></div>
+    simpa [mul_comm] using ((hasDerivAt_id t).const_mul (-a)).exp
+  have h2 := (h.neg).div_const a
+  simpa [neg_div, neg_neg, mul_comm, mul_div_assoc,
+         mul_div_cancel_left₀ _ ha] using h2</code></pre><p class="pnote">the antiderivative behind &int;e^(&minus;at)dt = 1/a; evaluated from 0 to &infin; it gives the Laplace transform</p></div>
 </div></div>
 <div class="entry" id="sig_rect_sinc">
 <div class="sec">The Fourier Transform</div>
@@ -120,14 +121,11 @@ $$ \int_{-T/2}^{T/2} e^{-2\pi i f t}\,dt = \frac{\sin(\pi f T)}{\pi f} = T\,\mat
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the transform of a rect of width T is sin(pi f T)/(pi f) = T sinc(pi f T)</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem rect_transform_core (x : ℝ) :
-    Complex.exp (x*Complex.I) - Complex.exp (-x*Complex.I)
+    Complex.exp ((x:ℂ)*Complex.I) - Complex.exp (-(x:ℂ)*Complex.I)
       = 2*Complex.I*Real.sin x := by
-  rw [Complex.exp_mul_I, show ((-x : ℝ) : ℂ) = -(x : ℂ) by push_cast; ring,
-      neg_mul, ← Complex.exp_neg, Complex.exp_neg, Complex.exp_mul_I]
-  field_simp [Complex.exp_ne_zero]
-  push_cast
-  ring_nf
-  simp [Complex.ext_iff, Real.sin_sq_add_cos_sq]</code></pre><p class="pnote">the rectangular pulse&rsquo;s transform is (e^(ix)&minus;e^(&minus;ix))/2i, which is sin&nbsp;x by Euler; dividing by &pi;f gives the sinc. The exponential step is Complex.exp_mul_I, recorded under Euler&rsquo;s relation below</p></div>
+  rw [Complex.exp_mul_I, Complex.exp_mul_I, Complex.cos_neg, Complex.sin_neg,
+      Complex.ofReal_sin]
+  ring</code></pre><p class="pnote">the rectangular pulse&rsquo;s transform is (e^(ix)&minus;e^(&minus;ix))/2i, which is sin&nbsp;x by Euler; dividing by &pi;f gives the sinc. The exponential step is Complex.exp_mul_I, recorded under Euler&rsquo;s relation below</p></div>
 </div></div>
 <div class="entry" id="sig_parseval">
 <div class="sec">Energy and Power</div>
@@ -139,7 +137,7 @@ the energy of a sine over a whole number of periods is T/2</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem sine_sq_half_angle (x : ℝ) :
     Real.sin x ^ 2 = (1 - Real.cos (2*x))/2 := by
   rw [Real.cos_two_mul]
-  linear_combination (3/2 : ℝ) * Real.sin_sq_add_cos_sq x</code></pre><p class="pnote">the identity that makes the mean square of a sinusoid one half; integrating it over a whole number of periods kills the cosine and leaves T/2</p></div>
+  linear_combination Real.sin_sq_add_cos_sq x</code></pre><p class="pnote">the identity that makes the mean square of a sinusoid one half; integrating it over a whole number of periods kills the cosine and leaves T/2</p></div>
 </div></div>
 <div class="entry" id="sig_conv_delta">
 <div class="sec">Convolution</div>
@@ -161,8 +159,8 @@ $$ e^{i\theta} = \cos\theta + i\sin\theta $$
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 Euler&#x27;s relation</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem euler_formula (t : ℝ) :
-    Complex.exp (t * Complex.I) = Real.cos t + Real.sin t * Complex.I :=
-  Complex.exp_mul_I</code></pre><p class="pnote">Mathlib states this directly</p></div>
+    Complex.exp (t * Complex.I) = Real.cos t + Real.sin t * Complex.I := by
+  rw [Complex.exp_mul_I, Complex.ofReal_cos, Complex.ofReal_sin]</code></pre><p class="pnote">Mathlib states this directly</p></div>
 </div></div>
 <h2 id="results">Steps taken from the book’s own derivations</h2>
 <p>No equality in this book’s running text could be checked by

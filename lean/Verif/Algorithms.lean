@@ -14,7 +14,7 @@ set_option linter.unusedSectionVars false
 namespace Verif.Algorithms
 
 theorem geom_two (k : ℕ) :
-    ∑ i in Finset.range (k+1), 2 ^ i = 2 ^ (k+1) - 1 := by
+    ∑ i ∈ Finset.range (k+1), 2 ^ i = 2 ^ (k+1) - 1 := by
   induction k with
   | zero => simp
   | succ n ih =>
@@ -32,12 +32,12 @@ theorem strassen_exponent_lt_three : (7:ℝ) < 2 ^ (3:ℕ) := by
   norm_num
 
 theorem harmonic_ten :
-    ∑ j in Finset.range 10, (1 : ℚ)/(j+1) = 7381/2520 := by
+    ∑ j ∈ Finset.range 10, (1 : ℚ)/(j+1) = 7381/2520 := by
   simp [Finset.sum_range_succ]
   norm_num
 
 theorem doubling_total (m : ℕ) :
-    ∑ i in Finset.range (m+1), 2 ^ i = 2 * 2 ^ m - 1 := by
+    ∑ i ∈ Finset.range (m+1), 2 ^ i = 2 * 2 ^ m - 1 := by
   rw [geom_two, pow_succ]
   ring_nf
 

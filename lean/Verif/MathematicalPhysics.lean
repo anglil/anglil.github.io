@@ -31,8 +31,7 @@ theorem square_wave_cos_at_odd (n : ℕ) (hn : Odd n) :
 theorem bessel_series_coefficient (k : ℕ) :
     ((k:ℝ)+1) * 2 / ((k+1) * (k+1)) = 2 / ((k:ℝ)+1) := by
   have h : ((k:ℝ)+1) ≠ 0 := by positivity
-  field_simp
-  ring
+  field_simp <;> ring
 
 theorem mathematical_physics_index_01 (l : ℝ) :
     l*(l + 1) + 1/4

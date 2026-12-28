@@ -29,8 +29,7 @@ theorem laplace_t_exp_antiderivative (b t : ℝ) (hb : b ≠ 0) :
   have := hp.mul he
   field_simp at this ⊢
   convert this using 1
-  field_simp
-  ring
+  field_simp <;> ring
 
 theorem rotation_generator_sq :
     (!![(0:ℝ), 1; -1, 0]) * (!![(0:ℝ), 1; -1, 0]) = -1 := by
@@ -46,14 +45,14 @@ theorem heat_equation_separation (x t : ℝ) :
                  (-(Real.exp (-t) * Real.sin x)) x := by
   constructor
   · have h : HasDerivAt (fun t : ℝ => Real.exp (-t)) (-Real.exp (-t)) t := by
-      simpa using (Real.hasDerivAt_exp (-t)).comp t (hasDerivAt_neg t)
+      simpa using (hasDerivAt_neg t).exp
     simpa [neg_mul] using h.mul_const (Real.sin x)
-  · simpa [mul_comm] using (Real.hasDerivAt_cos x).const_mul (Real.exp (-t))
+  · simpa [mul_neg] using (Real.hasDerivAt_cos x).const_mul (Real.exp (-t))
 
 theorem newton_sqrt_two_fixed : (Real.sqrt 2 + 2/Real.sqrt 2)/2 = Real.sqrt 2 := by
   have h : Real.sqrt 2 ≠ 0 := by positivity
-  have hsq : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
+  have hsq : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
   field_simp
-  linear_combination hsq
+  linarith [hsq]
 
 end Verif.AppliedMath

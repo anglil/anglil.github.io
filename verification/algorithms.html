@@ -106,7 +106,7 @@ $$ \sum_{i=0}^{k} 2^{i} = 2^{k+1} - 1 $$
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 sum of 2^i for i = 0..k</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem geom_two (k : ℕ) :
-    ∑ i in Finset.range (k+1), 2 ^ i = 2 ^ (k+1) - 1 := by
+    ∑ i ∈ Finset.range (k+1), 2 ^ i = 2 ^ (k+1) - 1 := by
   induction k with
   | zero =&gt; simp
   | succ n ih =&gt;
@@ -145,7 +145,7 @@ $$ H_{10} = \sum_{j=1}^{10}\frac1j = 2.92896\ldots $$
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 H_10 = 2.9289682...</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem harmonic_ten :
-    ∑ j in Finset.range 10, (1 : ℚ)/(j+1) = 7381/2520 := by
+    ∑ j ∈ Finset.range 10, (1 : ℚ)/(j+1) = 7381/2520 := by
   simp [Finset.sum_range_succ]
   norm_num</code></pre><p class="pnote">the ten terms are unfolded one at a time and added as rationals</p></div>
 </div></div>
@@ -157,7 +157,7 @@ $$ \sum_{i=0}^{m} 2^{i} = 2\cdot 2^{m} - 1 $$
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the doubling costs telescope to 2n - 1 at n = 2^m</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem doubling_total (m : ℕ) :
-    ∑ i in Finset.range (m+1), 2 ^ i = 2 * 2 ^ m - 1 := by
+    ∑ i ∈ Finset.range (m+1), 2 ^ i = 2 * 2 ^ m - 1 := by
   rw [geom_two, pow_succ]
   ring_nf</code></pre><p class="pnote">the same geometric sum, read as the total cost of doubling</p></div>
 </div></div>

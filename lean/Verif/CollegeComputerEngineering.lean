@@ -27,7 +27,7 @@ theorem ascii_anchors :
   refine ⟨?_, ?_, ?_, ?_⟩ <;> decide
 
 theorem address_space (n : ℕ) :
-    ∑ i in Finset.range n, 2 ^ i = 2 ^ n - 1 := by
+    ∑ i ∈ Finset.range n, 2 ^ i = 2 ^ n - 1 := by
   induction n with
   | zero => simp
   | succ m ih =>

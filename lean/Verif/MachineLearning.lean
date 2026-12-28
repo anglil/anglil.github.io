@@ -17,16 +17,15 @@ theorem sigmoid_deriv_identity (z : ℝ) :
     (Real.exp (-z)) / (1 + Real.exp (-z))^2
       = (1/(1 + Real.exp (-z))) * (1 - 1/(1 + Real.exp (-z))) := by
   have hpos : (0:ℝ) < 1 + Real.exp (-z) := by positivity
-  field_simp
-  ring
+  field_simp <;> ring
 
 theorem logistic_grad_identity (z y : ℝ) :
     (1/(1 + Real.exp (-z))) - y
       = (1 - y) * (1/(1 + Real.exp (-z))) - y * (1 - 1/(1 + Real.exp (-z))) := by
   have hpos : (0:ℝ) < 1 + Real.exp (-z) := by positivity
-  field_simp
-  ring
+  field_simp <;> ring
 
+open Matrix in
 theorem ols_normal_eq {n p : ℕ} (X : Matrix (Fin n) (Fin p) ℝ)
     (y : Fin n → ℝ) (h : IsUnit (Xᵀ * X).det) :
     (Xᵀ * X).mulVec (((Xᵀ * X)⁻¹ * Xᵀ).mulVec y) = Xᵀ.mulVec y := by

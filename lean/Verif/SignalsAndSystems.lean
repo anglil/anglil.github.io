@@ -16,24 +16,22 @@ namespace Verif.SignalsAndSystems
 theorem laplace_exp_antiderivative (a t : ℝ) (ha : a ≠ 0) :
     HasDerivAt (fun t => -Real.exp (-a*t)/a) (Real.exp (-a*t)) t := by
   have h : HasDerivAt (fun t : ℝ => Real.exp (-a*t)) (-a * Real.exp (-a*t)) t := by
-    simpa [mul_comm] using
-      (Real.hasDerivAt_exp (-a*t)).comp t ((hasDerivAt_id t).const_mul (-a))
-  simpa [div_eq_mul_inv, mul_comm, mul_assoc, ha] using (h.div_const a).neg
+    simpa [mul_comm] using ((hasDerivAt_id t).const_mul (-a)).exp
+  have h2 := (h.neg).div_const a
+  simpa [neg_div, neg_neg, mul_comm, mul_div_assoc,
+         mul_div_cancel_left₀ _ ha] using h2
 
 theorem rect_transform_core (x : ℝ) :
-    Complex.exp (x*Complex.I) - Complex.exp (-x*Complex.I)
+    Complex.exp ((x:ℂ)*Complex.I) - Complex.exp (-(x:ℂ)*Complex.I)
       = 2*Complex.I*Real.sin x := by
-  rw [Complex.exp_mul_I, show ((-x : ℝ) : ℂ) = -(x : ℂ) by push_cast; ring,
-      neg_mul, ← Complex.exp_neg, Complex.exp_neg, Complex.exp_mul_I]
-  field_simp [Complex.exp_ne_zero]
-  push_cast
-  ring_nf
-  simp [Complex.ext_iff, Real.sin_sq_add_cos_sq]
+  rw [Complex.exp_mul_I, Complex.exp_mul_I, Complex.cos_neg, Complex.sin_neg,
+      Complex.ofReal_sin]
+  ring
 
 theorem sine_sq_half_angle (x : ℝ) :
     Real.sin x ^ 2 = (1 - Real.cos (2*x))/2 := by
   rw [Real.cos_two_mul]
-  linear_combination (3/2 : ℝ) * Real.sin_sq_add_cos_sq x
+  linear_combination Real.sin_sq_add_cos_sq x
 
 theorem conv_delta_sifting {α : Type*} [MeasurableSpace α]
     [MeasurableSingletonClass α] (f : α → ℝ) (a : α) :
@@ -41,7 +39,7 @@ theorem conv_delta_sifting {α : Type*} [MeasurableSpace α]
   MeasureTheory.integral_dirac f a
 
 theorem euler_formula (t : ℝ) :
-    Complex.exp (t * Complex.I) = Real.cos t + Real.sin t * Complex.I :=
-  Complex.exp_mul_I
+    Complex.exp (t * Complex.I) = Real.cos t + Real.sin t * Complex.I := by
+  rw [Complex.exp_mul_I, Complex.ofReal_cos, Complex.ofReal_sin]
 
 end Verif.SignalsAndSystems

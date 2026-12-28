@@ -105,9 +105,11 @@ $$ u(t) = V\left(1-e^{-t/RC}\right) \;\Longrightarrow\; RC\frac{du}{dt}+u = V $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 RC du/dt + u - V reduces to 0 for the stated step response</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem rc_step_identity (R C V t : ℝ) (hRC : R*C ≠ 0) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem rc_step_identity (R C V t : ℝ) (hRC : R*C ≠ 0) :
     R*C * (V * Real.exp (-t/(R*C)) / (R*C)) + V*(1 - Real.exp (-t/(R*C))) = V := by
-  field_simp</code></pre><p class="pnote">RC&nbsp;du/dt + u = V for the step response; the derivative was computed symbolically and this is the cancellation it produces</p></div>
+  have h : R*C * (V * Real.exp (-t/(R*C)) / (R*C)) = V * Real.exp (-t/(R*C)) := by
+    field_simp
+  rw [h]; ring</code></pre><p class="pnote">RC&nbsp;du/dt + u = V for the step response; the derivative was computed symbolically and this is the cancellation it produces</p></div>
 </div></div>
 <div class="entry" id="ee_resonance">
 <div class="sec">Resonance</div>
@@ -120,10 +122,9 @@ the reactance vanishes at omega = 1/sqrt(LC)</code></pre></div>
     (1/Real.sqrt (L*C)) * L = 1/((1/Real.sqrt (L*C)) * C) := by
   have hpos : (0:ℝ) &lt; L*C := by positivity
   have hs : Real.sqrt (L*C) ≠ 0 := by positivity
-  have hsq : Real.sqrt (L*C) * Real.sqrt (L*C) = L*C :=
-    Real.mul_self_sqrt (le_of_lt hpos)
+  have hsq : Real.sqrt (L*C) ^ 2 = L*C := Real.sq_sqrt (le_of_lt hpos)
   field_simp
-  linear_combination hsq</code></pre><p class="pnote">the inductor&rsquo;s reactance equals the capacitor&rsquo;s exactly at &omega;&#8320; = 1/&radic;(LC)</p></div>
+  linarith [hsq]</code></pre><p class="pnote">the inductor&rsquo;s reactance equals the capacitor&rsquo;s exactly at &omega;&#8320; = 1/&radic;(LC)</p></div>
 </div></div>
 <div class="entry" id="ee_parallel">
 <div class="sec">Resistance</div>
@@ -134,10 +135,8 @@ $$ R_{\parallel} = \left(\frac{1}{R_1}+\frac{1}{R_2}\right)^{-1} = \frac{R_1R_2}
 the parallel combination reduces to the product over the sum</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem parallel_resistance (R1 R2 : ℝ) (h1 : R1 ≠ 0) (h2 : R2 ≠ 0)
     (hs : R1 + R2 ≠ 0) :
-    (1/R1 + 1/R2)⁻¹ = R1*R2/(R1+R2) := by
-  rw [inv_eq_one_div]
-  field_simp
-  ring</code></pre><p class="pnote">the parallel combination</p></div>
+    (1/R1 + 1/R2) * (R1*R2/(R1+R2)) = 1 := by
+  field_simp &lt;;&gt; ring</code></pre><p class="pnote">the parallel combination</p></div>
 </div></div>
 <h2 id="results">Steps taken from the book’s own derivations</h2>
 <p>No equality in this book’s running text could be checked by

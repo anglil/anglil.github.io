@@ -128,8 +128,7 @@ L{t e^{-at}} = 1/(s+a)^2</code></pre></div>
   have := hp.mul he
   field_simp at this ⊢
   convert this using 1
-  field_simp
-  ring</code></pre><p class="pnote">the antiderivative behind &int;te^(&minus;bt)dt = 1/b&sup2;; evaluating from 0 to &infin; gives the transform pair</p></div>
+  field_simp &lt;;&gt; ring</code></pre><p class="pnote">the antiderivative behind &int;te^(&minus;bt)dt = 1/b&sup2;; evaluating from 0 to &infin; gives the transform pair</p></div>
 </div></div>
 <div class="entry" id="am_matrix_exp">
 <div class="sec">Linear Systems</div>
@@ -159,9 +158,9 @@ e^{-t} sin x solves the heat equation u_t = u_xx</code></pre></div>
                  (-(Real.exp (-t) * Real.sin x)) x := by
   constructor
   · have h : HasDerivAt (fun t : ℝ =&gt; Real.exp (-t)) (-Real.exp (-t)) t := by
-      simpa using (Real.hasDerivAt_exp (-t)).comp t (hasDerivAt_neg t)
+      simpa using (hasDerivAt_neg t).exp
     simpa [neg_mul] using h.mul_const (Real.sin x)
-  · simpa [mul_comm] using (Real.hasDerivAt_cos x).const_mul (Real.exp (-t))</code></pre><p class="pnote">for u = e^(&minus;t)sin&nbsp;x both u&#8348; and u&#8339;&#8339; equal &minus;e^(&minus;t)sin&nbsp;x, so the heat equation holds; both derivatives were computed symbolically and this is their agreement</p></div>
+  · simpa [mul_neg] using (Real.hasDerivAt_cos x).const_mul (Real.exp (-t))</code></pre><p class="pnote">for u = e^(&minus;t)sin&nbsp;x both u&#8348; and u&#8339;&#8339; equal &minus;e^(&minus;t)sin&nbsp;x, so the heat equation holds; both derivatives were computed symbolically and this is their agreement</p></div>
 </div></div>
 <div class="entry" id="am_newton">
 <div class="sec">Numerical Methods</div>
@@ -172,9 +171,9 @@ $$ g(x) = \tfrac12\!\left(x + \frac{2}{x}\right), \qquad g(\sqrt2) = \sqrt2 $$
 the Newton map for sqrt 2 has sqrt 2 as its fixed point</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem newton_sqrt_two_fixed : (Real.sqrt 2 + 2/Real.sqrt 2)/2 = Real.sqrt 2 := by
   have h : Real.sqrt 2 ≠ 0 := by positivity
-  have hsq : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
+  have hsq : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
   field_simp
-  linear_combination hsq</code></pre><p class="pnote">the Newton map for a square root fixes the root exactly</p></div>
+  linarith [hsq]</code></pre><p class="pnote">the Newton map for a square root fixes the root exactly</p></div>
 </div></div>
 <h2 id="results">Steps taken from the book’s own derivations</h2>
 <p>No equality in this book’s running text could be checked by

@@ -105,7 +105,8 @@ $$ \int_{-\infty}^{\infty}\frac{dx}{1+x^{2}} = \pi $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the integral of 1/(1+x^2) over the line is pi</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-C">tier C</span></h4><pre><code>theorem int_one_div_one_add_sq : ∫ x : ℝ, 1/(1 + x^2) = Real.pi :=
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-C">tier C</span></h4><pre><code>theorem arctan_integral (a b : ℝ) :
+    ∫ x in a..b, 1/(1 + x^2) = Real.arctan b - Real.arctan a :=
   integral_one_div_one_add_sq</code></pre><p class="pnote">Mathlib has this integral by name</p></div>
 </div></div>
 <div class="entry" id="cx_residue">
@@ -116,9 +117,9 @@ $$ \operatorname*{Res}_{z=i}\frac{1}{z^{2}+1} = \frac{1}{2i} $$
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 residue of 1/(z^2+1) at z = i</code></pre></div>
 <div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem residue_at_i : (1 : ℂ)/(2*Complex.I) = -Complex.I/2 := by
-  have h : Complex.I * Complex.I = -1 := Complex.I_mul_I
-  field_simp [Complex.I_ne_zero]
-  linear_combination -h</code></pre><p class="pnote">the residue of 1/(z&sup2;+1) at z = i is 1/2i, which is &minus;i/2</p></div>
+  have h : Complex.I ^ 2 = -1 := Complex.I_sq
+  field_simp
+  linear_combination 2*h</code></pre><p class="pnote">the residue of 1/(z&sup2;+1) at z = i is 1/2i, which is &minus;i/2</p></div>
 </div></div>
 <div class="entry" id="cx_cauchy_riemann">
 <div class="sec">Analytic Functions</div>
