@@ -4605,6 +4605,59 @@
         <li>&#9315; the barrel shifter: to the left, a left funnel; downwards, a right funnel; the control bits pick the column.</li>
       </ul>
 
+      <figure>
+        <svg viewBox="0 0 620 346" style="width:100%;max-width:620px;height:auto" role="img" aria-label="Above, the funnel shifter: two n-bit words laid side by side make a field of 2n bits, and a window n bits wide is taken out of it, the window starting at the shift amount. Below, the barrel shifter: a square array of cells in which going left is a left funnel and going down a right funnel, with the control bits picking out one column." xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="afs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#171719"/></marker><pattern id="pfs" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 L6 0" stroke="#171719" stroke-width="0.8"/></pattern>
+          </defs>
+
+          <g font-family="inherit" font-size="12" fill="#171719">
+            <text x="20" y="20" font-style="italic">the funnel shifter</text>
+          </g>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="60" y="48" width="150" height="28"/>
+            <rect x="210" y="48" width="150" height="28"/>
+          </g>
+          <rect x="150" y="42" width="150" height="40" fill="none" stroke="#171719" stroke-width="2.4"/>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="150" y="122" width="150" height="28"/>
+            <path d="M225 84 V120" marker-end="url(#afs)"/>
+          </g>
+          <g font-family="inherit" font-size="12" fill="#171719" text-anchor="middle">
+            <text x="105" y="67">high word</text>
+            <text x="330" y="67">low word</text>
+            <text x="225" y="36">the window, n bits wide</text>
+            <text x="225" y="141">the result, n bits</text>
+          </g>
+          <g font-family="inherit" font-size="12" fill="#171719">
+            <text x="374" y="67">2n bits in all</text>
+            <text x="374" y="134">the window begins at</text>
+            <text x="374" y="149">the shift amount</text>
+          </g>
+
+          <g font-family="inherit" font-size="12" fill="#171719">
+            <text x="20" y="196" font-style="italic">the barrel shifter</text>
+          </g>
+          <rect x="158" y="222" width="34" height="88" fill="url(#pfs)" fill-opacity="0.4" stroke="none"/>
+          <g fill="none" stroke="#171719" stroke-width="1.2">
+            <rect x="90" y="222" width="136" height="88"/>
+            <path d="M124 222 V310 M158 222 V310 M192 222 V310"/>
+            <path d="M90 244 H226 M90 266 H226 M90 288 H226"/>
+          </g>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <path d="M226 212 H90" marker-end="url(#afs)"/>
+            <path d="M238 222 V310" marker-end="url(#afs)"/>
+            <path d="M175 334 V318" marker-end="url(#afs)"/>
+          </g>
+          <g font-family="inherit" font-size="12" fill="#171719">
+            <text x="236" y="216">to the left, a left funnel</text>
+            <text x="248" y="270">downwards, a right funnel</text>
+          </g>
+          <g font-family="inherit" font-size="12" fill="#171719" text-anchor="middle">
+            <text x="175" y="346">the control bits pick the column</text>
+          </g>
+        </svg>
+      </figure>
+
       <p><strong>4. The adder and subtractor.</strong></p>
       <p>&#9312; <strong>The ripple-carry adder, RCA:</strong> 2T per stage of addition.</p>
       <p>&#9313; <strong>The carry-look-ahead adder, CLA.</strong></p>
@@ -5280,6 +5333,62 @@
         <tr><td>c.</td><td>device &nbsp;&larr;<code>IOR</code>/<code>IOW</code> and the memory address&mdash;&nbsp; DMAC &nbsp;&mdash;<code>MEMR</code>/<code>MEMW</code>&rarr;&nbsp; memory, round and round until the count runs out</td></tr>
         <tr><td>d.</td><td>device &nbsp;&larr;<code>EOP</code>&mdash;&nbsp; DMAC &nbsp;&mdash;interrupt&rarr;&nbsp; CPU</td></tr>
       </table>
+
+      <figure>
+        <svg viewBox="0 24 640 294" style="width:100%;max-width:640px;height:auto" role="img" aria-label="The four steps by which the DMAC carries the data. a: the device asks the DMAC with DREQ, the DMAC asks the CPU for the bus with HRQ, and the CPU still holds the bus to memory. b: the CPU answers HLDA and the DMAC answers DACK, and the bus to memory is now the DMAC-s, which has become the master device. c: the DMAC drives IOR or IOW and the memory address to the device and MEMR or MEMW to memory, round and round until the count runs out. d: the DMAC sends EOP to the device and an interrupt to the CPU." xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="adma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#171719"/></marker></defs>
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="34" y="44" width="78" height="24"/><rect x="206" y="44" width="78" height="24"/><rect x="392" y="44" width="66" height="24"/><rect x="520" y="44" width="84" height="24"/>
+            <path d="M112 56 H204" marker-end="url(#adma)"/>
+            <path d="M284 56 H390" marker-end="url(#adma)"/>
+            <path d="M458 56 H518" marker-start="url(#adma)" marker-end="url(#adma)"/>
+          </g>
+          <g font-family="inherit" font-size="12" fill="#171719" text-anchor="middle">
+            <text x="73" y="60">device</text><text x="245" y="60">DMAC</text><text x="425" y="60">CPU</text><text x="562" y="60">memory</text>
+            <text x="158" y="38">DREQ</text><text x="337" y="38">HRQ</text><text x="488" y="38">the bus</text>
+          </g>
+          <g font-family="inherit" font-size="12" fill="#171719"><text x="14" y="60">a.</text></g>
+
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="34" y="118" width="78" height="24"/><rect x="206" y="118" width="78" height="24"/><rect x="392" y="118" width="66" height="24"/><rect x="520" y="118" width="84" height="24"/>
+            <path d="M204 130 H114" marker-end="url(#adma)"/>
+            <path d="M390 130 H286" marker-end="url(#adma)"/>
+            <path d="M245 142 V158 H562 V144" marker-start="url(#adma)" marker-end="url(#adma)"/>
+          </g>
+          <g font-family="inherit" font-size="12" fill="#171719" text-anchor="middle">
+            <text x="73" y="134">device</text><text x="245" y="134">DMAC</text><text x="425" y="134">CPU</text><text x="562" y="134">memory</text>
+            <text x="158" y="112">DACK</text><text x="337" y="112">HLDA</text>
+            <text x="403" y="172">the bus &#8212; the DMAC has become the master device</text>
+          </g>
+          <g font-family="inherit" font-size="12" fill="#171719"><text x="14" y="134">b.</text></g>
+
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="34" y="196" width="78" height="24"/><rect x="206" y="196" width="78" height="24"/><rect x="520" y="196" width="84" height="24"/>
+            <path d="M204 208 H114" marker-end="url(#adma)"/>
+            <path d="M284 208 H518" marker-end="url(#adma)"/>
+          </g>
+          <g font-family="inherit" font-size="12" fill="#171719" text-anchor="middle">
+            <text x="73" y="212">device</text><text x="245" y="212">DMAC</text><text x="562" y="212">memory</text>
+            <text x="158" y="190">IOR / IOW</text>
+            <text x="158" y="234">and the memory address</text>
+            <text x="401" y="190">MEMR / MEMW</text>
+            <text x="401" y="234">round and round until the count runs out</text>
+          </g>
+          <g font-family="inherit" font-size="12" fill="#171719"><text x="14" y="212">c.</text></g>
+
+          <g fill="none" stroke="#171719" stroke-width="1.6">
+            <rect x="34" y="266" width="78" height="24"/><rect x="206" y="266" width="78" height="24"/><rect x="392" y="266" width="66" height="24"/>
+            <path d="M204 278 H114" marker-end="url(#adma)"/>
+            <path d="M284 278 H390" marker-end="url(#adma)"/>
+          </g>
+          <g font-family="inherit" font-size="12" fill="#171719" text-anchor="middle">
+            <text x="73" y="282">device</text><text x="245" y="282">DMAC</text><text x="425" y="282">CPU</text>
+            <text x="158" y="260">EOP</text><text x="337" y="260">an interrupt</text>
+          </g>
+          <g font-family="inherit" font-size="12" fill="#171719"><text x="14" y="282">d.</text></g>
+        </svg>
+      </figure>
+
       <p>3) After the transfer the CPU does what is left &mdash; in software.</p>
       <p>&#9313; <strong>First-party DMA</strong> &mdash; bus mastering: the DMA circuit sits on the device itself.</p>
 
