@@ -59,6 +59,11 @@ p { margin: .8rem 0; } ol, ul { margin: .8rem 0 .8rem 1.4rem; }
   color: var(--text-light); margin-bottom: .2rem; }
 .sec .src { float: right; color: var(--accent-light); text-decoration: none; }
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: .6rem; }
+/* a grid child defaults to min-width:auto, so a <pre> of Lean sizes the column
+   to its longest line and pushes the proof out of view; 0 lets it shrink and
+   the code scroll inside its own column instead */
+.cols > * { min-width: 0; }
+.cols pre { overflow-x: auto; }
 @media (max-width: 880px) { .cols { grid-template-columns: 1fr; }
   main.content { margin-left: 0; padding: 2rem 1.2rem 4rem; }
   nav.sidebar { position: static; width: 100%; }
