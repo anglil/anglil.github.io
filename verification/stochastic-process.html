@@ -62,16 +62,20 @@ is claimed is narrower and testable: every proof is complete (there is no
 <code>sorry</code> on this site), every statement says what the book says, and
 every tactic was chosen because a property of the goal was checked first, not
 because it looked plausible.</p>
-<p>Each proof carries a tier saying how much is being asked of Lean:</p>
-<p class="tierkey"><b>Tier A</b> &mdash; closes by computation alone:
-<code>ring</code>, <code>linear_combination</code>, <code>field_simp</code>,
-<code>norm_num</code>, <code>omega</code> or <code>decide</code>. These are the
-proofs with the least room to be wrong, because the goal is an identity in a
-commutative ring and the tactic decides such goals.<br>
-<b>Tier B</b> &mdash; applies a named Mathlib result: a derivative combinator
-(<code>HasDerivAt</code>), an integral lemma, a sum identity. These depend on the
-lemma being spelled as it is in current Mathlib, which is the likeliest thing to
-need adjusting on a first build.</p>
+<p>Each proof carries a tier saying how much is being asked of Lean. The tier is
+<em>derived from the proof text when this page is built</em>, not asserted by hand,
+so a badge cannot drift away from what its script actually does:</p>
+<p class="tierkey"><b>Tier A</b> &mdash; closes by a decision procedure alone
+(<code>ring</code>, <code>norm_num</code>, <code>field_simp</code>,
+<code>linear_combination</code>, <code>omega</code>, <code>decide</code>), naming
+no library lemma at all. Nothing in it can go stale.<br>
+<b>Tier B</b> &mdash; a decision procedure plus one or more settled Mathlib
+lemmas, such as <code>Real.exp_add</code> or
+<code>Real.sin_sq_add_cos_sq</code>. The arithmetic is still decided; the only
+exposure is a lemma name.<br>
+<b>Tier C</b> &mdash; applies a structural Mathlib result: a
+<code>HasDerivAt</code> combinator, an integral lemma, a matrix-inverse lemma.
+This is where a first build is likeliest to need adjusting.</p>
 <p>The tactic is not guessed. An identity that is <em>rational in its atoms</em>
 falls to <code>field_simp</code> then <code>ring</code>, because Lean&rsquo;s
 <code>ring</code> already treats <code>Real.sqrt G</code> or
@@ -101,7 +105,7 @@ $$ \sum_{k=0}^{\infty} e^{-\lambda}\frac{\lambda^{k}}{k!} = 1 $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the Poisson masses sum to 1</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem poisson_normalisation (lam : ℝ) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem poisson_normalisation (lam : ℝ) :
     Real.exp (-lam) * Real.exp lam = 1 := by
   rw [← Real.exp_add]
   simp</code></pre><p class="pnote">the masses sum to e^(&amp;minus;&amp;lambda;)&amp;middot;e^&amp;lambda; = 1 once the exponential series is summed; this is that last step</p></div>
@@ -124,7 +128,7 @@ $$ P(X > s+t \mid X > s) = P(X > t) $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 P(X &gt; s+t | X &gt; s) = P(X &gt; t)</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem exp_memoryless (lam s t : ℝ) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem exp_memoryless (lam s t : ℝ) :
     Real.exp (-lam*(s+t)) / Real.exp (-lam*s) = Real.exp (-lam*t) := by
   rw [← Real.exp_sub]
   congr 1
@@ -149,7 +153,7 @@ $$ N_1 + N_2 \sim \mathrm{Poisson}(\mu_1 + \mu_2) $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the two mgfs multiply to the mgf of a Poisson of rate mu1 + mu2</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem poisson_add_mgf (m1 m2 u : ℝ) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem poisson_add_mgf (m1 m2 u : ℝ) :
     Real.exp (m1 * (Real.exp u - 1)) * Real.exp (m2 * (Real.exp u - 1))
       = Real.exp ((m1 + m2) * (Real.exp u - 1)) := by
   rw [← Real.exp_add]

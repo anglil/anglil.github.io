@@ -62,16 +62,20 @@ is claimed is narrower and testable: every proof is complete (there is no
 <code>sorry</code> on this site), every statement says what the book says, and
 every tactic was chosen because a property of the goal was checked first, not
 because it looked plausible.</p>
-<p>Each proof carries a tier saying how much is being asked of Lean:</p>
-<p class="tierkey"><b>Tier A</b> &mdash; closes by computation alone:
-<code>ring</code>, <code>linear_combination</code>, <code>field_simp</code>,
-<code>norm_num</code>, <code>omega</code> or <code>decide</code>. These are the
-proofs with the least room to be wrong, because the goal is an identity in a
-commutative ring and the tactic decides such goals.<br>
-<b>Tier B</b> &mdash; applies a named Mathlib result: a derivative combinator
-(<code>HasDerivAt</code>), an integral lemma, a sum identity. These depend on the
-lemma being spelled as it is in current Mathlib, which is the likeliest thing to
-need adjusting on a first build.</p>
+<p>Each proof carries a tier saying how much is being asked of Lean. The tier is
+<em>derived from the proof text when this page is built</em>, not asserted by hand,
+so a badge cannot drift away from what its script actually does:</p>
+<p class="tierkey"><b>Tier A</b> &mdash; closes by a decision procedure alone
+(<code>ring</code>, <code>norm_num</code>, <code>field_simp</code>,
+<code>linear_combination</code>, <code>omega</code>, <code>decide</code>), naming
+no library lemma at all. Nothing in it can go stale.<br>
+<b>Tier B</b> &mdash; a decision procedure plus one or more settled Mathlib
+lemmas, such as <code>Real.exp_add</code> or
+<code>Real.sin_sq_add_cos_sq</code>. The arithmetic is still decided; the only
+exposure is a lemma name.<br>
+<b>Tier C</b> &mdash; applies a structural Mathlib result: a
+<code>HasDerivAt</code> combinator, an integral lemma, a matrix-inverse lemma.
+This is where a first build is likeliest to need adjusting.</p>
 <p>The tactic is not guessed. An identity that is <em>rational in its atoms</em>
 falls to <code>field_simp</code> then <code>ring</code>, because Lean&rsquo;s
 <code>ring</code> already treats <code>Real.sqrt G</code> or
@@ -101,7 +105,7 @@ $$ e^{x} = \sum_{k=0}^{\infty}\frac{x^{k}}{k!} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the Maclaurin series of e^x to fifth order</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem exp_taylor_coefficient (k : ℕ) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem exp_taylor_coefficient (k : ℕ) :
     (1 : ℝ)/(k+1).factorial * (k+1) = 1/k.factorial := by
   have hf : (((k+1).factorial : ℕ) : ℝ) = ((k:ℝ)+1) * (k.factorial : ℝ) := by
     rw [Nat.factorial_succ]; push_cast; ring
@@ -129,7 +133,7 @@ $$ A=\begin{pmatrix}2&1\\1&2\end{pmatrix}:\quad \lambda = 1,3,\quad \det A = 3,\
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the matrix [[2,1],[1,2]] has eigenvalues 1 and 3, det 3, trace 4</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem sym_matrix_det_trace :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-C">tier C</span></h4><pre><code>theorem sym_matrix_det_trace :
     (!![(2:ℝ), 1; 1, 2]).det = 3 ∧ (!![(2:ℝ), 1; 1, 2]).trace = 4 := by
   constructor
   · rw [Matrix.det_fin_two_of]; norm_num
@@ -152,7 +156,7 @@ $$ A = PDP^{-1} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 A = P D P^-1 reproduces the matrix exactly</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem diagonalise {n : ℕ} (A P D : Matrix (Fin n) (Fin n) ℝ)
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-C">tier C</span></h4><pre><code>theorem diagonalise {n : ℕ} (A P D : Matrix (Fin n) (Fin n) ℝ)
     (hP : IsUnit P.det) (h : A = P * D * P⁻¹) : P⁻¹ * A * P = D := by
   subst h
   rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, Matrix.nonsing_inv_mul _ hP,
@@ -168,7 +172,7 @@ $$ \frac{d}{dz}\ln z = \frac{1}{z} $$
 <div><h4>checked</h4><pre><code>derivative
 recomputed with sympy and compared with the stated result:
 d/dz of the stated function</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem college_math_index_01 (z : ℝ) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-C">tier C</span></h4><pre><code>theorem college_math_index_01 (z : ℝ) :
     deriv (fun z =&gt; Real.log (z)) z = 1/z := by
   simp [deriv_pow, deriv_div_const, Real.deriv_exp, Real.deriv_sin,
         Real.deriv_cos, Real.deriv_log, mul_comm,

@@ -54,15 +54,19 @@ compiled</b>. No sorry-freedom, axiom or kernel claim is made here. The claim is
 narrower and testable: every proof is complete (no <code>sorry</code> anywhere on
 these pages), every statement says what the book says, and every tactic was
 chosen because a property of the goal was checked first.</p>
-<p>Each proof carries a tier saying how much is being asked of Lean.
-<b>Tier A</b> (90 of the 111) closes by computation alone &mdash;
-<code>ring</code>, <code>linear_combination</code>, <code>field_simp</code>,
-<code>norm_num</code>, <code>omega</code>, <code>decide</code> &mdash; the proofs
-with the least room to be wrong, because the tactic decides goals of that shape.
-<b>Tier B</b> (21) applies a named Mathlib result: a <code>HasDerivAt</code>
-combinator, an integral lemma, a sum identity. Those depend on the lemma being
-spelled as current Mathlib spells it, which is the likeliest thing to need
-adjusting on a first build.</p>
+<p>Each proof carries a tier saying how much is being asked of Lean. The tier is
+<em>derived from the proof text when these pages are built</em>, not asserted by
+hand, so a badge cannot drift away from what its script actually does.
+<b>Tier A</b> (59 of the 111) closes by a decision procedure alone &mdash;
+<code>ring</code>, <code>norm_num</code>, <code>field_simp</code>,
+<code>linear_combination</code>, <code>omega</code>, <code>decide</code> &mdash;
+naming no library lemma at all, so nothing in it can go stale.
+<b>Tier B</b> (36) adds one or more settled Mathlib lemmas such as
+<code>Real.exp_add</code> or <code>Real.sin_sq_add_cos_sq</code>: the arithmetic
+is still decided, and the only exposure is a lemma name.
+<b>Tier C</b> (16) applies a structural Mathlib result &mdash; a
+<code>HasDerivAt</code> combinator, an integral lemma, a matrix-inverse lemma
+&mdash; and is where a first build is likeliest to need adjusting.</p>
 <p>The tactic is not picked at random. An identity that is <em>rational in its
 atoms</em> falls to <code>field_simp</code> then <code>ring</code>, because
 Lean&rsquo;s <code>ring</code> already treats <code>Real.sqrt&nbsp;G</code> or

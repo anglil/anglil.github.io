@@ -62,16 +62,20 @@ is claimed is narrower and testable: every proof is complete (there is no
 <code>sorry</code> on this site), every statement says what the book says, and
 every tactic was chosen because a property of the goal was checked first, not
 because it looked plausible.</p>
-<p>Each proof carries a tier saying how much is being asked of Lean:</p>
-<p class="tierkey"><b>Tier A</b> &mdash; closes by computation alone:
-<code>ring</code>, <code>linear_combination</code>, <code>field_simp</code>,
-<code>norm_num</code>, <code>omega</code> or <code>decide</code>. These are the
-proofs with the least room to be wrong, because the goal is an identity in a
-commutative ring and the tactic decides such goals.<br>
-<b>Tier B</b> &mdash; applies a named Mathlib result: a derivative combinator
-(<code>HasDerivAt</code>), an integral lemma, a sum identity. These depend on the
-lemma being spelled as it is in current Mathlib, which is the likeliest thing to
-need adjusting on a first build.</p>
+<p>Each proof carries a tier saying how much is being asked of Lean. The tier is
+<em>derived from the proof text when this page is built</em>, not asserted by hand,
+so a badge cannot drift away from what its script actually does:</p>
+<p class="tierkey"><b>Tier A</b> &mdash; closes by a decision procedure alone
+(<code>ring</code>, <code>norm_num</code>, <code>field_simp</code>,
+<code>linear_combination</code>, <code>omega</code>, <code>decide</code>), naming
+no library lemma at all. Nothing in it can go stale.<br>
+<b>Tier B</b> &mdash; a decision procedure plus one or more settled Mathlib
+lemmas, such as <code>Real.exp_add</code> or
+<code>Real.sin_sq_add_cos_sq</code>. The arithmetic is still decided; the only
+exposure is a lemma name.<br>
+<b>Tier C</b> &mdash; applies a structural Mathlib result: a
+<code>HasDerivAt</code> combinator, an integral lemma, a matrix-inverse lemma.
+This is where a first build is likeliest to need adjusting.</p>
 <p>The tactic is not guessed. An identity that is <em>rational in its atoms</em>
 falls to <code>field_simp</code> then <code>ring</code>, because Lean&rsquo;s
 <code>ring</code> already treats <code>Real.sqrt G</code> or
@@ -125,7 +129,7 @@ $$ \tfrac12 mv^{2} = \frac{GMm}{R} \;\Longrightarrow\; v = \sqrt{\frac{2GM}{R}} 
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 zero total energy gives v = sqrt(2GM/R)</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem escape_velocity (G M R : ℝ) (h : 0 ≤ 2*G*M/R) (hR : R ≠ 0) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem escape_velocity (G M R : ℝ) (h : 0 ≤ 2*G*M/R) (hR : R ≠ 0) :
     Real.sqrt (2*G*M/R)^2 / 2 = G*M/R := by
   rw [Real.sq_sqrt h]
   field_simp
@@ -150,7 +154,7 @@ $$ v = \sqrt{\frac{T}{\rho}} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 v^2 rho = T, as the transverse wave equation requires</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem string_wave_speed (T rho : ℝ) (h : 0 ≤ T/rho) (hr : rho ≠ 0) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem string_wave_speed (T rho : ℝ) (h : 0 ≤ T/rho) (hr : rho ≠ 0) :
     Real.sqrt (T/rho)^2 * rho = T := by
   rw [Real.sq_sqrt h]
   field_simp</code></pre><p class="pnote">v&amp;sup2;&amp;rho; = T, as the transverse wave equation requires</p></div>
@@ -162,7 +166,7 @@ $$ R(\theta) = \frac{v^{2}\sin 2\theta}{g}, \qquad \arg\max R = \frac{\pi}{4} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the projectile range is stationary at 45 degrees</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem projectile_range_stationary (v g : ℝ) (hg : g ≠ 0) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem projectile_range_stationary (v g : ℝ) (hg : g ≠ 0) :
     v^2 * (2 * Real.cos (2*(Real.pi/4)))/g = 0 := by
   have h : 2*(Real.pi/4) = Real.pi/2 := by ring
   rw [h, Real.cos_pi_div_two]
@@ -178,7 +182,7 @@ $$ \frac{1}{2}\cdot\frac{1-\cos 2\theta}{\sin 2\theta} \;=\; \frac{1}{2}\tan\the
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: θ</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch01_01 (t : ℝ) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem olympiad_physics_ch01_01 (t : ℝ) :
     -4*Real.sin (t)*Real.cos (t) ^ 3 + 4*Real.sin (t)*Real.cos (t)
       = 4*Real.sin (t) ^ 3*Real.cos (t) := by
   linear_combination (-4*Real.sin (t)*Real.cos (t)) * Real.sin_sq_add_cos_sq (t)</code></pre><p class="pnote">true modulo sin&amp;sup2;&amp;nbsp;+&amp;nbsp;cos&amp;sup2;&amp;nbsp;=&amp;nbsp;1. The cofactor was found here by polynomial division and checked to reproduce the difference exactly, so &lt;code&gt;linear_combination&lt;/code&gt; discharges the goal by &lt;code&gt;ring&lt;/code&gt;. The book writes this with a tangent; it is expanded to sine over cosine first. The half-angle is named t, so that Real.cos_two_mul matches the double angle.</p></div>
@@ -202,7 +206,7 @@ $$ \frac{1}{2}m\frac{L^2}{m^2r^2\sin^2\theta} - \frac{GmM}{r} \;=\; \frac{L^2(1+
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: G, L, M, m, r, θ</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch01_03 (G L M m r t : ℝ) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem olympiad_physics_ch01_03 (G L M m r t : ℝ) :
     -16*G*M*m ^ 3*r ^ 3*Real.sin (t) ^ 6 + 8*L ^ 2*m*r ^ 2*Real.sin (t) ^ 4
       = -16*G*M*m ^ 3*r ^ 3*Real.sin (t) ^ 6 + 8*L ^ 2*m*r ^ 2*Real.sin (t) ^ 6 + 8*L ^ 2*m*r ^ 2*Real.sin (t) ^ 4*Real.cos (t) ^ 2 := by
   linear_combination (-8*L ^ 2*m*r ^ 2*Real.sin (t) ^ 4) * Real.sin_sq_add_cos_sq (t)</code></pre><p class="pnote">true modulo sin&amp;sup2;&amp;nbsp;+&amp;nbsp;cos&amp;sup2;&amp;nbsp;=&amp;nbsp;1. The cofactor was found here by polynomial division and checked to reproduce the difference exactly, so &lt;code&gt;linear_combination&lt;/code&gt; discharges the goal by &lt;code&gt;ring&lt;/code&gt;. The book writes this with a tangent; it is expanded to sine over cosine first. The half-angle is named t, so that Real.cos_two_mul matches the double angle.</p></div>
@@ -438,7 +442,7 @@ $$ \frac{2nh(1-\sin^2\theta_2)}{\cos\theta_2} - \frac{\lambda}{2} \;=\; 2nh\cos\
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: h, n, θ_2, λ</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch03_05 (h n th_2 lam : ℝ) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem olympiad_physics_ch03_05 (h n th_2 lam : ℝ) :
     -8*h*n*Real.sin (th_2) ^ 2 + 8*h*n - 2*lam*Real.cos (th_2)
       = 8*h*n*Real.cos (th_2) ^ 2 - 2*lam*Real.cos (th_2) := by
   linear_combination (-8*h*n) * Real.sin_sq_add_cos_sq (th_2)</code></pre><p class="pnote">true modulo sin&amp;sup2;&amp;nbsp;+&amp;nbsp;cos&amp;sup2;&amp;nbsp;=&amp;nbsp;1. The cofactor was found here by polynomial division and checked to reproduce the difference exactly, so &lt;code&gt;linear_combination&lt;/code&gt; discharges the goal by &lt;code&gt;ring&lt;/code&gt;.</p></div>
@@ -462,7 +466,7 @@ $$ -\frac{2\cos\alpha \sin\beta}{\frac{1}{2}(\sin 2\alpha + \sin 2\beta)} \;=\; 
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: α, β</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch03_07 (a b : ℝ) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem olympiad_physics_ch03_07 (a b : ℝ) :
     -4*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a)*Real.cos (b) - 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 2 - 4*Real.sin (a)*Real.sin (b)*Real.cos (a) ^ 2*Real.cos (b) ^ 2 - 4*Real.sin (b) ^ 2*Real.cos (a) ^ 3*Real.cos (b)
       = -4*Real.sin (a)*Real.sin (b)*Real.cos (a) ^ 2 - 4*Real.sin (b) ^ 2*Real.cos (a)*Real.cos (b) := by
   linear_combination (-4*Real.sin (a)*Real.sin (b) ^ 3 - 4*Real.sin (a)*Real.sin (b)*Real.cos (b) ^ 2 + 4*Real.sin (a)*Real.sin (b) - 4*Real.sin (b) ^ 2*Real.cos (a)*Real.cos (b)) * Real.sin_sq_add_cos_sq (a) + (4*Real.sin (a) ^ 3*Real.sin (b) - 4*Real.sin (a)*Real.sin (b)) * Real.sin_sq_add_cos_sq (b)</code></pre><p class="pnote">true modulo sin&amp;sup2;&amp;nbsp;+&amp;nbsp;cos&amp;sup2;&amp;nbsp;=&amp;nbsp;1. The cofactor was found here by polynomial division and checked to reproduce the difference exactly, so &lt;code&gt;linear_combination&lt;/code&gt; discharges the goal by &lt;code&gt;ring&lt;/code&gt;.</p></div>
@@ -474,7 +478,7 @@ $$ \frac{\sin\alpha\cos\alpha - \sin\beta\cos\beta}{\sin\alpha\cos\alpha + \sin\
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: α, β</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem olympiad_physics_ch03_08 (a b : ℝ) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem olympiad_physics_ch03_08 (a b : ℝ) :
     4*Real.sin (a) ^ 4*Real.cos (a) ^ 2*Real.cos (b) ^ 4 - 2*Real.sin (a) ^ 4*Real.cos (a) ^ 2*Real.cos (b) ^ 2 + 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a) ^ 3*Real.cos (b) ^ 3 - 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a) ^ 3*Real.cos (b) - 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) ^ 5 + 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) ^ 3 - 4*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 4*Real.cos (b) ^ 2 - 2*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 4 - 4*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 2*Real.cos (b) ^ 4 + 8*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 2*Real.cos (b) ^ 2 - 2*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (b) ^ 4 - 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 5*Real.cos (b) + 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 3*Real.cos (b) ^ 3 + 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 3*Real.cos (b) - 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a)*Real.cos (b) ^ 3 + 4*Real.sin (b) ^ 4*Real.cos (a) ^ 4*Real.cos (b) ^ 2 - 2*Real.sin (b) ^ 4*Real.cos (a) ^ 2*Real.cos (b) ^ 2
       = 4*Real.sin (a) ^ 4*Real.cos (a) ^ 2*Real.cos (b) ^ 4 - 2*Real.sin (a) ^ 4*Real.cos (a) ^ 2*Real.cos (b) ^ 2 - 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a) ^ 3*Real.cos (b) ^ 3 + 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a) ^ 3*Real.cos (b) + 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) ^ 5 - 4*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) ^ 3 - 4*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 4*Real.cos (b) ^ 2 - 2*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 4 - 4*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 2*Real.cos (b) ^ 4 + 8*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (a) ^ 2*Real.cos (b) ^ 2 - 2*Real.sin (a) ^ 2*Real.sin (b) ^ 2*Real.cos (b) ^ 4 + 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 5*Real.cos (b) - 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 3*Real.cos (b) ^ 3 - 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 3*Real.cos (b) + 4*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a)*Real.cos (b) ^ 3 + 4*Real.sin (b) ^ 4*Real.cos (a) ^ 4*Real.cos (b) ^ 2 - 2*Real.sin (b) ^ 4*Real.cos (a) ^ 2*Real.cos (b) ^ 2 := by
   linear_combination (8*Real.sin (a) ^ 3*Real.sin (b) ^ 3*Real.cos (a)*Real.cos (b) + 8*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) ^ 3 - 8*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) - 8*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a) ^ 3*Real.cos (b) + 8*Real.sin (a)*Real.sin (b) ^ 3*Real.cos (a)*Real.cos (b) ^ 3) * Real.sin_sq_add_cos_sq (a) + (-8*Real.sin (a) ^ 5*Real.sin (b)*Real.cos (a)*Real.cos (b) - 8*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b) ^ 3 + 8*Real.sin (a) ^ 3*Real.sin (b)*Real.cos (a)*Real.cos (b)) * Real.sin_sq_add_cos_sq (b)</code></pre><p class="pnote">true modulo sin&amp;sup2;&amp;nbsp;+&amp;nbsp;cos&amp;sup2;&amp;nbsp;=&amp;nbsp;1. The cofactor was found here by polynomial division and checked to reproduce the difference exactly, so &lt;code&gt;linear_combination&lt;/code&gt; discharges the goal by &lt;code&gt;ring&lt;/code&gt;. The book writes this with a tangent; it is expanded to sine over cosine first.</p></div>

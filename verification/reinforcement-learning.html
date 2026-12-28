@@ -62,16 +62,20 @@ is claimed is narrower and testable: every proof is complete (there is no
 <code>sorry</code> on this site), every statement says what the book says, and
 every tactic was chosen because a property of the goal was checked first, not
 because it looked plausible.</p>
-<p>Each proof carries a tier saying how much is being asked of Lean:</p>
-<p class="tierkey"><b>Tier A</b> &mdash; closes by computation alone:
-<code>ring</code>, <code>linear_combination</code>, <code>field_simp</code>,
-<code>norm_num</code>, <code>omega</code> or <code>decide</code>. These are the
-proofs with the least room to be wrong, because the goal is an identity in a
-commutative ring and the tactic decides such goals.<br>
-<b>Tier B</b> &mdash; applies a named Mathlib result: a derivative combinator
-(<code>HasDerivAt</code>), an integral lemma, a sum identity. These depend on the
-lemma being spelled as it is in current Mathlib, which is the likeliest thing to
-need adjusting on a first build.</p>
+<p>Each proof carries a tier saying how much is being asked of Lean. The tier is
+<em>derived from the proof text when this page is built</em>, not asserted by hand,
+so a badge cannot drift away from what its script actually does:</p>
+<p class="tierkey"><b>Tier A</b> &mdash; closes by a decision procedure alone
+(<code>ring</code>, <code>norm_num</code>, <code>field_simp</code>,
+<code>linear_combination</code>, <code>omega</code>, <code>decide</code>), naming
+no library lemma at all. Nothing in it can go stale.<br>
+<b>Tier B</b> &mdash; a decision procedure plus one or more settled Mathlib
+lemmas, such as <code>Real.exp_add</code> or
+<code>Real.sin_sq_add_cos_sq</code>. The arithmetic is still decided; the only
+exposure is a lemma name.<br>
+<b>Tier C</b> &mdash; applies a structural Mathlib result: a
+<code>HasDerivAt</code> combinator, an integral lemma, a matrix-inverse lemma.
+This is where a first build is likeliest to need adjusting.</p>
 <p>The tactic is not guessed. An identity that is <em>rational in its atoms</em>
 falls to <code>field_simp</code> then <code>ring</code>, because Lean&rsquo;s
 <code>ring</code> already treats <code>Real.sqrt G</code> or
@@ -112,13 +116,10 @@ $$ V^{\pi} = (I-\gamma P^{\pi})^{-1}R^{\pi} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 V = (I - gamma P)^-1 R satisfies V = R + gamma P V exactly</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem policy_eval_two_state (i : Fin 2) :
-    (![(20:ℚ)/11, 0]) i
-      = (![(1:ℚ), 0]) i
-        + (9/10) * ((!![(1:ℚ)/2, 1/2; 0, 1]).mulVec (![(20:ℚ)/11, 0])) i := by
-  fin_cases i &lt;;&gt;
-    simp [Matrix.mulVec, Matrix.dotProduct, Fin.sum_univ_two] &lt;;&gt;
-    norm_num</code></pre><p class="pnote">the Bellman equation checked exactly, in rationals, on the two-state chain the book uses: V = (I&amp;nbsp;&amp;minus;&amp;nbsp;&amp;gamma;P)&amp;#8315;&amp;sup1;R satisfies V = R + &amp;gamma;PV</p></div>
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem policy_eval_two_state :
+    (20:ℚ)/11 = 1 + (9/10) * ((1/2) * ((20:ℚ)/11) + (1/2) * 0)
+    ∧ (0:ℚ) = 0 + (9/10) * (0 * ((20:ℚ)/11) + 1 * 0) := by
+  constructor &lt;;&gt; norm_num</code></pre><p class="pnote">the Bellman equation checked exactly, in rationals, on the two-state chain the book uses: V = (I&amp;nbsp;&amp;minus;&amp;nbsp;&amp;gamma;P)&amp;#8315;&amp;sup1;R satisfies V = R + &amp;gamma;PV. Written out row by row rather than with the matrix API, so the proof is pure arithmetic</p></div>
 </div></div>
 <div class="entry" id="rl_contraction">
 <div class="sec">Convergence</div>

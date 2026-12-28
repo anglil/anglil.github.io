@@ -62,16 +62,20 @@ is claimed is narrower and testable: every proof is complete (there is no
 <code>sorry</code> on this site), every statement says what the book says, and
 every tactic was chosen because a property of the goal was checked first, not
 because it looked plausible.</p>
-<p>Each proof carries a tier saying how much is being asked of Lean:</p>
-<p class="tierkey"><b>Tier A</b> &mdash; closes by computation alone:
-<code>ring</code>, <code>linear_combination</code>, <code>field_simp</code>,
-<code>norm_num</code>, <code>omega</code> or <code>decide</code>. These are the
-proofs with the least room to be wrong, because the goal is an identity in a
-commutative ring and the tactic decides such goals.<br>
-<b>Tier B</b> &mdash; applies a named Mathlib result: a derivative combinator
-(<code>HasDerivAt</code>), an integral lemma, a sum identity. These depend on the
-lemma being spelled as it is in current Mathlib, which is the likeliest thing to
-need adjusting on a first build.</p>
+<p>Each proof carries a tier saying how much is being asked of Lean. The tier is
+<em>derived from the proof text when this page is built</em>, not asserted by hand,
+so a badge cannot drift away from what its script actually does:</p>
+<p class="tierkey"><b>Tier A</b> &mdash; closes by a decision procedure alone
+(<code>ring</code>, <code>norm_num</code>, <code>field_simp</code>,
+<code>linear_combination</code>, <code>omega</code>, <code>decide</code>), naming
+no library lemma at all. Nothing in it can go stale.<br>
+<b>Tier B</b> &mdash; a decision procedure plus one or more settled Mathlib
+lemmas, such as <code>Real.exp_add</code> or
+<code>Real.sin_sq_add_cos_sq</code>. The arithmetic is still decided; the only
+exposure is a lemma name.<br>
+<b>Tier C</b> &mdash; applies a structural Mathlib result: a
+<code>HasDerivAt</code> combinator, an integral lemma, a matrix-inverse lemma.
+This is where a first build is likeliest to need adjusting.</p>
 <p>The tactic is not guessed. An identity that is <em>rational in its atoms</em>
 falls to <code>field_simp</code> then <code>ring</code>, because Lean&rsquo;s
 <code>ring</code> already treats <code>Real.sqrt G</code> or
@@ -101,7 +105,7 @@ $$ \int_{0}^{\infty} e^{-at}e^{-st}\,dt = \frac{1}{s+a} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the Laplace integral of e^{-at}u(t)</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem laplace_exp_antiderivative (a t : ℝ) (ha : a ≠ 0) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-C">tier C</span></h4><pre><code>theorem laplace_exp_antiderivative (a t : ℝ) (ha : a ≠ 0) :
     HasDerivAt (fun t =&gt; -Real.exp (-a*t)/a) (Real.exp (-a*t)) t := by
   have h : HasDerivAt (fun t : ℝ =&gt; Real.exp (-a*t)) (-a * Real.exp (-a*t)) t := by
     simpa [mul_comm] using
@@ -132,7 +136,7 @@ $$ \int_{0}^{T}\sin^{2}\!\left(\frac{2\pi n t}{T}\right)dt = \frac{T}{2} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the energy of a sine over a whole number of periods is T/2</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem sine_sq_half_angle (x : ℝ) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem sine_sq_half_angle (x : ℝ) :
     Real.sin x ^ 2 = (1 - Real.cos (2*x))/2 := by
   rw [Real.cos_two_mul]
   linear_combination (3/2 : ℝ) * Real.sin_sq_add_cos_sq x</code></pre><p class="pnote">the identity that makes the mean square of a sinusoid one half; integrating it over a whole number of periods kills the cosine and leaves T/2</p></div>
@@ -144,8 +148,8 @@ $$ (x * \delta)(t) = x(t) $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 convolving with a delta reproduces the signal</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem conv_delta_sifting {α : Type*} [MeasurableSpace α]
-    (f : α → ℝ) (a : α) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-C">tier C</span></h4><pre><code>theorem conv_delta_sifting {α : Type*} [MeasurableSpace α]
+    [MeasurableSingletonClass α] (f : α → ℝ) (a : α) :
     ∫ x, f x ∂(MeasureTheory.Measure.dirac a) = f a :=
   MeasureTheory.integral_dirac f a</code></pre><p class="pnote">the sifting property, stated where it is actually true &amp;mdash; against the Dirac &lt;em&gt;measure&lt;/em&gt;. The previous version of this entry was wrong: it integrated against a function that vanishes almost everywhere</p></div>
 </div></div>

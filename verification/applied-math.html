@@ -62,16 +62,20 @@ is claimed is narrower and testable: every proof is complete (there is no
 <code>sorry</code> on this site), every statement says what the book says, and
 every tactic was chosen because a property of the goal was checked first, not
 because it looked plausible.</p>
-<p>Each proof carries a tier saying how much is being asked of Lean:</p>
-<p class="tierkey"><b>Tier A</b> &mdash; closes by computation alone:
-<code>ring</code>, <code>linear_combination</code>, <code>field_simp</code>,
-<code>norm_num</code>, <code>omega</code> or <code>decide</code>. These are the
-proofs with the least room to be wrong, because the goal is an identity in a
-commutative ring and the tactic decides such goals.<br>
-<b>Tier B</b> &mdash; applies a named Mathlib result: a derivative combinator
-(<code>HasDerivAt</code>), an integral lemma, a sum identity. These depend on the
-lemma being spelled as it is in current Mathlib, which is the likeliest thing to
-need adjusting on a first build.</p>
+<p>Each proof carries a tier saying how much is being asked of Lean. The tier is
+<em>derived from the proof text when this page is built</em>, not asserted by hand,
+so a badge cannot drift away from what its script actually does:</p>
+<p class="tierkey"><b>Tier A</b> &mdash; closes by a decision procedure alone
+(<code>ring</code>, <code>norm_num</code>, <code>field_simp</code>,
+<code>linear_combination</code>, <code>omega</code>, <code>decide</code>), naming
+no library lemma at all. Nothing in it can go stale.<br>
+<b>Tier B</b> &mdash; a decision procedure plus one or more settled Mathlib
+lemmas, such as <code>Real.exp_add</code> or
+<code>Real.sin_sq_add_cos_sq</code>. The arithmetic is still decided; the only
+exposure is a lemma name.<br>
+<b>Tier C</b> &mdash; applies a structural Mathlib result: a
+<code>HasDerivAt</code> combinator, an integral lemma, a matrix-inverse lemma.
+This is where a first build is likeliest to need adjusting.</p>
 <p>The tactic is not guessed. An identity that is <em>rational in its atoms</em>
 falls to <code>field_simp</code> then <code>ring</code>, because Lean&rsquo;s
 <code>ring</code> already treats <code>Real.sqrt G</code> or
@@ -113,7 +117,7 @@ $$ \int_{0}^{\infty}t\,e^{-at}e^{-st}dt = \frac{1}{(s+a)^{2}} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 L{t e^{-at}} = 1/(s+a)^2</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem laplace_t_exp_antiderivative (b t : ℝ) (hb : b ≠ 0) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-C">tier C</span></h4><pre><code>theorem laplace_t_exp_antiderivative (b t : ℝ) (hb : b ≠ 0) :
     HasDerivAt (fun t =&gt; -(t/b + 1/b^2) * Real.exp (-b*t))
                (t * Real.exp (-b*t)) t := by
   have he : HasDerivAt (fun t : ℝ =&gt; Real.exp (-b*t)) (-b * Real.exp (-b*t)) t := by
@@ -134,11 +138,12 @@ $$ \exp\!\begin{pmatrix}0&t\\-t&0\end{pmatrix} = \begin{pmatrix}\cos t&\sin t\\-
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 exp(At) for the rotation generator is the rotation matrix</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem rotation_generator_sq :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-C">tier C</span></h4><pre><code>theorem rotation_generator_sq :
     (!![(0:ℝ), 1; -1, 0]) * (!![(0:ℝ), 1; -1, 0]) = -1 := by
   ext i j
   fin_cases i &lt;;&gt; fin_cases j &lt;;&gt;
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply]</code></pre><p class="pnote">J&amp;sup2; = &amp;minus;I is what splits the exponential series into the cosine and sine series, giving exp(tJ) as the rotation matrix; the full exponential was checked symbolically</p></div>
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply,
+          Matrix.neg_apply] &lt;;&gt; norm_num</code></pre><p class="pnote">J&amp;sup2; = &amp;minus;I is what splits the exponential series into the cosine and sine series, giving exp(tJ) as the rotation matrix; the full exponential was checked symbolically</p></div>
 </div></div>
 <div class="entry" id="am_heat">
 <div class="sec">Partial Differential Equations</div>
@@ -147,7 +152,7 @@ $$ u(x,t) = e^{-t}\sin x \;\Longrightarrow\; u_t = u_{xx} $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 e^{-t} sin x solves the heat equation u_t = u_xx</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem heat_equation_separation (x t : ℝ) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-C">tier C</span></h4><pre><code>theorem heat_equation_separation (x t : ℝ) :
     HasDerivAt (fun t : ℝ =&gt; Real.exp (-t) * Real.sin x)
                (-(Real.exp (-t) * Real.sin x)) t
     ∧ HasDerivAt (fun x : ℝ =&gt; Real.exp (-t) * Real.cos x)
@@ -165,7 +170,7 @@ $$ g(x) = \tfrac12\!\left(x + \frac{2}{x}\right), \qquad g(\sqrt2) = \sqrt2 $$
 <div class="cols">
 <div><h4>checked</h4><pre><code>sympy 1.14.0
 the Newton map for sqrt 2 has sqrt 2 as its fixed point</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem newton_sqrt_two_fixed : (Real.sqrt 2 + 2/Real.sqrt 2)/2 = Real.sqrt 2 := by
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-B">tier B</span></h4><pre><code>theorem newton_sqrt_two_fixed : (Real.sqrt 2 + 2/Real.sqrt 2)/2 = Real.sqrt 2 := by
   have h : Real.sqrt 2 ≠ 0 := by positivity
   have hsq : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
   field_simp
