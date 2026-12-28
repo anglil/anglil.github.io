@@ -28,7 +28,7 @@ title: Creator Predictor
   .cp .tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid rgba(11,11,11,0.12); border-radius: 6px; padding: 0.25rem 0.5rem; font-size: 0.85rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: none; white-space: nowrap; }
   .cp .tip b { font-weight: 600; margin-right: 0.35rem; }
   .cp .tip span { color: var(--ink-2); }
-  .cp .legend { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: var(--ink-2); margin-top: 0.3rem; }
+  .cp .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-size: 0.78rem; color: var(--ink-2); margin-top: 0.3rem; }
   .cp .legend .grad { width: 140px; height: 8px; border-radius: 4px; }
   .cp .timing { margin-top: 0.8rem; padding-top: 0.7rem; border-top: 1px solid var(--hair); font-size: 0.95rem; }
   .cp details { margin-top: 0.9rem; color: #444; }
@@ -72,8 +72,9 @@ title: Creator Predictor
       <div class="tip" id="tip"></div>
     </div>
     <div class="legend" id="legend" style="display:none">
-      <span>0%</span><span class="grad" id="legendGrad"></span><span id="legendMax"></span>
-      <span style="margin-left:0.4rem">outlined: where the last upload was</span>
+      <span class="grad" style="width:14px;background:var(--land)"></span><span>under 0.5%</span>
+      <span style="margin-left:0.5rem">0.5%</span><span class="grad" id="legendGrad"></span><span id="legendMax"></span>
+      <span style="margin-left:0.5rem">outlined: where the last upload was</span>
     </div>
     <div class="timing" id="timing"></div>
     <details>
@@ -120,6 +121,7 @@ title: Creator Predictor
     harald_baldr: "Harald Baldr"
   };
   const SHOWN = 6;                 // countries listed as bars; the rest fold into "Other"
+  const MAP_MIN = 0.005;           // below this a country stays gray, so the map shows the plausible set
   const pretty = k => LABELS[k] || k.replace(/_/g, " ");
   const $ = id => document.getElementById(id);
   const setStatus = t => { $("status").textContent = t; };
@@ -223,6 +225,7 @@ title: Creator Predictor
     svg.setAttribute("role", "img");
     const paths = new Map();
     for (const f of features) {
+      if (f.id === "010") continue;           // Antarctica: cropped at this extent; a dot if it ever ranks
       const d = path(f);
       if (!d) continue;
       const p = document.createElementNS(NS, "path");
@@ -260,7 +263,7 @@ title: Creator Predictor
     const probs = new Map(ranked.map(r => [r.iso, r.p]));
     mapState.probs = probs;
     const pmax = ranked[0].p;
-    const fill = p => p < 0.001 ? "var(--land)" : ramp(Math.sqrt(p / pmax));
+    const fill = p => p < MAP_MIN ? "var(--land)" : ramp(Math.sqrt(p / pmax));
     for (const [iso, node] of mapState.paths) {
       node.setAttribute("fill", fill(probs.get(iso) || 0));
       node.classList.toggle("cur", iso === curIso);
@@ -269,7 +272,7 @@ title: Creator Predictor
     // islands) still show up as dots when they rank in the top few.
     mapState.dots.replaceChildren();
     for (const r of ranked.slice(0, 10)) {
-      if (mapState.paths.has(r.iso) || r.p < 0.01) continue;
+      if (mapState.paths.has(r.iso) || r.p < Math.max(0.01, MAP_MIN)) continue;
       const c = info(r.iso);
       const xy = mapState.projection([c.lon, c.lat]);
       if (!xy) continue;
@@ -283,7 +286,8 @@ title: Creator Predictor
     const top3 = ranked.slice(0, 3).map(r => `${info(r.iso).name} ${pct(r.p)}`).join(", ");
     mapState.svg.setAttribute("aria-label", `World map shaded by probability. Highest: ${top3}.`);
     $("legend").style.display = "flex";
-    $("legendGrad").style.background = `linear-gradient(90deg, ${ramp(0)}, ${ramp(0.33)}, ${ramp(0.67)}, ${ramp(1)})`;
+    const t0 = Math.sqrt(MAP_MIN / pmax);
+    $("legendGrad").style.background = `linear-gradient(90deg, ${ramp(t0)}, ${ramp((2 * t0 + 1) / 3)}, ${ramp((t0 + 2) / 3)}, ${ramp(1)})`;
     $("legendMax").textContent = pct(pmax);
   }
 

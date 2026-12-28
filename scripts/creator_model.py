@@ -221,6 +221,43 @@ def creator_stay_logits_from(rows, num_creators):
     return np.log(p / (1 - p)).astype(np.float32)
 
 
+def warm_start_stay(model, rows, num_creators, halflife_days, l2=1e-2):
+    """Fit the stay logit's direct paths as a logistic regression on the
+    training rows (same features the model uses, the trunk term left at
+    zero) and copy the solution in. Early stopping keeps the full model to a
+    few epochs, which is too few to learn these from scratch."""
+    rows = [r for r in rows if r["y"] != UNK and r["cur"] != UNK]
+    if len(rows) < 50:
+        return
+    cid = torch.tensor([r["creator"] for r in rows])
+    last = torch.tensor(np.array([r["num"][-1] for r in rows]), dtype=torch.float32)
+    hist_cur = torch.tensor([float(r["hist"][r["cur"]]) for r in rows])
+    is_home = torch.tensor([float(np.argmax(r["hist"]) == r["cur"]) for r in rows])
+    y = torch.tensor([float(r["y"] == r["cur"]) for r in rows])
+    w = torch.tensor(recency_weights(rows, halflife_days), dtype=torch.float32)
+    cb = model.creator_stay.weight.detach().view(-1).clone().requires_grad_(True)
+    cb0 = cb.detach().clone()
+    wn = torch.zeros(NUM_FEATURES, requires_grad=True)
+    a = torch.zeros((), requires_grad=True)
+    b = torch.zeros((), requires_grad=True)
+    opt = torch.optim.LBFGS([cb, wn, a, b], max_iter=100, line_search_fn="strong_wolfe")
+
+    def closure():
+        opt.zero_grad()
+        z = cb[cid] + last @ wn + a * torch.log(hist_cur + 1.0) + b * is_home
+        loss = (F.binary_cross_entropy_with_logits(z, y, reduction="none") * w).sum() / w.sum()
+        loss = loss + l2 * (wn.pow(2).sum() + a * a + b * b + 0.1 * (cb - cb0).pow(2).sum())
+        loss.backward()
+        return loss
+
+    opt.step(closure)
+    with torch.no_grad():
+        model.creator_stay.weight.copy_(cb.detach().view(-1, 1))
+        model.stay_lin.weight.copy_(wn.detach().view(1, -1))
+        model.stay_hist.copy_(a.detach())
+        model.stay_home.copy_(b.detach())
+
+
 def fit_model(train_rows, val_rows, emb, num_creators, halflife_days, max_epochs=80,
               patience=8, seed=17, quiet=False):
     """Train on train_rows, early-stop on country NLL over val_rows."""
@@ -230,6 +267,7 @@ def fit_model(train_rows, val_rows, emb, num_creators, halflife_days, max_epochs
     val_rows = [r for r in val_rows if r["y"] != UNK]
     model = UnifiedCreatorPredictor(num_creators, pop_init_from(train_rows),
                                     creator_stay_logits_from(train_rows, num_creators))
+    warm_start_stay(model, train_rows, num_creators, halflife_days)
     # The handful of head scalars learn fast; the trunk learns slowly and with
     # weight decay, because with ~6k windows it is what overfits first.
     head = {"coef", "pop", "creator_stay.weight", "stay_lin.weight", "stay_hist",
