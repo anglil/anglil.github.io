@@ -128,7 +128,7 @@ title: Creator Predictor
   const MODEL_REF = (new URLSearchParams(location.search).get("model") || "creator-predictor-model")
     .replace(/[^A-Za-z0-9._-]/g, "");
   const MODEL_BASE = `https://raw.githubusercontent.com/anglil/anglil.github.io/${MODEL_REF}/`;
-  let artifactBase = MODEL_BASE;
+  const artifactBase = MODEL_BASE;
   const SHOWN = 6;                 // countries listed as bars; the rest fold into "Other"
   const MAP_MIN = 0.005;           // below this a country stays gray, so the map shows the plausible set
   const pretty = k => LABELS[k] || k.replace(/_/g, " ");
@@ -404,13 +404,7 @@ title: Creator Predictor
     // CDN never answers.
     const sel = $("creatorSelect");
     try {
-      try {
-        meta = await getJSON(`${MODEL_BASE}metadata.json?t=${Math.floor(Date.now() / 60000)}`);
-      } catch (err) {
-        // Transition: the copies that used to live next to this page.
-        artifactBase = "./";
-        meta = await getJSON("./metadata.json");
-      }
+      meta = await getJSON(`${MODEL_BASE}metadata.json?t=${Math.floor(Date.now() / 60000)}`);
       // Pin the other files to the same model version, so a page load never
       // mixes files from two updates.
       const ver = encodeURIComponent(meta.model_version || meta.last_trained_utc || "");
