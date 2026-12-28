@@ -1,0 +1,80 @@
+name: lean
+
+# Compiles the Lean 4 proofs published at /verification/ against current
+# Mathlib. One module per textbook, each built separately, so one broken book
+# never hides the state of the other fourteen and a single run reports every
+# error there is.
+
+on:
+  push:
+    paths:
+      - 'lean/**'
+      - '.github/workflows/lean.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pin the toolchain Mathlib master uses
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover-community/mathlib4/master/lean-toolchain -o lean-toolchain
+          echo "toolchain: $(cat lean-toolchain)"
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain "$(cat lean-toolchain)"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Resolve Mathlib
+        run: |
+          lake update -R
+          echo "mathlib rev: $(jq -r '.packages[] | select(.name=="mathlib") | .rev' lake-manifest.json)"
+
+      - name: Fetch the Mathlib build cache
+        run: lake exe cache get
+
+      - name: Build each textbook's module
+        id: build
+        run: |
+          set +e
+          : > build.log
+          fails=""
+          for f in Verif/*.lean; do
+            m="Verif.$(basename "$f" .lean)"
+            echo "::group::$m"
+            lake build "$m" 2>&1 | tee -a build.log
+            rc=${PIPESTATUS[0]}
+            echo "::endgroup::"
+            if [ "$rc" -ne 0 ]; then
+              fails="$fails $m"
+              echo "::error::$m failed to build"
+            fi
+          done
+          echo "----- SUMMARY -----" | tee -a build.log
+          if [ -n "$fails" ]; then
+            echo "FAILED MODULES:$fails" | tee -a build.log
+          else
+            echo "ALL MODULES BUILT" | tee -a build.log
+          fi
+          echo "errors: $(grep -c '^[^ ].*: error:' build.log || true)" | tee -a build.log
+          [ -z "$fails" ]
+
+      - name: Count what was actually proved
+        if: always()
+        run: |
+          echo "theorems in the project: $(grep -rhc '^theorem ' Verif/*.lean | paste -sd+ | bc)"
+          echo "sorry in the project:    $(grep -rc '\bsorry\b' Verif/*.lean | grep -v ':0' || echo none)"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-log
+          path: lean/build.log
