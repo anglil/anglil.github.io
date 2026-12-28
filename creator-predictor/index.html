@@ -2,56 +2,113 @@
 layout: default
 title: Creator Predictor
 ---
-<div style="max-width: 740px; margin: 1.5rem auto; font-family: system-ui, -apple-system, sans-serif; line-height: 1.55;">
+<style>
+  .cp { max-width: 760px; margin: 1.5rem auto; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.55; color: #191919;
+        --ink-2: #666666; --hair: #e7e7e7; --accent: #8a5a2b; --accent-soft: #c9a27a; --tail: #c2c2c2; --land: #e9e9e9; }
+  .cp h2 { margin-bottom: 0.3rem; }
+  .cp .lede { color: var(--ink-2); margin-top: 0; }
+  .cp select { width: 100%; padding: 0.5rem; margin-top: 0.3rem; font-size: 1rem; }
+  .cp .card { display: none; border: 1px solid #ddd; border-radius: 8px; padding: 1rem 1.2rem; margin-top: 0.6rem; background: #fff; }
+  .cp .headline { font-size: 1.25rem; font-weight: 600; margin: 0; }
+  .cp .sub { color: var(--ink-2); font-size: 0.9rem; margin: 0.15rem 0 0.9rem; }
+  .cp .rows { display: grid; grid-template-columns: minmax(9rem, 13rem) 1fr 3.6rem; column-gap: 0.7rem; row-gap: 0.32rem; align-items: center; font-size: 0.95rem; }
+  .cp .rows .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cp .rows .tag { color: var(--ink-2); font-size: 0.78rem; margin-left: 0.35rem; }
+  .cp .rows .track { height: 10px; }
+  .cp .rows .bar { height: 10px; border-radius: 0 4px 4px 0; background: var(--accent); min-width: 2px; }
+  .cp .rows .bar.other { background: var(--tail); }
+  .cp .rows .val { text-align: right; font-variant-numeric: tabular-nums; color: #191919; }
+  .cp .regions { margin-top: 0.8rem; font-size: 0.92rem; color: #333; }
+  .cp .regions span.k { color: var(--ink-2); }
+  .cp .mapwrap { position: relative; margin-top: 0.9rem; }
+  .cp .mapwrap svg { width: 100%; height: auto; display: block; }
+  .cp .mapwrap path.c { stroke: #fff; stroke-width: 0.5; }
+  .cp .mapwrap path.c:hover, .cp .mapwrap circle.dot:hover { stroke: #191919; stroke-width: 1; }
+  .cp .mapwrap path.cur { stroke: #191919; stroke-width: 1.4; }
+  .cp .tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid rgba(11,11,11,0.12); border-radius: 6px; padding: 0.25rem 0.5rem; font-size: 0.85rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: none; white-space: nowrap; }
+  .cp .tip b { font-weight: 600; margin-right: 0.35rem; }
+  .cp .tip span { color: var(--ink-2); }
+  .cp .legend { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: var(--ink-2); margin-top: 0.3rem; }
+  .cp .legend .grad { width: 140px; height: 8px; border-radius: 4px; }
+  .cp .timing { margin-top: 0.8rem; padding-top: 0.7rem; border-top: 1px solid var(--hair); font-size: 0.95rem; }
+  .cp details { margin-top: 0.9rem; color: #444; }
+  .cp details summary { cursor: pointer; color: var(--ink-2); }
+  .cp table { border-collapse: collapse; width: 100%; font-size: 0.88rem; margin-top: 0.4rem; }
+  .cp th, .cp td { text-align: left; padding: 0.2rem 0.4rem; border-bottom: 1px solid var(--hair); }
+  .cp td.num, .cp th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .cp .hist div { display: flex; gap: 0.6rem; padding: 0.25rem 0; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+  .cp .hist .d { color: #888; white-space: nowrap; }
+  .cp .hist .c { color: #555; white-space: nowrap; min-width: 8.5rem; }
+  .cp .hist .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cp .foot { color: #777; font-size: 0.85rem; margin-top: 1.4rem; border-top: 1px solid #eee; padding-top: 0.8rem; }
+  @media (max-width: 560px) { .cp .rows { grid-template-columns: minmax(7rem, 9rem) 1fr 3.2rem; } }
+</style>
+
+<div class="cp">
   <p style="margin:0 0 0.6rem"><a href="/">&larr; Angli Liu</a></p>
 
-  <h2 style="margin-bottom: 0.3rem;">Next-video destination predictor</h2>
-  <p style="color: #555; margin-top: 0;">
+  <h2>Next-video destination predictor</h2>
+  <p class="lede">
     Pick a channel. A causal transformer over that creator's last
-    <span id="ctxLen">16</span> uploads predicts which world region the next
-    video covers and when it lands &mdash; running entirely in your browser via
-    <code>onnxruntime-web</code> and <code>Transformers.js</code>.
+    <span id="ctxLen">16</span> uploads predicts which <strong>country</strong> the next
+    video covers, out of <span id="nCountries">245</span>, and when it lands &mdash; running
+    entirely in your browser via <code>onnxruntime-web</code> and <code>Transformers.js</code>.
     <span id="trainedStamp" style="white-space: nowrap;"></span>
   </p>
 
   <label style="display: block; max-width: 360px;">
     <strong>Channel</strong><br />
-    <select id="creatorSelect" style="width: 100%; padding: 0.5rem; margin-top: 0.3rem; font-size: 1rem;">
-      <option>Loading&hellip;</option>
-    </select>
+    <select id="creatorSelect"><option>Loading&hellip;</option></select>
   </label>
 
-  <div id="status" style="color: #777; margin-top: 0.9rem; min-height: 1.3rem;"></div>
+  <div id="status" style="color: #777; margin-top: 0.9rem; min-height: 1.3rem;" role="status"></div>
 
-  <div id="output" style="display: none; border: 1px solid #ddd; border-radius: 8px; padding: 1rem 1.2rem; margin-top: 0.6rem; background: #fafafa;"></div>
+  <div id="output" class="card" aria-live="polite">
+    <p class="headline" id="headline"></p>
+    <p class="sub" id="subline"></p>
+    <div class="rows" id="rows"></div>
+    <div class="regions" id="regions"></div>
+    <div class="mapwrap" id="mapwrap">
+      <div class="tip" id="tip"></div>
+    </div>
+    <div class="legend" id="legend" style="display:none">
+      <span>0%</span><span class="grad" id="legendGrad"></span><span id="legendMax"></span>
+      <span style="margin-left:0.4rem">outlined: where the last upload was</span>
+    </div>
+    <div class="timing" id="timing"></div>
+    <details>
+      <summary>All country probabilities (table view)</summary>
+      <table>
+        <thead><tr><th>#</th><th>Country</th><th>Region</th><th class="num">Probability</th></tr></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </details>
+  </div>
 
-  <details style="margin-top: 1.1rem; color: #555;">
-    <summary style="cursor: pointer;">What it is conditioning on</summary>
-    <div id="history" style="margin-top: 0.6rem; font-size: 0.9rem;"></div>
+  <details>
+    <summary>What it is conditioning on</summary>
+    <div id="history" class="hist" style="margin-top: 0.6rem;"></div>
   </details>
 
-  <p style="color: #777; font-size: 0.85rem; margin-top: 1.4rem; border-top: 1px solid #eee; padding-top: 0.8rem;">
+  <p class="foot" id="foot">
     Trained on public upload metadata only &mdash; title, tags, description, runtime,
-    upload date, and uploader-declared coordinates where present. It forecasts
-    publishing behaviour, not anyone's movements. Held-out stay/move AUC is
-    <span id="aucStamp">&mdash;</span> across rolling-origin folds; top-1 accuracy
-    ties a repeat-last-region baseline, so the probabilities below carry the
-    information, not the single top guess.
+    upload date, and uploader-declared locations where present. It forecasts publishing
+    behaviour, not anyone's movements, and stops at country level by design.
+    <span id="metricsStamp"></span>
   </p>
 </div>
 
 <script type="module">
-  // Loaded lazily rather than as top-level imports. A static import that
-  // fails -- CDN blocked, offline, content blocker -- aborts the whole module
-  // before any of it runs, leaving the channel list stuck on "Loading..."
-  // with nothing on screen to say why.
-  let ort = null, pipeline = null;
-
-  async function loadLibs() {
-    ort = await import("https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.mjs");
-    ({ pipeline } = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.1.2"));
-  }
-
+  // Libraries load lazily rather than as top-level imports: a static import
+  // that fails (CDN blocked, offline, content blocker) would abort the whole
+  // module and leave the channel list stuck on "Loading...".
+  const CDN = {
+    ort: "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.mjs",
+    tf: "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.1.2",
+    geo: "https://cdn.jsdelivr.net/npm/d3-geo@3/+esm",
+    topo: "https://cdn.jsdelivr.net/npm/topojson-client@3/+esm",
+    atlas: "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json"
+  };
   const LABELS = {
     simon_wilson: "Simon Wilson", timmy_karter: "Timmy Karter",
     gifgas: "GIFGAS", sabbatical: "Sabbatical", shiey: "shiey",
@@ -62,211 +119,320 @@ title: Creator Predictor
     kara_and_nate: "Kara and Nate", itchy_boots: "Itchy Boots",
     harald_baldr: "Harald Baldr"
   };
+  const SHOWN = 6;                 // countries listed as bars; the rest fold into "Other"
   const pretty = k => LABELS[k] || k.replace(/_/g, " ");
-
-  let session = null, embedder = null, meta = null, recentData = null, busy = false;
-
   const $ = id => document.getElementById(id);
   const setStatus = t => { $("status").textContent = t; };
 
-  function softmax(logits) {
-    const m = Math.max(...logits);
-    const exps = logits.map(v => Math.exp(v - m));
-    const s = exps.reduce((a, b) => a + b, 0);
-    return exps.map(v => v / s);
+  let ort = null, pipeline = null, session = null, embedder = null;
+  let meta = null, recent = null, countryIndex = null, busy = false, mapState = null, lastDrawn = null;
+  const embCache = new Map();
+
+  function el(tag, props = {}, ...kids) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) {
+      if (k === "class") n.className = v; else if (k === "style") n.style.cssText = v; else n.setAttribute(k, v);
+    }
+    for (const kid of kids) n.append(kid);       // strings become text nodes, never HTML
+    return n;
+  }
+  const info = iso => (meta.country_info && meta.country_info[iso]) || { name: iso, flag: "", region: "UNK" };
+  const label = iso => iso && iso !== "UNK" ? `${info(iso).flag} ${info(iso).name}`.trim() : "unknown";
+  const regionName = r => (meta.region_names && meta.region_names[r]) || r;
+  const pct = p => p >= 0.0995 ? `${Math.round(p * 100)}%` : p >= 0.001 ? `${(p * 100).toFixed(1)}%` : "<0.1%";
+
+  // Single-hue ramp from the page accent: light tan -> accent brown -> dark.
+  const STOPS = [[0xf3, 0xdf, 0xc8], [0xd4, 0xa5, 0x76], [0x8a, 0x5a, 0x2b], [0x4a, 0x2c, 0x0f]];
+  function ramp(t) {
+    t = Math.max(0, Math.min(1, t)) * (STOPS.length - 1);
+    const i = Math.min(STOPS.length - 2, Math.floor(t)), f = t - i;
+    const c = STOPS[i].map((v, k) => Math.round(v + (STOPS[i + 1][k] - v) * f));
+    return `rgb(${c[0]},${c[1]},${c[2]})`;
   }
 
-  function haversineKm(a, b) {
-    const p = Math.PI / 180;
-    const h = 0.5 - Math.cos((b[0] - a[0]) * p) / 2 +
-      Math.cos(a[0] * p) * Math.cos(b[0] * p) * (1 - Math.cos((b[1] - a[1]) * p)) / 2;
-    return 12742 * Math.asin(Math.sqrt(Math.max(0, Math.min(1, h))));
-  }
-
-  function dayOfYear(dateStr) {
-    const d = new Date(dateStr);
-    return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000);
-  }
-
-  function regionName(code) {
-    return (meta.region_names && meta.region_names[code]) || code;
+  async function embedTexts(name, vids) {
+    if (embCache.has(name)) return embCache.get(name);
+    const out = [];
+    for (const v of vids) {
+      const e = await embedder(v.embed_text || v.title, { pooling: "mean", normalize: true });
+      out.push(Float32Array.from(e.data));
+    }
+    embCache.set(name, out);
+    return out;
   }
 
   function renderHistory(vids) {
-    $("history").innerHTML = vids.slice(-8).reverse().map(v => `
-      <div style="display:flex; gap:0.6rem; padding:0.25rem 0; border-bottom:1px solid #eee;">
-        <span style="color:#888; white-space:nowrap;">${v.date}</span>
-        <span style="color:#555; white-space:nowrap;">${regionName(v.region)}</span>
-        <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${v.title}</span>
-      </div>`).join("");
+    const box = $("history");
+    box.replaceChildren(...vids.slice(-8).reverse().map(v =>
+      el("div", {}, el("span", { class: "d" }, v.date),
+                    el("span", { class: "c" }, label(v.country)),
+                    el("span", { class: "t", title: v.title }, v.title))));
   }
 
+  function renderBars(ranked, curIso) {
+    const top = ranked.slice(0, SHOWN);
+    const other = Math.max(0, 1 - top.reduce((s, r) => s + r.p, 0));
+    const max = Math.max(top[0].p, other);
+    const rows = [];
+    for (const r of top) {
+      const name = el("span", { class: "name", title: info(r.iso).name }, label(r.iso));
+      if (r.iso === curIso) name.append(el("span", { class: "tag" }, "stays"));
+      rows.push(name,
+        el("div", { class: "track" }, el("div", { class: "bar", style: `width:${Math.max(0.5, 100 * r.p / max)}%` })),
+        el("span", { class: "val" }, pct(r.p)));
+    }
+    rows.push(el("span", { class: "name", style: "color:#666" }, "All other countries"),
+      el("div", { class: "track" }, el("div", { class: "bar other", style: `width:${Math.max(0.5, 100 * other / max)}%` })),
+      el("span", { class: "val" }, pct(other)));
+    $("rows").replaceChildren(...rows);
+  }
+
+  function renderRegions(probs) {
+    const sums = {};
+    meta.countries.forEach((iso, i) => {
+      if (i === 0) return;
+      const r = info(iso).region;
+      sums[r] = (sums[r] || 0) + probs[i];
+    });
+    const top = Object.entries(sums).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    const box = $("regions");
+    box.replaceChildren(el("span", { class: "k" }, "By region: "));
+    top.forEach(([r, p], j) => box.append(`${j ? " · " : ""}${regionName(r)} ${pct(p)}`));
+  }
+
+  function renderTable(ranked) {
+    $("tableBody").replaceChildren(...ranked.filter(r => r.p >= 0.001).map((r, j) =>
+      el("tr", {}, el("td", {}, String(j + 1)), el("td", {}, label(r.iso)),
+                   el("td", {}, regionName(info(r.iso).region)), el("td", { class: "num" }, pct(r.p)))));
+  }
+
+  // ---- map ---------------------------------------------------------------
+  async function loadMap() {
+    const [d3, topo, atlas] = await Promise.all([
+      import(CDN.geo), import(CDN.topo), fetch(CDN.atlas).then(r => r.json())]);
+    const features = topo.feature(atlas, atlas.objects.countries).features;
+    const W = 720, H = 370;
+    const projection = d3.geoNaturalEarth1().fitExtent([[2, 2], [W - 2, H - 2]],
+      { type: "FeatureCollection", features: features.filter(f => f.id !== "010") });
+    const path = d3.geoPath(projection);
+    const numToIso = {};
+    for (const [iso, c] of Object.entries(meta.country_info)) if (c.num) numToIso[c.num] = iso;
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.setAttribute("role", "img");
+    const paths = new Map();
+    for (const f of features) {
+      const d = path(f);
+      if (!d) continue;
+      const p = document.createElementNS(NS, "path");
+      p.setAttribute("d", d);
+      p.setAttribute("class", "c");
+      p.setAttribute("fill", "var(--land)");
+      const iso = numToIso[f.id];
+      if (iso) { p.dataset.iso = iso; paths.set(iso, p); }
+      svg.append(p);
+    }
+    const dots = document.createElementNS(NS, "g");
+    svg.append(dots);
+    $("mapwrap").prepend(svg);
+    mapState = { svg, paths, dots, projection, NS };
+    wireTooltip(svg);
+  }
+
+  function wireTooltip(svg) {
+    const tip = $("tip"), wrap = $("mapwrap");
+    svg.addEventListener("pointermove", ev => {
+      const iso = ev.target && ev.target.dataset && ev.target.dataset.iso;
+      if (!iso || !mapState.probs) { tip.style.display = "none"; return; }
+      const box = wrap.getBoundingClientRect();
+      tip.replaceChildren(el("b", {}, pct(mapState.probs.get(iso) || 0)), el("span", {}, label(iso)));
+      tip.style.display = "block";
+      const x = ev.clientX - box.left + 12, y = ev.clientY - box.top + 12;
+      tip.style.left = `${Math.min(x, box.width - tip.offsetWidth - 4)}px`;
+      tip.style.top = `${y}px`;
+    });
+    svg.addEventListener("pointerleave", () => { tip.style.display = "none"; });
+  }
+
+  function renderMap(ranked, curIso) {
+    if (!mapState) return;
+    const probs = new Map(ranked.map(r => [r.iso, r.p]));
+    mapState.probs = probs;
+    const pmax = ranked[0].p;
+    const fill = p => p < 0.001 ? "var(--land)" : ramp(Math.sqrt(p / pmax));
+    for (const [iso, node] of mapState.paths) {
+      node.setAttribute("fill", fill(probs.get(iso) || 0));
+      node.classList.toggle("cur", iso === curIso);
+    }
+    // Countries too small for the 1:110m outlines (Singapore, Malta, most
+    // islands) still show up as dots when they rank in the top few.
+    mapState.dots.replaceChildren();
+    for (const r of ranked.slice(0, 10)) {
+      if (mapState.paths.has(r.iso) || r.p < 0.01) continue;
+      const c = info(r.iso);
+      const xy = mapState.projection([c.lon, c.lat]);
+      if (!xy) continue;
+      const dot = document.createElementNS(mapState.NS, "circle");
+      dot.setAttribute("cx", xy[0]); dot.setAttribute("cy", xy[1]); dot.setAttribute("r", 5);
+      dot.setAttribute("fill", fill(r.p)); dot.setAttribute("stroke", "#fff"); dot.setAttribute("stroke-width", 2);
+      dot.setAttribute("class", "dot");
+      dot.dataset.iso = r.iso;
+      mapState.dots.append(dot);
+    }
+    const top3 = ranked.slice(0, 3).map(r => `${info(r.iso).name} ${pct(r.p)}`).join(", ");
+    mapState.svg.setAttribute("aria-label", `World map shaded by probability. Highest: ${top3}.`);
+    $("legend").style.display = "flex";
+    $("legendGrad").style.background = `linear-gradient(90deg, ${ramp(0)}, ${ramp(0.33)}, ${ramp(0.67)}, ${ramp(1)})`;
+    $("legendMax").textContent = pct(pmax);
+  }
+
+  // ---- inference -----------------------------------------------------------
   async function predict() {
     if (busy || !session || !meta) return;
-    const creatorName = $("creatorSelect").value;
-    const vids = recentData && recentData[creatorName];
-    if (!vids || !vids.length) {
+    const name = $("creatorSelect").value;
+    const rec = recent && recent[name];
+    if (!rec || !rec.videos.length) {
       setStatus("No recent uploads on file for this channel.");
       $("output").style.display = "none";
       return;
     }
-
     busy = true;
     setStatus("Predicting\u2026");
-    $("output").style.display = "none";
-    renderHistory(vids);
+    try {
+      const W = meta.window_size, F = meta.num_features, C = meta.countries.length;
+      const vids = rec.videos.slice(-W), feats = rec.num_feats.slice(-W);
+      renderHistory(vids);
+      const embs = await embedTexts(name, vids);
 
-    const creatorIdx = Math.max(0, meta.creators.indexOf(creatorName));
-    const W = meta.window_size;
-    const F = meta.num_features || 11;
-    const locIds = new BigInt64Array(W);
-    const semFlat = new Float32Array(W * 384);
-    const numFlat = new Float32Array(W * F);
-
-    // Left-pad to the model's context length, exactly as training does.
-    const padCount = Math.max(0, W - vids.length);
-    const recent = vids.slice(-W);
-
-    const coordsOf = v => (v.has_geo ? [Number(v.lat), Number(v.lon)]
-                                     : (meta.centroids[v.country] || [0, 0]));
-
-    let dwell = 0;
-    for (let i = 0; i < W; i++) {
-      const j = i - padCount;
-      if (j < 0) {
-        locIds[i] = BigInt(Math.max(0, meta.locations.indexOf("UNK")));
-        const pad = new Array(F).fill(0); pad[F - 1] = 1.0;
-        numFlat.set(pad, i * F);
-        continue;
+      // Left-pad to the model's context exactly as training does: UNK
+      // country, zero embedding, is_pad = 1.
+      const pad = W - vids.length;
+      const locIds = new BigInt64Array(W);
+      const sem = new Float32Array(W * 384), num = new Float32Array(W * F), hist = new Float32Array(C);
+      for (let i = 0; i < W; i++) {
+        const j = i - pad;
+        if (j < 0) { num[i * F + F - 1] = 1; continue; }
+        locIds[i] = BigInt(countryIndex.get(vids[j].country) ?? 0);
+        sem.set(embs[j], i * 384);
+        num.set(feats[j], i * F);
       }
-      const v = recent[j];
-      const prev = j > 0 ? recent[j - 1] : null;
-      locIds[i] = BigInt(Math.max(0, meta.locations.indexOf(v.country)));
+      for (const [iso, n] of Object.entries(rec.hist_counts || {})) {
+        const k = countryIndex.get(iso);
+        if (k !== undefined) hist[k] = n;
+      }
+      const creatorIdx = Math.max(0, meta.creators.indexOf(name));
+      const res = await session.run({
+        creator_ids: new ort.Tensor("int64", BigInt64Array.from([BigInt(creatorIdx)]), [1]),
+        loc_ids: new ort.Tensor("int64", locIds, [1, W]),
+        semantics: new ort.Tensor("float32", sem, [1, W, 384]),
+        num_feats: new ort.Tensor("float32", num, [1, W, F]),
+        hist_counts: new ort.Tensor("float32", hist, [1, C])
+      });
 
-      const emb = await embedder(v.title, { pooling: "mean", normalize: true });
-      semFlat.set(emb.data, i * 384);
+      // The model emits log-probabilities; drop the UNK column and renormalise.
+      const logp = Array.from(res.loc_logits.data);
+      const m = Math.max(...logp);
+      const probs = logp.map(v => Math.exp(v - m));
+      probs[0] = 0;
+      const total = probs.reduce((a, b) => a + b, 0);
+      for (let i = 0; i < C; i++) probs[i] /= total;
+      const ranked = meta.countries.map((iso, i) => ({ iso, p: probs[i] }))
+        .filter(r => r.iso !== "UNK").sort((a, b) => b.p - a.p);
 
-      if (prev && prev.region === v.region) { dwell += 1; } else { dwell = 0; }
-      const [lat, lon] = coordsOf(v);
-      const moved = prev ? haversineKm(coordsOf(prev), [lat, lon]) : 0;
-      const ang = (2 * Math.PI * dayOfYear(v.date)) / 365.25;
-      numFlat.set([
-        lat / 90.0,
-        lon / 180.0,
-        Math.log1p(Number(v.gap_days)),
-        Math.log1p(Number(v.duration_min)),
-        Math.sin(ang),
-        Math.cos(ang),
-        Math.log1p(dwell),
-        Math.log1p(moved) / 10.0,
-        v.has_geo ? 1.0 : 0.0,
-        Math.log1p(Number(v.views || 0)) / 20.0,
-        0.0
-      ], i * F);
+      const lastKnown = [...vids].reverse().find(v => v.country && v.country !== "UNK");
+      const curIso = lastKnown ? lastKnown.country : null;
+      const pStay = curIso ? probs[countryIndex.get(curIso)] : 0;
+      const last = vids[vids.length - 1];
+      const top = ranked[0];
+
+      $("headline").textContent = top.iso === curIso
+        ? `Most likely stays in ${label(top.iso)}`
+        : `Most likely next: ${label(top.iso)}`;
+      $("subline").textContent = curIso
+        ? `P(next video is again in ${info(curIso).name}) = ${pct(pStay)} · last upload ${last.date}` +
+          (last.country === curIso ? ` in ${info(curIso).name}` : "")
+        : `No recent upload names a country · last upload ${last.date}`;
+      renderBars(ranked, curIso);
+      renderRegions(probs);
+      lastDrawn = { ranked, curIso };
+      renderMap(ranked, curIso);
+      renderTable(ranked);
+
+      const gapDays = Math.max(1, Math.expm1(res.pred_log_gap.data[0]));
+      const eta = new Date(new Date(last.date + "T00:00:00Z").getTime() + gapDays * 86400000);
+      const etaStr = eta.toISOString().slice(0, 10);
+      const overdue = Math.floor((Date.now() - eta.getTime()) / 86400000);
+      const timing = $("timing");
+      timing.replaceChildren();
+      if (overdue > 0) {
+        timing.append("Was due around ", el("strong", {}, etaStr), " \u2014 ",
+                      el("span", { style: "color:#9a3b3b" }, `overdue by ${overdue} day${overdue === 1 ? "" : "s"}`));
+      } else {
+        timing.append("Expected around ", el("strong", {}, etaStr), ` (in ~${Math.round(gapDays)} days)`);
+      }
+      $("output").style.display = "block";
+      setStatus("");
+    } catch (err) {
+      setStatus(`Prediction failed: ${err.message}`);
+    } finally {
+      busy = false;
     }
-
-    const res = await session.run({
-      creator_ids: new ort.Tensor("int64", BigInt64Array.from([BigInt(creatorIdx)]), [1]),
-      loc_ids: new ort.Tensor("int64", locIds, [1, W]),
-      semantics: new ort.Tensor("float32", semFlat, [1, W, 384]),
-      num_feats: new ort.Tensor("float32", numFlat, [1, W, F])
-    });
-
-    const probs = softmax(Array.from(res.loc_logits.data));
-    const ranked = probs
-      .map((p, idx) => ({ code: meta.regions[idx], name: regionName(meta.regions[idx]), prob: p }))
-      .filter(r => r.code !== "UNK")
-      .sort((a, b) => b.prob - a.prob);
-    const top3 = ranked.slice(0, 3);
-
-    const last = recent[recent.length - 1];
-    const curCode = last.region;
-    const pStay = probs[meta.regions.indexOf(curCode)] ?? 0;
-
-    const predGapDays = Math.max(1, Math.expm1(res.pred_log_gap.data[0]));
-    const lastDate = new Date(last.date);
-    const eta = new Date(lastDate.getTime() + predGapDays * 86400000);
-    const overdueDays = Math.floor((Date.now() - eta.getTime()) / 86400000);
-
-    const verdict = pStay >= 0.5
-      ? `Likely to stay in <strong>${regionName(curCode)}</strong>`
-      : `Likely to <strong>leave ${regionName(curCode)}</strong>`;
-
-    const timing = overdueDays > 0
-      ? `Was due around <strong>${eta.toISOString().slice(0, 10)}</strong> &mdash;
-         <span style="color:#9a3b3b;">overdue by ${overdueDays} day${overdueDays === 1 ? "" : "s"}</span>`
-      : `Expected around <strong>${eta.toISOString().slice(0, 10)}</strong>
-         (in ~${Math.round(predGapDays)} days)`;
-
-    $("output").style.display = "block";
-    $("output").innerHTML = `
-      <div style="font-size:1.05rem; margin-bottom:0.2rem;">${verdict}</div>
-      <div style="color:#666; font-size:0.9rem; margin-bottom:0.9rem;">
-        P(stays put) = ${(pStay * 100).toFixed(0)}% &middot; last upload
-        ${last.date}, ${regionName(curCode)}
-      </div>
-      ${top3.map(r => `
-        <div style="display:flex; justify-content:space-between; font-size:0.95rem;">
-          <span>${r.name}</span><span style="color:#666;">${(r.prob * 100).toFixed(1)}%</span>
-        </div>
-        <div style="height:6px; background:#eee; border-radius:3px; margin:0.15rem 0 0.55rem;">
-          <div style="height:100%; width:${Math.max(2, (r.prob / top3[0].prob) * 100)}%;
-                      background:#8a5a2b; border-radius:3px;"></div>
-        </div>`).join("")}
-      <div style="margin-top:0.6rem; padding-top:0.6rem; border-top:1px solid #e6e6e6; font-size:0.95rem;">
-        ${timing}
-      </div>`;
-    setStatus("");
-    busy = false;
   }
 
   async function init() {
-    // Stage 1 -- local JSON only. The channel list must appear even if the
-    // CDN never answers, so this runs before anything touches the network
-    // beyond this origin.
+    // Stage 1 -- local JSON only, so the channel list appears even if the
+    // CDN never answers.
     const sel = $("creatorSelect");
     try {
       meta = await fetch("./metadata.json").then(r => {
         if (!r.ok) throw new Error("metadata.json missing \u2014 run the training workflow.");
         return r.json();
       });
-      recentData = await fetch("./recent_sequences.json").then(r => {
+      recent = await fetch("./recent_sequences.json").then(r => {
         if (!r.ok) throw new Error("recent_sequences.json missing.");
         return r.json();
       });
-
-      // The model trains on every creator; the page offers the shortlist.
-      const offered = meta.display_creators || meta.creators;
-      const usable = offered.filter(c => recentData[c] && recentData[c].length);
+      countryIndex = new Map(meta.countries.map((iso, i) => [iso, i]));
+      const usable = (meta.display_creators || meta.creators).filter(c => recent[c] && recent[c].videos.length);
       if (!usable.length) throw new Error("No channels have recent uploads on file.");
-      sel.innerHTML = usable
-        .map(c => `<option value="${c}">${pretty(c)}</option>`).join("");
+      sel.replaceChildren(...usable.map(c => { const o = el("option", { value: c }, pretty(c)); return o; }));
       $("ctxLen").textContent = meta.window_size;
-      if (meta.last_trained_utc) {
-        $("trainedStamp").textContent = `(trained ${meta.last_trained_utc})`;
+      $("nCountries").textContent = meta.countries.length - 1;
+      if (meta.last_trained_utc) $("trainedStamp").textContent = `(trained ${meta.last_trained_utc})`;
+      const m = meta.metrics || {}, rm = m.rolling_origin_mean || {}, bm = m.baseline_frequency_mean || {};
+      if (rm.top3 != null) {
+        $("metricsStamp").textContent =
+          ` Tested on uploads held out by date: the actual country is in the top 3 ` +
+          `${Math.round(rm.top3 * 100)}% of the time (counting baseline ${Math.round(bm.top3 * 100)}%), ` +
+          `and the region with the most probability is right ${Math.round(rm.region_top1 * 100)}% of the time. ` +
+          `Staying in the current country is the single most likely outcome for most uploads, so read the ` +
+          `probabilities, not just the top line.`;
       }
-      const auc = meta.metrics?.rolling_origin_mean?.stay_auc;
-      if (auc) $("aucStamp").textContent = auc.toFixed(3);
     } catch (err) {
-      sel.innerHTML = `<option>Unavailable</option>`;
+      sel.replaceChildren(el("option", {}, "Unavailable"));
       setStatus(`Could not load channel data: ${err.message}`);
       return;
     }
 
-    // Stage 2 -- the heavy cross-origin bits. A failure here leaves the
-    // channel list intact and says so, instead of failing silently.
+    // The map is optional: if it fails, everything else still works.
+    loadMap()
+      .then(() => { if (lastDrawn) renderMap(lastDrawn.ranked, lastDrawn.curIso); })
+      .catch(() => { mapState = null; });
+
+    // Stage 2 -- the model and the sentence embedder from the CDN.
     try {
       setStatus("Loading model\u2026");
-      await loadLibs();
-      session = await ort.InferenceSession.create("./travel_predictor.onnx",
-                                                  { executionProviders: ["wasm"] });
+      ort = await import(CDN.ort);
+      ({ pipeline } = await import(CDN.tf));
+      session = await ort.InferenceSession.create("./travel_predictor.onnx", { executionProviders: ["wasm"] });
       embedder = await pipeline("feature-extraction", "Xenova/all-MiniLM-L6-v2", { dtype: "q8" });
       sel.addEventListener("change", predict);
       await predict();
     } catch (err) {
-      setStatus(`Model failed to load: ${err.message}. The prediction engine `
-                + `fetches onnxruntime-web and Transformers.js from jsDelivr \u2014 `
-                + `a content blocker or offline session will stop it.`);
+      setStatus(`Model failed to load: ${err.message}. The prediction engine fetches ` +
+                `onnxruntime-web and Transformers.js from jsDelivr \u2014 a content blocker ` +
+                `or offline session will stop it.`);
     }
   }
 

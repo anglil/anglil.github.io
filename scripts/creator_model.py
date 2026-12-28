@@ -39,8 +39,11 @@ from creator_features import (C, CONTEXT, NUM_FEATURES, REGION_ONEHOT, REGIONS,
                               UNK, VOCAB, recency_weights)
 
 N_PHI = 6
-# Warm start from the conditional-logit baseline fitted on the corpus.
-INIT_COEF = [0.15, 0.5, 0.6, -0.2, 0.5, 0.3]
+# Warm start from a factorised conditional-logit fit on the corpus (move
+# distribution over c != current): log past visits, ever visited, visits in the
+# window, distance per 1000 km, short-range bump, same region.
+INIT_COEF = [0.35, -0.2, 0.6, -0.12, 1.3, 0.75]
+POP_SCALE = 0.675
 
 
 def _unit_vectors():
@@ -59,7 +62,7 @@ def _geo_features():
 
 
 class UnifiedCreatorPredictor(nn.Module):
-    def __init__(self, num_creators, pop_init, stay_prior, sem_dim=384, d_model=64,
+    def __init__(self, num_creators, pop_init, creator_stay_logits, sem_dim=384, d_model=64,
                  n_heads=4, n_layers=2, dropout=0.3):
         super().__init__()
         geo = _geo_features()
@@ -78,9 +81,21 @@ class UnifiedCreatorPredictor(nn.Module):
                                             enable_nested_tensor=False)
         self.norm = nn.LayerNorm(d_model)
 
+        # P(stay): the trunk's say plus direct paths that a few epochs can
+        # fit -- the creator's own stay rate, the latest upload's dwell /
+        # days-in-country / gap features, how often the creator has been in
+        # the current country, and whether it is their most-visited country.
         self.stay_head = nn.Linear(d_model, 1)
         nn.init.zeros_(self.stay_head.weight)
-        nn.init.constant_(self.stay_head.bias, math.log(stay_prior / (1 - stay_prior)))
+        nn.init.zeros_(self.stay_head.bias)
+        self.creator_stay = nn.Embedding(num_creators, 1)
+        with torch.no_grad():
+            self.creator_stay.weight.copy_(torch.as_tensor(creator_stay_logits,
+                                                           dtype=torch.float32).view(-1, 1))
+        self.stay_lin = nn.Linear(NUM_FEATURES, 1, bias=False)
+        nn.init.zeros_(self.stay_lin.weight)
+        self.stay_hist = nn.Parameter(torch.zeros(()))
+        self.stay_home = nn.Parameter(torch.zeros(()))
         self.coef = nn.Parameter(torch.tensor(INIT_COEF, dtype=torch.float32))
         self.coef_head = nn.Linear(d_model, N_PHI)
         nn.init.zeros_(self.coef_head.weight)
@@ -140,9 +155,17 @@ class UnifiedCreatorPredictor(nn.Module):
         invalid = is_cur | (self.arange_c == UNK).unsqueeze(0)
         move = move.masked_fill(invalid, -1.0e4)
 
+        hist_cur = hist_counts.gather(1, cur.unsqueeze(1))                 # (B, 1)
+        home = hist_counts.argmax(-1, keepdim=True)
+        is_home = (home == cur.unsqueeze(1)).float() * cur_known
+        stay_logit = (self.stay_head(h)
+                      + self.creator_stay(creator_ids)
+                      + self.stay_lin(num_feats[:, -1])
+                      + self.stay_hist * torch.log(hist_cur + 1.0)
+                      + self.stay_home * is_home)
         # Clamped so log-sigmoid is finite in every runtime; with no known
         # current country, staying is impossible.
-        stay_logit = (self.stay_head(h) - 60.0 * (1.0 - cur_known)).clamp(-30.0, 30.0)
+        stay_logit = (stay_logit - 60.0 * (1.0 - cur_known)).clamp(-30.0, 30.0)
         log_stay = F.logsigmoid(stay_logit)                            # (B, 1)
         log_move = F.logsigmoid(-stay_logit) + F.log_softmax(move, dim=-1)
         log_probs = torch.where(is_cur, log_stay.expand_as(log_move), log_move)
@@ -182,32 +205,46 @@ def predict(model, rows, emb, batch=512):
 
 def pop_init_from(rows):
     cnt = np.bincount([r["y"] for r in rows if r["y"] != UNK], minlength=C).astype(np.float64)
-    pop = 0.6 * np.log(cnt + 1.0)
+    pop = POP_SCALE * np.log(cnt + 1.0)
     pop[UNK] = 0.0
     return (pop - pop[1:].mean()).astype(np.float32)
 
 
-def stay_prior_from(rows):
-    s = [r["y"] == r["cur"] for r in rows if r["y"] != UNK and r["cur"] != UNK]
-    return float(np.clip((sum(s) + 7) / (len(s) + 10), 0.05, 0.95))
+def creator_stay_logits_from(rows, num_creators):
+    """Each creator's stay rate in the training rows, shrunk toward 0.7."""
+    stay, tot = np.full(num_creators, 7.0), np.full(num_creators, 10.0)
+    for r in rows:
+        if r["y"] != UNK and r["cur"] != UNK:
+            stay[r["creator"]] += r["y"] == r["cur"]
+            tot[r["creator"]] += 1
+    p = np.clip(stay / tot, 0.05, 0.95)
+    return np.log(p / (1 - p)).astype(np.float32)
 
 
 def fit_model(train_rows, val_rows, emb, num_creators, halflife_days, max_epochs=80,
-              patience=6, seed=17, quiet=False):
+              patience=8, seed=17, quiet=False):
     """Train on train_rows, early-stop on country NLL over val_rows."""
     torch.manual_seed(seed)
     np.random.seed(seed)
     train_rows = [r for r in train_rows if r["y"] != UNK]
     val_rows = [r for r in val_rows if r["y"] != UNK]
     model = UnifiedCreatorPredictor(num_creators, pop_init_from(train_rows),
-                                    stay_prior_from(train_rows))
-    no_decay = {"coef", "pop"}
-    params_d = [p for n, p in model.named_parameters()
-                if n not in no_decay and not n.endswith("bias") and "norm" not in n]
-    params_nd = [p for n, p in model.named_parameters()
-                 if n in no_decay or n.endswith("bias") or "norm" in n]
-    opt = torch.optim.AdamW([{"params": params_d, "weight_decay": 0.05},
-                             {"params": params_nd, "weight_decay": 0.0}], lr=1e-3)
+                                    creator_stay_logits_from(train_rows, num_creators))
+    # The handful of head scalars learn fast; the trunk learns slowly and with
+    # weight decay, because with ~6k windows it is what overfits first.
+    head = {"coef", "pop", "creator_stay.weight", "stay_lin.weight", "stay_hist",
+            "stay_home", "stay_head.bias"}
+    g_head, g_decay, g_plain = [], [], []
+    for name, p in model.named_parameters():
+        if name in head:
+            g_head.append(p)
+        elif name.endswith("bias") or "norm" in name:
+            g_plain.append(p)
+        else:
+            g_decay.append(p)
+    opt = torch.optim.AdamW([{"params": g_head, "lr": 2e-3, "weight_decay": 0.0},
+                             {"params": g_decay, "lr": 5e-4, "weight_decay": 0.05},
+                             {"params": g_plain, "lr": 5e-4, "weight_decay": 0.0}])
     region_onehot = torch.from_numpy(REGION_ONEHOT)
     T = to_tensors(train_rows)
     V = to_tensors(val_rows) if val_rows else None
