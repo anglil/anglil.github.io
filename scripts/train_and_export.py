@@ -5,21 +5,36 @@ next video covers, and when it is published.
 One shared model, not one per creator: creator identity is an embedding.
 Every upload is labelled with an ISO 3166-1 country by creator_geo (uploader
 coordinates, location description, flags and place names in title, tags and
-description); the model predicts a distribution over all countries, and
-regions are only roll-ups of those probabilities for display.
+description, and label_overrides.json); the model predicts a distribution over
+all countries, and regions are only roll-ups of those probabilities.
 
-Held-out protocol: rolling-origin. All windows are ordered by publication
-date; each of N_FOLDS folds trains on everything before its origin and tests
-on the block right after, which is what the weekly retrain actually faces.
-Two baselines are scored on the same blocks: persistence (next = current
-country) and a frequency model (creator's stay rate; otherwise countries in
-proportion to the creator's past visits plus corpus popularity).
+Two modes (TRAIN_MODE):
+  full      train from scratch, with rolling-origin evaluation against the
+            baselines. Weekly, and whenever the code changes.
+  finetune  start from the published model's weights and continue training
+            on the latest windows, then refresh every forecast. Run whenever a
+            channel publishes a new long-form upload (see watch_uploads.py).
+            Falls back to `full` if the published checkpoint does not fit.
+
+Held-out protocol (full mode): rolling-origin. All windows are ordered by
+publication date; each of N_FOLDS folds trains on everything before its
+origin and tests on the block right after. Two baselines are scored on the
+same blocks: persistence and a frequency model (creator's stay rate;
+otherwise countries in proportion to past visits plus corpus popularity).
+
+Environment:
+  YOUTUBE_API_KEY    required unless CORPUS_PATH is set
+  TRAIN_MODE         full | finetune (default full)
+  PREV_DIR           the currently published artifacts (checkpoint, metadata)
+  OUT_DIR            where to write the new artifacts
+  EMB_CACHE          .npz cache of sentence embeddings, keyed by upload
+  TRIGGER_UPLOADS    JSON list of the uploads that triggered a fine-tune
+  CORPUS_PATH, DRY_RUN=1   offline: data path, labels and baselines only
 
 Run:  YOUTUBE_API_KEY=... python scripts/train_and_export.py
-      CORPUS_PATH=corpus.json.gz DRY_RUN=1 python scripts/train_and_export.py
-        (offline: data path, labels and baselines only; no torch needed)
 """
 import gzip
+import hashlib
 import json
 import os
 import sys
@@ -36,53 +51,89 @@ from creator_data import (CREATORS, DISPLAY_CREATORS, MIN_VIDEOS,  # noqa: E402
                           fetch_raw_videos, require_api_key, resolve_channel_id)
 
 OUT_DIR = Path(os.environ.get("OUT_DIR", "creator-predictor"))
+PREV_DIR = Path(os.environ.get("PREV_DIR", "/nonexistent"))
+EMB_CACHE = os.environ.get("EMB_CACHE", "")
+MODE = os.environ.get("TRAIN_MODE", "full").strip() or "full"
 SEED = 17
 HALFLIFE_DAYS = 365.0
 N_FOLDS = 4
 DRY_RUN = os.environ.get("DRY_RUN") == "1"
 TOP_K_COUNTRIES = 8
+TRAINED_IDS_PER_CREATOR = 40      # what watch_uploads.py compares new uploads against
 
 
 def load_corpus():
-    """{creator: [raw record]} from the API, or from a dump when CORPUS_PATH is set."""
+    """({creator: [raw record]}, {creator: channel id}) from the API, or from a
+    dump when CORPUS_PATH is set."""
     path = os.environ.get("CORPUS_PATH")
     if path:
         with gzip.open(path, "rt", encoding="utf-8") as f:
             dump = json.load(f)
         print(f"corpus from {path} (dumped {dump['dumped_utc']})")
-        return {n: d["videos"] for n, d in dump["creators"].items()}
+        return ({n: d["videos"] for n, d in dump["creators"].items()},
+                {n: d["channel_id"] for n, d in dump["creators"].items()})
     api_key = require_api_key()
-    coverage, out = Counter(), {}
+    coverage, out, ids = Counter(), {}, {}
     for name, spec in CREATORS.items():
         try:
             cid = resolve_channel_id(spec, api_key)
             out[name] = fetch_raw_videos(cid, api_key, coverage)
+            ids[name] = cid
             print(f"[{name}] {cid}: {len(out[name])} long-form uploads", flush=True)
         except SystemExit as exc:
             print(f"[{name}] SKIPPED: {exc}", flush=True)
     total = coverage.pop("_total", 0) or 1
     print("  field coverage: " + ", ".join(
         f"{k} {v / total:.1%}" for k, v in sorted(coverage.items(), key=lambda kv: -kv[1])))
-    return out
+    return out, ids
+
+
+def _load_emb_cache():
+    if not EMB_CACHE or not os.path.exists(EMB_CACHE):
+        return {}
+    z = np.load(EMB_CACHE, allow_pickle=False)
+    return {k: (h, v) for k, h, v in zip(z["keys"], z["hashes"], z["vecs"])}
 
 
 def embed_all(per_creator, creator_names):
     """Global embedding table: row 0 is padding, then every upload in creator
-    order. Returns (table, {creator: offset of its first upload})."""
-    texts, offsets = [], {}
+    order. Returns (table, {creator: offset of its first upload}).
+
+    Embeddings are cached per upload and recomputed only when the text changes,
+    so a fine-tune embeds just the new uploads. Everything is rounded to
+    float16, cached or not, so the model always sees the same precision."""
+    texts, keys, offsets = [], [], {}
     for name in creator_names:
         offsets[name] = 1 + len(texts)
-        texts.extend(CF.embed_text(v) for v in per_creator[name])
+        for v in per_creator[name]:
+            texts.append(CF.embed_text(v))
+            keys.append(v["video_id"])
     if DRY_RUN:
         rng = np.random.default_rng(SEED)
-        table = rng.normal(size=(len(texts) + 1, 384)).astype(np.float32) * 0.05
+        vecs = rng.normal(size=(len(texts), 384)).astype(np.float32) * 0.05
     else:
-        from sentence_transformers import SentenceTransformer
-        embedder = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
-        table = embedder.encode(texts, normalize_embeddings=True, batch_size=64,
-                                show_progress_bar=False).astype(np.float32)
-        table = np.concatenate([np.zeros((1, table.shape[1]), np.float32), table])
-    table[0] = 0.0
+        cache = _load_emb_cache()
+        hashes = [hashlib.sha1(t.encode("utf-8")).hexdigest()[:16] for t in texts]
+        vecs = np.zeros((len(texts), 384), np.float32)
+        need = []
+        for i, (k, h) in enumerate(zip(keys, hashes)):
+            hit = cache.get(k)
+            if hit is not None and hit[0] == h:
+                vecs[i] = hit[1]
+            else:
+                need.append(i)
+        if need:
+            from sentence_transformers import SentenceTransformer
+            embedder = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
+            vecs[need] = embedder.encode([texts[i] for i in need], normalize_embeddings=True,
+                                         batch_size=64, show_progress_bar=False)
+        vecs = vecs.astype(np.float16).astype(np.float32)
+        print(f"embeddings: {len(need)} computed, {len(texts) - len(need)} from cache")
+        if EMB_CACHE:
+            os.makedirs(os.path.dirname(EMB_CACHE) or ".", exist_ok=True)
+            np.savez(EMB_CACHE, keys=np.array(keys), hashes=np.array(hashes),
+                     vecs=vecs.astype(np.float16))
+    table = np.concatenate([np.zeros((1, 384), np.float32), vecs])
     return table, offsets
 
 
@@ -102,13 +153,72 @@ def mean_metrics(folds, keys):
 
 def country_card(iso3):
     c = G.COUNTRIES[iso3]
-    return {"iso3": iso3, "name": c["name"], "flag": c["flag"],
-            "region": G.region_of(iso3)}
+    return {"iso3": iso3, "name": c["name"], "flag": c["flag"], "region": G.region_of(iso3)}
+
+
+def read_json(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def full_train(all_rows, emb, creator_names, fit_model, predict):
+    """Rolling-origin evaluation, then a from-scratch fit on everything."""
+    n = len(all_rows)
+    origins = [int(n * (0.60 + 0.10 * k)) for k in range(N_FOLDS)] + [n]
+    fold_model, fold_freq, fold_epochs = [], [], []
+    print(f"\nrolling-origin evaluation ({N_FOLDS} folds, recency-weighted):")
+    for k in range(N_FOLDS):
+        tr_rows, te_rows = all_rows[:origins[k]], all_rows[origins[k]:origins[k + 1]]
+        span = f"{te_rows[0]['date']:%Y-%m}..{te_rows[-1]['date']:%Y-%m}"
+        fold_freq.append(CF.score(CF.frequency_baseline(tr_rows, te_rows, len(creator_names)),
+                                  te_rows, f"fold {k + 1} {span} frequency baseline"))
+        if fit_model is None:
+            continue
+        inner_tr, inner_val = date_split(tr_rows, 0.90)
+        model, best_ep = fit_model(inner_tr, inner_val, emb, len(creator_names),
+                                   HALFLIFE_DAYS, quiet=True, seed=SEED)
+        fold_epochs.append(best_ep)
+        P, pg = predict(model, te_rows, emb)
+        m = CF.score(P, te_rows, f"fold {k + 1} {span} model (ep {best_ep})")
+        gaps = np.array([r["raw_gap"] for r in te_rows])
+        m["gap_mae_days"] = round(float(np.abs(pg - gaps).mean()), 2)
+        fold_model.append(m)
+
+    keys = ("top1", "top3", "top5", "nll", "persistence_top1", "move_top5", "move_rate",
+            "region_top1", "region_top3", "stay_auc", "top1_km_mean", "expected_km_mean",
+            "gap_mae_days")
+    freq_mean = mean_metrics(fold_freq, keys)
+    model_mean = mean_metrics(fold_model, keys) if fold_model else {}
+    print(f"\n  MEAN frequency baseline: {freq_mean}")
+    if model_mean:
+        print(f"  MEAN model:              {model_mean}")
+        print("  model - baseline: " + ", ".join(
+            f"{k} {model_mean[k] - freq_mean[k]:+.4f}" for k in
+            ("top1", "top3", "top5", "nll", "move_top5", "region_top1", "stay_auc")
+            if model_mean.get(k) is not None and freq_mean.get(k) is not None))
+    metrics = {"rolling_origin_mean": model_mean, "rolling_origin_folds": fold_model,
+               "baseline_frequency_mean": freq_mean, "baseline_frequency_folds": fold_freq}
+    if fit_model is None:
+        return None, metrics
+
+    final_tr, final_val = date_split(all_rows, 0.90)
+    epochs = int(np.median(fold_epochs)) if fold_epochs else 30
+    print(f"\nfinal fit on all {len(all_rows)} windows (median fold best epoch {epochs}):")
+    model, _ = fit_model(final_tr, final_val, emb, len(creator_names), HALFLIFE_DAYS,
+                         max_epochs=max(15, epochs + 10), seed=SEED)
+    P_train, _ = predict(model, final_tr, emb)
+    metrics["train_fit"] = CF.score(P_train, final_tr, "train (fit check)")
+    return model, metrics
 
 
 def main():
+    global MODE
     np.random.seed(SEED)
-    raw = load_corpus()
+    started = datetime.now(timezone.utc)
+    raw, channel_ids = load_corpus()
 
     # ---- labels ----------------------------------------------------------
     summary = G.label_corpus(raw)
@@ -151,75 +261,61 @@ def main():
     all_rows.sort(key=lambda r: r["date"])
     print(f"\nwindows: {len(all_rows)} across {len(creator_names)} creators")
 
-    if not DRY_RUN:
-        import torch
-        from creator_model import check_onnx_parity, export_onnx, fit_model, predict
-        torch.manual_seed(SEED)
-        emb = torch.from_numpy(emb_table)
-
-    # ---- rolling-origin evaluation ---------------------------------------
-    n = len(all_rows)
-    origins = [int(n * (0.60 + 0.10 * k)) for k in range(N_FOLDS)] + [n]
-    fold_model, fold_freq, fold_epochs = [], [], []
-    print(f"\nrolling-origin evaluation ({N_FOLDS} folds, recency-weighted):")
-    for k in range(N_FOLDS):
-        tr_rows, te_rows = all_rows[:origins[k]], all_rows[origins[k]:origins[k + 1]]
-        span = f"{te_rows[0]['date']:%Y-%m}..{te_rows[-1]['date']:%Y-%m}"
-        fold_freq.append(CF.score(CF.frequency_baseline(tr_rows, te_rows, len(creator_names)),
-                                  te_rows, f"fold {k + 1} {span} frequency baseline"))
-        if not DRY_RUN:
-            inner_tr, inner_val = date_split(tr_rows, 0.90)
-            model, best_ep = fit_model(inner_tr, inner_val, emb, len(creator_names),
-                                       HALFLIFE_DAYS, quiet=True, seed=SEED)
-            fold_epochs.append(best_ep)
-            P, pg = predict(model, te_rows, emb)
-            m = CF.score(P, te_rows, f"fold {k + 1} {span} model (ep {best_ep})")
-            gaps = np.array([r["raw_gap"] for r in te_rows])
-            m["gap_mae_days"] = round(float(np.abs(pg - gaps).mean()), 2)
-            fold_model.append(m)
-
-    keys = ("top1", "top3", "top5", "nll", "persistence_top1", "move_top5", "move_rate",
-            "region_top1", "region_top3", "stay_auc", "top1_km_mean", "expected_km_mean",
-            "gap_mae_days")
-    freq_mean = mean_metrics(fold_freq, keys)
-    model_mean = mean_metrics(fold_model, keys) if fold_model else {}
-    print(f"\n  MEAN frequency baseline: {freq_mean}")
-    if model_mean:
-        print(f"  MEAN model:              {model_mean}")
-        print("  model - baseline: " + ", ".join(
-            f"{k} {model_mean[k] - freq_mean[k]:+.4f}" for k in
-            ("top1", "top3", "top5", "nll", "move_top5", "region_top1", "stay_auc")
-            if model_mean.get(k) is not None and freq_mean.get(k) is not None))
-
     if DRY_RUN:
+        full_train(all_rows, None, creator_names, None, None)
         print("\nDRY_RUN: stopping before training/export.")
         return
 
-    # ---- final model on everything, for serving ---------------------------
-    final_tr, final_val = date_split(all_rows, 0.90)
-    epochs = int(np.median(fold_epochs)) if fold_epochs else 30
-    print(f"\nfinal fit on all {len(all_rows)} windows (median fold best epoch {epochs}):")
-    model, _ = fit_model(final_tr, final_val, emb, len(creator_names), HALFLIFE_DAYS,
-                         max_epochs=max(15, epochs + 10), seed=SEED)
+    import torch
+    from creator_model import (check_onnx_parity, export_onnx, finetune_model, fit_model,
+                               load_checkpoint, nll_on, predict, save_checkpoint)
+    torch.manual_seed(SEED)
+    emb = torch.from_numpy(emb_table)
+    prev_meta = read_json(PREV_DIR / "metadata.json", {})
+    triggers = read_json_str(os.environ.get("TRIGGER_UPLOADS", ""), [])
+
+    # ---- model: fine-tune the published one, or train from scratch ----------
+    model, finetune_info = None, None
+    if MODE == "finetune":
+        model, why = load_checkpoint(PREV_DIR / "model_state.pt", creator_names)
+        if model is None:
+            print(f"\nfine-tune not possible ({why}): falling back to a full retrain")
+            MODE = "full"
+    if MODE == "finetune":
+        recent = [r for r in all_rows if r["y"] != CF.UNK][-300:]
+        before = nll_on(model, recent, emb)
+        before_last = nll_on(model, last_rows, emb)
+        model, n_ft = finetune_model(model, all_rows, emb)
+        after = nll_on(model, recent, emb)
+        after_last = nll_on(model, last_rows, emb)
+        print(f"\nfine-tuned on {n_ft} windows from the last 365 days: "
+              f"NLL on the newest 300 windows {before:.3f} -> {after:.3f}; "
+              f"on each channel's newest upload {before_last:.3f} -> {after_last:.3f}")
+        metrics = {k: v for k, v in (prev_meta.get("metrics") or {}).items()
+                   if k != "finetune"}
+        finetune_info = {"windows": n_ft, "nll_recent_before": round(before, 4),
+                         "nll_recent_after": round(after, 4),
+                         "nll_newest_before": round(before_last, 4),
+                         "nll_newest_after": round(after_last, 4)}
+        metrics["finetune"] = finetune_info
+        last_full = prev_meta.get("last_full_train_utc") or prev_meta.get("last_trained_utc")
+    else:
+        model, metrics = full_train(all_rows, emb, creator_names, fit_model, predict)
+        last_full = started.strftime("%Y-%m-%d %H:%M UTC")
+
     P_last, _ = predict(model, last_rows, emb)
-    P_train, _ = predict(model, final_tr, emb)
-    metrics = {
+    metrics.update({
         "granularity": "country",
-        "rolling_origin_mean": model_mean,
-        "rolling_origin_folds": fold_model,
-        "baseline_frequency_mean": freq_mean,
-        "baseline_frequency_folds": fold_freq,
         "last_video_per_channel": CF.score(P_last, last_rows, "last video/channel"),
-        "train_fit": CF.score(P_train, final_tr, "train (fit check)"),
         "halflife_days": HALFLIFE_DAYS,
         "n_creators": len(creator_names),
         "n_windows": len(all_rows),
         "n_labelled_uploads": int(sum(seen.values())),
         "n_countries_seen": len(seen),
         "label_sources": {k: int(v) for k, v in summary.items()},
-    }
+    })
 
-    # ---- forecasts ----------------------------------------------------------
+    # ---- inference: forecasts for every creator -----------------------------
     print("\nforecast: next upload for each creator")
     names = list(forecast_rows)
     P_fc, gap_fc = predict(model, [forecast_rows[nm] for nm in names], emb)
@@ -252,7 +348,7 @@ def main():
         print(f"  {name:18} now={cur_iso or '?':4} P(stay)={forecasts[name]['p_stay']}  "
               f"next: {shown}  in ~{days:.0f}d ({eta:%Y-%m-%d})")
 
-    # ---- export --------------------------------------------------------------
+    # ---- export ----------------------------------------------------------------
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     onnx_path = OUT_DIR / "travel_predictor.onnx"
     export_onnx(model, onnx_path)
@@ -261,6 +357,10 @@ def main():
     if worst > 1e-3:
         raise SystemExit("ONNX export disagrees with the torch model; not publishing.")
     metrics["onnx_parity_max_abs_diff"] = float(f"{worst:.2e}")
+    updated = datetime.now(timezone.utc)
+    save_checkpoint(model, OUT_DIR / "model_state.pt", creator_names,
+                    {"mode": MODE, "updated_utc": updated.isoformat(),
+                     "last_full_train_utc": last_full})
 
     display = [c for c in DISPLAY_CREATORS if c in creator_names]
     recent = {}
@@ -286,6 +386,12 @@ def main():
                     for c in CF.VOCAB[1:]}
     with open(OUT_DIR / "metadata.json", "w", encoding="utf-8") as f:
         json.dump({
+            "model_version": updated.strftime("%Y%m%dT%H%M%SZ"),
+            "update_mode": MODE,
+            "updated_utc": updated.strftime("%Y-%m-%d %H:%M UTC"),
+            "last_trained_utc": updated.strftime("%Y-%m-%d %H:%M UTC"),
+            "last_full_train_utc": last_full,
+            "trigger_uploads": triggers,
             "creators": creator_names,
             "display_creators": display,
             "countries": CF.VOCAB,
@@ -295,13 +401,24 @@ def main():
             "window_size": CF.CONTEXT,
             "num_features": CF.NUM_FEATURES,
             "metrics": metrics,
-            "last_trained_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+            # What watch_uploads.py checks new uploads against.
+            "channel_ids": {n: channel_ids[n] for n in creator_names if n in channel_ids},
+            "trained_video_ids": {n: [v["video_id"] for v in per_creator[n][-TRAINED_IDS_PER_CREATOR:]]
+                                  for n in creator_names},
         }, f, indent=1, ensure_ascii=False)
     with open(OUT_DIR / "recent_sequences.json", "w", encoding="utf-8") as f:
         json.dump(recent, f, indent=1, ensure_ascii=False)
     with open(OUT_DIR / "forecasts.json", "w", encoding="utf-8") as f:
         json.dump(forecasts, f, indent=2, ensure_ascii=False)
-    print(f"\nwrote {OUT_DIR}/{{travel_predictor.onnx,metadata.json,recent_sequences.json,forecasts.json}}")
+    print(f"\n[{MODE}] wrote {OUT_DIR}/{{travel_predictor.onnx,model_state.pt,metadata.json,"
+          f"recent_sequences.json,forecasts.json}}")
+
+
+def read_json_str(s, default):
+    try:
+        return json.loads(s) if s.strip() else default
+    except ValueError:
+        return default
 
 
 if __name__ == "__main__":

@@ -1,15 +1,31 @@
 name: Train & Update Creator Predictor
 
+# Three ways a model gets made:
+#  - every 30 min the watch job asks the YouTube API whether any channel has a
+#    long-form upload the published model hasn't seen; if so, the train job
+#    fine-tunes the published model on it and refreshes every forecast;
+#  - every Monday, and on code changes, a full retrain from scratch with the
+#    rolling-origin evaluation (also resets any fine-tuning drift);
+#  - by hand, from the Actions tab (any mode).
+# Artifacts are published to the creator-predictor-model branch as a single
+# commit with no history, so frequent updates don't grow the repository. The
+# page loads them from there.
+
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "train = retrain and publish the model; dump = export the raw upload corpus to the tmp-creator-corpus branch"
+        description: "train = full retrain + evaluation; finetune = fine-tune the published model and refresh forecasts; watch = check the channels now (fine-tunes if there is a new upload); dump = export the raw corpus to tmp-creator-corpus"
         type: choice
-        options: [train, dump]
+        options: [train, finetune, watch, dump]
         default: train
+      simulate_upload_from:
+        description: "watch mode only: treat this creator's newest upload as unseen, to test the trigger (e.g. timmy_karter)"
+        type: string
+        default: ""
   schedule:
-    - cron: "0 7 * * 1"   # Retrains every Monday at 07:00 UTC with latest uploads
+    - cron: "0 7 * * 1"      # full retrain + evaluation, Mondays 07:00 UTC
+    - cron: "*/30 * * * *"   # look for new uploads
   push:
     paths:
       - "scripts/train_and_export.py"
@@ -20,7 +36,50 @@ on:
 permissions:
   contents: write
 
+# Every run publishes to the same branch: one at a time, queued, never cancelled.
+concurrency:
+  group: creator-predictor-${{ github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  # master publishes the live model; any other branch publishes a preview.
+  PUBLISH_BRANCH: ${{ github.ref_name == 'master' && 'creator-predictor-model' || 'creator-predictor-model-preview' }}
+
 jobs:
+  watch:
+    if: (github.event_name == 'schedule' && github.event.schedule == '*/30 * * * *') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'watch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      new: ${{ steps.check.outputs.new }}
+      uploads: ${{ steps.check.outputs.uploads }}
+    steps:
+      - name: Checkout scripts
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: pip install -q requests isodate
+
+      - name: Look for uploads the published model hasn't seen
+        id: check
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          SIMULATE_UPLOAD_FROM: ${{ inputs.simulate_upload_from }}
+        run: |
+          if git fetch -q --depth 1 origin "$PUBLISH_BRANCH" 2>/dev/null; then
+            git show FETCH_HEAD:metadata.json > /tmp/metadata.json
+          else
+            echo '{}' > /tmp/metadata.json
+          fi
+          cd scripts && python watch_uploads.py /tmp/metadata.json >> "$GITHUB_OUTPUT"
+
   dump-corpus:
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'dump'
     runs-on: ubuntu-latest
@@ -58,16 +117,24 @@ jobs:
               HEAD:refs/heads/tmp-creator-corpus
           echo "pushed corpus.json.gz ($(du -h corpus.json.gz | cut -f1)) to tmp-creator-corpus"
 
-  train-and-commit:
-    if: github.event_name != 'workflow_dispatch' || inputs.mode != 'dump'
+  train:
+    needs: watch
+    if: >-
+      always() && !cancelled() && (
+        (github.event_name == 'schedule' && github.event.schedule == '0 7 * * 1') ||
+        github.event_name == 'push' ||
+        (github.event_name == 'workflow_dispatch' && (inputs.mode == 'train' || inputs.mode == 'finetune')) ||
+        needs.watch.outputs.new == 'true')
     runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TRAIN_MODE: ${{ (needs.watch.outputs.new == 'true' || inputs.mode == 'finetune') && 'finetune' || 'full' }}
+      # Passed through the environment, never interpolated into a script:
+      # titles are text from YouTube.
+      TRIGGER_UPLOADS: ${{ needs.watch.outputs.uploads }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          # Full history: the commit step rebases before pushing, which a
-          # depth-1 checkout cannot do.
-          fetch-depth: 0
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
@@ -83,33 +150,39 @@ jobs:
           # onnxruntime: checks the exported graph against torch before publishing.
           pip install onnx onnxruntime sentence-transformers isodate requests numpy reverse_geocoder
 
-      - name: Train unified model & export ONNX artifacts
+      - name: Restore cached sentence embeddings
+        uses: actions/cache@v4
+        with:
+          path: .cache/creator-emb.npz
+          key: creator-emb-${{ github.run_id }}
+          restore-keys: creator-emb-
+
+      - name: Fetch the published model (fine-tuning starts from it)
+        run: |
+          mkdir -p /tmp/prev
+          if git fetch -q --depth 1 origin "$PUBLISH_BRANCH" 2>/dev/null; then
+            git archive FETCH_HEAD | tar -x -C /tmp/prev
+          fi
+          ls -la /tmp/prev
+
+      - name: "Train (${{ env.TRAIN_MODE }}), run inference, export"
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          PREV_DIR: /tmp/prev
+          OUT_DIR: /tmp/out
+          EMB_CACHE: .cache/creator-emb.npz
         run: python scripts/train_and_export.py
 
-      - name: Commit updated model & recent sequences to GitHub Pages branch
+      - name: Publish to the model branch (one commit, no history)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add creator-predictor/travel_predictor.onnx creator-predictor/metadata.json creator-predictor/recent_sequences.json creator-predictor/forecasts.json
-          if git diff --staged --quiet; then
-            echo "Model artifacts unchanged; nothing to commit."
-            exit 0
-          fi
-          git commit -m "chore: retrain creator predictor ONNX model [skip ci]"
-          # Training takes minutes, and master moves during that window, so a
-          # bare push loses the race and throws away a completed run. Rebase
-          # and retry instead.
-          for attempt in 1 2 3; do
-            if git pull --rebase origin "$GITHUB_REF_NAME" \
-               && git push origin "HEAD:$GITHUB_REF_NAME"; then
-              echo "pushed on attempt $attempt"
-              exit 0
-            fi
-            echo "push attempt $attempt lost the race, retrying"
-            git rebase --abort 2>/dev/null || true
-            sleep $((attempt * 5))
-          done
-          echo "::error::could not push retrained model after 3 attempts"
-          exit 1
+          cd /tmp/out
+          git init -q
+          git add -A
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "creator predictor model: ${TRAIN_MODE} $(date -u +%FT%TZ)"
+          git push -f -q "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+              HEAD:refs/heads/"$PUBLISH_BRANCH"
+          echo "published ${TRAIN_MODE} model to ${PUBLISH_BRANCH}"

@@ -331,6 +331,99 @@ def fit_model(train_rows, val_rows, emb, num_creators, halflife_days, max_epochs
     return model, best_epoch
 
 
+# ---------------------------------------------------------------------------
+# Checkpoints and fine-tuning
+# ---------------------------------------------------------------------------
+CONFIG = {"d_model": 64, "n_heads": 4, "n_layers": 2, "sem_dim": 384}
+
+
+def save_checkpoint(model, path, creators, meta):
+    """Weights plus everything that must match for them to be reused."""
+    torch.save({"state_dict": model.state_dict(), "creators": list(creators),
+                "vocab": list(VOCAB), "num_features": NUM_FEATURES, "context": CONTEXT,
+                "config": dict(CONFIG), "meta": dict(meta)}, str(path))
+
+
+def load_checkpoint(path, creators):
+    """(model, None) if the checkpoint at `path` fits this run, else (None, reason)."""
+    import os
+    if not os.path.exists(path):
+        return None, "no published checkpoint"
+    ck = torch.load(str(path), map_location="cpu", weights_only=True)
+    if ck.get("vocab") != list(VOCAB):
+        return None, "country vocabulary changed"
+    if ck.get("creators") != list(creators):
+        return None, (f"creator list changed ({len(ck.get('creators', []))} in checkpoint, "
+                      f"{len(creators)} now)")
+    if ck.get("num_features") != NUM_FEATURES or ck.get("context") != CONTEXT:
+        return None, "feature layout changed"
+    if ck.get("config") != CONFIG:
+        return None, "architecture changed"
+    model = UnifiedCreatorPredictor(len(creators), np.zeros(C, np.float32),
+                                    np.zeros(len(creators), np.float32))
+    try:
+        model.load_state_dict(ck["state_dict"])
+    except RuntimeError as exc:
+        return None, f"weights do not fit: {exc}"
+    return model, None
+
+
+def nll_on(model, rows, emb):
+    rows = [r for r in rows if r["y"] != UNK]
+    if not rows:
+        return float("nan")
+    P, _ = predict(model, rows, emb)
+    y = np.array([r["y"] for r in rows])
+    return float(-np.log(np.clip(P[np.arange(len(y)), y], 1e-9, 1)).mean())
+
+
+def finetune_model(model, rows, emb, recent_days=365, halflife_days=90, epochs=3, seed=17):
+    """Continue training the published model on the latest windows.
+
+    Only windows from the last `recent_days`, weighted toward the newest
+    (half-life `halflife_days`), a few epochs at reduced learning rates: enough
+    to take in new uploads without re-deriving everything the weekly full
+    retrain established, which also resets any drift.
+    """
+    torch.manual_seed(seed)
+    rows = [r for r in rows if r["y"] != UNK]
+    newest = max(r["date"] for r in rows)
+    ft = [r for r in rows if (newest - r["date"]).days <= recent_days]
+    head = {"coef", "pop", "creator_stay.weight", "stay_lin.weight", "stay_hist",
+            "stay_home", "stay_head.bias"}
+    g_head, g_decay, g_plain = [], [], []
+    for name, p in model.named_parameters():
+        (g_head if name in head else g_plain if (name.endswith("bias") or "norm" in name)
+         else g_decay).append(p)
+    opt = torch.optim.AdamW([{"params": g_head, "lr": 1e-3, "weight_decay": 0.0},
+                             {"params": g_decay, "lr": 2e-4, "weight_decay": 0.05},
+                             {"params": g_plain, "lr": 2e-4, "weight_decay": 0.0}])
+    region_onehot = torch.from_numpy(REGION_ONEHOT)
+    T = to_tensors(ft)
+    w = torch.tensor(recency_weights(ft, halflife_days), dtype=torch.float32)
+    region_y = torch.from_numpy(np.array([int(np.argmax(REGION_ONEHOT[r["y"]])) for r in ft]))
+    huber = nn.SmoothL1Loss(reduction="none")
+    for _ in range(epochs):
+        model.train()
+        perm = torch.randperm(len(ft))
+        for i in range(0, len(ft), 64):
+            sel = perm[i:i + 64]
+            log_probs, pred_gap = _forward(model, T, sel, emb)
+            nll = -log_probs.gather(1, T["y"][sel].unsqueeze(1)).squeeze(1)
+            region_lp = torch.log((log_probs.exp() @ region_onehot).clamp(min=1e-9))
+            region_nll = -region_lp.gather(1, region_y[sel].unsqueeze(1)).squeeze(1)
+            loss_vec = nll + 0.3 * region_nll + 0.5 * huber(pred_gap, T["y_gap"][sel])
+            ws = w[sel]
+            loss = (loss_vec * ws).sum() / ws.sum().clamp(min=1e-6)
+            if torch.isfinite(loss):
+                opt.zero_grad()
+                loss.backward()
+                nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+                opt.step()
+    model.eval()
+    return model, len(ft)
+
+
 def export_onnx(model, path):
     model.eval()
     dummy = (torch.zeros(1, dtype=torch.long), torch.zeros(1, CONTEXT, dtype=torch.long),
@@ -365,5 +458,6 @@ def check_onnx_parity(model, path, rows, emb):
     return worst
 
 
-__all__ = ["UnifiedCreatorPredictor", "fit_model", "predict", "export_onnx",
-           "check_onnx_parity", "REGIONS"]
+__all__ = ["UnifiedCreatorPredictor", "fit_model", "finetune_model", "predict",
+           "export_onnx", "check_onnx_parity", "save_checkpoint", "load_checkpoint",
+           "nll_on", "REGIONS"]
