@@ -163,12 +163,10 @@ $$ \frac{1}{4} + l(l+1) \;=\; \left(l + \frac{1}{2}\right)^2 $$
 <div><h4>checked</h4><pre><code>simplify(expand(lhs - rhs)) == 0
 and |lhs - rhs| &lt; 1e-20 at 12 random points
 variables: l</code></pre></div>
-<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem mathematical_physics_index_01 (l : ℝ)
-    (hda : 4 ≠ 0)
-    (hdb : 4 ≠ 0) :
+<div><h4>Lean 4 <span class="tag">not compiled</span><span class="tier tier-A">tier A</span></h4><pre><code>theorem mathematical_physics_index_01 (l : ℝ) :
     (4*l*(l + 1) + 1)/(4)
       = ((2*l + 1) ^ 2)/(4) := by
-  rw [div_eq_div_iff hda hdb]
+  rw [div_eq_div_iff (by norm_num) (by norm_num)]
   ring</code></pre><p class="pnote">cross-multiplying leaves the same polynomial on both sides, so the content is exactly that the two denominators are nonzero: <code>div_eq_div_iff</code> clears them and <code>ring</code> closes what is left. Deterministic -- no tactic has to recognise a denominator it was not handed</p></div>
 </div></div>
 <p class="built">Built 2026-12-28.</p>

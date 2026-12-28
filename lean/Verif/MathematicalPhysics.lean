@@ -33,12 +33,10 @@ theorem bessel_series_coefficient (k : ℕ) :
   have h : ((k:ℝ)+1) ≠ 0 := by positivity
   field_simp <;> ring
 
-theorem mathematical_physics_index_01 (l : ℝ)
-    (hda : 4 ≠ 0)
-    (hdb : 4 ≠ 0) :
+theorem mathematical_physics_index_01 (l : ℝ) :
     (4*l*(l + 1) + 1)/(4)
       = ((2*l + 1) ^ 2)/(4) := by
-  rw [div_eq_div_iff hda hdb]
+  rw [div_eq_div_iff (by norm_num) (by norm_num)]
   ring
 
 end Verif.MathematicalPhysics
