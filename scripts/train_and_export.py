@@ -125,6 +125,15 @@ def main():
         print(f"  {name:18} {len(vids):4d} uploads  UNK {unk / len(vids):5.1%}  "
               f"countries {len({v['country'] for v in vids} - {'UNK'}):3d}  "
               f"sources {dict(src.most_common(4))}")
+    # Recent uploads on the displayed channels that no evidence places: the
+    # ones to read and add to label_overrides.json.
+    cutoff = datetime.now(timezone.utc) - timedelta(days=365)
+    todo = [(n, v) for n in creator_names if n in DISPLAY_CREATORS for v in per_creator[n]
+            if v["country"] == "UNK" and v["ts"] >= cutoff]
+    if todo:
+        print(f"  unplaced uploads on displayed channels, last 12 months ({len(todo)}):")
+        for n, v in todo:
+            print(f"    {n:18} {v['date']} {v['video_id']}  {v['title'][:60]}")
     seen = Counter(v["country"] for n in creator_names for v in per_creator[n]
                    if v["country"] != "UNK")
     print(f"  {sum(seen.values())} labelled uploads across {len(seen)} countries "

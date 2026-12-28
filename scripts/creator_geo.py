@@ -25,6 +25,10 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 _DATA_PATH = Path(__file__).with_name("geo_data.json")
+# Countries read from an upload's opening minutes (narration via YouTube's
+# transcript, or on-screen text) for uploads whose metadata names no place.
+# Country codes only; authoritative over the metadata evidence.
+_OVERRIDES_PATH = Path(__file__).with_name("label_overrides.json")
 
 # ---------------------------------------------------------------------------
 # Regions: only used to roll country probabilities up for display, and as a
@@ -566,6 +570,17 @@ def _load():
 
 
 GEO_DATA, COUNTRIES, A2_TO_A3 = _load()
+
+
+def _load_overrides():
+    if not _OVERRIDES_PATH.exists():
+        return {}
+    raw = json.loads(_OVERRIDES_PATH.read_text("utf-8"))
+    return {vid: rec for vid, rec in raw.get("videos", {}).items()
+            if rec.get("country") in COUNTRIES}
+
+
+OVERRIDES = _load_overrides()
 VOCAB_COUNTRIES = sorted(COUNTRIES)          # target classes, UNK prepended by callers
 
 _missing = [c for c in VOCAB_COUNTRIES if c not in COUNTRY_TO_REGION]
@@ -806,7 +821,11 @@ def label_corpus(videos_by_creator):
                     w *= BOILERPLATE_FACTOR
                 vote(iso, w, rank)
 
-        if score:
+        ov = OVERRIDES.get(v.get("video_id"))
+        if ov:
+            v["country"], v["label_score"], v["label_source"] = ov["country"], 9.0, "media"
+            summary["media"] += 1
+        elif score:
             ranked = sorted(score, key=lambda c: (-score[c], best_field[c]))
             top = ranked[0]
             if score[top] >= MIN_SCORE and top in COUNTRIES:
