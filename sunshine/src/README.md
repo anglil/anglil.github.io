@@ -1,9 +1,55 @@
-# Bay Area Sunshine Map
+# World Sunshine Map (started as the Bay Area Sunshine Map)
 
-Pixel-level sunshine for the nine Bay Area counties (Alameda, Contra Costa,
-Marin, Napa, San Francisco, San Mateo, Santa Clara, Solano, Sonoma),
-published at https://anglil.github.io/sunshine/ with a tab in the homepage
-left sidebar.
+Published at https://anglil.github.io/sunshine/ with a tab in the homepage
+left sidebar. Three maps share one page: the original 2 km sunshine map of
+the nine Bay Area counties (Alameda, Contra Costa, Marin, Napa, San
+Francisco, San Mateo, Santa Clara, Solano, Sonoma), a world sunshine map at
+variable resolution, and, in the World view only, a map of where the
+climate lets a coconut palm survive unassisted. This file began as the Bay
+Area README and grew by dated sections below; the list that follows is the
+current state.
+
+## What the page loads (2026-12-28)
+
+- `index.html` — the page: Leaflet 1.9.4, canvas layers, hover readout; the
+  side panel documents every layer.
+- `data_fix5.json.gz.b64` — Bay Area NSRDB 2 km pixels, 2019–2025: the 4,733
+  county pixels plus water-fill, observed nearshore-ocean and modeled
+  offshore pixels (13,862 in all; each is flagged in the readout).
+  `counties.geojson` (nine counties, TIGER shoreline) and `bay_osm.b64`
+  (OpenStreetMap water, coast and roads) draw the Bay basemap.
+- `global_data.b64.part0`–`part16` — the ERA5 0.25° sunshine backbone,
+  2020–2022.
+- `varres_index5.json` with `tiles_canada_fix6/`, `tiles_conus_fix5/`,
+  `tiles_conus/`, `tiles_msg_fix5/`, `tiles_msg/` and `tiles_ratio/` — the
+  variable-resolution world tiles (see "Variable resolution" below).
+- `coastline10.b64.part0`–`part1`, `coastline_global.geojson` — Natural
+  Earth 10 m and 50 m coastlines; `cities.json`, `cities_global.json` —
+  labels.
+- Coconut layers, loaded together: `coconut_temp_025_v3.b64` (ERA5 freeze
+  minimum, land-capped coldest month, annual mean), `coconut_bio_025_v3.b64`
+  (WorldClim night minimum and land flag), `coconut_deep_bay_v1.b64`,
+  `coconut_frac_025_v1.b64` (the tint), `coconut_wet_025_v1.b64` and
+  `coconut_gate_fine_v1.b64` (the cool-wet gate's inputs and decision), and
+  `coconut_boundary_v13.geojson.gz.b64` (the line). They are built by
+  `build_bio_layers.py` and `build_fine_coconut.py`, in CI
+  (`.github/workflows/build_coconut_elevation.yml`,
+  `build_fine_coconut.yml`); `coconut_fine_sites.json` holds that build's
+  point verdicts for `check_sites.py`.
+
+Kept but not loaded: `coconut_elev_025_v1.b64` and `coconut_vpd_025_v1.b64`
+(criteria that were tested and rejected, as the page explains) and
+`varres_index4.json` (the input `varres/build_fill6.py` was run on).
+Superseded generations — `data.json`, `data_fix3.json`, `data_fix4.json`,
+`varres_index.json` to `varres_index3.json`, the v1–v2 coconut temperature
+and bioclim planes, boundary v11, and the `tiles_canada`,
+`tiles_conus_fix3/4` and `tiles_msg_fix3/4` tile sets — were removed from the
+served folder on 2026-12-28 and remain in git history.
+
+Checks: `node src/check_page_loads.js`, `node src/check_layers_load.js`,
+`python3 src/check_sites.py`, `python3 src/screen_occurrences.py --selftest`
+(or with a GBIF occurrence.txt), and `python3 src/build_fine_coconut.py
+--selftest`.
 
 ## Data
 
@@ -25,12 +71,13 @@ left sidebar.
 - Month assignment uses local time approximated as UTC−8 (no DST shift);
   this moves at most a few hours across month boundaries.
 
-## Files
+## Files (original Bay Area build, 2026-12-18)
 
 - `index.html` — interactive map (Leaflet + canvas pixel layer, month and
   metric toggles, hover readout). Deployed to `sunshine/` in the
   anglil.github.io repo together with `data.json` and `counties.geojson`.
-- `data.json` — per-pixel annual + monthly sunshine hours and GHI.
+- `data.json` — per-pixel annual + monthly sunshine hours and GHI (since
+  replaced by `data_fix5.json.gz.b64`; see the list at the top).
 - `pixels.csv` — same data as a flat table.
 - `aggregate2.py` — pulls NSRDB via HSDS and aggregates per year
   (checkpoints `agg_<year>.npz`).

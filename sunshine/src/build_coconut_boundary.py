@@ -1,155 +1,34 @@
 #!/usr/bin/env python3
-"""Rebuild the coconut boundary from the published 0.25 deg temperature planes.
+"""Shared library for the coconut rule, plus a 0.25 deg reference build.
 
-The previous generator was not kept, so this one reads the shipped data file
-and is self-contained.
+The published line is NOT made here. It comes from build_fine_coconut.py,
+which evaluates the rule on 30 arc-sec cells and contours it on 1 arc-min
+cells (sunshine/coconut_boundary_v13.geojson.gz.b64). That builder, and
+check_sites.py, import their decoding, margin, contouring, ring
+classification and simplification from this module, so the functions below
+are the ones the shipped line is drawn with.
 
-Input   sunshine/coconut_temp_025_v3.b64   gzip+base64, 4 varint planes
-        [L1 freeze minimum, L2 coldest-month mean (land-capped),
-         L3 annual mean, L4 winter warmth+light], Int16 tenths of degC,
-        720x1440 on a 0.25 deg grid, row 0 = 90N, col 0 = 180W.
+Inputs read by the functions here
+  sunshine/coconut_temp_025_v3.b64  4 varint planes, Int16 tenths of degC,
+      720x1440 on a 0.25 deg grid, row 0 = 90N, col 0 = 180W:
+      L1 freeze minimum (1-in-10-year coldest night, ERA5 ~0.70 deg placed on
+      the grid), L2 coldest-month mean (land-capped), L3 annual mean, and a
+      retired fourth plane (winter warmth + light) that nothing reads.
+  sunshine/coconut_bio_025_v3.b64   WorldClim 2.1 at 0.25 deg: warmest-
+      quarter mean, a land flag, warmest-quarter mean daily minimum (WQn).
 
-Output  sunshine/coconut_boundary_v11.geojson.gz.b64
-        two MultiLineString features: boundary_S0, and boundary_S0_pockets
-        for closed rings whose interior fails a criterion.
+The rule (thresholds below; the narrative is on the page and in the paper)
+  S = min(L1 - 1.2, L2 - L2floor, L3 - 17.8, WQn - 16.35), the last on land
+  only, with L2floor = 15.0 - 0.10*max(0, WQn - 20.0) on land and 15.0 over
+  water; viable where S >= 0 and the cool-wet gate does not fire. The gate --
+  coldest quarter below 17.7 C AND above 135 mm a month -- needs WorldClim
+  monthly temperature and rain at 2.5 arc-min, which only the fine build
+  downloads, so margin_field() here does not apply it.
 
-The v3 line carried an uncertainty ribbon drawn at S = +-1, which made
-marginal places read as "maybe". This version emits one decisive line.
-
-Criteria. Thresholds are bare survival, taken from the botanical literature
-and checked against palmtalk.org field reports rather than from
-fruiting-quality optima. All five are temperature statistics; neither water
-nor humidity is a criterion.
-
-  L1 >= +1.2 degC   1-in-10-year coldest night. The species profile gives a
-                    minimum tolerated temperature of 0 degC, so the decadal
-                    cold night must clear freezing; +1.2 does, with the
-                    margin a 0.25 deg cell mean warrants.
-
-                    Set by the southern limits rather than by a round number.
-                    It was 3.5, pinned by Miami (3.9), which cut the whole
-                    Florida Gold Coast -- Fort Lauderdale, Hollywood and
-                    Pompano Beach share a cell reading 3.3. At 1.2 the
-                    Florida east coast reaches Stuart (1.6) and stops at Vero
-                    Beach (0.7), and Coral Springs (1.2) comes in. In Brazil
-                    it admits the Santa Catarina coast where growers report
-                    coconut palms planted densely -- Florianopolis 1.2,
-                    Laguna 1.3 -- and stops there.
-
-                    Porto Alegre further south reads 0.4 but is excluded by
-                    the coldest-month floor instead, at 14.0 against 15.0,
-                    and that is the right reason: growers there report a
-                    dozen palms in good health that do NOT fruit, which is
-                    exactly what a failed inflorescence floor predicts. The
-                    Pelotas candidate, further south again, turned out to be
-                    a Phoenix hybrid rather than a coconut.
-
-                    Nothing else changes hands: Mexicali (0.1), Brownsville
-                    (-0.4), Corpus Christi, Curitiba (-2.0), Montevideo and
-                    Buenos Aires all stay out, and so does inland Florida
-                    west of the Everglades edge -- Immokalee 1.0, Clewiston
-                    -0.2.
-
-  L2 >= 15.0 degC   coldest-month mean. Inflorescences abort below 15 degC,
-                    so below this a stand cannot renew itself even where
-                    mature palms survive. Binds at Tenerife, coldest month
-                    15.0 against a floor of 14.96; Beihai is next, 15.0
-                    against 14.41. Removes Perth (13.1), Sydney (12.6),
-                    San Diego (13.4), Malta (13.3).
-  L3 >= 17.8 degC   annual mean, a heat-sum floor. Lowered from 22: once the
-                    coldest month clears 15 degC, a low annual mean means
-                    cool summers rather than cold winters, which slows growth
-                    without killing. 22 was double-counting winter cold and
-                    excluded equable oceanic climates where coconuts do grow
-                    -- the Canaries, Madeira, Bermuda and coastal Peru, all of
-                    which have a tiny annual swing and never freeze.
-  WQn >= 16.35 degC warmest-quarter mean daily MINIMUM, applied only where
-                    WorldClim has land data. How cold it gets at night in the
-                    growing season. This is what separates an equable coast
-                    from a tropical highland and from a cold-current desert
-                    coast: Medellin 16.4, Brasilia 16.5, Baguio 16.6, Trujillo
-                    18.3, Lima 18.9, Funchal 19.1, Tenerife 20.4, Hualien
-                    24.7, Yonaguni 25.3 against Swakopmund 16.3, Walvis Bay
-                    15.9, Nairobi 14.6, Dalat 13.9, Bogota 9.2. Note that the
-                    other two cold-current coasts in the set, Iquique 17.4 and
-                    Antofagasta 18.0, clear this floor and are excluded by the
-                    coldest month and the annual mean instead.
-
-                    The floor sits in a 0.10 degC window and that is worth
-                    stating plainly. Medellin grows coconuts and reads 16.40;
-                    Swakopmund on the Namib coast does not and reads 16.30.
-                    Neither of the other land criteria can do the separating:
-                    Swakopmund clears the coldest-month floor by 1.20 and the
-                    annual mean by 1.10, and both of those are pinned from
-                    above by Tenerife at +0.04 and +0.10, so neither can be
-                    raised to catch it. Night minimum is the only axis left,
-                    and 16.35 is the only value that admits Medellin while
-                    excluding Swakopmund. A 0.05 degC margin is thin, and the
-                    classification of the Namib coast should be read as
-                    marginal rather than settled.
-
-What was removed, and why.
-
-  L4, coldest-quarter mean degC + 2 x sunshine h/day, is gone. It bundled a
-  LIGHT term, and the ~2000 h/yr sunshine figure in the literature is a
-  requirement for good cropping, not for survival -- the same class of error
-  as the two below. It was the sole reason Hualien (-7.0 margin), Taipei
-  (-6.1), Taitung (-3.5) and Yonaguni (-1.5) were excluded, all warm and
-  frost-free with warmest quarters of 25.6-28.1 degC and merely cloudy
-  winters, and all carrying coconut palms. What it was genuinely needed for
-  was tropical highlands, and the night-minimum criterion above does that job
-  on a pure temperature axis: with L4 replaced, all 54 known coconut sites
-  are kept and all 35 non-coconut sites, Nairobi included, stay out.
-
-  Dropping it also removed a map artifact. Over the open South Atlantic L4
-  sat within 0.1 degC of its own 27.0 threshold over a wide area, and its
-  sunshine term is noisy, so isolated single cells rose above it and the
-  smoothing turned them into tiny closed loops -- a speckle of false exclaves
-  off southwestern Africa.
-
-  Elevation was a crude stand-in for something else and is gone: altitude is
-  not what a palm responds to.
-
-  Mean diurnal range replaced it and is also gone. It looked like an
-  oceanicity axis, but a large day-night swing is mostly a DRYNESS
-  signature, so it quietly re-introduced the humidity criterion this map
-  excludes by assumption. It was the sole reason La Paz (16.1 degC range),
-  Culiacan (16.0), inland Yucatan (14.8) and Toliara (14.2) were cut, and
-  all four grow coconuts under irrigation -- every one of them clears every
-  temperature floor comfortably. Dropping it costs nothing: the remaining
-  five criteria keep all 42 known coconut sites and still exclude all 35
-  non-coconut sites, including every desert interior, because those fail on
-  the freeze minimum or the coldest month instead.
-
-  Vapour-pressure deficit was built and tested (see build_vpd_layer.py) on
-  the assumption that Geraldton had to be excluded. It does not:
-  palmtalk.org reports fruiting specimens there. A flat VPD ceiling is
-  unworkable anyway, since Chennai peaks at 3.55 kPa and Yangon at 3.73,
-  both above Geraldton's 3.23, and all three are coconut country.
-
-Why the warmest-quarter criterion is masked to land. WorldClim is a land
-dataset. Filling its ocean cells from the nearest land turned open water
-into blocky Voronoi patches -- a constant 21.4 degC for several degrees of
-longitude west of Madeira, then a hard step to 19.2; flat blocks of 21.1 off
-Baja California; 26.3 and 24.6 off Western Australia -- and the contour
-inherited those straight edges as false southward indents. Over water the
-four ERA5 planes decide, and those are genuinely defined there.
-
-Cold-current coasts need no sea-temperature layer. An earlier version
-admitted Walvis Bay and recorded that a 15 degC Benguela sea was the real
-limit, invisible to any air-temperature plane. Night minimum turned out to
-capture it: a cold current's effect on a palm is that it suppresses
-growing-season NIGHT warmth, measured here directly in the air rather than
-inferred from the water. Walvis Bay 15.6, Swakopmund 16.0, Luderitz 14.0,
-Antofagasta 15.8 and Iquique 14.5 all fail it, while Lima (18.9) and
-Trujillo (17.9) on the Humboldt coast, Namibe and Luanda on the Angolan
-coast and the Canaries all pass. The same axis admits Geraldton, where the
-boundary current is the warm poleward Leeuwin rather than a cold one.
-
-Known limits. Baguio is admitted because a 0.25 deg cell averages its
-1500 m massif with the coconut lowlands around it -- a resolution limit, not
-a threshold error, and the only miss among 104 checked sites (58 coconut
-sites kept, 45 of 46 non-coconut sites excluded).
+main() is a quick 0.25 deg reference: it contours margin_field() without the
+gate and with vertex smoothing, and writes /tmp/coconut_boundary_025_reference
+.geojson.gz.b64 for comparison only. It used to write coconut_boundary_v11 into
+sunshine/, which nothing has loaded since v13.
 """
 import base64
 import gzip
@@ -164,7 +43,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SUNSHINE = os.path.dirname(HERE)
 ROWS, COLS = 720, 1440
 RES = 0.25
-SIMPLIFY_TOL = 0.012        # deg; max distance the drawn line may leave the contour
+# deg; max distance the drawn line may leave the contour. Default for the
+# 0.25 deg reference; the shipped v13 line passes its own, 0.006 (half a
+# 30 arc-sec fine cell), from build_fine_coconut.SIMPLIFY_TOL.
+SIMPLIFY_TOL = 0.012
 
 THRESHOLDS = {"L1": 1.2, "L2": 15.0, "L3": 17.8, "WQN": 16.35,
               "WQ0": 20.0, "WREL": 0.10}
@@ -220,14 +102,16 @@ def l2_floor(wqn, land):
     """Coldest-month floor, relaxed by growing-season night warmth.
 
     A flat 15.0 floor cannot be right for both halves of the margin. Shantou
-    (14.7) and Taipei (14.8) carry coconut palms; Vila do Porto (14.8) and
-    Agadir (14.7) do not, and no threshold on the other three axes separates
-    them -- Funchal pins L3 at 18.1 and Brasilia pins WQn at 16.3, so neither
-    can be raised, and the warmest-quarter mean interleaves the two groups
-    (Funchal 20.5 < Vila do Porto 21.4 < Brasilia 21.7, Agadir = Lima = 22.4).
+    (14.7) has palms that persist unaided; Vila do Porto (14.8) and Agadir
+    (14.7) do not, and no threshold on the other three axes separates them --
+    Tenerife and Funchal pin L3 (17.9, 18.1) and Medellin and Brasilia pin WQn
+    (16.43, 16.5 at 30 arc-sec), so neither can be raised, and the
+    warmest-quarter mean interleaves the groups (Funchal 20.5 < Vila do Porto
+    21.4 < Brasilia 21.7, Agadir = Lima = 22.4). Taipei (14.8) clears the
+    slid floor too and is excluded by the cool-wet gate instead.
 
-    What does separate them is that the first pair have tropical growing
-    seasons and the second pair do not: nights of 23-25 C against 18 C. Cool
+    What does separate them is that Shantou has a tropical growing season
+    and the other two do not: nights near 25 C against 18 C. Cool
     weather is a drawdown on reserves, and a long hot growing season refills
     them, so the same January mean is survivable in Shantou and not in the
     Azores. The floor therefore slides: every degree of warmest-quarter night
@@ -236,10 +120,10 @@ def l2_floor(wqn, land):
     Relief applies on land only, since wqn is land-only; over water the floor
     stays flat at 15.0, which leaves the offshore line where it was.
 
-    (WQ0, WREL) = (20.0, 0.10) sits in the middle of the clean region: every
-    pair from (20, 0.064) to (20, 0.15) keeps all 53 coconut sites and
-    excludes all 32 non-coconut ones. Tightest survivor is Alexandria, out by
-    0.17; Riyadh is held out by the freeze minimum, not by this floor.
+    (WQ0, WREL) = (20.0, 0.10) sits inside the clean region: with WQ0 at 20,
+    every WREL from 0.062 to 0.181 gives the same verdict on all 91 check
+    sites (scored at 30 arc-sec). The nearest exclusion is Alexandria, out by
+    0.18; Riyadh is held out by the freeze minimum, not by this floor.
     """
     return THRESHOLDS["L2"] - THRESHOLDS["WREL"] * np.maximum(
         0.0, wqn - THRESHOLDS["WQ0"]) * land
@@ -431,7 +315,8 @@ def main():
                      "L2floor = 15.0 - 0.10*max(0, WQn-20.0) on land, 15.0 over water; "
                      "viable where S >= 0"),
             "simplify_tolerance_deg": SIMPLIFY_TOL,
-            "note": "Single decisive line. No uncertainty band.",
+            "note": ("0.25 deg reference without the cool-wet gate, for comparison "
+                     "only; the published line is coconut_boundary_v13"),
         },
         "features": [{
             "type": "Feature",
@@ -446,7 +331,7 @@ def main():
         }],
     }
     blob = gzip.compress(json.dumps(gj, separators=(",", ":")).encode(), 9)
-    out = os.path.join(SUNSHINE, "coconut_boundary_v11.geojson.gz.b64")
+    out = "/tmp/coconut_boundary_025_reference.geojson.gz.b64"
     with open(out, "w") as f:
         f.write(base64.b64encode(blob).decode())
     print(f"wrote {out} ({os.path.getsize(out)/1e3:.0f} kB base64)")
