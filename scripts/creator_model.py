@@ -223,7 +223,7 @@ def creator_stay_logits_from(rows, num_creators):
     return np.log(p / (1 - p)).astype(np.float32)
 
 
-def warm_start_stay(model, rows, num_creators, halflife_days, l2=1e-2):
+def warm_start_stay(model, rows, num_creators, halflife_days, l2=1e-2, balance=None):
     """Fit the stay logit's direct paths as a logistic regression on the
     training rows (same features the model uses, the trunk term left at
     zero) and copy the solution in. Early stopping keeps the full model to a
@@ -236,7 +236,7 @@ def warm_start_stay(model, rows, num_creators, halflife_days, l2=1e-2):
     hist_cur = torch.tensor([float(r["hist"][r["cur"]]) for r in rows])
     is_home = torch.tensor([float(np.argmax(r["hist"]) == r["cur"]) for r in rows])
     y = torch.tensor([float(r["y"] == r["cur"]) for r in rows])
-    w = torch.tensor(training_weights(rows, halflife_days), dtype=torch.float32)
+    w = torch.tensor(training_weights(rows, halflife_days, **_bal(balance)), dtype=torch.float32)
     cb = model.creator_stay.weight.detach().view(-1).clone().requires_grad_(True)
     cb0 = cb.detach().clone()
     wn = torch.zeros(NUM_FEATURES, requires_grad=True)
@@ -260,8 +260,12 @@ def warm_start_stay(model, rows, num_creators, halflife_days, l2=1e-2):
         model.stay_home.copy_(b.detach())
 
 
+def _bal(balance):
+    return {} if balance is None else {"balance": balance}
+
+
 def fit_model(train_rows, val_rows, emb, num_creators, halflife_days, max_epochs=80,
-              patience=8, seed=17, quiet=False):
+              patience=8, seed=17, quiet=False, balance=None):
     """Train on train_rows, early-stop on country NLL over val_rows."""
     torch.manual_seed(seed)
     np.random.seed(seed)
@@ -269,7 +273,7 @@ def fit_model(train_rows, val_rows, emb, num_creators, halflife_days, max_epochs
     val_rows = [r for r in val_rows if r["y"] != UNK]
     model = UnifiedCreatorPredictor(num_creators, pop_init_from(train_rows),
                                     creator_stay_logits_from(train_rows, num_creators))
-    warm_start_stay(model, train_rows, num_creators, halflife_days)
+    warm_start_stay(model, train_rows, num_creators, halflife_days, balance=balance)
     # The handful of head scalars learn fast; the trunk learns slowly and with
     # weight decay, because with ~6k windows it is what overfits first.
     head = {"coef", "pop", "creator_stay.weight", "stay_lin.weight", "stay_hist",
@@ -288,10 +292,10 @@ def fit_model(train_rows, val_rows, emb, num_creators, halflife_days, max_epochs
     region_onehot = torch.from_numpy(REGION_ONEHOT)
     T = to_tensors(train_rows)
     V = to_tensors(val_rows) if val_rows else None
-    w = torch.tensor(training_weights(train_rows, halflife_days), dtype=torch.float32)
+    w = torch.tensor(training_weights(train_rows, halflife_days, **_bal(balance)), dtype=torch.float32)
     # Early stopping scores the validation windows with the same channel
     # balance, so the busiest channels do not pick the epoch on their own.
-    wv = (torch.tensor(training_weights(val_rows, halflife_days), dtype=torch.float32)
+    wv = (torch.tensor(training_weights(val_rows, halflife_days, **_bal(balance)), dtype=torch.float32)
           if val_rows else None)
     region_y = torch.from_numpy(np.array([int(np.argmax(REGION_ONEHOT[r["y"]]))
                                           for r in train_rows]))

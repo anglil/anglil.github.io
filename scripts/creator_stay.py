@@ -37,7 +37,7 @@ def _logit(p):
 
 
 def _sigmoid(z):
-    return 1.0 / (1.0 + np.exp(-z))
+    return 0.5 * (1.0 + np.tanh(0.5 * np.asarray(z, float)))     # no overflow
 
 
 def _weights(dates):

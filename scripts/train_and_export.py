@@ -65,6 +65,14 @@ SEED = 17
 HALFLIFE_DAYS = 180.0        # channels travel differently than they did a few years ago
 N_FOLDS = 4
 RECENT_FOLDS = 2           # per-channel report: the last two held-out folds
+# Ablations of the Dec 2026 changes, scored on the same folds (not published).
+NEW_FEATURE_COLS = list(range(13, 19))     # stay shares, distinct countries, title cues
+RUN_ABLATIONS = True
+ABLATIONS = [  # label, zero the new features?, half-life, channel balance (None = default)
+    ("before: old features, 365d, no rebalancing", True, 365.0, 0.0),
+    ("new features only (365d, no rebalancing)", False, 365.0, 0.0),
+    ("rebalancing + 180d only (old features)", True, 180.0, None),
+]
 DRY_RUN = os.environ.get("DRY_RUN") == "1"
 TOP_K_COUNTRIES = 8
 TRAINED_IDS_PER_CREATOR = 40      # what watch_uploads.py compares new uploads against
@@ -172,107 +180,77 @@ def read_json(path, default):
         return default
 
 
-def full_train(all_rows, emb, creator_names, fit_model, predict):
-    """Rolling-origin evaluation, then a from-scratch fit on everything.
-    Returns (model, metrics, timing spread, stay calibration)."""
-    n = len(all_rows)
-    origins = [int(n * (0.60 + 0.10 * k)) for k in range(N_FOLDS)] + [n]
-    fold_model, fold_freq, fold_epochs, fold_gap = [], [], [], []
-    fold_P, fold_F, fold_rows, fold_stay = [], [], [], []
-    print(f"\nrolling-origin evaluation ({N_FOLDS} folds, recency-weighted):")
+def mask_rows(rows, cols):
+    """Rows with the given numeric-feature columns zeroed (for ablations)."""
+    if not cols:
+        return rows
+    out = []
+    for r in rows:
+        num = [list(x) for x in r["num"]]
+        for x in num:
+            for c in cols:
+                x[c] = 0.0
+        out.append({**r, "num": num})
+    return out
+
+
+def cv_eval(all_rows, origins, emb, n_creators, fit_model, predict, halflife, balance, label, log=True):
+    """Rolling-origin folds for one training configuration."""
+    cv = {"P": [], "rows": [], "stay": [], "gap": [], "metrics": [], "epochs": []}
     for k in range(N_FOLDS):
         tr_rows, te_rows = all_rows[:origins[k]], all_rows[origins[k]:origins[k + 1]]
         span = f"{te_rows[0]['date']:%Y-%m}..{te_rows[-1]['date']:%Y-%m}"
-        F_base = CF.frequency_baseline(tr_rows, te_rows, len(creator_names))
-        fold_freq.append(CF.score(F_base, te_rows, f"fold {k + 1} {span} frequency baseline"))
-        if fit_model is None:
-            continue
         inner_tr, inner_val = date_split(tr_rows, 0.90)
-        model, best_ep = fit_model(inner_tr, inner_val, emb, len(creator_names),
-                                   HALFLIFE_DAYS, quiet=True, seed=SEED)
-        fold_epochs.append(best_ep)
+        model, best_ep = fit_model(inner_tr, inner_val, emb, n_creators, halflife,
+                                   quiet=True, seed=SEED, balance=balance)
         P, pg = predict(model, te_rows, emb)
-        m = CF.score(P, te_rows, f"fold {k + 1} {span} model (ep {best_ep})")
-        gaps = np.array([r["raw_gap"] for r in te_rows])
-        m["gap_mae_days"] = round(float(np.abs(pg - gaps).mean()), 2)
-        fold_model.append(m)
-        fold_P.append(P)
-        fold_F.append(F_base)
-        fold_rows.append(te_rows)
-        fold_stay.append(CS.collect(P, pg, te_rows))
-        fold_gap.append((np.array([r["creator"] for r in te_rows]),
-                         np.array([r["y_gap"] for r in te_rows], dtype=np.float64),
-                         np.log1p(np.maximum(pg.astype(np.float64), -0.999))))
+        m = CF.score(P, te_rows, f"fold {k + 1} {span} {label} (ep {best_ep})", log=log)
+        m["gap_mae_days"] = round(float(np.abs(pg - np.array([r["raw_gap"] for r in te_rows])).mean()), 2)
+        cv["metrics"].append(m)
+        cv["epochs"].append(best_ep)
+        cv["P"].append(P)
+        cv["rows"].append(te_rows)
+        cv["stay"].append(CS.collect(P, pg, te_rows))
+        cv["gap"].append((np.array([r["creator"] for r in te_rows]),
+                          np.array([r["y_gap"] for r in te_rows], dtype=np.float64),
+                          np.log1p(np.maximum(pg.astype(np.float64), -0.999))))
+    return cv
 
-    keys = ("top1", "top3", "top5", "nll", "persistence_top1", "move_top5", "move_rate",
-            "region_top1", "region_top3", "stay_auc", "top1_km_mean", "expected_km_mean",
-            "gap_mae_days")
-    freq_mean = mean_metrics(fold_freq, keys)
-    model_mean = mean_metrics(fold_model, keys) if fold_model else {}
-    print(f"\n  MEAN frequency baseline: {freq_mean}")
-    if model_mean:
-        print(f"  MEAN model:              {model_mean}")
-        print("  model - baseline: " + ", ".join(
-            f"{k} {model_mean[k] - freq_mean[k]:+.4f}" for k in
-            ("top1", "top3", "top5", "nll", "move_top5", "region_top1", "stay_auc")
-            if model_mean.get(k) is not None and freq_mean.get(k) is not None))
-    metrics = {"rolling_origin_mean": model_mean, "rolling_origin_folds": fold_model,
-               "baseline_frequency_mean": freq_mean, "baseline_frequency_folds": fold_freq}
-    if fit_model is None:
-        return None, metrics, None, None
 
-    # Timing distribution from the held-out errors (see creator_timing.py).
-    spread, cal = TM.evaluate(fold_gap, creator_names)
-    metrics["gap_calibration"] = cal
-    print("\n  timing distribution, held-out check (cover50 ~0.5, cover80 ~0.8, by_cond_median ~0.5):")
-    for part, rep in cal.items():
-        print(f"    {part}: {rep}")
+def summarize(cv, fold_F, creator_names, shown, log=True):
+    """Timing spread, stay calibration (kept only if it helps held out) and the
+    per-channel report on the last RECENT_FOLDS folds, raw and calibrated."""
+    spread, gap_cal = TM.evaluate(cv["gap"], creator_names)
+    rep_recal = CS.evaluate(cv["stay"], creator_names, spread["shape"], recal=True, focus=shown)
+    rep_plain = CS.evaluate(cv["stay"], creator_names, spread["shape"], recal=False, focus=shown)
 
-    # Stay-or-move calibration (see creator_stay.py), checked fold by fold with
-    # a calibration fitted only on the folds before.
-    shown = [c for c in DISPLAY_CREATORS if c in creator_names]
-    rep_recal = CS.evaluate(fold_stay, creator_names, spread["shape"], recal=True, focus=shown)
-    rep_plain = CS.evaluate(fold_stay, creator_names, spread["shape"], recal=False, focus=shown)
+    def ll(rep, part, key):
+        return rep[part].get(key, {}).get("logloss", float("inf"))
     # Keep the per-channel recalibration only if, held out, it helps both
     # overall and on the channels the page shows, and does not hurt the odds
     # after two weeks of silence.
-    def ll(rep, part, key):
-        return rep[part].get(key, {}).get("logloss", float("inf"))
     use_recal = (ll(rep_recal, "forecast_time", "recalibrated") < ll(rep_plain, "forecast_time", "raw") - 0.002
                  and ll(rep_recal, "forecast_time_shown", "recalibrated")
                  < ll(rep_plain, "forecast_time_shown", "raw") - 0.002
                  and rep_recal["after_silence"].get("14d", {}).get("elapsed_logloss", 0.0)
                  <= rep_plain["after_silence"].get("14d", {}).get("elapsed_logloss", 0.0) + 0.002)
-    stay_cal = CS.fit(CS._concat(fold_stay), creator_names, recal=use_recal)
+    stay_cal = CS.fit(CS._concat(cv["stay"]), creator_names, recal=use_recal)
     stay_cal["recalibrated"] = use_recal
-    metrics["stay_calibration_check"] = {"with_recalibration": rep_recal,
-                                         "elapsed_update_only": rep_plain,
-                                         "recalibration_kept": use_recal}
-    print("\n  stay-or-move calibration, held-out (each fold calibrated on the folds before it):")
-    for label, rep in (("with per-channel recalibration", rep_recal),
-                       ("model's own odds + elapsed-time update", rep_plain)):
-        print(f"    {label}: at forecast time {rep['forecast_time']}")
-        print(f"      the six shown, at forecast time: {rep['forecast_time_shown']}")
-        for e, r in rep["after_silence"].items():
-            print(f"      no upload for {e}: {r}")
-    print(f"    -> per-channel recalibration {'kept' if use_recal else 'not kept (did not help held-out)'}")
 
-    # Per channel, on the most recent held-out folds: pooled numbers are
-    # dominated by the channels with the most uploads, most of which stay put.
     recent_k = list(range(N_FOLDS - RECENT_FOLDS, N_FOLDS))
-    rows_r = [r for k in recent_k for r in fold_rows[k]]
-    Pr = np.concatenate([fold_P[k] for k in recent_k])
+    rows_r = [r for k in recent_k for r in cv["rows"][k]]
+    Pr = np.concatenate([cv["P"][k] for k in recent_k])
     Fr = np.concatenate([fold_F[k] for k in recent_k])
     Pc = []
     for k in recent_k:                      # calibrated with the folds before k only
-        cal_k = CS.fit(CS._concat(fold_stay[:k]), creator_names, recal=use_recal)
-        d = fold_stay[k]
-        p_new = np.full(len(fold_rows[k]), np.nan)
+        cal_k = CS.fit(CS._concat(cv["stay"][:k]), creator_names, recal=use_recal)
+        d = cv["stay"][k]
+        p_new = np.full(len(cv["rows"][k]), np.nan)
         for j, i in enumerate(d["idx"]):
             p_new[i] = CS.apply(d["p"][j], creator_names[d["c"][j]], cal_k)
-        Pk = fold_P[k].copy()
-        sel = [i for i in range(len(fold_rows[k])) if not np.isnan(p_new[i])]
-        Pk[sel] = CS.adjust_probs(fold_P[k][sel], [fold_rows[k][i] for i in sel], p_new[sel])
+        Pk = cv["P"][k].copy()
+        sel = [i for i in range(len(cv["rows"][k])) if not np.isnan(p_new[i])]
+        Pk[sel] = CS.adjust_probs(cv["P"][k][sel], [cv["rows"][k][i] for i in sel], p_new[sel])
         Pc.append(Pk)
     Pc = np.concatenate(Pc)
     span = f"{rows_r[0]['date']:%Y-%m}..{rows_r[-1]['date']:%Y-%m}"
@@ -282,20 +260,103 @@ def full_train(all_rows, emb, creator_names, fit_model, predict):
         recent[who] = {"all": CF.score(PP, rows_r, log=False),
                        "shown": CF.score(PP[shown_idx], [rows_r[i] for i in shown_idx], log=False),
                        "channels": CF.per_channel(PP, rows_r, creator_names, only=shown)}
-        tab = dict(recent[who]["channels"], **{"(the six shown)": recent[who]["shown"],
-                                               "(all channels)": recent[who]["all"]})
-        CF.print_channel_table(f"{who}, held-out {span}, per channel:", tab,
-                               shown + ["(the six shown)", "(all channels)"])
-    metrics["recent_by_channel"] = recent
+    if log:
+        print("\n  timing distribution, held-out check (cover50 ~0.5, cover80 ~0.8, by_cond_median ~0.5):")
+        for part, rep in gap_cal.items():
+            print(f"    {part}: {rep}")
+        print("\n  stay-or-move calibration, held-out (each fold calibrated on the folds before it):")
+        for label, rep in (("with per-channel recalibration", rep_recal),
+                           ("model's own odds + elapsed-time update", rep_plain)):
+            print(f"    {label}: at forecast time {rep['forecast_time']}")
+            print(f"      the six shown, at forecast time: {rep['forecast_time_shown']}")
+            for e, r in rep["after_silence"].items():
+                print(f"      no upload for {e}: {r}")
+        print(f"    -> per-channel recalibration {'kept' if use_recal else 'not kept (did not help held-out)'}")
+        for who in ("model", "model_calibrated", "frequency_baseline"):
+            tab = dict(recent[who]["channels"], **{"(the six shown)": recent[who]["shown"],
+                                                   "(all channels)": recent[who]["all"]})
+            CF.print_channel_table(f"{who}, held-out {span}, per channel:", tab,
+                                   shown + ["(the six shown)", "(all channels)"])
+    return {"spread": spread, "gap_cal": gap_cal, "stay_cal": stay_cal, "recent": recent,
+            "stay_check": {"with_recalibration": rep_recal, "elapsed_update_only": rep_plain,
+                           "recalibration_kept": use_recal}}
+
+
+def full_train(all_rows, emb, creator_names, fit_model, predict):
+    """Rolling-origin evaluation, then a from-scratch fit on everything.
+    Returns (model, metrics, timing spread, stay calibration)."""
+    n = len(all_rows)
+    origins = [int(n * (0.60 + 0.10 * k)) for k in range(N_FOLDS)] + [n]
+    print(f"\nrolling-origin evaluation ({N_FOLDS} folds, recency-weighted):")
+    fold_F, fold_freq = [], []
+    for k in range(N_FOLDS):
+        tr_rows, te_rows = all_rows[:origins[k]], all_rows[origins[k]:origins[k + 1]]
+        span = f"{te_rows[0]['date']:%Y-%m}..{te_rows[-1]['date']:%Y-%m}"
+        fold_F.append(CF.frequency_baseline(tr_rows, te_rows, len(creator_names)))
+        fold_freq.append(CF.score(fold_F[-1], te_rows, f"fold {k + 1} {span} frequency baseline"))
+    keys = ("top1", "top3", "top5", "nll", "persistence_top1", "move_top5", "move_rate",
+            "region_top1", "region_top3", "stay_auc", "top1_km_mean", "expected_km_mean",
+            "gap_mae_days")
+    freq_mean = mean_metrics(fold_freq, keys)
+    metrics = {"baseline_frequency_mean": freq_mean, "baseline_frequency_folds": fold_freq}
+    if fit_model is None:
+        return None, metrics, None, None
+
+    cv = cv_eval(all_rows, origins, emb, len(creator_names), fit_model, predict,
+                 HALFLIFE_DAYS, None, "model")
+    model_mean = mean_metrics(cv["metrics"], keys)
+    print(f"\n  MEAN frequency baseline: {freq_mean}")
+    print(f"  MEAN model:              {model_mean}")
+    print("  model - baseline: " + ", ".join(
+        f"{k} {model_mean[k] - freq_mean[k]:+.4f}" for k in
+        ("top1", "top3", "top5", "nll", "move_top5", "region_top1", "stay_auc")
+        if model_mean.get(k) is not None and freq_mean.get(k) is not None))
+    metrics.update({"rolling_origin_mean": model_mean, "rolling_origin_folds": cv["metrics"]})
+
+    shown = [c for c in DISPLAY_CREATORS if c in creator_names]
+    summ = summarize(cv, fold_F, creator_names, shown)
+    metrics["gap_calibration"] = summ["gap_cal"]
+    metrics["stay_calibration_check"] = summ["stay_check"]
+    metrics["recent_by_channel"] = summ["recent"]
+
+    # Which of the changes carry their weight: the same folds without the new
+    # features and/or without the rebalanced, faster-decaying weights.
+    if RUN_ABLATIONS:
+        abl = {}
+        print("\nablations (held-out " + summ["recent"]["span"] + "; 'cal' = with the stay calibration):")
+        for label, mask_new, hl, bal in ABLATIONS:
+            rows_a = mask_rows(all_rows, NEW_FEATURE_COLS if mask_new else [])
+            cv_a = cv_eval(rows_a, origins, emb, len(creator_names), fit_model, predict,
+                           hl, bal, label, log=False)
+            s_a = summarize(cv_a, fold_F, creator_names, shown, log=False)
+            abl[label] = {who: {"shown": s_a["recent"][who]["shown"], "all": s_a["recent"][who]["all"],
+                                "channels": s_a["recent"][who]["channels"]}
+                          for who in ("model", "model_calibrated")}
+            abl[label]["mean_all_folds"] = mean_metrics(cv_a["metrics"], keys)
+        abl["current (all changes)"] = {who: {"shown": summ["recent"][who]["shown"],
+                                              "all": summ["recent"][who]["all"],
+                                              "channels": summ["recent"][who]["channels"]}
+                                        for who in ("model", "model_calibrated")}
+        abl["current (all changes)"]["mean_all_folds"] = model_mean
+        cols = ("p_stay_mean", "stay_call_acc", "top1", "top5", "move_top5", "region_top1", "nll")
+        print("    " + f"{'':58}" + "".join(f"{c:>14}" for c in cols))
+        for label, r in abl.items():
+            for who in ("model", "model_calibrated"):
+                for part in ("shown", "all"):
+                    m = r[who][part]
+                    tag = f"{label[:34]} | {'cal' if who == 'model_calibrated' else 'raw'} | {part}"
+                    print("    " + f"{tag:58}" + "".join(
+                        f"{(m.get(c) if m.get(c) is not None else float('nan')):>14.3f}" for c in cols))
+        metrics["ablations"] = abl
 
     final_tr, final_val = date_split(all_rows, 0.90)
-    epochs = int(np.median(fold_epochs)) if fold_epochs else 30
+    epochs = int(np.median(cv["epochs"])) if cv["epochs"] else 30
     print(f"\nfinal fit on all {len(all_rows)} windows (median fold best epoch {epochs}):")
     model, _ = fit_model(final_tr, final_val, emb, len(creator_names), HALFLIFE_DAYS,
                          max_epochs=max(15, epochs + 10), seed=SEED)
     P_train, _ = predict(model, final_tr, emb)
     metrics["train_fit"] = CF.score(P_train, final_tr, "train (fit check)")
-    return model, metrics, spread, stay_cal
+    return model, metrics, summ["spread"], summ["stay_cal"]
 
 
 def main():
