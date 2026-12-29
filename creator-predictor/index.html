@@ -35,6 +35,7 @@ title: Creator Predictor
   .cp .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-size: 0.78rem; color: var(--ink-2); margin-top: 0.3rem; }
   .cp .legend .grad { width: 140px; height: 8px; border-radius: 4px; }
   .cp .timing { margin-top: 0.8rem; padding-top: 0.7rem; border-top: 1px solid var(--hair); font-size: 0.95rem; }
+  .cp .timing .note { color: var(--ink-2); font-size: 0.9rem; }
   .cp details { margin-top: 0.9rem; color: #444; }
   .cp details summary { cursor: pointer; color: var(--ink-2); }
   .cp table { border-collapse: collapse; width: 100%; font-size: 0.88rem; margin-top: 0.4rem; }
@@ -99,6 +100,8 @@ title: Creator Predictor
     Trained on public upload metadata only &mdash; title, tags, description, runtime,
     upload date, and uploader-declared locations where present. It forecasts publishing
     behaviour, not anyone's movements, and stops at country level by design.
+    The expected date accounts for the time already passed since the last video:
+    the longer a channel stays quiet, the later the estimate moves.
     The model is fine-tuned whenever one of the channels posts a new long-form video
     (checked every 30 minutes) and retrained from scratch every week.
     <span id="metricsStamp"></span>
@@ -151,6 +154,55 @@ title: Creator Predictor
     for (const kid of kids) n.append(kid);       // strings become text nodes, never HTML
     return n;
   }
+  // ---- Timing --------------------------------------------------------------
+  // y = log1p(days to the next upload) = model output + m + s * E, where E's
+  // distribution is a quantile table fitted to the model's held-out errors
+  // (scripts/creator_timing.py; this mirrors it). Conditioning on the days
+  // already elapsed keeps the expected date from ever falling into the past.
+  const DEFAULT_SHAPE = (() => {          // Laplace; only if the model ships no table
+    const p = [0.001, 0.0025, 0.005, 0.01, 0.02, 0.035, 0.05, 0.075,
+               ...Array.from({ length: 33 }, (_, i) => +(0.1 + 0.025 * i).toFixed(3)),
+               0.925, 0.95, 0.965, 0.98, 0.99, 0.995, 0.9975, 0.999];
+    return { p, e: p.map(q => q < 0.5 ? Math.log(2 * q) : -Math.log(2 * (1 - q))) };
+  })();
+  function tailRates(sh) {                // exponential tails past the table's ends
+    const { p, e } = sh, n = p.length;
+    return { dn: Math.max(1e-3, (e[3] - e[0]) / Math.log(p[3] / p[0])),
+             up: Math.max(1e-3, (e[n - 1] - e[n - 4]) / Math.log((1 - p[n - 4]) / (1 - p[n - 1]))) };
+  }
+  function interp(x, xs, ys) {            // xs strictly increasing, xs[0] < x < xs[last]
+    let lo = 0, hi = xs.length - 1;
+    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (xs[mid] <= x) lo = mid; else hi = mid; }
+    return ys[lo] + (x - xs[lo]) / (xs[hi] - xs[lo]) * (ys[hi] - ys[lo]);
+  }
+  function survStd(z, sh) {               // P(E > z)
+    const { p, e } = sh, n = p.length, { dn, up } = tailRates(sh);
+    if (z >= e[n - 1]) return (1 - p[n - 1]) * Math.exp(-(z - e[n - 1]) / up);
+    if (z <= e[0]) return 1 - p[0] * Math.exp((z - e[0]) / dn);
+    return 1 - interp(z, e, p);
+  }
+  function ppfStd(q, sh) {                // z with P(E <= z) = q
+    const { p, e } = sh, n = p.length, { dn, up } = tailRates(sh);
+    if (q <= p[0]) return e[0] + dn * Math.log(q / p[0]);
+    if (q >= p[n - 1]) return e[n - 1] - up * Math.log((1 - q) / (1 - p[n - 1]));
+    return interp(q, p, e);
+  }
+  // Days after the last upload by which the next one has arrived with
+  // probability p, given that none came in the first `elapsed` days.
+  function condDays(p, elapsed, centre, s, sh) {
+    const { e } = sh, n = e.length, { up } = tailRates(sh);
+    const zt = (Math.log1p(Math.max(0, elapsed)) - centre) / s;
+    let z;
+    if (zt >= e[n - 1]) z = zt - up * Math.log(1 - p);         // exponential tail: memoryless
+    else {
+      const target = (1 - p) * survStd(zt, sh);
+      z = target < 1 - sh.p[n - 1] ? e[n - 1] + up * Math.log((1 - sh.p[n - 1]) / target)
+                                   : ppfStd(1 - target, sh);
+    }
+    return Math.max(elapsed, Math.expm1(centre + s * z));
+  }
+  // ---- end timing ----------------------------------------------------------
+
   const info = iso => (meta.country_info && meta.country_info[iso]) || { name: iso, flag: "", region: "UNK" };
   const label = iso => iso && iso !== "UNK" ? `${info(iso).flag} ${info(iso).name}`.trim() : "unknown";
   const regionName = r => (meta.region_names && meta.region_names[r]) || r;
@@ -376,17 +428,40 @@ title: Creator Predictor
       renderMap(ranked, curIso);
       renderTable(ranked);
 
-      const gapDays = Math.max(1, Math.expm1(res.pred_log_gap.data[0]));
-      const eta = new Date(new Date(last.date + "T00:00:00Z").getTime() + gapDays * 86400000);
-      const etaStr = eta.toISOString().slice(0, 10);
-      const overdue = Math.floor((Date.now() - eta.getTime()) / 86400000);
+      // Timing, given how long it has already been since the last video.
       const timing = $("timing");
       timing.replaceChildren();
-      if (overdue > 0) {
-        timing.append("Was due around ", el("strong", {}, etaStr), " \u2014 ",
-                      el("span", { style: "color:#9a3b3b" }, `overdue by ${overdue} day${overdue === 1 ? "" : "s"}`));
+      const gs = meta.gap_spread && meta.gap_spread.shape ? meta.gap_spread : null;
+      const sh = gs ? gs.shape : DEFAULT_SHAPE;
+      const sp = gs ? (gs[name] || gs._pooled) : { m: 0, s: 0.5 };
+      const lastTs = Date.parse(last.published || `${last.date}T12:00:00Z`);
+      const elapsed = Math.max(0, (Date.now() - lastTs) / 86400000);
+      const centre = res.pred_log_gap.data[0] + sp.m;
+      const [d25, d50, d75] = [0.25, 0.5, 0.75].map(p => condDays(p, elapsed, centre, sp.s, sh));
+      const dateOf = d => new Date(lastTs + d * 86400000).toISOString().slice(0, 10);
+      const ahead = d50 - elapsed;
+      if (ahead > 365) {
+        timing.append("No date estimate: after a silence this long, the next video is more " +
+                      "likely than not over a year away.");
       } else {
-        timing.append("Expected around ", el("strong", {}, etaStr), ` (in ~${Math.round(gapDays)} days)`);
+        const n = Math.round(ahead);
+        timing.append("Next video expected around ", el("strong", {}, dateOf(d50)),
+                      ahead < 1 ? " (any day now)" : ` (in ~${n} day${n === 1 ? "" : "s"})`,
+                      `; 50% chance it lands between ${dateOf(d25)} and ${dateOf(d75)}.`);
+      }
+      // How unusual the current silence is for this channel.
+      const gapHist = (meta.gap_history || {})[name];
+      if (gapHist && Array.isArray(gapHist.gaps) && gapHist.gaps.length >= 8 && elapsed >= 1) {
+        const total = gapHist.gaps.length, shorter = gapHist.gaps.filter(g => g < elapsed).length;
+        if (shorter / total >= 0.6) {
+          const since = String(gapHist.since || "").slice(0, 4);
+          const rel = shorter === total
+            ? `longer than any gap this channel has had since ${since}`
+            : `longer than ${Math.min(9, Math.round(10 * shorter / total))} in 10 of this channel's gaps since ${since}`;
+          const days = Math.floor(elapsed);
+          timing.append(el("br"), el("span", { class: "note" },
+            `It has been ${days} day${days === 1 ? "" : "s"} since the last video \u2014 ${rel}.`));
+        }
       }
       $("output").style.display = "block";
       setStatus("");

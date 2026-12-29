@@ -16,6 +16,11 @@ Two modes (TRAIN_MODE):
             channel publishes a new long-form upload (see watch_uploads.py).
             Falls back to `full` if the published checkpoint does not fit.
 
+Timing: the model's timing head gives the centre of log1p(days to the next
+upload). creator_timing turns that into a distribution, fitted to the model's
+held-out errors in the rolling-origin folds, which the page conditions on the
+days already elapsed (see creator_timing.py).
+
 Held-out protocol (full mode): rolling-origin. All windows are ordered by
 publication date; each of N_FOLDS folds trains on everything before its
 origin and tests on the block right after. Two baselines are scored on the
@@ -47,6 +52,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import creator_geo as G  # noqa: E402
 import creator_features as CF  # noqa: E402
+import creator_timing as TM  # noqa: E402
 from creator_data import (CREATORS, DISPLAY_CREATORS, MIN_VIDEOS,  # noqa: E402
                           fetch_raw_videos, require_api_key, resolve_channel_id)
 
@@ -168,7 +174,7 @@ def full_train(all_rows, emb, creator_names, fit_model, predict):
     """Rolling-origin evaluation, then a from-scratch fit on everything."""
     n = len(all_rows)
     origins = [int(n * (0.60 + 0.10 * k)) for k in range(N_FOLDS)] + [n]
-    fold_model, fold_freq, fold_epochs = [], [], []
+    fold_model, fold_freq, fold_epochs, fold_gap = [], [], [], []
     print(f"\nrolling-origin evaluation ({N_FOLDS} folds, recency-weighted):")
     for k in range(N_FOLDS):
         tr_rows, te_rows = all_rows[:origins[k]], all_rows[origins[k]:origins[k + 1]]
@@ -186,6 +192,9 @@ def full_train(all_rows, emb, creator_names, fit_model, predict):
         gaps = np.array([r["raw_gap"] for r in te_rows])
         m["gap_mae_days"] = round(float(np.abs(pg - gaps).mean()), 2)
         fold_model.append(m)
+        fold_gap.append((np.array([r["creator"] for r in te_rows]),
+                         np.array([r["y_gap"] for r in te_rows], dtype=np.float64),
+                         np.log1p(np.maximum(pg.astype(np.float64), -0.999))))
 
     keys = ("top1", "top3", "top5", "nll", "persistence_top1", "move_top5", "move_rate",
             "region_top1", "region_top3", "stay_auc", "top1_km_mean", "expected_km_mean",
@@ -202,7 +211,14 @@ def full_train(all_rows, emb, creator_names, fit_model, predict):
     metrics = {"rolling_origin_mean": model_mean, "rolling_origin_folds": fold_model,
                "baseline_frequency_mean": freq_mean, "baseline_frequency_folds": fold_freq}
     if fit_model is None:
-        return None, metrics
+        return None, metrics, None
+
+    # Timing distribution from the held-out errors (see creator_timing.py).
+    spread, cal = TM.evaluate(fold_gap, creator_names)
+    metrics["gap_calibration"] = cal
+    print("\n  timing distribution, held-out check (cover50 ~0.5, cover80 ~0.8, by_cond_median ~0.5):")
+    for part, rep in cal.items():
+        print(f"    {part}: {rep}")
 
     final_tr, final_val = date_split(all_rows, 0.90)
     epochs = int(np.median(fold_epochs)) if fold_epochs else 30
@@ -211,7 +227,7 @@ def full_train(all_rows, emb, creator_names, fit_model, predict):
                          max_epochs=max(15, epochs + 10), seed=SEED)
     P_train, _ = predict(model, final_tr, emb)
     metrics["train_fit"] = CF.score(P_train, final_tr, "train (fit check)")
-    return model, metrics
+    return model, metrics, spread
 
 
 def main():
@@ -299,8 +315,12 @@ def main():
                          "nll_newest_after": round(after_last, 4)}
         metrics["finetune"] = finetune_info
         last_full = prev_meta.get("last_full_train_utc") or prev_meta.get("last_trained_utc")
+        # The timing spread is refitted with each full train; keep the last one.
+        spread = prev_meta.get("gap_spread")
+        if not (isinstance(spread, dict) and "shape" in spread):
+            spread = TM.fit_spread({}, creator_names)
     else:
-        model, metrics = full_train(all_rows, emb, creator_names, fit_model, predict)
+        model, metrics, spread = full_train(all_rows, emb, creator_names, fit_model, predict)
         last_full = started.strftime("%Y-%m-%d %H:%M UTC")
 
     P_last, _ = predict(model, last_rows, emb)
@@ -320,6 +340,7 @@ def main():
     names = list(forecast_rows)
     P_fc, gap_fc = predict(model, [forecast_rows[nm] for nm in names], emb)
     forecasts = {}
+    as_of = datetime.now(timezone.utc)
     for i, name in enumerate(names):
         p = P_fc[i].copy()
         p[CF.UNK] = 0.0
@@ -330,8 +351,14 @@ def main():
         order = [j for j in np.argsort(-p) if j != CF.UNK][:TOP_K_COUNTRIES]
         region_p = p @ CF.REGION_ONEHOT
         r_order = np.argsort(-region_p)[:3]
-        days = float(max(1.0, gap_fc[i]))
-        eta = last["ts"] + timedelta(days=days)
+        # Timing as of now: the distribution conditioned on the days elapsed.
+        sp = spread.get(name) or spread["_pooled"]
+        centre = float(np.log1p(max(-0.999, float(gap_fc[i])))) + sp["m"]
+        elapsed = max(0.0, (as_of - last["ts"]).total_seconds() / 86400.0)
+        d25, d50, d75 = (TM.conditional_days(q, elapsed, centre, sp["s"], spread["shape"])
+                         for q in (0.25, 0.5, 0.75))
+        days = d50 - elapsed
+        eta = last["ts"] + timedelta(days=d50)
         forecasts[name] = {
             "last_video": last["title"][:90],
             "last_published": last["date"],
@@ -341,8 +368,12 @@ def main():
                               for j in order],
             "top_regions": [{"region": CF.REGIONS[r], "name": G.REGION_NAMES[CF.REGIONS[r]],
                              "prob": round(float(region_p[r]), 4)} for r in r_order],
+            "as_of": as_of.strftime("%Y-%m-%d"),
+            "days_since_last": round(elapsed, 1),
             "days_until_next": round(days, 1),
             "expected_next_upload": eta.strftime("%Y-%m-%d"),
+            "expected_range_50": [(last["ts"] + timedelta(days=d)).strftime("%Y-%m-%d")
+                                  for d in (d25, d75)],
         }
         shown = "  ".join(f"{c['name']} {c['prob']:.0%}" for c in forecasts[name]["top_countries"][:4])
         print(f"  {name:18} now={cur_iso or '?':4} P(stay)={forecasts[name]['p_stay']}  "
@@ -369,7 +400,9 @@ def main():
         fr = forecast_rows[name]
         start = max(0, len(vids) - CF.CONTEXT)
         recent[name] = {
-            "videos": [{"title": v["title"], "date": v["date"], "country": v["country"],
+            "videos": [{"title": v["title"], "date": v["date"],
+                        "published": v["ts"].strftime("%Y-%m-%dT%H:%M:%SZ"),
+                        "country": v["country"],
                         "label_source": v["label_source"], "embed_text": CF.embed_text(v)}
                        for v in vids[start:]],
             # Per-upload numeric features, aligned with `videos`. Precomputed
@@ -401,6 +434,11 @@ def main():
             "window_size": CF.CONTEXT,
             "num_features": CF.NUM_FEATURES,
             "metrics": metrics,
+            # Timing: y = log1p(days to the next upload) = model output + m + s * E,
+            # E drawn from `shape` (quantile table); the page conditions it on the
+            # days already elapsed. Gap history: completed gaps, for context.
+            "gap_spread": spread,
+            "gap_history": {n: TM.gap_history(per_creator[n], started) for n in display},
             # What watch_uploads.py checks new uploads against.
             "channel_ids": {n: channel_ids[n] for n in creator_names if n in channel_ids},
             "trained_video_ids": {n: [v["video_id"] for v in per_creator[n][-TRAINED_IDS_PER_CREATOR:]]
