@@ -36,7 +36,7 @@ import torch.nn.functional as F
 
 import creator_geo as G
 from creator_features import (C, CONTEXT, NUM_FEATURES, REGION_ONEHOT, REGIONS,
-                              UNK, VOCAB, recency_weights)
+                              UNK, VOCAB, training_weights)
 
 N_PHI = 6
 # Warm start from a factorised conditional-logit fit on the corpus (move
@@ -82,9 +82,11 @@ class UnifiedCreatorPredictor(nn.Module):
         self.norm = nn.LayerNorm(d_model)
 
         # P(stay): the trunk's say plus direct paths that a few epochs can
-        # fit -- the creator's own stay rate, the latest upload's dwell /
-        # days-in-country / gap features, how often the creator has been in
-        # the current country, and whether it is their most-visited country.
+        # fit -- the creator's own stay rate, the latest upload's features
+        # (dwell, days in country, gap, how often the channel stayed lately,
+        # countries among its last 10 uploads, title cues such as "Part 2" or
+        # "leaving"), how often the creator has been in the current country,
+        # and whether it is their most-visited country.
         self.stay_head = nn.Linear(d_model, 1)
         nn.init.zeros_(self.stay_head.weight)
         nn.init.zeros_(self.stay_head.bias)
@@ -234,7 +236,7 @@ def warm_start_stay(model, rows, num_creators, halflife_days, l2=1e-2):
     hist_cur = torch.tensor([float(r["hist"][r["cur"]]) for r in rows])
     is_home = torch.tensor([float(np.argmax(r["hist"]) == r["cur"]) for r in rows])
     y = torch.tensor([float(r["y"] == r["cur"]) for r in rows])
-    w = torch.tensor(recency_weights(rows, halflife_days), dtype=torch.float32)
+    w = torch.tensor(training_weights(rows, halflife_days), dtype=torch.float32)
     cb = model.creator_stay.weight.detach().view(-1).clone().requires_grad_(True)
     cb0 = cb.detach().clone()
     wn = torch.zeros(NUM_FEATURES, requires_grad=True)
@@ -286,7 +288,11 @@ def fit_model(train_rows, val_rows, emb, num_creators, halflife_days, max_epochs
     region_onehot = torch.from_numpy(REGION_ONEHOT)
     T = to_tensors(train_rows)
     V = to_tensors(val_rows) if val_rows else None
-    w = torch.tensor(recency_weights(train_rows, halflife_days), dtype=torch.float32)
+    w = torch.tensor(training_weights(train_rows, halflife_days), dtype=torch.float32)
+    # Early stopping scores the validation windows with the same channel
+    # balance, so the busiest channels do not pick the epoch on their own.
+    wv = (torch.tensor(training_weights(val_rows, halflife_days), dtype=torch.float32)
+          if val_rows else None)
     region_y = torch.from_numpy(np.array([int(np.argmax(REGION_ONEHOT[r["y"]]))
                                           for r in train_rows]))
     huber = nn.SmoothL1Loss(reduction="none")
@@ -315,7 +321,7 @@ def fit_model(train_rows, val_rows, emb, num_creators, halflife_days, max_epochs
             model.eval()
             with torch.no_grad():
                 lp = _forward(model, V, torch.arange(len(val_rows)), emb)[0]
-                val_nll = float(-lp.gather(1, V["y"].unsqueeze(1)).mean())
+                val_nll = float((-lp.gather(1, V["y"].unsqueeze(1)).squeeze(1) * wv).sum() / wv.sum())
             if val_nll < best_nll - 1e-4:
                 best_nll, best_epoch, bad = val_nll, epoch + 1, 0
                 best_state = {k: v.clone() for k, v in model.state_dict().items()}
@@ -400,7 +406,7 @@ def finetune_model(model, rows, emb, recent_days=365, halflife_days=90, epochs=3
                              {"params": g_plain, "lr": 2e-4, "weight_decay": 0.0}])
     region_onehot = torch.from_numpy(REGION_ONEHOT)
     T = to_tensors(ft)
-    w = torch.tensor(recency_weights(ft, halflife_days), dtype=torch.float32)
+    w = torch.tensor(training_weights(ft, halflife_days), dtype=torch.float32)
     region_y = torch.from_numpy(np.array([int(np.argmax(REGION_ONEHOT[r["y"]])) for r in ft]))
     huber = nn.SmoothL1Loss(reduction="none")
     for _ in range(epochs):

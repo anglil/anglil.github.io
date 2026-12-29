@@ -52,6 +52,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import creator_geo as G  # noqa: E402
 import creator_features as CF  # noqa: E402
+import creator_stay as CS  # noqa: E402
 import creator_timing as TM  # noqa: E402
 from creator_data import (CREATORS, DISPLAY_CREATORS, MIN_VIDEOS,  # noqa: E402
                           fetch_raw_videos, require_api_key, resolve_channel_id)
@@ -61,7 +62,7 @@ PREV_DIR = Path(os.environ.get("PREV_DIR", "/nonexistent"))
 EMB_CACHE = os.environ.get("EMB_CACHE", "")
 MODE = os.environ.get("TRAIN_MODE", "full").strip() or "full"
 SEED = 17
-HALFLIFE_DAYS = 365.0
+HALFLIFE_DAYS = 180.0        # channels travel differently than they did a few years ago
 N_FOLDS = 4
 RECENT_FOLDS = 2           # per-channel report: the last two held-out folds
 DRY_RUN = os.environ.get("DRY_RUN") == "1"
@@ -172,11 +173,12 @@ def read_json(path, default):
 
 
 def full_train(all_rows, emb, creator_names, fit_model, predict):
-    """Rolling-origin evaluation, then a from-scratch fit on everything."""
+    """Rolling-origin evaluation, then a from-scratch fit on everything.
+    Returns (model, metrics, timing spread, stay calibration)."""
     n = len(all_rows)
     origins = [int(n * (0.60 + 0.10 * k)) for k in range(N_FOLDS)] + [n]
     fold_model, fold_freq, fold_epochs, fold_gap = [], [], [], []
-    recent_P, recent_F, recent_rows = [], [], []     # the last RECENT_FOLDS folds
+    fold_P, fold_F, fold_rows, fold_stay = [], [], [], []
     print(f"\nrolling-origin evaluation ({N_FOLDS} folds, recency-weighted):")
     for k in range(N_FOLDS):
         tr_rows, te_rows = all_rows[:origins[k]], all_rows[origins[k]:origins[k + 1]]
@@ -194,10 +196,10 @@ def full_train(all_rows, emb, creator_names, fit_model, predict):
         gaps = np.array([r["raw_gap"] for r in te_rows])
         m["gap_mae_days"] = round(float(np.abs(pg - gaps).mean()), 2)
         fold_model.append(m)
-        if k >= N_FOLDS - RECENT_FOLDS:
-            recent_P.append(P)
-            recent_F.append(F_base)
-            recent_rows.extend(te_rows)
+        fold_P.append(P)
+        fold_F.append(F_base)
+        fold_rows.append(te_rows)
+        fold_stay.append(CS.collect(P, pg, te_rows))
         fold_gap.append((np.array([r["creator"] for r in te_rows]),
                          np.array([r["y_gap"] for r in te_rows], dtype=np.float64),
                          np.log1p(np.maximum(pg.astype(np.float64), -0.999))))
@@ -217,30 +219,7 @@ def full_train(all_rows, emb, creator_names, fit_model, predict):
     metrics = {"rolling_origin_mean": model_mean, "rolling_origin_folds": fold_model,
                "baseline_frequency_mean": freq_mean, "baseline_frequency_folds": fold_freq}
     if fit_model is None:
-        return None, metrics, None
-
-    # Per channel, on the most recent held-out folds: pooled numbers are
-    # dominated by the channels with the most uploads, most of which stay put.
-    shown = [c for c in DISPLAY_CREATORS if c in creator_names]
-    Pr, Fr = np.concatenate(recent_P), np.concatenate(recent_F)
-    span = f"{recent_rows[0]['date']:%Y-%m}..{recent_rows[-1]['date']:%Y-%m}"
-    shown_idx = np.array([i for i, r in enumerate(recent_rows) if creator_names[r["creator"]] in shown])
-    recent = {
-        "span": span,
-        "model": {"all": CF.score(Pr, recent_rows, log=False),
-                  "shown": CF.score(Pr[shown_idx], [recent_rows[i] for i in shown_idx], log=False),
-                  "channels": CF.per_channel(Pr, recent_rows, creator_names, only=shown)},
-        "frequency_baseline": {
-            "all": CF.score(Fr, recent_rows, log=False),
-            "shown": CF.score(Fr[shown_idx], [recent_rows[i] for i in shown_idx], log=False),
-            "channels": CF.per_channel(Fr, recent_rows, creator_names, only=shown)},
-    }
-    metrics["recent_by_channel"] = recent
-    for who in ("model", "frequency_baseline"):
-        tab = dict(recent[who]["channels"], **{"(the six shown)": recent[who]["shown"],
-                                               "(all channels)": recent[who]["all"]})
-        CF.print_channel_table(f"{who}, held-out {span}, per channel:", tab,
-                               shown + ["(the six shown)", "(all channels)"])
+        return None, metrics, None, None
 
     # Timing distribution from the held-out errors (see creator_timing.py).
     spread, cal = TM.evaluate(fold_gap, creator_names)
@@ -249,6 +228,66 @@ def full_train(all_rows, emb, creator_names, fit_model, predict):
     for part, rep in cal.items():
         print(f"    {part}: {rep}")
 
+    # Stay-or-move calibration (see creator_stay.py), checked fold by fold with
+    # a calibration fitted only on the folds before.
+    shown = [c for c in DISPLAY_CREATORS if c in creator_names]
+    rep_recal = CS.evaluate(fold_stay, creator_names, spread["shape"], recal=True, focus=shown)
+    rep_plain = CS.evaluate(fold_stay, creator_names, spread["shape"], recal=False, focus=shown)
+    # Keep the per-channel recalibration only if, held out, it helps both
+    # overall and on the channels the page shows, and does not hurt the odds
+    # after two weeks of silence.
+    def ll(rep, part, key):
+        return rep[part].get(key, {}).get("logloss", float("inf"))
+    use_recal = (ll(rep_recal, "forecast_time", "recalibrated") < ll(rep_plain, "forecast_time", "raw") - 0.002
+                 and ll(rep_recal, "forecast_time_shown", "recalibrated")
+                 < ll(rep_plain, "forecast_time_shown", "raw") - 0.002
+                 and rep_recal["after_silence"].get("14d", {}).get("elapsed_logloss", 0.0)
+                 <= rep_plain["after_silence"].get("14d", {}).get("elapsed_logloss", 0.0) + 0.002)
+    stay_cal = CS.fit(CS._concat(fold_stay), creator_names, recal=use_recal)
+    stay_cal["recalibrated"] = use_recal
+    metrics["stay_calibration_check"] = {"with_recalibration": rep_recal,
+                                         "elapsed_update_only": rep_plain,
+                                         "recalibration_kept": use_recal}
+    print("\n  stay-or-move calibration, held-out (each fold calibrated on the folds before it):")
+    for label, rep in (("with per-channel recalibration", rep_recal),
+                       ("model's own odds + elapsed-time update", rep_plain)):
+        print(f"    {label}: at forecast time {rep['forecast_time']}")
+        print(f"      the six shown, at forecast time: {rep['forecast_time_shown']}")
+        for e, r in rep["after_silence"].items():
+            print(f"      no upload for {e}: {r}")
+    print(f"    -> per-channel recalibration {'kept' if use_recal else 'not kept (did not help held-out)'}")
+
+    # Per channel, on the most recent held-out folds: pooled numbers are
+    # dominated by the channels with the most uploads, most of which stay put.
+    recent_k = list(range(N_FOLDS - RECENT_FOLDS, N_FOLDS))
+    rows_r = [r for k in recent_k for r in fold_rows[k]]
+    Pr = np.concatenate([fold_P[k] for k in recent_k])
+    Fr = np.concatenate([fold_F[k] for k in recent_k])
+    Pc = []
+    for k in recent_k:                      # calibrated with the folds before k only
+        cal_k = CS.fit(CS._concat(fold_stay[:k]), creator_names, recal=use_recal)
+        d = fold_stay[k]
+        p_new = np.full(len(fold_rows[k]), np.nan)
+        for j, i in enumerate(d["idx"]):
+            p_new[i] = CS.apply(d["p"][j], creator_names[d["c"][j]], cal_k)
+        Pk = fold_P[k].copy()
+        sel = [i for i in range(len(fold_rows[k])) if not np.isnan(p_new[i])]
+        Pk[sel] = CS.adjust_probs(fold_P[k][sel], [fold_rows[k][i] for i in sel], p_new[sel])
+        Pc.append(Pk)
+    Pc = np.concatenate(Pc)
+    span = f"{rows_r[0]['date']:%Y-%m}..{rows_r[-1]['date']:%Y-%m}"
+    shown_idx = np.array([i for i, r in enumerate(rows_r) if creator_names[r["creator"]] in shown])
+    recent = {"span": span}
+    for who, PP in (("model", Pr), ("model_calibrated", Pc), ("frequency_baseline", Fr)):
+        recent[who] = {"all": CF.score(PP, rows_r, log=False),
+                       "shown": CF.score(PP[shown_idx], [rows_r[i] for i in shown_idx], log=False),
+                       "channels": CF.per_channel(PP, rows_r, creator_names, only=shown)}
+        tab = dict(recent[who]["channels"], **{"(the six shown)": recent[who]["shown"],
+                                               "(all channels)": recent[who]["all"]})
+        CF.print_channel_table(f"{who}, held-out {span}, per channel:", tab,
+                               shown + ["(the six shown)", "(all channels)"])
+    metrics["recent_by_channel"] = recent
+
     final_tr, final_val = date_split(all_rows, 0.90)
     epochs = int(np.median(fold_epochs)) if fold_epochs else 30
     print(f"\nfinal fit on all {len(all_rows)} windows (median fold best epoch {epochs}):")
@@ -256,7 +295,7 @@ def full_train(all_rows, emb, creator_names, fit_model, predict):
                          max_epochs=max(15, epochs + 10), seed=SEED)
     P_train, _ = predict(model, final_tr, emb)
     metrics["train_fit"] = CF.score(P_train, final_tr, "train (fit check)")
-    return model, metrics, spread
+    return model, metrics, spread, stay_cal
 
 
 def main():
@@ -344,12 +383,17 @@ def main():
                          "nll_newest_after": round(after_last, 4)}
         metrics["finetune"] = finetune_info
         last_full = prev_meta.get("last_full_train_utc") or prev_meta.get("last_trained_utc")
-        # The timing spread is refitted with each full train; keep the last one.
+        # Timing spread and stay calibration are refitted with each full
+        # train; a fine-tune keeps the last ones.
         spread = prev_meta.get("gap_spread")
         if not (isinstance(spread, dict) and "shape" in spread):
             spread = TM.fit_spread({}, creator_names)
+        stay_cal = prev_meta.get("stay_calibration")
+        if not (isinstance(stay_cal, dict) and "_pooled" in stay_cal):
+            stay_cal = CS.IDENTITY
     else:
-        model, metrics, spread = full_train(all_rows, emb, creator_names, fit_model, predict)
+        model, metrics, spread, stay_cal = full_train(all_rows, emb, creator_names,
+                                                      fit_model, predict)
         last_full = started.strftime("%Y-%m-%d %H:%M UTC")
 
     P_last, _ = predict(model, last_rows, emb)
@@ -377,13 +421,21 @@ def main():
         last = per_creator[name][-1]
         cur = forecast_rows[name]["cur"]
         cur_iso = CF.VOCAB[cur] if cur != CF.UNK else None
+        # Stay odds as the page shows them: recalibrated, and conditioned on the
+        # days since the last upload (see creator_stay.py).
+        elapsed_now = max(0.0, (as_of - last["ts"]).total_seconds() / 86400.0)
+        p_stay_model = float(p[cur]) if cur_iso else None
+        if cur_iso:
+            g_raw = float(np.log1p(max(-0.999, float(gap_fc[i]))))
+            p_new = CS.apply(p_stay_model, name, stay_cal, elapsed_now, g_raw, spread["shape"])
+            p = CS.adjust_probs(p[None, :], [forecast_rows[name]], np.array([p_new]))[0]
         order = [j for j in np.argsort(-p) if j != CF.UNK][:TOP_K_COUNTRIES]
         region_p = p @ CF.REGION_ONEHOT
         r_order = np.argsort(-region_p)[:3]
         # Timing as of now: the distribution conditioned on the days elapsed.
         sp = spread.get(name) or spread["_pooled"]
         centre = float(np.log1p(max(-0.999, float(gap_fc[i])))) + sp["m"]
-        elapsed = max(0.0, (as_of - last["ts"]).total_seconds() / 86400.0)
+        elapsed = elapsed_now
         d25, d50, d75 = (TM.conditional_days(q, elapsed, centre, sp["s"], spread["shape"])
                          for q in (0.25, 0.5, 0.75))
         days = d50 - elapsed
@@ -393,6 +445,7 @@ def main():
             "last_published": last["date"],
             "current_country": country_card(cur_iso) if cur_iso else None,
             "p_stay": round(float(p[cur]), 4) if cur_iso else None,
+            "p_stay_model": round(p_stay_model, 4) if cur_iso else None,
             "top_countries": [{**country_card(CF.VOCAB[j]), "prob": round(float(p[j]), 4)}
                               for j in order],
             "top_regions": [{"region": CF.REGIONS[r], "name": G.REGION_NAMES[CF.REGIONS[r]],
@@ -467,6 +520,9 @@ def main():
             # E drawn from `shape` (quantile table); the page conditions it on the
             # days already elapsed. Gap history: completed gaps, for context.
             "gap_spread": spread,
+            # Stay odds: recalibrated per channel and conditioned on the days
+            # since the last upload; see creator_stay.py (apply) and the page.
+            "stay_calibration": stay_cal,
             "gap_history": {n: TM.gap_history(per_creator[n], started) for n in display},
             # What watch_uploads.py checks new uploads against.
             "channel_ids": {n: channel_ids[n] for n in creator_names if n in channel_ids},

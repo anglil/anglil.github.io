@@ -8,6 +8,7 @@ fixed vocabulary of every country in geo_data.json plus UNK at index 0.
 Regions are never predicted directly; they are sums of country probabilities.
 """
 import math
+import re
 
 import numpy as np
 
@@ -15,7 +16,15 @@ import creator_geo as G
 from creator_data import published_dt
 
 CONTEXT = 16            # uploads of history the decoder attends over
-NUM_FEATURES = 14
+NUM_FEATURES = 20
+CHANNEL_BALANCE = 0.5   # training weight per window ~ (channel's total weight)^-0.5
+
+# Title cues. Since 2023, 80% of uploads titled "Part 2", "Ep. 3", "Day 4"...
+# were followed by another video in the same country, against 56% overall;
+# "final", "leaving", "goodbye" 40%.
+_PART = re.compile(r"\b(?:part|pt\.?|ep\.?|episode|day|chapter|ph\u1ea7n|t\u1eadp|ng\u00e0y|parte|d[i\u00ed]a|teil)"
+                   r"\s*#?\s*(\d{1,3})\b", re.I)
+_FINAL = re.compile(r"\b(?:final|finale|last days?|leaving|goodbye|farewell|my last)\b", re.I)
 EMBED_CHARS = 500       # well inside MiniLM's 256-token window, Python and JS alike
 
 VOCAB = ["UNK"] + G.VOCAB_COUNTRIES
@@ -79,12 +88,36 @@ def prepare(vids):
     return vids
 
 
+def title_cues(title):
+    """(log1p(part number) / 3, has a part number, says final/leaving)."""
+    m = _PART.search(title or "")
+    n = int(m.group(1)) if m else 0
+    return (math.log1p(n) / 3.0 if m else 0.0, 1.0 if m else 0.0,
+            1.0 if _FINAL.search(title or "") else 0.0)
+
+
+def _recent_mobility(vids, i, k):
+    """Over the last k labelled transitions up to upload i: smoothed share of
+    stays; and distinct labelled countries among the last k uploads."""
+    stays = n = 0
+    j = i
+    while j > 0 and n < k:
+        a, b = vids[j - 1]["country"], vids[j]["country"]
+        if a != "UNK" and b != "UNK":
+            stays += a == b
+            n += 1
+        j -= 1
+    seen = {v["country"] for v in vids[max(0, i - k + 1):i + 1] if v["country"] != "UNK"}
+    return (stays + 0.5) / (n + 1.0), len(seen) / float(k)
+
+
 def step_features(vids):
     """Per-upload numeric vector (NUM_FEATURES wide).
 
     The page receives these precomputed in recent_sequences.json rather than
     rebuilding them in JavaScript, so there is no second implementation to
-    drift out of step.
+    drift out of step. The last entry (is_pad) must stay last: the page sets
+    it on left-padding.
     """
     feats, dwell_c, dwell_r, days_in = [], 0, 0, 0.0
     for i, v in enumerate(vids):
@@ -101,6 +134,9 @@ def step_features(vids):
         dwell_r = dwell_r + 1 if same_region else 0
         moved = G.haversine(prev["lat"], prev["lon"], v["lat"], v["lon"]) if prev else 0.0
         ang = 2.0 * math.pi * v["doy"] / 365.25
+        stay10, distinct10 = _recent_mobility(vids, i, 10)
+        stay30, _ = _recent_mobility(vids, i, 30)
+        part_n, has_part, says_final = title_cues(v.get("title", ""))
         feats.append([
             v["lat"] / 90.0,
             v["lon"] / 180.0,
@@ -115,7 +151,13 @@ def step_features(vids):
             math.log1p(v["views"]) / 20.0,
             1.0 if v["country"] == "UNK" else 0.0,
             math.log1p(days_in) / 6.0,           # days since arriving in this country
-            0.0,                                 # is_pad; 1.0 on left-padding
+            stay10,                              # how often this channel stayed lately
+            stay30,
+            distinct10,                          # countries among its last 10 uploads
+            part_n,                              # "Part 2", "Ep. 3", "Day 4": more to come
+            has_part,
+            says_final,                          # "final", "leaving": a move is likely
+            0.0,                                 # is_pad; 1.0 on left-padding (keep last)
         ])
     return feats
 
@@ -308,3 +350,18 @@ def recency_weights(rows, halflife_days):
     newest = max(r["date"] for r in rows)
     ages = np.array([(newest - r["date"]).total_seconds() / 86400.0 for r in rows])
     return 0.5 ** (ages / halflife_days)
+
+
+def training_weights(rows, halflife_days, balance=CHANNEL_BALANCE):
+    """Recency weights, rebalanced across channels: a channel whose windows
+    carry total recency weight W gets W^(1 - balance) in total, so channels
+    that upload a lot (most of which stay put) do not drown out the rest.
+    balance=1 would weight every channel equally, letting a channel with a
+    handful of recent uploads dominate per upload; 0.5 is the compromise.
+    Normalised to mean 1."""
+    w = recency_weights(rows, halflife_days)
+    if balance:
+        cid = np.array([r["creator"] for r in rows])
+        tot = np.bincount(cid, weights=w)
+        w = w * np.maximum(tot[cid], 1e-9) ** (-balance)
+    return w / w.mean()

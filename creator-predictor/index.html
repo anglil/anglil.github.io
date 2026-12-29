@@ -100,8 +100,9 @@ title: Creator Predictor
     Trained on public upload metadata only &mdash; title, tags, description, runtime,
     upload date, and uploader-declared locations where present. It forecasts publishing
     behaviour, not anyone's movements, and stops at country level by design.
-    The expected date accounts for the time already passed since the last video:
-    the longer a channel stays quiet, the later the estimate moves.
+    The expected date and the odds of staying put account for the time already passed
+    since the last video: the longer a channel stays quiet, the later the date moves and
+    the likelier a move becomes.
     The model is fine-tuned whenever one of the channels posts a new long-form video
     (checked every 30 minutes) and retrained from scratch every week.
     <span id="metricsStamp"></span>
@@ -200,6 +201,21 @@ title: Creator Predictor
                                    : ppfStd(1 - target, sh);
     }
     return Math.max(elapsed, Math.expm1(centre + s * z));
+  }
+  // P(stay) after the per-channel recalibration and, given `elapsed` days with
+  // no upload, after weighing how long gaps ending in a stay or a move run.
+  // Mirrors apply() in scripts/creator_stay.py.
+  function stayOdds(p0, name, cal, elapsed, g, sh) {
+    if (!cal || !cal._pooled) return p0;
+    const q = cal[name] || cal._pooled;
+    const x = Math.min(1 - 1e-4, Math.max(1e-4, p0));
+    const p1 = 1 / (1 + Math.exp(-(cal.a + q.d + cal.b * Math.log(x / (1 - x)))));
+    if (!(elapsed > 0) || g == null || !sh) return p1;
+    const y = Math.log1p(elapsed);
+    const sStay = survStd((y - g - q.m_stay) / q.s_stay, sh);
+    const sMove = survStd((y - g - q.m_move) / q.s_move, sh);
+    const den = p1 * sStay + (1 - p1) * sMove;
+    return den > 0 ? p1 * sStay / den : p1;
   }
   // ---- end timing ----------------------------------------------------------
 
@@ -406,22 +422,48 @@ title: Creator Predictor
       probs[0] = 0;
       const total = probs.reduce((a, b) => a + b, 0);
       for (let i = 0; i < C; i++) probs[i] /= total;
-      const ranked = meta.countries.map((iso, i) => ({ iso, p: probs[i] }))
-        .filter(r => r.iso !== "UNK").sort((a, b) => b.p - a.p);
 
       const lastKnown = [...vids].reverse().find(v => v.country && v.country !== "UNK");
       const curIso = lastKnown ? lastKnown.country : null;
-      const pStay = curIso ? probs[countryIndex.get(curIso)] : 0;
       const last = vids[vids.length - 1];
-      const top = ranked[0];
+      const lastTs = Date.parse(last.published || `${last.date}T12:00:00Z`);
+      const elapsed = Math.max(0, (Date.now() - lastTs) / 86400000);
+      const gs = meta.gap_spread && meta.gap_spread.shape ? meta.gap_spread : null;
+      const sh = gs ? gs.shape : DEFAULT_SHAPE;
 
-      $("headline").textContent = top.iso === curIso
-        ? `Most likely stays in ${label(top.iso)}`
-        : `Most likely next: ${label(top.iso)}`;
-      $("subline").textContent = curIso
-        ? `P(next video is again in ${info(curIso).name}) = ${pct(pStay)} · last upload ${last.date}` +
-          (last.country === curIso ? ` in ${info(curIso).name}` : "")
-        : `No recent upload names a country · last upload ${last.date}`;
+      // Stay odds as calibrated in training, given the days since the last
+      // upload; the other countries are rescaled to fill the rest.
+      const curIdx = curIso ? countryIndex.get(curIso) : undefined;
+      if (curIdx !== undefined) {
+        const p0 = probs[curIdx];
+        const p2 = stayOdds(p0, name, meta.stay_calibration, elapsed, res.pred_log_gap.data[0], sh);
+        const scale = 1 - p0 > 1e-12 ? (1 - p2) / (1 - p0) : 0;
+        for (let i = 0; i < C; i++) if (i !== curIdx) probs[i] *= scale;
+        probs[curIdx] = p2;
+      }
+      const ranked = meta.countries.map((iso, i) => ({ iso, p: probs[i] }))
+        .filter(r => r.iso !== "UNK").sort((a, b) => b.p - a.p);
+      const pStay = curIdx !== undefined ? probs[curIdx] : 0;
+      const top = ranked[0];
+      const where = last.country === curIso && curIso ? ` in ${info(curIso).name}` : "";
+
+      if (!curIso) {
+        $("headline").textContent = `Most likely next: ${label(top.iso)}`;
+        $("subline").textContent = `No recent upload names a country \u00b7 last upload ${last.date}`;
+      } else if (pStay >= 0.55) {
+        $("headline").textContent = `Most likely stays in ${label(curIso)} (${pct(pStay)})`;
+        $("subline").textContent = `Chance of moving on: ${pct(1 - pStay)} \u00b7 last upload ${last.date}${where}`;
+      } else {
+        // Moving is about as likely as staying, or more, even when no single
+        // destination beats the current country: say so, and name the leading ones.
+        const lead = ranked.filter(r => r.iso !== curIso).slice(0, 3)
+          .map(r => `${info(r.iso).name} ${pct(r.p)}`).join(", ");
+        $("headline").textContent = pStay > 0.45
+          ? `A toss-up: stays in ${label(curIso)} (${pct(pStay)}) or moves on`
+          : `Most likely moving on (${pct(1 - pStay)})`;
+        $("subline").textContent = `Leading destinations: ${lead} \u00b7 staying in ${info(curIso).name}: ` +
+          `${pct(pStay)} \u00b7 last upload ${last.date}`;
+      }
       renderBars(ranked, curIso);
       renderRegions(probs);
       lastDrawn = { ranked, curIso };
@@ -431,11 +473,7 @@ title: Creator Predictor
       // Timing, given how long it has already been since the last video.
       const timing = $("timing");
       timing.replaceChildren();
-      const gs = meta.gap_spread && meta.gap_spread.shape ? meta.gap_spread : null;
-      const sh = gs ? gs.shape : DEFAULT_SHAPE;
       const sp = gs ? (gs[name] || gs._pooled) : { m: 0, s: 0.5 };
-      const lastTs = Date.parse(last.published || `${last.date}T12:00:00Z`);
-      const elapsed = Math.max(0, (Date.now() - lastTs) / 86400000);
       const centre = res.pred_log_gap.data[0] + sp.m;
       const [d25, d50, d75] = [0.25, 0.5, 0.75].map(p => condDays(p, elapsed, centre, sp.s, sh));
       const dateOf = d => new Date(lastTs + d * 86400000).toISOString().slice(0, 10);
