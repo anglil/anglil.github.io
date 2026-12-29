@@ -251,6 +251,13 @@ def score(P, rows, label="", log=True):
     if known.any():
         p_stay = P[known, cur[known]]
         stayed = (y[known] == cur[known]).astype(float)
+        # Stay vs move, the call the page's headline makes: actual share of
+        # stays, the mean predicted P(stay), and how often "P(stay) > 0.5"
+        # matched what happened.
+        res["stay_rate"] = float(stayed.mean())
+        res["p_stay_mean"] = float(p_stay.mean())
+        res["stay_brier"] = float(((p_stay - stayed) ** 2).mean())
+        res["stay_call_acc"] = float(((p_stay > 0.5) == (stayed == 1)).mean())
         n_pos, n_neg = stayed.sum(), (1 - stayed).sum()
         if n_pos and n_neg:
             ranks = np.empty(len(p_stay))
@@ -264,6 +271,35 @@ def score(P, rows, label="", log=True):
         print(f"  {label:34} n={n:4d} " + " ".join(
             f"{k}={res[k]}" for k in shown if k in res), flush=True)
     return res
+
+
+def per_channel(P, rows, names, only=None):
+    """score() for each creator separately (rows carry the creator index)."""
+    by = {}
+    for i, r in enumerate(rows):
+        by.setdefault(r["creator"], []).append(i)
+    out = {}
+    for ci in sorted(by):
+        if only is not None and names[ci] not in only:
+            continue
+        idx = np.array(by[ci])
+        out[names[ci]] = score(P[idx], [rows[i] for i in idx], log=False)
+    return out
+
+
+def print_channel_table(title, table, names):
+    cols = [("n", "n", "{:d}"), ("stay_rate", "stays", "{:.0%}"), ("p_stay_mean", "P(stay)", "{:.0%}"),
+            ("stay_call_acc", "stay/move call", "{:.0%}"), ("top1", "top1", "{:.0%}"),
+            ("top5", "top5", "{:.0%}"), ("move_top5", "move top5", "{:.0%}"),
+            ("region_top1", "region", "{:.0%}"), ("nll", "nll", "{:.2f}")]
+    print(f"\n  {title}")
+    print("    " + f"{'':18}" + "".join(f"{h:>15}" for _, h, _ in cols))
+    for nm in names:
+        m = table.get(nm)
+        if not m or not m.get("n"):
+            continue
+        print("    " + f"{nm:18}" + "".join(
+            f"{(fmt.format(m[k]) if m.get(k) is not None else '-'):>15}" for k, _, fmt in cols))
 
 
 def recency_weights(rows, halflife_days):

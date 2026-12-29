@@ -63,6 +63,7 @@ MODE = os.environ.get("TRAIN_MODE", "full").strip() or "full"
 SEED = 17
 HALFLIFE_DAYS = 365.0
 N_FOLDS = 4
+RECENT_FOLDS = 2           # per-channel report: the last two held-out folds
 DRY_RUN = os.environ.get("DRY_RUN") == "1"
 TOP_K_COUNTRIES = 8
 TRAINED_IDS_PER_CREATOR = 40      # what watch_uploads.py compares new uploads against
@@ -175,12 +176,13 @@ def full_train(all_rows, emb, creator_names, fit_model, predict):
     n = len(all_rows)
     origins = [int(n * (0.60 + 0.10 * k)) for k in range(N_FOLDS)] + [n]
     fold_model, fold_freq, fold_epochs, fold_gap = [], [], [], []
+    recent_P, recent_F, recent_rows = [], [], []     # the last RECENT_FOLDS folds
     print(f"\nrolling-origin evaluation ({N_FOLDS} folds, recency-weighted):")
     for k in range(N_FOLDS):
         tr_rows, te_rows = all_rows[:origins[k]], all_rows[origins[k]:origins[k + 1]]
         span = f"{te_rows[0]['date']:%Y-%m}..{te_rows[-1]['date']:%Y-%m}"
-        fold_freq.append(CF.score(CF.frequency_baseline(tr_rows, te_rows, len(creator_names)),
-                                  te_rows, f"fold {k + 1} {span} frequency baseline"))
+        F_base = CF.frequency_baseline(tr_rows, te_rows, len(creator_names))
+        fold_freq.append(CF.score(F_base, te_rows, f"fold {k + 1} {span} frequency baseline"))
         if fit_model is None:
             continue
         inner_tr, inner_val = date_split(tr_rows, 0.90)
@@ -192,6 +194,10 @@ def full_train(all_rows, emb, creator_names, fit_model, predict):
         gaps = np.array([r["raw_gap"] for r in te_rows])
         m["gap_mae_days"] = round(float(np.abs(pg - gaps).mean()), 2)
         fold_model.append(m)
+        if k >= N_FOLDS - RECENT_FOLDS:
+            recent_P.append(P)
+            recent_F.append(F_base)
+            recent_rows.extend(te_rows)
         fold_gap.append((np.array([r["creator"] for r in te_rows]),
                          np.array([r["y_gap"] for r in te_rows], dtype=np.float64),
                          np.log1p(np.maximum(pg.astype(np.float64), -0.999))))
@@ -212,6 +218,29 @@ def full_train(all_rows, emb, creator_names, fit_model, predict):
                "baseline_frequency_mean": freq_mean, "baseline_frequency_folds": fold_freq}
     if fit_model is None:
         return None, metrics, None
+
+    # Per channel, on the most recent held-out folds: pooled numbers are
+    # dominated by the channels with the most uploads, most of which stay put.
+    shown = [c for c in DISPLAY_CREATORS if c in creator_names]
+    Pr, Fr = np.concatenate(recent_P), np.concatenate(recent_F)
+    span = f"{recent_rows[0]['date']:%Y-%m}..{recent_rows[-1]['date']:%Y-%m}"
+    shown_idx = np.array([i for i, r in enumerate(recent_rows) if creator_names[r["creator"]] in shown])
+    recent = {
+        "span": span,
+        "model": {"all": CF.score(Pr, recent_rows, log=False),
+                  "shown": CF.score(Pr[shown_idx], [recent_rows[i] for i in shown_idx], log=False),
+                  "channels": CF.per_channel(Pr, recent_rows, creator_names, only=shown)},
+        "frequency_baseline": {
+            "all": CF.score(Fr, recent_rows, log=False),
+            "shown": CF.score(Fr[shown_idx], [recent_rows[i] for i in shown_idx], log=False),
+            "channels": CF.per_channel(Fr, recent_rows, creator_names, only=shown)},
+    }
+    metrics["recent_by_channel"] = recent
+    for who in ("model", "frequency_baseline"):
+        tab = dict(recent[who]["channels"], **{"(the six shown)": recent[who]["shown"],
+                                               "(all channels)": recent[who]["all"]})
+        CF.print_channel_table(f"{who}, held-out {span}, per channel:", tab,
+                               shown + ["(the six shown)", "(all channels)"])
 
     # Timing distribution from the held-out errors (see creator_timing.py).
     spread, cal = TM.evaluate(fold_gap, creator_names)
