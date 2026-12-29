@@ -62,16 +62,21 @@ PREV_DIR = Path(os.environ.get("PREV_DIR", "/nonexistent"))
 EMB_CACHE = os.environ.get("EMB_CACHE", "")
 MODE = os.environ.get("TRAIN_MODE", "full").strip() or "full"
 SEED = 17
-HALFLIFE_DAYS = 180.0        # channels travel differently than they did a few years ago
+HALFLIFE_DAYS = 365.0        # 180 days was tried in Dec 2026: worse held out (see ABLATIONS);
+                             # the stay calibration (creator_stay.py) handles recent change
 N_FOLDS = 4
 RECENT_FOLDS = 2           # per-channel report: the last two held-out folds
 # Ablations of the Dec 2026 changes, scored on the same folds (not published).
 NEW_FEATURE_COLS = list(range(13, 19))     # stay shares, distinct countries, title cues
-RUN_ABLATIONS = True
+RUN_ABLATIONS = False      # True re-scores the variants below on the same folds (~5 min).
+# Dec 2026 result, last two folds, the six shown channels, with the stay calibration:
+# log loss 3.126 before / 3.120 new features / 3.135 rebalancing+180d / 3.134 both;
+# rebalancing cut the moved-to country's top-5 rate from 30% to 27%. Kept: new features.
 ABLATIONS = [  # label, zero the new features?, half-life, channel balance (None = default)
     ("before: old features, 365d, no rebalancing", True, 365.0, 0.0),
     ("new features only (365d, no rebalancing)", False, 365.0, 0.0),
-    ("rebalancing + 180d only (old features)", True, 180.0, None),
+    ("rebalancing + 180d only (old features)", True, 180.0, 0.5),
+    ("new features + rebalancing + 180d", False, 180.0, 0.5),
 ]
 DRY_RUN = os.environ.get("DRY_RUN") == "1"
 TOP_K_COUNTRIES = 8
@@ -333,11 +338,11 @@ def full_train(all_rows, emb, creator_names, fit_model, predict):
                                 "channels": s_a["recent"][who]["channels"]}
                           for who in ("model", "model_calibrated")}
             abl[label]["mean_all_folds"] = mean_metrics(cv_a["metrics"], keys)
-        abl["current (all changes)"] = {who: {"shown": summ["recent"][who]["shown"],
+        abl["current configuration"] = {who: {"shown": summ["recent"][who]["shown"],
                                               "all": summ["recent"][who]["all"],
                                               "channels": summ["recent"][who]["channels"]}
                                         for who in ("model", "model_calibrated")}
-        abl["current (all changes)"]["mean_all_folds"] = model_mean
+        abl["current configuration"]["mean_all_folds"] = model_mean
         cols = ("p_stay_mean", "stay_call_acc", "top1", "top5", "move_top5", "region_top1", "nll")
         print("    " + f"{'':58}" + "".join(f"{c:>14}" for c in cols))
         for label, r in abl.items():

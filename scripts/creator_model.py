@@ -293,8 +293,8 @@ def fit_model(train_rows, val_rows, emb, num_creators, halflife_days, max_epochs
     T = to_tensors(train_rows)
     V = to_tensors(val_rows) if val_rows else None
     w = torch.tensor(training_weights(train_rows, halflife_days, **_bal(balance)), dtype=torch.float32)
-    # Early stopping scores the validation windows with the same channel
-    # balance, so the busiest channels do not pick the epoch on their own.
+    # Early stopping scores the validation windows with the same weighting
+    # as training.
     wv = (torch.tensor(training_weights(val_rows, halflife_days, **_bal(balance)), dtype=torch.float32)
           if val_rows else None)
     region_y = torch.from_numpy(np.array([int(np.argmax(REGION_ONEHOT[r["y"]]))

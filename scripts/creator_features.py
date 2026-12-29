@@ -17,7 +17,8 @@ from creator_data import published_dt
 
 CONTEXT = 16            # uploads of history the decoder attends over
 NUM_FEATURES = 20
-CHANNEL_BALANCE = 0.5   # training weight per window ~ (channel's total weight)^-0.5
+CHANNEL_BALANCE = 0.0   # off: rebalancing channels (0.5) hurt destination ranking in the
+                        # Dec 2026 ablation (see RUN_ABLATIONS in train_and_export.py)
 
 # Title cues. Since 2023, 80% of uploads titled "Part 2", "Ep. 3", "Day 4"...
 # were followed by another video in the same country, against 56% overall;
@@ -358,7 +359,8 @@ def training_weights(rows, halflife_days, balance=CHANNEL_BALANCE):
     that upload a lot (most of which stay put) do not drown out the rest.
     balance=1 would weight every channel equally, letting a channel with a
     handful of recent uploads dominate per upload; 0.5 is the compromise.
-    Normalised to mean 1."""
+    Off by default (CHANNEL_BALANCE): it did not help held out. Normalised to
+    mean 1."""
     w = recency_weights(rows, halflife_days)
     if balance:
         cid = np.array([r["creator"] for r in rows])
