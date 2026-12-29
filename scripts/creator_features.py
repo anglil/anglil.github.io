@@ -316,6 +316,38 @@ def score(P, rows, label="", log=True):
     return res
 
 
+ZERO_C = np.zeros(C, dtype=np.float32)
+
+
+def transition_tables(rows, n_creators):
+    """Country-to-country moves in `rows` (current country -> the next upload's,
+    when they differ): over all creators, and per creator."""
+    T = np.zeros((C, C), dtype=np.float32)
+    Tc = np.zeros((n_creators, C, C), dtype=np.float32)
+    for r in rows:
+        a, b = r["cur"], r["y"]
+        if a != UNK and b != UNK and a != b:
+            T[a, b] += 1.0
+            Tc[r["creator"], a, b] += 1.0
+    return T, Tc
+
+
+def other_moves(T, Tc, creator, cur):
+    """Moves out of `cur` made by every OTHER creator. A creator's own path is
+    already in its visit counts, and counting it here would let a training
+    window see its own answer (the likely reason an earlier transition prior
+    overfit)."""
+    if cur == UNK:
+        return ZERO_C
+    return np.maximum(T[cur] - Tc[creator, cur], 0.0)
+
+
+def attach_transitions(rows, T, Tc, use=True):
+    """Copies of rows with "trans": other creators' moves out of the current country."""
+    return [{**r, "trans": other_moves(T, Tc, r["creator"], r["cur"]) if use else ZERO_C}
+            for r in rows]
+
+
 def per_channel(P, rows, names, only=None):
     """score() for each creator separately (rows carry the creator index)."""
     by = {}

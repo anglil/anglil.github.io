@@ -128,7 +128,11 @@ title: Creator Predictor
     indigo_traveller: "Indigo Traveller", bald_and_bankrupt: "Bald and Bankrupt",
     eva_zu_beck: "Eva zu Beck", gabriel_traveler: "Gabriel Traveler",
     kara_and_nate: "Kara and Nate", itchy_boots: "Itchy Boots",
-    harald_baldr: "Harald Baldr"
+    harald_baldr: "Harald Baldr", kurt_caz: "Kurt Caz", world_nomac: "World Nomac",
+    mike_okay: "Mike Okay", volpe: "Volpe Where Are You", fearless_and_far: "Fearless & Far",
+    best_ever_food_review: "Best Ever Food Review Show", joe_hattab: "Joe HaTTab",
+    backpacker_ben: "Backpacker Ben", lord_miles: "Lord Miles",
+    dutch_travel_maniac: "Dutch Travel Maniac", jacob_laukaitis: "Jacob Laukaitis"
   };
   // Model files live on a branch that every update overwrites (no history),
   // served by raw.githubusercontent.com. ?model=<branch> loads another one,
@@ -406,14 +410,22 @@ title: Creator Predictor
         const k = countryIndex.get(iso);
         if (k !== undefined) hist[k] = n;
       }
+      // Other channels' moves out of the current country (newer models only).
+      const trans = new Float32Array(C);
+      for (const [iso, n] of Object.entries(rec.trans_counts || {})) {
+        const k = countryIndex.get(iso);
+        if (k !== undefined) trans[k] = n;
+      }
       const creatorIdx = Math.max(0, meta.creators.indexOf(name));
-      const res = await session.run({
+      const feeds = {
         creator_ids: new ort.Tensor("int64", BigInt64Array.from([BigInt(creatorIdx)]), [1]),
         loc_ids: new ort.Tensor("int64", locIds, [1, W]),
         semantics: new ort.Tensor("float32", sem, [1, W, 384]),
         num_feats: new ort.Tensor("float32", num, [1, W, F]),
         hist_counts: new ort.Tensor("float32", hist, [1, C])
-      });
+      };
+      if (session.inputNames.includes("trans_counts")) feeds.trans_counts = new ort.Tensor("float32", trans, [1, C]);
+      const res = await session.run(feeds);
 
       // The model emits log-probabilities; drop the UNK column and renormalise.
       const logp = Array.from(res.loc_logits.data);

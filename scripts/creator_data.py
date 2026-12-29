@@ -33,7 +33,25 @@ CREATORS = {
     "kara_and_nate": {"handle": "karaandnate"},
     "itchy_boots": {"handle": "itchyboots"},
     "harald_baldr": {"handle": "HaraldBaldr"},
+    # Added Dec 2026, training only: more off-the-beaten-path channels, so the
+    # model sees more country-to-country moves. Ids checked on each channel page.
+    "kurt_caz": "UC29vLPlafHcsqZu3L-Rk_pA",              # @KurtCaz
+    "world_nomac": "UCpL_tis0ertYh2DSOiCm51g",           # @worldnomac
+    "mike_okay": "UCpp3cHR9TWVyXqL1AVw4XkA",             # @mikeokay
+    "volpe": "UCcPVzEbEIv1GUl_c4owKuhg",                 # @VolpeWhereAreYou
+    "fearless_and_far": "UC_DmOS_FBvO4H27U7X0OtRg",      # @fearlessandfar
+    "best_ever_food_review": "UCcAd5Np7fO8SeejB1FVKcYw", # @BestEverFoodReviewShow
+    "joe_hattab": "UCe6eisvsctSPvBhmincn6kA",            # @JoeHattab
+    "backpacker_ben": "UC7McxlM5qJVjqLBRYcHyylg",        # @BackpackerBen
+    "lord_miles": "UC0dbzuSRwNiZXfWK05epKUQ",            # @LordMiles
+    "dutch_travel_maniac": "UCHFlmhzqSTZf8kjCpI5Y4NA",   # @DutchTravelManiac
+    "jacob_laukaitis": "UC6am0tFqAQVqYwF2YV31zZQ",       # @jacoblaukaitis (inactive since ~2020)
 }
+# The channels trained on before Dec 2026, for like-for-like comparisons.
+ORIGINAL_CREATORS = ["simon_wilson", "timmy_karter", "gifgas", "sabbatical", "shiey",
+                     "harry_jaggard", "dale_philip", "khoa_pug", "fayssal", "drew_binsky",
+                     "indigo_traveller", "bald_and_bankrupt", "eva_zu_beck",
+                     "gabriel_traveler", "kara_and_nate", "itchy_boots", "harald_baldr"]
 
 # Which channels the page offers. Training still uses every creator above:
 # generalisation comes from the breadth of the creator embedding, so cutting

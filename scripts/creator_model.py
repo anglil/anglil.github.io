@@ -16,7 +16,8 @@ country.
 
 phi(c) are the creator's past visits to c (count, ever-visited), visits in the
 current window, great-circle distance from the current country (linear and a
-short-range bump) and same-region. Their global coefficients are warm-started
+short-range bump), same-region, and how often OTHER creators moved from the
+current country to c (an input, trans_counts, computed from the training data). Their global coefficients are warm-started
 from a conditional-logit fit and adjusted per example by the trunk, so with
 ~200 countries and ~6k uploads the model starts from the travel structure that
 actually generalises and learns corrections on top. Country embeddings are
@@ -36,13 +37,14 @@ import torch.nn.functional as F
 
 import creator_geo as G
 from creator_features import (C, CONTEXT, NUM_FEATURES, REGION_ONEHOT, REGIONS,
-                              UNK, VOCAB, training_weights)
+                              UNK, VOCAB, ZERO_C, training_weights)
 
-N_PHI = 6
+N_PHI = 7
 # Warm start from a factorised conditional-logit fit on the corpus (move
 # distribution over c != current): log past visits, ever visited, visits in the
-# window, distance per 1000 km, short-range bump, same region.
-INIT_COEF = [0.35, -0.2, 0.6, -0.12, 1.3, 0.75]
+# window, distance per 1000 km, short-range bump, same region; then how often
+# OTHER creators moved from the current country to c (log), started small.
+INIT_COEF = [0.35, -0.2, 0.6, -0.12, 1.3, 0.75, 0.3]
 POP_SCALE = 0.675
 
 
@@ -119,7 +121,7 @@ class UnifiedCreatorPredictor(nn.Module):
     def country_table(self):
         return self.loc_emb.weight + self.geo_proj(self.geo_feats)
 
-    def forward(self, creator_ids, loc_ids, semantics, num_feats, hist_counts):
+    def forward(self, creator_ids, loc_ids, semantics, num_feats, hist_counts, trans_counts):
         E = self.country_table()                                       # (C, d)
         pos = torch.arange(loc_ids.shape[1], device=loc_ids.device).unsqueeze(0)
         x = (E[loc_ids]
@@ -149,6 +151,7 @@ class UnifiedCreatorPredictor(nn.Module):
             dist_km * 0.001 * cur_known,
             torch.exp(dist_km * (-1.0 / 800.0)) * cur_known,
             same_reg * cur_known,
+            torch.log(trans_counts + 1.0) * cur_known,
         ], dim=-1)                                                     # (B, C, K)
         coef = self.coef + self.coef_head(h)                           # (B, K)
         move = ((phi * coef.unsqueeze(1)).sum(-1)
@@ -181,6 +184,7 @@ def to_tensors(rows):
         "sem_idx": torch.tensor([r["sem_idx"] for r in rows], dtype=torch.long),
         "num": torch.tensor(np.array([r["num"] for r in rows]), dtype=torch.float32),
         "hist": torch.tensor(np.array([r["hist"] for r in rows]), dtype=torch.float32),
+        "trans": torch.tensor(np.array([r.get("trans", ZERO_C) for r in rows]), dtype=torch.float32),
         "y": torch.tensor([r["y"] for r in rows], dtype=torch.long),
         "y_gap": torch.tensor([r["y_gap"] for r in rows], dtype=torch.float32),
     }
@@ -188,7 +192,7 @@ def to_tensors(rows):
 
 def _forward(model, T, sel, emb):
     return model(T["creator"][sel], T["locs"][sel], emb[T["sem_idx"][sel]],
-                 T["num"][sel], T["hist"][sel])
+                 T["num"][sel], T["hist"][sel], T["trans"][sel])
 
 
 def predict(model, rows, emb, batch=512):
@@ -438,8 +442,9 @@ def export_onnx(model, path):
     model.eval()
     dummy = (torch.zeros(1, dtype=torch.long), torch.zeros(1, CONTEXT, dtype=torch.long),
              torch.zeros(1, CONTEXT, 384), torch.zeros(1, CONTEXT, NUM_FEATURES),
-             torch.zeros(1, C))
-    kwargs = dict(input_names=["creator_ids", "loc_ids", "semantics", "num_feats", "hist_counts"],
+             torch.zeros(1, C), torch.zeros(1, C))
+    kwargs = dict(input_names=["creator_ids", "loc_ids", "semantics", "num_feats", "hist_counts",
+                               "trans_counts"],
                   output_names=["loc_logits", "pred_log_gap"], opset_version=17)
     try:
         torch.onnx.export(model, dummy, str(path), dynamo=False, **kwargs)
@@ -462,7 +467,7 @@ def check_onnx_parity(model, path, rows, emb):
         out = sess.run(None, {
             "creator_ids": T["creator"][sel].numpy(), "loc_ids": T["locs"][sel].numpy(),
             "semantics": emb[T["sem_idx"][sel]].numpy(), "num_feats": T["num"][sel].numpy(),
-            "hist_counts": T["hist"][sel].numpy()})
+            "hist_counts": T["hist"][sel].numpy(), "trans_counts": T["trans"][sel].numpy()})
         worst = max(worst, float(np.abs(np.exp(out[0]) - lp.exp().numpy()).max()),
                     float(abs(out[1][0] - g.numpy()[0])))
     return worst
