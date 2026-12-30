@@ -423,6 +423,9 @@ PLACE_ALIASES.update({
     "northern territory": "AUS", "west bengal": "IND",
     "beverly hills": "USA", "route 66": "USA", "us 50": "USA",
     "royal enfield": None, "sabah": "MYS", "lima peru": "PER",
+    # California places one channel names without the state (Dec 2026).
+    "malibu": "USA", "big sur": "USA", "yosemite": "USA", "socal": "USA",
+    "joshua tree": "USA", "slab city": "USA",
 })
 
 # Vietnamese (diacritics stripped) for one Vietnamese-language channel. Only
@@ -825,10 +828,8 @@ def label_corpus(videos_by_creator):
         ov = OVERRIDES.get(v.get("video_id"))
         if ov:
             # "media": read from the video itself. "review": judged by hand from
-            # the upload's own title and description and the uploads around it,
-            # mostly where the metadata names a country the video wasn't filmed
-            # in (a dish, a person, a match abroad); UNK for uploads filmed in
-            # no single country (compilations, Q&As, channel updates).
+            # the upload's own title and description and the uploads around it;
+            # UNK for uploads filmed in no single country (compilations, Q&As).
             src = "media" if str(ov.get("evidence", "")).startswith("transcript") else "review"
             v["country"], v["label_score"], v["label_source"] = (
                 ov["country"], 9.0 if ov["country"] != "UNK" else 0.0, src)
