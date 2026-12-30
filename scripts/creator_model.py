@@ -324,7 +324,7 @@ def warm_start_move(model, rows, num_creators, halflife_days, lam=MOVE_L2, balan
 
 
 def fit_model(train_rows, val_rows, emb, num_creators, halflife_days, max_epochs=80,
-              patience=8, seed=17, quiet=False, balance=None, move_warm=True):
+              patience=8, seed=17, quiet=False, balance=None, move_warm=True, move_lam=None):
     """Train on train_rows, early-stop on country NLL over val_rows."""
     torch.manual_seed(seed)
     np.random.seed(seed)
@@ -334,7 +334,8 @@ def fit_model(train_rows, val_rows, emb, num_creators, halflife_days, max_epochs
                                     creator_stay_logits_from(train_rows, num_creators))
     warm_start_stay(model, train_rows, num_creators, halflife_days, balance=balance)
     if move_warm:
-        warm_start_move(model, train_rows, num_creators, halflife_days, balance=balance)
+        warm_start_move(model, train_rows, num_creators, halflife_days, balance=balance,
+                        lam=MOVE_L2 if move_lam is None else move_lam)
     # The handful of head scalars learn fast; the trunk learns slowly and with
     # weight decay, because with ~6k windows it is what overfits first.
     head = {"coef", "pop", "creator_stay.weight", "stay_lin.weight", "stay_hist",

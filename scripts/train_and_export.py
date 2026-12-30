@@ -86,7 +86,9 @@ USE_TRANSITION_PRIOR = False
 USE_NAMED = True           # countries named in the latest uploads' text (cand_feats)
 ABLATIONS = [
     {"label": "before: move weights untouched, no named countries", "move_warm": False, "use_named": False},
-    {"label": "move weights refitted per creator, no named countries", "move_warm": True, "use_named": False},
+    {"label": "named countries, move weights untouched", "move_warm": False, "use_named": True},
+    {"label": "named countries, shared move weights refitted", "move_warm": True, "use_named": True,
+     "move_lam": 1e9},
 ]
 DRY_RUN = os.environ.get("DRY_RUN") == "1"
 TOP_K_COUNTRIES = 8
@@ -216,7 +218,7 @@ def fold_origins(rows):
 
 
 def cv_eval(all_rows, emb, n_creators, fit_model, predict, label, halflife=None, balance=None,
-            use_trans=None, use_named=None, move_warm=True, log=True):
+            use_trans=None, use_named=None, move_warm=True, move_lam=None, log=True):
     """Rolling-origin folds for one training configuration. The transition
     prior is rebuilt for each fold from that fold's training windows only."""
     halflife = halflife or HALFLIFE_DAYS
@@ -236,7 +238,8 @@ def cv_eval(all_rows, emb, n_creators, fit_model, predict, label, halflife=None,
         cv["freq"].append(CF.score(F_base, te_rows, f"fold {k + 1} {span} frequency baseline", log=log))
         inner_tr, inner_val = date_split(tr_rows, 0.90)
         model, best_ep = fit_model(inner_tr, inner_val, emb, n_creators, halflife,
-                                   quiet=True, seed=SEED, balance=balance, move_warm=move_warm)
+                                   quiet=True, seed=SEED, balance=balance, move_warm=move_warm,
+                                   move_lam=move_lam)
         P, pg = predict(model, te_rows, emb)
         m = CF.score(P, te_rows, f"fold {k + 1} {span} {label} (ep {best_ep})", log=log)
         m["gap_mae_days"] = round(float(np.abs(pg - np.array([r["raw_gap"] for r in te_rows])).mean()), 2)
@@ -367,7 +370,7 @@ def full_train(all_rows, emb, creator_names, fit_model, predict):
             rows_a = [r for r in all_rows if r["creator"] in keep] if a.get("only_original") else all_rows
             cv_a = cv_eval(rows_a, emb, len(creator_names), fit_model, predict, a["label"],
                            use_trans=a.get("use_trans"), use_named=a.get("use_named"),
-                           move_warm=a.get("move_warm", True), log=False)
+                           move_warm=a.get("move_warm", True), move_lam=a.get("move_lam"), log=False)
             s_a = summarize(cv_a, creator_names, shown, log=False)
             abl[a["label"]] = {who: {g: s_a["recent"][who].get(g, {}) for g in ("shown", "original", "channels")}
                                for who in ("model", "model_calibrated")}
