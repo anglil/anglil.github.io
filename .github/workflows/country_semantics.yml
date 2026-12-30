@@ -3,7 +3,8 @@ name: Creator predictor country representations
 # Rebuilds the pretrained country vectors the destination model starts from
 # (scripts/build_country_semantics.py): Wikipedia summaries embedded with
 # MiniLM, plus land neighbours from Wikidata. Run by hand; the result is an
-# artifact to review and commit as scripts/country_semantics.{npz,json}.
+# artifact (and base64 in the log) to review and commit as
+# scripts/country_semantics.{npz,json}.
 
 on:
   workflow_dispatch:
@@ -33,6 +34,14 @@ jobs:
 
       - name: Build
         run: python scripts/build_country_semantics.py
+
+      # The files also go into the log (base64), so they can be fetched where
+      # artifact storage is out of reach.
+      - name: Print
+        run: |
+          for f in scripts/country_semantics.npz scripts/country_semantics.json; do
+            echo "BEGIN-B64 $f"; base64 -w 100 "$f"; echo "END-B64 $f"
+          done
 
       - name: Upload
         uses: actions/upload-artifact@v4
