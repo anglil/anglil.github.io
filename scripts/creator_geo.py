@@ -25,9 +25,10 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 _DATA_PATH = Path(__file__).with_name("geo_data.json")
-# Countries read from an upload's opening minutes (narration via YouTube's
-# transcript, or on-screen text) for uploads whose metadata names no place.
-# Country codes only; authoritative over the metadata evidence.
+# Hand labels, authoritative over the metadata evidence: countries read from an
+# upload's opening minutes (narration via YouTube's transcript, or on-screen
+# text) for uploads whose metadata names no place, and countries judged by hand
+# where the metadata points at the wrong one. Country codes, or UNK.
 _OVERRIDES_PATH = Path(__file__).with_name("label_overrides.json")
 
 # ---------------------------------------------------------------------------
@@ -577,7 +578,7 @@ def _load_overrides():
         return {}
     raw = json.loads(_OVERRIDES_PATH.read_text("utf-8"))
     return {vid: rec for vid, rec in raw.get("videos", {}).items()
-            if rec.get("country") in COUNTRIES}
+            if rec.get("country") in COUNTRIES or rec.get("country") == "UNK"}
 
 
 OVERRIDES = _load_overrides()
@@ -823,8 +824,15 @@ def label_corpus(videos_by_creator):
 
         ov = OVERRIDES.get(v.get("video_id"))
         if ov:
-            v["country"], v["label_score"], v["label_source"] = ov["country"], 9.0, "media"
-            summary["media"] += 1
+            # "media": read from the video itself. "review": judged by hand from
+            # the upload's own title and description and the uploads around it,
+            # mostly where the metadata names a country the video wasn't filmed
+            # in (a dish, a person, a match abroad); UNK for uploads filmed in
+            # no single country (compilations, Q&As, channel updates).
+            src = "media" if str(ov.get("evidence", "")).startswith("transcript") else "review"
+            v["country"], v["label_score"], v["label_source"] = (
+                ov["country"], 9.0 if ov["country"] != "UNK" else 0.0, src)
+            summary[src] += 1
         elif score:
             ranked = sorted(score, key=lambda c: (-score[c], best_field[c]))
             top = ranked[0]

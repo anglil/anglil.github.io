@@ -1,7 +1,7 @@
 name: Train & Update Creator Predictor
 
 # Three ways a model gets made:
-#  - every 30 min the watch job asks the YouTube API whether any channel has a
+#  - every 20 min the watch job asks the YouTube API whether any channel has a
 #    long-form upload the published model hasn't seen; if so, the train job
 #    fine-tunes the published model on it and refreshes every forecast;
 #  - every Monday, and on code changes, a full retrain from scratch with the
@@ -24,8 +24,10 @@ on:
         type: string
         default: ""
   schedule:
-    - cron: "0 7 * * 1"      # full retrain + evaluation, Mondays 07:00 UTC
-    - cron: "*/30 * * * *"   # look for new uploads
+    # Off the hour on purpose: GitHub runs schedules best-effort and drops many
+    # of the ones that land on :00 and :30 (Dec 28-30 2026: 7 of ~100 checks ran).
+    - cron: "23 7 * * 1"        # full retrain + evaluation, Mondays 07:23 UTC
+    - cron: "8,28,48 * * * *"   # look for new uploads
   push:
     paths:
       - "scripts/train_and_export.py"
@@ -48,7 +50,7 @@ env:
 
 jobs:
   watch:
-    if: (github.event_name == 'schedule' && github.event.schedule == '*/30 * * * *') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'watch')
+    if: (github.event_name == 'schedule' && github.event.schedule == '8,28,48 * * * *') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'watch')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -122,7 +124,7 @@ jobs:
     needs: watch
     if: >-
       always() && !cancelled() && (
-        (github.event_name == 'schedule' && github.event.schedule == '0 7 * * 1') ||
+        (github.event_name == 'schedule' && github.event.schedule == '23 7 * * 1') ||
         github.event_name == 'push' ||
         (github.event_name == 'workflow_dispatch' && (inputs.mode == 'train' || inputs.mode == 'finetune')) ||
         needs.watch.outputs.new == 'true')

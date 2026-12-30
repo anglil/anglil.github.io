@@ -49,6 +49,9 @@ CREATORS = {
     "lord_miles": "UC0dbzuSRwNiZXfWK05epKUQ",            # @LordMiles
     "dutch_travel_maniac": "UCHFlmhzqSTZf8kjCpI5Y4NA",   # @DutchTravelManiac
     "jacob_laukaitis": "UC6am0tFqAQVqYwF2YV31zZQ",       # @jacoblaukaitis (inactive since ~2020)
+    # Added Dec 30 2026, shown on the page. Ids read from each channel page.
+    "cameron_mye": "UC9ytq424-N0j3o4u0RDXqTA",           # @cameronmye
+    "roy_unemployed": "UCe6ryX5B6TPj4Fl_aDpnmgQ",        # @RoyUnemployed
 }
 # The channels trained on before Dec 2026, for like-for-like comparisons.
 ORIGINAL_CREATORS = ["simon_wilson", "timmy_karter", "gifgas", "sabbatical", "shiey",
@@ -61,7 +64,7 @@ ORIGINAL_CREATORS = ["simon_wilson", "timmy_karter", "gifgas", "sabbatical", "sh
 # the training set down to the ones on display would work against the reason
 # for showing them.
 DISPLAY_CREATORS = ["simon_wilson", "timmy_karter", "gifgas", "sabbatical",
-                    "bald_and_bankrupt", "harald_baldr"]
+                    "bald_and_bankrupt", "harald_baldr", "cameron_mye", "roy_unemployed"]
 
 
 def api_get(path: str, api_key: str, **params):
