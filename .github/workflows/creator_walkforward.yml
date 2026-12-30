@@ -1,0 +1,68 @@
+name: Creator predictor walk-forward test
+
+# Retrains the creator predictor month by month and predicts every upload from
+# only what came before it (scripts/walk_forward.py). Results go to the job log;
+# nothing is published. Separate from the train workflow so a long run never
+# holds up the upload watcher.
+
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "full = walk-forward test; data = print the labelled uploads only"
+        type: choice
+        options: [full, data]
+        default: full
+      start:
+        description: "first month to predict (YYYY-MM)"
+        type: string
+        default: "2018-01"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: creator-walkforward
+  cancel-in-progress: false
+
+jobs:
+  walk-forward:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install
+        env:
+          WF_SCOPE: ${{ inputs.scope }}
+        run: |
+          pip install --upgrade pip
+          if [ "$WF_SCOPE" = "full" ]; then
+            pip install torch --index-url https://download.pytorch.org/whl/cpu
+            pip install sentence-transformers
+          fi
+          pip install isodate requests numpy reverse_geocoder
+
+      - name: Restore cached sentence embeddings
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/creator-emb.npz
+          key: creator-emb-walkforward
+          restore-keys: creator-emb-
+
+      - name: Walk forward
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          WF_SCOPE: ${{ inputs.scope }}
+          WF_START: ${{ inputs.start }}
+          EMB_CACHE: .cache/creator-emb.npz
+          PREV_DIR: /nonexistent
+          OUT_DIR: /tmp/out
+        run: python scripts/walk_forward.py
