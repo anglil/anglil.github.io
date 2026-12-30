@@ -131,7 +131,7 @@ def load_corpus():
         return ({n: d["videos"] for n, d in dump["creators"].items()},
                 {n: d["channel_id"] for n, d in dump["creators"].items()})
     api_key = require_api_key()
-    coverage, out, ids = Counter(), {}, {}
+    coverage, out, ids, failed = Counter(), {}, {}, {}
     for name, spec in CREATORS.items():
         try:
             cid = resolve_channel_id(spec, api_key)
@@ -140,6 +140,18 @@ def load_corpus():
             print(f"[{name}] {cid}: {len(out[name])} long-form uploads", flush=True)
         except SystemExit as exc:
             print(f"[{name}] SKIPPED: {exc}", flush=True)
+            failed[name] = str(exc)
+    # A channel that fails for a passing reason (the API's daily quota, a
+    # server error) would leave a model trained without it, and the upload
+    # watcher would then stop checking that channel. Better to publish nothing
+    # and let the next run retry. (Dec 30 2026: a run during an exhausted
+    # quota published a model of 17 of the 27 channels.) A channel that is
+    # gone (404) is skipped as before.
+    transient = [n for n, e in failed.items()
+                 if any(k in e.lower() for k in ("quota", "ratelimit", "http 5", "timed out", "connection"))]
+    if transient:
+        raise SystemExit(f"YouTube API failed for {len(transient)} channel(s) ({', '.join(transient)}), "
+                         f"most likely the daily quota; stopping without publishing.")
     total = coverage.pop("_total", 0) or 1
     print("  field coverage: " + ", ".join(
         f"{k} {v / total:.1%}" for k, v in sorted(coverage.items(), key=lambda kv: -kv[1])))
