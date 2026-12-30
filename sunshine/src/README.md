@@ -54,6 +54,13 @@ Checks: `node src/check_page_loads.js`, `node src/check_layers_load.js`,
 (or with a GBIF occurrence.txt), and `python3 src/build_fine_coconut.py
 --selftest`.
 
+Paper (Liu, "A thermal envelope for unassisted Cocos nucifera survival"):
+`python3 src/cross_validate.py` reproduces the leave-one-out and spatially
+blocked cross-validation of its § 2.4 and § 3.2 (90/91 and 87/91 over 68
+blocks); `python3 src/figure_world.py` and `python3 src/figure_zooms.py`
+draw Figures 1 and 2 from the committed files alone, at the 7-inch page
+width and 8-point type the journal asks for.
+
 ## Data
 
 - **Source:** NREL National Solar Radiation Database (NSRDB), Physical Solar
