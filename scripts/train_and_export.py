@@ -72,7 +72,7 @@ RECENT_FOLDS = 2           # per-channel report: the last two held-out folds
 FOLD_STARTS = ["2021-08-15", "2022-06-15", "2023-09-01", "2025-02-01"]
 # Ablations, scored on the same folds and not published.
 NEW_FEATURE_COLS = list(range(13, 19))     # stay shares, distinct countries, title cues
-RUN_ABLATIONS = True       # True re-scores the variants below on the same folds (~10 min).
+RUN_ABLATIONS = False      # True re-scores the variants below on the same folds (~10 min).
 # Dec 2026 result for adding channels and the transition prior (held-out
 # Sep 2023 - Dec 2026, with the stay calibration), log loss on the six shown
 # channels / the 17 original ones:
@@ -84,6 +84,16 @@ RUN_ABLATIONS = True       # True re-scores the variants below on the same folds
 # with the prior), so the prior stays off; its plumbing is kept for later tries.
 USE_TRANSITION_PRIOR = False
 USE_NAMED = True           # countries named in the latest uploads' text (cand_feats)
+# Refit the move weights before training (warm_start_move), and per creator?
+# Dec 2026, held-out Sep 2023 - Dec 2026, six shown / 17 original channels,
+# moved-to country in the top 5 (log loss, with the stay calibration):
+#   before                                  29.3% (3.064) / 31.1% (2.656)
+#   named countries, weights untouched      32.8% (3.022) / 34.3% (2.598)  <- kept
+#   named countries, shared weights refit   32.8% (3.022) / 34.1% (2.597)
+#   named countries, per-creator refit      32.8% (3.039) / 34.3% (2.604)
+#   per-creator refit, no named countries   25.8% (3.075) / 30.5% (2.660)
+# Per-creator move weights did not help held out; the refit stays off.
+USE_MOVE_WARM = False
 ABLATIONS = [
     {"label": "before: move weights untouched, no named countries", "move_warm": False, "use_named": False},
     {"label": "named countries, move weights untouched", "move_warm": False, "use_named": True},
@@ -218,12 +228,13 @@ def fold_origins(rows):
 
 
 def cv_eval(all_rows, emb, n_creators, fit_model, predict, label, halflife=None, balance=None,
-            use_trans=None, use_named=None, move_warm=True, move_lam=None, log=True):
+            use_trans=None, use_named=None, move_warm=None, move_lam=None, log=True):
     """Rolling-origin folds for one training configuration. The transition
     prior is rebuilt for each fold from that fold's training windows only."""
     halflife = halflife or HALFLIFE_DAYS
     use_trans = USE_TRANSITION_PRIOR if use_trans is None else use_trans
     use_named = USE_NAMED if use_named is None else use_named
+    move_warm = USE_MOVE_WARM if move_warm is None else move_warm
     if not use_named:
         all_rows = CF.strip_named(all_rows)
     origins = fold_origins(all_rows)
@@ -370,7 +381,7 @@ def full_train(all_rows, emb, creator_names, fit_model, predict):
             rows_a = [r for r in all_rows if r["creator"] in keep] if a.get("only_original") else all_rows
             cv_a = cv_eval(rows_a, emb, len(creator_names), fit_model, predict, a["label"],
                            use_trans=a.get("use_trans"), use_named=a.get("use_named"),
-                           move_warm=a.get("move_warm", True), move_lam=a.get("move_lam"), log=False)
+                           move_warm=a.get("move_warm"), move_lam=a.get("move_lam"), log=False)
             s_a = summarize(cv_a, creator_names, shown, log=False)
             abl[a["label"]] = {who: {g: s_a["recent"][who].get(g, {}) for g in ("shown", "original", "channels")}
                                for who in ("model", "model_calibrated")}
@@ -396,7 +407,7 @@ def full_train(all_rows, emb, creator_names, fit_model, predict):
     epochs = int(np.median(cv["epochs"])) if cv["epochs"] else 30
     print(f"\nfinal fit on all {len(all_rows)} windows (median fold best epoch {epochs}):")
     model, _ = fit_model(final_tr, final_val, emb, len(creator_names), HALFLIFE_DAYS,
-                         max_epochs=max(15, epochs + 10), seed=SEED)
+                         max_epochs=max(15, epochs + 10), seed=SEED, move_warm=USE_MOVE_WARM)
     P_train, _ = predict(model, final_tr, emb)
     metrics["train_fit"] = CF.score(P_train, final_tr, "train (fit check)")
     return model, metrics, summ["spread"], summ["stay_cal"]
