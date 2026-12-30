@@ -54,10 +54,11 @@ title: Creator Predictor
 
   <h2>Next-video destination predictor</h2>
   <p class="lede">
-    Pick a channel. A causal transformer over that creator's last
-    <span id="ctxLen">16</span> uploads predicts which <strong>country</strong> the next
-    video covers, out of <span id="nCountries">245</span>, and when it lands &mdash; running
-    entirely in your browser via <code>onnxruntime-web</code> and <code>Transformers.js</code>.
+    Pick a channel. A model fitted to every upload of <span id="nChannels">27</span> travel
+    channels predicts which <strong>country</strong> the next video covers, out of
+    <span id="nCountries">245</span>, and when it lands. It weighs how often the channel stays
+    put, where it has filmed and which way it is heading, the countries its last uploads name,
+    where other channels are, and which countries resemble the ones it films.
     <span id="trainedStamp" style="white-space: nowrap;"></span>
   </p>
 
@@ -98,13 +99,14 @@ title: Creator Predictor
 
   <p class="foot" id="foot">
     Trained on public upload metadata only &mdash; title, tags, description, runtime,
-    upload date, and uploader-declared locations where present. It forecasts publishing
+    upload date, and uploader-declared locations where present &mdash; with each country also
+    described by its Wikipedia summary. It forecasts publishing
     behaviour, not anyone's movements, and stops at country level by design.
     The expected date and the odds of staying put account for the time already passed
     since the last video: the longer a channel stays quiet, the later the date moves and
     the likelier a move becomes.
-    The model is fine-tuned whenever one of the channels posts a new long-form video
-    (checked every 30 minutes) and retrained from scratch every week.
+    The forecasts are refreshed whenever one of the channels posts a new long-form video
+    (checked every 30 minutes), and the models are retrained from scratch every week.
     <span id="metricsStamp"></span>
   </p>
 </div>
@@ -114,8 +116,6 @@ title: Creator Predictor
   // that fails (CDN blocked, offline, content blocker) would abort the whole
   // module and leave the channel list stuck on "Loading...".
   const CDN = {
-    ort: "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.mjs",
-    tf: "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.1.2",
     geo: "https://cdn.jsdelivr.net/npm/d3-geo@3/+esm",
     topo: "https://cdn.jsdelivr.net/npm/topojson-client@3/+esm",
     atlas: "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json"
@@ -147,9 +147,7 @@ title: Creator Predictor
   const $ = id => document.getElementById(id);
   const setStatus = t => { $("status").textContent = t; };
 
-  let ort = null, pipeline = null, session = null, embedder = null;
   let meta = null, recent = null, countryIndex = null, busy = false, mapState = null, lastDrawn = null;
-  const embCache = new Map();
 
   function el(tag, props = {}, ...kids) {
     const n = document.createElement(tag);
@@ -235,17 +233,6 @@ title: Creator Predictor
     const i = Math.min(STOPS.length - 2, Math.floor(t)), f = t - i;
     const c = STOPS[i].map((v, k) => Math.round(v + (STOPS[i + 1][k] - v) * f));
     return `rgb(${c[0]},${c[1]},${c[2]})`;
-  }
-
-  async function embedTexts(name, vids) {
-    if (embCache.has(name)) return embCache.get(name);
-    const out = [];
-    for (const v of vids) {
-      const e = await embedder(v.embed_text || v.title, { pooling: "mean", normalize: true });
-      out.push(Float32Array.from(e.data));
-    }
-    embCache.set(name, out);
-    return out;
   }
 
   function renderHistory(vids) {
@@ -378,7 +365,7 @@ title: Creator Predictor
 
   // ---- inference -----------------------------------------------------------
   async function predict() {
-    if (busy || !session || !meta) return;
+    if (busy || !meta || !recent) return;
     const name = $("creatorSelect").value;
     const rec = recent && recent[name];
     if (!rec || !rec.videos.length) {
@@ -387,58 +374,24 @@ title: Creator Predictor
       return;
     }
     busy = true;
-    setStatus("Predicting\u2026");
     try {
-      const W = meta.window_size, F = meta.num_features, C = meta.countries.length;
-      const vids = rec.videos.slice(-W), feats = rec.num_feats.slice(-W);
+      const C = meta.countries.length;
+      const vids = rec.videos.slice(-(meta.window_size || 16));
       renderHistory(vids);
-      const embs = await embedTexts(name, vids);
-
-      // Left-pad to the model's context exactly as training does: UNK
-      // country, zero embedding, is_pad = 1.
-      const pad = W - vids.length;
-      const locIds = new BigInt64Array(W);
-      const sem = new Float32Array(W * 384), num = new Float32Array(W * F), hist = new Float32Array(C);
-      for (let i = 0; i < W; i++) {
-        const j = i - pad;
-        if (j < 0) { num[i * F + F - 1] = 1; continue; }
-        locIds[i] = BigInt(countryIndex.get(vids[j].country) ?? 0);
-        sem.set(embs[j], i * 384);
-        num.set(feats[j], i * F);
-      }
-      for (const [iso, n] of Object.entries(rec.hist_counts || {})) {
+      // The forecast as the model gave it when it last updated; the stay odds
+      // are adjusted below for the days elapsed since the last upload.
+      const probs = new Array(C).fill(0);
+      for (const [iso, p] of Object.entries(rec.country_probs || {})) {
         const k = countryIndex.get(iso);
-        if (k !== undefined) hist[k] = n;
+        if (k !== undefined && k > 0) probs[k] = p;
       }
-      // Per-country inputs (newer models): named in the latest upload's text,
-      // named in the last 3 uploads' text, other channels' moves from here.
-      const NC = 3, cand = new Float32Array(C * NC);
-      for (const [iso, row] of Object.entries(rec.cand_feats || {})) {
-        const k = countryIndex.get(iso);
-        if (k !== undefined) for (let j = 0; j < NC; j++) cand[k * NC + j] = row[j] || 0;
-      }
-      const creatorIdx = Math.max(0, meta.creators.indexOf(name));
-      const feeds = {
-        creator_ids: new ort.Tensor("int64", BigInt64Array.from([BigInt(creatorIdx)]), [1]),
-        loc_ids: new ort.Tensor("int64", locIds, [1, W]),
-        semantics: new ort.Tensor("float32", sem, [1, W, 384]),
-        num_feats: new ort.Tensor("float32", num, [1, W, F]),
-        hist_counts: new ort.Tensor("float32", hist, [1, C])
-      };
-      if (session.inputNames.includes("cand_feats")) feeds.cand_feats = new ort.Tensor("float32", cand, [1, C, NC]);
-      else if (session.inputNames.includes("trans_counts")) feeds.trans_counts = new ort.Tensor("float32", new Float32Array(C), [1, C]);
-      const res = await session.run(feeds);
-
-      // The model emits log-probabilities; drop the UNK column and renormalise.
-      const logp = Array.from(res.loc_logits.data);
-      const m = Math.max(...logp);
-      const probs = logp.map(v => Math.exp(v - m));
-      probs[0] = 0;
       const total = probs.reduce((a, b) => a + b, 0);
+      if (!(total > 0)) throw new Error("no forecast on file for this channel yet");
       for (let i = 0; i < C; i++) probs[i] /= total;
+      const logGap = Number.isFinite(rec.log_gap) ? rec.log_gap : null;
 
       const lastKnown = [...vids].reverse().find(v => v.country && v.country !== "UNK");
-      const curIso = lastKnown ? lastKnown.country : null;
+      const curIso = rec.current_country || (lastKnown ? lastKnown.country : null);
       const last = vids[vids.length - 1];
       const lastTs = Date.parse(last.published || `${last.date}T12:00:00Z`);
       const elapsed = Math.max(0, (Date.now() - lastTs) / 86400000);
@@ -450,7 +403,7 @@ title: Creator Predictor
       const curIdx = curIso ? countryIndex.get(curIso) : undefined;
       if (curIdx !== undefined) {
         const p0 = probs[curIdx];
-        const p2 = stayOdds(p0, name, meta.stay_calibration, elapsed, res.pred_log_gap.data[0], sh);
+        const p2 = stayOdds(p0, name, meta.stay_calibration, elapsed, logGap, sh);
         const scale = 1 - p0 > 1e-12 ? (1 - p2) / (1 - p0) : 0;
         for (let i = 0; i < C; i++) if (i !== curIdx) probs[i] *= scale;
         probs[curIdx] = p2;
@@ -488,7 +441,7 @@ title: Creator Predictor
       const timing = $("timing");
       timing.replaceChildren();
       const sp = gs ? (gs[name] || gs._pooled) : { m: 0, s: 0.5 };
-      const centre = res.pred_log_gap.data[0] + sp.m;
+      const centre = (logGap ?? Math.log1p(14)) + sp.m;
       const [d25, d50, d75] = [0.25, 0.5, 0.75].map(p => condDays(p, elapsed, centre, sp.s, sh));
       const dateOf = d => new Date(lastTs + d * 86400000).toISOString().slice(0, 10);
       const ahead = d50 - elapsed;
@@ -545,7 +498,7 @@ title: Creator Predictor
       const usable = (meta.display_creators || meta.creators).filter(c => recent[c] && recent[c].videos.length);
       if (!usable.length) throw new Error("No channels have recent uploads on file.");
       sel.replaceChildren(...usable.map(c => { const o = el("option", { value: c }, pretty(c)); return o; }));
-      $("ctxLen").textContent = meta.window_size;
+      $("nChannels").textContent = meta.creators.length;
       $("nCountries").textContent = meta.countries.length - 1;
       const when = meta.updated_utc || meta.last_trained_utc;
       const trig = (meta.trigger_uploads || []).find(u => !u.simulated);
@@ -580,24 +533,10 @@ title: Creator Predictor
       .then(() => { if (lastDrawn) renderMap(lastDrawn.ranked, lastDrawn.curIso); })
       .catch(() => { mapState = null; });
 
-    // Stage 2 -- the model and the sentence embedder from the CDN.
-    try {
-      setStatus("Loading model\u2026");
-      ort = await import(CDN.ort);
-      ({ pipeline } = await import(CDN.tf));
-      const model = await fetch(`${artifactBase}travel_predictor.onnx?v=${meta.__ver}`).then(r => {
-        if (!r.ok) throw new Error(`travel_predictor.onnx (HTTP ${r.status})`);
-        return r.arrayBuffer();
-      });
-      session = await ort.InferenceSession.create(new Uint8Array(model), { executionProviders: ["wasm"] });
-      embedder = await pipeline("feature-extraction", "Xenova/all-MiniLM-L6-v2", { dtype: "q8" });
-      sel.addEventListener("change", predict);
-      await predict();
-    } catch (err) {
-      setStatus(`Model failed to load: ${err.message}. The prediction engine fetches ` +
-                `onnxruntime-web and Transformers.js from jsDelivr \u2014 a content blocker ` +
-                `or offline session will stop it.`);
-    }
+    // The forecasts are computed when the model updates; the page only
+    // conditions them on the time since each channel's last upload.
+    sel.addEventListener("change", predict);
+    await predict();
   }
 
   init();
