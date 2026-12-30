@@ -363,14 +363,6 @@ def fit_model(train_rows, val_rows, emb, num_creators, halflife_days, max_epochs
     huber = nn.SmoothL1Loss(reduction="none")
     n, batch = len(train_rows), 64
     best_state, best_nll, best_epoch, bad = None, float("inf"), max_epochs, 0
-    if V is not None:
-        # The warm start is a candidate too: training only replaces it if it
-        # does better on the validation windows.
-        model.eval()
-        with torch.no_grad():
-            lp = _forward(model, V, torch.arange(len(val_rows)), emb)[0]
-            best_nll = float((-lp.gather(1, V["y"].unsqueeze(1)).squeeze(1) * wv).sum() / wv.sum())
-        best_state, best_epoch = {k: v.clone() for k, v in model.state_dict().items()}, 0
 
     for epoch in range(max_epochs):
         model.train()

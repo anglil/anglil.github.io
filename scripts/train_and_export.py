@@ -256,6 +256,11 @@ def summarize(cv, creator_names, shown, log=True):
     """Timing spread, stay calibration (kept only if it helps held out) and the
     per-channel report on the last RECENT_FOLDS folds, raw and calibrated."""
     spread, gap_cal = TM.evaluate(cv["gap"], creator_names)
+    # Safety net: a timing head that did not train (Dec 2026: a model kept from
+    # before its first epoch) shows up here first. Better to publish nothing.
+    hold = gap_cal.get("last_fold_holdout", {})
+    if hold.get("n") and not 0.3 <= hold.get("cover50", 0.5) <= 0.7:
+        raise SystemExit(f"timing distribution fails the held-out check ({hold}); not publishing")
     rep_recal = CS.evaluate(cv["stay"], creator_names, spread["shape"], recal=True, focus=shown)
     rep_plain = CS.evaluate(cv["stay"], creator_names, spread["shape"], recal=False, focus=shown)
 
