@@ -99,6 +99,7 @@ def l2_margin(name):
     return float(planes[1][r, c] - l2_floor(np.float32(s["wqn30"]), land))
 
 
+MEASURED = {}
 SITES = json.load(open(os.path.join(SUN, "coconut_fine_sites.json")))["sites"]
 
 
@@ -118,7 +119,7 @@ def subtitle(focus, criterion, extra=""):
 
 
 PANELS = [
-    ("Medell\u00edn, Antioquia", "Medellin", "wqn", "; one 2\u2032 cell, inset 15\u00d7",
+    ("Medell\u00edn, Antioquia", "Medellin", "wqn", "; a {patch} patch, inset {mag}",
      (-77.4, -74.1, 3.0, 7.9),
      [("Medellin", "Medell\u00edn", 1, (-8, -9)), ("Cali", "Cali", 1, (8, 2))]),
     ("Shantou, Guangdong", "Shantou", "l2", "", (115.4, 119.3, 22.2, 25.4),
@@ -228,6 +229,7 @@ def main():
                 cur = trial
         return lines + ([cur] if cur else [])
 
+    subs, insets = {}, {}
     for k, (title, focus, crit, extra, w, sites) in enumerate(PANELS):
         rr, cc = divmod(k, 3)
         x_in = left + cc * (side + colgap)
@@ -245,11 +247,11 @@ def main():
                         arrowprops=(dict(arrowstyle="-", lw=0.5, color="#5b6b77",
                                          shrinkA=1, shrinkB=3.5)
                                     if abs(off[0]) >= 20 else None))
-        sub = wrap(subtitle(focus, crit, extra), side * 72 - 2)
+        sub = wrap(subtitle(focus, crit, extra.format(patch="2\u2032", mag="15\u00d7")), side * 72 - 2)
         assert len(sub) <= 2, f"subtitle needs {len(sub)} lines: {sub}"
-        ax.annotate("\n".join(sub), (0, 1), xycoords="axes fraction", xytext=(0, 3),
+        subs[focus] = (ax, extra, crit, ax.annotate("\n".join(sub), (0, 1), xycoords="axes fraction", xytext=(0, 3),
                     textcoords="offset points", fontsize=FS_TEXT, color="#49606f",
-                    va="bottom", ha="left", linespacing=1.15)
+                    va="bottom", ha="left", linespacing=1.15))
         lift = 3 + len(sub) * FS_TEXT * 1.15 * 1.18 + 2
         ax.annotate("ABCDEF"[k], (0, 1), xycoords="axes fraction", xytext=(0, lift),
                     textcoords="offset points", fontsize=FS_TITLE, fontweight="bold",
@@ -278,6 +280,7 @@ def main():
             for sp in axins.spines.values():
                 sp.set_color(DKGREEN); sp.set_linewidth(0.9)
             ax.indicate_inset_zoom(axins, edgecolor=DKGREEN, lw=0.8, alpha=0.9)
+            insets[focus] = axins
 
     handles = [
         Patch(facecolor=GREEN, edgecolor="none", label="Inside the envelope"),
@@ -292,6 +295,26 @@ def main():
     fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=FS_TEXT, frameon=False,
                bbox_to_anchor=(0.5, 0.004), columnspacing=1.6, handlelength=1.5,
                handletextpad=0.5, labelspacing=0.5)
+
+    # The Medellin subtitle states the size of the admitted patch and the
+    # inset's magnification; both are measured, from the boundary and from
+    # the axes as drawn, rather than typed.
+    fig.canvas.draw()
+    from matplotlib.path import Path as MPath
+    for focus, axins in insets.items():
+        ax, extra, crit, ann = subs[focus]
+        s = SITES[focus]
+        ring = next(r for r in outer if MPath(r).contains_point((s["lon"], s["lat"])))
+        span = 60 * max(max(p[0] for p in ring) - min(p[0] for p in ring),
+                        max(p[1] for p in ring) - min(p[1] for p in ring))
+        per_px = lambda a: (a.get_xlim()[1] - a.get_xlim()[0]) / a.get_window_extent().width
+        mag = per_px(ax) / per_px(axins)
+        text = subtitle(focus, crit, extra.format(patch=f"{span:.0f}\u2032",
+                                                   mag=f"{mag:.0f}\u00d7"))
+        sub = wrap(text, side * 72 - 2)
+        assert len(sub) <= 2, f"subtitle needs {len(sub)} lines: {sub}"
+        ann.set_text("\n".join(sub))
+        MEASURED[focus] = (span, mag)
 
     # nothing may run off the page or into a neighbouring panel's title
     fig.canvas.draw()
@@ -311,7 +334,9 @@ def main():
     print(f"wrote {out}: {WIDTH_IN:.1f} x {height:.2f} in at {dpi} dpi")
     for _, focus, crit, extra, _, _ in PANELS:
         if focus:
-            print(f"  {focus:<10} {subtitle(focus, crit, extra)}")
+            span, mag = MEASURED.get(focus, (None, None))
+            ex = extra.format(patch=f"{span:.0f}\u2032", mag=f"{mag:.0f}\u00d7") if span else extra
+            print(f"  {focus:<10} {subtitle(focus, crit, ex)}")
 
 if __name__ == "__main__":
     main()
