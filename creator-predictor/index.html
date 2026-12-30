@@ -410,11 +410,12 @@ title: Creator Predictor
         const k = countryIndex.get(iso);
         if (k !== undefined) hist[k] = n;
       }
-      // Other channels' moves out of the current country (newer models only).
-      const trans = new Float32Array(C);
-      for (const [iso, n] of Object.entries(rec.trans_counts || {})) {
+      // Per-country inputs (newer models): named in the latest upload's text,
+      // named in the last 3 uploads' text, other channels' moves from here.
+      const NC = 3, cand = new Float32Array(C * NC);
+      for (const [iso, row] of Object.entries(rec.cand_feats || {})) {
         const k = countryIndex.get(iso);
-        if (k !== undefined) trans[k] = n;
+        if (k !== undefined) for (let j = 0; j < NC; j++) cand[k * NC + j] = row[j] || 0;
       }
       const creatorIdx = Math.max(0, meta.creators.indexOf(name));
       const feeds = {
@@ -424,7 +425,8 @@ title: Creator Predictor
         num_feats: new ort.Tensor("float32", num, [1, W, F]),
         hist_counts: new ort.Tensor("float32", hist, [1, C])
       };
-      if (session.inputNames.includes("trans_counts")) feeds.trans_counts = new ort.Tensor("float32", trans, [1, C]);
+      if (session.inputNames.includes("cand_feats")) feeds.cand_feats = new ort.Tensor("float32", cand, [1, C, NC]);
+      else if (session.inputNames.includes("trans_counts")) feeds.trans_counts = new ort.Tensor("float32", new Float32Array(C), [1, C]);
       const res = await session.run(feeds);
 
       // The model emits log-probabilities; drop the UNK column and renormalise.
@@ -554,12 +556,18 @@ title: Creator Predictor
       }
       const m = meta.metrics || {}, rm = m.rolling_origin_mean || {}, bm = m.baseline_frequency_mean || {};
       if (rm.top3 != null) {
-        $("metricsStamp").textContent =
-          ` Tested on uploads held out by date: the actual country is in the top 3 ` +
-          `${Math.round(rm.top3 * 100)}% of the time (counting baseline ${Math.round(bm.top3 * 100)}%), ` +
-          `and the region with the most probability is right ${Math.round(rm.region_top1 * 100)}% of the time. ` +
-          `Staying in the current country is the single most likely outcome for most uploads, so read the ` +
-          `probabilities, not just the top line.`;
+        let txt = ` Tested on uploads held out by date: the actual country is in the top 3 ` +
+          `${Math.round(rm.top3 * 100)}% of the time (counting baseline ${Math.round(bm.top3 * 100)}%)` +
+          (rm.move_top5 != null ? `, and when a channel moves on, the new country is in the top 5 ` +
+            `${Math.round(rm.move_top5 * 100)}% of the time.` : ".");
+        // Forecasts logged when made and scored once the next upload is out.
+        const fc = (m.forward_check || {}).all || {};
+        if (fc.n > 0) {
+          const since = String(m.forward_check.since || "").slice(0, 10);
+          txt += ` Live check since ${since}: the next video's country was in the top 5 for ` +
+            `${Math.round(fc.top5 * fc.n)} of ${fc.n} new upload${fc.n === 1 ? "" : "s"}.`;
+        }
+        $("metricsStamp").textContent = txt;
       }
     } catch (err) {
       sel.replaceChildren(el("option", {}, "Unavailable"));

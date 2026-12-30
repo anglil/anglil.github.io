@@ -52,6 +52,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import creator_geo as G  # noqa: E402
 import creator_features as CF  # noqa: E402
+import creator_forward as FW  # noqa: E402
 import creator_stay as CS  # noqa: E402
 import creator_timing as TM  # noqa: E402
 from creator_data import (CREATORS, DISPLAY_CREATORS, MIN_VIDEOS, ORIGINAL_CREATORS,  # noqa: E402
@@ -71,9 +72,10 @@ RECENT_FOLDS = 2           # per-channel report: the last two held-out folds
 FOLD_STARTS = ["2021-08-15", "2022-06-15", "2023-09-01", "2025-02-01"]
 # Ablations, scored on the same folds and not published.
 NEW_FEATURE_COLS = list(range(13, 19))     # stay shares, distinct countries, title cues
-RUN_ABLATIONS = False      # True re-scores the variants below on the same folds (~10 min).
-# Dec 2026 result (held-out Sep 2023 - Dec 2026, with the stay calibration),
-# log loss on the six shown channels / the 17 original ones:
+RUN_ABLATIONS = True       # True re-scores the variants below on the same folds (~10 min).
+# Dec 2026 result for adding channels and the transition prior (held-out
+# Sep 2023 - Dec 2026, with the stay calibration), log loss on the six shown
+# channels / the 17 original ones:
 #   17 original channels           3.078 / 2.694
 #   17 original + transition prior 3.082 / 2.695
 #   all 27 channels                3.063 / 2.657   <- kept
@@ -81,10 +83,10 @@ RUN_ABLATIONS = False      # True re-scores the variants below on the same folds
 # The moved-to country's top-5 rate for the six stayed at 29% throughout (27.8%
 # with the prior), so the prior stays off; its plumbing is kept for later tries.
 USE_TRANSITION_PRIOR = False
+USE_NAMED = True           # countries named in the latest uploads' text (cand_feats)
 ABLATIONS = [
-    {"label": "17 original channels, no transition prior", "only_original": True, "use_trans": False},
-    {"label": "17 original channels + transition prior", "only_original": True, "use_trans": True},
-    {"label": "all channels, no transition prior", "only_original": False, "use_trans": False},
+    {"label": "before: move weights untouched, no named countries", "move_warm": False, "use_named": False},
+    {"label": "move weights refitted per creator, no named countries", "move_warm": True, "use_named": False},
 ]
 DRY_RUN = os.environ.get("DRY_RUN") == "1"
 TOP_K_COUNTRIES = 8
@@ -214,11 +216,14 @@ def fold_origins(rows):
 
 
 def cv_eval(all_rows, emb, n_creators, fit_model, predict, label, halflife=None, balance=None,
-            use_trans=None, log=True):
+            use_trans=None, use_named=None, move_warm=True, log=True):
     """Rolling-origin folds for one training configuration. The transition
     prior is rebuilt for each fold from that fold's training windows only."""
     halflife = halflife or HALFLIFE_DAYS
     use_trans = USE_TRANSITION_PRIOR if use_trans is None else use_trans
+    use_named = USE_NAMED if use_named is None else use_named
+    if not use_named:
+        all_rows = CF.strip_named(all_rows)
     origins = fold_origins(all_rows)
     cv = {"P": [], "F": [], "rows": [], "stay": [], "gap": [], "metrics": [], "freq": [], "epochs": []}
     for k in range(N_FOLDS):
@@ -231,7 +236,7 @@ def cv_eval(all_rows, emb, n_creators, fit_model, predict, label, halflife=None,
         cv["freq"].append(CF.score(F_base, te_rows, f"fold {k + 1} {span} frequency baseline", log=log))
         inner_tr, inner_val = date_split(tr_rows, 0.90)
         model, best_ep = fit_model(inner_tr, inner_val, emb, n_creators, halflife,
-                                   quiet=True, seed=SEED, balance=balance)
+                                   quiet=True, seed=SEED, balance=balance, move_warm=move_warm)
         P, pg = predict(model, te_rows, emb)
         m = CF.score(P, te_rows, f"fold {k + 1} {span} {label} (ep {best_ep})", log=log)
         m["gap_mae_days"] = round(float(np.abs(pg - np.array([r["raw_gap"] for r in te_rows])).mean()), 2)
@@ -354,9 +359,10 @@ def full_train(all_rows, emb, creator_names, fit_model, predict):
         print("\nablations (held-out " + summ["recent"]["span"] + "; 'cal' = with the stay calibration):")
         for a in ABLATIONS:
             keep = {creator_names.index(c) for c in ORIGINAL_CREATORS if c in creator_names}
-            rows_a = [r for r in all_rows if r["creator"] in keep] if a["only_original"] else all_rows
+            rows_a = [r for r in all_rows if r["creator"] in keep] if a.get("only_original") else all_rows
             cv_a = cv_eval(rows_a, emb, len(creator_names), fit_model, predict, a["label"],
-                           use_trans=a["use_trans"], log=False)
+                           use_trans=a.get("use_trans"), use_named=a.get("use_named"),
+                           move_warm=a.get("move_warm", True), log=False)
             s_a = summarize(cv_a, creator_names, shown, log=False)
             abl[a["label"]] = {who: {g: s_a["recent"][who].get(g, {}) for g in ("shown", "original", "channels")}
                                for who in ("model", "model_calibrated")}
@@ -376,7 +382,8 @@ def full_train(all_rows, emb, creator_names, fit_model, predict):
         metrics["ablations"] = abl
 
     T, Tc = CF.transition_tables(all_rows, len(creator_names))
-    rows_t = CF.attach_transitions(all_rows, T, Tc, USE_TRANSITION_PRIOR)
+    rows_t = CF.attach_transitions(all_rows if USE_NAMED else CF.strip_named(all_rows), T, Tc,
+                                   USE_TRANSITION_PRIOR)
     final_tr, final_val = date_split(rows_t, 0.90)
     epochs = int(np.median(cv["epochs"])) if cv["epochs"] else 30
     print(f"\nfinal fit on all {len(all_rows)} windows (median fold best epoch {epochs}):")
@@ -392,6 +399,11 @@ def main():
     np.random.seed(SEED)
     started = datetime.now(timezone.utc)
     raw, channel_ids = load_corpus()
+    # Forward check: forecasts logged so far, and each upload's text as first seen.
+    fwd_log, snaps = FW.load(PREV_DIR)
+    n_snap = FW.add_snapshots(raw, snaps, started)
+    FW.apply_snapshots(raw, snaps)
+    print(f"text snapshots: {len(snaps)} kept, {n_snap} new")
 
     # ---- labels ----------------------------------------------------------
     summary = G.label_corpus(raw)
@@ -437,7 +449,11 @@ def main():
     # fine-tune and the forecasts (the folds and the final fit in full_train
     # rebuild it from their own training windows).
     T_all, Tc_all = CF.transition_tables(all_rows, len(creator_names))
-    rows_t = CF.attach_transitions(all_rows, T_all, Tc_all, USE_TRANSITION_PRIOR)
+    if not USE_NAMED:
+        last_rows = CF.strip_named(last_rows)
+        forecast_rows = {n: CF.strip_named([r])[0] for n, r in forecast_rows.items()}
+    rows_t = CF.attach_transitions(all_rows if USE_NAMED else CF.strip_named(all_rows), T_all, Tc_all,
+                                   USE_TRANSITION_PRIOR)
     last_rows = CF.attach_transitions(last_rows, T_all, Tc_all, USE_TRANSITION_PRIOR)
     forecast_rows = {n: CF.attach_transitions([r], T_all, Tc_all, USE_TRANSITION_PRIOR)[0]
                      for n, r in forecast_rows.items()}
@@ -557,6 +573,15 @@ def main():
         shown = "  ".join(f"{c['name']} {c['prob']:.0%}" for c in forecasts[name]["top_countries"][:4])
         print(f"  {name:18} now={cur_iso or '?':4} P(stay)={forecasts[name]['p_stay']}  "
               f"next: {shown}  in ~{days:.0f}d ({eta:%Y-%m-%d})")
+        FW.record(fwd_log, name, as_of, as_of.strftime("%Y%m%dT%H%M%SZ"), last, cur_iso,
+                  float(p[cur]) if cur_iso else None, p, CF.VOCAB)
+
+    # ---- forward check: forecasts scored on uploads made after them ---------
+    n_scored = FW.score(fwd_log, per_creator, len(CF.VOCAB))
+    fwd = FW.summary(fwd_log, [c for c in DISPLAY_CREATORS if c in creator_names])
+    metrics["forward_check"] = fwd
+    print(f"\nforward check since {fwd['since']} ({n_scored} newly scored): "
+          f"all {fwd['all']} | six shown {fwd['shown']}")
 
     # ---- export ----------------------------------------------------------------
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -589,9 +614,9 @@ def main():
             "num_feats": [[round(x, 6) for x in row]
                           for row in CF.step_features(vids)[start:]],
             "hist_counts": {CF.VOCAB[j]: int(fr["hist"][j]) for j in np.nonzero(fr["hist"])[0]},
-            # Other creators' moves out of the current country (model input
-            # trans_counts), so the page needs no corpus-wide table.
-            "trans_counts": {CF.VOCAB[j]: int(fr["trans"][j]) for j in np.nonzero(fr["trans"])[0]},
+            # Model input cand_feats, nonzero rows only: countries named in the
+            # latest uploads' text, other creators' moves from the current country.
+            "cand_feats": CF.cand_sparse(fr),
         }
 
     country_info = {c: {"name": G.COUNTRIES[c]["name"], "flag": G.COUNTRIES[c]["flag"],
@@ -631,6 +656,7 @@ def main():
         }, f, indent=1, ensure_ascii=False)
     with open(OUT_DIR / "recent_sequences.json", "w", encoding="utf-8") as f:
         json.dump(recent, f, indent=1, ensure_ascii=False)
+    FW.save(OUT_DIR, fwd_log, snaps)
     with open(OUT_DIR / "forecasts.json", "w", encoding="utf-8") as f:
         json.dump(forecasts, f, indent=2, ensure_ascii=False)
     print(f"\n[{MODE}] wrote {OUT_DIR}/{{travel_predictor.onnx,model_state.pt,metadata.json,"

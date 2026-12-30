@@ -26,6 +26,13 @@ CHANNEL_BALANCE = 0.0   # off: rebalancing channels (0.5) hurt destination ranki
 _PART = re.compile(r"\b(?:part|pt\.?|ep\.?|episode|day|chapter|ph\u1ea7n|t\u1eadp|ng\u00e0y|parte|d[i\u00ed]a|teil)"
                    r"\s*#?\s*(\d{1,3})\b", re.I)
 _FINAL = re.compile(r"\b(?:final|finale|last days?|leaving|goodbye|farewell|my last)\b", re.I)
+_LINK = re.compile(r"https?://|youtu\.?be|www\.", re.I)
+# Candidate-country inputs (model input cand_feats, one row per country):
+# named in the latest upload's text, named in the last 3 uploads' text, and
+# other creators' moves from the current country (transition prior; zeros
+# while USE_TRANSITION_PRIOR is off). Since 2023, the upload before a move
+# named the next country in 15% of moves.
+N_CAND = 3
 EMBED_CHARS = 500       # well inside MiniLM's 256-token window, Python and JS alike
 
 VOCAB = ["UNK"] + G.VOCAB_COUNTRIES
@@ -85,8 +92,36 @@ def prepare(vids):
         v["lat"], v["lon"], v["has_geo"] = float(coords[0]), float(coords[1]), has_geo
         v["country_ff"] = ff_country
         v["region"] = G.region_of(v["country"]) if v["country"] != "UNK" else "UNK"
+        v["named"] = named_countries(v)
         ff_coords, prev_t = coords, t
     return vids
+
+
+def named_countries(v):
+    """Vocabulary indices of the countries an upload's own text names: title,
+    description with the channel's boilerplate removed (creator_geo) and lines
+    holding links dropped ("next episode: <link>" is usually added after the
+    next video is out), and tags. Uses v["text_snapshot"] when present: the
+    text as first seen, before any later edits."""
+    snap = v.get("text_snapshot")
+    if snap:
+        title, desc, tags = snap.get("title") or "", snap.get("description") or "", snap.get("tags") or []
+    else:
+        title, desc, tags = v.get("title") or "", v.get("desc_clean") or "", v.get("tags_clean") or []
+    lines = [ln for ln in desc.splitlines() if ln.strip() and not _LINK.search(ln)]
+    found = set(G.find_flags(title))
+    for part in [title + " \n " + " \n ".join(lines)] + list(tags):
+        found |= {iso for iso, _, _ in G.find_places(part)}
+    return sorted(IDX[i] for i in found if i in IDX)
+
+
+def _named_window(vids, end):
+    """(named in upload end-1, named in uploads end-3 .. end-1) as index lists."""
+    if end <= 0:
+        return [], []
+    last = list(vids[end - 1].get("named", []))
+    recent = sorted({i for v in vids[max(0, end - 3):end] for i in v.get("named", [])})
+    return last, recent
 
 
 def title_cues(title):
@@ -194,8 +229,10 @@ def build_rows(vids, c_idx, emb_offset):
     for end in range(len(vids)):
         if end > 0:
             locs, sem, num, cur = _window(vids, feats, end, emb_offset)
+            named1, named3 = _named_window(vids, end)
             rows.append({
                 "creator": c_idx, "locs": locs, "sem_idx": sem, "num": num,
+                "named1": named1, "named3": named3,
                 "hist": hist.copy(), "y": IDX[vids[end]["country"]], "cur": cur,
                 "y_gap": math.log1p(vids[end]["gap_days"]),
                 "raw_gap": vids[end]["gap_days"], "date": vids[end]["ts"],
@@ -213,7 +250,9 @@ def forecast_row(vids, c_idx, emb_offset):
     for v in vids:
         if v["country"] != "UNK":
             hist[IDX[v["country"]]] += 1
+    named1, named3 = _named_window(vids, len(vids))
     return {"creator": c_idx, "locs": locs, "sem_idx": sem, "num": num, "hist": hist,
+            "named1": named1, "named3": named3,
             "cur": cur, "y": UNK, "y_gap": 0.0, "raw_gap": 0.0, "date": vids[-1]["ts"]}
 
 
@@ -346,6 +385,33 @@ def attach_transitions(rows, T, Tc, use=True):
     """Copies of rows with "trans": other creators' moves out of the current country."""
     return [{**r, "trans": other_moves(T, Tc, r["creator"], r["cur"]) if use else ZERO_C}
             for r in rows]
+
+
+def strip_named(rows):
+    """Copies of rows without the named-country inputs (for ablations)."""
+    return [{**r, "named1": [], "named3": []} for r in rows]
+
+
+def cand_array(rows):
+    """(n, C, N_CAND) float32: named in the last upload, named in the last 3,
+    other creators' moves from the current country (raw counts)."""
+    out = np.zeros((len(rows), C, N_CAND), dtype=np.float32)
+    for i, r in enumerate(rows):
+        if r.get("named1"):
+            out[i, r["named1"], 0] = 1.0
+        if r.get("named3"):
+            out[i, r["named3"], 1] = 1.0
+        tr = r.get("trans")
+        if tr is not None:
+            out[i, :, 2] = tr
+    out[:, UNK, :] = 0.0
+    return out
+
+
+def cand_sparse(row):
+    """{country: [named last, named last 3, other creators' moves]} for nonzero rows."""
+    a = cand_array([row])[0]
+    return {VOCAB[j]: [round(float(x), 4) for x in a[j]] for j in np.nonzero(a.any(1))[0]}
 
 
 def per_channel(P, rows, names, only=None):

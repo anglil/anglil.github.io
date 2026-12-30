@@ -16,11 +16,13 @@ country.
 
 phi(c) are the creator's past visits to c (count, ever-visited), visits in the
 current window, great-circle distance from the current country (linear and a
-short-range bump), same-region, and how often OTHER creators moved from the
-current country to c (an input, trans_counts, computed from the training data). Their global coefficients are warm-started
-from a conditional-logit fit and adjusted per example by the trunk, so with
-~200 countries and ~6k uploads the model starts from the travel structure that
-actually generalises and learns corrections on top. Country embeddings are
+short-range bump), same-region, how often OTHER creators moved from the current
+country to c, and whether the latest uploads' own text names c (the last two
+come in as cand_feats, computed in Python and shipped precomputed to the page).
+Their weights are shared, plus each creator's own offsets (its travel style),
+both fitted as a conditional logit on the training moves before the rest of
+the model trains (warm_start_move), plus per-example corrections from the
+trunk. Country embeddings are
 shared between input and output and carry a geographic component (position on
 the sphere + region), so a country the corpus barely covers still sits near
 its neighbours.
@@ -36,15 +38,17 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 import creator_geo as G
-from creator_features import (C, CONTEXT, NUM_FEATURES, REGION_ONEHOT, REGIONS,
-                              UNK, VOCAB, ZERO_C, training_weights)
+from creator_features import (C, CONTEXT, N_CAND, NUM_FEATURES, REGION_ONEHOT, REGIONS,
+                              UNK, VOCAB, cand_array, training_weights)
 
-N_PHI = 7
-# Warm start from a factorised conditional-logit fit on the corpus (move
-# distribution over c != current): log past visits, ever visited, visits in the
-# window, distance per 1000 km, short-range bump, same region; then how often
-# OTHER creators moved from the current country to c (log), started small.
-INIT_COEF = [0.35, -0.2, 0.6, -0.12, 1.3, 0.75, 0.3]
+N_PHI = 9
+# Starting point for the move weights, refitted on the training moves by
+# warm_start_move(): log past visits, ever visited, visits in the window,
+# distance per 1000 km, short-range bump, same region, how often OTHER creators
+# moved from the current country to c (log), named in the latest upload's text,
+# named in the last 3 uploads' text.
+INIT_COEF = [0.35, -0.2, 0.6, -0.12, 1.3, 0.75, 0.3, 1.0, 1.2]
+MOVE_L2 = 30.0       # pull of each creator's own move weights toward the shared ones
 POP_SCALE = 0.675
 
 
@@ -101,6 +105,10 @@ class UnifiedCreatorPredictor(nn.Module):
         self.stay_hist = nn.Parameter(torch.zeros(()))
         self.stay_home = nn.Parameter(torch.zeros(()))
         self.coef = nn.Parameter(torch.tensor(INIT_COEF, dtype=torch.float32))
+        # Each creator's own move weights (style), as offsets from the shared
+        # ones; fitted with shrinkage by warm_start_move().
+        self.creator_coef = nn.Embedding(num_creators, N_PHI)
+        nn.init.zeros_(self.creator_coef.weight)
         self.coef_head = nn.Linear(d_model, N_PHI)
         nn.init.zeros_(self.coef_head.weight)
         nn.init.zeros_(self.coef_head.bias)
@@ -121,24 +129,13 @@ class UnifiedCreatorPredictor(nn.Module):
     def country_table(self):
         return self.loc_emb.weight + self.geo_proj(self.geo_feats)
 
-    def forward(self, creator_ids, loc_ids, semantics, num_feats, hist_counts, trans_counts):
-        E = self.country_table()                                       # (C, d)
-        pos = torch.arange(loc_ids.shape[1], device=loc_ids.device).unsqueeze(0)
-        x = (E[loc_ids]
-             + self.creator_emb(creator_ids).unsqueeze(1)
-             + self.pos_emb(pos)
-             + self.sem_proj(semantics)
-             + self.num_proj(num_feats))
-        x = self.blocks(self.in_drop(x), mask=self.causal)
-        h = self.norm(x[:, -1])                                        # (B, d)
-
-        # Current country: the last known one in the window (UNK if none).
+    def move_inputs(self, loc_ids, hist_counts, cand_feats):
+        """Current country and the per-candidate features phi (B, C, N_PHI)."""
         known = (loc_ids != UNK).float()
         last = (known * self.pos1).argmax(-1, keepdim=True)
         cur = loc_ids.gather(1, last).squeeze(1)                       # (B,)
         cur_known = (cur != UNK).float().unsqueeze(1)                  # (B, 1)
         is_cur = self.arange_c.unsqueeze(0) == cur.unsqueeze(1)        # (B, C)
-
         ctx = (loc_ids.unsqueeze(-1) == self.arange_c).float().sum(1)  # (B, C)
         u_cur = self.unit[cur]
         chord = (u_cur.unsqueeze(1) - self.unit.unsqueeze(0)).pow(2).sum(-1).sqrt()
@@ -151,9 +148,26 @@ class UnifiedCreatorPredictor(nn.Module):
             dist_km * 0.001 * cur_known,
             torch.exp(dist_km * (-1.0 / 800.0)) * cur_known,
             same_reg * cur_known,
-            torch.log(trans_counts + 1.0) * cur_known,
+            torch.log(cand_feats[..., 2] + 1.0) * cur_known,
+            cand_feats[..., 0],
+            cand_feats[..., 1],
         ], dim=-1)                                                     # (B, C, K)
-        coef = self.coef + self.coef_head(h)                           # (B, K)
+        return phi, cur, cur_known, is_cur
+
+    def forward(self, creator_ids, loc_ids, semantics, num_feats, hist_counts, cand_feats):
+        E = self.country_table()                                       # (C, d)
+        pos = torch.arange(loc_ids.shape[1], device=loc_ids.device).unsqueeze(0)
+        x = (E[loc_ids]
+             + self.creator_emb(creator_ids).unsqueeze(1)
+             + self.pos_emb(pos)
+             + self.sem_proj(semantics)
+             + self.num_proj(num_feats))
+        x = self.blocks(self.in_drop(x), mask=self.causal)
+        h = self.norm(x[:, -1])                                        # (B, d)
+
+        # Current country: the last known one in the window (UNK if none).
+        phi, cur, cur_known, is_cur = self.move_inputs(loc_ids, hist_counts, cand_feats)
+        coef = self.coef + self.creator_coef(creator_ids) + self.coef_head(h)   # (B, K)
         move = ((phi * coef.unsqueeze(1)).sum(-1)
                 + self.out_proj(h) @ E.t()
                 + self.pop)
@@ -184,7 +198,7 @@ def to_tensors(rows):
         "sem_idx": torch.tensor([r["sem_idx"] for r in rows], dtype=torch.long),
         "num": torch.tensor(np.array([r["num"] for r in rows]), dtype=torch.float32),
         "hist": torch.tensor(np.array([r["hist"] for r in rows]), dtype=torch.float32),
-        "trans": torch.tensor(np.array([r.get("trans", ZERO_C) for r in rows]), dtype=torch.float32),
+        "cand": torch.from_numpy(cand_array(rows)),
         "y": torch.tensor([r["y"] for r in rows], dtype=torch.long),
         "y_gap": torch.tensor([r["y_gap"] for r in rows], dtype=torch.float32),
     }
@@ -192,7 +206,7 @@ def to_tensors(rows):
 
 def _forward(model, T, sel, emb):
     return model(T["creator"][sel], T["locs"][sel], emb[T["sem_idx"][sel]],
-                 T["num"][sel], T["hist"][sel], T["trans"][sel])
+                 T["num"][sel], T["hist"][sel], T["cand"][sel])
 
 
 def predict(model, rows, emb, batch=512):
@@ -268,8 +282,49 @@ def _bal(balance):
     return {} if balance is None else {"balance": balance}
 
 
+def warm_start_move(model, rows, num_creators, halflife_days, lam=MOVE_L2, balance=None):
+    """Fit the move part as a conditional logit over countries other than the
+    current one, on the training moves: shared weights on phi, each creator's
+    own weights shrunk toward them (lam), and a scale on the popularity prior.
+    The trunk terms are left at their (near-zero) start. Early stopping keeps
+    the full model to a few epochs, too few to learn these from scratch: in a
+    Dec 2026 test the untouched move weights ranked destinations no better
+    than fixed ones."""
+    rows = [r for r in rows if r["y"] != UNK and r["cur"] != UNK and r["y"] != r["cur"]]
+    if len(rows) < 100:
+        return
+    T = to_tensors(rows)
+    with torch.no_grad():
+        phi, _, _, is_cur = model.move_inputs(T["locs"], T["hist"], T["cand"])
+        invalid = is_cur | (model.arange_c == UNK).unsqueeze(0)
+        pop = model.pop.detach().clone()
+    y, cid = T["y"], T["creator"]
+    w = torch.tensor(training_weights(rows, halflife_days, **_bal(balance)), dtype=torch.float32)
+    coef = model.coef.detach().clone().requires_grad_(True)
+    dev = torch.zeros(num_creators, N_PHI, requires_grad=True)
+    ps = torch.ones((), requires_grad=True)
+    opt = torch.optim.LBFGS([coef, dev, ps], max_iter=200, line_search_fn="strong_wolfe")
+    n = float(len(rows))
+
+    def closure():
+        opt.zero_grad()
+        W = coef + dev[cid]                                            # (N, K)
+        logits = torch.einsum("nck,nk->nc", phi, W) + ps * pop
+        logits = logits.masked_fill(invalid, -1.0e4)
+        nll = F.cross_entropy(logits, y, reduction="none")
+        loss = ((nll * w).sum() + lam * dev.pow(2).sum() + 1e-3 * coef.pow(2).sum()) / n
+        loss.backward()
+        return loss
+
+    opt.step(closure)
+    with torch.no_grad():
+        model.coef.copy_(coef.detach())
+        model.creator_coef.weight.copy_(dev.detach())
+        model.pop.copy_(ps.detach() * pop)
+
+
 def fit_model(train_rows, val_rows, emb, num_creators, halflife_days, max_epochs=80,
-              patience=8, seed=17, quiet=False, balance=None):
+              patience=8, seed=17, quiet=False, balance=None, move_warm=True):
     """Train on train_rows, early-stop on country NLL over val_rows."""
     torch.manual_seed(seed)
     np.random.seed(seed)
@@ -278,10 +333,12 @@ def fit_model(train_rows, val_rows, emb, num_creators, halflife_days, max_epochs
     model = UnifiedCreatorPredictor(num_creators, pop_init_from(train_rows),
                                     creator_stay_logits_from(train_rows, num_creators))
     warm_start_stay(model, train_rows, num_creators, halflife_days, balance=balance)
+    if move_warm:
+        warm_start_move(model, train_rows, num_creators, halflife_days, balance=balance)
     # The handful of head scalars learn fast; the trunk learns slowly and with
     # weight decay, because with ~6k windows it is what overfits first.
     head = {"coef", "pop", "creator_stay.weight", "stay_lin.weight", "stay_hist",
-            "stay_home", "stay_head.bias"}
+            "stay_home", "stay_head.bias", "creator_coef.weight"}
     g_head, g_decay, g_plain = [], [], []
     for name, p in model.named_parameters():
         if name in head:
@@ -306,6 +363,14 @@ def fit_model(train_rows, val_rows, emb, num_creators, halflife_days, max_epochs
     huber = nn.SmoothL1Loss(reduction="none")
     n, batch = len(train_rows), 64
     best_state, best_nll, best_epoch, bad = None, float("inf"), max_epochs, 0
+    if V is not None:
+        # The warm start is a candidate too: training only replaces it if it
+        # does better on the validation windows.
+        model.eval()
+        with torch.no_grad():
+            lp = _forward(model, V, torch.arange(len(val_rows)), emb)[0]
+            best_nll = float((-lp.gather(1, V["y"].unsqueeze(1)).squeeze(1) * wv).sum() / wv.sum())
+        best_state, best_epoch = {k: v.clone() for k, v in model.state_dict().items()}, 0
 
     for epoch in range(max_epochs):
         model.train()
@@ -404,7 +469,7 @@ def finetune_model(model, rows, emb, recent_days=365, halflife_days=90, epochs=3
     newest = max(r["date"] for r in rows)
     ft = [r for r in rows if (newest - r["date"]).days <= recent_days]
     head = {"coef", "pop", "creator_stay.weight", "stay_lin.weight", "stay_hist",
-            "stay_home", "stay_head.bias"}
+            "stay_home", "stay_head.bias", "creator_coef.weight"}
     g_head, g_decay, g_plain = [], [], []
     for name, p in model.named_parameters():
         (g_head if name in head else g_plain if (name.endswith("bias") or "norm" in name)
@@ -442,9 +507,9 @@ def export_onnx(model, path):
     model.eval()
     dummy = (torch.zeros(1, dtype=torch.long), torch.zeros(1, CONTEXT, dtype=torch.long),
              torch.zeros(1, CONTEXT, 384), torch.zeros(1, CONTEXT, NUM_FEATURES),
-             torch.zeros(1, C), torch.zeros(1, C))
+             torch.zeros(1, C), torch.zeros(1, C, N_CAND))
     kwargs = dict(input_names=["creator_ids", "loc_ids", "semantics", "num_feats", "hist_counts",
-                               "trans_counts"],
+                               "cand_feats"],
                   output_names=["loc_logits", "pred_log_gap"], opset_version=17)
     try:
         torch.onnx.export(model, dummy, str(path), dynamo=False, **kwargs)
@@ -467,7 +532,7 @@ def check_onnx_parity(model, path, rows, emb):
         out = sess.run(None, {
             "creator_ids": T["creator"][sel].numpy(), "loc_ids": T["locs"][sel].numpy(),
             "semantics": emb[T["sem_idx"][sel]].numpy(), "num_feats": T["num"][sel].numpy(),
-            "hist_counts": T["hist"][sel].numpy(), "trans_counts": T["trans"][sel].numpy()})
+            "hist_counts": T["hist"][sel].numpy(), "cand_feats": T["cand"][sel].numpy()})
         worst = max(worst, float(np.abs(np.exp(out[0]) - lp.exp().numpy()).max()),
                     float(abs(out[1][0] - g.numpy()[0])))
     return worst
