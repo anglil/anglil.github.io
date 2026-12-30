@@ -114,7 +114,8 @@ def main():
                     "c": name, "id": v["video_id"], "t": v["published"], "y": v["country"],
                     "src": v["label_source"], "n": [CF.VOCAB[j] for j in v.get("named", [])],
                     "g": v["gap_days"], "dur": v.get("duration_min"),
-                    "geo": 1 if v.get("geo") else 0, "title": (v.get("title") or "")[:90]},
+                    "geo": 1 if v.get("geo") else 0, "title": (v.get("title") or "")[:90],
+                    **({"short": 1} if v.get("short") else {})},
                     ensure_ascii=False))
         print("data scope: done")
         return

@@ -83,6 +83,20 @@ DEST_NAMES = ["log visits", "ever visited", "in last 16", "dist/1000", "near", "
 SEM_NAMES = ["resembles channel's countries", "resembles current country", "resembles recent trip",
              "shares a land border"]
 TEXT_NAMES = ["last upload's text reads like it", "last 3 uploads' text reads like it (max)"]
+# Itinerary memory: countries the channel's recent uploads named and it has
+# not filmed since (an announced route, a "coming up" list, a trip plan).
+USE_ITINERARY = False
+ITIN_NAMES = ["named in last 8, not filmed since", "named in last 16, not filmed since",
+              "named in last 64, not filmed since", "mentions not yet followed (decayed)"]
+# Publishing clock: a channel that publishes at a regular local hour reveals
+# the time zone it publishes from, often the next country's before any video
+# from there is out. Local hour of an upload = UTC hour + the filmed country's
+# solar offset (longitude / 15); the channel's usual local hour is their
+# circular mean; the time zone a new upload was published from is that usual
+# hour minus its UTC hour. Weighted by how regular the channel's hour is.
+USE_PUBLISH_CLOCK = False
+CLOCK_NAMES = ["published from its time zone (last upload)", "published from its time zone (last 3)"]
+CLOCK_STAY_NAMES = ["last upload published from away"]
 TEXT_STAY_NAMES = ["last upload's text reads like here, margin over elsewhere"]
 COPY_SOURCES = ["own visits", "own moves from here", "other channels' moves from here", "nearby countries",
                 "what every channel films", "named in recent uploads", "anywhere"]
@@ -197,15 +211,24 @@ class Corpus:
         nd = len(DEST_NAMES) + (len(SEM_NAMES) if sem is not None else 0)
         self.text_col = nd
         nd += len(TEXT_NAMES) if self.text is not None else 0
+        self.itin = USE_ITINERARY and sem is not None
+        self.itin_col = nd
+        nd += len(ITIN_NAMES) if self.itin else 0
+        self.clock = USE_PUBLISH_CLOCK and sem is not None
+        self.clock_col = nd
+        nd += len(CLOCK_NAMES) if self.clock else 0
         self.n_dest = nd
-        self.stay_names = STAY_NAMES + (TEXT_STAY_NAMES if self.text is not None else [])
+        self.stay_names = (STAY_NAMES + (TEXT_STAY_NAMES if self.text is not None else [])
+                           + (CLOCK_STAY_NAMES if USE_PUBLISH_CLOCK and sem is not None else []))
         st = [{"vis": np.zeros(C, np.float32), "reg": np.zeros(NREG, np.float32), "last": np.full(C, -1),
                "k": 0, "cur": 0, "prev_d": 0, "win": deque(maxlen=16), "named": deque(maxlen=3), "pairs": [],
                "dwell": 0, "arrived": None, "prev_t": None, "gap_prev": 7.0, "title": "",
                "trans": np.zeros((C, C), np.float32), "vm": np.zeros((C, 12), np.float32), "runs": [],
                "moves": 0, "new_moves": 0, "since_home": 0,
                "prof": np.zeros(sem.shape[1], np.float32) if sem is not None else None,
-               "trip": deque(maxlen=16), "ids": deque(maxlen=3)} for _ in range(n_channels)]
+               "trip": deque(maxlen=16), "ids": deque(maxlen=3), "mentions": deque(maxlen=64),
+               "local": deque(maxlen=60), "utc": deque(maxlen=3)}
+              for _ in range(n_channels)]
         self._st = st
         g = {"pop": np.zeros(C, np.float32), "trans": np.zeros((C, C), np.float32),
              "win": {60: deque(), 365: deque()}, "tot": {60: np.zeros(C), 365: np.zeros(C)},
@@ -254,6 +277,9 @@ class Corpus:
         s["named"].append([j for j in u.get("n", []) if 0 < j < C])
         s["win"].append(y)
         s["ids"].append(u.get("id"))
+        s["mentions"].append((s["k"], [j for j in u.get("n", []) if 0 < j < C]))
+        utc_h = t.hour + t.minute / 60.0
+        s["utc"].append(utc_h)
         if not y:
             return
         mo = t.month - 1
@@ -271,6 +297,7 @@ class Corpus:
             s["dwell"] += 1
         else:
             s["dwell"], s["arrived"] = 0, t
+        s["local"].append((utc_h + LON[y] / 15.0) % 24)
         s["vis"][y] += 1
         s["reg"][REG[y]] += 1
         s["last"][y] = s["k"]
@@ -379,6 +406,32 @@ class Corpus:
                 margin = float(X[a, self.text_col] - others.max())
             if sims:
                 X[:, self.text_col + 1] = np.max(np.stack(sims), axis=0)
+        if self.itin:
+            k_now, c0 = s["k"], self.itin_col
+            for k_m, named in s["mentions"]:
+                age = k_now - k_m
+                for j in named:
+                    if s["last"][j] >= k_m:         # filmed in or after the upload that named it
+                        continue
+                    if age < 8:
+                        X[j, c0] = 1.0
+                    if age < 16:
+                        X[j, c0 + 1] = 1.0
+                    X[j, c0 + 2] = 1.0
+                    X[j, c0 + 3] += math.exp(-age / 8.0)
+            X[:, c0 + 3] = np.log1p(X[:, c0 + 3])
+        away = 0.0
+        if self.clock and len(s["local"]) >= 10 and s["utc"]:
+            ang = np.array(s["local"]) * (2 * np.pi / 24)
+            sn, cs = np.sin(ang).mean(), np.cos(ang).mean()
+            L, conc = math.atan2(sn, cs) * 24 / (2 * np.pi), math.hypot(sn, cs)
+            tz_last = L - s["utc"][-1]
+            ua = np.array(s["utc"]) * (2 * np.pi / 24)
+            tz_3 = L - math.atan2(np.sin(ua).mean(), np.cos(ua).mean()) * 24 / (2 * np.pi)
+            zone = LON / 15.0
+            X[:, self.clock_col] = conc * np.cos((zone - tz_last) * (2 * np.pi / 24))
+            X[:, self.clock_col + 1] = conc * np.cos((zone - tz_3) * (2 * np.pi / 24))
+            away = conc * (1 - math.cos((zone[a] - tz_last) * (2 * np.pi / 24)))
         X[UNK] = 0.0
         pairs = s["pairs"]
 
@@ -404,7 +457,8 @@ class Corpus:
             float(a in named_last),
             math.log((1 - h) / h), float(bool(ARRIVE.search(s["title"]))),
             float(bool(TRANSIT.search(s["title"]))), float(any(j != a for j in tn)),
-            math.log1p(now[a])] + ([margin] if self.text is not None else []), np.float32)
+            math.log1p(now[a])] + ([margin] if self.text is not None else [])
+            + ([away] if self.clock else []), np.float32)
         return X, xs, a
 
 
@@ -564,7 +618,9 @@ class Model:
 
     def describe(self):
         """Fitted weights in words, for metadata.json."""
-        names = DEST_NAMES + (SEM_NAMES + (TEXT_NAMES if self.cp.text is not None else []) if self.use_sem else [])
+        names = DEST_NAMES + (SEM_NAMES + (TEXT_NAMES if self.cp.text is not None else [])
+                              + (ITIN_NAMES if self.cp.itin else [])
+                              + (CLOCK_NAMES if self.cp.clock else []) if self.use_sem else [])
         out = {"copy_weights": {k: round(float(v), 4) for k, v in zip(COPY_SOURCES + (
                    ["countries like the ones it films"] if self.use_sem else []), self.pi)},
                "blend": {"copy model": COPY_WEIGHT, "choice model": round(1 - COPY_WEIGHT, 4)},

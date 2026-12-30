@@ -9,6 +9,9 @@ from datetime import datetime
 
 MIN_VIDEOS = 10
 MIN_DURATION_MIN = 3.1
+# Experiments only (walk_forward.py, WF_SCOPE=data): also return the short
+# uploads, marked "short": True. Training never sets this.
+KEEP_SHORTS = os.environ.get("KEEP_SHORTS") == "1"
 
 # Either a UC... channel id or {"handle": "..."} resolved against the API.
 # Handles are resolved at runtime; any that fail to resolve, or that have fewer
@@ -141,7 +144,7 @@ def fetch_raw_videos(channel_id: str, api_key: str, field_coverage=None) -> list
             snip = item["snippet"]
             dur_min = isodate.parse_duration(
                 item["contentDetails"]["duration"]).total_seconds() / 60.0
-            if dur_min <= MIN_DURATION_MIN:
+            if dur_min <= MIN_DURATION_MIN and not KEEP_SHORTS:
                 continue
             rec = item.get("recordingDetails", {}) or {}
             geo = rec.get("location") or {}
@@ -169,6 +172,7 @@ def fetch_raw_videos(channel_id: str, api_key: str, field_coverage=None) -> list
                 "geo": [float(geo["latitude"]), float(geo["longitude"])] if has_geo else None,
                 "location_description": rec.get("locationDescription") or None,
                 "recording_date": rec.get("recordingDate") or None,
+                **({"short": True} if dur_min <= MIN_DURATION_MIN else {}),
             })
 
     records.sort(key=lambda r: r["published"])

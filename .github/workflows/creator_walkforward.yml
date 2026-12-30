@@ -25,6 +25,10 @@ on:
         description: "add the upload-text inputs (embeds every upload's text)"
         type: boolean
         default: false
+      shorts:
+        description: "data scope only: also list short uploads"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -74,6 +78,7 @@ jobs:
           WF_SEM: ${{ inputs.semantics && '1' || '0' }}
           WF_TEXT: ${{ inputs.text && '1' || '0' }}
           DEST_EMB_CACHE: .cache/creator-desttext.npz
+          KEEP_SHORTS: ${{ inputs.shorts && inputs.scope == 'data' && '1' || '0' }}
           PREV_DIR: /nonexistent
           OUT_DIR: /tmp/out
         run: python scripts/walk_forward.py
