@@ -6,11 +6,18 @@ title: Readings – Angli Liu
 <div class="wrapper">
   <div class="sidebar">
     <ul>
-      <li><a href="https://tech-stuff-angli.quora.com/" target="_blank">Tech Stuff Blog</a></li>
-      <li><a href="https://anglil.quora.com/" target="_blank">Personal Blog</a></li>
       <li><a href="https://scholar.google.com/citations?user=lNOZAc4AAAAJ&amp;hl=en" target="_blank">Google Scholar</a></li>
-      <li><a href="https://www.amazon.com/stores/Angli-Liu/author/B0H1K6579T" target="_blank">Amazon Author</a></li>
       <li><a href="https://github.com/anglil" target="_blank">GitHub</a></li>
+      <li>
+        <details class="more">
+          <summary><span>more</span></summary>
+          <ul>
+            <li><a href="https://tech-stuff-angli.quora.com/" target="_blank">Tech Stuff Blog</a></li>
+            <li><a href="https://anglil.quora.com/" target="_blank">Personal Blog</a></li>
+            <li><a href="https://www.amazon.com/stores/Angli-Liu/author/B0H1K6579T" target="_blank">Amazon Author</a></li>
+          </ul>
+        </details>
+      </li>
       <li><a href="/notes/"><i>Notes</i></a></li>
       <li><a href="/readings/"><i>Readings</i></a></li>
     </ul>
@@ -70,6 +77,36 @@ title: Readings – Angli Liu
   .sidebar a:hover {
     text-decoration: underline;
     color: #d35400;
+  }
+
+  /* "more": a toggle styled exactly like the links above */
+  .sidebar summary {
+    display: block;
+    width: -moz-fit-content;
+    width: fit-content;
+    cursor: pointer;
+    list-style: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .sidebar summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .sidebar summary span {
+    color: #c4820e;
+    font-size: 13.5px;
+  }
+
+  .sidebar summary:hover span {
+    text-decoration: underline;
+    color: #d35400;
+  }
+
+  .sidebar details ul {
+    margin: 0;
+    padding-left: 1em;
   }
 
   .main {
