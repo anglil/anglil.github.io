@@ -2,11 +2,20 @@
 Unified next-upload predictor for a set of travel channels: which COUNTRY the
 next video covers, and when it is published.
 
-One shared model, not one per creator: creator identity is an embedding.
 Every upload is labelled with an ISO 3166-1 country by creator_geo (uploader
 coordinates, location description, flags and place names in title, tags and
-description, and label_overrides.json); the model predicts a distribution over
-all countries, and regions are only roll-ups of those probabilities.
+description, and label_overrides.json). Two models, both shared across
+channels:
+  - the country: creator_dest's hurdle model (P(stay) by logistic regression;
+    where to, if it moves, by a blend of a copy model and a conditional logit
+    with per-channel coefficients and pretrained country representations).
+    It predicts a distribution over all countries; regions are only roll-ups.
+    Since Dec 2026 it replaces the transformer's country head, which it beat
+    in a month-by-month walk-forward test on every upload since 2018 (the
+    moved-to country in the top 5 for 41.1% of 2,617 moves, against 35.6%;
+    without the country representations 39.6%);
+  - the timing: a causal transformer over the last CONTEXT uploads (creator
+    identity is an embedding), whose timing head is used.
 
 Two modes (TRAIN_MODE):
   full      train from scratch, with rolling-origin evaluation against the
@@ -51,6 +60,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import creator_geo as G  # noqa: E402
+import creator_dest as CD  # noqa: E402
 import creator_features as CF  # noqa: E402
 import creator_forward as FW  # noqa: E402
 import creator_stay as CS  # noqa: E402
@@ -227,10 +237,26 @@ def fold_origins(rows):
     return [next(i for i, r in enumerate(rows) if r["date"] >= st) for st in starts] + [len(rows)]
 
 
+def dest_rows(dm, corpus, rows, fallback):
+    """Country distributions for windows from the destination model, matched by
+    the predicted upload's id; windows it has no inputs for (no earlier
+    country) keep `fallback` (the transformer's)."""
+    P = np.array(fallback, dtype=float, copy=True)
+    hit = [(i, corpus.index[r["vid"]]) for i, r in enumerate(rows) if r.get("vid") in corpus.index]
+    if hit:
+        ii, ee = (np.array(x) for x in zip(*hit))
+        ps, pd = dm.predict_events(ee)
+        P[ii] = dm.full(ps, pd, corpus.cur[ee])
+    return P
+
+
 def cv_eval(all_rows, emb, n_creators, fit_model, predict, label, halflife=None, balance=None,
-            use_trans=None, use_named=None, move_warm=None, move_lam=None, log=True):
+            use_trans=None, use_named=None, move_warm=None, move_lam=None, log=True, corpus=None):
     """Rolling-origin folds for one training configuration. The transition
-    prior is rebuilt for each fold from that fold's training windows only."""
+    prior is rebuilt for each fold from that fold's training windows only.
+    With a corpus, the country distribution is the destination model's
+    (fitted on the uploads before the fold) and the transformer supplies the
+    timing; its own country forecast is scored alongside for comparison."""
     halflife = halflife or HALFLIFE_DAYS
     use_trans = USE_TRANSITION_PRIOR if use_trans is None else use_trans
     use_named = USE_NAMED if use_named is None else use_named
@@ -238,7 +264,9 @@ def cv_eval(all_rows, emb, n_creators, fit_model, predict, label, halflife=None,
     if not use_named:
         all_rows = CF.strip_named(all_rows)
     origins = fold_origins(all_rows)
-    cv = {"P": [], "F": [], "rows": [], "stay": [], "gap": [], "metrics": [], "freq": [], "epochs": []}
+    cv = {"P": [], "F": [], "rows": [], "stay": [], "gap": [], "metrics": [], "freq": [], "epochs": [],
+          "transformer": []}
+    init = None
     for k in range(N_FOLDS):
         tr_rows, te_rows = all_rows[:origins[k]], all_rows[origins[k]:origins[k + 1]]
         T, Tc = CF.transition_tables(tr_rows, n_creators)
@@ -252,6 +280,13 @@ def cv_eval(all_rows, emb, n_creators, fit_model, predict, label, halflife=None,
                                    quiet=True, seed=SEED, balance=balance, move_warm=move_warm,
                                    move_lam=move_lam)
         P, pg = predict(model, te_rows, emb)
+        if corpus is not None:
+            cv["transformer"].append(CF.score(P, te_rows, f"fold {k + 1} {span} transformer (ep {best_ep})",
+                                              log=log))
+            t_k = te_rows[0]["date"].timestamp()
+            dm = CD.Model(corpus).fit(np.nonzero(corpus.t < t_k)[0], t_k, init=init)
+            init = dm.choice
+            P = dest_rows(dm, corpus, te_rows, P)
         m = CF.score(P, te_rows, f"fold {k + 1} {span} {label} (ep {best_ep})", log=log)
         m["gap_mae_days"] = round(float(np.abs(pg - np.array([r["raw_gap"] for r in te_rows])).mean()), 2)
         cv["metrics"].append(m)
@@ -339,7 +374,7 @@ def summarize(cv, creator_names, shown, log=True):
                            "recalibration_kept": use_recal}}
 
 
-def full_train(all_rows, emb, creator_names, fit_model, predict):
+def full_train(all_rows, emb, creator_names, fit_model, predict, corpus=None):
     """Rolling-origin evaluation, then a from-scratch fit on everything.
     Returns (model, metrics, timing spread, stay calibration)."""
     keys = ("top1", "top3", "top5", "nll", "persistence_top1", "move_top5", "move_rate",
@@ -353,10 +388,12 @@ def full_train(all_rows, emb, creator_names, fit_model, predict):
                          f"fold {k + 1} frequency baseline") for k in range(N_FOLDS)]
         return None, {"baseline_frequency_mean": mean_metrics(freq, keys)}, None, None
 
-    cv = cv_eval(all_rows, emb, len(creator_names), fit_model, predict, "model")
+    cv = cv_eval(all_rows, emb, len(creator_names), fit_model, predict, "model", corpus=corpus)
     freq_mean = mean_metrics(cv["freq"], keys)
     model_mean = mean_metrics(cv["metrics"], keys)
     print(f"\n  MEAN frequency baseline: {freq_mean}")
+    if cv["transformer"]:
+        print(f"  MEAN transformer:        {mean_metrics(cv['transformer'], keys)}")
     print(f"  MEAN model:              {model_mean}")
     print("  model - baseline: " + ", ".join(
         f"{k} {model_mean[k] - freq_mean[k]:+.4f}" for k in
@@ -364,6 +401,8 @@ def full_train(all_rows, emb, creator_names, fit_model, predict):
         if model_mean.get(k) is not None and freq_mean.get(k) is not None))
     metrics = {"rolling_origin_mean": model_mean, "rolling_origin_folds": cv["metrics"],
                "baseline_frequency_mean": freq_mean, "baseline_frequency_folds": cv["freq"]}
+    if cv["transformer"]:
+        metrics["transformer_rolling_origin_mean"] = mean_metrics(cv["transformer"], keys)
 
     shown = [c for c in DISPLAY_CREATORS if c in creator_names]
     summ = summarize(cv, creator_names, shown)
@@ -482,6 +521,12 @@ def main():
         print("\nDRY_RUN: stopping before training/export.")
         return
 
+    # Destination model inputs: every upload, in publication order across channels.
+    sem = CD.load_semantics()
+    corpus = CD.from_per_creator(per_creator, creator_names, sem=sem, borders=CD.load_borders())
+    print(f"destination model: {len(corpus.y)} uploads with a known previous country; "
+          f"pretrained country representations {'on' if sem is not None else 'missing'}")
+
     import torch
     from creator_model import (check_onnx_parity, export_onnx, finetune_model, fit_model,
                                load_checkpoint, nll_on, predict, save_checkpoint)
@@ -525,10 +570,22 @@ def main():
             stay_cal = CS.IDENTITY
     else:
         model, metrics, spread, stay_cal = full_train(all_rows, emb, creator_names,
-                                                      fit_model, predict)
+                                                      fit_model, predict, corpus=corpus)
         last_full = started.strftime("%Y-%m-%d %H:%M UTC")
 
+    # The destination model is refitted on every run (seconds), from where the
+    # last run left its country-representation corrections and coefficients.
+    prev_state = read_json(PREV_DIR / "dest_state.json", None)
+    if not (isinstance(prev_state, dict) and prev_state.get("creators") == creator_names):
+        prev_state = None
+    dm = CD.Model(corpus).fit(np.arange(len(corpus.y)), started.timestamp(), init=prev_state)
+    metrics["destination_model"] = dm.describe()
+    print(f"\ndestination model fitted on {len(corpus.y)} uploads "
+          f"({'warm start from the last run' if prev_state else 'cold start'}); copy weights "
+          + ", ".join(f"{k} {v:.2f}" for k, v in metrics["destination_model"]["copy_weights"].items()))
+
     P_last, _ = predict(model, last_rows, emb)
+    P_last = dest_rows(dm, corpus, last_rows, P_last)
     metrics.update({
         "granularity": "country",
         "last_video_per_channel": CF.score(P_last, last_rows, "last video/channel"),
@@ -544,6 +601,14 @@ def main():
     print("\nforecast: next upload for each creator")
     names = list(forecast_rows)
     P_fc, gap_fc = predict(model, [forecast_rows[nm] for nm in names], emb)
+    fc_cur = {}
+    for i, name in enumerate(names):
+        ci = creator_names.index(name)
+        if ci in corpus.fc:
+            X, xs, c0 = corpus.fc[ci]
+            ps, pd = dm.predict(X[None], xs[None], np.array([c0]), np.array([ci]))
+            P_fc[i] = dm.full(ps, pd, np.array([c0]))[0]
+            fc_cur[name] = c0
     forecasts = {}
     as_of = datetime.now(timezone.utc)
     for i, name in enumerate(names):
@@ -551,7 +616,7 @@ def main():
         p[CF.UNK] = 0.0
         p /= p.sum()
         last = per_creator[name][-1]
-        cur = forecast_rows[name]["cur"]
+        cur = fc_cur.get(name, forecast_rows[name]["cur"])
         cur_iso = CF.VOCAB[cur] if cur != CF.UNK else None
         # Stay odds as the page shows them: recalibrated, and conditioned on the
         # days since the last upload (see creator_stay.py).
@@ -622,7 +687,20 @@ def main():
         vids = per_creator[name]
         fr = forecast_rows[name]
         start = max(0, len(vids) - CF.CONTEXT)
+        i_fc = names.index(name)
+        p_raw = P_fc[i_fc].copy()
+        p_raw[CF.UNK] = 0.0
+        p_raw /= p_raw.sum()
+        cur_fc = fc_cur.get(name, fr["cur"])
         recent[name] = {
+            # The forecast the page shows, before it adjusts the stay odds for
+            # the days elapsed: the country distribution as the model gives it
+            # (countries under 1e-6 left out), the current country, and the
+            # timing model's centre, log1p(days to the next upload).
+            "country_probs": {CF.VOCAB[j]: round(float(p_raw[j]), 6) for j in np.argsort(-p_raw)
+                              if j != CF.UNK and p_raw[j] >= 1e-6},
+            "current_country": CF.VOCAB[cur_fc] if cur_fc != CF.UNK else None,
+            "log_gap": round(float(np.log1p(max(-0.999, float(gap_fc[i_fc])))), 6),
             "videos": [{"title": v["title"], "date": v["date"],
                         "published": v["ts"].strftime("%Y-%m-%dT%H:%M:%SZ"),
                         "country": v["country"],
@@ -675,6 +753,8 @@ def main():
         }, f, indent=1, ensure_ascii=False)
     with open(OUT_DIR / "recent_sequences.json", "w", encoding="utf-8") as f:
         json.dump(recent, f, indent=1, ensure_ascii=False)
+    with open(OUT_DIR / "dest_state.json", "w", encoding="utf-8") as f:
+        json.dump(dict(dm.state(), creators=creator_names, updated_utc=updated.strftime("%Y-%m-%d %H:%M UTC")), f)
     FW.save(OUT_DIR, fwd_log, snaps)
     with open(OUT_DIR / "forecasts.json", "w", encoding="utf-8") as f:
         json.dump(forecasts, f, indent=2, ensure_ascii=False)

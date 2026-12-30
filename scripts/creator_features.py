@@ -236,6 +236,7 @@ def build_rows(vids, c_idx, emb_offset):
                 "hist": hist.copy(), "y": IDX[vids[end]["country"]], "cur": cur,
                 "y_gap": math.log1p(vids[end]["gap_days"]),
                 "raw_gap": vids[end]["gap_days"], "date": vids[end]["ts"],
+                "vid": vids[end].get("video_id"),
             })
         if vids[end]["country"] != "UNK":
             hist[IDX[vids[end]["country"]]] += 1

@@ -1,20 +1,26 @@
 """
-Walk-forward test of the creator predictor on every labelled upload.
+Walk-forward test of the creator predictor's country forecast on every
+labelled upload.
 
-For each calendar month from WF_START, the model is trained from scratch on the
-windows of every channel published before that month (validation: the newest
-10% of those) and then predicts each upload published in that month from only
-the uploads before it. No upload is ever predicted by a model that has seen it,
-or anything after it. The baselines get the same treatment: persistence (the
-next video is in the current country) and the frequency baseline (the
-channel's stay rate, then its visit counts plus corpus popularity). The stay
-calibration (creator_stay.py) is fitted on earlier months' walk-forward
-predictions only.
+For each calendar month from WF_START, the destination model (creator_dest.py)
+is fitted on the uploads of every channel published before that month, then
+forecasts each upload published in that month from the inputs it had right
+after the channel's previous upload. No upload is ever predicted by a model
+that has seen it, or anything after it. The frequency baseline gets the same
+treatment (the channel's stay rate, then its visit counts plus corpus
+popularity). The stay calibration (creator_stay.py) is fitted on earlier
+months' walk-forward predictions only, at the moment of the previous upload
+(no elapsed-time update).
+
+(The Dec 30 2026 run of this test on the transformer that preceded the
+destination model is in the creator_walkforward workflow's history:
+moved-to country in the top 5 for 35.6% of 2,617 moves since 2018.)
 
 Output (stdout): one "WF|{json}" line per predicted upload, then summaries per
 channel and per year. WF_SCOPE=data instead prints one "UP|{json}" line per
 upload (channel, date, country label, countries its text names, gap) for
-offline experiments, and stops before any training.
+offline experiments, and stops before any fitting. WF_SEM=0 leaves out the
+pretrained country representations.
 
 Run from the repository root; nothing is published.
 """
@@ -28,6 +34,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import creator_dest as CD  # noqa: E402
 import creator_features as CF  # noqa: E402
 import creator_geo as G  # noqa: E402
 import creator_stay as CS  # noqa: E402
@@ -36,8 +43,8 @@ from creator_data import DISPLAY_CREATORS, MIN_VIDEOS  # noqa: E402
 
 SCOPE = os.environ.get("WF_SCOPE", "full").strip() or "full"
 START = os.environ.get("WF_START", "2018-01").strip() or "2018-01"
-MIN_TRAIN = 800              # windows needed before the first refit
-MAX_EPOCHS = 25
+USE_SEM = os.environ.get("WF_SEM", "1").strip() != "0"
+MIN_TRAIN = 800              # uploads with a known previous country before the first fit
 MIN_CAL = 300                # earlier walk-forward predictions before calibrating
 
 
@@ -109,35 +116,31 @@ def main():
         print("data scope: done")
         return
 
-    import torch
-    from creator_model import fit_model, predict
-    emb_table, offsets = TE.embed_all(per, names)
-    emb = torch.from_numpy(emb_table)
     rows = []
     for c_idx, name in enumerate(names):
-        rows.extend(CF.build_rows(per[name], c_idx, offsets[name]))
+        rows.extend(CF.build_rows(per[name], c_idx, 0))
     rows.sort(key=lambda r: r["date"])
-    T0, Tc0 = CF.transition_tables([], len(names))
-    rows = CF.attach_transitions(rows if TE.USE_NAMED else CF.strip_named(rows), T0, Tc0, False)
-    print(f"windows: {len(rows)} across {len(names)} channels")
+    sem = CD.load_semantics() if USE_SEM else None
+    corpus = CD.from_per_creator(per, names, sem=sem, borders=CD.load_borders() if USE_SEM else None)
+    print(f"windows: {len(rows)} across {len(names)} channels; {len(corpus.y)} uploads with a known "
+          f"previous country; country representations {'on' if sem is not None else 'off'}")
 
     start = datetime.fromisoformat(START + "-01").replace(tzinfo=timezone.utc)
     months = month_starts(max(start, rows[0]["date"]), rows[-1]["date"])
-    records, past_stay = [], []
+    records, past_stay, init = [], [], None
     for m0, m1 in zip(months, months[1:]):
+        tr_ev = np.nonzero(corpus.t < m0.timestamp())[0]
         tr = [r for r in rows if r["date"] < m0]
         te = [r for r in rows if m0 <= r["date"] < m1 and r["y"] != CF.UNK]
-        if len(tr) < MIN_TRAIN or not te:
+        if len(tr_ev) < MIN_TRAIN or not te:
             continue
-        inner_tr, inner_val = TE.date_split(tr, 0.90)
-        model, ep = fit_model(inner_tr, inner_val, emb, len(names), TE.HALFLIFE_DAYS,
-                              max_epochs=MAX_EPOCHS, seed=TE.SEED, quiet=True,
-                              move_warm=TE.USE_MOVE_WARM)
-        P, pg = predict(model, te, emb)
+        dm = CD.Model(corpus, use_sem=USE_SEM).fit(tr_ev, m0.timestamp(), init=init)
+        init = dm.choice
         F = CF.frequency_baseline(tr, te, len(names))
+        P = TE.dest_rows(dm, corpus, te, F)
         # Stay calibration fitted on earlier months' walk-forward predictions only.
         Pc = P.copy()
-        d = CS.collect(P, pg, te)
+        d = CS.collect(P, np.zeros(len(te)), te)
         if sum(len(x["p"]) for x in past_stay) >= MIN_CAL:
             cal = CS.fit(CS._concat(past_stay), names, recal=True)
             p_new = np.array([CS.apply(p, names[c], cal) for p, c in zip(d["p"], d["c"])])
@@ -148,20 +151,18 @@ def main():
         rm, rc, rf = ranks(P, te), ranks(Pc, te), ranks(F, te)
         for i, r in enumerate(te):
             cur = r["cur"]
-            rec = {"c": names[r["creator"]], "d": r["date"].strftime("%Y-%m-%d"),
+            rec = {"c": names[r["creator"]], "d": r["date"].strftime("%Y-%m-%d"), "vid": r.get("vid"),
                    "y": CF.VOCAB[r["y"]], "cur": CF.VOCAB[cur] if cur != CF.UNK else None,
                    "mv": bool(cur != CF.UNK and r["y"] != cur),
                    "named": [CF.VOCAB[j] for j in r.get("named1", [])],
                    "m": rm[i], "mc": rc[i], "f": rf[i],
-                   "km": round(float(CF.DIST_KM[rm[i]["top"], r["y"]])),
-                   "ep": ep, "ntr": len(tr)}
+                   "km": round(float(CF.DIST_KM[rm[i]["top"], r["y"]])), "ntr": len(tr_ev)}
             for k in ("m", "mc", "f"):
                 rec[k] = {kk: vv for kk, vv in rec[k].items() if kk != "top"}
             records.append(rec)
             print("WF|" + json.dumps(rec, ensure_ascii=False))
         mstats = stats([x for x in records if x["d"] >= m0.strftime("%Y-%m-%d")], "mc")
-        print(f"month {m0:%Y-%m}: trained on {len(tr)} windows (best epoch {ep}), predicted {len(te)}: "
-              f"{mstats}", flush=True)
+        print(f"month {m0:%Y-%m}: fitted on {len(tr_ev)} uploads, predicted {len(te)}: {mstats}", flush=True)
 
     # ---- summaries ---------------------------------------------------------
     def table(title, groups):
