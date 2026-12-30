@@ -21,6 +21,10 @@ on:
         description: "use the pretrained country representations"
         type: boolean
         default: true
+      text:
+        description: "add the upload-text inputs (embeds every upload's text)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -44,9 +48,23 @@ jobs:
           cache: "pip"
 
       - name: Install
+        env:
+          WF_TEXT: ${{ inputs.text && '1' || '0' }}
         run: |
           pip install --upgrade pip
+          if [ "$WF_TEXT" = "1" ]; then
+            pip install torch --index-url https://download.pytorch.org/whl/cpu
+            pip install sentence-transformers
+          fi
           pip install isodate requests numpy scipy reverse_geocoder
+
+      - name: Cached upload-text embeddings
+        if: inputs.text
+        uses: actions/cache@v4
+        with:
+          path: .cache/creator-desttext.npz
+          key: creator-desttext-${{ github.run_id }}
+          restore-keys: creator-desttext-
 
       - name: Walk forward
         env:
@@ -54,6 +72,8 @@ jobs:
           WF_SCOPE: ${{ inputs.scope }}
           WF_START: ${{ inputs.start }}
           WF_SEM: ${{ inputs.semantics && '1' || '0' }}
+          WF_TEXT: ${{ inputs.text && '1' || '0' }}
+          DEST_EMB_CACHE: .cache/creator-desttext.npz
           PREV_DIR: /nonexistent
           OUT_DIR: /tmp/out
         run: python scripts/walk_forward.py

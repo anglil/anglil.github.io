@@ -28,6 +28,11 @@ vector, refitted on every training run starting from the previous run's, so
 a country never filmed by a channel still scores by how much it resembles
 the places the channel does film.
 
+Optionally (text_emb), each upload's own text -- title, tags and description,
+without the lines that hold links -- is embedded with the same sentence model
+and compared with every country's vector: how much the latest uploads read
+like each country, as inputs to the choice and stay models.
+
 Every input of an upload is computed as of the channel's previous upload,
 from uploads published before then: what the forecast knows right after the
 previous video. Recency weights: half-life HALFLIFE_DAYS.
@@ -60,6 +65,8 @@ SEM_DIM = 16               # country vectors are projected to this many dimensio
 SEM_LAM = 10.0             # pull of the learned country corrections toward 0
 TASTE_LAM = 30.0           # pull of each channel's taste vector toward the shared one
 SEM_PATH = Path(__file__).resolve().parent / "country_semantics.npz"
+TEXT_CHARS = 1000          # roughly the sentence model's 256-token window
+TEXT_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
 ARRIVE = re.compile(r"\b(?:welcome to|arriv\w*|first (?:day|night|time|impressions?)|day 1|landed|entering|"
                     r"my first)\b", re.I)
@@ -75,6 +82,8 @@ DEST_NAMES = ["log visits", "ever visited", "in last 16", "dist/1000", "near", "
               "never visited x appetite for new", "home x uploads away"]
 SEM_NAMES = ["resembles channel's countries", "resembles current country", "resembles recent trip",
              "shares a land border"]
+TEXT_NAMES = ["last upload's text reads like it", "last 3 uploads' text reads like it (max)"]
+TEXT_STAY_NAMES = ["last upload's text reads like here, margin over elsewhere"]
 COPY_SOURCES = ["own visits", "own moves from here", "other channels' moves from here", "nearby countries",
                 "what every channel films", "named in recent uploads", "anywhere"]
 STAY_NAMES = ["bias", "stay share, last 10", "stay share, last 30", "uploads here", "days here",
@@ -114,6 +123,54 @@ def _title_named(title):
     return [IDX[i] for i in found if i in IDX]
 
 
+def dest_text(v):
+    """An upload's own words for the text inputs: title, tags and description
+    lines without links (a "next episode: <link>" line is usually added after
+    the next video is out), channel boilerplate removed. Uses the text as
+    first seen (v["text_snapshot"]) when there is one."""
+    snap = v.get("text_snapshot")
+    if snap:
+        title, desc, tags = snap.get("title") or "", snap.get("description") or "", snap.get("tags") or []
+    else:
+        title, desc, tags = v.get("title") or "", v.get("desc_clean") or "", v.get("tags_clean") or []
+    lines = [ln.strip() for ln in desc.splitlines() if ln.strip() and not CF._LINK.search(ln)]
+    return f"{title}. {', '.join(tags)}. {' '.join(lines)}"[:TEXT_CHARS]
+
+
+def embed_texts(per_creator, names, cache_path=""):
+    """{video id: unit vector} of dest_text for every upload, embedded with
+    TEXT_MODEL; cached per upload and recomputed only when the text changes."""
+    import hashlib
+    keys, texts = [], []
+    for name in names:
+        for v in per_creator[name]:
+            keys.append(v["video_id"])
+            texts.append(dest_text(v))
+    hashes = [hashlib.sha1(t.encode("utf-8")).hexdigest()[:16] for t in texts]
+    cache = {}
+    if cache_path and Path(cache_path).exists():
+        z = np.load(cache_path, allow_pickle=False)
+        cache = {k: (h, v) for k, h, v in zip(z["keys"], z["hashes"], z["vecs"])}
+    vecs = np.zeros((len(texts), 384), np.float32)
+    need = []
+    for i, (k, h) in enumerate(zip(keys, hashes)):
+        hit = cache.get(k)
+        if hit is not None and hit[0] == h:
+            vecs[i] = hit[1]
+        else:
+            need.append(i)
+    if need:
+        from sentence_transformers import SentenceTransformer
+        vecs[need] = SentenceTransformer(TEXT_MODEL).encode([texts[i] for i in need], normalize_embeddings=True,
+                                                             batch_size=64, show_progress_bar=False)
+    vecs = vecs.astype(np.float16).astype(np.float32)
+    if cache_path:
+        Path(cache_path).parent.mkdir(parents=True, exist_ok=True)
+        np.savez(cache_path, keys=np.array(keys), hashes=np.array(hashes), vecs=vecs.astype(np.float16))
+    print(f"upload texts: {len(need)} embedded, {len(texts) - len(need)} from cache")
+    return dict(zip(keys, vecs))
+
+
 class Corpus:
     """Inputs for every upload of every channel, computed in publication order.
 
@@ -123,10 +180,11 @@ class Corpus:
     whose channel had a known current country; `fc` holds each channel's
     inputs after its newest upload (the forecast)."""
 
-    def __init__(self, ups, n_channels, sem=None, borders=None):
+    def __init__(self, ups, n_channels, sem=None, borders=None, text_emb=None):
         ups = sorted(ups, key=lambda u: u["t"])
         self.n_channels = n_channels
         self.sem = sem
+        self.text = text_emb if (text_emb and sem is not None) else None
         self.borders = borders if borders is not None else np.zeros((C, C), bool)
         self.E16 = None
         if sem is not None:
@@ -137,14 +195,17 @@ class Corpus:
             P[~nz] = 0.0
             self.E16 = (P / max(1e-9, P[nz].std())).astype(np.float32)
         nd = len(DEST_NAMES) + (len(SEM_NAMES) if sem is not None else 0)
+        self.text_col = nd
+        nd += len(TEXT_NAMES) if self.text is not None else 0
         self.n_dest = nd
+        self.stay_names = STAY_NAMES + (TEXT_STAY_NAMES if self.text is not None else [])
         st = [{"vis": np.zeros(C, np.float32), "reg": np.zeros(NREG, np.float32), "last": np.full(C, -1),
                "k": 0, "cur": 0, "prev_d": 0, "win": deque(maxlen=16), "named": deque(maxlen=3), "pairs": [],
                "dwell": 0, "arrived": None, "prev_t": None, "gap_prev": 7.0, "title": "",
                "trans": np.zeros((C, C), np.float32), "vm": np.zeros((C, 12), np.float32), "runs": [],
                "moves": 0, "new_moves": 0, "since_home": 0,
                "prof": np.zeros(sem.shape[1], np.float32) if sem is not None else None,
-               "trip": deque(maxlen=16)} for _ in range(n_channels)]
+               "trip": deque(maxlen=16), "ids": deque(maxlen=3)} for _ in range(n_channels)]
         self._st = st
         g = {"pop": np.zeros(C, np.float32), "trans": np.zeros((C, C), np.float32),
              "win": {60: deque(), 365: deque()}, "tot": {60: np.zeros(C), 365: np.zeros(C)},
@@ -163,7 +224,7 @@ class Corpus:
             self._update(u)
             pending[ci] = self._features(ci, u["t"]) if st[ci]["cur"] else (None, None, 0)
         self.Xd = np.stack(Xd) if Xd else np.zeros((0, C, nd), np.float32)
-        self.Xs = np.array(Xs, np.float32) if Xs else np.zeros((0, len(STAY_NAMES)), np.float32)
+        self.Xs = np.array(Xs, np.float32) if Xs else np.zeros((0, len(self.stay_names)), np.float32)
         self.ci = np.array([m[0] for m in meta], int)
         self.t = np.array([m[1] for m in meta])
         self.y = np.array([m[2] for m in meta], int)
@@ -192,6 +253,7 @@ class Corpus:
         s["title"] = u.get("title") or ""
         s["named"].append([j for j in u.get("n", []) if 0 < j < C])
         s["win"].append(y)
+        s["ids"].append(u.get("id"))
         if not y:
             return
         mo = t.month - 1
@@ -307,6 +369,16 @@ class Corpus:
                 tv = E[trip].mean(0)
                 X[:, 28] = E @ (tv / max(np.linalg.norm(tv), 1e-9))
             X[:, 29] = self.borders[a]
+        margin = 0.0
+        if self.text is not None:
+            sims = [self.sem @ self.text[i] for i in s["ids"] if i in self.text]
+            last = s["ids"][-1] if s["ids"] else None
+            if last in self.text:
+                X[:, self.text_col] = self.sem @ self.text[last]
+                others = np.delete(X[1:, self.text_col], a - 1)
+                margin = float(X[a, self.text_col] - others.max())
+            if sims:
+                X[:, self.text_col + 1] = np.max(np.stack(sims), axis=0)
         X[UNK] = 0.0
         pairs = s["pairs"]
 
@@ -332,7 +404,7 @@ class Corpus:
             float(a in named_last),
             math.log((1 - h) / h), float(bool(ARRIVE.search(s["title"]))),
             float(bool(TRANSIT.search(s["title"]))), float(any(j != a for j in tn)),
-            math.log1p(now[a])], np.float32)
+            math.log1p(now[a])] + ([margin] if self.text is not None else []), np.float32)
         return X, xs, a
 
 
@@ -426,11 +498,12 @@ def fit_choice(X, M, y, w, ci, n_channels, E16=None, init=None, lam=POOL_LAM):
         return obj, np.concatenate([gg.ravel() for gg in grads])
 
     th0 = np.zeros(sum(sizes))
-    if init is not None and init.get("theta") is not None and len(init["theta"]) == len(th0):
+    warm = init is not None and init.get("theta") is not None and len(init["theta"]) == len(th0)
+    if warm:
         th0 = np.asarray(init["theta"], float)
     th = minimize(f, th0, jac=True, method="L-BFGS-B", options={"maxiter": 500}).x
     b, B, u, U, Dl = unpack(th)
-    return {"b": b, "B": B, "u": u, "U": U, "Delta": Dl, "theta": th}
+    return {"b": b, "B": B, "u": u, "U": U, "Delta": Dl, "theta": th, "warm": warm}
 
 
 def choice_probs(X, M, ci, p, E16=None):
@@ -491,13 +564,14 @@ class Model:
 
     def describe(self):
         """Fitted weights in words, for metadata.json."""
-        names = DEST_NAMES + (SEM_NAMES if self.use_sem else [])
+        names = DEST_NAMES + (SEM_NAMES + (TEXT_NAMES if self.cp.text is not None else []) if self.use_sem else [])
         out = {"copy_weights": {k: round(float(v), 4) for k, v in zip(COPY_SOURCES + (
                    ["countries like the ones it films"] if self.use_sem else []), self.pi)},
                "blend": {"copy model": COPY_WEIGHT, "choice model": round(1 - COPY_WEIGHT, 4)},
-               "stay_coefficients": {k: round(float(v), 4) for k, v in zip(STAY_NAMES, self.stay_b)},
+               "stay_coefficients": {k: round(float(v), 4) for k, v in zip(self.cp.stay_names, self.stay_b)},
                "shared_choice_coefficients": {k: round(float(v), 4) for k, v in zip(names, self.choice["b"])},
-               "per_channel_pooling": POOL_LAM, "country_representations": self.use_sem}
+               "per_channel_pooling": POOL_LAM, "country_representations": self.use_sem,
+               "upload_text_inputs": self.use_sem and self.cp.text is not None}
         if self.use_sem:
             corr = np.linalg.norm(self.choice["Delta"], axis=1)
             out["largest_country_corrections"] = [
@@ -505,7 +579,7 @@ class Model:
         return out
 
 
-def from_per_creator(per_creator, names, sem=None, borders=None):
+def from_per_creator(per_creator, names, sem=None, borders=None, text_emb=None):
     """Corpus from train_and_export's prepared uploads ({name: [video]})."""
     ups = []
     for ci, name in enumerate(names):
@@ -513,4 +587,4 @@ def from_per_creator(per_creator, names, sem=None, borders=None):
             ups.append({"c": ci, "id": v["video_id"], "t": v["ts"],
                         "y": IDX.get(v["country"], UNK) if v["country"] != "UNK" else UNK,
                         "n": list(v.get("named", [])), "title": v.get("title") or ""})
-    return Corpus(ups, len(names), sem=sem, borders=borders)
+    return Corpus(ups, len(names), sem=sem, borders=borders, text_emb=text_emb)

@@ -110,6 +110,11 @@ ABLATIONS = [
     {"label": "named countries, shared move weights refitted", "move_warm": True, "use_named": True,
      "move_lam": 1e9},
 ]
+# The destination model's text inputs: each upload's title, tags and
+# description embedded and compared with every country's vector
+# (creator_dest.embed_texts). Off until the walk-forward test says they help.
+USE_TEXT_SIM = False
+DEST_EMB_CACHE = os.environ.get("DEST_EMB_CACHE", "")
 DRY_RUN = os.environ.get("DRY_RUN") == "1"
 TOP_K_COUNTRIES = 8
 TRAINED_IDS_PER_CREATOR = 40      # what watch_uploads.py compares new uploads against
@@ -523,9 +528,11 @@ def main():
 
     # Destination model inputs: every upload, in publication order across channels.
     sem = CD.load_semantics()
-    corpus = CD.from_per_creator(per_creator, creator_names, sem=sem, borders=CD.load_borders())
+    text_emb = CD.embed_texts(per_creator, creator_names, DEST_EMB_CACHE) if USE_TEXT_SIM and sem is not None else None
+    corpus = CD.from_per_creator(per_creator, creator_names, sem=sem, borders=CD.load_borders(), text_emb=text_emb)
     print(f"destination model: {len(corpus.y)} uploads with a known previous country; "
-          f"pretrained country representations {'on' if sem is not None else 'missing'}")
+          f"pretrained country representations {'on' if sem is not None else 'missing'}; "
+          f"upload-text inputs {'on' if corpus.text is not None else 'off'}")
 
     import torch
     from creator_model import (check_onnx_parity, export_onnx, finetune_model, fit_model,
@@ -581,7 +588,7 @@ def main():
     dm = CD.Model(corpus).fit(np.arange(len(corpus.y)), started.timestamp(), init=prev_state)
     metrics["destination_model"] = dm.describe()
     print(f"\ndestination model fitted on {len(corpus.y)} uploads "
-          f"({'warm start from the last run' if prev_state else 'cold start'}); copy weights "
+          f"({'warm start from the last run' if dm.choice['warm'] else 'cold start'}); copy weights "
           + ", ".join(f"{k} {v:.2f}" for k, v in metrics["destination_model"]["copy_weights"].items()))
 
     P_last, _ = predict(model, last_rows, emb)

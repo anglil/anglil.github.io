@@ -20,7 +20,9 @@ Output (stdout): one "WF|{json}" line per predicted upload, then summaries per
 channel and per year. WF_SCOPE=data instead prints one "UP|{json}" line per
 upload (channel, date, country label, countries its text names, gap) for
 offline experiments, and stops before any fitting. WF_SEM=0 leaves out the
-pretrained country representations.
+pretrained country representations; WF_TEXT=1 adds the upload-text inputs
+(each upload's words compared with every country's vector; embeddings cached
+in DEST_EMB_CACHE).
 
 Run from the repository root; nothing is published.
 """
@@ -44,6 +46,7 @@ from creator_data import DISPLAY_CREATORS, MIN_VIDEOS  # noqa: E402
 SCOPE = os.environ.get("WF_SCOPE", "full").strip() or "full"
 START = os.environ.get("WF_START", "2018-01").strip() or "2018-01"
 USE_SEM = os.environ.get("WF_SEM", "1").strip() != "0"
+USE_TEXT = os.environ.get("WF_TEXT", "0").strip() == "1"
 MIN_TRAIN = 800              # uploads with a known previous country before the first fit
 MIN_CAL = 300                # earlier walk-forward predictions before calibrating
 
@@ -121,9 +124,13 @@ def main():
         rows.extend(CF.build_rows(per[name], c_idx, 0))
     rows.sort(key=lambda r: r["date"])
     sem = CD.load_semantics() if USE_SEM else None
-    corpus = CD.from_per_creator(per, names, sem=sem, borders=CD.load_borders() if USE_SEM else None)
+    text_emb = (CD.embed_texts(per, names, os.environ.get("DEST_EMB_CACHE", ""))
+                if USE_TEXT and sem is not None else None)
+    corpus = CD.from_per_creator(per, names, sem=sem, borders=CD.load_borders() if USE_SEM else None,
+                                 text_emb=text_emb)
     print(f"windows: {len(rows)} across {len(names)} channels; {len(corpus.y)} uploads with a known "
-          f"previous country; country representations {'on' if sem is not None else 'off'}")
+          f"previous country; country representations {'on' if sem is not None else 'off'}; "
+          f"upload-text inputs {'on' if corpus.text is not None else 'off'}")
 
     start = datetime.fromisoformat(START + "-01").replace(tzinfo=timezone.utc)
     months = month_starts(max(start, rows[0]["date"]), rows[-1]["date"])
