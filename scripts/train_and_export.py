@@ -71,7 +71,16 @@ RECENT_FOLDS = 2           # per-channel report: the last two held-out folds
 FOLD_STARTS = ["2021-08-15", "2022-06-15", "2023-09-01", "2025-02-01"]
 # Ablations, scored on the same folds and not published.
 NEW_FEATURE_COLS = list(range(13, 19))     # stay shares, distinct countries, title cues
-RUN_ABLATIONS = True       # True re-scores the variants below on the same folds.
+RUN_ABLATIONS = False      # True re-scores the variants below on the same folds (~10 min).
+# Dec 2026 result (held-out Sep 2023 - Dec 2026, with the stay calibration),
+# log loss on the six shown channels / the 17 original ones:
+#   17 original channels           3.078 / 2.694
+#   17 original + transition prior 3.082 / 2.695
+#   all 27 channels                3.063 / 2.657   <- kept
+#   all 27 + transition prior      3.063 / 2.656
+# The moved-to country's top-5 rate for the six stayed at 29% throughout (27.8%
+# with the prior), so the prior stays off; its plumbing is kept for later tries.
+USE_TRANSITION_PRIOR = False
 ABLATIONS = [
     {"label": "17 original channels, no transition prior", "only_original": True, "use_trans": False},
     {"label": "17 original channels + transition prior", "only_original": True, "use_trans": True},
@@ -205,10 +214,11 @@ def fold_origins(rows):
 
 
 def cv_eval(all_rows, emb, n_creators, fit_model, predict, label, halflife=None, balance=None,
-            use_trans=True, log=True):
+            use_trans=None, log=True):
     """Rolling-origin folds for one training configuration. The transition
     prior is rebuilt for each fold from that fold's training windows only."""
     halflife = halflife or HALFLIFE_DAYS
+    use_trans = USE_TRANSITION_PRIOR if use_trans is None else use_trans
     origins = fold_origins(all_rows)
     cv = {"P": [], "F": [], "rows": [], "stay": [], "gap": [], "metrics": [], "freq": [], "epochs": []}
     for k in range(N_FOLDS):
@@ -366,7 +376,7 @@ def full_train(all_rows, emb, creator_names, fit_model, predict):
         metrics["ablations"] = abl
 
     T, Tc = CF.transition_tables(all_rows, len(creator_names))
-    rows_t = CF.attach_transitions(all_rows, T, Tc)
+    rows_t = CF.attach_transitions(all_rows, T, Tc, USE_TRANSITION_PRIOR)
     final_tr, final_val = date_split(rows_t, 0.90)
     epochs = int(np.median(cv["epochs"])) if cv["epochs"] else 30
     print(f"\nfinal fit on all {len(all_rows)} windows (median fold best epoch {epochs}):")
@@ -427,9 +437,10 @@ def main():
     # fine-tune and the forecasts (the folds and the final fit in full_train
     # rebuild it from their own training windows).
     T_all, Tc_all = CF.transition_tables(all_rows, len(creator_names))
-    rows_t = CF.attach_transitions(all_rows, T_all, Tc_all)
-    last_rows = CF.attach_transitions(last_rows, T_all, Tc_all)
-    forecast_rows = {n: CF.attach_transitions([r], T_all, Tc_all)[0] for n, r in forecast_rows.items()}
+    rows_t = CF.attach_transitions(all_rows, T_all, Tc_all, USE_TRANSITION_PRIOR)
+    last_rows = CF.attach_transitions(last_rows, T_all, Tc_all, USE_TRANSITION_PRIOR)
+    forecast_rows = {n: CF.attach_transitions([r], T_all, Tc_all, USE_TRANSITION_PRIOR)[0]
+                     for n, r in forecast_rows.items()}
 
     if DRY_RUN:
         full_train(all_rows, None, creator_names, None, None)
