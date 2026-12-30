@@ -169,6 +169,8 @@ def main():
         print(f"  {'':22}{'n':>6}{'moves':>7} | {'model top1':>10}{'top5':>7}{'move5':>7}{'nll':>7}"
               f" | {'calib nll':>9} | {'freq top1':>9}{'top5':>7}{'move5':>7}{'nll':>7} | {'stay top1':>9}")
         for g, xs in groups:
+            if not xs:          # e.g. a channel with no uploads since 2023
+                continue
             m, c, f = stats(xs, "m"), stats(xs, "mc"), stats(xs, "f")
             stay = np.mean([not x["mv"] for x in xs if x["cur"]]) if xs else 0
             print(f"  {g:22}{m['n']:>6}{m['moves']:>7} | {m['top1']:>10.1%}{m['top5']:>7.1%}"
