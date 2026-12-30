@@ -3,7 +3,11 @@ name: Train & Update Creator Predictor
 # Three ways a model gets made:
 #  - every 20 min the watch job asks the YouTube API whether any channel has a
 #    long-form upload the published model hasn't seen; if so, the train job
-#    fine-tunes the published model on it and refreshes every forecast;
+#    fine-tunes the published model on it and refreshes every forecast.
+#    GitHub runs that schedule best-effort and skips most of it, so an outside
+#    scheduler (cron-job.org) also starts the watch every 30 min, through the
+#    workflow_dispatch API with mode=watch and a token that can only start
+#    this repository's workflows;
 #  - every Monday, and on code changes, a full retrain from scratch with the
 #    rolling-origin evaluation (also resets any fine-tuning drift);
 #  - by hand, from the Actions tab (any mode).
@@ -39,10 +43,10 @@ on:
 permissions:
   contents: write
 
-# Every run publishes to the same branch: one at a time, queued, never cancelled.
-concurrency:
-  group: creator-predictor-${{ github.ref_name }}
-  cancel-in-progress: false
+# Training jobs publish to the same branch, so they run one at a time (see the
+# train job). The checks stay outside that queue: GitHub keeps only one job
+# waiting per queue, so a check arriving every 20-30 minutes would otherwise
+# replace a waiting retrain.
 
 env:
   # master publishes the live model; any other branch publishes a preview.
@@ -130,6 +134,12 @@ jobs:
         needs.watch.outputs.new == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    # One training job at a time. A newer one replaces one still waiting, which
+    # costs little: every run refetches all uploads and runs the latest code (a
+    # full retrain replaced by a fine-tune waits for the next push or Monday).
+    concurrency:
+      group: creator-predictor-${{ github.ref_name }}
+      cancel-in-progress: false
     env:
       TRAIN_MODE: ${{ (needs.watch.outputs.new == 'true' || inputs.mode == 'finetune') && 'finetune' || 'full' }}
       # Passed through the environment, never interpolated into a script:
