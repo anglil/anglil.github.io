@@ -12,17 +12,28 @@ Two tiers, built exactly like the two coastline tiers they are drawn with:
                  coastline10 (build_coastline10.py) is made from
                  ne_10m_coastline; drawn from zoom 6, with the 10m coastline.
 
-Each line keeps two Natural Earth attributes: featurecla (international
-boundary, disputed, line of control, ...) and scalerank, Natural Earth's
-importance rank for the line (0 most important). Natural Earth's own min_zoom
-is 0 for 98% of these lines, so it cannot stagger them; the page instead maps
-scalerank to the zoom at which a line appears, so borders come in as one
-zooms in, the way the city labels do by tier.
+Each line keeps its Natural Earth featurecla (international boundary,
+disputed, line of control, indefinite ...) and a display tier. Natural
+Earth's own min_zoom is 0 for 98% of these lines and its scalerank is 1 for
+99%, so neither can stagger them; the tier is computed here instead, from the
+size of the two countries a border separates, measured by each country's
+total land-border length in the 10m data. A border takes the tier of the
+smaller of its two countries:
+
+  tier 1  both countries have at least 3000 km of land border
+  tier 2  the smaller has 1000-3000 km
+  tier 3  the smaller has under 1000 km (Luxembourg, Andorra, Qatar ...)
+
+so the outlines of large countries come in first and small ones later, the
+way the city labels come in by population. The page maps the tiers to zooms.
+The 50m lines carry no country codes, so each takes the tier of the nearest
+10m border (majority over its vertices). Lease and overlay limits
+(Guantanamo, Baykonur ...) are not country borders and are left out.
 
 Encoding (same varints as coastline10, little-endian base-128, zigzag for
 signed): uvar nClasses, then per class uvar len + UTF-8 name; uvar nLines;
-per line uvar nPoints, uvar class index, uvar scalerank, then
-svar x0, y0 and svar deltas, in units of 1e-5 deg. gzip -9, base64.
+per line uvar nPoints, uvar class index, uvar tier, then svar x0, y0 and
+svar deltas, in units of 1e-5 deg. gzip -9, base64.
 
 Run: python3 src/build_borders.py   (downloads from naciscdn.org once)
 """
@@ -145,14 +156,99 @@ def varint(out, v):
 
 
 Q = 100000
-stats = {'source': 'Natural Earth admin-0 boundary lines, land (public domain)'}
-for scale, tol, rnd in (('50m', 0.02, 3), ('10m', 5e-5, None)):
-    base = f'ne_{scale}_admin_0_boundary_lines_land'
-    lines, fields = read_lines(fetch(scale), base)
-    raw_pts = sum(len(p) for p, _ in lines)
+SKIP = ('lease limit', 'overlay limit')
+TIER_KM = (3000.0, 1000.0)          # tier 1 >= 3000 km, tier 2 >= 1000 km
+
+
+def km_of(pts):
+    L = 0.0
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        c = math.cos(math.radians((y0 + y1) / 2))
+        L += math.hypot((x1 - x0) * c, y1 - y0) * 111.32
+    return L
+
+
+raw = {}
+for scale in ('10m', '50m'):
+    lines, fields = read_lines(fetch(scale), f'ne_{scale}_admin_0_boundary_lines_land')
+    cls_of = lambda a: a.get('FEATURECLA') or a.get('featurecla') or ''
+    raw[scale] = ([(p, a) for p, a in lines
+                   if not any(k in cls_of(a).lower() for k in SKIP)],
+                  fields, len(lines))
+
+# Country size: total land-border length per country, from the 10m lines.
+border_km = Counter()
+for pts, a in raw['10m'][0]:
+    L = km_of(pts)
+    for side in ('ADM0_A3_L', 'ADM0_A3_R'):
+        if a.get(side):
+            border_km[a[side]] += L
+
+
+def tier_of(a):
+    sides = [a.get('ADM0_A3_L'), a.get('ADM0_A3_R')]
+    if not all(sides):
+        return 3
+    small = min(border_km[c] for c in sides)
+    return 1 if small >= TIER_KM[0] else (2 if small >= TIER_KM[1] else 3)
+
+
+tiers10 = [tier_of(a) for _, a in raw['10m'][0]]
+
+# 50m lines carry no country codes: take the tier of the nearest 10m border.
+# Every 10m segment is filed under each grid cell its bounding box touches,
+# so long straight borders (the 49th parallel, the Sahara) are found too.
+CELL = 1.0
+grid = {}
+for li, (pts, _) in enumerate(raw['10m'][0]):
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        for gx in range(math.floor(min(x0, x1) / CELL), math.floor(max(x0, x1) / CELL) + 1):
+            for gy in range(math.floor(min(y0, y1) / CELL), math.floor(max(y0, y1) / CELL) + 1):
+                grid.setdefault((gx, gy), []).append((x0, y0, x1, y1, li))
+
+
+def nearest_line(x, y):
+    c = math.cos(math.radians(y))
+    best, bl = 1e9, None
+    gx, gy = math.floor(x / CELL), math.floor(y / CELL)
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            for x0, y0, x1, y1, li in grid.get((gx + dx, gy + dy), ()):
+                ax, ay, bx, by, px = x0 * c, y0, x1 * c, y1, x * c
+                vx, vy = bx - ax, by - ay
+                t = ((px - ax) * vx + (y - ay) * vy) / (vx * vx + vy * vy or 1e-12)
+                t = max(0.0, min(1.0, t))
+                d = math.hypot(ax + t * vx - px, ay + t * vy - y)
+                if d < best:
+                    best, bl = d, li
+    return bl, best
+
+
+tiers50, unmatched50 = [], 0
+for pts, _ in raw['50m'][0]:
+    # vote with segment midpoints: a line's end vertices sit on tri-points and
+    # coasts, where the nearest 10m border may belong to the next pair
+    votes = Counter()
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        li, d = nearest_line((x0 + x1) / 2, (y0 + y1) / 2)
+        if li is not None and d < 0.5:
+            votes[tiers10[li]] += 1
+    if votes:
+        tiers50.append(votes.most_common(1)[0][0])
+    else:
+        unmatched50 += 1
+        tiers50.append(2)
+
+stats = {'source': 'Natural Earth admin-0 boundary lines, land (public domain)',
+         'tier_rule': 'tier of the smaller neighbour by total land-border km: '
+                      '1 >= %d, 2 >= %d, else 3' % TIER_KM,
+         'border_km_largest': {k: round(v) for k, v in border_km.most_common(12)},
+         'border_km_smallest': {k: round(v) for k, v in
+                                sorted(border_km.items(), key=lambda kv: kv[1])[:20]}}
+for scale, tol, rnd, tiers in (('50m', 0.02, 3, tiers50), ('10m', 5e-5, None, tiers10)):
+    lines, fields, n_all = raw[scale]
     classes, enc = [], []
-    mz_missing = 0
-    for pts, a in lines:
+    for (pts, a), tier in zip(lines, tiers):
         s = simplify(pts, tol)
         if rnd is not None:
             s = [(round(x, rnd), round(y, rnd)) for x, y in s]
@@ -164,20 +260,16 @@ for scale, tol, rnd in (('50m', 0.02, 3), ('10m', 5e-5, None)):
         if len(q) < 2:
             continue
         cls = a.get('FEATURECLA') or a.get('featurecla') or ''
-        sr = a.get('SCALERANK', a.get('scalerank'))
-        if sr is None:
-            mz_missing += 1
-            sr = 0.0
         if cls not in classes:
             classes.append(cls)
-        enc.append((q, classes.index(cls), max(0, int(round(sr))), a))
+        enc.append((q, classes.index(cls), tier))
     buf = bytearray()
     uvarint(buf, len(classes))
     for c in classes:
         b = c.encode('utf-8'); uvarint(buf, len(b)); buf += b
     uvarint(buf, len(enc))
-    for q, ci, sr, _ in enc:
-        uvarint(buf, len(q)); uvarint(buf, ci); uvarint(buf, sr)
+    for q, ci, tier in enc:
+        uvarint(buf, len(q)); uvarint(buf, ci); uvarint(buf, tier)
         varint(buf, q[0][0]); varint(buf, q[0][1])
         for i in range(1, len(q)):
             varint(buf, q[i][0] - q[i - 1][0])
@@ -186,34 +278,21 @@ for scale, tol, rnd in (('50m', 0.02, 3), ('10m', 5e-5, None)):
     b64 = base64.b64encode(gz)
     out = f'../borders{scale[:-1]}.b64'
     open(out, 'wb').write(b64)
-    by_class = Counter()
-    by_sr = Counter()
-    for q, ci, sr, _ in enc:
+    by_class, km_tier = Counter(), Counter()
+    for q, ci, tier in enc:
         by_class[classes[ci]] += 1
-        by_sr[sr] += 1
+        km_tier[tier] += km_of([(x / Q, y / Q) for x, y in q])
     stats[scale] = {
         'file': os.path.basename(out), 'dbf_fields': fields,
         'simplify_tol_deg': tol, 'round_deg': rnd,
-        'lines': len(enc), 'points': sum(len(q) for q, _, _, _ in enc),
-        'raw_points': raw_pts, 'scalerank_missing': mz_missing,
+        'lines_in_source': n_all, 'lines': len(enc),
+        'points': sum(len(q) for q, _, _ in enc),
         'gzip_bytes': len(gz), 'b64_bytes': len(b64),
         'lines_by_class': dict(by_class.most_common()),
-        'lines_by_scalerank': {str(k): v for k, v in sorted(by_sr.items())},
-        'km_by_scalerank': {},
+        'km_by_tier': {str(k): round(v) for k, v in sorted(km_tier.items())},
     }
-    km, pair_km, pair_sr = Counter(), Counter(), {}
-    for q, ci, sr, a in enc:
-        L = 0.0
-        for (x0, y0), (x1, y1) in zip(q, q[1:]):
-            c = math.cos(math.radians((y0 + y1) / 2 / Q))
-            L += math.hypot((x1 - x0) / Q * c, (y1 - y0) / Q) * 111.32
-        km[sr] += L
-        pair = ' / '.join(sorted(filter(None, (a.get('ADM0_A3_L'), a.get('ADM0_A3_R'))))) \
-            or a.get('NAME') or '?'
-        pair_km[pair] += L
-        pair_sr.setdefault(pair, Counter())[sr] += 1
-    stats[scale]['km_by_scalerank'] = {str(k): round(v) for k, v in sorted(km.items())}
-    stats[scale]['pairs'] = {p: {'km': round(v), 'scalerank': dict(pair_sr[p])}
-                             for p, v in pair_km.most_common()}
+    if scale == '50m':
+        stats[scale]['unmatched_to_10m'] = unmatched50
     print(scale, json.dumps(stats[scale], indent=1))
+print(json.dumps({k: stats[k] for k in ('border_km_largest', 'border_km_smallest')}, indent=1))
 json.dump(stats, open('borders_stats.json', 'w'), indent=1)
