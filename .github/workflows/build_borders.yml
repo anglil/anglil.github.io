@@ -1,0 +1,56 @@
+name: Build Country Borders
+
+# Manual only. Downloads Natural Earth's admin-0 boundary lines (land) at
+# 1:10m and 1:50m and writes the two border tiers the sunshine page draws
+# over its World-view coconut layers. Natural Earth is static, so this needs
+# running only when the encoding or the source release changes.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build the border tiers
+        run: python sunshine/src/build_borders.py
+
+      - name: Commit the border tiers
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          FILES="sunshine/borders50.b64 sunshine/borders10.b64 sunshine/src/borders_stats.json"
+          for attempt in 1 2 3; do
+            # Same pattern as build_fine_coconut.yml: move HEAD and the index
+            # to the remote tip without touching the freshly built files, then
+            # stage only those files, so nothing anyone else pushed is undone.
+            git fetch -q origin "$GITHUB_REF_NAME"
+            git reset -q --mixed "origin/$GITHUB_REF_NAME"
+            git add $FILES
+            if git diff --staged --quiet; then
+              echo "border tiers already current on the remote"
+              exit 0
+            fi
+            git commit -q -m "chore: build Natural Earth country border tiers [skip ci]"
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then
+              echo "pushed on attempt $attempt"
+              exit 0
+            fi
+            echo "push attempt $attempt lost the race, retrying"
+            sleep $((attempt * 5))
+          done
+          echo "::error::could not push the border tiers after 3 attempts"
+          exit 1
