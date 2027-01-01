@@ -13,14 +13,15 @@ Two tiers, built exactly like the two coastline tiers they are drawn with:
                  ne_10m_coastline; drawn from zoom 6, with the 10m coastline.
 
 Each line keeps two Natural Earth attributes: featurecla (international
-boundary, disputed, line of control, ...) and min_zoom, the web-map zoom from
-which Natural Earth's cartographers show the line. The page shows a line only
-from its min_zoom on, so borders appear as one zooms in, the way the city
-labels do by tier.
+boundary, disputed, line of control, ...) and scalerank, Natural Earth's
+importance rank for the line (0 most important). Natural Earth's own min_zoom
+is 0 for 98% of these lines, so it cannot stagger them; the page instead maps
+scalerank to the zoom at which a line appears, so borders come in as one
+zooms in, the way the city labels do by tier.
 
 Encoding (same varints as coastline10, little-endian base-128, zigzag for
 signed): uvar nClasses, then per class uvar len + UTF-8 name; uvar nLines;
-per line uvar nPoints, uvar class index, uvar round(10 * min_zoom), then
+per line uvar nPoints, uvar class index, uvar scalerank, then
 svar x0, y0 and svar deltas, in units of 1e-5 deg. gzip -9, base64.
 
 Run: python3 src/build_borders.py   (downloads from naciscdn.org once)
@@ -163,20 +164,20 @@ for scale, tol, rnd in (('50m', 0.02, 3), ('10m', 5e-5, None)):
         if len(q) < 2:
             continue
         cls = a.get('FEATURECLA') or a.get('featurecla') or ''
-        mz = a.get('MIN_ZOOM', a.get('min_zoom'))
-        if mz is None:
+        sr = a.get('SCALERANK', a.get('scalerank'))
+        if sr is None:
             mz_missing += 1
-            mz = 0.0
+            sr = 0.0
         if cls not in classes:
             classes.append(cls)
-        enc.append((q, classes.index(cls), max(0, int(round(10 * mz)))))
+        enc.append((q, classes.index(cls), max(0, int(round(sr))), a))
     buf = bytearray()
     uvarint(buf, len(classes))
     for c in classes:
         b = c.encode('utf-8'); uvarint(buf, len(b)); buf += b
     uvarint(buf, len(enc))
-    for q, ci, mz10 in enc:
-        uvarint(buf, len(q)); uvarint(buf, ci); uvarint(buf, mz10)
+    for q, ci, sr, _ in enc:
+        uvarint(buf, len(q)); uvarint(buf, ci); uvarint(buf, sr)
         varint(buf, q[0][0]); varint(buf, q[0][1])
         for i in range(1, len(q)):
             varint(buf, q[i][0] - q[i - 1][0])
@@ -186,27 +187,33 @@ for scale, tol, rnd in (('50m', 0.02, 3), ('10m', 5e-5, None)):
     out = f'../borders{scale[:-1]}.b64'
     open(out, 'wb').write(b64)
     by_class = Counter()
-    by_mz = Counter()
-    for q, ci, mz10 in enc:
+    by_sr = Counter()
+    for q, ci, sr, _ in enc:
         by_class[classes[ci]] += 1
-        by_mz[mz10 / 10] += 1
+        by_sr[sr] += 1
     stats[scale] = {
         'file': os.path.basename(out), 'dbf_fields': fields,
         'simplify_tol_deg': tol, 'round_deg': rnd,
-        'lines': len(enc), 'points': sum(len(q) for q, _, _ in enc),
-        'raw_points': raw_pts, 'min_zoom_missing': mz_missing,
+        'lines': len(enc), 'points': sum(len(q) for q, _, _, _ in enc),
+        'raw_points': raw_pts, 'scalerank_missing': mz_missing,
         'gzip_bytes': len(gz), 'b64_bytes': len(b64),
         'lines_by_class': dict(by_class.most_common()),
-        'lines_by_min_zoom': {str(k): v for k, v in sorted(by_mz.items())},
-        'km_by_min_zoom': {},
+        'lines_by_scalerank': {str(k): v for k, v in sorted(by_sr.items())},
+        'km_by_scalerank': {},
     }
-    km = Counter()
-    for q, ci, mz10 in enc:
+    km, pair_km, pair_sr = Counter(), Counter(), {}
+    for q, ci, sr, a in enc:
         L = 0.0
         for (x0, y0), (x1, y1) in zip(q, q[1:]):
             c = math.cos(math.radians((y0 + y1) / 2 / Q))
             L += math.hypot((x1 - x0) / Q * c, (y1 - y0) / Q) * 111.32
-        km[mz10 / 10] += L
-    stats[scale]['km_by_min_zoom'] = {str(k): round(v) for k, v in sorted(km.items())}
+        km[sr] += L
+        pair = ' / '.join(sorted(filter(None, (a.get('ADM0_A3_L'), a.get('ADM0_A3_R'))))) \
+            or a.get('NAME') or '?'
+        pair_km[pair] += L
+        pair_sr.setdefault(pair, Counter())[sr] += 1
+    stats[scale]['km_by_scalerank'] = {str(k): round(v) for k, v in sorted(km.items())}
+    stats[scale]['pairs'] = {p: {'km': round(v), 'scalerank': dict(pair_sr[p])}
+                             for p, v in pair_km.most_common()}
     print(scale, json.dumps(stats[scale], indent=1))
 json.dump(stats, open('borders_stats.json', 'w'), indent=1)
