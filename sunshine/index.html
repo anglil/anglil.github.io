@@ -195,7 +195,11 @@
        basemap extent the finer OpenStreetMap coastline/water layer
        (below) replaces both the Natural Earth line and the TIGER
        shoreline, so only one coastline system is drawn there;
-       Natural Earth resumes outside it. County borders/labels:
+       Natural Earth resumes outside it. Country borders (World view,
+       coconut layers only): Natural Earth admin-0 boundary lines in the
+       coastline's two tiers and stroke; large countries' borders appear
+       from zoom 3, mid-sized from 4 and small from 5, and disputed lines,
+       lines of control and indefinite frontiers are dashed. County borders/labels:
        U.S. Census TIGER/Line 2024, with border pieces over water
        faded and dashed once the basemap loads. Labels appear by
        prominence as you zoom and are decluttered so they don't
@@ -874,7 +878,7 @@ function applyViewScope(){
     if(boundaryOn&&G)ensureTempLoaded(true); // a session restored in Bay view
   }
   applyCoconutScope();
-  updateLabels(); drawBay(); scheduleTemp(); scheduleBoundary();
+  updateLabels(); drawBay(); scheduleTemp(); scheduleBoundary(); scheduleBorders();
 }
 // The coconut layers are a world-scale product. The boundary line is
 // already suppressed in Bay view (see drawBoundary), and a coconut tint
@@ -1356,7 +1360,7 @@ function drawBay(){
 }
 function redraw(){
   legend();
-  scheduleTemp();scheduleBoundary();
+  scheduleTemp();scheduleBoundary();scheduleBorders();
   if(tempLayer)return; // opaque temp canvas covers sunshine panes;
   // sunshine state (metric/period) is preserved and redrawn on return
   if(viewMode!=='bayarea'){ // Bay view: Bay layer only, no world redraw/fetch
@@ -3554,6 +3558,7 @@ function updateCoastTier(){
   if(fine&&map.hasLayer(coastOld))map.removeLayer(coastOld);
   if(!fine&&!map.hasLayer(coastOld))coastOld.addTo(map);
   if(coastLayer)coastLayer._schedule();
+  if(borderLayer)borderLayer._schedule();
 }
 fetch('coastline_global.geojson').then(r=>r.json()).then(cj=>{
   coastOldRaw=cj;refreshCoastOld();
@@ -3561,6 +3566,146 @@ fetch('coastline_global.geojson').then(r=>r.json()).then(cj=>{
 loadCoast().then(()=>{coastFineOK=true;updateCoastTier();})
   .catch(()=>{coastFineOK=false;updateCoastTier();});
 map.on('zoomend',updateCoastTier);
+// ---------- Country borders: World-view coconut layers only ----------
+// Natural Earth admin-0 boundary lines on land (src/build_borders.py), kept
+// in the coastline's two tiers and drawn in its stroke: the 50m tier,
+// generalized like coastline_global.geojson, below zoom 6 and the 10m tier
+// from zoom 6, switching where the coastline switches (updateCoastTier).
+// Borders come in as one zooms in, the way the city labels do: every line
+// carries a tier from the size of the smaller country it bounds, so large
+// countries' borders appear at zoom 3, mid-sized at 4 and small at 5.
+// Disputed lines, lines of control and indefinite frontiers are dashed.
+// Only while a coconut layer is selected in World view: the sunshine
+// layers and Bay view neither load nor draw them.
+const BORDER_TIER_MINZOOM={1:3,2:4,3:5};
+const BORDER_DASH=/disputed|line of control|indefinite|indeterminant|unrecognized/i;
+const BORDERS={}, bordersAsked={};      // keyed '50' and '10', fetched on first use
+let borderLayer=null;
+function bordersWanted(){return viewMode!=='bayarea'&&!!tempLayer;}
+async function loadBorderScale(scale){
+  const txt=await (await fetch('borders'+scale+'.b64')).text();
+  const stream=new Blob([b64PartsToBytes([txt])]).stream()
+    .pipeThrough(new DecompressionStream('gzip'));
+  const buf=new Uint8Array(await new Response(stream).arrayBuffer());
+  let pos=0;
+  const uvar=()=>{let v=0,s=0;while(true){const b=buf[pos++];
+    v|=(b&0x7f)<<s; if(!(b&0x80))return v>>>0; s+=7;}};
+  const svar=()=>{const v=uvar();return (v>>>1)^-(v&1);};
+  const td=new TextDecoder(), dashCls=[];
+  for(let c=0,nc=uvar();c<nc;c++){
+    const len=uvar();
+    dashCls.push(BORDER_DASH.test(td.decode(buf.subarray(pos,pos+len))));
+    pos+=len;
+  }
+  const nLines=uvar(), lon=[], lat=[], lines=[];
+  for(let li=0;li<nLines;li++){
+    const n=uvar(), ci=uvar(), tier=uvar(), start=lon.length;
+    let x=svar(), y=svar(), x0=x, x1=x, y0=y, y1=y;
+    lon.push(x); lat.push(y);
+    for(let k=1;k<n;k++){
+      x+=svar(); y+=svar(); lon.push(x); lat.push(y);
+      if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y;
+    }
+    lines.push({start,end:lon.length,tier,dash:dashCls[ci],
+                w:x0/1e5,e:x1/1e5,s:y0/1e5,n:y1/1e5});
+  }
+  BORDERS[scale]={lon:Int32Array.from(lon),lat:Int32Array.from(lat),lines};
+}
+function askBorders(scale){
+  if(bordersAsked[scale])return;
+  bordersAsked[scale]=true;
+  loadBorderScale(scale).then(()=>{if(borderLayer)borderLayer._schedule();})
+    .catch(()=>{});
+}
+// The coastline's stroke in the tier being drawn. Below zoom 6 that is the
+// 50m GeoJSON layer, whose weight is fixed when the layer is built, so it
+// is read from the layer itself rather than recomputed.
+function coastStroke(fine,z){
+  if(fine)return {color:'rgba(47,93,122,0.85)',
+    width:z<=3?0.8:(z<=6?1.0:(z<=8?1.3:(z<=11?1.5:1.8)))};
+  let w=z<=3?0.8:(z<=6?1.0:1.3);
+  try{const ls=coastOld&&coastOld.getLayers();
+      if(ls&&ls.length&&ls[0].options.weight)w=ls[0].options.weight;}catch(e){}
+  return {color:'rgba(47,93,122,0.75)',width:w};
+}
+const BorderLayer=L.Layer.extend({
+  onAdd(m){
+    this._map=m;
+    this._canvas=L.DomUtil.create('canvas','',m.getPane('coastPane'));
+    this._canvas.style.position='absolute';
+    this._raf=0;
+    this._reset=()=>this._schedule();
+    m.on('move zoom resize',this._reset);
+    this._schedule();
+  },
+  onRemove(m){
+    m.off('move zoom resize',this._reset);
+    L.DomUtil.remove(this._canvas);
+  },
+  _schedule(){
+    if(this._raf)return;
+    this._raf=requestAnimationFrame(()=>{this._raf=0;if(this._map)this._draw();});
+  },
+  _draw(){
+    const m=this._map, size=m.getSize(), dpr=CANVAS_DPR, cv=this._canvas;
+    const z=m.getZoom(), fine=coastFineOK&&z>=6;
+    if(fine&&bordersWanted())askBorders('10');
+    const B=fine?(BORDERS['10']||BORDERS['50']):(BORDERS['50']||BORDERS['10']);
+    if(!bordersWanted()||!B||z<BORDER_TIER_MINZOOM[1]){
+      if(cv.width||cv.height){cv.width=0;cv.height=0;}
+      return;
+    }
+    if(cv.width!==size.x*dpr||cv.height!==size.y*dpr){
+      cv.width=size.x*dpr; cv.height=size.y*dpr;
+      cv.style.width=size.x+'px'; cv.style.height=size.y+'px';
+    }
+    const p=m.containerPointToLayerPoint([0,0]);
+    L.DomUtil.setPosition(cv,p);
+    const ctx=cv.getContext('2d');
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,size.x,size.y);
+    const scale=256*Math.pow(2,z), origin=m.getPixelOrigin();
+    const b=m.getBounds().pad(0.08);
+    const W=b.getWest(), E=b.getEast(), S=b.getSouth(), N=b.getNorth();
+    const projX=(lonQ,shift)=>(lonQ/100000+shift+180)/360*scale-origin.x;
+    const projY=latQ=>{
+      const lat=Math.max(-85.0511,Math.min(85.0511,latQ/100000));
+      const s=Math.sin(lat*Math.PI/180);
+      return (0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*scale-origin.y;
+    };
+    ctx.translate(-p.x,-p.y);
+    const solid=new Path2D(), dashed=new Path2D();
+    for(const ln of B.lines){
+      if(z<BORDER_TIER_MINZOOM[ln.tier]||ln.n<S||ln.s>N)continue;
+      for(const shift of [-360,0,360]){
+        if(ln.e+shift<W||ln.w+shift>E)continue;
+        const path=ln.dash?dashed:solid;
+        let px=projX(B.lon[ln.start],shift), py=projY(B.lat[ln.start]);
+        path.moveTo(px,py);
+        for(let i=ln.start+1;i<ln.end;i++){
+          const cx=projX(B.lon[i],shift), cy=projY(B.lat[i]);
+          // the coastline's decimation: emit once moved ~1 screen pixel,
+          // so every vertex shows at high zoom
+          if(i===ln.end-1||Math.abs(cx-px)>=0.8||Math.abs(cy-py)>=0.8){
+            path.lineTo(cx,cy); px=cx; py=cy;
+          }
+        }
+      }
+    }
+    const st=coastStroke(fine,z);
+    ctx.strokeStyle=st.color; ctx.lineWidth=st.width;
+    ctx.lineJoin='round'; ctx.lineCap='round';
+    ctx.stroke(solid);
+    ctx.setLineDash([4,3]); ctx.stroke(dashed); ctx.setLineDash([]);
+  }
+});
+function scheduleBorders(){
+  if(bordersWanted()){
+    askBorders('50');
+    if(!borderLayer)borderLayer=new BorderLayer().addTo(map);
+  }
+  if(borderLayer)borderLayer._schedule();
+}
 // Bay data ships as data_fix5.json.gz.b64 (~731 KB; raw JSON is
 // 3.43 MB) decoded via the same DecompressionStream pattern as the
 // global/coast/OSM assets. 13,862 px: 4,733 original + 295 flag3 +
