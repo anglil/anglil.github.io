@@ -138,7 +138,7 @@
       <button id="sightSubmit" class="sightSubmit">+ Submit a sighting</button>
       <input type="file" id="sightFile" accept="image/*,.heic,.heif" style="display:none">
       <p class="coconutHint" id="sightStatus">Pick a photo and its location is read
-         from the photo itself, or click the map where the palm is.</p>
+         from the photo itself.</p>
     </div>
     <div id="boundaryWrap"><label><input type="checkbox" id="boundaryToggle" checked>
       Coconut: survival boundary line</label></div>
@@ -784,7 +784,8 @@
        To report one, pick a photo with <b>+ Submit a sighting</b>: its
        location is read from the photo's own GPS data (the Exif block of a
        JPEG, or the Exif item of an iPhone HEIC), else from coordinates in
-       its file name, else from a click on the map. The photo is read on
+       its file name; only a photo with neither asks you to click the map
+       where the palm is. The photo is read on
        your device, not uploaded from this page; a GitHub form then opens
        with the coordinates filled in, and you attach the photo there (a
        free GitHub account is needed). Committee members reply
@@ -2736,6 +2737,7 @@ function readPhotoMeta(u8,name){
 const SIGHT_RAW='https://raw.githubusercontent.com/anglil/anglil.github.io/master/sunshine/sightings/';
 const SIGHT_FORM='https://github.com/anglil/anglil.github.io/issues/new?template=coconut-sighting.yml';
 const SIGHT_RECORD=/^https:\/\/github\.com\/anglil\/anglil\.github\.io\/issues\/\d+$/;
+const SIGHT_HINT='Pick a photo and its location is read from the photo itself.';
 const SIGHT_SRC={'photo GPS':"the photo's GPS",'file name':'the file name',
                  'map click':'a click on the map','entered':'the reporter'};
 map.createPane('sightPane'); map.getPane('sightPane').style.zIndex=660; // above labels, below popups
@@ -2743,7 +2745,7 @@ map.createPane('sightPane'); map.getPane('sightPane').style.zIndex=660; // above
 // before this block has executed, and a let read then throws
 var SIGHTS=null,sightLoading=null,sightBase='sightings/',sightMode='verified',sightGroup=null,
     sightMarkers={},sightDrawn=null,sightDraft=null,sightDraftMarker=null,sightBar=null,
-    sightPhoto=null,sightDeepLink=null,sightBasePyr=null;
+    sightPhoto=null,sightDeepLink=null,sightBasePyr=null,sightPlacing=false;
 
 // The base under the pins is the model's own verdict in a quiet palette:
 // water, land the combined rule fails (beige) and land it passes (green, by
@@ -2857,8 +2859,7 @@ function loadSightings(){
     SIGHTS.queue=SIGHTS.queue.filter(sightOK);
     document.getElementById('nVerified').textContent=SIGHTS.verified.length;
     document.getElementById('nQueue').textContent=SIGHTS.queue.length;
-    if(!sightDraft)setSightStatus('Pick a photo and its location is read from the photo '+
-      'itself, or click the map where the palm is.');
+    if(!sightDraft&&!sightPlacing)setSightStatus(SIGHT_HINT);
     scheduleSightings();
   })();
 }
@@ -3013,12 +3014,12 @@ function setSightDraft(lat,lon,src,fly){
   showSightBar();
 }
 function clearSightDraft(){
-  sightDraft=null;
+  sightDraft=null;sightPlacing=false;
   if(sightPhoto&&sightPhoto.url)URL.revokeObjectURL(sightPhoto.url);
   sightPhoto=null;
   if(sightDraftMarker&&map.hasLayer(sightDraftMarker))map.removeLayer(sightDraftMarker);
   if(sightBar)sightBar.style.display='none';
-  setSightStatus('Pick a photo and its location is read from the photo itself, or click the map where the palm is.');
+  setSightStatus(SIGHT_HINT);
 }
 document.getElementById('sightSubmit').onclick=()=>document.getElementById('sightFile').click();
 document.getElementById('sightFile').onchange=async e=>{
@@ -3030,7 +3031,8 @@ document.getElementById('sightFile').onchange=async e=>{
   try{meta=readPhotoMeta(new Uint8Array(await f.arrayBuffer()),f.name);}catch(err){meta={};}
   if(sightPhoto&&sightPhoto.url)URL.revokeObjectURL(sightPhoto.url);
   sightPhoto={url:URL.createObjectURL(f),captured:meta.captured||null};
-  if(meta.lat!==undefined)setSightDraft(meta.lat,meta.lon,meta.coords_from,true);
+  sightPlacing=meta.lat===undefined;
+  if(!sightPlacing)setSightDraft(meta.lat,meta.lon,meta.coords_from,true);
   else{
     sightDraft=null;
     if(sightDraftMarker&&map.hasLayer(sightDraftMarker))map.removeLayer(sightDraftMarker);
@@ -3039,8 +3041,12 @@ document.getElementById('sightFile').onchange=async e=>{
     showSightBar();
   }
 };
+// A click on the map is a no-op on this layer (pins open their own popups),
+// except once: after a picked photo turned out to carry no location, the
+// next click says where the palm is. From then on the pin is dragged.
 map.on('click',e=>{
-  if(tempLayer!=='tS'||viewMode==='bayarea')return;
+  if(tempLayer!=='tS'||viewMode==='bayarea'||!sightPlacing)return;
+  sightPlacing=false;
   setSightDraft(e.latlng.lat,((e.latlng.lng+540)%360)-180,'map click',false);
 });
 // ?sighting=<id> opens the layer on that pin (the workflow links to it)
