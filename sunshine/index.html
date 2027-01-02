@@ -54,8 +54,6 @@
   /* Palm sightings: controls, pins, popups and the submission bar */
   #sightBox{margin-top:9px;padding-top:9px;border-top:1px solid #cfdfc2}
   #sightMode button b{font-weight:600;margin-left:2px}
-  .coconutBox button.sightSubmit{display:block;width:100%;margin-top:7px;background:#fff;
-    font-weight:600;color:#0b3d24}
   .sightPin{background:none;border:none}
   .sightPin svg{display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
   .sightPopup .leaflet-popup-content{margin:10px 12px 11px}
@@ -77,6 +75,50 @@
   #sightBar a:hover{text-decoration:underline}
   #sightBar button{background:none;border:none;color:#c9d6cd;font-size:18px;line-height:1;
     padding:0 2px;cursor:pointer}
+  .sightFab{background:#1f3327;color:#fff;border:none;border-radius:5px;padding:10px 16px;
+    font-size:13.5px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.28);cursor:pointer}
+  .sightFab:hover{background:#2c4837}
+  .smOverlay{position:fixed;inset:0;z-index:3000;background:rgba(32,46,39,.55);display:flex;
+    align-items:flex-start;justify-content:center;overflow-y:auto;padding:32px 16px;box-sizing:border-box}
+  .smOverlay[hidden]{display:none}
+  .smCard{position:relative;background:#faf8f2;width:100%;max-width:560px;margin:auto 0;
+    padding:40px 44px 34px;box-sizing:border-box;box-shadow:0 10px 40px rgba(0,0,0,.3);color:#1f2a24}
+  .smEyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#2d6a4f;
+    display:flex;align-items:center;gap:12px}
+  .smEyebrow::before{content:"";width:40px;height:2px;background:#2d6a4f}
+  .smCard h2{font-family:Georgia,serif;font-weight:normal;font-size:38px;line-height:1.1;margin:14px 0 10px;color:#1d2a22}
+  .smLead{font-size:15px;line-height:1.55;color:#5d665f;margin:0 0 18px}
+  .smAgree{display:flex;gap:12px;font-size:13.5px;line-height:1.45;color:#2a332d;cursor:pointer}
+  .smAgree input{width:18px;height:18px;flex-shrink:0;margin:1px 0 0;accent-color:#1f3327}
+  .smLbl{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
+    color:#1f2a24;margin:20px 0 8px}
+  .smCard input[type=file],.smCard input[type=text],.smCard input[type=date],.smCard textarea{
+    width:100%;box-sizing:border-box;border:1px solid #d9d5cb;background:#fff;font:inherit;font-size:15px;
+    padding:11px 13px;border-radius:0;color:#1f2a24}
+  .smCard textarea{resize:vertical;min-height:80px}
+  .smHelp{font-size:12.5px;line-height:1.5;color:#6b716c;margin:8px 0 0}
+  .smFound{display:flex;gap:12px;align-items:center;margin-top:12px;font-size:13px;line-height:1.4;
+    color:#23402c;background:#eef4ea;border:1px solid #d3e2c9;padding:8px 10px}
+  .smFound[hidden],.smFound img[hidden]{display:none}
+  .smFound img{width:64px;height:48px;object-fit:cover;flex-shrink:0}
+  .smRow{display:flex;gap:20px}
+  .smRow>div{flex:1;min-width:0}
+  .smCard button.smPick{background:none;border:none;padding:0;margin-top:8px;color:#2d6a4f;
+    font-size:13px;text-decoration:underline;cursor:pointer}
+  .smVerdict{font-size:13px;margin:6px 0 0;color:#23402c}
+  .smVerdict.out{color:#9a4a12}
+  .smSend{display:block;text-align:center;background:#1f3327;color:#fff;font-weight:700;font-size:15.5px;
+    padding:16px;margin-top:26px;text-decoration:none;cursor:pointer}
+  .smSend:hover{background:#2c4837}
+  .smSend[aria-disabled]{background:#a3ada6;cursor:not-allowed}
+  .smWhy{font-size:12.5px;line-height:1.45;color:#6b716c;text-align:center;margin:8px 0 0}
+  .smNext{font-size:13.5px;line-height:1.5;background:#fff7e6;border:1px solid #f0d9a8;padding:2px 14px 12px;
+    margin-top:12px;color:#5b4212}
+  .smNext[hidden]{display:none}
+  .smCard button.smDone{background:#1f3327;color:#fff;border:none;padding:7px 16px;font-weight:600}
+  .smCard button.smClose{position:absolute;top:16px;right:18px;background:none;border:none;font-size:30px;
+    line-height:1;color:#5d665f;cursor:pointer;padding:4px 8px}
+  @media(max-width:700px){.smCard{padding:28px 20px 24px}.smCard h2{font-size:30px}.smRow{gap:12px}}
   #sightBar .t{display:flex;flex-direction:column;line-height:1.3;min-width:0}
   #sightBar .t small{color:#c9d6cd;font-size:11.5px}
   @media(max-width:700px){
@@ -135,10 +177,9 @@
         <button data-s="verified" class="on">Verified <b id="nVerified">·</b></button>
         <button data-s="queue">Verification queue <b id="nQueue">·</b></button>
       </div>
-      <button id="sightSubmit" class="sightSubmit">+ Submit a sighting</button>
-      <input type="file" id="sightFile" accept="image/*,.heic,.heif" style="display:none">
-      <p class="coconutHint" id="sightStatus">Pick a photo and its location is read
-         from the photo itself.</p>
+      <p class="coconutHint" id="sightStatus">Report a palm with + Submit a sighting at
+         the top right of the map: its coordinates and capture date are read from
+         the photo itself.</p>
     </div>
     <div id="boundaryWrap"><label><input type="checkbox" id="boundaryToggle" checked>
       Coconut: survival boundary line</label></div>
@@ -781,14 +822,15 @@
     <p><b>Palm sightings</b> (the sixth coconut layer) is a database of
        photographed coconut palms, aimed at the border regions where the
        line is least certain, each checked by people before it appears.
-       To report one, pick a photo with <b>+ Submit a sighting</b>: its
-       location is read from the photo's own GPS data (the Exif block of a
-       JPEG, or the Exif item of an iPhone HEIC), else from coordinates in
-       its file name; only a photo with neither asks you to click the map
-       where the palm is. The photo is read on
-       your device, not uploaded from this page; a GitHub form then opens
-       with the coordinates filled in, and you attach the photo there (a
-       free GitHub account is needed). Committee members reply
+       To report one, press <b>+ Submit a sighting</b> at the top right of
+       the map and choose a photo: its coordinates and capture date are read
+       from the photo's own GPS data (the Exif block of a JPEG, or the Exif
+       item of an iPhone HEIC), else from coordinates in its file name; you
+       can also type them or pick the spot on the map. The photo is read on
+       your device, not uploaded from this page, which has no server to
+       receive it: <b>Send for committee review</b> opens a GitHub form with
+       everything filled in, and you attach the same photo there (a free
+       GitHub account is needed). Committee members reply
        <code>/verify</code> or <code>/reject</code> on the report, and once
        enough of them have verified it (currently one) the photo is
        published here without its metadata and the palm shows as a green
@@ -804,6 +846,44 @@
        the contributor.</p>
   </div>
   <div id="map"></div>
+</div>
+<div id="sightModal" class="smOverlay" hidden>
+  <div class="smCard" role="dialog" aria-modal="true" aria-labelledby="smTitle">
+    <button type="button" class="smClose" id="smClose" aria-label="Close">×</button>
+    <div class="smEyebrow">New field record</div>
+    <h2 id="smTitle">Submit a sighting</h2>
+    <p class="smLead">Upload an original photo of a coconut palm. Its coordinates and
+       capture date are read from the photo itself.</p>
+    <label class="smAgree"><input type="checkbox" id="smAgree"><span>I took this photo of a
+       palm planted in the ground outdoors (not potted, under glass or wrapped for winter),
+       and agree to it being published under CC&nbsp;BY&nbsp;4.0 once the committee verifies
+       it.</span></label>
+    <label class="smLbl" for="smFile">Photo</label>
+    <input type="file" id="smFile" accept="image/*,.heic,.heif">
+    <p class="smHelp">JPEG and iPhone HEIC photos fill in the coordinates and capture date
+       automatically. The photo is read on this device; nothing is sent from this page.</p>
+    <div class="smFound" id="smFound" hidden><img id="smPreview" alt="" hidden><span id="smFoundText"></span></div>
+    <div class="smRow">
+      <div><label class="smLbl" for="smLat">Latitude</label>
+        <input type="text" id="smLat" inputmode="decimal" autocomplete="off" placeholder="-13.129858"></div>
+      <div><label class="smLbl" for="smLon">Longitude</label>
+        <input type="text" id="smLon" inputmode="decimal" autocomplete="off" placeholder="-76.363669"></div>
+    </div>
+    <button type="button" class="smPick" id="smPick">Pick the spot on the map</button>
+    <p class="smVerdict" id="smVerdict"></p>
+    <label class="smLbl" for="smDate">Capture date</label>
+    <input type="date" id="smDate">
+    <label class="smLbl" for="smNote">Field note</label>
+    <textarea id="smNote" rows="3" maxlength="280" placeholder="Describe the palm and surrounding site"></textarea>
+    <a id="smSend" class="smSend" target="_blank" rel="noopener" aria-disabled="true">Send for committee review →</a>
+    <p class="smWhy" id="smWhy"></p>
+    <div class="smNext" id="smNext" hidden>
+      <p>Almost done: on the GitHub tab, drag the same photo into the <b>Photo</b> box, tick
+         the two confirmations and press <b>Submit new issue</b>. Once a committee member
+         verifies it, the palm appears on this map as a green pin.</p>
+      <button type="button" class="smDone" id="smDone">Done</button>
+    </div>
+  </div>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -2737,15 +2817,17 @@ function readPhotoMeta(u8,name){
 const SIGHT_RAW='https://raw.githubusercontent.com/anglil/anglil.github.io/master/sunshine/sightings/';
 const SIGHT_FORM='https://github.com/anglil/anglil.github.io/issues/new?template=coconut-sighting.yml';
 const SIGHT_RECORD=/^https:\/\/github\.com\/anglil\/anglil\.github\.io\/issues\/\d+$/;
-const SIGHT_HINT='Pick a photo and its location is read from the photo itself.';
+const SIGHT_HINT='Report a palm with + Submit a sighting at the top right of the map: its '+
+  'coordinates and capture date are read from the photo itself.';
 const SIGHT_SRC={'photo GPS':"the photo's GPS",'file name':'the file name',
                  'map click':'a click on the map','entered':'the reporter'};
 map.createPane('sightPane'); map.getPane('sightPane').style.zIndex=660; // above labels, below popups
 // `var`, not let: redraw() reaches scheduleSightings() from code that can run
 // before this block has executed, and a let read then throws
 var SIGHTS=null,sightLoading=null,sightBase='sightings/',sightMode='verified',sightGroup=null,
-    sightMarkers={},sightDrawn=null,sightDraft=null,sightDraftMarker=null,sightBar=null,
-    sightPhoto=null,sightDeepLink=null,sightBasePyr=null,sightPlacing=false;
+    sightMarkers={},sightDrawn=null,sightBar=null,sightPhoto=null,sightDeepLink=null,
+    sightBasePyr=null,sightPlacing=false,sightSrc=null,sightSent=false,sightFab=null,
+    sightLastFocus=null;
 
 // The base under the pins is the model's own verdict in a quiet palette:
 // water, land the combined rule fails (beige) and land it passes (green, by
@@ -2822,8 +2904,7 @@ function sightLegend(){
 
 const SIGHT_PIN={
   verified:'<svg viewBox="0 0 26 34" width="26" height="34" aria-hidden="true"><path d="M13 32.5S2.5 20.3 2.5 12.6a10.5 10.5 0 0 1 21 0C23.5 20.3 13 32.5 13 32.5z" fill="#1d4d33" stroke="#fff" stroke-width="2"/><path d="M8.2 12.8l3.3 3.3 6.4-6.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  queue:'<svg viewBox="0 0 26 34" width="26" height="34" aria-hidden="true"><path d="M13 32.5S2.5 20.3 2.5 12.6a10.5 10.5 0 0 1 21 0C23.5 20.3 13 32.5 13 32.5z" fill="#d9822b" stroke="#fff" stroke-width="2"/><circle cx="13" cy="12.6" r="4.7" fill="none" stroke="#fff" stroke-width="1.9"/><path d="M13 10.1v2.8l1.9 1.2" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>',
-  draft:'<svg viewBox="0 0 26 34" width="26" height="34" aria-hidden="true"><path d="M13 32.5S2.5 20.3 2.5 12.6a10.5 10.5 0 0 1 21 0C23.5 20.3 13 32.5 13 32.5z" fill="rgba(255,255,255,.9)" stroke="#d9822b" stroke-width="2.2" stroke-dasharray="3.2 2.2"/><circle cx="13" cy="12.6" r="3.4" fill="#d9822b"/></svg>'
+  queue:'<svg viewBox="0 0 26 34" width="26" height="34" aria-hidden="true"><path d="M13 32.5S2.5 20.3 2.5 12.6a10.5 10.5 0 0 1 21 0C23.5 20.3 13 32.5 13 32.5z" fill="#d9822b" stroke="#fff" stroke-width="2"/><circle cx="13" cy="12.6" r="4.7" fill="none" stroke="#fff" stroke-width="1.9"/><path d="M13 10.1v2.8l1.9 1.2" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>'
 };
 function sightIcon(kind){
   return L.divIcon({className:'sightPin',html:SIGHT_PIN[kind],iconSize:[26,34],
@@ -2859,7 +2940,7 @@ function loadSightings(){
     SIGHTS.queue=SIGHTS.queue.filter(sightOK);
     document.getElementById('nVerified').textContent=SIGHTS.verified.length;
     document.getElementById('nQueue').textContent=SIGHTS.queue.length;
-    if(!sightDraft&&!sightPlacing)setSightStatus(SIGHT_HINT);
+    setSightStatus(SIGHT_HINT);
     scheduleSightings();
   })();
 }
@@ -2914,8 +2995,7 @@ function drawSightings(){
     sightDrawn=key;
   }
   if(!map.hasLayer(sightGroup))sightGroup.addTo(map);
-  if(sightDraft&&sightDraftMarker&&!map.hasLayer(sightDraftMarker))sightDraftMarker.addTo(map);
-  if(sightDraft||sightPhoto)showSightBar();
+  if(sightPlacing)showPlacingBar();
   if(sightDeepLink&&SIGHTS){
     const id=sightDeepLink;sightDeepLink=null;
     if(SIGHTS.queue.some(r=>r.id===id)&&sightMode!=='queue'){setSightMode('queue');}
@@ -2927,10 +3007,15 @@ function scheduleSightings(){
   const on=tempLayer==='tS'&&viewMode!=='bayarea';
   if(!on){
     if(sightGroup&&map.hasLayer(sightGroup))map.removeLayer(sightGroup);
-    if(sightDraftMarker&&map.hasLayer(sightDraftMarker))map.removeLayer(sightDraftMarker);
+    if(sightFab&&sightFab._map)sightFab.remove();
     if(sightBar)sightBar.style.display='none';
+    sightPlacing=false;
+    const m=document.getElementById('sightModal');
+    if(m&&m.hidden===false)m.hidden=true;
     return;
   }
+  if(!sightFab)sightFab=new SightFab();
+  if(!sightFab._map)sightFab.addTo(map);
   if(!SIGHTS)loadSightings();
   drawSightings();
 }
@@ -2949,105 +3034,143 @@ function setSightMode(m){
 }
 document.querySelectorAll('#sightMode button').forEach(b=>{b.onclick=()=>setSightMode(b.dataset.s);});
 
-// Submitting: the photo is read here, on the visitor's device, for its
-// location; nothing is uploaded from this page. The GitHub form opens with
-// the coordinates filled in, and the visitor attaches the same photo there.
-function sightFormURL(){
-  const d=sightDraft,p=new URLSearchParams();
-  p.set('title',`Coconut sighting at ${d.lat.toFixed(5)}, ${d.lon.toFixed(5)}`);
-  p.set('latitude',d.lat.toFixed(6));p.set('longitude',d.lon.toFixed(6));
-  p.set('source',d.src);
-  if(sightPhoto&&sightPhoto.captured)p.set('captured',sightPhoto.captured);
+// Submitting: a form behind "+ Submit a sighting" at the top right of the map,
+// shaped like Canopy's. Choosing a photo reads its coordinates and capture
+// date from the photo's own metadata, on the visitor's device. This page has
+// no server to receive the file, so "Send for committee review" opens the
+// GitHub issue form with everything else filled in and the visitor attaches
+// the same photo there; committee members then reply /verify or /reject.
+const SightFab=L.Control.extend({
+  options:{position:'topright'},
+  onAdd(){
+    const b=L.DomUtil.create('button','sightFab');
+    b.type='button';b.textContent='+ Submit a sighting';
+    L.DomEvent.disableClickPropagation(b);L.DomEvent.disableScrollPropagation(b);
+    L.DomEvent.on(b,'click',()=>openSightModal());
+    return b;
+  }
+});
+const SM=id=>document.getElementById(id);
+function smParse(v,lim){
+  const t=String(v||'').trim().replace(/\u2212/g,'-');
+  if(!/^[+-]?\d{1,3}(\.\d+)?$/.test(t))return null;
+  const x=+t;
+  return Math.abs(x)<=lim?x:null;
+}
+function smCoords(){
+  const lat=smParse(SM('smLat').value,90),lon=smParse(SM('smLon').value,180);
+  return {lat,lon,ok:lat!==null&&lon!==null&&!(lat===0&&lon===0)};
+}
+function sightFormURL(c){
+  const p=new URLSearchParams();
+  p.set('title',`Coconut sighting at ${c.lat.toFixed(5)}, ${c.lon.toFixed(5)}`);
+  p.set('latitude',c.lat.toFixed(6));p.set('longitude',c.lon.toFixed(6));
+  p.set('source',sightSrc||'entered');
+  const d=SM('smDate').value;
+  if(/^\d{4}-\d{2}-\d{2}$/.test(d))p.set('captured',d);
+  const n=SM('smNote').value.trim();
+  if(n)p.set('notes',n.slice(0,280));
   const base=SIGHTS&&typeof SIGHTS.form==='string'&&SIGHTS.form.startsWith(SIGHT_FORM)?SIGHTS.form:SIGHT_FORM;
   return base+'&'+p.toString();
 }
-function showSightBar(){
-  if(tempLayer!=='tS'||viewMode==='bayarea')return;
+function smRefresh(){
+  const c=smCoords(),v=SM('smVerdict');
+  const inside=c.ok?insideLine(c.lat,c.lon):null;
+  v.textContent=inside===null?'':inside?'Inside the modelled survival line.'
+    :'Outside the modelled survival line: just the kind of palm that tests the model.';
+  v.className='smVerdict'+(inside===false?' out':'');
+  const why=!sightPhoto?'Choose a photo first.'
+    :!c.ok?'Enter the coordinates, or pick the spot on the map.'
+    :!SM('smAgree').checked?'Tick the confirmation at the top.':'';
+  const send=SM('smSend');
+  if(why){send.setAttribute('aria-disabled','true');send.removeAttribute('href');}
+  else{send.removeAttribute('aria-disabled');send.href=sightFormURL(c);}
+  SM('smWhy').textContent=why||'Opens a GitHub form with all of this filled in. Drag the same '+
+    'photo into it and submit (a free GitHub account is needed).';
+}
+function resetSightForm(){
+  if(sightPhoto&&sightPhoto.url)URL.revokeObjectURL(sightPhoto.url);
+  sightPhoto=null;sightSrc=null;sightSent=false;
+  for(const id of ['smLat','smLon','smDate','smNote','smFile'])SM(id).value='';
+  SM('smAgree').checked=false;SM('smFound').hidden=true;SM('smNext').hidden=true;
+}
+function openSightModal(){
+  if(sightSent)resetSightForm();
+  if(!sightPlacing)sightLastFocus=document.activeElement;
+  SM('sightModal').hidden=false;
+  smRefresh();
+  setTimeout(()=>{try{SM(sightPhoto?'smLat':'smAgree').focus();}catch(e){}},0);
+}
+function closeSightModal(){
+  SM('sightModal').hidden=true;
+  if(!sightPlacing&&sightLastFocus&&sightLastFocus.focus)try{sightLastFocus.focus();}catch(e){}
+}
+function hidePlacingBar(){if(sightBar)sightBar.style.display='none';}
+function showPlacingBar(){
   if(!sightBar){
     sightBar=L.DomUtil.create('div','',map.getContainer());
     sightBar.id='sightBar';
     L.DomEvent.disableClickPropagation(sightBar);L.DomEvent.disableScrollPropagation(sightBar);
   }
   sightBar.textContent='';
-  if(sightPhoto&&sightPhoto.url){
-    const im=document.createElement('img');im.alt='';im.src=sightPhoto.url;
-    im.onerror=()=>im.remove();                  // HEIC previews only render in Safari
-    sightBar.appendChild(im);
-  }
-  const t=document.createElement('span');t.className='t';
-  if(sightDraft){
-    const c=document.createElement('span'),f=document.createElement('small');
-    c.textContent=`${sightDraft.lat.toFixed(5)}, ${sightDraft.lon.toFixed(5)}`;
-    f.textContent='from '+(SIGHT_SRC[sightDraft.src]||'the map');
-    t.append(c,f);
-  }else t.textContent='No location in this photo: click the map where the palm is';
-  sightBar.appendChild(t);
-  if(sightDraft){
-    const a=document.createElement('a');a.href=sightFormURL();a.target='_blank';a.rel='noopener';
-    a.textContent='Continue on GitHub →';
-    a.onclick=()=>setSightStatus('On GitHub, drag '+(sightPhoto?'the same photo':'your photo')+
-      ' into the Photo box and submit (a free GitHub account is needed). The committee checks it, '+
-      'and once verified it appears here as a green pin.');
-    sightBar.appendChild(a);
-  }
-  const x=document.createElement('button');x.type='button';x.textContent='×';x.title='Cancel';
-  x.onclick=clearSightDraft;
-  sightBar.appendChild(x);
+  const t=document.createElement('span');t.textContent='Click the map where the palm is';
+  const x=document.createElement('button');x.type='button';x.textContent='×';x.title='Back to the form';
+  x.onclick=()=>{sightPlacing=false;hidePlacingBar();openSightModal();};
+  sightBar.append(t,x);
   sightBar.style.display='flex';
 }
-function setSightDraft(lat,lon,src,fly){
-  sightDraft={lat:+lat.toFixed(6),lon:+lon.toFixed(6),src};
-  if(!sightDraftMarker){
-    sightDraftMarker=L.marker([lat,lon],{icon:sightIcon('draft'),pane:'sightPane',draggable:true,
-      title:'Your sighting (drag to adjust)',alt:'Your sighting'});
-    sightDraftMarker.on('dragend',()=>{
-      const ll=sightDraftMarker.getLatLng();
-      setSightDraft(ll.lat,((ll.lng+540)%360)-180,'map click',false);
-    });
-  }
-  sightDraftMarker.setLatLng([lat,lon]);
-  if(!map.hasLayer(sightDraftMarker))sightDraftMarker.addTo(map);
-  if(fly)map.setView([lat,lon],Math.max(map.getZoom(),7));
-  setSightStatus(src==='photo GPS'?"Location read from the photo's own GPS data. Drag the pin if it is off."
-    :src==='file name'?'Location read from the coordinates in the file name. Drag the pin if it is off.'
-    :'Location set on the map. Drag the pin to adjust it.');
-  showSightBar();
-}
-function clearSightDraft(){
-  sightDraft=null;sightPlacing=false;
-  if(sightPhoto&&sightPhoto.url)URL.revokeObjectURL(sightPhoto.url);
-  sightPhoto=null;
-  if(sightDraftMarker&&map.hasLayer(sightDraftMarker))map.removeLayer(sightDraftMarker);
-  if(sightBar)sightBar.style.display='none';
-  setSightStatus(SIGHT_HINT);
-}
-document.getElementById('sightSubmit').onclick=()=>document.getElementById('sightFile').click();
-document.getElementById('sightFile').onchange=async e=>{
+SM('smFile').addEventListener('change',async e=>{
   const f=e.target.files&&e.target.files[0];
   if(!f)return;
-  e.target.value='';
-  setSightStatus('Reading the photo’s location…');
+  SM('smFoundText').textContent='Reading the photo…';SM('smFound').hidden=false;
   let meta={};
   try{meta=readPhotoMeta(new Uint8Array(await f.arrayBuffer()),f.name);}catch(err){meta={};}
   if(sightPhoto&&sightPhoto.url)URL.revokeObjectURL(sightPhoto.url);
-  sightPhoto={url:URL.createObjectURL(f),captured:meta.captured||null};
-  sightPlacing=meta.lat===undefined;
-  if(!sightPlacing)setSightDraft(meta.lat,meta.lon,meta.coords_from,true);
-  else{
-    sightDraft=null;
-    if(sightDraftMarker&&map.hasLayer(sightDraftMarker))map.removeLayer(sightDraftMarker);
-    setSightStatus('This photo carries no location (no GPS data, no coordinates in its name). '+
-                   'Click the map where the palm is.');
-    showSightBar();
+  sightPhoto={url:URL.createObjectURL(f)};
+  const img=SM('smPreview');
+  img.hidden=false;img.onerror=()=>{img.hidden=true;};   // HEIC previews only render in Safari
+  img.src=sightPhoto.url;
+  if(meta.lat!==undefined){
+    SM('smLat').value=meta.lat.toFixed(6);SM('smLon').value=meta.lon.toFixed(6);
+    sightSrc=meta.coords_from;
+    SM('smFoundText').textContent=meta.coords_from==='photo GPS'
+      ?`Coordinates${meta.captured?' and capture date':''} read from the photo's GPS data.`
+      :'Coordinates read from the file name.'+(meta.captured?' Capture date read from the photo.':'');
+  }else{
+    SM('smLat').value='';SM('smLon').value='';sightSrc=null;
+    SM('smFoundText').textContent='This photo carries no location data. Enter the coordinates, '+
+      'or pick the spot on the map.';
   }
-};
+  SM('smDate').value=meta.captured||'';
+  smRefresh();
+});
+for(const id of ['smLat','smLon'])SM(id).addEventListener('input',()=>{sightSrc='entered';smRefresh();});
+for(const id of ['smDate','smNote','smAgree'])SM(id).addEventListener('input',smRefresh);
+SM('smAgree').addEventListener('change',smRefresh);
+SM('smSend').addEventListener('click',e=>{
+  if(SM('smSend').getAttribute('aria-disabled')){e.preventDefault();return;}
+  sightSent=true;SM('smNext').hidden=false;
+  try{SM('smNext').scrollIntoView({block:'nearest',behavior:'smooth'});}catch(err){}
+});
+SM('smPick').addEventListener('click',()=>{sightPlacing=true;closeSightModal();showPlacingBar();});
+SM('smClose').addEventListener('click',closeSightModal);
+SM('smDone').addEventListener('click',()=>{resetSightForm();closeSightModal();});
+SM('sightModal').addEventListener('mousedown',e=>{if(e.target===SM('sightModal'))closeSightModal();});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  if(!SM('sightModal').hidden)closeSightModal();
+  else if(sightPlacing){sightPlacing=false;hidePlacingBar();openSightModal();}
+});
 // A click on the map is a no-op on this layer (pins open their own popups),
-// except once: after a picked photo turned out to carry no location, the
-// next click says where the palm is. From then on the pin is dragged.
+// except after "Pick the spot on the map": that one click says where the
+// palm is, and the form comes back with it filled in.
 map.on('click',e=>{
   if(tempLayer!=='tS'||viewMode==='bayarea'||!sightPlacing)return;
-  sightPlacing=false;
-  setSightDraft(e.latlng.lat,((e.latlng.lng+540)%360)-180,'map click',false);
+  sightPlacing=false;hidePlacingBar();
+  SM('smLat').value=e.latlng.lat.toFixed(6);
+  SM('smLon').value=(((e.latlng.lng+540)%360)-180).toFixed(6);
+  sightSrc='map click';
+  openSightModal();
 });
 // ?sighting=<id> opens the layer on that pin (the workflow links to it)
 setTimeout(()=>{
