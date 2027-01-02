@@ -19,6 +19,14 @@
 // this Worker opened in the last hour are counted, overall and per visitor.
 // A visitor is a salted hash of their IP address (salted with the token, so
 // it cannot be reversed), written into a hidden comment in the issue.
+//
+// POST /committee takes the map's Committee panel: an application to join
+// (name, email, GitHub username, a short description) or a request to remove
+// a member. It opens a committee-application or committee-removal issue that
+// only the chair's /approve or /decline decides (sightings.py applies it). The
+// email never goes into the public repository: it is stored in the COMMITTEE
+// KV namespace under a reference printed in the issue, where only the account
+// owner can read it (Cloudflare dashboard > Storage & databases > KV).
 
 const DEFAULTS = {
   REPO: 'anglil/anglil.github.io',
@@ -27,10 +35,15 @@ const DEFAULTS = {
   MAX_BYTES: '8000000',
   MAX_PER_HOUR: '20',
   MAX_PER_IP_PER_HOUR: '4',
+  MAX_COMMITTEE_PER_HOUR: '12',
+  MAX_COMMITTEE_PER_IP_PER_HOUR: '3',
 };
 const SOURCES = ['photo GPS', 'file name', 'map click', 'entered'];
 const MARK = '<!-- coconut-sightings:upload';
+const CMARK = '<!-- coconut-sightings:committee';
 const LABEL = 'coconut-sighting';
+const LOGIN_RE = /^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/;
+const EMAIL_RE = /^[^\s@<>()[\]\\,;:"']{1,64}@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,24}$/;
 
 const cfg = (env, k) => (env && env[k] !== undefined && env[k] !== '' ? String(env[k]) : DEFAULTS[k]);
 
@@ -113,7 +126,11 @@ async function sha256hex(s) {
 }
 
 async function gh(env, method, path, body) {
-  const r = await fetch(`https://api.github.com/repos/${cfg(env, 'REPO')}${path}`, {
+  return ghApi(env, method, `/repos/${cfg(env, 'REPO')}${path}`, body);
+}
+
+async function ghApi(env, method, path, body) {
+  const r = await fetch(`https://api.github.com${path}`, {
     method,
     headers: {
       Authorization: `Bearer ${env.SIGHTINGS_TOKEN}`,
@@ -130,14 +147,14 @@ async function gh(env, method, path, body) {
   return { status: r.status, data };
 }
 
-async function recentUploads(env, visitor, now) {
+async function recentUploads(env, visitor, now, mark = MARK, label = LABEL) {
   const hourAgo = new Date(now.getTime() - 3600e3);
-  const q = `?labels=${LABEL}&state=all&sort=created&direction=desc&per_page=100&since=${hourAgo.toISOString()}`;
+  const q = `?${label ? `labels=${label}&` : ''}state=all&sort=created&direction=desc&per_page=100&since=${hourAgo.toISOString()}`;
   const r = await gh(env, 'GET', `/issues${q}`);
   if (r.status !== 200 || !Array.isArray(r.data)) throw new Error(`listing issues: HTTP ${r.status}`);
   let total = 0, fromVisitor = 0;
   for (const i of r.data) {
-    if (new Date(i.created_at) < hourAgo || !(i.body || '').includes(MARK)) continue;
+    if (new Date(i.created_at) < hourAgo || !(i.body || '').includes(mark)) continue;
     total++;
     if ((i.body || '').includes(`visitor:${visitor}`)) fromVisitor++;
   }
@@ -215,6 +232,79 @@ async function submit(request, env, cors, now) {
   return json({ ok: true, queued: true, id, number: iss.data.number, record: iss.data.html_url, photo: photoUrl }, 201, cors);
 }
 
+export function committeeIssue(f) {
+  const sec = (label, v) => `### ${label}\n\n${v || '_No response_'}\n\n`;
+  const kept = `kept privately by the upload service under reference \`${f.ref}\`; only the chair can see it.`;
+  const head = '_Sent from the Committee panel on the map._\n\n';
+  const tail = `${CMARK} v1 visitor:${f.visitor} ref:${f.ref} -->\n`;
+  const safeTitle = t => t.replace(/@/g, '@\u200b');
+  if (f.kind === 'application')
+    return { title: safeTitle(`Committee application: ${f.name}`), labels: ['committee-application'],
+      body: head + sec('Name', mdEscape(f.name)) + sec('GitHub username', mdEscape(f.login)) +
+        sec('About', mdEscape(f.bio)) + sec('Email', kept[0].toUpperCase() + kept.slice(1)) + tail };
+  return { title: safeTitle(`Committee removal request: ${f.member}`), labels: ['committee-removal'],
+    body: head + sec('Member', mdEscape(f.member)) + sec('Reason', mdEscape(f.reason)) +
+      sec('Requested by', `${mdEscape(f.name)} (email ${kept})`) + tail };
+}
+
+async function committee(request, env, cors, now) {
+  if (!env.COMMITTEE || typeof env.COMMITTEE.put !== 'function')
+    return json({ ok: false, error: 'committee requests are not open yet' }, 503, cors);
+  let form;
+  try { form = await request.formData(); } catch (e) { return json({ ok: false, error: 'the request was not a form' }, 400, cors); }
+  if (cleanText(form.get('website'), 100)) return json({ ok: true, queued: false }, 200, cors);
+  const bad = msg => json({ ok: false, error: msg }, 400, cors);
+  const name = cleanText(form.get('name'), 60);
+  const email = String(form.get('email') || '').trim();
+  if (!name) return bad('enter your name');
+  if (email.length > 254 || !EMAIL_RE.test(email)) return bad('enter a valid email address');
+  let rec;
+  const action = String(form.get('action') || '');
+  if (action === 'join') {
+    const login = String(form.get('github') || '').trim().replace(/^@/, '');
+    const bio = cleanText(form.get('bio'), 300);
+    if (!LOGIN_RE.test(login)) return bad('enter a valid GitHub username');
+    if (bio.length < 10) return bad('add a line or two about yourself');
+    if (form.get('agree') !== 'yes') return bad('the confirmation was not ticked');
+    rec = { kind: 'application', login, bio };
+  } else if (action === 'remove') {
+    const member = String(form.get('member') || '').trim().replace(/^@/, '');
+    const reason = cleanText(form.get('reason'), 300);
+    if (!LOGIN_RE.test(member)) return bad('choose the member to remove');
+    if (reason.length < 5) return bad('give a reason');
+    rec = { kind: 'removal', member, reason };
+  } else return bad('unknown request');
+
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  const visitor = (await sha256hex(`${env.SIGHTINGS_TOKEN}|${ip}`)).slice(0, 12);
+  const seen = await recentUploads(env, visitor, now, CMARK, null);
+  if (seen.fromVisitor >= Number(cfg(env, 'MAX_COMMITTEE_PER_IP_PER_HOUR')) ||
+      seen.total >= Number(cfg(env, 'MAX_COMMITTEE_PER_HOUR')))
+    return json({ ok: false, error: 'too many requests in the last hour; please try again later' }, 429, cors);
+  if (rec.kind === 'application') {
+    const u = await ghApi(env, 'GET', `/users/${rec.login}`);
+    if (u.status === 404) return bad(`there is no GitHub account called ${rec.login}`);
+    if (u.status !== 200 || !u.data) return json({ ok: false, error: 'GitHub could not be reached; please try again' }, 502, cors);
+    if (u.data.type && u.data.type !== 'User') return bad(`${rec.login} is an organization, not a personal GitHub account`);
+  }
+  // the email is stored first: if that fails, nothing public is filed
+  const ref = `${now.toISOString().slice(0, 10)}-${crypto.randomUUID().slice(0, 8)}`;
+  try {
+    await env.COMMITTEE.put(`committee/${ref}`, JSON.stringify({ ...rec, name, email, created: now.toISOString() }),
+      { metadata: { kind: rec.kind, name } });
+  } catch (e) {
+    return json({ ok: false, error: 'the request could not be stored; please try again' }, 500, cors);
+  }
+  const iss = committeeIssue({ ...rec, name, ref, visitor });
+  const r = await gh(env, 'POST', '/issues', iss);
+  if (r.status !== 201 || !r.data) return json({ ok: false, error: 'the request could not be filed; please try again' }, 502, cors);
+  try {
+    await env.COMMITTEE.put(`committee/${ref}`, JSON.stringify({ ...rec, name, email, created: now.toISOString(),
+      record: r.data.html_url }), { metadata: { kind: rec.kind, name, issue: r.data.number } });
+  } catch (e) { /* the record link is a convenience; the reference is already in the issue */ }
+  return json({ ok: true, queued: true, ref, number: r.data.number, record: r.data.html_url }, 201, cors);
+}
+
 export default {
   async fetch(request, env, ctx, now = new Date()) {
     const url = new URL(request.url);
@@ -225,12 +315,14 @@ export default {
       return new Response(null, { status: 204, headers: { ...cors, 'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
         'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' } });
     if (url.pathname === '/' && request.method === 'GET')
-      return json({ ok: true, service: 'coconut-sightings-upload', ready: !!env.SIGHTINGS_TOKEN }, 200, cors);
-    if (url.pathname !== '/submit' || request.method !== 'POST') return json({ ok: false, error: 'not found' }, 404, cors);
+      return json({ ok: true, service: 'coconut-sightings-upload', ready: !!env.SIGHTINGS_TOKEN,
+                    committee: !!env.COMMITTEE }, 200, cors);
+    const route = request.method === 'POST' && { '/submit': submit, '/committee': committee }[url.pathname];
+    if (!route) return json({ ok: false, error: 'not found' }, 404, cors);
     if (!cors['Access-Control-Allow-Origin']) return json({ ok: false, error: 'uploads are accepted from the map only' }, 403, cors);
     if (!env.SIGHTINGS_TOKEN) return json({ ok: false, error: 'the upload service is not set up yet' }, 503, cors);
     try {
-      return await submit(request, env, cors, now);
+      return await route(request, env, cors, now);
     } catch (e) {
       console.log('upload failed:', e && e.message);
       return json({ ok: false, error: 'the upload failed on the server; please try again' }, 500, cors);

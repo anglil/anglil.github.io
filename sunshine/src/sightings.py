@@ -19,6 +19,14 @@ Two ways in:
   example HEIC or JPEG files straight off a phone. These are the
   committee's own records, so they count as verified by whoever pushed them.
 
+The committee itself changes the same way: the map's Committee panel files a
+committee-application or committee-removal issue through the upload service
+(which keeps the applicant's email privately, never in the repository), and
+only the chair's reply, /approve or /decline, decides it. An approved
+application adds the member, or updates the profile of one already on the
+committee; an approved removal takes them off. The chair cannot be removed
+that way.
+
 Where a sighting is comes from, in order:
   1. the issue form's latitude/longitude (the map fills these in from the
      photo when a contributor starts there);
@@ -69,6 +77,16 @@ STATUS_LABELS = {
 }
 LABEL_MAIN_STYLE = ('2d6a4f', 'Report of a coconut palm for the sunshine map')
 MARK = '<!-- coconut-sightings:'
+CMARK = '<!-- coconut-sightings-chair:'      # marks the workflow's comments on committee issues
+COMMITTEE_LABELS = {
+    'committee-application': ('1d76db', 'Request to join the sightings committee'),
+    'committee-removal': ('b60205', 'Request to remove a member of the sightings committee'),
+    'approved': ('0e8a16', 'Approved by the committee chair'),
+    'declined': ('6e7781', 'Declined by the committee chair'),
+}
+COMMITTEE_KINDS = {'Committee application:': 'committee-application',
+                   'Committee removal request:': 'committee-removal'}
+LOGIN_RE = re.compile(r'[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}')
 BOT = 'github-actions[bot]'
 WEB_MAX, THUMB_MAX = 1600, 480
 MAX_DOWNLOAD = 30 * 2 ** 20
@@ -443,14 +461,19 @@ FORM_KEYS = [('photo', 'photo'), ('latitude', 'latitude'), ('longitude', 'longit
              ('credit', 'credit'), ('notes', 'notes'), ('confirmations', 'terms')]
 
 
-def parse_form(body):
+COMMITTEE_FORM_KEYS = [('name', 'name'), ('github username', 'login'), ('about', 'bio'),
+                       ('member', 'member'), ('reason', 'reason'), ('requested by', 'requester')]
+
+
+def parse_form(body, keys=None):
     """Sections of an issue-form body, keyed by field id."""
+    keys = keys or FORM_KEYS
     out, key = {}, None
     for line in (body or '').replace('\r\n', '\n').split('\n'):
         h = re.match(r'###\s+(.+?)\s*$', line)
         if h:
             label = h.group(1).lower()
-            key = next((k for lab, k in FORM_KEYS if label.startswith(lab)), None)
+            key = next((k for lab, k in keys if label.startswith(lab)), None)
             if key:
                 out[key] = ''
             continue
@@ -566,9 +589,122 @@ def form_coords(f):
 def load_committee():
     c = json.loads(COMMITTEE.read_text())
     members = [m for m in c.get('members', []) if m.get('login')]
+    chair = c.get('chair') or (members[0]['login'] if members else '')
+    if chair and chair.lower() not in {m['login'].lower() for m in members}:
+        members.insert(0, {'login': chair, 'name': chair})
     q = max(1, int(c.get('quorum', 1)))
     return {'members': members, 'quorum': q, 'allow_self_verify': bool(c.get('allow_self_verify', False)),
-            'by_login': {m['login'].lower(): m for m in members}}
+            'chair': chair, 'by_login': {m['login'].lower(): m for m in members}}
+
+
+def save_committee(committee):
+    raw = json.loads(COMMITTEE.read_text())
+    raw['chair'] = committee['chair']
+    raw['members'] = [{k: m[k] for k in ('login', 'name', 'bio', 'since') if m.get(k) is not None}
+                      for m in committee['members']]
+    COMMITTEE.write_text(json.dumps(raw, indent=1, ensure_ascii=False) + '\n')
+
+
+def looks_like_committee(issue):
+    title = issue.get('title') or ''
+    return next((k for prefix, k in COMMITTEE_KINDS.items() if title.startswith(prefix)), None)
+
+
+def chair_decision(comments, chair):
+    """The chair's latest /approve or /decline, as (verb, reason); None if neither."""
+    decision = None
+    for c in comments:
+        if ((c.get('user') or {}).get('login') or '').lower() != (chair or '').lower():
+            continue
+        m = re.match(r'\s*/(approve|decline)\b[ \t]*([^\n]*)', c.get('body') or '', re.I)
+        if m:
+            decision = (m.group(1).lower(), clean_text(m.group(2), 200))
+    return decision
+
+
+def last_mark(comments, mark):
+    last = None
+    for c in comments:
+        if (c.get('user') or {}).get('login') == BOT and mark in (c.get('body') or ''):
+            m = re.search(re.escape(mark) + r'([\w:\-]+) -->', c['body'])
+            last = m.group(1) if m else last
+    return last
+
+
+def process_committee(gh, committee, today, extra=()):
+    """Apply the chair's decisions on open committee issues. True if the committee changed."""
+    chair = committee['chair']
+    issues = {}
+    for kind in ('committee-application', 'committee-removal'):
+        for i in gh.issues(kind):
+            issues[i['number']] = (kind, i)
+    for i in extra:                  # the event's issue, filed before its label existed
+        kind = looks_like_committee(i)
+        if kind and i['number'] not in issues:
+            issues[i['number']] = (kind, gh.issue(i['number']))
+    changed = False
+    for n in sorted(issues):
+        kind, issue = issues[n]
+        if issue.get('state') != 'open':
+            continue
+        if kind not in {l['name'] for l in issue.get('labels', [])}:
+            gh.add_labels(n, [kind])
+        comments = gh.comments(n)
+        last = last_mark(comments, CMARK)
+        decision = chair_decision(comments, chair)
+        say = lambda text, key: gh.comment(n, f'{text}\n\n{CMARK}{key} -->')
+        if not decision:
+            if last is None:
+                what = 'application' if kind == 'committee-application' else 'removal request'
+                say(f'Thanks. The committee chair (@{chair}) reviews every {what} and replies '
+                    f'`/approve` or `/decline <reason>`.', 'pending')
+            continue
+        verb, reason = decision
+        if verb == 'decline':
+            say('Declined by the chair' + (f': {reason}' if reason else '.'), 'declined')
+            gh.add_labels(n, ['declined'])
+            gh.close(n, 'not_planned')
+            print(f'committee #{n}: declined')
+            continue
+        f = parse_form(issue.get('body'), COMMITTEE_FORM_KEYS)
+        if kind == 'committee-application':
+            login = MD_ESCAPE.sub(r'\1', f.get('login', '')).strip().lstrip('@')
+            name, bio = form_text(f.get('name', ''), 60), form_text(f.get('bio', ''), 300)
+            if not LOGIN_RE.fullmatch(login) or not name:
+                if last != 'invalid':
+                    say('This application has no valid name or GitHub username, so it cannot be '
+                        'applied. Edit it and reply `/approve` again.', 'invalid')
+                continue
+            member = committee['by_login'].get(login.lower())
+            if member:
+                member.update(name=name, bio=bio)
+                text = f"Approved by the chair: @{login}'s committee profile is updated."
+            else:
+                committee['members'].append({'login': login, 'name': name, 'bio': bio, 'since': today})
+                text = (f'Approved by the chair. Welcome to the committee, @{login}! From now on your '
+                        '`/verify` and `/reject` replies on coconut-sighting reports count.')
+        else:
+            login = MD_ESCAPE.sub(r'\1', f.get('member', '')).strip().lstrip('@')
+            if login.lower() == (chair or '').lower():
+                say('The chair cannot be removed through a request.', 'declined')
+                gh.add_labels(n, ['declined'])
+                gh.close(n, 'not_planned')
+                continue
+            if login.lower() not in committee['by_login']:
+                say(f'{login or "That account"} is not on the committee, so there is nothing to remove.',
+                    'approved')
+                gh.add_labels(n, ['approved'])
+                gh.close(n, 'completed')
+                continue
+            committee['members'] = [m for m in committee['members'] if m['login'].lower() != login.lower()]
+            text = f'Approved by the chair: {login} is no longer on the committee.'
+        committee['by_login'] = {m['login'].lower(): m for m in committee['members']}
+        changed = True
+        say(text, 'approved')
+        gh.add_labels(n, ['approved'])
+        gh.close(n, 'completed')
+        print(f'committee #{n}: approved ({kind}, {login})')
+    return changed
 
 
 def member_name(committee, login):
@@ -620,8 +756,8 @@ class GitHub:
                 return out
             page += 1
 
-    def issues(self):
-        return [i for i in self._all(f'{self.api}/issues', {'state': 'all', 'labels': LABEL_MAIN})
+    def issues(self, label=LABEL_MAIN):
+        return [i for i in self._all(f'{self.api}/issues', {'state': 'all', 'labels': label})
                 if 'pull_request' not in i]
 
     def issue(self, number):
@@ -918,13 +1054,20 @@ def main():
             sys.exit('GITHUB_TOKEN is not set (use --offline to skip GitHub)')
         gh = GitHub(args.repo, token)
         gh.ensure_label(LABEL_MAIN, *LABEL_MAIN_STYLE)
-        for name, (color, desc) in STATUS_LABELS.items():
+        for name, (color, desc) in {**STATUS_LABELS, **COMMITTEE_LABELS}.items():
             gh.ensure_label(name, color, desc)
-        issues = {i['number']: i for i in gh.issues()}
         event = {}
         if os.environ.get('GITHUB_EVENT_PATH') and os.path.exists(os.environ['GITHUB_EVENT_PATH']):
             event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())
         ev_issue = event.get('issue')
+        # the chair's decisions on committee issues come first, so this run's
+        # votes on sightings already count for a newly approved member
+        if process_committee(gh, committee, args.today,
+                             [ev_issue] if ev_issue and 'pull_request' not in ev_issue else []):
+            save_committee(committee)
+            committee = load_committee()
+            print(f'committee: {", ".join(m["login"] for m in committee["members"])}')
+        issues = {i['number']: i for i in gh.issues()}
         if ev_issue and 'pull_request' not in ev_issue and ev_issue['number'] not in issues:
             if looks_like_sighting(ev_issue):       # the form's label did not exist yet
                 issues[ev_issue['number']] = gh.issue(ev_issue['number'])
@@ -953,7 +1096,9 @@ def main():
     verified.sort(key=lambda r: (r.get('via') != 'committee', r['id']))
     queue.sort(key=lambda r: r['id'])
     out = {'schema': 1,
-           'committee': {'members': [{'login': m['login'], 'name': m.get('name') or m['login']}
+           'committee': {'chair': committee['chair'],
+                         'members': [{k: v for k, v in (('login', m['login']), ('name', m.get('name') or m['login']),
+                                                        ('bio', m.get('bio')), ('since', m.get('since'))) if v}
                                      for m in committee['members']],
                          'quorum': committee['quorum']},
            'form': f'https://github.com/{args.repo}/issues/new?template=coconut-sighting.yml',

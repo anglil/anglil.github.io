@@ -78,6 +78,29 @@
   .sightFab{background:#1f3327;color:#fff;border:none;border-radius:5px;padding:10px 16px;
     font-size:13.5px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.28);cursor:pointer}
   .sightFab:hover{background:#2c4837}
+  .sightCtl{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  .sightFab2{background:#fff;color:#1f3327;border:1px solid #1f3327;border-radius:5px;padding:7px 14px;
+    font-size:13px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.18);cursor:pointer}
+  .sightFab2:hover{background:#eef4ea}
+  .cmList{margin:4px 0 0;border-top:1px solid #e4e0d6}
+  .cmMember{padding:12px 0;border-bottom:1px solid #e4e0d6}
+  .cmName{font-family:Georgia,serif;font-size:18px;color:#1d2a22}
+  .cmChair{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:10.5px;letter-spacing:.12em;
+    text-transform:uppercase;font-weight:700;color:#2d6a4f;background:#e6efe1;padding:2px 6px;border-radius:3px;
+    margin-left:7px;vertical-align:2px}
+  .cmSub{font-size:12.5px;color:#6b716c;margin-top:2px}
+  .cmSub a{color:#2d6a4f}
+  .cmBio{font-size:13.5px;line-height:1.5;color:#2a332d;margin:6px 0 0}
+  .cmActions{display:flex;gap:18px;align-items:center;margin-top:16px}
+  .smCard button.cmBtn{background:#1f3327;color:#fff;border:none;padding:10px 16px;font-weight:700;font-size:14px;cursor:pointer}
+  .smCard button.cmBtn:hover{background:#2c4837}
+  .smCard button.cmLink{background:none;border:none;padding:0;color:#2d6a4f;text-decoration:underline;font-size:13.5px;cursor:pointer}
+  .cmNote{font-size:13px;line-height:1.5;color:#6b716c;margin:12px 0 0}
+  .cmAgree{margin-top:20px}
+  .smCard button.smSend{width:100%;border:none;border-radius:0;font-family:inherit}
+  .smCard button.smSend:disabled{background:#a3ada6;cursor:wait}
+  .smCard input[type=email],.smCard select{width:100%;box-sizing:border-box;border:1px solid #d9d5cb;background:#fff;
+    font:inherit;font-size:15px;padding:11px 13px;border-radius:0;color:#1f2a24}
   .smOverlay{position:fixed;inset:0;z-index:3000;background:rgba(32,46,39,.55);display:flex;
     align-items:flex-start;justify-content:center;overflow-y:auto;padding:32px 16px;box-sizing:border-box}
   .smOverlay[hidden]{display:none}
@@ -842,7 +865,11 @@
        without their photo: only what the committee has checked is hosted.
        Committee members can also publish directly by committing phone
        photos to the repository's sightings inbox, where the location is
-       read the same way. Only palms planted outdoors in the ground count —
+       read the same way. The <b>Committee</b> button lists the members;
+       anyone can apply to join (with a GitHub account, where members
+       review reports) or ask for a member's removal, and the chair
+       approves every change. Applicants' emails are kept privately by the
+       upload service and never published. Only palms planted outdoors in the ground count —
        not potted, under glass or wrapped for winter — matching the rule's
        unassisted survival. Each pin says whether it lies inside the drawn
        line; a verified palm outside it is evidence against the model
@@ -888,6 +915,56 @@
     <div class="smNext" id="smNext" hidden>
       <p id="smNextText"></p>
       <button type="button" class="smDone" id="smDone">Done</button>
+    </div>
+  </div>
+</div>
+<div id="cmModal" class="smOverlay" hidden>
+  <div class="smCard" role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+    <button type="button" class="smClose" id="cmClose" aria-label="Close">×</button>
+    <div class="smEyebrow">Verification committee</div>
+    <h2 id="cmTitle">The committee</h2>
+    <p class="smLead">Committee members check every reported palm before it appears on the map.
+       The chair approves every addition to the committee and every removal.</p>
+    <div id="cmList" class="cmList"></div>
+    <div class="cmActions" id="cmActions">
+      <button type="button" class="cmBtn" id="cmJoinBtn">Apply to join</button>
+      <button type="button" class="cmLink" id="cmRemoveBtn">Request a removal</button>
+    </div>
+    <p class="cmNote" id="cmNote" hidden></p>
+    <form id="cmJoin" hidden novalidate>
+      <label class="smLbl" for="cmName">Your name</label>
+      <input type="text" id="cmName" maxlength="60" autocomplete="name">
+      <label class="smLbl" for="cmEmail">Email</label>
+      <input type="email" id="cmEmail" maxlength="254" autocomplete="email">
+      <p class="smHelp">Only the chair sees it. It is never published.</p>
+      <label class="smLbl" for="cmGithub">GitHub username</label>
+      <input type="text" id="cmGithub" maxlength="40" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="e.g. octocat">
+      <p class="smHelp">Members review reports on GitHub, replying /verify or /reject; a free account is enough.</p>
+      <label class="smLbl" for="cmBio">About you</label>
+      <textarea id="cmBio" rows="3" maxlength="300" placeholder="A line or two: your background with palms, plants or the places you know"></textarea>
+      <label class="smAgree cmAgree"><input type="checkbox" id="cmAgree"><span>If I'm approved, my name, GitHub
+         username and this description may be shown on the map.</span></label>
+      <input type="text" id="cmWebsite" class="smHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="smSend" id="cmJoinSend">Send application →</button>
+      <p class="smWhy" id="cmJoinWhy"></p>
+    </form>
+    <form id="cmRemove" hidden novalidate>
+      <label class="smLbl" for="cmMember">Member</label>
+      <select id="cmMember"></select>
+      <label class="smLbl" for="cmReason">Reason</label>
+      <textarea id="cmReason" rows="3" maxlength="300" placeholder="Why should they leave the committee?"></textarea>
+      <label class="smLbl" for="cmRName">Your name</label>
+      <input type="text" id="cmRName" maxlength="60" autocomplete="name">
+      <label class="smLbl" for="cmREmail">Your email</label>
+      <input type="email" id="cmREmail" maxlength="254" autocomplete="email">
+      <p class="smHelp">Only the chair sees your email. It is never published.</p>
+      <input type="text" id="cmRWebsite" class="smHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="smSend" id="cmRemoveSend">Send request →</button>
+      <p class="smWhy" id="cmRemoveWhy"></p>
+    </form>
+    <div class="smNext" id="cmDone" hidden>
+      <p id="cmDoneText"></p>
+      <button type="button" class="smDone" id="cmDoneBtn">Done</button>
     </div>
   </div>
 </div>
@@ -2824,7 +2901,8 @@ const SIGHT_RAW='https://raw.githubusercontent.com/anglil/anglil.github.io/maste
 const SIGHT_FORM='https://github.com/anglil/anglil.github.io/issues/new?template=coconut-sighting.yml';
 const SIGHT_RECORD=/^https:\/\/github\.com\/anglil\/anglil\.github\.io\/issues\/\d+$/;
 const SIGHT_HINT='Report a palm with + Submit a sighting at the top right of the map: its '+
-  'coordinates and capture date are read from the photo itself.';
+  'coordinates and capture date are read from the photo itself. Committee, below it, lists who '+
+  'checks the reports and takes applications to join.';
 const SIGHT_SRC={'photo GPS':"the photo's GPS",'file name':'the file name',
                  'map click':'a click on the map','entered':'the reporter'};
 map.createPane('sightPane'); map.getPane('sightPane').style.zIndex=660; // above labels, below popups
@@ -2833,7 +2911,7 @@ map.createPane('sightPane'); map.getPane('sightPane').style.zIndex=660; // above
 var SIGHTS=null,sightLoading=null,sightBase='sightings/',sightMode='verified',sightGroup=null,
     sightMarkers={},sightDrawn=null,sightBar=null,sightPhoto=null,sightDeepLink=null,
     sightBasePyr=null,sightPlacing=false,sightSrc=null,sightSent=false,sightFab=null,
-    sightLastFocus=null,sightUploadCfg=null,sightSending=false;
+    sightLastFocus=null,sightUploadCfg=null,sightSending=false,cmLastFocus=null;
 
 // The base under the pins is the model's own verdict in a quiet palette:
 // water, land the combined rule fails (beige) and land it passes (green, by
@@ -2970,6 +3048,7 @@ function loadSightings(){
     document.getElementById('nQueue').textContent=SIGHTS.queue.length;
     setSightStatus(SIGHT_HINT);
     scheduleSightings();
+    if(!SM('cmModal').hidden)renderCommittee();
   })();
 }
 function sightPopup(r,queue){
@@ -3038,8 +3117,10 @@ function scheduleSightings(){
     if(sightFab&&sightFab._map)sightFab.remove();
     if(sightBar)sightBar.style.display='none';
     sightPlacing=false;
-    const m=document.getElementById('sightModal');
-    if(m&&m.hidden===false)m.hidden=true;
+    for(const id of ['sightModal','cmModal']){
+      const m=document.getElementById(id);
+      if(m&&m.hidden===false)m.hidden=true;
+    }
     return;
   }
   if(!sightFab)sightFab=new SightFab();
@@ -3071,11 +3152,15 @@ document.querySelectorAll('#sightMode button').forEach(b=>{b.onclick=()=>setSigh
 const SightFab=L.Control.extend({
   options:{position:'topright'},
   onAdd(){
-    const b=L.DomUtil.create('button','sightFab');
+    const box=L.DomUtil.create('div','sightCtl');
+    const b=L.DomUtil.create('button','sightFab',box);
     b.type='button';b.textContent='+ Submit a sighting';
-    L.DomEvent.disableClickPropagation(b);L.DomEvent.disableScrollPropagation(b);
+    const c=L.DomUtil.create('button','sightFab2',box);
+    c.type='button';c.textContent='Committee';
+    L.DomEvent.disableClickPropagation(box);L.DomEvent.disableScrollPropagation(box);
     L.DomEvent.on(b,'click',()=>openSightModal());
-    return b;
+    L.DomEvent.on(c,'click',()=>openCommittee());
+    return box;
   }
 });
 const SM=id=>document.getElementById(id);
@@ -3287,7 +3372,8 @@ SM('smDone').addEventListener('click',()=>{resetSightForm();closeSightModal();})
 SM('sightModal').addEventListener('mousedown',e=>{if(e.target===SM('sightModal'))closeSightModal();});
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape')return;
-  if(!SM('sightModal').hidden)closeSightModal();
+  if(!SM('cmModal').hidden)closeCommittee();
+  else if(!SM('sightModal').hidden)closeSightModal();
   else if(sightPlacing){sightPlacing=false;hidePlacingBar();openSightModal();}
 });
 // A click on the map is a no-op on this layer (pins open their own popups),
@@ -3301,6 +3387,126 @@ map.on('click',e=>{
   sightSrc='map click';
   openSightModal();
 });
+// The committee panel: who checks the reports, and a way to join or to ask
+// for a member's removal. Requests go to the upload service's /committee,
+// which keeps the email privately and files an issue that only the chair's
+// /approve or /decline decides (sightings.py applies it to committee.json).
+const CM_LOGIN=/^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/;
+const CM_EMAIL=/^[^\s@<>()[\]\\,;:"']{1,64}@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,24}$/;
+function committeeEndpoint(){
+  return sightUploadCfg?sightUploadCfg.endpoint.replace(/\/submit$/,'/committee'):null;
+}
+function committeeMembers(){
+  const c=SIGHTS&&SIGHTS.committee;
+  if(!c||!Array.isArray(c.members))return null;
+  const chair=String(c.chair||'').toLowerCase();
+  const ok=c.members.filter(m=>m&&CM_LOGIN.test(m.login||''));
+  ok.sort((a,b)=>(b.login.toLowerCase()===chair)-(a.login.toLowerCase()===chair));
+  return {chair,members:ok};
+}
+function renderCommittee(){
+  const list=SM('cmList'),cm=committeeMembers();
+  list.textContent='';
+  if(!cm){const p=document.createElement('p');p.className='cmNote';p.textContent='Loading the committee…';list.append(p);return;}
+  for(const m of cm.members){
+    const row=document.createElement('div');row.className='cmMember';
+    const nm=document.createElement('div');nm.className='cmName';nm.textContent=m.name||m.login;
+    if(m.login.toLowerCase()===cm.chair){const t=document.createElement('span');t.className='cmChair';t.textContent='Chair';nm.append(t);}
+    const sub=document.createElement('div');sub.className='cmSub';
+    const a=document.createElement('a');a.href='https://github.com/'+m.login;a.target='_blank';a.rel='noopener';a.textContent='@'+m.login;
+    sub.append(a);
+    if(/^\d{4}-\d{2}-\d{2}$/.test(m.since||''))sub.append(' · member since '+m.since);
+    row.append(nm,sub);
+    if(m.bio){const b=document.createElement('p');b.className='cmBio';b.textContent=m.bio;row.append(b);}
+    list.append(row);
+  }
+  const sel=SM('cmMember');sel.textContent='';
+  for(const m of cm.members.filter(x=>x.login.toLowerCase()!==cm.chair)){
+    const o=document.createElement('option');o.value=m.login;o.textContent=`${m.name||m.login} (@${m.login})`;sel.append(o);
+  }
+}
+function showCmPart(part){
+  for(const id of ['cmJoin','cmRemove','cmDone'])SM(id).hidden=id!==part;
+  SM('cmActions').hidden=part==='cmDone';
+  SM('cmNote').hidden=true;
+  if(part&&part!=='cmDone')setTimeout(()=>{try{SM(part==='cmJoin'?'cmName':'cmMember').focus();}catch(e){}},0);
+  if(part)try{SM(part).scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){}
+}
+function openCommittee(){
+  cmLastFocus=document.activeElement;
+  SM('cmModal').hidden=false;
+  showCmPart(null);
+  renderCommittee();
+  if(!SIGHTS)loadSightings();
+  setTimeout(()=>{try{SM('cmClose').focus();}catch(e){}},0);
+}
+function closeCommittee(){
+  SM('cmModal').hidden=true;
+  if(cmLastFocus&&cmLastFocus.focus)try{cmLastFocus.focus();}catch(e){}
+}
+function cmNote(text){const n=SM('cmNote');n.textContent=text;n.hidden=false;}
+async function sendCommittee(fd,why,btn,what){
+  const ep=committeeEndpoint();
+  if(!ep){why.className='smWhy err';why.textContent='Committee requests open once the upload service is running.';return;}
+  btn.disabled=true;why.className='smWhy';why.textContent='Sending…';
+  let r={status:0,data:null};
+  try{const res=await fetch(ep,{method:'POST',body:fd});r={status:res.status,data:await res.json().catch(()=>null)};}catch(e){}
+  btn.disabled=false;
+  if(!(r.status===201&&r.data&&r.data.ok)){
+    why.className='smWhy err';
+    why.textContent='Not sent: '+(r.data&&typeof r.data.error==='string'?r.data.error.slice(0,160):'the service could not be reached')+'.';
+    return;
+  }
+  why.textContent='';
+  const p=SM('cmDoneText'),rec=SIGHT_RECORD.test(r.data.record||'')?r.data.record:null;
+  p.textContent=`Sent. The chair reviews every ${what} and replies on its record`;
+  if(rec){const a=document.createElement('a');a.href=rec;a.target='_blank';a.rel='noopener';a.textContent='#'+Number(r.data.number);p.append(' (',a,')');}
+  p.append('.');
+  showCmPart('cmDone');
+  setTimeout(()=>{try{SM('cmDoneBtn').focus();}catch(e){}},0);
+}
+SM('cmClose').addEventListener('click',closeCommittee);
+SM('cmModal').addEventListener('mousedown',e=>{if(e.target===SM('cmModal'))closeCommittee();});
+SM('cmJoinBtn').addEventListener('click',()=>showCmPart('cmJoin'));
+SM('cmRemoveBtn').addEventListener('click',()=>{
+  const cm=committeeMembers();
+  if(cm&&!cm.members.some(m=>m.login.toLowerCase()!==cm.chair)){
+    showCmPart(null);
+    cmNote('There is no one to remove yet: the committee is the chair alone, and the chair cannot be removed through a request.');
+    return;
+  }
+  showCmPart('cmRemove');
+});
+SM('cmDoneBtn').addEventListener('click',()=>{
+  for(const id of ['cmName','cmEmail','cmGithub','cmBio','cmReason','cmRName','cmREmail','cmWebsite','cmRWebsite'])SM(id).value='';
+  SM('cmAgree').checked=false;
+  showCmPart(null);
+});
+SM('cmJoin').addEventListener('submit',e=>{
+  e.preventDefault();
+  const why=SM('cmJoinWhy'),v=id=>SM(id).value.trim();
+  const login=v('cmGithub').replace(/^@/,'');
+  const problem=!v('cmName')?'Enter your name.':!CM_EMAIL.test(v('cmEmail'))?'Enter a valid email address.'
+    :!CM_LOGIN.test(login)?'Enter your GitHub username.':v('cmBio').length<10?'Add a line or two about yourself.'
+    :!SM('cmAgree').checked?'Tick the confirmation.':'';
+  if(problem){why.className='smWhy err';why.textContent=problem;return;}
+  const fd=new FormData();
+  fd.append('action','join');fd.append('name',v('cmName'));fd.append('email',v('cmEmail'));
+  fd.append('github',login);fd.append('bio',v('cmBio'));fd.append('agree','yes');fd.append('website',SM('cmWebsite').value);
+  sendCommittee(fd,why,SM('cmJoinSend'),'application');
+});
+SM('cmRemove').addEventListener('submit',e=>{
+  e.preventDefault();
+  const why=SM('cmRemoveWhy'),v=id=>SM(id).value.trim();
+  const problem=!CM_LOGIN.test(v('cmMember'))?'Choose the member.':v('cmReason').length<5?'Give a reason.'
+    :!v('cmRName')?'Enter your name.':!CM_EMAIL.test(v('cmREmail'))?'Enter a valid email address.':'';
+  if(problem){why.className='smWhy err';why.textContent=problem;return;}
+  const fd=new FormData();
+  fd.append('action','remove');fd.append('member',v('cmMember'));fd.append('reason',v('cmReason'));
+  fd.append('name',v('cmRName'));fd.append('email',v('cmREmail'));fd.append('website',SM('cmRWebsite').value);
+  sendCommittee(fd,why,SM('cmRemoveSend'),'removal request');
+});
+
 // ?sighting=<id> opens the layer on that pin (the workflow links to it)
 setTimeout(()=>{
   let id=null;

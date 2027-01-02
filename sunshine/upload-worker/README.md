@@ -22,6 +22,32 @@ photo straight from the map, with no GitHub account.
 Until the Worker is deployed the form falls back to the GitHub issue form,
 where the contributor attaches the photo themselves.
 
+## The committee panel
+
+`POST /committee` takes the map's **Committee** panel, from anyone:
+
+- **Apply to join:** name, email, GitHub username and a short description.
+  The service checks that the GitHub account exists and is a personal
+  account; members vote by replying `/verify` or `/reject` on GitHub.
+- **Request a removal:** which member, why, and who is asking (name and email).
+
+Each request becomes a `committee-application` or `committee-removal` issue.
+**Only the chair** (`chair` in `sunshine/sightings/committee.json`) decides
+them, by replying `/approve` or `/decline <reason>`. The Coconut sightings
+workflow then updates `committee.json` and the map. An approved application
+from someone already on the committee updates their name and description,
+which is also how the chair adds their own. The chair cannot be removed
+through a request; edit `committee.json` for that.
+
+**Emails are never published.** The service stores each one, before it opens
+the issue, in the Worker's `COMMITTEE` KV namespace (titled
+`coconut-sightings-committee`) under a reference that the issue shows, such as
+`2027-01-02-3f9a1c2b`. To read an email, open the Cloudflare dashboard →
+Storage & databases → KV → that namespace, and find the key
+`committee/<reference>`. You can delete entries there once they are no longer
+needed. The deploy workflow creates the namespace on its first run and finds
+it by title after that.
+
 ## Limits
 
 - Photos up to 8 MB (the map sends about 0.5–1.5 MB).
@@ -29,6 +55,7 @@ where the contributor attaches the photo themselves.
   the issues the Worker opened. A visitor is a salted hash of their IP address,
   kept in a hidden comment in the issue; the address itself is never stored.
 - A hidden honeypot field silently drops form-filling bots.
+- Committee requests: at most 3 an hour per visitor and 12 an hour in total.
 
 Adjust these in `wrangler.toml` under `[vars]`.
 
@@ -48,6 +75,7 @@ account gets its `workers.dev` subdomain.
 
 Then run **Actions → Deploy sightings upload service → Run workflow**. It:
 
+- finds or creates the committee's private KV namespace and binds it;
 - deploys the Worker;
 - stores the GitHub token as the Worker's `SIGHTINGS_TOKEN` secret;
 - creates the `sighting-uploads` branch if it does not exist yet;

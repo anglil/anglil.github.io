@@ -92,6 +92,33 @@ jobs:
         run: |
           node --test test/*.test.mjs
           npm install --no-save --no-audit --no-fund --silent wrangler@3
+          W="$PWD/node_modules/.bin/wrangler"
+          # The committee's private store (applicants' emails): one KV
+          # namespace, found by its title or created once, bound to the Worker
+          # as COMMITTEE. Looked up by title every time, so a deploy never
+          # swaps it for an empty one. Run from /tmp so that wrangler does not
+          # prefix the Worker's name to the title.
+          title="coconut-sightings-committee"
+          find_ns() {
+            (cd /tmp && "$W" kv namespace list 2>/dev/null) | node -e '
+              let s = ""; process.stdin.on("data", d => s += d).on("end", () => {
+                let list = []; try { list = JSON.parse(s.slice(s.indexOf("["))); } catch (e) {}
+                const t = process.argv[1];
+                const n = list.find(x => x.title === t || String(x.title || "").endsWith("-" + t));
+                process.stdout.write(n ? n.id : "");
+              });' "$title"
+          }
+          ns=$(find_ns)
+          if [ -z "$ns" ]; then
+            (cd /tmp && "$W" kv namespace create "$title") || true
+            ns=$(find_ns)
+          fi
+          if [ -n "$ns" ]; then
+            printf '\n[[kv_namespaces]]\nbinding = "COMMITTEE"\nid = "%s"\n' "$ns" >> wrangler.toml
+            echo "committee store: $ns"
+          else
+            echo "::warning::Could not find or create the committee KV namespace. Committee requests stay closed until a later deploy succeeds."
+          fi
           npx wrangler deploy 2>&1 | tee /tmp/deploy.log
           # the token goes to Cloudflare on stdin; it is never echoed
           printf '%s' "$SIGHTINGS_UPLOAD_TOKEN" | npx wrangler secret put SIGHTINGS_TOKEN

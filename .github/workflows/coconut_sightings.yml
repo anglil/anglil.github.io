@@ -3,8 +3,10 @@ name: Coconut sightings
 # The database behind the sunshine map's "Coconut: palm sightings" layer
 # (sunshine/src/sightings.py). Runs when someone opens or edits a report made
 # with the coconut-sighting issue form, when anyone comments on one (committee
-# members vote with /verify or /reject), and when a committee member pushes
-# photos to sunshine/sightings/inbox/ or edits the committee. Every run
+# members vote with /verify or /reject), when a committee application or
+# removal request is filed or answered (only the chair's /approve or /decline
+# counts), and when a committee member pushes photos to
+# sunshine/sightings/inbox/ or edits the committee. Every run
 # rebuilds sunshine/sightings/sightings.json from scratch, so a missed event
 # is caught up by the next one, or by running this by hand.
 on:
@@ -40,7 +42,10 @@ jobs:
       github.event_name == 'push' || github.event_name == 'workflow_dispatch' ||
       (github.event.issue.pull_request == null &&
        (startsWith(github.event.issue.title, 'Coconut sighting') ||
-        contains(github.event.issue.labels.*.name, 'coconut-sighting')))
+        startsWith(github.event.issue.title, 'Committee ') ||
+        contains(github.event.issue.labels.*.name, 'coconut-sighting') ||
+        contains(github.event.issue.labels.*.name, 'committee-application') ||
+        contains(github.event.issue.labels.*.name, 'committee-removal')))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

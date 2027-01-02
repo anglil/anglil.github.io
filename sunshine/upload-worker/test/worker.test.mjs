@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import worker, { stripJpegMetadata, mdEscape, parseCoord, validDate, issueBody } from '../src/index.js';
+import worker, { stripJpegMetadata, mdEscape, parseCoord, validDate, issueBody, committeeIssue } from '../src/index.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SITE = 'https://anglil.github.io';
@@ -40,6 +40,11 @@ function fakeGitHub({ issues = [], put = [201], issue = 201 } = {}) {
     calls.push({ method, path: u.pathname, search: u.search, body: init.body ? JSON.parse(init.body) : null,
                  auth: init.headers && init.headers.Authorization });
     if (method === 'GET' && u.pathname.endsWith('/issues')) return new Response(JSON.stringify(issues), { status: 200 });
+    if (method === 'GET' && u.pathname.startsWith('/users/')) {
+      const who = u.pathname.slice(7);
+      if (who === 'nobody') return new Response('{"message":"Not Found"}', { status: 404 });
+      return new Response(JSON.stringify({ login: who, type: who === 'some-org' ? 'Organization' : 'User' }), { status: 200 });
+    }
     if (method === 'PUT') return new Response('{"content":{}}', { status: put.length > 1 ? put.shift() : put[0] });
     if (method === 'POST' && u.pathname.endsWith('/issues'))
       return new Response(JSON.stringify({ number: 42, html_url: 'https://github.com/anglil/anglil.github.io/issues/42' }), { status: issue });
@@ -66,7 +71,7 @@ test('CORS preflight and health check', async () => {
   assert.equal(r.status, 204);
   assert.equal(r.headers.get('Access-Control-Allow-Origin'), SITE);
   const h = await (await call(new Request('https://w.dev/', { headers: { Origin: SITE } }))).json();
-  assert.deepEqual(h, { ok: true, service: 'coconut-sightings-upload', ready: true });
+  assert.deepEqual(h, { ok: true, service: 'coconut-sightings-upload', ready: true, committee: false });
   const h2 = await (await call(new Request('https://w.dev/'), {})).json();
   assert.equal(h2.ready, false);
 });
@@ -185,4 +190,119 @@ test('helpers', () => {
   assert.equal(stripJpegMetadata(new Uint8Array([1, 2, 3])), null);
   assert.ok(issueBody({ id: 'x', photoUrl: 'u', lat: '1', lon: '2', captured: '', source: 'entered',
                         credit: 'A', note: '', visitor: 'v' }).includes('### Notes\n\n_No response_'));
+});
+
+// ------------------------------------------------------------ the committee panel
+
+function fakeKV({ fail = false } = {}) {
+  const store = new Map();
+  return { store, async put(k, v, o) { if (fail) throw new Error('kv down'); store.set(k, { v: JSON.parse(v), o }); } };
+}
+function cform(over = {}) {
+  const f = new FormData();
+  const fields = { action: 'join', name: 'Jane @Doe', email: 'jane.doe@example.org', github: 'jane-doe',
+                   bio: 'Palm nerd in Florida (Miami); I map palms_near_the_coast.', agree: 'yes', website: '', ...over };
+  for (const [k, v] of Object.entries(fields)) if (v !== null) f.append(k, v);
+  return f;
+}
+const cpost = (body, { ip = '203.0.113.7' } = {}) =>
+  new Request('https://coconut-sightings.example.workers.dev/committee',
+    { method: 'POST', headers: { Origin: SITE, 'CF-Connecting-IP': ip }, body });
+
+test('committee: closed without its private store', async () => {
+  const calls = fakeGitHub();
+  const r = await call(cpost(cform()));
+  assert.equal(r.status, 503);
+  assert.equal(calls.length, 0);
+});
+
+test('committee: validates the request', async () => {
+  const cases = [{ email: 'not-an-email' }, { email: 'a@b' }, { name: '' }, { github: 'bad_login!' },
+                 { github: '-dash' }, { bio: 'short' }, { agree: null }, { action: 'promote' },
+                 { action: 'remove', member: 'second', reason: 'no' }, { action: 'remove', member: '', reason: 'inactive' }];
+  for (const over of cases) {
+    const calls = fakeGitHub(), kv = fakeKV();
+    const r = await call(cpost(cform(over)), { ...ENV, COMMITTEE: kv });
+    assert.equal(r.status, 400, JSON.stringify(over));
+    assert.equal(calls.length, 0);
+    assert.equal(kv.store.size, 0);
+  }
+  const calls = fakeGitHub(), kv = fakeKV();
+  assert.deepEqual(await (await call(cpost(cform({ website: 'x' })), { ...ENV, COMMITTEE: kv })).json(), { ok: true, queued: false });
+  assert.equal(calls.length + kv.store.size, 0, 'the honeypot reached GitHub or the store');
+});
+
+test('committee: an application, with the email kept out of the issue', async () => {
+  const calls = fakeGitHub(), kv = fakeKV();
+  const r = await call(cpost(cform()), { ...ENV, COMMITTEE: kv });
+  assert.equal(r.status, 201);
+  const out = await r.json();
+  assert.match(out.ref, /^2027-01-02-[0-9a-f]{8}$/);
+  assert.equal(out.record, 'https://github.com/anglil/anglil.github.io/issues/42');
+  assert.deepEqual(calls.map(c => c.method + ' ' + c.path),
+    ['GET /repos/anglil/anglil.github.io/issues', 'GET /users/jane-doe', 'POST /repos/anglil/anglil.github.io/issues']);
+  const saved = kv.store.get(`committee/${out.ref}`);
+  assert.equal(saved.v.email, 'jane.doe@example.org');
+  assert.equal(saved.v.login, 'jane-doe');
+  assert.equal(saved.v.record, out.record);
+  assert.deepEqual(saved.o.metadata, { kind: 'application', name: 'Jane @Doe', issue: 42 });
+  const iss = calls[2].body;
+  assert.equal(iss.title, 'Committee application: Jane @\u200bDoe');
+  assert.deepEqual(iss.labels, ['committee-application']);
+  assert.ok(!iss.body.includes('jane.doe@example.org') && !iss.body.includes('example.org'), 'the email reached a public issue');
+  assert.ok(iss.body.includes(out.ref));
+  assert.match(iss.body, /<!-- coconut-sightings:committee v1 visitor:[0-9a-f]{12} ref:2027-01-02-[0-9a-f]{8} -->/);
+  const parsed = JSON.parse(execFileSync('python3', ['-c', `
+import json, sys
+sys.path.insert(0, ${JSON.stringify(path.join(HERE, '..', '..', 'src'))})
+import sightings as S
+f = S.parse_form(sys.stdin.read(), S.COMMITTEE_FORM_KEYS)
+print(json.dumps({'login': S.MD_ESCAPE.sub(r'\\1', f['login']), 'name': S.form_text(f['name'], 60),
+                  'bio': S.form_text(f['bio'], 300), 'valid': bool(S.LOGIN_RE.fullmatch(S.MD_ESCAPE.sub(r'\\1', f['login'])))}))
+`], { input: iss.body }).toString());
+  assert.deepEqual(parsed, { login: 'jane-doe', name: 'Jane @\u200bDoe', valid: true,
+                             bio: 'Palm nerd in Florida (Miami); I map palms_near_the_coast.' });
+});
+
+test('committee: unknown or organization accounts, and a failed store, file nothing', async () => {
+  for (const [github, status] of [['nobody', 400], ['some-org', 400]]) {
+    const calls = fakeGitHub(), kv = fakeKV();
+    const r = await call(cpost(cform({ github })), { ...ENV, COMMITTEE: kv });
+    assert.equal(r.status, status, github);
+    assert.equal(kv.store.size, 0);
+    assert.ok(!calls.some(c => c.method === 'POST'));
+  }
+  const calls = fakeGitHub();
+  const r = await call(cpost(cform()), { ...ENV, COMMITTEE: fakeKV({ fail: true }) });
+  assert.equal(r.status, 500);
+  assert.ok(!calls.some(c => c.method === 'POST'), 'an issue was filed although the email was not stored');
+});
+
+test('committee: a removal request, and the hourly limit', async () => {
+  let calls = fakeGitHub(), kv = fakeKV();
+  const r = await call(cpost(cform({ action: 'remove', member: '@second', reason: 'Inactive for a year' })), { ...ENV, COMMITTEE: kv });
+  assert.equal(r.status, 201);
+  const iss = calls.find(c => c.method === 'POST').body;
+  assert.equal(iss.title, 'Committee removal request: second');
+  assert.deepEqual(iss.labels, ['committee-removal']);
+  assert.ok(iss.body.includes('### Member\n\nsecond') && iss.body.includes('Inactive for a year'));
+  assert.ok(!iss.body.includes('example.org'));
+  assert.equal([...kv.store.values()][0].v.kind, 'removal');
+  assert.ok(!calls.some(c => c.path.startsWith('/users/')), 'a removal does not need an account check');
+  const visitor = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('t0ken|203.0.113.7')))]
+    .map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 12);
+  calls = fakeGitHub({ issues: Array.from({ length: 3 }, () => ({ created_at: new Date(NOW.getTime() - 60e3).toISOString(),
+    body: `<!-- coconut-sightings:committee v1 visitor:${visitor} ref:x -->` })) });
+  assert.equal((await call(cpost(cform()), { ...ENV, COMMITTEE: fakeKV() })).status, 429);
+  // sighting uploads do not count against committee requests, nor the reverse
+  calls = fakeGitHub({ issues: Array.from({ length: 3 }, () => ({ created_at: new Date(NOW.getTime() - 60e3).toISOString(),
+    body: `<!-- coconut-sightings:upload v1 visitor:${visitor} -->` })) });
+  assert.equal((await call(cpost(cform()), { ...ENV, COMMITTEE: fakeKV() })).status, 201);
+});
+
+test('committee: issue text', () => {
+  const a = committeeIssue({ kind: 'application', name: 'A', login: 'a-b', bio: 'x'.repeat(12), ref: 'r', visitor: 'v' });
+  assert.ok(a.body.includes('### GitHub username\n\na\\-b'));
+  const b = committeeIssue({ kind: 'removal', name: 'N', member: 'm', reason: 'because', ref: 'r', visitor: 'v' });
+  assert.ok(b.body.includes('### Requested by\n\nN (email kept privately'));
 });

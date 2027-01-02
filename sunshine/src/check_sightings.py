@@ -254,9 +254,9 @@ class FakeGitHub:
         self.labels = set()
         self.calls = []
 
-    def issues(self):
-        return [i for i in self.issues_.values()
-                if S.LABEL_MAIN in {l['name'] for l in i['labels']}]
+    def issues(self, label=None):
+        label = label or S.LABEL_MAIN
+        return [i for i in self.issues_.values() if label in {l['name'] for l in i['labels']}]
 
     def issue(self, n):
         return self.issues_[n]
@@ -460,6 +460,95 @@ def check_uploads(fx, tmp):
     check(len(gh.calls) == before, f'uploads: re-run repeated actions {gh.calls[before:]}')
 
 
+def committee_body(name, login, about):
+    return ('_Sent from the Committee panel on the map._\n\n'
+            f'### Name\n\n{name}\n\n### GitHub username\n\n{login}\n\n### About\n\n{about}\n\n'
+            '### Email\n\nKept privately by the upload service; only the chair can see it.\n\n'
+            '<!-- coconut-sightings:committee v1 visitor:0123456789ab -->\n')
+
+
+def removal_body(member, reason):
+    return ('_Sent from the Committee panel on the map._\n\n'
+            f'### Member\n\n{member}\n\n### Reason\n\n{reason}\n\n### Requested by\n\nA Visitor\n\n'
+            '<!-- coconut-sightings:committee v1 visitor:0123456789ab -->\n')
+
+
+def check_committee(fx, tmp):
+    """Only the chair's /approve or /decline changes the committee."""
+    db = tmp / 'db_cm'
+    db.mkdir()
+    (db / 'committee.json').write_text(json.dumps({
+        'chair': 'anglil',
+        'members': [{'login': 'anglil', 'name': 'Angli Liu', 'since': '2027-01-01'},
+                    {'login': 'second', 'name': 'Second M', 'bio': 'b', 'since': '2027-01-01'}],
+        'quorum': 1, 'allow_self_verify': False, 'about': 'x'}))
+    (db / 'direct.json').write_text('[]\n')
+    for k, v in dict(DB=db, IMG=db / 'img', INBOX=db / 'inbox', OUT=db / 'sightings.json',
+                     DIRECT=db / 'direct.json', COMMITTEE=db / 'committee.json').items():
+        setattr(S, k, v)
+    A, R = 'committee-application', 'committee-removal'
+    ci = lambda n, title, body, labels=(): issue(n, body, user='anglil', labels=list(labels), title=title)
+    url = 'https://github.com/user-attachments/assets/44444444-dddd'
+    issues = {
+        20: ci(20, 'Committee application: Jane Doe', committee_body('Jane Doe', 'jane\\-doe',
+               'Palm nerd in Florida \\(Miami\\), @\u200bsomeone'), [A]),
+        21: ci(21, 'Committee application: Pending P', committee_body('Pending P', 'pending-p', 'I like palms a lot'), [A]),
+        22: ci(22, 'Committee application: No Thanks', committee_body('No Thanks', 'nothanks', 'Spam spam spam'), [A]),
+        23: ci(23, 'Committee removal request: second', removal_body('second', 'inactive for a year'), [R]),
+        24: ci(24, 'Committee removal request: anglil', removal_body('anglil', 'I want to be chair'), [R]),
+        25: ci(25, 'Committee application: Late Label', committee_body('Late Label', 'late-label', 'Filed before labels')),
+        26: ci(26, 'Committee application: Broken', committee_body('Broken', 'bad_login!', 'Has a bad login'), [A]),
+        27: ci(27, 'Committee application: Angli Liu', committee_body('Angli Liu', 'anglil',
+               'Independent researcher mapping where coconut palms survive'), [A]),
+        # a sighting the new member verifies in the same run that approves them
+        30: issue(30, form_body(f'![x]({url})', lat='-13.2', lon='-76.4', source='map click'),
+                  user='visitor', labels=[S.LABEL_MAIN]),
+    }
+    comments = {
+        20: [vote('second', '/approve'), vote('anglil', '/approve', '2027-01-03')],
+        22: [vote('anglil', '/decline not a real person')],
+        23: [vote('anglil', '/approve')], 24: [vote('anglil', '/approve')],
+        26: [vote('anglil', '/approve')], 27: [vote('anglil', '/approve')],
+        30: [vote('jane-doe', '/verify', '2027-01-03')],
+    }
+    gh = FakeGitHub(issues, comments, {url: fx['jpeg_gps.jpg'][0]})
+    ev = tmp / 'event_cm.json'
+    ev.write_text(json.dumps({'issue': issues[25]}))
+    os.environ['GITHUB_EVENT_PATH'] = str(ev)
+    S.GitHub = lambda repo, token: gh
+    sys.argv = ['sightings.py', '--repo', 'anglil/anglil.github.io', '--today', '2027-01-03', '--no-inbox']
+    S.main()
+    cm = json.loads((db / 'committee.json').read_text())
+    by = {m['login']: m for m in cm['members']}
+    check(cm['chair'] == 'anglil' and cm['about'] == 'x', 'committee.json lost its chair or other fields')
+    check(by.get('jane-doe') == {'login': 'jane-doe', 'name': 'Jane Doe',
+                                 'bio': 'Palm nerd in Florida (Miami), @\u200bsomeone', 'since': '2027-01-03'},
+          f'the chair-approved application was not applied: {by.get("jane-doe")}')
+    check('second' not in by, 'the chair-approved removal was not applied')
+    check('anglil' in by and by['anglil'].get('bio', '').startswith('Independent researcher'),
+          "the chair's own profile was not updated")
+    check('nothanks' not in by and 'pending-p' not in by and 'late-label' not in by,
+          'a declined, pending or unlabelled application was applied')
+    check(not any(m['login'].startswith('bad') for m in cm['members']), 'an invalid login was added')
+    closed = {n: (issues[n]['state'], sorted(l['name'] for l in issues[n]['labels'])) for n in issues}
+    check(closed[20] == ('closed', ['approved', A]), f'#20 {closed[20]}')
+    check(closed[22] == ('closed', [A, 'declined']), f'#22 {closed[22]}')
+    check(closed[24] == ('closed', [R, 'declined']), f'#24: the chair was removable {closed[24]}')
+    check(closed[21][0] == 'open' and closed[26][0] == 'open', 'a pending or invalid application was closed')
+    check(A in closed[25][1], '#25: label not added to an application filed before the label existed')
+    check(any(c[0] == 'comment' and c[1] == 20 and '@jane-doe' in c[2] for c in gh.calls),
+          'the new member was not welcomed')
+    out = json.loads((db / 'sightings.json').read_text())
+    check(out['committee']['chair'] == 'anglil' and any(m['login'] == 'jane-doe' and m.get('bio')
+          for m in out['committee']['members']), 'committee (with bios) not published in sightings.json')
+    check(any(r['id'] == 'gh-30' for r in out['verified']), "the new member's vote did not count in the same run")
+    check(not any('email' in json.dumps(m).lower() for m in out['committee']['members']), 'an email was published')
+    before = len(gh.calls)
+    S.main()
+    check(len(gh.calls) == before, f'committee: re-run repeated actions {gh.calls[before:]}')
+    check(sum(c[0] == 'comment' and c[1] == 26 for c in gh.calls) == 1, '#26: invalid notice repeated')
+
+
 def check_inbox_jpeg(fx, tmp):
     """The HEIC fixture has no decodable pixels, so publish a JPEG instead."""
     db = S.DB
@@ -492,12 +581,13 @@ def main():
         check_pipeline(fx, tmp)
         check_inbox_jpeg(fx, tmp)
         check_uploads(fx, tmp)
+        check_committee(fx, tmp)
     if fails:
         print(f'\nFAIL: {len(fails)} problem(s)')
         sys.exit(1)
     print(f'OK: {len(fx)} fixture files read identically by the pipeline'
           f'{" and the page" if shutil.which("node") else ""}; committee review, '
-          f're-runs, inbox and upload-form reports behave.')
+          f're-runs, inbox, upload-form reports and chair-approved committee changes behave.')
 
 
 if __name__ == '__main__':
