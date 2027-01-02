@@ -40,13 +40,13 @@ which is also how the chair adds their own. The chair cannot be removed
 through a request; edit `committee.json` for that.
 
 **Emails are never published.** The service stores each one, before it opens
-the issue, in the Worker's `COMMITTEE` KV namespace (titled
-`coconut-sightings-committee`) under a reference that the issue shows, such as
-`2027-01-02-3f9a1c2b`. To read an email, open the Cloudflare dashboard →
-Storage & databases → KV → that namespace, and find the key
+the issue, in the Worker's `COMMITTEE` KV namespace (Wrangler titles it
+`worker-coconut-sightings-committee`) under a reference that the issue shows,
+such as `2027-01-02-3f9a1c2b`. To read an email, open the Cloudflare
+dashboard → Storage & databases → KV → that namespace, and find the key
 `committee/<reference>`. You can delete entries there once they are no longer
 needed. The deploy workflow creates the namespace on its first run and finds
-it by title after that.
+it by title after that (any title ending in `coconut-sightings-committee`).
 
 ## Limits
 
