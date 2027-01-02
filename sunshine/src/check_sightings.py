@@ -285,6 +285,9 @@ class FakeGitHub:
         self.calls.append(('close', n, reason))
         self.issues_[n]['state'] = 'closed'
 
+    def delete_upload(self, path):
+        self.calls.append(('delete', path))
+
     def download(self, url):
         return self.files[url]
 
@@ -409,6 +412,54 @@ def check_pipeline(fx, tmp):
     check(n_comments >= 3, 'expected status comments on the first run')
 
 
+def check_uploads(fx, tmp):
+    """Reports filed by the upload service: your account files them, the photo
+    lives on the uploads branch, and a rejected one is taken off it."""
+    db = tmp / 'db_up'
+    db.mkdir()
+    (db / 'committee.json').write_text(json.dumps({
+        'members': [{'login': 'anglil', 'name': 'Angli Liu'}, {'login': 'second', 'name': 'Second M'}],
+        'quorum': 1, 'allow_self_verify': False}))
+    (db / 'direct.json').write_text('[]\n')
+    for k, v in dict(DB=db, IMG=db / 'img', INBOX=db / 'inbox', OUT=db / 'sightings.json',
+                     DIRECT=db / 'direct.json', COMMITTEE=db / 'committee.json').items():
+        setattr(S, k, v)
+    raw = 'https://raw.githubusercontent.com/anglil/anglil.github.io/sighting-uploads/uploads/2027/'
+    mark = '\n<!-- coconut-sightings:upload v1 visitor:0123456789ab -->\n'
+    body = lambda pid, credit: ('_Sent from the upload form on the map._\n\n' +
+        form_body(f'![{pid}]({raw}{pid}.jpg)', lat='-13.129858', lon='-76.363669', source='photo GPS',
+                  credit=credit) + mark)
+    issues = {
+        10: issue(10, body('20270102-aaaa0001', 'J\\. Smith'), user='anglil', labels=[S.LABEL_MAIN],
+                  title='Coconut sighting at -13.12986, -76.36367'),
+        11: issue(11, body('20270102-aaaa0002', 'Anonymous'), user='anglil', labels=[S.LABEL_MAIN],
+                  title='Coconut sighting at -13.12986, -76.36367'),
+        # the same marker on a report from someone else does not make a photo
+        # on another repository acceptable
+        12: issue(12, form_body('![x](https://raw.githubusercontent.com/other/repo/sighting-uploads/uploads/x.jpg)',
+                                lat='1', lon='2') + mark, labels=[S.LABEL_MAIN]),
+    }
+    comments = {10: [vote('anglil', '/verify')], 11: [vote('second', '/reject blurry, not a coconut')]}
+    files = {f'{raw}20270102-aaaa0001.jpg': fx['jpeg_gps.jpg'][0], f'{raw}20270102-aaaa0002.jpg': fx['jpeg_gps.jpg'][0]}
+    gh = FakeGitHub(issues, comments, files)
+    os.environ['GITHUB_EVENT_PATH'] = str(tmp / 'none.json')
+    S.GitHub = lambda repo, token: gh
+    sys.argv = ['sightings.py', '--repo', 'anglil/anglil.github.io', '--today', '2027-01-03', '--no-inbox']
+    S.main()
+    out = json.loads((db / 'sightings.json').read_text())
+    v = {r['id']: r for r in out['verified']}
+    check('gh-10' in v, "an upload filed under the committee member's account could not be verified by them")
+    check(v.get('gh-10', {}).get('credit') == 'J. Smith', f'credit escaping not undone: {v.get("gh-10", {}).get("credit")!r}')
+    check((db / v.get('gh-10', {}).get('photo', 'x')).exists(), 'upload photo not published')
+    check(('delete', 'uploads/2027/20270102-aaaa0002.jpg') in gh.calls, 'rejected upload photo not removed')
+    check(not any(c[0] == 'delete' and 'aaaa0001' in c[1] for c in gh.calls), 'a verified upload was removed')
+    check(any(c[0] == 'comment' and c[1] == 12 and 'no photo' in c[2] for c in gh.calls),
+          'a photo on another repository was accepted')
+    before = len(gh.calls)
+    S.main()
+    check(len(gh.calls) == before, f'uploads: re-run repeated actions {gh.calls[before:]}')
+
+
 def check_inbox_jpeg(fx, tmp):
     """The HEIC fixture has no decodable pixels, so publish a JPEG instead."""
     db = S.DB
@@ -440,12 +491,13 @@ def main():
         check_page_reader(fx, tmp / 'fx')
         check_pipeline(fx, tmp)
         check_inbox_jpeg(fx, tmp)
+        check_uploads(fx, tmp)
     if fails:
         print(f'\nFAIL: {len(fails)} problem(s)')
         sys.exit(1)
     print(f'OK: {len(fx)} fixture files read identically by the pipeline'
           f'{" and the page" if shutil.which("node") else ""}; committee review, '
-          f're-runs and inbox behave.')
+          f're-runs, inbox and upload-form reports behave.')
 
 
 if __name__ == '__main__':

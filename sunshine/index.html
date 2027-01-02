@@ -112,6 +112,10 @@
   .smSend:hover{background:#2c4837}
   .smSend[aria-disabled]{background:#a3ada6;cursor:not-allowed}
   .smWhy{font-size:12.5px;line-height:1.45;color:#6b716c;text-align:center;margin:8px 0 0}
+  .smWhy.err{color:#9a2b12}
+  .smWhy a,.smNext a{color:#2d6a4f}
+  .smOpt{font-weight:400;text-transform:none;letter-spacing:0;color:#8a8f8b}
+  .smHp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;opacity:0}
   .smNext{font-size:13.5px;line-height:1.5;background:#fff7e6;border:1px solid #f0d9a8;padding:2px 14px 12px;
     margin-top:12px;color:#5b4212}
   .smNext[hidden]{display:none}
@@ -826,11 +830,11 @@
        the map and choose a photo: its coordinates and capture date are read
        from the photo's own GPS data (the Exif block of a JPEG, or the Exif
        item of an iPhone HEIC), else from coordinates in its file name; you
-       can also type them or pick the spot on the map. The photo is read on
-       your device, not uploaded from this page, which has no server to
-       receive it: <b>Send for committee review</b> opens a GitHub form with
-       everything filled in, and you attach the same photo there (a free
-       GitHub account is needed). Committee members reply
+       can also type them or pick the spot on the map. <b>Send for committee
+       review</b> uploads the photo, re-saved on your device without its
+       metadata, and files the report for the committee; no account is
+       needed. (If the upload service is unavailable, the form opens a
+       prefilled GitHub form instead, and you attach the photo there.) Committee members reply
        <code>/verify</code> or <code>/reject</code> on the report, and once
        enough of them have verified it (currently one) the photo is
        published here without its metadata and the palm shows as a green
@@ -860,7 +864,7 @@
        it.</span></label>
     <label class="smLbl" for="smFile">Photo</label>
     <input type="file" id="smFile" accept="image/*,.heic,.heif">
-    <p class="smHelp">JPEG and iPhone HEIC photos fill in the coordinates and capture date
+    <p class="smHelp" id="smHelp">JPEG and iPhone HEIC photos fill in the coordinates and capture date
        automatically. The photo is read on this device; nothing is sent from this page.</p>
     <div class="smFound" id="smFound" hidden><img id="smPreview" alt="" hidden><span id="smFoundText"></span></div>
     <div class="smRow">
@@ -875,12 +879,14 @@
     <input type="date" id="smDate">
     <label class="smLbl" for="smNote">Field note</label>
     <textarea id="smNote" rows="3" maxlength="280" placeholder="Describe the palm and surrounding site"></textarea>
+    <label class="smLbl" for="smCredit">Your name <span class="smOpt">(optional)</span></label>
+    <input type="text" id="smCredit" maxlength="60" autocomplete="name"
+           placeholder="Shown with the photo; leave blank to stay anonymous">
+    <input type="text" id="smWebsite" class="smHp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <a id="smSend" class="smSend" target="_blank" rel="noopener" aria-disabled="true">Send for committee review →</a>
     <p class="smWhy" id="smWhy"></p>
     <div class="smNext" id="smNext" hidden>
-      <p>Almost done: on the GitHub tab, drag the same photo into the <b>Photo</b> box, tick
-         the two confirmations and press <b>Submit new issue</b>. Once a committee member
-         verifies it, the palm appears on this map as a green pin.</p>
+      <p id="smNextText"></p>
       <button type="button" class="smDone" id="smDone">Done</button>
     </div>
   </div>
@@ -2827,7 +2833,7 @@ map.createPane('sightPane'); map.getPane('sightPane').style.zIndex=660; // above
 var SIGHTS=null,sightLoading=null,sightBase='sightings/',sightMode='verified',sightGroup=null,
     sightMarkers={},sightDrawn=null,sightBar=null,sightPhoto=null,sightDeepLink=null,
     sightBasePyr=null,sightPlacing=false,sightSrc=null,sightSent=false,sightFab=null,
-    sightLastFocus=null;
+    sightLastFocus=null,sightUploadCfg=null,sightSending=false;
 
 // The base under the pins is the model's own verdict in a quiet palette:
 // water, land the combined rule fails (beige) and land it passes (green, by
@@ -2926,8 +2932,30 @@ async function fetchSightings(base){
   }catch(e){return null;}
   finally{if(timer)clearTimeout(timer);}
 }
+// sightings/upload.json names the upload service once it is deployed
+// (.github/workflows/deploy_upload_worker.yml). Without it the form falls
+// back to the GitHub issue form, where the visitor attaches the photo.
+async function loadUploadConfig(){
+  for(const base of [SIGHT_RAW,'sightings/']){
+    const ctl=typeof AbortController==='function'?new AbortController():null;
+    const timer=ctl?setTimeout(()=>ctl.abort(),7000):0;
+    try{
+      const bust=base===SIGHT_RAW?'?t='+Math.floor(Date.now()/60000):'';
+      const r=await fetch(base+'upload.json'+bust,{cache:'no-cache',signal:ctl?ctl.signal:undefined});
+      if(!r.ok)continue;
+      const j=await r.json();
+      if(j&&typeof j.endpoint==='string'&&/^https:\/\/[a-z0-9.-]+\/submit$/i.test(j.endpoint)){
+        sightUploadCfg={endpoint:j.endpoint,maxBytes:Math.min(Number(j.max_bytes)||8e6,3e7)};
+        break;
+      }
+    }catch(e){}
+    finally{if(timer)clearTimeout(timer);}
+  }
+  if(!SM('sightModal').hidden)smRefresh();
+}
 function loadSightings(){
   if(SIGHTS||sightLoading)return;
+  loadUploadConfig();
   setSightStatus('Loading the sightings database…');
   sightLoading=(async()=>{
     for(const base of [SIGHT_RAW,'sightings/']){
@@ -3070,6 +3098,8 @@ function sightFormURL(c){
   if(/^\d{4}-\d{2}-\d{2}$/.test(d))p.set('captured',d);
   const n=SM('smNote').value.trim();
   if(n)p.set('notes',n.slice(0,280));
+  const who=SM('smCredit').value.trim();
+  if(who)p.set('credit',who.slice(0,60));
   const base=SIGHTS&&typeof SIGHTS.form==='string'&&SIGHTS.form.startsWith(SIGHT_FORM)?SIGHTS.form:SIGHT_FORM;
   return base+'&'+p.toString();
 }
@@ -3079,19 +3109,113 @@ function smRefresh(){
   v.textContent=inside===null?'':inside?'Inside the modelled survival line.'
     :'Outside the modelled survival line: just the kind of palm that tests the model.';
   v.className='smVerdict'+(inside===false?' out':'');
+  const up=!!sightUploadCfg;
+  SM('smHelp').textContent='JPEG and iPhone HEIC photos fill in the coordinates and capture date '+
+    'automatically. '+(up?'When you send, the photo goes re-saved without its metadata: only the '+
+    'location shown here goes with it.':'The photo is read on this device; nothing is sent from this page.');
+  if(sightSending||sightSent)return;          // keep the progress or the outcome on screen
   const why=!sightPhoto?'Choose a photo first.'
     :!c.ok?'Enter the coordinates, or pick the spot on the map.'
     :!SM('smAgree').checked?'Tick the confirmation at the top.':'';
-  const send=SM('smSend');
-  if(why){send.setAttribute('aria-disabled','true');send.removeAttribute('href');}
-  else{send.removeAttribute('aria-disabled');send.href=sightFormURL(c);}
-  SM('smWhy').textContent=why||'Opens a GitHub form with all of this filled in. Drag the same '+
-    'photo into it and submit (a free GitHub account is needed).';
+  const send=SM('smSend'),w=SM('smWhy');
+  w.classList.remove('err');
+  if(why){send.setAttribute('aria-disabled','true');send.removeAttribute('href');w.textContent=why;return;}
+  send.removeAttribute('aria-disabled');
+  if(up){
+    send.href='#';send.removeAttribute('target');
+    w.textContent='Sends the photo and these details to the committee. No account needed.';
+  }else{
+    send.href=sightFormURL(c);send.target='_blank';
+    w.textContent='Opens a GitHub form with all of this filled in. Drag the same photo into it and '+
+      'submit (a free GitHub account is needed).';
+  }
+}
+// The photo as a plain JPEG: drawn onto a canvas (which keeps the
+// orientation and drops every metadata block), at most 2048 px on the long
+// side. null when this browser cannot decode the file (HEIC outside Safari).
+async function toCleanJpeg(file){
+  let src=null,w=0,h=0;
+  try{src=await createImageBitmap(file,{imageOrientation:'from-image'});w=src.width;h=src.height;}catch(e){src=null;}
+  if(!src){
+    src=await new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);
+                                i.src=sightPhoto.url;});
+    if(!src||!src.naturalWidth)return null;
+    w=src.naturalWidth;h=src.naturalHeight;
+  }
+  const k=Math.min(1,2048/Math.max(w,h)),cv=document.createElement('canvas');
+  cv.width=Math.max(1,Math.round(w*k));cv.height=Math.max(1,Math.round(h*k));
+  cv.getContext('2d').drawImage(src,0,0,cv.width,cv.height);
+  if(src.close)src.close();
+  return await new Promise(res=>cv.toBlob(b=>res(b),'image/jpeg',0.86));
+}
+function postSighting(url,fd,onProgress){
+  return new Promise(res=>{
+    const x=new XMLHttpRequest();
+    x.open('POST',url);x.timeout=180000;
+    x.upload.onprogress=e=>{if(e.lengthComputable)onProgress(e.loaded/e.total);};
+    x.onload=()=>{let j=null;try{j=JSON.parse(x.responseText);}catch(e){}res({status:x.status,data:j});};
+    x.onerror=x.ontimeout=()=>res({status:0,data:null});
+    x.send(fd);
+  });
+}
+function sendFailed(msg,c){
+  sightSending=false;
+  const w=SM('smWhy');
+  w.classList.add('err');w.textContent=msg+' You can ';
+  const a=document.createElement('a');a.href=sightFormURL(c);a.target='_blank';a.rel='noopener';
+  a.textContent='send it through the GitHub form instead ↗';
+  w.append(a,'.');
+  SM('smSend').removeAttribute('aria-disabled');
+}
+async function sendSighting(){
+  const c=smCoords();
+  if(sightSending||!c.ok||!sightPhoto||!SM('smAgree').checked)return;
+  sightSending=true;
+  const send=SM('smSend'),w=SM('smWhy');
+  send.setAttribute('aria-disabled','true');w.classList.remove('err');
+  w.textContent='Preparing the photo…';
+  const jpeg=await toCleanJpeg(sightPhoto.file);
+  if(!jpeg)return sendFailed("This browser can't open this photo's format (iPhone HEIC photos open in "+
+    'Safari). Save it as a JPEG and pick it again.',c);
+  if(jpeg.size>sightUploadCfg.maxBytes)return sendFailed('The photo is too large to send.',c);
+  const d=SM('smDate').value,credit=SM('smCredit').value.trim().slice(0,60),src=sightSrc||'entered';
+  const fd=new FormData();
+  fd.append('photo',jpeg,'sighting.jpg');
+  fd.append('lat',c.lat.toFixed(6));fd.append('lon',c.lon.toFixed(6));
+  if(/^\d{4}-\d{2}-\d{2}$/.test(d))fd.append('captured',d);
+  fd.append('source',src);fd.append('credit',credit);
+  fd.append('note',SM('smNote').value.trim().slice(0,280));
+  fd.append('agree','yes');fd.append('website',SM('smWebsite').value);
+  const r=await postSighting(sightUploadCfg.endpoint,fd,f=>{w.textContent=`Uploading… ${Math.round(f*100)}%`;});
+  if(!(r.status===201&&r.data&&r.data.ok))
+    return sendFailed('Not sent: '+(r.data&&typeof r.data.error==='string'?r.data.error.slice(0,160)
+      :'the upload service could not be reached')+'.',c);
+  sightSending=false;sightSent=true;
+  w.textContent='';
+  const num=Number(r.data.number),rec=SIGHT_RECORD.test(r.data.record||'')?r.data.record:null;
+  const p=SM('smNextText');
+  p.textContent='Sent for committee review. Your sighting is in the verification queue';
+  if(rec){
+    const a=document.createElement('a');a.href=rec;a.target='_blank';a.rel='noopener';a.textContent='record #'+num;
+    p.append(' (',a,')');
+  }
+  p.append('. Once a committee member verifies it, the palm appears on this map as a green pin.');
+  SM('smNext').hidden=false;
+  try{SM('smNext').scrollIntoView({block:'nearest',behavior:'smooth'});}catch(err){}
+  if(SIGHTS&&num>0){
+    // show it in the queue now; the next rebuild of the database agrees
+    SIGHTS.queue=SIGHTS.queue.filter(q=>q.id!=='gh-'+num);
+    SIGHTS.queue.push({id:'gh-'+num,lat:c.lat,lon:c.lon,captured:/^\d{4}-\d{2}-\d{2}$/.test(d)?d:undefined,
+      credit:credit||'Anonymous',coords_from:src,submitted:new Date().toISOString().slice(0,10),
+      votes:{verify:0,reject:0,needed:(SIGHTS.committee&&SIGHTS.committee.quorum)||1},record:rec});
+    document.getElementById('nQueue').textContent=SIGHTS.queue.length;
+    scheduleSightings();
+  }
 }
 function resetSightForm(){
   if(sightPhoto&&sightPhoto.url)URL.revokeObjectURL(sightPhoto.url);
-  sightPhoto=null;sightSrc=null;sightSent=false;
-  for(const id of ['smLat','smLon','smDate','smNote','smFile'])SM(id).value='';
+  sightPhoto=null;sightSrc=null;sightSent=false;sightSending=false;
+  for(const id of ['smLat','smLon','smDate','smNote','smFile','smWebsite'])SM(id).value='';
   SM('smAgree').checked=false;SM('smFound').hidden=true;SM('smNext').hidden=true;
 }
 function openSightModal(){
@@ -3126,7 +3250,7 @@ SM('smFile').addEventListener('change',async e=>{
   let meta={};
   try{meta=readPhotoMeta(new Uint8Array(await f.arrayBuffer()),f.name);}catch(err){meta={};}
   if(sightPhoto&&sightPhoto.url)URL.revokeObjectURL(sightPhoto.url);
-  sightPhoto={url:URL.createObjectURL(f)};
+  sightPhoto={url:URL.createObjectURL(f),file:f};
   const img=SM('smPreview');
   img.hidden=false;img.onerror=()=>{img.hidden=true;};   // HEIC previews only render in Safari
   img.src=sightPhoto.url;
@@ -3145,11 +3269,16 @@ SM('smFile').addEventListener('change',async e=>{
   smRefresh();
 });
 for(const id of ['smLat','smLon'])SM(id).addEventListener('input',()=>{sightSrc='entered';smRefresh();});
-for(const id of ['smDate','smNote','smAgree'])SM(id).addEventListener('input',smRefresh);
+for(const id of ['smDate','smNote','smAgree','smCredit'])SM(id).addEventListener('input',smRefresh);
 SM('smAgree').addEventListener('change',smRefresh);
 SM('smSend').addEventListener('click',e=>{
   if(SM('smSend').getAttribute('aria-disabled')){e.preventDefault();return;}
-  sightSent=true;SM('smNext').hidden=false;
+  if(sightUploadCfg){e.preventDefault();sendSighting();return;}
+  sightSent=true;
+  SM('smNextText').innerHTML='Almost done: on the GitHub tab, drag the same photo into the <b>Photo</b> '+
+    'box, tick the two confirmations and press <b>Submit new issue</b>. Once a committee member '+
+    'verifies it, the palm appears on this map as a green pin.';
+  SM('smNext').hidden=false;
   try{SM('smNext').scrollIntoView({block:'nearest',behavior:'smooth'});}catch(err){}
 });
 SM('smPick').addEventListener('click',()=>{sightPlacing=true;closeSightModal();showPlacingBar();});

@@ -11,6 +11,10 @@ Two ways in:
   them have verified than rejected, the photo is copied into sightings/img
   and the sighting goes on the map. Until then it sits in the verification
   queue, which the map shows without the photo.
+* The map's upload form, through the upload service in sunshine/upload-worker
+  (a Cloudflare Worker). It stores the photo, already re-saved without
+  metadata, on the sighting-uploads branch and opens the same kind of issue,
+  marked as an upload; from there it is reviewed like any other report.
 * Original photos committed to sightings/inbox/ by a committee member, for
   example HEIC or JPEG files straight off a phone. These are the
   committee's own records, so they count as verified by whoever pushed them.
@@ -72,6 +76,9 @@ MAX_PIXELS = 120_000_000
 PHOTO_EXT = ('.jpg', '.jpeg', '.png', '.webp', '.heic', '.heif')
 ATTACHMENT_HOSTS = ('github.com', 'user-images.githubusercontent.com',
                     'private-user-images.githubusercontent.com')
+REPO = 'anglil/anglil.github.io'          # set from --repo in main()
+UPLOAD_BRANCH = 'sighting-uploads'        # where the upload service stores photos
+UPLOAD_MARK = '<!-- coconut-sightings:upload'
 MISMATCH_KM = 2.0
 
 
@@ -462,7 +469,35 @@ def clean_text(s, limit):
     return s[:limit]
 
 
-def photo_links(text):
+def upload_path(url, repo=None):
+    """'uploads/...' for a photo the upload service stored, else None."""
+    u = urlparse(url)
+    prefix = f'/{repo or REPO}/{UPLOAD_BRANCH}/'
+    if (u.hostname or '').lower() == 'raw.githubusercontent.com' and u.path.startswith(prefix + 'uploads/') \
+            and '..' not in u.path and not u.query:
+        return u.path[len(prefix):]
+    return None
+
+
+def allowed_photo_url(url, repo=None):
+    u = urlparse(url)
+    host = (u.hostname or '').lower()
+    if u.scheme != 'https':
+        return False
+    if host in ATTACHMENT_HOSTS:
+        return host != 'github.com' or u.path.startswith('/user-attachments/')
+    return upload_path(url, repo) is not None
+
+
+MD_ESCAPE = re.compile(r'\\([\\`*_{}\[\]()#+\-.!|<>~])')
+
+
+def form_text(s, limit):
+    """A free-text form answer: Markdown backslash escapes undone, then cleaned."""
+    return clean_text(MD_ESCAPE.sub(r'\1', s or ''), limit)
+
+
+def photo_links(text, repo=None):
     """[(url, file name)] for photos attached in the Photo box."""
     found = []
     for m in re.finditer(r'!\[([^\]]*)\]\((https?://[^)\s]+)\)', text):
@@ -479,11 +514,7 @@ def photo_links(text):
             found.append((m.group(2), m.group(1)))
     out, seen = [], set()
     for url, name in found:
-        host = (urlparse(url).hostname or '').lower()
-        path = urlparse(url).path
-        if host not in ATTACHMENT_HOSTS:
-            continue
-        if host == 'github.com' and not path.startswith('/user-attachments/'):
+        if not allowed_photo_url(url, repo):
             continue
         if url not in seen:
             seen.add(url)
@@ -548,6 +579,8 @@ def member_name(committee, login):
 def tally(issue, comments, committee):
     """Latest /verify or /reject per committee member, in comment order."""
     author = ((issue.get('user') or {}).get('login') or '').lower()
+    if UPLOAD_MARK in (issue.get('body') or ''):
+        author = ''                   # filed by the upload service for an anonymous visitor
     votes = {}
     for c in comments:
         login = ((c.get('user') or {}).get('login') or '').lower()
@@ -618,14 +651,24 @@ class GitHub:
         self.s.post(f'{self.api}/issues/{number}/comments', json={'body': body},
                     timeout=30).raise_for_status()
 
+    def delete_upload(self, path):
+        """Remove a photo from the uploads branch (it stays in that branch's history)."""
+        r = self.s.get(f'{self.api}/contents/{quote(path)}', params={'ref': UPLOAD_BRANCH}, timeout=30)
+        if r.status_code == 404:
+            return
+        r.raise_for_status()
+        self.s.delete(f'{self.api}/contents/{quote(path)}', timeout=30, json={
+            'message': f'Remove rejected sighting photo {os.path.basename(path)}',
+            'sha': r.json()['sha'], 'branch': UPLOAD_BRANCH}).raise_for_status()
+
     def close(self, number, reason):
         self.s.patch(f'{self.api}/issues/{number}', json={'state': 'closed', 'state_reason': reason},
                      timeout=30).raise_for_status()
 
     def download(self, url):
         host = (urlparse(url).hostname or '').lower()
-        if host not in ATTACHMENT_HOSTS:
-            raise ValueError(f'not a GitHub attachment: {host}')
+        if not allowed_photo_url(url, self.repo):
+            raise ValueError(f'not a photo this pipeline fetches: {host}')
         headers = {'User-Agent': 'coconut-sightings'}
         if host == 'github.com':
             # requests drops this header if the attachment redirects to another host
@@ -700,8 +743,8 @@ def review(issue, comments, committee, download):
     author = (issue.get('user') or {}).get('login') or ''
     rec.update({
         'id': f'gh-{issue["number"]}',
-        'credit': clean_text(f.get('credit', ''), 60) or author,
-        'notes': clean_text(f.get('notes', ''), 280),
+        'credit': form_text(f.get('credit', ''), 60) or author,
+        'notes': form_text(f.get('notes', ''), 280),
         'record': issue.get('html_url'),
         'submitted': (issue.get('created_at') or '')[:10],
     })
@@ -775,6 +818,15 @@ def sync_issue(gh, issue, comments, r, committee):
         text = status_comment(status, r, committee)
         if text:
             gh.comment(n, f'{text}\n\n{MARK}{key} -->')
+        if status == 'rejected':
+            # a rejected photo the upload service stored is taken off its branch
+            for url, _ in r['photos']:
+                p = upload_path(url)
+                if p:
+                    try:
+                        gh.delete_upload(p)
+                    except Exception as err:
+                        print(f'  #{n}: could not remove {p} ({err})')
     if issue.get('state') == 'open' and status in ('verified', 'rejected'):
         gh.close(n, 'completed' if status == 'verified' else 'not_planned')
 
@@ -844,6 +896,8 @@ def main():
                     help='leave sightings/inbox alone (issue events: the actor there only commented)')
     ap.add_argument('--today', default=dt.datetime.now(dt.timezone.utc).date().isoformat())
     args = ap.parse_args()
+    global REPO
+    REPO = args.repo
 
     committee = load_committee()
     direct = json.loads(DIRECT.read_text()) if DIRECT.exists() else []

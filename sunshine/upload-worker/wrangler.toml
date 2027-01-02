@@ -1,0 +1,14 @@
+# Upload service for the sunshine map's "Coconut: palm sightings" layer.
+# Deployed by .github/workflows/deploy_upload_worker.yml; see README.md.
+name = "coconut-sightings"
+main = "src/index.js"
+compatibility_date = "2024-12-01"
+workers_dev = true
+
+[vars]
+REPO = "anglil/anglil.github.io"
+UPLOAD_BRANCH = "sighting-uploads"
+ALLOWED_ORIGINS = "https://anglil.github.io"
+MAX_BYTES = "8000000"
+MAX_PER_HOUR = "20"
+MAX_PER_IP_PER_HOUR = "4"
