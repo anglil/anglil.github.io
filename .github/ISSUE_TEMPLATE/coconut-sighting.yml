@@ -1,0 +1,56 @@
+name: Coconut palm sighting
+description: Report a coconut palm growing outdoors, with a photo and where it is. A committee checks each report before it appears on the sunshine map.
+title: "Coconut sighting"
+labels: ["coconut-sighting"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reports feed the **Coconut: palm sightings** layer at https://anglil.github.io/sunshine/. Palms near the map's survival line are the most useful: each one tests where the model says coconuts can and cannot live. A committee member checks every report; once verified, it appears on the map with your photo.
+  - type: textarea
+    id: photo
+    attributes:
+      label: Photo
+      description: Drag the photo into this box. The palm should be clearly visible. If you started from the map, use the same photo you picked there.
+      placeholder: Drop the photo here
+    validations:
+      required: true
+  - type: input
+    id: latitude
+    attributes:
+      label: Latitude
+      description: Decimal degrees, south negative (e.g. -13.129858). Filled in when you start from the map. Leave it blank if the photo carries its own GPS position.
+  - type: input
+    id: longitude
+    attributes:
+      label: Longitude
+      description: Decimal degrees, west negative (e.g. -76.363669).
+  - type: input
+    id: captured
+    attributes:
+      label: Date taken
+      description: YYYY-MM-DD, if you know it.
+  - type: input
+    id: source
+    attributes:
+      label: Where the coordinates came from
+      description: Filled in by the map (photo GPS, file name or map click). Leave it as it is.
+  - type: input
+    id: credit
+    attributes:
+      label: Credit
+      description: The name to show with the photo. Defaults to your GitHub username.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Optional. Place name, how many palms, whether they fruit, anything that helps the committee.
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Confirmations
+      options:
+        - label: The palm is planted in the ground outdoors, not potted, under glass or wrapped for winter.
+          required: true
+        - label: I took this photo and agree to it being published on the map under CC BY 4.0, credited as above.
+          required: true

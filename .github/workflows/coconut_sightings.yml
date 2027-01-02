@@ -1,0 +1,109 @@
+name: Coconut sightings
+
+# The database behind the sunshine map's "Coconut: palm sightings" layer
+# (sunshine/src/sightings.py). Runs when someone opens or edits a report made
+# with the coconut-sighting issue form, when anyone comments on one (committee
+# members vote with /verify or /reject), and when a committee member pushes
+# photos to sunshine/sightings/inbox/ or edits the committee. Every run
+# rebuilds sunshine/sightings/sightings.json from scratch, so a missed event
+# is caught up by the next one, or by running this by hand.
+on:
+  issues:
+    types: [opened, edited, reopened, closed, labeled]
+  issue_comment:
+    types: [created, edited, deleted]
+  push:
+    branches: [master]
+    paths:
+      - 'sunshine/sightings/inbox/**'
+      - 'sunshine/sightings/committee.json'
+      - 'sunshine/sightings/direct.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+
+# One run at a time; a newer waiting run replaces an older waiting one, which
+# is fine because each run rebuilds everything.
+concurrency:
+  group: coconut-sightings
+  cancel-in-progress: false
+
+jobs:
+  update:
+    # Issue events only for sighting reports, never for pull requests. The
+    # title test catches the very first report, filed before the form's label
+    # existed in the repository.
+    if: >-
+      github.event_name == 'push' || github.event_name == 'workflow_dispatch' ||
+      (github.event.issue.pull_request == null &&
+       (startsWith(github.event.issue.title, 'Coconut sighting') ||
+        contains(github.event.issue.labels.*.name, 'coconut-sighting')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        # pillow-heif decodes iPhone HEIC photos committed to the inbox
+        run: pip install --quiet "pillow>=10" "pillow-heif>=0.18" "requests>=2.31"
+
+      - name: Update the database
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Inbox photos are published only on a push or a manual run, where
+          # the actor is whoever added or merged them. On issue events the
+          # actor only commented.
+          INBOX=""
+          case "$EVENT_NAME" in issues|issue_comment) INBOX="--no-inbox" ;; esac
+          for attempt in 1 2 3; do
+            # Start each attempt from the remote tip and rebuild from scratch,
+            # so a push that lands meanwhile is built on, never undone.
+            git fetch -q origin "$GITHUB_REF_NAME"
+            git reset -q --hard "origin/$GITHUB_REF_NAME"
+            python sunshine/src/sightings.py $INBOX
+            git add -A sunshine/sightings
+            if git diff --staged --quiet; then
+              echo "database already current"
+              exit 0
+            fi
+            git commit -q -m "Coconut sightings: update the database"
+            if git push -q origin "HEAD:$GITHUB_REF_NAME"; then
+              echo "pushed on attempt $attempt"
+              echo "PUSHED=1" >> "$GITHUB_ENV"
+              exit 0
+            fi
+            echo "push attempt $attempt lost the race, retrying"
+            sleep $((attempt * 5))
+          done
+          echo "::error::could not push the sightings database after 3 attempts"
+          exit 1
+
+      - name: Ask GitHub Pages to rebuild
+        # A push made with GITHUB_TOKEN does not trigger a Pages build. The map
+        # reads the database from raw.githubusercontent.com first, so it does
+        # not depend on this; the request only refreshes the copy the page
+        # falls back to where that host is blocked.
+        if: env.PUSHED == '1'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sS -o /dev/null -w "Pages build request: HTTP %{http_code}\n" -X POST \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/pages/builds"

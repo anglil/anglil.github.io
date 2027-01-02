@@ -51,6 +51,39 @@
   .coconutBox button{padding:6px 9px;font-size:12.5px;border-color:#c4d6b8}
   .coconutBox button.on{background:#0b3d24;border-color:#0b3d24;color:#fff}
   .coconutHint{font-size:11.5px;line-height:1.45;color:#4a6b4f;margin:7px 0 0}
+  /* Palm sightings: controls, pins, popups and the submission bar */
+  #sightBox{margin-top:9px;padding-top:9px;border-top:1px solid #cfdfc2}
+  #sightMode button b{font-weight:600;margin-left:2px}
+  .coconutBox button.sightSubmit{display:block;width:100%;margin-top:7px;background:#fff;
+    font-weight:600;color:#0b3d24}
+  .sightPin{background:none;border:none}
+  .sightPin svg{display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+  .sightPopup .leaflet-popup-content{margin:10px 12px 11px}
+  .sightPop{width:240px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  .sightPop img{display:block;width:240px;height:auto;border-radius:4px;margin-bottom:8px;background:#e8ece6}
+  .sightBadge{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#1d6b3f}
+  .sightBadge.queue{color:#b5651d}
+  .sightCoord{font-family:Georgia,serif;font-size:19px;margin:3px 0 2px;color:#1d2a22}
+  .sightMeta{font-size:12px;color:#666;line-height:1.45;margin-top:2px}
+  .sightLine{font-size:12px;line-height:1.4;margin-top:5px;color:#23402c}
+  .sightLine.out{color:#9a4a12}
+  .sightPop a.rec{display:inline-block;margin-top:6px;font-size:12px;color:#c4820e;text-decoration:none}
+  #sightBar{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:800;
+    background:#1f3327;color:#fff;border-radius:6px;padding:8px 10px 8px 12px;font-size:13px;
+    display:none;align-items:center;gap:10px;box-shadow:0 2px 10px rgba(0,0,0,.28);
+    max-width:calc(100% - 32px);box-sizing:border-box}
+  #sightBar img{width:42px;height:32px;object-fit:cover;border-radius:3px;flex-shrink:0}
+  #sightBar a{color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
+  #sightBar a:hover{text-decoration:underline}
+  #sightBar button{background:none;border:none;color:#c9d6cd;font-size:18px;line-height:1;
+    padding:0 2px;cursor:pointer}
+  #sightBar .t{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+  #sightBar .t small{color:#c9d6cd;font-size:11.5px}
+  @media(max-width:700px){
+    #sightBar{flex-wrap:wrap;width:calc(100% - 24px);bottom:14px;row-gap:6px}
+    #sightBar .t{flex:1 1 0}
+    #sightBar a{order:5;flex-basis:100%;text-align:center;padding-top:6px;
+      border-top:1px solid rgba(255,255,255,.18)}}
   /* Narrow screens stack the panel above the map. The panel is capped and
      scrolls on its own: uncapped, its text ran to many screens and pushed the
      map off the bottom of the page. */
@@ -95,13 +128,25 @@
       <button data-t="tL3">Coconut: annual mean</button>
       <button data-t="tL6">Coconut: night minimum</button>
       <button data-t="tL7">Coconut: cool-wet gate</button>
+      <button data-t="tS">Coconut: palm sightings</button>
+    </div>
+    <div id="sightBox" style="display:none">
+      <div class="btns" id="sightMode">
+        <button data-s="verified" class="on">Verified <b id="nVerified">·</b></button>
+        <button data-s="queue">Verification queue <b id="nQueue">·</b></button>
+      </div>
+      <button id="sightSubmit" class="sightSubmit">+ Submit a sighting</button>
+      <input type="file" id="sightFile" accept="image/*,.heic,.heif" style="display:none">
+      <p class="coconutHint" id="sightStatus">Pick a photo and its location is read
+         from the photo itself, or click the map where the palm is.</p>
     </div>
     <div id="boundaryWrap"><label><input type="checkbox" id="boundaryToggle" checked>
       Coconut: survival boundary line</label></div>
     <p class="coconutHint">Pick a coconut layer to replace the sunshine
        colours; the dark-green line is the unassisted-survival boundary,
-       its viable side tinted while a coconut layer is showing. Pick any
-       Sunshine layer above to go back.</p>
+       its viable side tinted while a coconut layer is showing. Palm
+       sightings shows photographed palms a committee has verified, over
+       the model's verdict. Pick any Sunshine layer above to go back.</p>
     </div>
     <div id="periodWrap">
     <div class="lbl">Period</div>
@@ -733,6 +778,29 @@
        month, 11.9 and 11.1&nbsp;°C), so the line passes north of the main
        islands; only the Kermadec Islands, about 1,000&nbsp;km to the
        north-east, are inside.</p>
+    <p><b>Palm sightings</b> (the sixth coconut layer) is a database of
+       photographed coconut palms, aimed at the border regions where the
+       line is least certain, each checked by people before it appears.
+       To report one, pick a photo with <b>+ Submit a sighting</b>: its
+       location is read from the photo's own GPS data (the Exif block of a
+       JPEG, or the Exif item of an iPhone HEIC), else from coordinates in
+       its file name, else from a click on the map. The photo is read on
+       your device, not uploaded from this page; a GitHub form then opens
+       with the coordinates filled in, and you attach the photo there (a
+       free GitHub account is needed). Committee members reply
+       <code>/verify</code> or <code>/reject</code> on the report, and once
+       enough of them have verified it (currently one) the photo is
+       published here without its metadata and the palm shows as a green
+       pin. Reports still waiting appear in the <b>verification queue</b>
+       without their photo: only what the committee has checked is hosted.
+       Committee members can also publish directly by committing phone
+       photos to the repository's sightings inbox, where the location is
+       read the same way. Only palms planted outdoors in the ground count —
+       not potted, under glass or wrapped for winter — matching the rule's
+       unassisted survival. Each pin says whether it lies inside the drawn
+       line; a verified palm outside it is evidence against the model
+       there. Photos are published under CC&nbsp;BY&nbsp;4.0, credited to
+       the contributor.</p>
   </div>
   <div id="map"></div>
 </div>
@@ -879,6 +947,7 @@ function applyViewScope(){
   }
   applyCoconutScope();
   updateLabels(); drawBay(); scheduleTemp(); scheduleBoundary(); scheduleBorders();
+  scheduleSightings();
 }
 // The coconut layers are a world-scale product. The boundary line is
 // already suppressed in Bay view (see drawBoundary), and a coconut tint
@@ -1360,7 +1429,7 @@ function drawBay(){
 }
 function redraw(){
   legend();
-  scheduleTemp();scheduleBoundary();scheduleBorders();
+  scheduleTemp();scheduleBoundary();scheduleBorders();scheduleSightings();
   if(tempLayer)return; // opaque temp canvas covers sunshine panes;
   // sunshine state (metric/period) is preserved and redrawn on return
   if(viewMode!=='bayarea'){ // Bay view: Bay layer only, no world redraw/fetch
@@ -1869,7 +1938,11 @@ const TEMP={
            'mean) and never freeze. Ocean-moderated '+
            'coasts with mild winters but cool years (Channel Islands, '+
            'Tijuana/San Diego, Cape Town) fail here. '+
-           'Dark-green line = combined boundary (all five criteria met).'}
+           'Dark-green line = combined boundary (all five criteria met).'},
+ // not a climate field: committee-verified photos of palms, drawn over the
+ // model's verdict (see "Coconut: palm sightings" below). TempLayer and the
+ // legend branch on `sight` before reading any of the fields above.
+ tS:{sight:true,title:'Coconut: palm sightings · committee-verified photos'}
 };
 const TEMP_ROWS=720,TEMP_COLS=1440;
 const DEEP={rows:51,cols:93,r0:1225,c0:1320,latTop:90-1225/24,lonLeft:-125.0,res:1/24};
@@ -1925,6 +1998,7 @@ function buildViabPyramid(){
 function syncTempUI(){
   document.getElementById('periodWrap').style.display=tempLayer?'none':'block';
   document.getElementById('tempNote').style.display=tempLayer?'block':'none';
+  document.getElementById('sightBox').style.display=tempLayer==='tS'?'block':'none';
   // boundary toggle always visible in the coconut box (was hidden
   // until a temperature layer was picked, so it could not be found)
 }
@@ -1935,6 +2009,7 @@ document.getElementById('boundaryToggle').onchange=e=>{
 };
 function tempLegend(){
   const d=TEMP[tempLayer];
+  if(d.sight){sightLegend();return;}
   document.getElementById('legendTitle').textContent=d.title;
   document.getElementById('bar').style.background=
     'linear-gradient(90deg,'+STOPS.map((c,i)=>
@@ -2042,9 +2117,9 @@ async function ensureTempLoaded(quiet){
                          // thresholds the line was built with, so a check can
                          // catch the page and the data file drifting apart
                          criteria:(gj.properties&&gj.properties.criteria)||null}};
-    viabPyr=null;
+    viabPyr=null;sightBasePyr=null;
     tempPyr=null;tempPyrLayer=null;
-    scheduleTemp();scheduleBoundary();
+    scheduleTemp();scheduleBoundary();refreshSightPopup();
     if(!quiet||tempLayer)document.getElementById('readout').textContent='Hover the map…';
   })().catch(e=>{
     tempLoading=null; // retry on next temperature click
@@ -2133,6 +2208,7 @@ function makeOverlayLayer(pane,draw,active){
 }
 const TEMP_NA='#dfe9ee'; // the map's own water colour (#map background)
 const TempLayer=makeOverlayLayer('tempPane',(m,ctx,size)=>{
+  if(TEMP[tempLayer].sight){drawSightBase(m,ctx);return;}
   if(tempPyrLayer!==tempLayer)buildTempPyramid();
   const z=m.getZoom(),d=TEMP[tempLayer];
   const level=tempPyr[z<=2?4:(z===3?3:(z===4?2:(z===5?1:0)))];
@@ -2217,8 +2293,9 @@ const BoundaryLayer=makeOverlayLayer('boundaryPane',(m,ctx,size)=>{
   // tint the viable side first, under the line -- but only when a coconut
   // layer is showing. Over sunshine the line is drawn bare: a green wash
   // would shift every sunshine colour inside it, and those layers are drawn
-  // opaque precisely so nothing tints the value on top.
-  if(tempLayer){
+  // opaque precisely so nothing tints the value on top. The sightings base
+  // already colours the viable share itself, so it gets no wash either.
+  if(tempLayer&&!TEMP[tempLayer].sight){
   if(!viabPyr)buildViabPyramid();
   const z=m.getZoom();
   const lv=viabPyr[z<=2?4:(z===3?3:(z===4?2:(z===5?1:0)))];
@@ -2416,6 +2493,565 @@ function showTemp(lat,lon){
     `irrigation); stands that persist only when wrapped, heated or `+
     `replanted do not count.</i>`;
 }
+
+// ---------- Coconut: palm sightings (the sixth coconut layer) ----------
+// A database of photographed coconut palms, aimed at the border regions where
+// the line is least certain. Anyone reports one through a GitHub issue form;
+// committee members (sightings/committee.json) reply /verify or /reject, and
+// verified palms appear here as green pins carrying their photo. The queue
+// shows reports still waiting, without photos: only what the committee has
+// checked is hosted. Committee members can also publish directly by
+// committing phone photos to sightings/inbox/. sunshine/src/sightings.py
+// builds sightings/sightings.json from all of that (workflow
+// coconut_sightings.yml). The workflow pushes with GITHUB_TOKEN, which does
+// not trigger a Pages build, so the database and photos are read from
+// raw.githubusercontent.com first (as the creator predictor reads its model)
+// and from this site's own copy where that host is unreachable.
+
+// ---- photo metadata: begin
+// Where a photo was taken and when, read from its own metadata without
+// decoding it: the Exif block of a JPEG, PNG or WebP, or the Exif item inside
+// an HEIC/HEIF (what iPhones write). Failing that, coordinates in the file
+// name, as in coconut_obs3_-13.129858_-76.363669.jpg. sightings.py carries the
+// same reader and src/check_sightings.py feeds both the same files.
+function exifDate(s){
+  const m=/^(\d{4})[:\-](\d{2})[:\-](\d{2})/.exec(s||'');
+  if(!m)return null;
+  const y=+m[1],mo=+m[2],d=+m[3],t=new Date(Date.UTC(y,mo-1,d));
+  if(t.getUTCFullYear()!==y||t.getUTCMonth()!==mo-1||t.getUTCDate()!==d)return null;
+  return (y>=1990&&y<=2100)?`${m[1]}-${m[2]}-${m[3]}`:null;
+}
+function exifTiffMeta(u8,base){
+  const n=u8.length-base;
+  if(n<8)return {};
+  const dv=new DataView(u8.buffer,u8.byteOffset+base,n);
+  const bo=dv.getUint16(0,false);
+  const le=bo===0x4949?true:bo===0x4D4D?false:null;
+  if(le===null)return {};
+  const u16=o=>dv.getUint16(o,le),u32=o=>dv.getUint32(o,le);
+  if(u16(2)!==42)return {};
+  const SZ={1:1,2:1,3:2,4:4,5:8,7:1,9:4,10:8,13:4};
+  const ifd=off=>{
+    const out={};
+    if(off<8||off+2>n)return out;
+    const cnt=u16(off);
+    if(off+2+12*cnt>n)return out;
+    for(let k=0;k<cnt;k++){
+      const p=off+2+12*k,tag=u16(p),typ=u16(p+2),count=u32(p+4);
+      const size=(SZ[typ]||0)*count;
+      if(!size||count>4096)continue;
+      const vo=size<=4?p+8:u32(p+8);
+      if(vo+size>n)continue;
+      out[tag]={typ,count,vo};
+    }
+    return out;
+  };
+  const text=e=>{let s='';for(let k=0;k<e.count;k++){const c=dv.getUint8(e.vo+k);if(!c)break;s+=String.fromCharCode(c);}return s.trim();};
+  const ptr=e=>e.typ===3?u16(e.vo):u32(e.vo);
+  const rats=e=>{
+    if(e.typ!==5&&e.typ!==10)return [];
+    const out=[];
+    for(let k=0;k<e.count;k++){
+      let a=u32(e.vo+8*k),b=u32(e.vo+8*k+4);
+      if(e.typ===10){a|=0;b|=0;}
+      out.push(b?a/b:NaN);
+    }
+    return out;
+  };
+  const deg=v=>(!v.length||v.some(x=>x!==x))?null
+    :v[0]+(v.length>1?v[1]/60:0)+(v.length>2?v[2]/3600:0);
+  const meta={},i0=ifd(u32(4));
+  const gps=i0[0x8825]?ifd(ptr(i0[0x8825])):{},ex=i0[0x8769]?ifd(ptr(i0[0x8769])):{};
+  if(gps[1]&&gps[2]&&gps[3]&&gps[4]){
+    let lat=deg(rats(gps[2])),lon=deg(rats(gps[4]));
+    if(lat!==null&&lon!==null){
+      if(/^S/i.test(text(gps[1])))lat=-lat;
+      if(/^W/i.test(text(gps[3])))lon=-lon;
+      // 0,0 is what a camera with no fix writes, not a place in the Gulf of Guinea
+      if(Math.abs(lat)<=90&&Math.abs(lon)<=180&&(Math.abs(lat)>1e-6||Math.abs(lon)>1e-6)){
+        meta.lat=+lat.toFixed(6);meta.lon=+lon.toFixed(6);
+      }
+    }
+  }
+  // local DateTimeOriginal, then the UTC GPS date stamp, then file DateTime
+  for(const e of [ex[0x9003],gps[29],i0[0x0132]]){
+    if(!e)continue;
+    const d=exifDate(text(e));
+    if(d){meta.captured=d;break;}
+  }
+  return meta;
+}
+function jpegExifBase(u8){
+  if(u8[0]!==0xFF||u8[1]!==0xD8)return -1;
+  let p=2;
+  while(p+4<=u8.length){
+    if(u8[p]!==0xFF)return -1;
+    const m=u8[p+1];
+    if(m===0xFF){p++;continue;}                          // fill byte
+    if(m===0x01||(m>=0xD0&&m<=0xD8)){p+=2;continue;}     // markers without a length
+    if(m===0xD9||m===0xDA)return -1;                     // end of image / start of scan
+    const seg=(u8[p+2]<<8)|u8[p+3];
+    if(m===0xE1&&u8[p+4]===0x45&&u8[p+5]===0x78&&u8[p+6]===0x69&&u8[p+7]===0x66&&
+       u8[p+8]===0&&u8[p+9]===0)return p+10;
+    p+=2+seg;
+  }
+  return -1;
+}
+function isoBoxes(u8,start,end){
+  const dv=new DataView(u8.buffer,u8.byteOffset,u8.length),out=[];
+  let p=start;
+  while(p+8<=end){
+    let size=dv.getUint32(p),hdr=8;
+    const typ=String.fromCharCode(u8[p+4],u8[p+5],u8[p+6],u8[p+7]);
+    if(size===1){
+      if(p+16>end)break;
+      size=dv.getUint32(p+8)*4294967296+dv.getUint32(p+12);hdr=16;
+    }else if(size===0)size=end-p;
+    if(size<hdr||p+size>end)break;
+    out.push([typ,p+hdr,p+size]);
+    p+=size;
+  }
+  return out;
+}
+function heifExifItem(u8){
+  if(u8.length<16||String.fromCharCode(u8[4],u8[5],u8[6],u8[7])!=='ftyp')return null;
+  const meta=isoBoxes(u8,0,u8.length).find(b=>b[0]==='meta');
+  if(!meta)return null;
+  const kids={};
+  for(const [t,s,e] of isoBoxes(u8,meta[1]+4,meta[2]))if(!kids[t])kids[t]=[s,e]; // FullBox
+  if(!kids.iinf||!kids.iloc)return null;
+  const dv=new DataView(u8.buffer,u8.byteOffset,u8.length);
+  let [s,e]=kids.iinf,exifId=null;
+  for(const [t,bs] of isoBoxes(u8,s+4+(u8[s]===0?2:4),e)){
+    if(t!=='infe'||u8[bs]<2)continue;
+    let q=bs+4,iid;
+    if(u8[bs]===2){iid=dv.getUint16(q);q+=2;}else{iid=dv.getUint32(q);q+=4;}
+    if(String.fromCharCode(u8[q+2],u8[q+3],u8[q+4],u8[q+5])==='Exif'){exifId=iid;break;}
+  }
+  if(exifId===null)return null;
+  [s,e]=kids.iloc;
+  const ver=u8[s];
+  let p=s+4;
+  const offSz=u8[p]>>4,lenSz=u8[p]&15,baseSz=u8[p+1]>>4,idxSz=(ver===1||ver===2)?u8[p+1]&15:0;
+  p+=2;
+  const rd=nb=>{let v=0;for(let k=0;k<nb;k++)v=v*256+u8[p+k];p+=nb;return v;};
+  const count=ver<2?rd(2):rd(4);
+  for(let it=0;it<count;it++){
+    const iid=ver<2?rd(2):rd(4);
+    const method=(ver===1||ver===2)?rd(2)&15:0;
+    rd(2);                                            // data_reference_index
+    const base=rd(baseSz),nExt=rd(2),ext=[];
+    for(let k=0;k<nExt;k++){if(idxSz)rd(idxSz);ext.push([rd(offSz),rd(lenSz)]);}
+    if(p>e)return null;
+    if(iid!==exifId)continue;
+    let origin;
+    if(method===0)origin=0;else if(method===1&&kids.idat)origin=kids.idat[0];else return null;
+    const total=ext.reduce((a,x)=>a+x[1],0),item=new Uint8Array(total);
+    let w=0;
+    for(const [o,l] of ext){
+      const from=origin+base+o;
+      if(from+l>u8.length)return null;
+      item.set(u8.subarray(from,from+l),w);w+=l;
+    }
+    return item;
+  }
+  return null;
+}
+function tiffInItem(item){
+  // an HEIF Exif item opens with the offset of its TIFF header
+  if(!item||item.length<12)return -1;
+  const sig=k=>(item[k]===0x49&&item[k+1]===0x49&&item[k+2]===0x2A&&item[k+3]===0)||
+               (item[k]===0x4D&&item[k+1]===0x4D&&item[k+2]===0&&item[k+3]===0x2A);
+  const off=new DataView(item.buffer,item.byteOffset,item.length).getUint32(0);
+  const cands=[4+off];
+  for(let k=0;k+6<=Math.min(64,item.length);k++)
+    if(String.fromCharCode(...item.subarray(k,k+6))==='Exif\0\0'){cands.push(k+6);break;}
+  for(const c of cands)if(c>=0&&c<item.length-8&&sig(c))return c;
+  for(let k=0;k<Math.min(64,item.length-4);k++)if(sig(k))return k;
+  return -1;
+}
+function pngExifBase(u8){
+  const s=[0x89,0x50,0x4E,0x47,0x0D,0x0A,0x1A,0x0A];
+  if(s.some((v,k)=>u8[k]!==v))return -1;
+  const dv=new DataView(u8.buffer,u8.byteOffset,u8.length);
+  let p=8;
+  while(p+12<=u8.length){
+    const len=dv.getUint32(p),typ=String.fromCharCode(u8[p+4],u8[p+5],u8[p+6],u8[p+7]);
+    if(typ==='eXIf')return p+8;
+    if(typ==='IEND')return -1;
+    p+=12+len;
+  }
+  return -1;
+}
+function webpExifBase(u8){
+  const tag=(p)=>String.fromCharCode(u8[p],u8[p+1],u8[p+2],u8[p+3]);
+  if(u8.length<12||tag(0)!=='RIFF'||tag(8)!=='WEBP')return -1;
+  const dv=new DataView(u8.buffer,u8.byteOffset,u8.length);
+  let p=12;
+  while(p+8<=u8.length){
+    const typ=tag(p),size=dv.getUint32(p+4,true);
+    if(typ==='EXIF'){const s=p+8;return String.fromCharCode(...u8.subarray(s,s+6))==='Exif\0\0'?s+6:s;}
+    p+=8+size+(size&1);
+  }
+  return -1;
+}
+function coordsFromName(name){
+  let stem=String(name||'').split(/[\\/]/).pop();
+  // GitHub's alt text drops the extension, so "..._-76.363669" must keep its
+  // decimals: only an extension that starts with a letter is one
+  const ext=/\.[A-Za-z][A-Za-z0-9]{0,4}$/.exec(stem);
+  if(ext)stem=stem.slice(0,ext.index);
+  const re=/([+-]?\d{1,2}\.\d{3,})[ _,;]+([+-]?\d{1,3}\.\d{3,})/g;
+  let m;
+  while((m=re.exec(stem))){
+    const before=stem[m.index-1],after=stem[m.index+m[0].length];
+    if(/[\d.]/.test(before||'')||/[\d.]/.test(after||'')){re.lastIndex=m.index+1;continue;}
+    const lat=+m[1],lon=+m[2];
+    if(Math.abs(lat)<=90&&Math.abs(lon)<=180)return {lat:+lat.toFixed(6),lon:+lon.toFixed(6)};
+    re.lastIndex=m.index+1;
+  }
+  return null;
+}
+function readPhotoMeta(u8,name){
+  let meta={};
+  try{
+    let base=jpegExifBase(u8);
+    if(base<0)base=pngExifBase(u8);
+    if(base<0)base=webpExifBase(u8);
+    if(base>=0)meta=exifTiffMeta(u8,base);
+    else{
+      const item=heifExifItem(u8),start=tiffInItem(item);
+      if(start>=0)meta=exifTiffMeta(item,start);
+    }
+  }catch(e){meta={};}
+  if(meta.lat!==undefined)meta.coords_from='photo GPS';
+  else{
+    const c=coordsFromName(name);
+    if(c){meta.lat=c.lat;meta.lon=c.lon;meta.coords_from='file name';}
+  }
+  return meta;
+}
+// ---- photo metadata: end
+
+const SIGHT_RAW='https://raw.githubusercontent.com/anglil/anglil.github.io/master/sunshine/sightings/';
+const SIGHT_FORM='https://github.com/anglil/anglil.github.io/issues/new?template=coconut-sighting.yml';
+const SIGHT_RECORD=/^https:\/\/github\.com\/anglil\/anglil\.github\.io\/issues\/\d+$/;
+const SIGHT_SRC={'photo GPS':"the photo's GPS",'file name':'the file name',
+                 'map click':'a click on the map','entered':'the reporter'};
+map.createPane('sightPane'); map.getPane('sightPane').style.zIndex=660; // above labels, below popups
+// `var`, not let: redraw() reaches scheduleSightings() from code that can run
+// before this block has executed, and a let read then throws
+var SIGHTS=null,sightLoading=null,sightBase='sightings/',sightMode='verified',sightGroup=null,
+    sightMarkers={},sightDrawn=null,sightDraft=null,sightDraftMarker=null,sightBar=null,
+    sightPhoto=null,sightDeepLink=null,sightBasePyr=null;
+
+// The base under the pins is the model's own verdict in a quiet palette:
+// water, land the combined rule fails (beige) and land it passes (green, by
+// the share of the cell's land that passes -- the same coconut_frac field the
+// viable-side tint uses). A verified palm on beige land outside the line is
+// evidence against the model there.
+const SIGHT_COL={water:[223,233,238],dry:[239,232,214],green:[171,206,146]};
+function buildSightBase(){
+  const plane=TEMP_ROWS*TEMP_COLS,onland=TEMP_DATA.bio.subarray(plane,2*plane),F=TEMP_DATA.frac;
+  const land=new Float32Array(plane),viab=new Float32Array(plane);
+  for(let k=0;k<plane;k++){
+    // land is WorldClim's mask, or any cell with land that passes (Saint
+    // Helena is absent from WorldClim but drawn green on the other layers)
+    const l=(onland[k]||F[k]>0)?1:0;
+    land[k]=l;viab[k]=l*Math.max(0,Math.min(1,F[k]/100));
+  }
+  sightBasePyr=[{f:1,w:TEMP_COLS,h:TEMP_ROWS,land,viab}];
+  for(const f of [2,4,8,16]){
+    const pv=sightBasePyr[sightBasePyr.length-1],w=pv.w/2,h=pv.h/2;
+    const L2=new Float32Array(w*h),V2=new Float32Array(w*h);
+    for(let i=0;i<h;i++)for(let j=0;j<w;j++){
+      const a=2*i*pv.w+2*j,c=a+pv.w;
+      L2[i*w+j]=(pv.land[a]+pv.land[a+1]+pv.land[c]+pv.land[c+1])/4;
+      V2[i*w+j]=(pv.viab[a]+pv.viab[a+1]+pv.viab[c]+pv.viab[c+1])/4;
+    }
+    sightBasePyr.push({f,w,h,land:L2,viab:V2});
+  }
+}
+function drawSightBase(m,ctx){
+  if(!sightBasePyr)buildSightBase();
+  const z=m.getZoom(),lv=sightBasePyr[z<=2?4:(z===3?3:(z===4?2:(z===5?1:0)))];
+  const cell=0.25*lv.f,b=m.getBounds(),W=SIGHT_COL.water,D=SIGHT_COL.dry,G2=SIGHT_COL.green;
+  const i0=Math.max(0,Math.floor((90-Math.min(b.getNorth(),85.1))/cell));
+  const i1=Math.min(lv.h-1,Math.floor((90-Math.max(b.getSouth(),-85.1))/cell));
+  const j0=Math.floor((b.getWest()+180)/cell),j1=Math.floor((b.getEast()+180)/cell);
+  const xs=[];for(let jj=j0;jj<=j1+1;jj++)xs.push(m.latLngToContainerPoint([0,-180+jj*cell]).x);
+  for(let i=i0;i<=i1;i++){
+    const latTop=90-i*cell;
+    const yT=m.latLngToContainerPoint([Math.min(latTop,85.0511),0]).y;
+    const yB=m.latLngToContainerPoint([Math.max(latTop-cell,-85.0511),0]).y;
+    for(let jj=j0;jj<=j1;jj++){
+      const j=((jj%lv.w)+lv.w)%lv.w,k=i*lv.w+j,l=lv.land[k];
+      let c=W;
+      if(l>0){
+        const s=lv.viab[k]/l;
+        c=[0,1,2].map(q=>W[q]+((D[q]+(G2[q]-D[q])*s)-W[q])*l);
+      }
+      ctx.fillStyle=`rgb(${c[0]|0},${c[1]|0},${c[2]|0})`;
+      ctx.fillRect(xs[jj-j0],yT,xs[jj-j0+1]-xs[jj-j0]+0.5,yB-yT+0.5);
+    }
+  }
+}
+function sightLegend(){
+  document.getElementById('legendTitle').textContent=TEMP.tS.title;
+  const c=a=>`rgb(${a.join(',')})`;
+  document.getElementById('bar').style.background=
+    `linear-gradient(90deg,${c(SIGHT_COL.water)} 0 33.3%,${c(SIGHT_COL.dry)} 33.3% 66.6%,`+
+    `${c(SIGHT_COL.green)} 66.6% 100%)`;
+  document.getElementById('bandShade').style.display='none';
+  document.getElementById('threshMark').style.display='none';
+  document.getElementById('ticks').innerHTML=
+    ['water','not viable land','viable land'].map((t,k)=>
+      `<span style="position:absolute;left:${16.65+33.3*k}%;transform:translateX(-50%);white-space:nowrap">${t}</span>`).join('')+
+    '<span style="visibility:hidden">0</span>';
+  const note=document.getElementById('legendNote');
+  note.style.display='block';
+  note.innerHTML='<b>Green pins</b> are palms the committee has verified: click one for its '+
+    'photo. The <b>verification queue</b> shows reports still waiting (orange, no photo '+
+    'until verified). Land is shaded by the model — green where the combined rule passes, '+
+    'deeper where more of the cell\'s land passes — and the dark-green line is the same '+
+    'boundary as on the other coconut layers. A verified palm on beige land, outside the '+
+    'line, is a palm the model says cannot survive there unaided.';
+}
+
+const SIGHT_PIN={
+  verified:'<svg viewBox="0 0 26 34" width="26" height="34" aria-hidden="true"><path d="M13 32.5S2.5 20.3 2.5 12.6a10.5 10.5 0 0 1 21 0C23.5 20.3 13 32.5 13 32.5z" fill="#1d4d33" stroke="#fff" stroke-width="2"/><path d="M8.2 12.8l3.3 3.3 6.4-6.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  queue:'<svg viewBox="0 0 26 34" width="26" height="34" aria-hidden="true"><path d="M13 32.5S2.5 20.3 2.5 12.6a10.5 10.5 0 0 1 21 0C23.5 20.3 13 32.5 13 32.5z" fill="#d9822b" stroke="#fff" stroke-width="2"/><circle cx="13" cy="12.6" r="4.7" fill="none" stroke="#fff" stroke-width="1.9"/><path d="M13 10.1v2.8l1.9 1.2" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>',
+  draft:'<svg viewBox="0 0 26 34" width="26" height="34" aria-hidden="true"><path d="M13 32.5S2.5 20.3 2.5 12.6a10.5 10.5 0 0 1 21 0C23.5 20.3 13 32.5 13 32.5z" fill="rgba(255,255,255,.9)" stroke="#d9822b" stroke-width="2.2" stroke-dasharray="3.2 2.2"/><circle cx="13" cy="12.6" r="3.4" fill="#d9822b"/></svg>'
+};
+function sightIcon(kind){
+  return L.divIcon({className:'sightPin',html:SIGHT_PIN[kind],iconSize:[26,34],
+                    iconAnchor:[13,33],popupAnchor:[0,-31]});
+}
+function sightURL(p){return /^img\/[\w.-]+\.jpg$/.test(p||'')?sightBase+p:'';}
+function setSightStatus(t){document.getElementById('sightStatus').textContent=t;}
+function sightOK(r){return r&&typeof r.id==='string'&&isFinite(r.lat)&&isFinite(r.lon)&&
+                           Math.abs(r.lat)<=90&&Math.abs(r.lon)<=180;}
+async function fetchSightings(base){
+  const ctl=typeof AbortController==='function'?new AbortController():null;
+  const timer=ctl?setTimeout(()=>ctl.abort(),7000):0;
+  try{
+    const bust=base===SIGHT_RAW?'?t='+Math.floor(Date.now()/60000):'';
+    const r=await fetch(base+'sightings.json'+bust,{cache:'no-cache',signal:ctl?ctl.signal:undefined});
+    if(!r.ok)return null;
+    const j=await r.json();
+    return j&&Array.isArray(j.verified)&&Array.isArray(j.queue)?j:null;
+  }catch(e){return null;}
+  finally{if(timer)clearTimeout(timer);}
+}
+function loadSightings(){
+  if(SIGHTS||sightLoading)return;
+  setSightStatus('Loading the sightings database…');
+  sightLoading=(async()=>{
+    for(const base of [SIGHT_RAW,'sightings/']){
+      const j=await fetchSightings(base);
+      if(j){SIGHTS=j;sightBase=base;break;}
+    }
+    sightLoading=null;
+    if(!SIGHTS){setSightStatus('The sightings database could not be loaded. Pick the layer again to retry.');return;}
+    SIGHTS.verified=SIGHTS.verified.filter(sightOK);
+    SIGHTS.queue=SIGHTS.queue.filter(sightOK);
+    document.getElementById('nVerified').textContent=SIGHTS.verified.length;
+    document.getElementById('nQueue').textContent=SIGHTS.queue.length;
+    if(!sightDraft)setSightStatus('Pick a photo and its location is read from the photo '+
+      'itself, or click the map where the palm is.');
+    scheduleSightings();
+  })();
+}
+function sightPopup(r,queue){
+  const el=document.createElement('div');el.className='sightPop';
+  const add=(tag,cls,txt)=>{const d=document.createElement(tag);d.className=cls;d.textContent=txt;el.appendChild(d);return d;};
+  const thumb=!queue&&sightURL(r.thumb);
+  if(thumb){
+    const a=document.createElement('a');a.href=sightURL(r.photo)||thumb;a.target='_blank';a.rel='noopener';
+    const img=document.createElement('img');img.src=thumb;
+    img.alt=`Coconut palm photographed at ${r.lat.toFixed(5)}, ${r.lon.toFixed(5)}`;
+    if(r.w>0&&r.h>0){img.width=240;img.height=Math.round(240*r.h/r.w);}
+    a.appendChild(img);el.appendChild(a);
+  }
+  if(queue){
+    const v=r.votes||{};
+    add('div','sightBadge queue',`In review · ${v.verify||0} of ${v.needed||1} verification${(v.needed||1)>1?'s':''}`);
+  }else add('div','sightBadge','✓ Committee verified');
+  add('div','sightCoord',`${r.lat.toFixed(6)}, ${r.lon.toFixed(6)}`);
+  const who=[r.captured?'Captured '+r.captured:null,r.credit||null].filter(Boolean).join(' · ');
+  if(who)add('div','sightMeta',who);
+  const inside=insideLine(r.lat,r.lon);
+  if(inside!==null)add('div','sightLine'+(inside?'':' out'),inside
+    ?'Inside the modelled survival line.'
+    :'Outside the modelled survival line: the model says a palm cannot survive here unaided.');
+  if(!queue&&Array.isArray(r.verified_by)&&r.verified_by.length)
+    add('div','sightMeta','Verified by '+r.verified_by.join(', ')+(r.verified_on?' on '+r.verified_on:''));
+  add('div','sightMeta','Location from '+(SIGHT_SRC[r.coords_from]||'the reporter')+
+      (r.coords_note?` (${r.coords_note})`:'')+'.');
+  if(r.notes)add('div','sightMeta',r.notes);
+  if(SIGHT_RECORD.test(r.record||'')){
+    const a=document.createElement('a');a.className='rec';a.href=r.record;a.target='_blank';a.rel='noopener';
+    a.textContent=queue?'Photo and review on GitHub ↗':'GitHub record ↗';
+    el.appendChild(a);
+  }
+  return el;
+}
+function drawSightings(){
+  if(!sightGroup)sightGroup=L.layerGroup();
+  const key=sightMode+'|'+(SIGHTS?SIGHTS.verified.length+','+SIGHTS.queue.length:'');
+  if(sightDrawn!==key){
+    sightGroup.clearLayers();sightMarkers={};
+    const queue=sightMode==='queue';
+    for(const r of (SIGHTS?(queue?SIGHTS.queue:SIGHTS.verified):[])){
+      const mk=L.marker([r.lat,r.lon],{icon:sightIcon(queue?'queue':'verified'),pane:'sightPane',
+        title:`${queue?'Report in review':'Verified coconut palm'} at ${r.lat.toFixed(4)}, ${r.lon.toFixed(4)}`,
+        alt:'Coconut palm sighting',riseOnHover:true});
+      mk.bindPopup(()=>sightPopup(r,queue),{maxWidth:280,minWidth:240,className:'sightPopup',
+                                            autoPanPadding:[24,24]});
+      mk.addTo(sightGroup);sightMarkers[r.id]=mk;
+    }
+    sightDrawn=key;
+  }
+  if(!map.hasLayer(sightGroup))sightGroup.addTo(map);
+  if(sightDraft&&sightDraftMarker&&!map.hasLayer(sightDraftMarker))sightDraftMarker.addTo(map);
+  if(sightDraft||sightPhoto)showSightBar();
+  if(sightDeepLink&&SIGHTS){
+    const id=sightDeepLink;sightDeepLink=null;
+    if(SIGHTS.queue.some(r=>r.id===id)&&sightMode!=='queue'){setSightMode('queue');}
+    const mk=sightMarkers[id];
+    if(mk){map.setView(mk.getLatLng(),Math.max(map.getZoom(),8));mk.openPopup();}
+  }
+}
+function scheduleSightings(){
+  const on=tempLayer==='tS'&&viewMode!=='bayarea';
+  if(!on){
+    if(sightGroup&&map.hasLayer(sightGroup))map.removeLayer(sightGroup);
+    if(sightDraftMarker&&map.hasLayer(sightDraftMarker))map.removeLayer(sightDraftMarker);
+    if(sightBar)sightBar.style.display='none';
+    return;
+  }
+  if(!SIGHTS)loadSightings();
+  drawSightings();
+}
+// a popup opened before the coconut data arrived (a ?sighting= link) has no
+// inside/outside verdict yet; rebuild it once insideLine() can answer
+function refreshSightPopup(){
+  for(const id in sightMarkers){
+    const mk=sightMarkers[id];
+    if(mk.isPopupOpen&&mk.isPopupOpen())mk.getPopup().update();
+  }
+}
+function setSightMode(m){
+  sightMode=m==='queue'?'queue':'verified';
+  document.querySelectorAll('#sightMode button').forEach(x=>x.classList.toggle('on',x.dataset.s===sightMode));
+  scheduleSightings();
+}
+document.querySelectorAll('#sightMode button').forEach(b=>{b.onclick=()=>setSightMode(b.dataset.s);});
+
+// Submitting: the photo is read here, on the visitor's device, for its
+// location; nothing is uploaded from this page. The GitHub form opens with
+// the coordinates filled in, and the visitor attaches the same photo there.
+function sightFormURL(){
+  const d=sightDraft,p=new URLSearchParams();
+  p.set('title',`Coconut sighting at ${d.lat.toFixed(5)}, ${d.lon.toFixed(5)}`);
+  p.set('latitude',d.lat.toFixed(6));p.set('longitude',d.lon.toFixed(6));
+  p.set('source',d.src);
+  if(sightPhoto&&sightPhoto.captured)p.set('captured',sightPhoto.captured);
+  const base=SIGHTS&&typeof SIGHTS.form==='string'&&SIGHTS.form.startsWith(SIGHT_FORM)?SIGHTS.form:SIGHT_FORM;
+  return base+'&'+p.toString();
+}
+function showSightBar(){
+  if(tempLayer!=='tS'||viewMode==='bayarea')return;
+  if(!sightBar){
+    sightBar=L.DomUtil.create('div','',map.getContainer());
+    sightBar.id='sightBar';
+    L.DomEvent.disableClickPropagation(sightBar);L.DomEvent.disableScrollPropagation(sightBar);
+  }
+  sightBar.textContent='';
+  if(sightPhoto&&sightPhoto.url){
+    const im=document.createElement('img');im.alt='';im.src=sightPhoto.url;
+    im.onerror=()=>im.remove();                  // HEIC previews only render in Safari
+    sightBar.appendChild(im);
+  }
+  const t=document.createElement('span');t.className='t';
+  if(sightDraft){
+    const c=document.createElement('span'),f=document.createElement('small');
+    c.textContent=`${sightDraft.lat.toFixed(5)}, ${sightDraft.lon.toFixed(5)}`;
+    f.textContent='from '+(SIGHT_SRC[sightDraft.src]||'the map');
+    t.append(c,f);
+  }else t.textContent='No location in this photo: click the map where the palm is';
+  sightBar.appendChild(t);
+  if(sightDraft){
+    const a=document.createElement('a');a.href=sightFormURL();a.target='_blank';a.rel='noopener';
+    a.textContent='Continue on GitHub →';
+    a.onclick=()=>setSightStatus('On GitHub, drag '+(sightPhoto?'the same photo':'your photo')+
+      ' into the Photo box and submit (a free GitHub account is needed). The committee checks it, '+
+      'and once verified it appears here as a green pin.');
+    sightBar.appendChild(a);
+  }
+  const x=document.createElement('button');x.type='button';x.textContent='×';x.title='Cancel';
+  x.onclick=clearSightDraft;
+  sightBar.appendChild(x);
+  sightBar.style.display='flex';
+}
+function setSightDraft(lat,lon,src,fly){
+  sightDraft={lat:+lat.toFixed(6),lon:+lon.toFixed(6),src};
+  if(!sightDraftMarker){
+    sightDraftMarker=L.marker([lat,lon],{icon:sightIcon('draft'),pane:'sightPane',draggable:true,
+      title:'Your sighting (drag to adjust)',alt:'Your sighting'});
+    sightDraftMarker.on('dragend',()=>{
+      const ll=sightDraftMarker.getLatLng();
+      setSightDraft(ll.lat,((ll.lng+540)%360)-180,'map click',false);
+    });
+  }
+  sightDraftMarker.setLatLng([lat,lon]);
+  if(!map.hasLayer(sightDraftMarker))sightDraftMarker.addTo(map);
+  if(fly)map.setView([lat,lon],Math.max(map.getZoom(),7));
+  setSightStatus(src==='photo GPS'?"Location read from the photo's own GPS data. Drag the pin if it is off."
+    :src==='file name'?'Location read from the coordinates in the file name. Drag the pin if it is off.'
+    :'Location set on the map. Drag the pin to adjust it.');
+  showSightBar();
+}
+function clearSightDraft(){
+  sightDraft=null;
+  if(sightPhoto&&sightPhoto.url)URL.revokeObjectURL(sightPhoto.url);
+  sightPhoto=null;
+  if(sightDraftMarker&&map.hasLayer(sightDraftMarker))map.removeLayer(sightDraftMarker);
+  if(sightBar)sightBar.style.display='none';
+  setSightStatus('Pick a photo and its location is read from the photo itself, or click the map where the palm is.');
+}
+document.getElementById('sightSubmit').onclick=()=>document.getElementById('sightFile').click();
+document.getElementById('sightFile').onchange=async e=>{
+  const f=e.target.files&&e.target.files[0];
+  if(!f)return;
+  e.target.value='';
+  setSightStatus('Reading the photo’s location…');
+  let meta={};
+  try{meta=readPhotoMeta(new Uint8Array(await f.arrayBuffer()),f.name);}catch(err){meta={};}
+  if(sightPhoto&&sightPhoto.url)URL.revokeObjectURL(sightPhoto.url);
+  sightPhoto={url:URL.createObjectURL(f),captured:meta.captured||null};
+  if(meta.lat!==undefined)setSightDraft(meta.lat,meta.lon,meta.coords_from,true);
+  else{
+    sightDraft=null;
+    if(sightDraftMarker&&map.hasLayer(sightDraftMarker))map.removeLayer(sightDraftMarker);
+    setSightStatus('This photo carries no location (no GPS data, no coordinates in its name). '+
+                   'Click the map where the palm is.');
+    showSightBar();
+  }
+};
+map.on('click',e=>{
+  if(tempLayer!=='tS'||viewMode==='bayarea')return;
+  setSightDraft(e.latlng.lat,((e.latlng.lng+540)%360)-180,'map click',false);
+});
+// ?sighting=<id> opens the layer on that pin (the workflow links to it)
+setTimeout(()=>{
+  let id=null;
+  try{id=new URLSearchParams(location.search).get('sighting');}catch(e){}
+  if(!id||!/^[\w-]{1,40}$/.test(id))return;
+  sightDeepLink=id;
+  const b=document.querySelector('#tempMetric button[data-t="tS"]');
+  if(b&&viewMode!=='bayarea')b.click();
+},0);
 
 // ---------- Labels: Bay Area (original) + global viewport labels ----------
 let labelsOn=true, cityMarkers=[], cityLayer=L.layerGroup();
